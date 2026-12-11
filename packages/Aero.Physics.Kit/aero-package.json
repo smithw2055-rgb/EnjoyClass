@@ -1,0 +1,7 @@
+{
+  "name": "Aero.Physics.Kit",
+  "version": "0.1.0",
+  "description": "EnjoyClass interactive physics lab UI kit for AeroGUI2: 4-stage inquiry shell, bidirectional scientific chart, and AI tutor panel",
+  "sources": ["src"],
+  "resources": "Resources"
+}

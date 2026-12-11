@@ -1,0 +1,18 @@
+# Build directories
+build/
+out/
+cmake-build-*/
+
+# Compiled AeroGUI2 / RealScript artifacts
+*.arbc
+*.rsb
+*.aeropkg
+*.pdb
+*.ilk
+
+# IDE / OS
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
