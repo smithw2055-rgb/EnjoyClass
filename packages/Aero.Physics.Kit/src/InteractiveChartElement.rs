@@ -17,8 +17,8 @@ public class InteractiveChartElement : CustomDrawElement
     public float MaxY { get; set; } = 20.0f;
     public float CursorX { get; set; } = 0.0f;
     public float CursorY { get; set; } = 0.0f;
-    public uint SeriesColorRgba { get; set; } = 0x1D4ED8FFu;
-    public Action<float> OnCursorScrubbed { get; set; }
+    public uint SeriesColorRgba { get; set; } = 0u;
+    public Action<float> OnCursorScrubbed;
 
     private float[] _xs;
     private float[] _ys;
@@ -30,6 +30,7 @@ public class InteractiveChartElement : CustomDrawElement
     public InteractiveChartElement() : base()
     {
         this.Focusable = true;
+        this.SeriesColorRgba = PhysicsThemeTokens.CobaltPrimary();
         _xs = new float[0];
         _ys = new float[0];
         int i = 0;
@@ -80,9 +81,10 @@ public class InteractiveChartElement : CustomDrawElement
         float targetX = MinX + norm * (MaxX - MinX);
         CursorX = targetX;
         InvalidateDraw();
-        if (OnCursorScrubbed != null)
+        var cb = this.OnCursorScrubbed;
+        if (cb != null)
         {
-            OnCursorScrubbed(targetX);
+            cb(targetX);
         }
     }
 
@@ -124,9 +126,9 @@ public class InteractiveChartElement : CustomDrawElement
         dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, PhysicsThemeTokens.GridLine(), 1.0f);
 
         // Title & axis labels
-        dc.DrawText(Title, padL, 6.0f, innerW, 20.0f, "Noto Sans CJK SC", 13.0f, PhysicsThemeTokens.AxisInk());
-        dc.DrawText(XAxisLabel, padL + innerW - 44.0f, padT + innerH + 6.0f, 44.0f, 18.0f, "Noto Sans CJK SC", 11.0f, PhysicsThemeTokens.AxisInk());
-        dc.DrawText(YAxisLabel, 6.0f, padT, 38.0f, 18.0f, "Noto Sans CJK SC", 11.0f, PhysicsThemeTokens.AxisInk());
+        dc.DrawText(Title, padL, 6.0f, innerW, 20.0f, "Droid Sans Fallback", 13.0f, PhysicsThemeTokens.AxisInk());
+        dc.DrawText(XAxisLabel, padL + innerW - 44.0f, padT + innerH + 6.0f, 44.0f, 18.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AxisInk());
+        dc.DrawText(YAxisLabel, 6.0f, padT, 38.0f, 18.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AxisInk());
 
         // Gridlines (4x4)
         int g = 1;

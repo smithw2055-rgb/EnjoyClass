@@ -7,15 +7,14 @@ import Aero.UI;
 // Light workbench (#F8FAFC) + dark slate telemetry bar (#1E293B) + cobalt/amber/teal semantics.
 public class PhysicsThemeTokens
 {
-    // Packed RGBA (0xRRGGBBAA) constants to avoid per-frame string parsing or GC churn.
-    public static uint BenchBackground() { return 0xF8FAFCFFu; }
-    public static uint TelemetrySurface() { return 0x1E293BFFu; }
-    public static uint CardSurface() { return 0xFFFFFFFFu; }
-    public static uint GridLine() { return 0xCBD5E1FFu; }
-    public static uint AxisInk() { return 0x334155FFu; }
-    public static uint CobaltPrimary() { return 0x1D4ED8FFu; }  // Distance / Freq / Cooling
-    public static uint AmberAccent() { return 0xEA580CFFu; }    // Velocity / Amp / Heating
-    public static uint TealSecondary() { return 0x0D9488FFu; }  // Strobe / Coexistence / TrueVal
+    public static uint BenchBackground() { return ParseUtil.ParseColor("#FFF8FAFC"); }
+    public static uint TelemetrySurface() { return ParseUtil.ParseColor("#FF1E293B"); }
+    public static uint CardSurface() { return ParseUtil.ParseColor("#FFFFFFFF"); }
+    public static uint GridLine() { return ParseUtil.ParseColor("#FFCBD5E1"); }
+    public static uint AxisInk() { return ParseUtil.ParseColor("#FF334155"); }
+    public static uint CobaltPrimary() { return ParseUtil.ParseColor("#FF1D4ED8"); }  // Distance / Freq / Cooling
+    public static uint AmberAccent() { return ParseUtil.ParseColor("#FFEA580C"); }    // Velocity / Amp / Heating
+    public static uint TealSecondary() { return ParseUtil.ParseColor("#FF0D9488"); }  // Strobe / Coexistence / TrueVal
 }
 
 public class InquiryLabState
