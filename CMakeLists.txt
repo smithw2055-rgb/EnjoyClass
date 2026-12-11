@@ -45,11 +45,25 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND TARGET AeroGUI::Foundation)
     target_compile_definitions(enjoyclass_physics_core PUBLIC ENJOYCLASS_WITH_AEROGUI2=1)
 endif()
 
-# M1 Interactive AeroGUI2 App: Chapter 5 Exp 1 (Dual-Graph Motion Lab)
+# Interactive AeroGUI2 Apps (Ch5 Motion, Ch3 Optics, Ch1 Sound)
 if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
     aero_add_sample_app(enjoyclass_ch5_dual_graph
         SAMPLE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/apps/Ch5_Motion_DualGraph"
-        TITLE "EnjoyClass · 八上第五章：小车运动双图联动槽"
+        TITLE "EnjoyClass - 八上第五章：小车运动双图联动槽"
+        WIDTH 1280
+        HEIGHT 760
+        PACKAGE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Physics.Kit"
+    )
+    aero_add_sample_app(enjoyclass_ch3_optics
+        SAMPLE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/apps/Ch3_Optics_ConvexLens"
+        TITLE "EnjoyClass - 八上第三章：凸透镜成像动态光路追踪实验室"
+        WIDTH 1280
+        HEIGHT 760
+        PACKAGE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Physics.Kit"
+    )
+    aero_add_sample_app(enjoyclass_ch1_sound
+        SAMPLE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/apps/Ch1_Sound_Oscilloscope"
+        TITLE "EnjoyClass - 八上第一章：声现象实时波形示波器"
         WIDTH 1280
         HEIGHT 760
         PACKAGE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Physics.Kit"

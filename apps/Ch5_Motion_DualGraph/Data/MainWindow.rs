@@ -110,7 +110,7 @@ public partial class MainWindow : Window
 {
     public string TelemetryReadout { get; set; } = "t = 0.0 s  |  s = 5.0 m  |  v = 0.0 m/s";
     public string PlayButtonLabel { get; set; } = "播放";
-    public string MisconceptionBadge { get; set; } = "标签：M_MOTION_GRAPH_CONFUSE · 状态：UNSEEN";
+    public string MisconceptionBadge { get; set; } = "标签：M_MOTION_GRAPH_CONFUSE | 状态：UNSEEN";
     public string TutorMessage { get; set; } = "先完成上方盲猜预测，再切换「静止 / 匀速 / 加速」或拖动曲线观察 s-t 与 v-t 水平线的区别。";
     public string SnapshotPreview { get; set; } = "{\"chapter\":5,\"experiment\":1,\"mode\":\"stationary\",\"t_s\":0.0,\"s_m\":5.0,\"v_ms\":0.0}";
 
@@ -129,6 +129,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         this.InitializeComponent();
+        this.DataContext = this;
         InitArrays();
         ConfigureCharts();
         WireEvents();
@@ -162,7 +163,7 @@ public partial class MainWindow : Window
     {
         if (this.ChartST != null)
         {
-            this.ChartST.Title = "路程-时间图像 (s-t) · 钴蓝";
+            this.ChartST.Title = "路程-时间图像 (s-t) | 钴蓝";
             this.ChartST.XAxisLabel = "t / s";
             this.ChartST.YAxisLabel = "s / m";
             this.ChartST.MinX = 0.0f;
@@ -178,9 +179,9 @@ public partial class MainWindow : Window
         }
         if (this.ChartVT != null)
         {
-            this.ChartVT.Title = "速度-时间图像 (v-t) · 琥珀橙";
+            this.ChartVT.Title = "速度-时间图像 (v-t) | 琥珀橙";
             this.ChartVT.XAxisLabel = "t / s";
-            this.ChartVT.YAxisLabel = "v / m·s⁻¹";
+            this.ChartVT.YAxisLabel = "v (m/s)";
             this.ChartVT.MinX = 0.0f;
             this.ChartVT.MaxX = _tMax;
             this.ChartVT.MinY = 0.0f;
@@ -228,7 +229,7 @@ public partial class MainWindow : Window
             this.BtnGuessStationary.Click += (object s, RoutedEventArgs e) => {
                 _tagStatus = 2;
                 TutorMessage = "预测准确！s-t 水平线表示路程不随时间改变（静止）。试着切到「匀速 (2 m/s)」看看哪张图变成了水平线。";
-                MisconceptionBadge = "标签：M_MOTION_GRAPH_CONFUSE · 状态：RESOLVED";
+                MisconceptionBadge = "标签：M_MOTION_GRAPH_CONFUSE | 状态：RESOLVED";
                 BindingEngine.Flush();
             };
         }
@@ -244,7 +245,7 @@ public partial class MainWindow : Window
         {
             this.BtnVerifyResolved.Click += (object s, RoutedEventArgs e) => {
                 _tagStatus = 2;
-                MisconceptionBadge = "标签：M_MOTION_GRAPH_CONFUSE · 状态：RESOLVED";
+                MisconceptionBadge = "标签：M_MOTION_GRAPH_CONFUSE | 状态：RESOLVED";
                 TutorMessage = "闭环消解完成：s-t 水平线 = 静止，v-t 非零水平线 = 匀速直线运动。可以进入实验 2 极值赛道继续挑战。";
                 BindingEngine.Flush();
             };
@@ -316,18 +317,18 @@ public partial class MainWindow : Window
 
     private void UpdateTutorUi()
     {
-        MisconceptionBadge = "标签：M_MOTION_GRAPH_CONFUSE · 状态：ACTIVE（第 " + ("" + _socraticTier) + " 阶）";
+        MisconceptionBadge = "标签：M_MOTION_GRAPH_CONFUSE | 状态：ACTIVE（第 " + ("" + _socraticTier) + " 阶）";
         if (_socraticTier == 1)
         {
-            TutorMessage = "【一阶·现象定位】点击顶部「静止 (5 m)」，观察上方 s-t 图和下方 v-t 图分别画出了一条什么样的线？";
+            TutorMessage = "【一阶|现象定位】点击顶部「静止 (5 m)」，观察上方 s-t 图和下方 v-t 图分别画出了一条什么样的线？";
         }
         else if (_socraticTier == 2)
         {
-            TutorMessage = "【二阶·对比脚手架】切到「匀速 (2 m/s)」并拖动时间游标：s-t 图现在是斜直线，v-t 图反而是水平线——两张图的纵坐标分别代表什么？";
+            TutorMessage = "【二阶|对比脚手架】切到「匀速 (2 m/s)」并拖动时间游标：s-t 图现在是斜直线，v-t 图反而是水平线——两张图的纵坐标分别代表什么？";
         }
         else
         {
-            TutorMessage = "【三阶·迁移检验】总结规律：s-t 水平线意味着位置不变（静止）；v-t 非零水平线才表示速度恒定（匀速直线运动）。";
+            TutorMessage = "【三阶|迁移检验】总结规律：s-t 水平线意味着位置不变（静止）；v-t 非零水平线才表示速度恒定（匀速直线运动）。";
         }
         BindingEngine.Flush();
     }

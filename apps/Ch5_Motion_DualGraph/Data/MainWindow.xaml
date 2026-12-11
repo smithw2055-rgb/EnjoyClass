@@ -4,7 +4,7 @@
   x:Class="EnjoyClass.Ch5DualGraph.MainWindow"
   xmlns:local="clr-namespace:EnjoyClass.Ch5DualGraph"
   xmlns:kit="clr-namespace:Aero.Physics.Kit"
-  Title="EnjoyClass · 八上第五章：小车运动双图联动槽"
+  Title="EnjoyClass - 八上第五章：小车运动双图联动槽"
   Background="#F8FAFC"
   FontFamily="./#Droid Sans Fallback">
 
@@ -24,14 +24,14 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-          <TextBlock Text="第五章 物体的运动 · 实验 1：小车运动双图联动槽" Foreground="#F8FAFC" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+          <TextBlock Text="第五章 物体的运动 - 实验 1：小车运动双图联动槽" Foreground="#F8FAFC" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
         </StackPanel>
 
         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
           <TextBlock Text="{Binding TelemetryReadout}" Foreground="#38BDF8" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,16,0"/>
           <Button x:Name="BtnStationary" Content="静止 (5 m)" Padding="10,5" Margin="4,0"/>
           <Button x:Name="BtnUniform" Content="匀速 (2 m/s)" Padding="10,5" Margin="4,0"/>
-          <Button x:Name="BtnAccel" Content="加速 (0.5 m/s²)" Padding="10,5" Margin="4,0"/>
+          <Button x:Name="BtnAccel" Content="加速 (0.5 m/s^2)" Padding="10,5" Margin="4,0"/>
           <Button x:Name="BtnPlayPause" Content="{Binding PlayButtonLabel}" Padding="12,5" Margin="10,0,4,0"/>
           <Button x:Name="BtnReset" Content="重置" Padding="10,5" Margin="4,0"/>
         </StackPanel>
@@ -61,13 +61,13 @@
       <!-- Right AI Socratic Tutor Panel -->
       <Border Grid.Column="1" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="10" Padding="16">
         <StackPanel Orientation="Vertical">
-          <TextBlock Text="AI 物理导学 · 四阶探究闭环" Foreground="#0F172A" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
+          <TextBlock Text="AI 物理导学 - 四阶探究闭环" Foreground="#0F172A" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
           <Border Background="#F1F5F9" CornerRadius="6" Padding="10,6" Margin="0,0,0,12">
             <TextBlock Text="{Binding MisconceptionBadge}" Foreground="#1D4ED8" FontSize="12" FontWeight="SemiBold"/>
           </Border>
 
           <!-- Stage 1: Blind Prediction Lock-in -->
-          <TextBlock Text="① 盲猜预测（锁存前概念）" Foreground="#334155" FontSize="13" FontWeight="Bold" Margin="0,0,0,4"/>
+          <TextBlock Text="1. 盲猜预测（锁存前概念）" Foreground="#334155" FontSize="13" FontWeight="Bold" Margin="0,0,0,4"/>
           <TextBlock Text="当 s-t 图像是一条平行于时间轴的水平线时，小车正在做什么运动？" Foreground="#475569" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8"/>
           <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
             <Button x:Name="BtnGuessUniform" Content="匀速直线运动" Padding="8,5" Margin="0,0,6,0"/>
@@ -75,7 +75,7 @@
           </StackPanel>
 
           <!-- Stage 2-4: Socratic Prompt & Verification -->
-          <TextBlock Text="② 苏格拉底实时追问" Foreground="#334155" FontSize="13" FontWeight="Bold" Margin="0,0,0,6"/>
+          <TextBlock Text="2. 苏格拉底实时追问" Foreground="#334155" FontSize="13" FontWeight="Bold" Margin="0,0,0,6"/>
           <Border Background="#FFF7ED" BorderBrush="#FDBA74" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
             <TextBlock Text="{Binding TutorMessage}" Foreground="#9A3412" FontSize="13" TextWrapping="Wrap"/>
           </Border>
