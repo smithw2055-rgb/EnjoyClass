@@ -2,6 +2,7 @@ module Aero.Physics.Kit;
 
 import Aero.Native;
 import Aero.UI;
+import RealScript.Math;
 
 // Reusable retained 2D scientific chart (s-t, v-t, T-t) with bidirectional time-scrubbing.
 // Built on AeroGUI2 CustomDrawElement (VisualKind.CanvasDraw) with zero per-frame allocations.
@@ -15,18 +16,34 @@ public class InteractiveChartElement : CustomDrawElement
     public float MinY { get; set; } = 0.0f;
     public float MaxY { get; set; } = 20.0f;
     public float CursorX { get; set; } = 0.0f;
+    public float CursorY { get; set; } = 0.0f;
     public uint SeriesColorRgba { get; set; } = 0x1D4ED8FFu;
+    public Action<float> OnCursorScrubbed { get; set; }
 
     private float[] _xs;
     private float[] _ys;
     private int _sampleCount = 0;
+    private bool _isDragging = false;
     private float _plotW = 420.0f;
-    private float _plotH = 220.0f;
+    private float _plotH = 200.0f;
 
     public InteractiveChartElement() : base()
     {
-        _xs = new float[256];
-        _ys = new float[256];
+        this.Focusable = true;
+        _xs = new float[0];
+        _ys = new float[0];
+        int i = 0;
+        while (i < 256)
+        {
+            _xs.Push(0.0f);
+            _ys.Push(0.0f);
+            i = i + 1;
+        }
+    }
+
+    public override string GetTypeName()
+    {
+        return "InteractiveChartElement";
     }
 
     public void SetSamples(float[] xs, float[] ys, int count)
@@ -44,31 +61,72 @@ public class InteractiveChartElement : CustomDrawElement
         InvalidateDraw();
     }
 
-    public void SetViewportSize(float w, float h)
+    public void SetCursor(float x, float y)
     {
-        _plotW = w > 120.0f ? w : 120.0f;
-        _plotH = h > 80.0f ? h : 80.0f;
+        CursorX = Math.Clampf(x, MinX, MaxX);
+        CursorY = y;
         InvalidateDraw();
+    }
+
+    private void ScrubAtLocalX(float localX)
+    {
+        float w = this.ActualWidth > 120.0f ? this.ActualWidth : _plotW;
+        float padL = 46.0f;
+        float padR = 18.0f;
+        float innerW = w - padL - padR;
+        if (innerW <= 4.0f) { return; }
+
+        float norm = Math.Clampf((localX - padL) / innerW, 0.0f, 1.0f);
+        float targetX = MinX + norm * (MaxX - MinX);
+        CursorX = targetX;
+        InvalidateDraw();
+        if (OnCursorScrubbed != null)
+        {
+            OnCursorScrubbed(targetX);
+        }
+    }
+
+    public override void OnMouseLeftButtonDown(MouseButtonEventArgs e)
+    {
+        _isDragging = true;
+        this.Focus();
+        ScrubAtLocalX(e.X - this.LayoutX);
+        e.Handled = true;
+    }
+
+    public override void OnMouseMove(MouseEventArgs e)
+    {
+        if (!_isDragging) { return; }
+        ScrubAtLocalX(e.X - this.LayoutX);
+        e.Handled = true;
+    }
+
+    public override void OnMouseLeftButtonUp(MouseButtonEventArgs e)
+    {
+        _isDragging = false;
+        e.Handled = true;
     }
 
     public override void OnRender(DrawingContext dc)
     {
-        float padL = 44.0f;
-        float padR = 16.0f;
+        float w = this.ActualWidth > 120.0f ? this.ActualWidth : _plotW;
+        float h = this.ActualHeight > 80.0f ? this.ActualHeight : _plotH;
+        float padL = 46.0f;
+        float padR = 18.0f;
         float padT = 28.0f;
         float padB = 30.0f;
-        float innerW = _plotW - padL - padR;
-        float innerH = _plotH - padT - padB;
+        float innerW = w - padL - padR;
+        float innerH = h - padT - padB;
         if (innerW <= 4.0f || innerH <= 4.0f) { return; }
 
-        // Card surface & subtle border
-        dc.FillRoundedRect(0.0f, 0.0f, _plotW, _plotH, 8.0f, 8.0f, PhysicsThemeTokens.CardSurface());
-        dc.StrokeRoundedRect(0.0f, 0.0f, _plotW, _plotH, 8.0f, 8.0f, PhysicsThemeTokens.GridLine(), 1.0f);
+        // Card surface & border
+        dc.FillRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, PhysicsThemeTokens.CardSurface());
+        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, PhysicsThemeTokens.GridLine(), 1.0f);
 
         // Title & axis labels
         dc.DrawText(Title, padL, 6.0f, innerW, 20.0f, "Noto Sans CJK SC", 13.0f, PhysicsThemeTokens.AxisInk());
         dc.DrawText(XAxisLabel, padL + innerW - 44.0f, padT + innerH + 6.0f, 44.0f, 18.0f, "Noto Sans CJK SC", 11.0f, PhysicsThemeTokens.AxisInk());
-        dc.DrawText(YAxisLabel, 6.0f, padT, 36.0f, 18.0f, "Noto Sans CJK SC", 11.0f, PhysicsThemeTokens.AxisInk());
+        dc.DrawText(YAxisLabel, 6.0f, padT, 38.0f, 18.0f, "Noto Sans CJK SC", 11.0f, PhysicsThemeTokens.AxisInk());
 
         // Gridlines (4x4)
         int g = 1;
@@ -99,11 +157,15 @@ public class InteractiveChartElement : CustomDrawElement
             i = i + 1;
         }
 
-        // Active scrub cursor line
+        // Active scrub cursor line & point marker
         float cx = padL + ((CursorX - MinX) / spanX) * innerW;
+        float cy = padT + innerH - ((CursorY - MinY) / spanY) * innerH;
         if (cx >= padL && cx <= padL + innerW)
         {
-            dc.DrawLine(cx, padT, cx, padT + innerH, PhysicsThemeTokens.AmberAccent(), 1.5f);
+            dc.DrawLine(cx, padT, cx, padT + innerH, PhysicsThemeTokens.TealSecondary(), 1.5f);
+            float clampedCy = Math.Clampf(cy, padT, padT + innerH);
+            dc.FillEllipse(cx, clampedCy, 5.0f, 5.0f, SeriesColorRgba);
+            dc.StrokeEllipse(cx, clampedCy, 5.0f, 5.0f, PhysicsThemeTokens.CardSurface(), 1.5f);
         }
     }
 }

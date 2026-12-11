@@ -32,6 +32,7 @@ endif()
 # Deterministic physics core & misconception state machine (zero-dependency, /GR- safe)
 add_library(enjoyclass_physics_core STATIC
     src/physics_core/src/MisconceptionEngine.cpp
+    src/physics_core/src/KinematicsEngine.cpp
 )
 target_include_directories(enjoyclass_physics_core
     PUBLIC
@@ -44,12 +45,31 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND TARGET AeroGUI::Foundation)
     target_compile_definitions(enjoyclass_physics_core PUBLIC ENJOYCLASS_WITH_AEROGUI2=1)
 endif()
 
+# M1 Interactive AeroGUI2 App: Chapter 5 Exp 1 (Dual-Graph Motion Lab)
+if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
+    aero_add_sample_app(enjoyclass_ch5_dual_graph
+        SAMPLE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/apps/Ch5_Motion_DualGraph"
+        TITLE "EnjoyClass · 八上第五章：小车运动双图联动槽"
+        WIDTH 1280
+        HEIGHT 760
+        PACKAGE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Physics.Kit"
+    )
+endif()
+
 if(ENJOYCLASS_ENABLE_TESTS)
     enable_testing()
+
     add_executable(enjoyclass_physics_core_tests
         tests/physics_core_tests.cpp
     )
     target_link_libraries(enjoyclass_physics_core_tests PRIVATE enjoyclass_physics_core)
     enjoyclass_apply_no_rtti(enjoyclass_physics_core_tests)
     add_test(NAME enjoyclass_physics_core_tests COMMAND enjoyclass_physics_core_tests)
+
+    add_executable(enjoyclass_kinematics_tests
+        tests/kinematics_engine_tests.cpp
+    )
+    target_link_libraries(enjoyclass_kinematics_tests PRIVATE enjoyclass_physics_core)
+    enjoyclass_apply_no_rtti(enjoyclass_kinematics_tests)
+    add_test(NAME enjoyclass_kinematics_tests COMMAND enjoyclass_kinematics_tests)
 endif()
