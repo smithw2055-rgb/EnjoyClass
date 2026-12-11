@@ -61,7 +61,7 @@ public class MotionTrackCanvas : CustomDrawElement
         // Card container
         dc.FillRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, PhysicsThemeTokens.CardSurface());
         dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, PhysicsThemeTokens.GridLine(), 1.0f);
-        dc.DrawText("直线运动实验轨道（点击下方任意图表可双向拖动回放时刻）", 16.0f, 10.0f, w - 32.0f, 20.0f, "Noto Sans CJK SC", 12.0f, PhysicsThemeTokens.AxisInk());
+        dc.DrawText("直线运动实验轨道（点击下方任意图表可双向拖动回放时刻）", 16.0f, 10.0f, w - 32.0f, 20.0f, "Droid Sans Fallback", 12.0f, PhysicsThemeTokens.AxisInk());
 
         // Track rail & meter ticks (0 m .. 25 m)
         dc.DrawLine(padX, railY, padX + railW, railY, PhysicsThemeTokens.AxisInk(), 2.5f);
@@ -71,8 +71,8 @@ public class MotionTrackCanvas : CustomDrawElement
             float frac = tick * 0.2f;
             float tx = padX + railW * frac;
             dc.DrawLine(tx, railY, tx, railY + 10.0f, PhysicsThemeTokens.AxisInk(), 1.5f);
-            string label = (tick * 5).ToString() + " m";
-            dc.DrawText(label, tx - 16.0f, railY + 14.0f, 36.0f, 16.0f, "Noto Sans CJK SC", 11.0f, PhysicsThemeTokens.AxisInk());
+            string label = ("" + (tick * 5)) + " m";
+            dc.DrawText(label, tx - 16.0f, railY + 14.0f, 36.0f, 16.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AxisInk());
             tick = tick + 1;
         }
 
@@ -281,6 +281,14 @@ public partial class MainWindow : Window
         SyncAtTime(_tSec);
     }
 
+    private string Fmt1(float v)
+    {
+        int scaled = (int)(v * 10.0f + 0.5f);
+        int whole = scaled / 10;
+        int frac = scaled - whole * 10;
+        return ("" + whole) + "." + ("" + frac);
+    }
+
     private void SyncAtTime(float tSec)
     {
         _tSec = Math.Clampf(tSec, 0.0f, _tMax);
@@ -301,14 +309,14 @@ public partial class MainWindow : Window
         if (this.ChartVT != null) { this.ChartVT.SetCursor(_tSec, vVal); }
 
         string modeStr = _mode == 0 ? "stationary" : (_mode == 1 ? "uniform_linear" : "uniform_accel");
-        TelemetryReadout = "t = " + _tSec.ToString() + " s  |  s = " + sVal.ToString() + " m  |  v = " + vVal.ToString() + " m/s";
-        SnapshotPreview = "{\"chapter\":5,\"experiment\":1,\"mode\":\"" + modeStr + "\",\"t_s\":" + _tSec.ToString() + ",\"s_m\":" + sVal.ToString() + ",\"v_ms\":" + vVal.ToString() + "}";
+        TelemetryReadout = "t = " + Fmt1(_tSec) + " s  |  s = " + Fmt1(sVal) + " m  |  v = " + Fmt1(vVal) + " m/s";
+        SnapshotPreview = "{\"chapter\":5,\"experiment\":1,\"mode\":\"" + modeStr + "\",\"t_s\":" + Fmt1(_tSec) + ",\"s_m\":" + Fmt1(sVal) + ",\"v_ms\":" + Fmt1(vVal) + "}";
         BindingEngine.Flush();
     }
 
     private void UpdateTutorUi()
     {
-        MisconceptionBadge = "标签：M_MOTION_GRAPH_CONFUSE · 状态：ACTIVE（第 " + _socraticTier.ToString() + " 阶）";
+        MisconceptionBadge = "标签：M_MOTION_GRAPH_CONFUSE · 状态：ACTIVE（第 " + ("" + _socraticTier) + " 阶）";
         if (_socraticTier == 1)
         {
             TutorMessage = "【一阶·现象定位】点击顶部「静止 (5 m)」，观察上方 s-t 图和下方 v-t 图分别画出了一条什么样的线？";
@@ -322,6 +330,11 @@ public partial class MainWindow : Window
             TutorMessage = "【三阶·迁移检验】总结规律：s-t 水平线意味着位置不变（静止）；v-t 非零水平线才表示速度恒定（匀速直线运动）。";
         }
         BindingEngine.Flush();
+    }
+
+    public void StepGame(float dt)
+    {
+        StepLab(dt);
     }
 
     public void StepLab(float dt)

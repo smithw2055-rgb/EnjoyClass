@@ -6,7 +6,7 @@
   xmlns:kit="clr-namespace:Aero.Physics.Kit"
   Title="EnjoyClass · 八上第五章：小车运动双图联动槽"
   Background="#F8FAFC"
-  FontFamily="Noto Sans CJK SC">
+  FontFamily="./#Droid Sans Fallback">
 
   <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
     <Grid.RowDefinitions>
