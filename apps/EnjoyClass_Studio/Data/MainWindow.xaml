@@ -24,11 +24,12 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-          <TextBlock Text="EnjoyClass - 八年级上册 AI 物理实验台" Foreground="#F8FAFC" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,14,0"/>
-          <Button x:Name="BtnNavMap" Content="课程地图" Padding="9,5" Margin="3,0"/>
-          <Button x:Name="BtnNavCh1" Content="第1章 声学示波器" Padding="9,5" Margin="3,0"/>
-          <Button x:Name="BtnNavCh3" Content="第3章 凸透镜光路" Padding="9,5" Margin="3,0"/>
-          <Button x:Name="BtnNavCh5" Content="第5章 运动双图" Padding="9,5" Margin="3,0"/>
+          <TextBlock Text="EnjoyClass - 八年级上册 AI 物理实验台" Foreground="#F8FAFC" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,12,0"/>
+          <Button x:Name="BtnNavMap" Content="课程地图" Padding="9,5" Margin="2,0"/>
+          <Button x:Name="BtnNavBook" Content="我的迷思本" Padding="9,5" Margin="2,0"/>
+          <Button x:Name="BtnNavCh1" Content="第1章 声学示波器" Padding="9,5" Margin="2,0"/>
+          <Button x:Name="BtnNavCh3" Content="第3章 凸透镜光路" Padding="9,5" Margin="2,0"/>
+          <Button x:Name="BtnNavCh5" Content="第5章 运动双图" Padding="9,5" Margin="2,0"/>
         </StackPanel>
 
         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
@@ -37,10 +38,10 @@
       </Grid>
     </Border>
 
-    <!-- Main Content Host: Course Map Home OR Standardized 3-Zone Inquiry Workbench -->
+    <!-- Main Content Host: Course Map | Misconception Book | 3-Zone Workbench | Transfer Quiz Overlay -->
     <Grid Grid.Row="1">
 
-      <!-- VIEW 1: Course Map Home (Grade 8 Fall Curriculum Overview & Progress) -->
+      <!-- VIEW 1: Course Map Home -->
       <Grid x:Name="PanelCourseMap" Margin="20" Visibility="Visible">
         <Grid.RowDefinitions>
           <RowDefinition Height="Auto"/>
@@ -55,11 +56,14 @@
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0" Orientation="Vertical">
               <TextBlock Text="苏科版八年级上册 - 科学探究与迷思消解课程地图" Foreground="#0F172A" FontSize="18" FontWeight="Bold" Margin="0,0,0,6"/>
-              <TextBlock Text="确定性物理仿真内核驱动 + AI 三阶苏格拉底启发导学。选择任意可交互章节开始四阶探究，切换章节时自动保留各章当前进度与诊断状态。" Foreground="#475569" FontSize="13" TextWrapping="Wrap"/>
+              <TextBlock Text="确定性物理仿真内核驱动 + L1/L2 双轨 AI 苏格拉底导学。完成可视化反证并通过变式迁移题后，迷思状态自动沉淀进「我的迷思本」。" Foreground="#475569" FontSize="13" TextWrapping="Wrap"/>
             </StackPanel>
-            <Border Grid.Column="1" Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="8" Padding="12,8" VerticalAlignment="Center">
-              <TextBlock Text="{Binding OverallMasteryText}" Foreground="#1D4ED8" FontSize="13" FontWeight="Bold"/>
-            </Border>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+              <Border Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,0,8,0">
+                <TextBlock Text="{Binding OverallMasteryText}" Foreground="#1D4ED8" FontSize="13" FontWeight="Bold"/>
+              </Border>
+              <Button x:Name="BtnOpenBookFromMap" Content="查看我的迷思本" Padding="12,8"/>
+            </StackPanel>
           </Grid>
         </Border>
 
@@ -91,7 +95,7 @@
               <TextBlock Text="第二章 - 光现象（Sprint 3 排期）" Foreground="#64748B" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
               <TextBlock Text="双视角平面镜 / 反射量角器 / 小孔渐变 / 色散" Foreground="#334155" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
               <TextBlock Text="靶向迷思：M_OPT_MIRROR_SIZE、M_OPT_REFLECT_ANGLE、M_OPT_SHADOW_IMAGE" Foreground="#64748B" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
-              <TextBlock Text="教研方案与 JSON 契约已就绪（Issue #7）" Foreground="#64748B" FontSize="12"/>
+              <TextBlock Text="细化方案与 5 道迁移题库已齐备" Foreground="#64748B" FontSize="12"/>
             </StackPanel>
           </Border>
 
@@ -112,38 +116,105 @@
               <TextBlock Text="第四章 - 物态变化（Sprint 3 排期）" Foreground="#64748B" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
               <TextBlock Text="晶体熔化晶格解体 / 双层套杯沸腾 / 白气放大镜" Foreground="#334155" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
               <TextBlock Text="靶向迷思：M_PHASE_TEMP_RISE、M_PHASE_BOIL_AT_100、M_PHASE_WHITE_GAS" Foreground="#64748B" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
-              <TextBlock Text="待落地 ThermalPhaseEngine 与粒子场" Foreground="#64748B" FontSize="12"/>
+              <TextBlock Text="迁移题库已预备，待落地 ThermalPhaseEngine" Foreground="#64748B" FontSize="12"/>
             </StackPanel>
           </Border>
 
-          <!-- Ch5 Card (Flagship End-to-End Benchmark) -->
+          <!-- Ch5 Card -->
           <Border Grid.Row="1" Grid.Column="1" Background="#FFFFFF" BorderBrush="#1D4ED8" BorderThickness="1.5" CornerRadius="10" Padding="16" Margin="0,0,12,0">
             <StackPanel Orientation="Vertical">
               <TextBlock Text="第五章 - 物体的运动（全链路标杆）" Foreground="#1D4ED8" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
               <TextBlock Text="实验 1：小车运动双图联动槽（s-t / v-t 双向绑定）" Foreground="#0F172A" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
-              <TextBlock Text="靶向迷思：M_MOTION_GRAPH_CONFUSE（支持自由拖拽逆向画图、快捷芯片与双图联动高亮）" Foreground="#475569" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <TextBlock Text="靶向迷思：M_MOTION_GRAPH_CONFUSE（自由拖拽建图 + 快捷芯片 + 变式迁移弹窗）" Foreground="#475569" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
               <TextBlock Text="{Binding MapStatusCh5}" Foreground="#0D9488" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,10"/>
               <Button x:Name="BtnLaunchCh5" Content="进入第五章标杆实验" Padding="12,6"/>
             </StackPanel>
           </Border>
 
-          <!-- Architecture Card -->
+          <!-- Sprint 2 Status Card -->
           <Border Grid.Row="1" Grid.Column="2" Background="#0F172A" CornerRadius="10" Padding="16">
             <StackPanel Orientation="Vertical">
-              <TextBlock Text="防幻觉双核架构基线" Foreground="#38BDF8" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
-              <TextBlock Text="1. 确定性物理引擎（physics_core）实时输出 PhysicsSnapshot v2.0" Foreground="#E2E8F0" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
-              <TextBlock Text="2. 三类迷思触发器 + 双门禁消解（观察动作 + 口述/迁移验收）" Foreground="#E2E8F0" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
-              <TextBlock Text="3. AI 快捷芯片 + 画布联动高亮 + 反向纠错模式" Foreground="#E2E8F0" FontSize="12" TextWrapping="Wrap"/>
+              <TextBlock Text="Sprint 2 AI 导学闭环特性" Foreground="#38BDF8" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+              <TextBlock Text="1. L1 本地快轨 + L2 流式打字机 + 越狱防直给护栏" Foreground="#E2E8F0" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
+              <TextBlock Text="2. 同源变式迁移题验收弹窗（答错重挂 + 数学关联提示）" Foreground="#E2E8F0" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
+              <TextBlock Text="3. 「我的迷思本」按 RELAPSED -> ACTIVE -> RESOLVED 排序直达" Foreground="#E2E8F0" FontSize="12" TextWrapping="Wrap"/>
             </StackPanel>
           </Border>
         </Grid>
       </Grid>
 
-      <!-- VIEW 2: Standardized 3-Zone Inquiry Workbench (Left Lab Canvas + Right AI Socratic Tutor) -->
+      <!-- VIEW 2: Personal Physics Misconception Book (PanelMisconceptionBook) -->
+      <Grid x:Name="PanelMisconceptionBook" Margin="20" Visibility="Collapsed">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="10" Padding="18" Margin="0,0,0,12">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Orientation="Vertical">
+              <TextBlock Text="我的物理迷思本 - 个人学情档案与定向复盘" Foreground="#0F172A" FontSize="18" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock Text="按干预优先级排列：RELAPSED（复发高优）-> ACTIVE（待攻克）-> VERIFYING（待验收）-> RESOLVED（已消解）。点击任意卡片一键直达对应反证实验台。" Foreground="#475569" FontSize="12.5" TextWrapping="Wrap"/>
+            </StackPanel>
+            <Border Grid.Column="1" Background="#FFF7ED" BorderBrush="#FDBA74" BorderThickness="1" CornerRadius="8" Padding="12,8" VerticalAlignment="Center">
+              <TextBlock Text="{Binding BookCountsSummary}" Foreground="#9A3412" FontSize="12.5" FontWeight="Bold"/>
+            </Border>
+          </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+          <TextBlock Text="{Binding BookMathGapSummary}" Foreground="#1E40AF" FontSize="12.5" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        </Border>
+
+        <Grid Grid.Row="2">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+
+          <!-- Priority Slot 0 -->
+          <Border Grid.Column="0" Background="#FFFFFF" BorderBrush="#EA580C" BorderThickness="1.5" CornerRadius="10" Padding="16" Margin="0,0,12,0">
+            <StackPanel Orientation="Vertical">
+              <TextBlock Text="{Binding BookSlot0Header}" Foreground="#EA580C" FontSize="14" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock Text="{Binding BookSlot0Status}" Foreground="#0F172A" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8"/>
+              <TextBlock Text="{Binding BookSlot0MathCue}" Foreground="#475569" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12"/>
+              <Button x:Name="BtnBookJump0" Content="{Binding BookSlot0Action}" Padding="10,6"/>
+            </StackPanel>
+          </Border>
+
+          <!-- Priority Slot 1 -->
+          <Border Grid.Column="1" Background="#FFFFFF" BorderBrush="#1D4ED8" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,12,0">
+            <StackPanel Orientation="Vertical">
+              <TextBlock Text="{Binding BookSlot1Header}" Foreground="#1D4ED8" FontSize="14" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock Text="{Binding BookSlot1Status}" Foreground="#0F172A" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8"/>
+              <TextBlock Text="{Binding BookSlot1MathCue}" Foreground="#475569" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12"/>
+              <Button x:Name="BtnBookJump1" Content="{Binding BookSlot1Action}" Padding="10,6"/>
+            </StackPanel>
+          </Border>
+
+          <!-- Priority Slot 2 -->
+          <Border Grid.Column="2" Background="#FFFFFF" BorderBrush="#0D9488" BorderThickness="1" CornerRadius="10" Padding="16">
+            <StackPanel Orientation="Vertical">
+              <TextBlock Text="{Binding BookSlot2Header}" Foreground="#0D9488" FontSize="14" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock Text="{Binding BookSlot2Status}" Foreground="#0F172A" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8"/>
+              <TextBlock Text="{Binding BookSlot2MathCue}" Foreground="#475569" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12"/>
+              <Button x:Name="BtnBookJump2" Content="{Binding BookSlot2Action}" Padding="10,6"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Grid>
+
+      <!-- VIEW 3: Standardized 3-Zone Inquiry Workbench -->
       <Grid x:Name="PanelWorkbench" Margin="12" Visibility="Collapsed">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="*"/>
-          <ColumnDefinition Width="364"/>
+          <ColumnDefinition Width="380"/>
         </Grid.ColumnDefinitions>
 
         <!-- Left Workbench Column -->
@@ -154,10 +225,8 @@
             <RowDefinition Height="*"/>
           </Grid.RowDefinitions>
 
-          <!-- 4-Stage Inquiry Progress Bar -->
           <kit:InquiryStageStepperElement x:Name="StageStepper" Grid.Row="0" Margin="0,0,0,6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
 
-          <!-- Chapter-Specific Lab Toolbar -->
           <Border Grid.Row="1" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="8" Padding="10,4" Margin="0,0,0,8">
             <Grid VerticalAlignment="Center">
               <!-- Ch5 Toolbar -->
@@ -200,9 +269,8 @@
             </Grid>
           </Border>
 
-          <!-- Active Lab Canvas Area -->
           <Grid Grid.Row="2">
-            <!-- Ch5 Lab Stack: Motion Track + Bidirectional s-t & v-t Charts -->
+            <!-- Ch5 Lab Stack -->
             <Grid x:Name="LabViewCh5" Visibility="Visible">
               <Grid.RowDefinitions>
                 <RowDefinition Height="176"/>
@@ -214,7 +282,7 @@
               <kit:InteractiveChartElement x:Name="ChartVT" Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
             </Grid>
 
-            <!-- Ch3 Lab Stack: Optical Bench + Live Screen Preview -->
+            <!-- Ch3 Lab Stack -->
             <Grid x:Name="LabViewCh3" Visibility="Collapsed">
               <Grid.RowDefinitions>
                 <RowDefinition Height="*"/>
@@ -243,7 +311,7 @@
               </Grid>
             </Grid>
 
-            <!-- Ch1 Lab Stack: Tuning Fork Compression Wave + Dual-Channel Oscilloscope -->
+            <!-- Ch1 Lab Stack -->
             <Grid x:Name="LabViewCh1" Visibility="Collapsed">
               <Grid.RowDefinitions>
                 <RowDefinition Height="156"/>
@@ -261,7 +329,7 @@
           </Grid>
         </Grid>
 
-        <!-- Right Standardized AI Socratic Tutor Sidebar (InquiryLabShell Contract) -->
+        <!-- Right Standardized AI Socratic Tutor Sidebar (Sprint 2: Streaming + Input + Transfer Quiz) -->
         <Border Grid.Column="1" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="10" Padding="14">
           <StackPanel Orientation="Vertical">
             <Grid Margin="0,0,0,6">
@@ -269,47 +337,91 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
               </Grid.ColumnDefinitions>
-              <TextBlock Grid.Column="0" Text="AI 物理导学 - 迷思诊断引擎" Foreground="#0F172A" FontSize="15" FontWeight="Bold" VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="0" Text="AI 物理导学 - 双轨启发引擎" Foreground="#0F172A" FontSize="14.5" FontWeight="Bold" VerticalAlignment="Center"/>
               <Button x:Name="BtnReverseError" Grid.Column="1" Content="AI 扮错反驳" Padding="7,4"/>
             </Grid>
 
-            <Border Background="#F1F5F9" CornerRadius="6" Padding="9,6" Margin="0,0,0,10">
-              <TextBlock Text="{Binding MisconceptionBadge}" Foreground="#1D4ED8" FontSize="11.5" FontWeight="SemiBold" TextWrapping="Wrap"/>
-            </Border>
+            <Grid Margin="0,0,0,8">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <Border Grid.Column="0" Background="#F1F5F9" CornerRadius="6" Padding="8,5" Margin="0,0,6,0">
+                <TextBlock Text="{Binding MisconceptionBadge}" Foreground="#1D4ED8" FontSize="11" FontWeight="SemiBold" TextWrapping="Wrap"/>
+              </Border>
+              <Border Grid.Column="1" Background="#ECFDF5" BorderBrush="#A7F3D0" BorderThickness="1" CornerRadius="6" Padding="7,5">
+                <TextBlock Text="{Binding RouteBadgeText}" Foreground="#047857" FontSize="10.5" FontWeight="Bold"/>
+              </Border>
+            </Grid>
 
             <!-- Stage 1: Blind Prediction Lock-in -->
-            <TextBlock Text="1. 盲猜预测（锁存前概念，提交后不可篡改）" Foreground="#334155" FontSize="12.5" FontWeight="Bold" Margin="0,0,0,4"/>
-            <TextBlock Text="{Binding PredictionPromptText}" Foreground="#475569" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8"/>
-            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-              <Button x:Name="BtnPredOptionA" Content="{Binding PredOptionALabel}" Padding="8,5" Margin="0,0,6,0"/>
-              <Button x:Name="BtnPredOptionB" Content="{Binding PredOptionBLabel}" Padding="8,5"/>
+            <TextBlock Text="1. 盲猜预测（锁存前概念，提交后不可篡改）" Foreground="#334155" FontSize="12" FontWeight="Bold" Margin="0,0,0,3"/>
+            <TextBlock Text="{Binding PredictionPromptText}" Foreground="#475569" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,6"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+              <Button x:Name="BtnPredOptionA" Content="{Binding PredOptionALabel}" Padding="8,4" Margin="0,0,6,0"/>
+              <Button x:Name="BtnPredOptionB" Content="{Binding PredOptionBLabel}" Padding="8,4"/>
             </StackPanel>
 
-            <!-- Stage 2-4: Socratic Prompt + Quick Opinion Chips + Preset Counterexample Action -->
-            <TextBlock Text="2. 苏格拉底三阶追问与画布高亮联动" Foreground="#334155" FontSize="12.5" FontWeight="Bold" Margin="0,0,0,6"/>
-            <Border Background="#FFF7ED" BorderBrush="#FDBA74" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,8">
-              <TextBlock Text="{Binding TutorMessage}" Foreground="#9A3412" FontSize="12" TextWrapping="Wrap"/>
+            <!-- Stage 2-4: Streaming Socratic Prompt -->
+            <TextBlock Text="2. 苏格拉底追问与画布高亮联动" Foreground="#334155" FontSize="12" FontWeight="Bold" Margin="0,0,0,4"/>
+            <Border Background="#FFF7ED" BorderBrush="#FDBA74" BorderThickness="1" CornerRadius="8" Padding="9" Margin="0,0,0,6">
+              <TextBlock Text="{Binding TutorMessage}" Foreground="#9A3412" FontSize="11.5" TextWrapping="Wrap"/>
             </Border>
 
-            <!-- Quick Opinion Chips (Low-friction tap responses for junior high students) -->
-            <TextBlock Text="快捷观点芯片（点击直达追问分支）:" Foreground="#64748B" FontSize="11" FontWeight="Bold" Margin="0,0,0,4"/>
-            <StackPanel Orientation="Vertical" Margin="0,0,0,8">
-              <Button x:Name="BtnChip0" Content="{Binding QuickChip0Label}" Padding="8,4" Margin="0,0,0,4" HorizontalAlignment="Stretch"/>
-              <Button x:Name="BtnChip1" Content="{Binding QuickChip1Label}" Padding="8,4" Margin="0,0,0,4" HorizontalAlignment="Stretch"/>
-              <Button x:Name="BtnChip2" Content="{Binding QuickChip2Label}" Padding="8,4" HorizontalAlignment="Stretch"/>
+            <!-- Quick Opinion Chips -->
+            <TextBlock Text="快捷观点芯片:" Foreground="#64748B" FontSize="10.5" FontWeight="Bold" Margin="0,0,0,3"/>
+            <StackPanel Orientation="Vertical" Margin="0,0,0,6">
+              <Button x:Name="BtnChip0" Content="{Binding QuickChip0Label}" Padding="7,3" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+              <Button x:Name="BtnChip1" Content="{Binding QuickChip1Label}" Padding="7,3" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+              <Button x:Name="BtnChip2" Content="{Binding QuickChip2Label}" Padding="7,3" HorizontalAlignment="Stretch"/>
             </StackPanel>
 
-            <!-- SuggestedPresetAction 1-click counterexample button + Verification gate -->
-            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-              <Button x:Name="BtnPresetAction" Content="{Binding PresetActionLabel}" Padding="8,5" Margin="0,0,6,0"/>
-              <Button x:Name="BtnVerifyResolved" Content="完成双门禁验收" Padding="8,5"/>
+            <!-- Free-form Student Input + Voice Placeholder (L2 Escalation + Safety Guardrail) -->
+            <Grid Margin="0,0,0,6">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <TextBox x:Name="TxtStudentInput" Grid.Column="0" Text="{Binding StudentInputText}" Padding="6,4" Margin="0,0,4,0"/>
+              <Button x:Name="BtnSendInput" Grid.Column="1" Content="发送" Padding="8,4" Margin="0,0,4,0"/>
+              <Button x:Name="BtnVoiceStub" Grid.Column="2" Content="语音" Padding="7,4"/>
+            </Grid>
+
+            <!-- Preset Action + Transfer Quiz Verification Modal Trigger -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+              <Button x:Name="BtnPresetAction" Content="{Binding PresetActionLabel}" Padding="8,4" Margin="0,0,6,0"/>
+              <Button x:Name="BtnOpenTransferQuiz" Content="变式迁移验收" Padding="8,4"/>
             </StackPanel>
 
             <!-- Live PhysicsSnapshot v2.0 JSON -->
-            <TextBlock Text="PhysicsSnapshot v2.0 确定性快照" Foreground="#64748B" FontSize="11" FontWeight="Bold" Margin="0,0,0,4"/>
-            <Border Background="#0F172A" CornerRadius="6" Padding="8">
-              <TextBlock Text="{Binding SnapshotPreview}" Foreground="#E2E8F0" FontSize="10.5" TextWrapping="Wrap"/>
+            <TextBlock Text="PhysicsSnapshot v2.0 确定性快照" Foreground="#64748B" FontSize="10.5" FontWeight="Bold" Margin="0,0,0,3"/>
+            <Border Background="#0F172A" CornerRadius="6" Padding="7">
+              <TextBlock Text="{Binding SnapshotPreview}" Foreground="#E2E8F0" FontSize="10" TextWrapping="Wrap"/>
             </Border>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- OVERLAY: Transfer Quiz Verification Modal (PanelTransferModal) -->
+      <Grid x:Name="PanelTransferModal" Background="#880F172A" Visibility="Collapsed">
+        <Border Background="#FFFFFF" BorderBrush="#1D4ED8" BorderThickness="2" CornerRadius="12" Padding="22" Width="620" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <StackPanel Orientation="Vertical">
+            <TextBlock Text="{Binding TransferModalTitle}" Foreground="#1D4ED8" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
+            <TextBlock Text="{Binding TransferPromptText}" Foreground="#0F172A" FontSize="13.5" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+            <Button x:Name="BtnTransferOptA" Content="{Binding TransferOptALabel}" Padding="10,7" Margin="0,0,0,6" HorizontalAlignment="Stretch"/>
+            <Button x:Name="BtnTransferOptB" Content="{Binding TransferOptBLabel}" Padding="10,7" Margin="0,0,0,6" HorizontalAlignment="Stretch"/>
+            <Button x:Name="BtnTransferOptC" Content="{Binding TransferOptCLabel}" Padding="10,7" Margin="0,0,0,12" HorizontalAlignment="Stretch"/>
+
+            <Border Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,12">
+              <TextBlock Text="{Binding TransferFeedbackText}" Foreground="#334155" FontSize="12" TextWrapping="Wrap"/>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+              <Button x:Name="BtnCloseTransferModal" Content="返回实验台" Padding="12,6" Margin="0,0,8,0"/>
+              <Button x:Name="BtnGoMisconceptionBook" Content="查看我的迷思本" Padding="12,6"/>
+            </StackPanel>
           </StackPanel>
         </Border>
       </Grid>
