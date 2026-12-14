@@ -38,6 +38,8 @@ add_library(enjoyclass_physics_core STATIC
     src/physics_core/src/OpticsEngine.cpp
     src/physics_core/src/TutorOutputGuardrail.cpp
     src/physics_core/src/LocalRuleTutorProvider.cpp
+    src/physics_core/src/CloudLlmTutorProvider.cpp
+    src/physics_core/src/HybridTutorRouter.cpp
 )
 target_include_directories(enjoyclass_physics_core
     PUBLIC
@@ -105,4 +107,11 @@ if(ENJOYCLASS_ENABLE_TESTS)
     target_link_libraries(enjoyclass_acoustics_optics_tests PRIVATE enjoyclass_physics_core)
     enjoyclass_apply_no_rtti(enjoyclass_acoustics_optics_tests)
     add_test(NAME enjoyclass_acoustics_optics_tests COMMAND enjoyclass_acoustics_optics_tests)
+
+    add_executable(enjoyclass_hybrid_tutor_tests
+        tests/hybrid_tutor_tests.cpp
+    )
+    target_link_libraries(enjoyclass_hybrid_tutor_tests PRIVATE enjoyclass_physics_core)
+    enjoyclass_apply_no_rtti(enjoyclass_hybrid_tutor_tests)
+    add_test(NAME enjoyclass_hybrid_tutor_tests COMMAND enjoyclass_hybrid_tutor_tests)
 endif()
