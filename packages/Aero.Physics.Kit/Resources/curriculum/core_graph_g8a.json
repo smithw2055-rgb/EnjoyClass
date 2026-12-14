@@ -41,7 +41,7 @@
         {
           "id": "math_similar_triangle",
           "skill": "相似三角形比例关系",
-          "probeCue": "小孔成像中物距与像距构成相似三角形，像的大小随像距成正比变化。"
+          "probeCue": "小孔成像中物距与像距构成相似三角形，像的大小随像距与物距之比成正比变化。"
         }
       ]
     },
@@ -55,7 +55,7 @@
         {
           "id": "math_complementary_angle",
           "skill": "垂线与互余角计算",
-          "probeCue": "法线垂直于镜面，入射角与光线-镜面夹角互余(之和为 90 度)。"
+          "probeCue": "法线垂直于镜面，入射角与光线-镜面夹角互余(之和为 90 度)；镜面转过 Δθ 时法线同步转 Δθ。"
         }
       ]
     },
@@ -69,7 +69,21 @@
         {
           "id": "math_symmetry_visual_angle",
           "skill": "轴对称图形性质与视角大小比较",
-          "probeCue": "区分轴对称成像的几何高度(像高=物高)与人眼视角夹角(近大远小)。"
+          "probeCue": "区分轴对称成像的几何高度(像高=物高、像距=物距)与人眼视角夹角(近大远小)。"
+        }
+      ]
+    },
+    {
+      "id": "phy_opt_dispersion",
+      "name": "光的色散与物体的颜色",
+      "domain": "声与光",
+      "stdCodes": ["MOE2022:2.3.6"],
+      "misconceptionTags": [],
+      "mathLinks": [
+        {
+          "id": "math_rgb_set_filter",
+          "skill": "三原色集合叠加与单色滤波交集",
+          "probeCue": "不透明物体只反射与其颜色匹配的色光；用纯蓝光照射只反射红光的物体时，反射光交集为空(呈黑色)。"
         }
       ]
     },
@@ -171,6 +185,7 @@
     { "from": "phy_opt_rectilinear", "to": "phy_opt_reflection", "strength": "hard" },
     { "from": "phy_opt_reflection", "to": "phy_opt_plane_mirror", "strength": "hard" },
     { "from": "phy_opt_reflection", "to": "phy_opt_refraction", "strength": "hard" },
+    { "from": "phy_opt_refraction", "to": "phy_opt_dispersion", "strength": "soft" },
     { "from": "phy_opt_refraction", "to": "phy_lens_imaging", "strength": "hard" },
     { "from": "phy_phase_melting", "to": "phy_phase_boiling", "strength": "soft" },
     { "from": "phy_phase_vapor_condense", "to": "phy_phase_boiling", "strength": "hard" },

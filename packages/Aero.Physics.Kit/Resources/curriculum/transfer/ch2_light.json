@@ -1,0 +1,60 @@
+{
+  "chapterId": 2,
+  "items": [
+    {
+      "id": "tr_ch2_mirror_size_01",
+      "targetTag": "M_OPT_MIRROR_SIZE",
+      "prompt": "身高 1.65 m 的同学站在竖直平面镜前 1 m 处，当他向后退到距离镜面 3 m 处时，他在镜中的像的高度是多少？",
+      "options": [
+        { "key": "A", "text": "小于 1.65 m，因为离镜子越远像越小", "outcome": "retrigger_tag", "mathGapId": "math_symmetry_visual_angle" },
+        { "key": "B", "text": "仍然等于 1.65 m，只是人眼视角张角变小", "outcome": "pass" },
+        { "key": "C", "text": "等于 0.55 m，缩小为原来的三分之一", "outcome": "retrigger_tag", "mathGapId": "math_symmetry_visual_angle" }
+      ],
+      "explanation": "平面镜成像始终与物体等大（像高 = 物高 = 1.65 m）；人退远时觉得像“看起来变小”，是因为像进入人眼的视角夹角变小。"
+    },
+    {
+      "id": "tr_ch2_mirror_dist_02",
+      "targetTag": "M_OPT_MIRROR_SIZE",
+      "prompt": "一只小鸟距离平静湖面 4 m 水平飞过，湖水深 2 m，此时小鸟在湖中的倒影距离小鸟本身多远？",
+      "options": [
+        { "key": "A", "text": "4 m", "outcome": "retrigger_tag", "mathGapId": "math_symmetry_visual_angle" },
+        { "key": "B", "text": "6 m", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "8 m", "outcome": "pass" }
+      ],
+      "explanation": "平静湖面相当于平面镜，像与物关于湖面对称（与水深无关），像距水面也是 4 m，因此像与小鸟相距 4 m + 4 m = 8 m。"
+    },
+    {
+      "id": "tr_ch2_reflect_angle_01",
+      "targetTag": "M_OPT_REFLECT_ANGLE",
+      "prompt": "一束激光斜射向平面镜，入射光线与镜面的夹角为 35°。若保持入射光线方向不变，将平面镜顺时针旋转使入射光线与镜面夹角变为 25°，此时反射角是多少？",
+      "options": [
+        { "key": "A", "text": "25°", "outcome": "retrigger_tag", "mathGapId": "math_complementary_angle" },
+        { "key": "B", "text": "55°", "outcome": "retrigger_tag", "mathGapId": "math_complementary_angle" },
+        { "key": "C", "text": "65°", "outcome": "pass" }
+      ],
+      "explanation": "法线始终垂直于镜面。入射光线与新镜面夹角为 25°，则新入射角为 90° - 25° = 65°，由反射定律可知反射角等于入射角，也为 65°。"
+    },
+    {
+      "id": "tr_ch2_pinhole_01",
+      "targetTag": "M_OPT_SHADOW_IMAGE",
+      "prompt": "晴朗的夏日，树荫下地面上常常出现许多圆形的亮斑。把树叶间的缝隙换成更小的三角形孔，地面上亮斑的形状及成因是什么？",
+      "options": [
+        { "key": "A", "text": "三角形亮斑，是树叶缝隙的影子", "outcome": "retrigger_tag", "mathGapId": "math_similar_triangle" },
+        { "key": "B", "text": "圆形亮斑，是太阳通过小孔成的倒立实像", "outcome": "pass" },
+        { "key": "C", "text": "三角形亮斑，是太阳经过小孔成的虚像", "outcome": "retrigger_tag", "mathGapId": "math_similar_triangle" }
+      ],
+      "explanation": "只要孔径足够小，小孔成像的形状只与发光物体（太阳）的形状一致，与小孔本身是圆形还是三角形无关，属于光沿直线传播形成的倒立实像。"
+    },
+    {
+      "id": "tr_ch2_dispersion_color_01",
+      "targetTag": "CH02_COLOR_DISPERSION",
+      "prompt": "舞台上一位演员穿着白色上衣和红色长裙。当舞台追光灯只发出纯绿色光照射她时，台下观众看到她的上衣和长裙分别呈现什么颜色？",
+      "options": [
+        { "key": "A", "text": "上衣绿色，长裙黑色", "outcome": "pass" },
+        { "key": "B", "text": "上衣白色，长裙红色", "outcome": "retrigger_tag", "mathGapId": "math_rgb_set_filter" },
+        { "key": "C", "text": "上衣绿色，长裙黄色", "outcome": "retrigger_tag", "mathGapId": "math_rgb_set_filter" }
+      ],
+      "explanation": "白色上衣能反射所有色光，故反射绿光呈绿色；红色长裙只反射红光、吸收其他色光，绿光被全部吸收没有光反射进人眼，故呈黑色。"
+    }
+  ]
+}
