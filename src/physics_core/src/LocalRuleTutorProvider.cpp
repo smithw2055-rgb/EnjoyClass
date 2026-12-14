@@ -1,7 +1,7 @@
 #include "enjoyclass/LocalRuleTutorProvider.hpp"
 
 #include <cstdio>
-#include <string>
+#include <cstring>
 #include <variant>
 
 namespace enjoyclass {
@@ -19,13 +19,7 @@ bool Contains(std::string_view haystack, std::string_view needle) noexcept {
 }
 
 std::optional<MisconceptionTag> TagFromCode(std::string_view code) noexcept {
-    for (std::size_t idx = 0u; idx < MisconceptionEngine::kTagCount; ++idx) {
-        const auto tag = static_cast<MisconceptionTag>(idx);
-        if (MisconceptionEngine::TagCode(tag) == code) {
-            return tag;
-        }
-    }
-    return std::nullopt;
+    return MisconceptionEngine::TagFromCode(code);
 }
 
 std::optional<MisconceptionTag> DefaultTagForLab(std::string_view labId) noexcept {
@@ -35,8 +29,26 @@ std::optional<MisconceptionTag> DefaultTagForLab(std::string_view labId) noexcep
     if (labId == "ch01_echo_vacuum") {
         return MisconceptionTag::M_SOUND_STOP_VIBRATION;
     }
+    if (labId == "ch02_plane_mirror") {
+        return MisconceptionTag::M_OPT_MIRROR_SIZE;
+    }
+    if (labId == "ch02_reflection_protractor") {
+        return MisconceptionTag::M_OPT_REFLECT_ANGLE;
+    }
+    if (labId == "ch02_pinhole_shadow") {
+        return MisconceptionTag::M_OPT_SHADOW_IMAGE;
+    }
     if (labId == "ch03_convex_lens") {
         return MisconceptionTag::M_LENS_HALF_BLOCK;
+    }
+    if (labId == "ch04_crystal_melt") {
+        return MisconceptionTag::M_PHASE_TEMP_RISE;
+    }
+    if (labId == "ch04_double_cup") {
+        return MisconceptionTag::M_PHASE_BOIL_AT_100;
+    }
+    if (labId == "ch04_white_gas") {
+        return MisconceptionTag::M_PHASE_WHITE_GAS;
     }
     if (labId == "ch05_dual_graph") {
         return MisconceptionTag::M_MOTION_GRAPH_CONFUSE;
@@ -135,6 +147,21 @@ bool LocalRuleTutorProvider::EvaluateOralRubric(
             const bool confused = Contains(utterance, "越尖") && Contains(utterance, "越大");
             return mentionsPitch && mentionsLoudness && !confused;
         }
+        case MisconceptionTag::M_OPT_MIRROR_SIZE: {
+            const bool mentionsEqual = Contains(utterance, "等大") || Contains(utterance, "高度不变") || Contains(utterance, "没变小");
+            const bool mentionsAngle = Contains(utterance, "视角") || Contains(utterance, "夹角");
+            return mentionsEqual && mentionsAngle;
+        }
+        case MisconceptionTag::M_OPT_REFLECT_ANGLE: {
+            const bool mentionsNormal = Contains(utterance, "法线");
+            const bool mentionsCause = Contains(utterance, "反射角等于入射角") || Contains(utterance, "夹角") || Contains(utterance, "垂直");
+            return mentionsNormal && mentionsCause;
+        }
+        case MisconceptionTag::M_OPT_SHADOW_IMAGE: {
+            const bool mentionsShape = Contains(utterance, "形状无关") || Contains(utterance, "光源") || Contains(utterance, "烛焰");
+            const bool mentionsShadow = Contains(utterance, "暗区") || Contains(utterance, "倒立实像") || Contains(utterance, "直线传播");
+            return mentionsShape && mentionsShadow;
+        }
         case MisconceptionTag::M_LENS_HALF_BLOCK: {
             const bool mentionsComplete = Contains(utterance, "完整") || Contains(utterance, "不缺");
             const bool mentionsDim = Contains(utterance, "变暗") || Contains(utterance, "亮度") || Contains(utterance, "光线少") || Contains(utterance, "一半");
@@ -145,6 +172,21 @@ bool LocalRuleTutorProvider::EvaluateOralRubric(
             const bool mentionsDiverge = Contains(utterance, "发散") || Contains(utterance, "张开") || Contains(utterance, "不相交") || Contains(utterance, "反向延长");
             const bool mentionsVirtual = Contains(utterance, "虚像") || Contains(utterance, "光屏接不到") || Contains(utterance, "透过透镜");
             return mentionsDiverge && mentionsVirtual;
+        }
+        case MisconceptionTag::M_PHASE_TEMP_RISE: {
+            const bool mentionsConst = Contains(utterance, "温度不变") || Contains(utterance, "锁") || Contains(utterance, "水平平台");
+            const bool mentionsLattice = Contains(utterance, "晶格") || Contains(utterance, "势能") || Contains(utterance, "熔化");
+            return mentionsConst && mentionsLattice;
+        }
+        case MisconceptionTag::M_PHASE_BOIL_AT_100: {
+            const bool mentionsDeltaT = Contains(utterance, "温差") || Contains(utterance, "继续吸热") || Contains(utterance, "吸热");
+            const bool mentionsNoBoil = Contains(utterance, "不能沸腾") || Contains(utterance, "不会沸腾") || Contains(utterance, "降压");
+            return mentionsDeltaT && mentionsNoBoil;
+        }
+        case MisconceptionTag::M_PHASE_WHITE_GAS: {
+            const bool mentionsDroplet = Contains(utterance, "小水滴") || Contains(utterance, "液化");
+            const bool mentionsInvisible = Contains(utterance, "看不见") || Contains(utterance, "透明") || Contains(utterance, "不是水蒸气");
+            return mentionsDroplet && mentionsInvisible;
         }
         case MisconceptionTag::M_MOTION_GRAPH_CONFUSE: {
             const bool mentionsStop = Contains(utterance, "静止") || Contains(utterance, "不动");
@@ -208,10 +250,40 @@ TutorTurnOutput LocalRuleTutorProvider::RespondSync(const TutorTurnInput& input)
                 out.highlights.push_back(UiHighlightDirective{"channelB_blue_peaks", "pulse_blue", hiDuration});
                 out.quickChips = {"不对，尖细看蓝色波峰疏密", "高低只影响响度", "我来调振幅证明给你看"};
                 break;
+            case MisconceptionTag::M_OPT_MIRROR_SIZE:
+                out.replyText = "人向后退离平面镜越远，我在镜子里明明看见人变小了，所以像的实际高度一定缩小了！你能用标尺反驳我吗？";
+                out.highlights.push_back(UiHighlightDirective{"mirror_ruler_height", "pulse_blue", hiDuration});
+                out.quickChips = {"标尺测出像高一直没变", "只是人眼视角夹角变小了", "看双视角标尺证明"};
+                break;
+            case MisconceptionTag::M_OPT_REFLECT_ANGLE:
+                out.replyText = "激光和镜面夹角是 30°，那入射角和反射角不都是 30° 吗？你能指着法线反驳我吗？";
+                out.highlights.push_back(UiHighlightDirective{"normal_zero_axis", "pulse_orange", hiDuration});
+                out.quickChips = {"入射角要和法线量", "应该用90度减去30度", "看量角器0度基准线"};
+                break;
+            case MisconceptionTag::M_OPT_SHADOW_IMAGE:
+                out.replyText = "把小孔换成三角形，光穿过三角形的洞肯定在光屏上投出三角形的像！你能调小孔径反驳我吗？";
+                out.highlights.push_back(UiHighlightDirective{"pinhole_aperture_slider", "pulse_orange", hiDuration});
+                out.quickChips = {"孔够小时像只跟光源形状一致", "拉大孔径才糊成孔形光斑", "看光束交叉透视"};
+                break;
             case MisconceptionTag::M_LENS_HALF_BLOCK:
                 out.replyText = "黑纸挡掉了上半块凸透镜，蜡烛上半截的光全没了，光屏上的像肯定缺一半！你能用光路透视反驳我吗？";
                 out.highlights.push_back(UiHighlightDirective{"lens_lower_rays", "pulse_orange", hiDuration});
                 out.quickChips = {"下半镜片仍能汇聚完整光线", "像完整但亮度变暗了", "看光屏实景证明"};
+                break;
+            case MisconceptionTag::M_PHASE_TEMP_RISE:
+                out.replyText = "酒精灯一直给冰水混合物加热，吸了这么多热，温度计示数肯定得一路往上升呀！你能用双能量条反驳我吗？";
+                out.highlights.push_back(UiHighlightDirective{"lattice_potential_bar", "pulse_orange", hiDuration});
+                out.quickChips = {"晶体熔化温度锁在熔点不动", "热量用来拆散规则晶格了", "看晶格势能条变化"};
+                break;
+            case MisconceptionTag::M_PHASE_BOIL_AT_100:
+                out.replyText = "小试管里的水已经升到 100°C 达到沸点了，那它肯定会跟着外面的大烧杯一起沸腾！你能用温差反驳我吗？";
+                out.highlights.push_back(UiHighlightDirective{"heat_flux_arrows", "pulse_orange", hiDuration});
+                out.quickChips = {"内外温差为0无法继续吸热", "沸腾必须同时满足两条件", "用针筒抽气降压试试"};
+                break;
+            case MisconceptionTag::M_PHASE_WHITE_GAS:
+                out.replyText = "水壶嘴上方冒出的浓浓白气，就是水沸腾汽化产生的白色水蒸气嘛！你能用放大镜反驳我吗？";
+                out.highlights.push_back(UiHighlightDirective{"magnifier_zone_a", "pulse_blue", hiDuration});
+                out.quickChips = {"壶嘴紧贴处透明看不见", "白气是遇冷液化的小水滴", "放大镜对比A/B两区"};
                 break;
             case MisconceptionTag::M_MOTION_GRAPH_CONFUSE:
                 out.replyText = "我觉得只要图像画成一条水平直线，小车就一定在匀速前进！你能用 s-t 和 v-t 双图找出我的漏洞吗？";
@@ -273,6 +345,124 @@ TutorTurnOutput LocalRuleTutorProvider::RespondSync(const TutorTurnInput& input)
                     "{\"control_id\":\"set_timbre\",\"event_type\":\"toggle\",\"string_value\":\"violin\"}",
                 };
                 out.quickChips = {"波形轮廓形状（音色）变了", "频率和振幅都没变", "进入变式验收"};
+                out.nextSocraticTier = 3u;
+            }
+            break;
+        }
+
+        case MisconceptionTag::M_OPT_MIRROR_SIZE: {
+            const auto* ch2 = std::get_if<OpticsPhenomenaState>(&input.snapshot.domainState);
+            const double hImg = (ch2 != nullptr) ? ch2->imageHeightCm : 160.0;
+            const double uCm = (ch2 != nullptr) ? ch2->uCm : 240.0;
+            const double alpha = (ch2 != nullptr) ? ch2->visualAngleDeg : 18.9;
+
+            if (isStuck) {
+                out.replyText = "看闪烁的俯视标尺和侧视视角锥：物距 " + Fmt(uCm, 0) + " cm 时像高仍是 " +
+                                Fmt(hImg, 0) + " cm，真正变小的是像的实际身高，还是进入人眼的视角夹角（" + Fmt(alpha, 1) + "°）？";
+                out.highlights.push_back(UiHighlightDirective{"mirror_ruler_height", "pulse_blue", hiDuration});
+                out.highlights.push_back(UiHighlightDirective{"eye_visual_angle_cone", "pulse_orange", hiDuration});
+                out.quickChips = {"人眼视角夹角变小了", "像的实际身高变小了"};
+            } else if (target.tier == 1u) {
+                out.replyText = "把人物拉远到 " + Fmt(uCm, 0) + " cm 后，看上方青碧色标尺：镜中像的身高读数（" +
+                                Fmt(hImg, 0) + " cm）比原来变小了吗？";
+                out.highlights.push_back(UiHighlightDirective{"mirror_ruler_height", "pulse_blue", hiDuration});
+                out.presetAction = SuggestedPresetAction{
+                    true,
+                    "拉远到 240 cm 标尺实测",
+                    "{\"control_id\":\"mirror_u_cm\",\"event_type\":\"drag_end\",\"numeric_value\":240.0}",
+                };
+                out.quickChips = {"标尺读数没变", "看起来好像变小了", "查看侧视视角锥"};
+                out.nextSocraticTier = 2u;
+            } else if (target.tier == 2u) {
+                out.replyText = "标尺像高一直是 " + Fmt(hImg, 0) + " cm 没变，为什么人眼觉得它变小了？看闪烁的橙色视角夹角（" +
+                                Fmt(alpha, 1) + "°）怎么变了？";
+                out.highlights.push_back(UiHighlightDirective{"eye_visual_angle_cone", "pulse_orange", hiDuration});
+                out.quickChips = {"离远后视角张角变小了", "像距始终等于物距", "把光屏放像位置试试"};
+                out.nextSocraticTier = 3u;
+            } else {
+                out.replyText = "把白纸光屏放到镜后像的位置，光屏上能接到像吗？用一句话总结像高与视角的关系。";
+                out.highlights.push_back(UiHighlightDirective{"virtual_screen_card", "pulse_blue", hiDuration});
+                out.presetAction = SuggestedPresetAction{
+                    true,
+                    "放置光屏验证虚像",
+                    "{\"control_id\":\"virtual_screen_card\",\"event_type\":\"toggle\",\"string_value\":\"on\"}",
+                };
+                out.quickChips = {"像高始终等大，只是视角变小", "虚像无法呈现在光屏上", "进入变式验收"};
+                out.nextSocraticTier = 3u;
+            }
+            break;
+        }
+
+        case MisconceptionTag::M_OPT_REFLECT_ANGLE: {
+            const auto* ch2 = std::get_if<OpticsPhenomenaState>(&input.snapshot.domainState);
+            const double surfDeg = (ch2 != nullptr) ? ch2->surfaceAngleDeg : 30.0;
+            const double incDeg = (ch2 != nullptr) ? ch2->incidentAngleDeg : 60.0;
+            const double rotDeg = (ch2 != nullptr) ? ch2->mirrorRotationDeg : 0.0;
+
+            if (isStuck) {
+                out.replyText = "盯住量角器闪烁的 0° 法线：激光与镜面夹角 " + Fmt(surfDeg, 0) +
+                                "° 时，它与法线的夹角（入射角）是 " + Fmt(incDeg, 0) + "° 还是 " + Fmt(surfDeg, 0) + "°？";
+                out.highlights.push_back(UiHighlightDirective{"normal_zero_axis", "pulse_blue", hiDuration});
+                out.highlights.push_back(UiHighlightDirective{"incident_angle_arc", "pulse_orange", hiDuration});
+                out.quickChips = {"与法线夹角（互余角）", "与镜面夹角"};
+            } else if (target.tier == 1u) {
+                out.replyText = "盯住钴蓝色 0° 基准线（法线）：激光与镜面成 " + Fmt(surfDeg, 0) +
+                                "° 夹角时，量角器上入射光线与法线的夹角读数是多少度？";
+                out.highlights.push_back(UiHighlightDirective{"normal_zero_axis", "pulse_blue", hiDuration});
+                out.quickChips = {"入射角是与法线的夹角", "入射角与镜面角之和为90度", "转动平面镜试试"};
+                out.nextSocraticTier = 2u;
+            } else if (target.tier == 2u) {
+                out.replyText = "保持入射激光不动，把平面镜转过 10°（当前镜转 " + Fmt(rotDeg, 0) +
+                                "°）：垂直于镜面的法线跟着转了多少度？入射角和反射光线各偏转了多少？";
+                out.highlights.push_back(UiHighlightDirective{"mirror_rotate_knob", "pulse_orange", hiDuration});
+                out.presetAction = SuggestedPresetAction{
+                    true,
+                    "一键旋转平面镜 10°",
+                    "{\"control_id\":\"mirror_rotate_knob\",\"event_type\":\"drag_end\",\"numeric_value\":10.0}",
+                };
+                out.quickChips = {"法线转10度，反射光转20度", "入射角增大了10度", "我来试试折纸光屏"};
+                out.nextSocraticTier = 3u;
+            } else {
+                out.replyText = "实验中是先有入射角才有反射角，所以该怎么准确表述两角相等的因果关系？";
+                out.highlights.push_back(UiHighlightDirective{"reflected_angle_arc", "pulse_orange", hiDuration});
+                out.quickChips = {"反射角等于入射角", "法线垂直镜面是0度基准", "进入变式验收"};
+                out.nextSocraticTier = 3u;
+            }
+            break;
+        }
+
+        case MisconceptionTag::M_OPT_SHADOW_IMAGE: {
+            const auto* ch2 = std::get_if<OpticsPhenomenaState>(&input.snapshot.domainState);
+            const double apMm = (ch2 != nullptr) ? ch2->apertureMm : 2.0;
+
+            if (isStuck) {
+                out.replyText = "当前孔径 " + Fmt(apMm, 0) + " mm：把小孔在圆形、三角形、方形之间切换时，孔够小的时候像的形状跟小孔一致还是跟烛焰一致？";
+                out.highlights.push_back(UiHighlightDirective{"aperture_shape_selector", "pulse_blue", hiDuration});
+                out.quickChips = {"跟烛焰（光源）形状一致", "跟小孔形状一致"};
+            } else if (target.tier == 1u) {
+                out.replyText = "孔径为 " + Fmt(apMm, 0) + " mm 时，把小孔从圆形切成三角形，光屏上的倒立烛焰像变成三角形了吗？";
+                out.highlights.push_back(UiHighlightDirective{"aperture_shape_selector", "pulse_blue", hiDuration});
+                out.presetAction = SuggestedPresetAction{
+                    true,
+                    "切为三角形小孔观察",
+                    "{\"control_id\":\"aperture_shape_selector\",\"event_type\":\"toggle\",\"string_value\":\"triangle\"}",
+                };
+                out.quickChips = {"没有，仍是倒立烛焰像", "好像变模糊了", "把孔径拉大到40mm试试"};
+                out.nextSocraticTier = 2u;
+            } else if (target.tier == 2u) {
+                out.replyText = "把孔径从 2 mm 拉大到 40 mm，再点开「影子对比」：哪一个是光线被挡住没照到的暗区，哪一个是光线穿过汇聚的亮像？";
+                out.highlights.push_back(UiHighlightDirective{"pinhole_aperture_slider", "pulse_orange", hiDuration});
+                out.presetAction = SuggestedPresetAction{
+                    true,
+                    "一键拉大孔径至 40 mm",
+                    "{\"control_id\":\"pinhole_aperture_slider\",\"event_type\":\"drag_end\",\"numeric_value\":40.0}",
+                };
+                out.quickChips = {"影子是暗区，小孔成亮像", "孔太大无数像叠加糊成孔形", "进入变式验收"};
+                out.nextSocraticTier = 3u;
+            } else {
+                out.replyText = "保持蜡烛和光屏不动，把小孔板移近蜡烛（物距变小、像距变大），由相似三角形比例判断倒立像会变大还是变小？";
+                out.highlights.push_back(UiHighlightDirective{"ray_cone_overlay", "pulse_blue", hiDuration});
+                out.quickChips = {"像会变大（像距/物距变大）", "与小孔形状无关", "进入变式验收"};
                 out.nextSocraticTier = 3u;
             }
             break;
@@ -352,6 +542,124 @@ TutorTurnOutput LocalRuleTutorProvider::RespondSync(const TutorTurnInput& input)
                     "{\"control_id\":\"eye_view\",\"event_type\":\"toggle\",\"string_value\":\"on\"}",
                 };
                 out.quickChips = {"在同侧看到正立放大虚像", "发散光反向延长相交成虚像", "进入变式验收"};
+                out.nextSocraticTier = 3u;
+            }
+            break;
+        }
+
+        case MisconceptionTag::M_PHASE_TEMP_RISE: {
+            const auto* th = std::get_if<ThermalState>(&input.snapshot.domainState);
+            const double tempC = (th != nullptr) ? th->tempC : 0.0;
+            const double latticePct = (th != nullptr) ? (th->latticePotentialRatio * 100.0) : 50.0;
+
+            if (isStuck) {
+                out.replyText = "盯住闪烁的蓝色动能条与橙色晶格条：现在温度锁在 " + Fmt(tempC, 1) +
+                                "°C（晶格拆解 " + Fmt(latticePct, 0) + "%），吸收的热量是用来升温还是拆散晶格？";
+                out.highlights.push_back(UiHighlightDirective{"kinetic_energy_bar", "pulse_blue", hiDuration});
+                out.highlights.push_back(UiHighlightDirective{"lattice_potential_bar", "pulse_orange", hiDuration});
+                out.quickChips = {"用来拆散规则晶格结构", "用来不断升高温度"};
+            } else if (target.tier == 1u) {
+                out.replyText = "进入 BC 熔化平台后，酒精灯还在持续供热，但温度计示数停在 " + Fmt(tempC, 1) +
+                                "°C——蓝色分子动能条有上升吗？";
+                out.highlights.push_back(UiHighlightDirective{"tt_plateau_band", "pulse_orange", hiDuration});
+                out.presetAction = SuggestedPresetAction{
+                    true,
+                    "推进至 BC 熔化平台观察",
+                    "{\"control_id\":\"advance_time_s\",\"event_type\":\"drag_end\",\"numeric_value\":60.0}",
+                };
+                out.quickChips = {"温度和动能条都没上升", "热量跑去拆散晶格了", "熄灭酒精灯试试"};
+                out.nextSocraticTier = 2u;
+            } else if (target.tier == 2u) {
+                out.replyText = "看微观镜下方的橙色晶格势能条（已拆解 " + Fmt(latticePct, 0) +
+                                "%）：晶体吸热却不升温，这些能量究竟转化成了什么？";
+                out.highlights.push_back(UiHighlightDirective{"lattice_potential_bar", "pulse_orange", hiDuration});
+                out.quickChips = {"用于破坏规则晶格转化为势能", "熄火后熔化立刻停止", "切到石蜡对比曲线"};
+                out.nextSocraticTier = 3u;
+            } else {
+                out.replyText = "把物质切换到非晶体「石蜡」重新加热，对比 T-t 曲线：为什么石蜡没有出现水平平台？";
+                out.highlights.push_back(UiHighlightDirective{"substance_selector", "pulse_blue", hiDuration});
+                out.presetAction = SuggestedPresetAction{
+                    true,
+                    "一键切换石蜡对比曲线",
+                    "{\"control_id\":\"set_substance\",\"event_type\":\"toggle\",\"string_value\":\"paraffin\"}",
+                };
+                out.quickChips = {"晶体有固定熔点平台，非晶体没有", "温度不变但仍持续吸热", "进入变式验收"};
+                out.nextSocraticTier = 3u;
+            }
+            break;
+        }
+
+        case MisconceptionTag::M_PHASE_BOIL_AT_100: {
+            const auto* th = std::get_if<ThermalState>(&input.snapshot.domainState);
+            const double innerC = (th != nullptr) ? th->innerTempC : 100.0;
+            const double deltaT = (th != nullptr) ? th->deltaTC : 0.0;
+            const double pKpa = (th != nullptr) ? th->pressureKpa : 101.3;
+
+            if (isStuck) {
+                out.replyText = "看闪烁的热流箭头：小试管水温 " + Fmt(innerC, 1) + "°C，与外杯温差 ΔT = " +
+                                Fmt(deltaT, 1) + "°C，没有温差还能继续吸热沸腾吗？";
+                out.highlights.push_back(UiHighlightDirective{"heat_flux_arrows", "pulse_orange", hiDuration});
+                out.quickChips = {"不能继续吸热，不会沸腾", "到了100度就会沸腾"};
+            } else if (target.tier == 1u) {
+                out.replyText = "小试管里水温已经到了 " + Fmt(innerC, 1) + "°C，但看管壁两侧闪烁的热流箭头（温差 ΔT = " +
+                                Fmt(deltaT, 1) + "°C），还有热量传进小试管吗？";
+                out.highlights.push_back(UiHighlightDirective{"heat_flux_arrows", "pulse_orange", hiDuration});
+                out.presetAction = SuggestedPresetAction{
+                    true,
+                    "透视 ΔT=0 热流归零",
+                    "{\"control_id\":\"inspect_heat_flux\",\"event_type\":\"toggle\",\"string_value\":\"on\"}",
+                };
+                out.quickChips = {"温差为0，热流归零", "无法继续吸热所以不沸腾", "用针筒抽气降压试试"};
+                out.nextSocraticTier = 2u;
+            } else if (target.tier == 2u) {
+                out.replyText = "当前管内气压 " + Fmt(pKpa, 1) + " kPa。如果用针筒向外抽气把气压降到 58 kPa，小试管里的沸点和温差会发生什么变化？";
+                out.highlights.push_back(UiHighlightDirective{"pressure_syringe_slider", "pulse_blue", hiDuration});
+                out.presetAction = SuggestedPresetAction{
+                    true,
+                    "一键抽气降至 58 kPa 复沸",
+                    "{\"control_id\":\"set_pressure_kpa\",\"event_type\":\"drag_end\",\"numeric_value\":58.0}",
+                };
+                out.quickChips = {"降压降低沸点恢复温差", "沸腾需达沸点且继续吸热", "进入变式验收"};
+                out.nextSocraticTier = 3u;
+            } else {
+                out.replyText = "用一句话总结液体沸腾必须同时满足哪两个条件，为什么同温套杯里小试管不能沸腾？";
+                out.highlights.push_back(UiHighlightDirective{"inner_thermometer", "pulse_orange", hiDuration});
+                out.quickChips = {"达沸点且继续吸热，温差为0不能沸腾", "降压可降低沸点恢复吸热", "进入变式验收"};
+                out.nextSocraticTier = 3u;
+            }
+            break;
+        }
+
+        case MisconceptionTag::M_PHASE_WHITE_GAS: {
+            if (isStuck) {
+                out.replyText = "对比放大镜 A 区（壶嘴透明空隙）和 B 区（3 cm 上方白雾）：肉眼可见的“白气”究竟是水蒸气还是液化小水滴？";
+                out.highlights.push_back(UiHighlightDirective{"magnifier_zone_a", "pulse_blue", hiDuration});
+                out.highlights.push_back(UiHighlightDirective{"magnifier_zone_b", "pulse_orange", hiDuration});
+                out.quickChips = {"遇冷液化形成的小水滴", "汽化产生的白色水蒸气"};
+            } else if (target.tier == 1u) {
+                out.replyText = "盯住紧贴壶嘴的 A 区空白段：如果水蒸气真是白色的，为什么壶嘴口温度最高的那一段反而完全透明看不见？";
+                out.highlights.push_back(UiHighlightDirective{"magnifier_zone_a", "pulse_blue", hiDuration});
+                out.quickChips = {"水蒸气无色透明看不见", "切到B区看小水滴", "我再放大看看"};
+                out.nextSocraticTier = 2u;
+            } else if (target.tier == 2u) {
+                out.replyText = "把放大镜移到上方 B 区白雾处：高温水蒸气碰到冷空气后聚成了什么状态？这是汽化还是液化？";
+                out.highlights.push_back(UiHighlightDirective{"magnifier_zone_b", "pulse_orange", hiDuration});
+                out.presetAction = SuggestedPresetAction{
+                    true,
+                    "移动放大镜透视 B 区小水滴",
+                    "{\"control_id\":\"magnifier_zone\",\"event_type\":\"toggle\",\"string_value\":\"zone_b_cloud\"}",
+                };
+                out.quickChips = {"遇冷放热液化成小水滴", "热白气向上飘", "切到冰棍场景对比"};
+                out.nextSocraticTier = 3u;
+            } else {
+                out.replyText = "切换到「冰棍周围」场景：为什么冰棍冒的白气往下沉？这些水蒸气原本来自冰棍内部还是周围空气？";
+                out.highlights.push_back(UiHighlightDirective{"scene_selector", "pulse_blue", hiDuration});
+                out.presetAction = SuggestedPresetAction{
+                    true,
+                    "一键切换冰棍场景对比",
+                    "{\"control_id\":\"set_white_gas_scene\",\"event_type\":\"toggle\",\"string_value\":\"popsicle\"}",
+                };
+                out.quickChips = {"来自周围热空气遇冷液化", "水蒸气看不见，白气是小水滴", "进入变式验收"};
                 out.nextSocraticTier = 3u;
             }
             break;
