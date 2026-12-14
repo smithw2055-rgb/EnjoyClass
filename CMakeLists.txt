@@ -50,8 +50,15 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND TARGET AeroGUI::Foundation)
     target_compile_definitions(enjoyclass_physics_core PUBLIC ENJOYCLASS_WITH_AEROGUI2=1)
 endif()
 
-# Interactive AeroGUI2 Apps (Ch5 Motion, Ch3 Optics, Ch1 Sound)
+# Interactive AeroGUI2 Apps: Unified Studio Shell + Standalone Chapter Samples
 if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
+    aero_add_sample_app(enjoyclass_studio
+        SAMPLE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/apps/EnjoyClass_Studio"
+        TITLE "EnjoyClass - 初中物理 AI 探究学习系统 (八年级上册)"
+        WIDTH 1360
+        HEIGHT 800
+        PACKAGE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Physics.Kit"
+    )
     aero_add_sample_app(enjoyclass_ch5_dual_graph
         SAMPLE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/apps/Ch5_Motion_DualGraph"
         TITLE "EnjoyClass - 八上第五章：小车运动双图联动槽"
