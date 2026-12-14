@@ -109,6 +109,11 @@
       "misconceptionTags": ["M_LENS_HALF_BLOCK", "M_LENS_VIRTUAL_UNSEEN"],
       "mathLinks": [
         {
+          "id": "math_ray_bundle",
+          "skill": "光束发散汇聚与光通量比例",
+          "probeCue": "物体上每一点发出的无数条光线构成光束，遮挡上半镜片仅减少到达像点的光线占比(亮度减半)，交点完整不变。"
+        },
+        {
           "id": "math_interval_reverse_ray",
           "skill": "区间不等式与反向延长线交点",
           "probeCue": "关注 u < f 区间条件及两条发散射线的反向延长线交点。"
