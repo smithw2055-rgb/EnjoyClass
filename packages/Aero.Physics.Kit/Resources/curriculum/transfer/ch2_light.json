@@ -47,7 +47,7 @@
     },
     {
       "id": "tr_ch2_dispersion_color_01",
-      "targetTag": "M_OPT_SHADOW_IMAGE",
+      "targetTag": "CH02_COLOR_DISPERSION",
       "prompt": "舞台上一位演员穿着白色上衣和红色长裙。当舞台追光灯只发出纯绿色光照射她时，台下观众看到她的上衣和长裙分别呈现什么颜色？",
       "options": [
         { "key": "A", "text": "上衣绿色，长裙黑色", "outcome": "pass" },
