@@ -159,4 +159,51 @@ std::string KinematicsEngine::BuildDualGraphSnapshotJson(
         .BuildJson();
 }
 
+KinematicsState KinematicsEngine::BuildKinematicsState(
+    double tSec,
+    bool cursorLocked,
+    std::string_view segmentLabel) const {
+    const KinematicsSample sample = EvaluateAt(tSec);
+    KinematicsState state;
+    state.mode = std::string(ModeName(mode_));
+    state.tSec = sample.tSec;
+    state.sM = sample.positionM;
+    state.vMs = sample.velocityMs;
+    state.accelMs2 = sample.accelMs2;
+    state.stSlope = sample.velocityMs;
+    state.stHorizontal = (mode_ == MotionMode::Stationary);
+    state.vtHorizontal = (mode_ == MotionMode::Stationary || mode_ == MotionMode::UniformLinear);
+    state.segmentLabel = std::string(segmentLabel);
+    state.cursorLocked = cursorLocked;
+    return state;
+}
+
+PhysicsSnapshot KinematicsEngine::BuildDualGraphSnapshot(
+    double tSec,
+    InquiryStage stage,
+    const MisconceptionEngine* misconceptions,
+    std::string_view sessionId,
+    std::uint64_t tickMs) const {
+    PhysicsSnapshot snapshot;
+    snapshot.sessionId = std::string(sessionId);
+    UpdateDualGraphSnapshot(snapshot, tSec, stage, misconceptions, tickMs);
+    return snapshot;
+}
+
+void KinematicsEngine::UpdateDualGraphSnapshot(
+    PhysicsSnapshot& snapshot,
+    double tSec,
+    InquiryStage stage,
+    const MisconceptionEngine* misconceptions,
+    std::uint64_t tickMs) const {
+    snapshot.chapterId = "g8a_ch05";
+    snapshot.labId = "ch05_dual_graph";
+    snapshot.tickMs = tickMs;
+    snapshot.stage = stage;
+    snapshot.domainState = BuildKinematicsState(tSec);
+    if (misconceptions != nullptr) {
+        misconceptions->PopulateSnapshot(snapshot);
+    }
+}
+
 } // namespace enjoyclass
