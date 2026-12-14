@@ -3,6 +3,7 @@
 #include <cctype>
 #include <cstdio>
 #include <cstdlib>
+#include <memory>
 
 namespace enjoyclass {
 
@@ -408,20 +409,36 @@ void CloudLlmTutorProvider::RespondStream(
     req.requestBodyJson = BuildRequestPayloadJson(input);
     req.timeoutMs = config_.timeoutMs;
 
-    std::string accumulated;
+    // Heap-allocate per-stream state so true async transports (WinHTTP / Emscripten fetch)
+    // can safely fire callbacks after RespondStream() returns without dangling references.
+    struct PendingCloudStream {
+        TutorTurnInput inputCopy;
+        ActiveContext ctx;
+        std::string accumulated;
+        std::function<void(std::string_view tokenChunk)> onToken;
+        std::function<void(const TutorTurnOutput& finalOutput)> onComplete;
+    };
+    auto pending = std::make_shared<PendingCloudStream>();
+    pending->inputCopy = input;
+    pending->ctx = ctx;
+    pending->onToken = std::move(onToken);
+    pending->onComplete = std::move(onComplete);
+
     activeHttpHandle_ = httpClient_.SendAsync(
         req,
         HttpStreamCallbacks{
-            [&](std::string_view chunk) {
-                accumulated.append(chunk.data(), chunk.size());
-                if (onToken) {
-                    onToken(chunk);
+            [pending](std::string_view chunk) {
+                pending->accumulated.append(chunk.data(), chunk.size());
+                if (pending->onToken) {
+                    pending->onToken(chunk);
                 }
             },
-            [&](HttpStreamError error, int httpStatus, std::string_view fullBody) {
+            [this, pending](HttpStreamError error, int httpStatus, std::string_view fullBody) {
                 activeHttpHandle_ = 0u;
                 TutorTurnOutput parsed;
-                const std::string_view payload = fullBody.empty() ? std::string_view(accumulated) : fullBody;
+                const std::string_view payload = fullBody.empty()
+                    ? std::string_view(pending->accumulated)
+                    : fullBody;
 
                 if (error != HttpStreamError::None || (httpStatus != 0 && (httpStatus < 200 || httpStatus >= 300))) {
                     lastTurnFailed_ = true;
@@ -432,8 +449,8 @@ void CloudLlmTutorProvider::RespondStream(
                         (error == HttpStreamError::Timeout) ? "llm_timeout" :
                         (error == HttpStreamError::NetworkOffline) ? "network_offline" :
                         (error == HttpStreamError::Cancelled) ? "cancelled" : "http_error";
-                    if (onComplete) {
-                        onComplete(parsed);
+                    if (pending->onComplete) {
+                        pending->onComplete(parsed);
                     }
                     return;
                 }
@@ -444,17 +461,22 @@ void CloudLlmTutorProvider::RespondStream(
                     parsed.routeUsed = TutorRoute::CloudLlmStream;
                     parsed.guardrailTriggered = true;
                     parsed.guardrailReason = "malformed_json";
-                    if (onComplete) {
-                        onComplete(parsed);
+                    if (pending->onComplete) {
+                        pending->onComplete(parsed);
                     }
                     return;
                 }
 
-                guardrail_.Sanitize(input.snapshot, ctx.tag, ctx.tier, &engine_, parsed);
-                AppendHistory(input.studentUtterance, parsed.replyText);
+                guardrail_.Sanitize(
+                    pending->inputCopy.snapshot,
+                    pending->ctx.tag,
+                    pending->ctx.tier,
+                    &engine_,
+                    parsed);
+                AppendHistory(pending->inputCopy.studentUtterance, parsed.replyText);
                 state_ = AiTutorState::Idle;
-                if (onComplete) {
-                    onComplete(parsed);
+                if (pending->onComplete) {
+                    pending->onComplete(parsed);
                 }
             },
         });
@@ -473,17 +495,18 @@ void CloudLlmTutorProvider::RequestGuidance(const AiTutorRequest& request, AiTut
         0u,
     });
 
+    const std::uint64_t reqId = request.requestId;
     RespondStream(
         input,
-        [&](std::string_view chunk) {
-            if (callbacks.onToken) {
-                callbacks.onToken(request.requestId, chunk);
+        [reqId, cbToken = callbacks.onToken](std::string_view chunk) {
+            if (cbToken) {
+                cbToken(reqId, chunk);
             }
         },
-        [&](const TutorTurnOutput& out) {
-            if (callbacks.onComplete) {
+        [this, reqId, cbComplete = callbacks.onComplete](const TutorTurnOutput& out) {
+            if (cbComplete) {
                 const AiTutorState finalState = lastTurnFailed_ ? AiTutorState::Error : AiTutorState::Idle;
-                callbacks.onComplete(request.requestId, finalState, out.replyText);
+                cbComplete(reqId, finalState, out.replyText);
             }
         });
 }

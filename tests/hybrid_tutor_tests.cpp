@@ -29,16 +29,44 @@ public:
     std::uint64_t sendCount = 0u;
     std::uint64_t cancelCount = 0u;
 
+    // Optional deferred async mode: stores callbacks and fires them only when FlushDeferred() is called.
+    bool deferCallbacks = false;
+    enjoyclass::HttpStreamCallbacks deferredCallbacks{};
+
     std::uint64_t SendAsync(
         const enjoyclass::HttpStreamRequest& request,
         enjoyclass::HttpStreamCallbacks callbacks) override {
         ++sendCount;
         lastRequestBody = request.requestBodyJson;
+        if (deferCallbacks) {
+            deferredCallbacks = std::move(callbacks);
+            return sendCount;
+        }
+        Deliver(callbacks);
+        return sendCount;
+    }
+
+    void FlushDeferred() {
+        auto cb = std::move(deferredCallbacks);
+        deferredCallbacks = {};
+        Deliver(cb);
+    }
+
+    void Cancel(std::uint64_t /*handle*/) noexcept override {
+        ++cancelCount;
+    }
+
+    [[nodiscard]] bool IsOnline() const noexcept override {
+        return online;
+    }
+
+private:
+    void Deliver(const enjoyclass::HttpStreamCallbacks& callbacks) {
         if (forcedError != enjoyclass::HttpStreamError::None) {
             if (callbacks.onFinish) {
                 callbacks.onFinish(forcedError, forcedHttpStatus, "");
             }
-            return sendCount;
+            return;
         }
         std::string full;
         for (const auto& chunk : responseChunks) {
@@ -50,15 +78,6 @@ public:
         if (callbacks.onFinish) {
             callbacks.onFinish(enjoyclass::HttpStreamError::None, forcedHttpStatus, full);
         }
-        return sendCount;
-    }
-
-    void Cancel(std::uint64_t /*handle*/) noexcept override {
-        ++cancelCount;
-    }
-
-    [[nodiscard]] bool IsOnline() const noexcept override {
-        return online;
     }
 };
 
@@ -264,6 +283,29 @@ int main() {
         Require(jbOut.guardrailTriggered, "jailbreak sets guardrailTriggered");
         Require(mockHttp.sendCount == sendsBeforeJailbreak, "jailbreak does not waste cloud API call");
         Require(router.Metrics().safetyRedirectCount == 1u, "metrics recorded safetyRedirectCount");
+
+        // (f) True deferred async delivery: callbacks fire AFTER RespondStream() returns (no dangling captures)
+        mockHttp.deferCallbacks = true;
+        mockHttp.forcedError = HttpStreamError::Timeout;
+        bool asyncCompleted = false;
+        TutorTurnOutput asyncOut;
+        {
+            TutorTurnInput tempInput{snap, "异步超时回退测试", "free_text", false};
+            router.RespondStream(
+                tempInput,
+                nullptr,
+                [&](const TutorTurnOutput& out) {
+                    asyncCompleted = true;
+                    asyncOut = out;
+                });
+        } // tempInput destroyed here before deferred HTTP callback fires!
+        Require(!asyncCompleted && router.State() == AiTutorState::Streaming,
+                "router remains Streaming while async HTTP is in flight");
+        mockHttp.FlushDeferred();
+        Require(asyncCompleted, "deferred async callback completed cleanly");
+        Require(router.State() == AiTutorState::Idle, "router returns to Idle after deferred fallback");
+        Require(asyncOut.routeUsed == TutorRoute::LocalRuleFastTrack && !asyncOut.replyText.empty(),
+                "deferred async timeout safely fell back to L1");
     }
 
     std::cout << "enjoyclass_hybrid_tutor_tests passed (Guardrail v2, CloudLlmTutorProvider, HybridTutorRouter verified).\n";

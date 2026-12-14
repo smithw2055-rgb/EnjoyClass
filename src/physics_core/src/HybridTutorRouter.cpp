@@ -1,5 +1,7 @@
 #include "enjoyclass/HybridTutorRouter.hpp"
 
+#include <memory>
+
 namespace enjoyclass {
 
 namespace {
@@ -97,52 +99,62 @@ void HybridTutorRouter::RespondStream(
         localProvider_.RespondStream(
             input,
             onToken,
-            [&](const TutorTurnOutput& out) {
+            [this, cbComplete = std::move(onComplete)](const TutorTurnOutput& out) {
                 state_ = AiTutorState::Idle;
-                if (onComplete) {
-                    onComplete(out);
+                if (cbComplete) {
+                    cbComplete(out);
                 }
             });
         return;
     }
 
-    // L2 Cloud LLM track with automatic seamless fallback to L1 on timeout/error/malformed JSON.
+    // L2 Cloud LLM track with heap-allocated state for safe deferred async fallback to L1.
+    struct PendingHybridStream {
+        TutorTurnInput inputCopy;
+        std::function<void(std::string_view tokenChunk)> onToken;
+        std::function<void(const TutorTurnOutput& finalOutput)> onComplete;
+        bool l2EmittedTokens = false;
+    };
+    auto pending = std::make_shared<PendingHybridStream>();
+    pending->inputCopy = input;
+    pending->onToken = std::move(onToken);
+    pending->onComplete = std::move(onComplete);
+
     state_ = AiTutorState::Streaming;
-    bool l2EmittedTokens = false;
     cloudProvider_->RespondStream(
-        input,
-        [&](std::string_view chunk) {
-            l2EmittedTokens = true;
-            if (onToken) {
-                onToken(chunk);
+        pending->inputCopy,
+        [pending](std::string_view chunk) {
+            pending->l2EmittedTokens = true;
+            if (pending->onToken) {
+                pending->onToken(chunk);
             }
         },
-        [&](const TutorTurnOutput& cloudOut) {
+        [this, pending](const TutorTurnOutput& cloudOut) {
             const bool cloudFailed = cloudProvider_->LastTurnFailed() || cloudOut.replyText.empty();
             if (!cloudFailed) {
                 ++metrics_.l2SuccessCount;
                 state_ = AiTutorState::Idle;
-                if (onComplete) {
-                    onComplete(cloudOut);
+                if (pending->onComplete) {
+                    pending->onComplete(cloudOut);
                 }
                 return;
             }
 
             // Seamless fallback to L1 deterministic local rule provider.
             ++metrics_.l2FallbackToL1Count;
-            TutorTurnOutput fallbackOut = localProvider_.RespondSync(input);
+            TutorTurnOutput fallbackOut = localProvider_.RespondSync(pending->inputCopy);
             fallbackOut.routeUsed = TutorRoute::LocalRuleFastTrack;
             fallbackOut.guardrailTriggered = true;
             if (fallbackOut.guardrailReason.empty()) {
                 fallbackOut.guardrailReason =
                     cloudOut.guardrailReason.empty() ? "l2_fallback_to_l1" : ("fallback:" + cloudOut.guardrailReason);
             }
-            if (!l2EmittedTokens && onToken) {
-                onToken(fallbackOut.replyText);
+            if (!pending->l2EmittedTokens && pending->onToken) {
+                pending->onToken(fallbackOut.replyText);
             }
             state_ = AiTutorState::Idle;
-            if (onComplete) {
-                onComplete(fallbackOut);
+            if (pending->onComplete) {
+                pending->onComplete(fallbackOut);
             }
         });
 }
@@ -160,19 +172,20 @@ void HybridTutorRouter::RequestGuidance(const AiTutorRequest& request, AiTutorCa
         0u,
     });
 
+    const std::uint64_t reqId = request.requestId;
     RespondStream(
         input,
-        [&](std::string_view chunk) {
-            if (callbacks.onToken) {
-                callbacks.onToken(request.requestId, chunk);
+        [reqId, cbToken = callbacks.onToken](std::string_view chunk) {
+            if (cbToken) {
+                cbToken(reqId, chunk);
             }
         },
-        [&](const TutorTurnOutput& out) {
-            if (callbacks.onComplete) {
+        [reqId, cbComplete = callbacks.onComplete](const TutorTurnOutput& out) {
+            if (cbComplete) {
                 const AiTutorState finalState = (out.routeUsed == TutorRoute::LocalRuleFastTrack)
                     ? AiTutorState::FallbackOffline
                     : AiTutorState::Idle;
-                callbacks.onComplete(request.requestId, finalState, out.replyText);
+                cbComplete(reqId, finalState, out.replyText);
             }
         });
 }
