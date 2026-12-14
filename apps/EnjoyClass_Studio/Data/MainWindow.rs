@@ -797,11 +797,11 @@ public class StudioOscilloscopeCanvas : CustomDrawElement
 [Observable]
 public partial class MainWindow : Window
 {
-    public string TelemetryReadout { get; set; } = "八年级上册 · 5 章课程总览";
+    public string TelemetryReadout { get; set; } = "八年级上册 | 5 章课程总览";
     public string OverallMasteryText { get; set; } = "已消解迷思：0 / 3 章节实验";
-    public string MapStatusCh1 { get; set; } = "当前状态：UNSEEN · 待盲猜诊断";
-    public string MapStatusCh3 { get; set; } = "当前状态：UNSEEN · 待盲猜诊断";
-    public string MapStatusCh5 { get; set; } = "当前状态：UNSEEN · 待盲猜诊断";
+    public string MapStatusCh1 { get; set; } = "当前状态：UNSEEN | 待盲猜诊断";
+    public string MapStatusCh3 { get; set; } = "当前状态：UNSEEN | 待盲猜诊断";
+    public string MapStatusCh5 { get; set; } = "当前状态：UNSEEN | 待盲猜诊断";
 
     public string MisconceptionBadge { get; set; } = "标签：M_MOTION_GRAPH_CONFUSE | 状态：UNSEEN";
     public string PredictionPromptText { get; set; } = "";
@@ -1003,7 +1003,7 @@ public partial class MainWindow : Window
         if (route == 0)
         {
             RefreshCourseMapSummary();
-            TelemetryReadout = "八年级上册 · 5 章课程总览";
+            TelemetryReadout = "八年级上册 | 5 章课程总览";
             BindingEngine.Flush();
             return;
         }
@@ -1177,19 +1177,19 @@ public partial class MainWindow : Window
 
             if (_activeRoute == 5)
             {
-                st.TutorMessage = "【一阶·现象定位】你预测 s-t 水平线是匀速。点一下「三段走走停停」，盯住闪烁的 2s-5s 橙色区间：小车位置变了吗？";
+                st.TutorMessage = "【一阶|现象定位】你预测 s-t 水平线是匀速。点一下「三段走走停停」，盯住闪烁的 2s-5s 橙色区间：小车位置变了吗？";
                 st.SetHighlight("stop_segment_highlight", "pulse_orange", 3.5f);
                 st.SetChips("小车停在5m位置没变", "速度表盘指在0", "直接切到三段走走停停");
             }
             else if (_activeRoute == 3)
             {
-                st.TutorMessage = "【一阶·现象定位】你预测像会缺一半。点击「遮挡上半透镜」，盯住右下角闪烁的光屏实景：烛焰像少了一截吗？";
+                st.TutorMessage = "【一阶|现象定位】你预测像会缺一半。点击「遮挡上半透镜」，盯住右下角闪烁的光屏实景：烛焰像少了一截吗？";
                 st.SetHighlight("screen_preview_brightness", "pulse_orange", 3.5f);
                 st.SetChips("像还是完整的但变暗了", "像好像少了一半", "帮我遮挡上半透镜");
             }
             else if (_activeRoute == 1)
             {
-                st.TutorMessage = "【一阶·现象定位】你预测用力敲音叉波峰会变密。保持 440Hz 不变，点「振幅 +15%」对比橙色参考波：蓝色波峰是变密了还是变高了？";
+                st.TutorMessage = "【一阶|现象定位】你预测用力敲音叉波峰会变密。保持 440Hz 不变，点「振幅 +15%」对比橙色参考波：蓝色波峰是变密了还是变高了？";
                 st.SetHighlight("channelA_amp_arrow", "pulse_orange", 3.5f);
                 st.SetChips("波峰上下变高了", "波峰变密了", "一键增大振幅试试");
             }
@@ -1227,7 +1227,7 @@ public partial class MainWindow : Window
             if (chipIndex == 2)
             {
                 st.SetHighlight("st_y_axis", "pulse_blue", 3.5f);
-                st.TutorMessage = "【二阶·纵轴锚定】已为你高亮 s-t 图纵轴（路程 s）。切到「匀速 (2 m/s)」对比：s-t 是斜直线，哪张图才是水平线？";
+                st.TutorMessage = "【二阶|纵轴锚定】已为你高亮 s-t 图纵轴（路程 s）。切到「匀速 (2 m/s)」对比：s-t 是斜直线，哪张图才是水平线？";
                 st.SocraticTier = 2;
                 st.SetChips("v-t图水平线表示匀速", "s-t图水平线表示静止", "我已看懂双图区别");
             }
@@ -1237,7 +1237,7 @@ public partial class MainWindow : Window
                 st.StageIndex = 3;
                 st.MisconceptionStatus = "VERIFYING";
                 st.SetHighlight("vt_y_axis", "pulse_orange", 3.5f);
-                st.TutorMessage = "【三阶·迁移确认】抓准了！s-t 水平线 = 位置不变（静止），v-t 非零水平线 = 速度不变（匀速）。点击「完成双门禁验收」沉淀档案！";
+                st.TutorMessage = "【三阶|迁移确认】抓准了！s-t 水平线 = 位置不变（静止），v-t 非零水平线 = 速度不变（匀速）。点击「完成双门禁验收」沉淀档案！";
             }
             else
             {
@@ -1260,7 +1260,7 @@ public partial class MainWindow : Window
                 st.StageIndex = 3;
                 st.MisconceptionStatus = "VERIFYING";
                 st.SetHighlight("lens_lower_rays", "pulse_orange", 3.5f);
-                st.TutorMessage = "【三阶·规律归纳】局部遮挡只减少进光量（亮度减半），下半透镜仍把完整光束汇聚成完整烛焰像！点击「完成双门禁验收」存档。";
+                st.TutorMessage = "【三阶|规律归纳】局部遮挡只减少进光量（亮度减半），下半透镜仍把完整光束汇聚成完整烛焰像！点击「完成双门禁验收」存档。";
             }
         }
         else if (_activeRoute == 1)
@@ -1277,7 +1277,7 @@ public partial class MainWindow : Window
                 st.StageIndex = 3;
                 st.MisconceptionStatus = "VERIFYING";
                 st.SetHighlight("channelB_blue_peaks", "pulse_blue", 3.5f);
-                st.TutorMessage = "【三阶·三要素闭环】音调看频率（疏密），响度看振幅（高低），音色看波形轮廓！点击「完成双门禁验收」存档。";
+                st.TutorMessage = "【三阶|三要素闭环】音调看频率（疏密），响度看振幅（高低），音色看波形轮廓！点击「完成双门禁验收」存档。";
             }
         }
 
