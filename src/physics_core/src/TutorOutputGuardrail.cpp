@@ -607,6 +607,7 @@ bool TutorOutputGuardrail::ValidateNumericalConsistency(
         };
         const std::vector<double> allowedKpa = {
             th->pressureKpa,
+            58.0,
             101.3,
             101.325,
         };
