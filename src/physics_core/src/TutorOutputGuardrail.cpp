@@ -59,7 +59,7 @@ std::string_view SafeTierFallbackPrompt(
 
 struct ExtractedQuantity {
     double value = 0.0;
-    std::string unit; // normalized: "hz" | "cm" | "m/s" | "m" | "db" | "c" | "%"
+    std::string unit; // normalized: "hz" | "cm" | "mm" | "m/s" | "m" | "db" | "c" | "kpa" | "deg" | "w" | "%"
 };
 
 bool StartsWithAt(std::string_view s, std::size_t pos, std::string_view prefix) noexcept {
@@ -115,8 +115,14 @@ std::vector<ExtractedQuantity> ExtractQuantities(std::string_view text) {
         if (StartsWithAt(text, uPos, "Hz") || StartsWithAt(text, uPos, "hz")) {
             unit = "hz";
             i = uPos + 2u;
+        } else if (StartsWithAt(text, uPos, "kPa") || StartsWithAt(text, uPos, "kpa")) {
+            unit = "kpa";
+            i = uPos + 3u;
         } else if (StartsWithAt(text, uPos, "cm")) {
             unit = "cm";
+            i = uPos + 2u;
+        } else if (StartsWithAt(text, uPos, "mm")) {
+            unit = "mm";
             i = uPos + 2u;
         } else if (StartsWithAt(text, uPos, "m/s") && !StartsWithAt(text, uPos, "m/s^2") && !StartsWithAt(text, uPos, "m/s²")) {
             unit = "m/s";
@@ -130,6 +136,16 @@ std::vector<ExtractedQuantity> ExtractQuantities(std::string_view text) {
         } else if (StartsWithAt(text, uPos, "℃")) {
             unit = "c";
             i = uPos + 3u; // UTF-8 "℃" (3 bytes)
+        } else if (StartsWithAt(text, uPos, "°")) {
+            unit = "deg";
+            i = uPos + 2u; // UTF-8 "°" (2 bytes)
+        } else if (StartsWithAt(text, uPos, "度")) {
+            unit = "deg";
+            i = uPos + 3u; // UTF-8 "度" (3 bytes)
+        } else if (uPos < text.size() && text[uPos] == 'W' &&
+                   (uPos + 1u >= text.size() || !IsAsciiAlpha(text[uPos + 1u]))) {
+            unit = "w";
+            i = uPos + 1u;
         } else if (uPos < text.size() && text[uPos] == '%') {
             unit = "%";
             i = uPos + 1u;
@@ -231,6 +247,32 @@ std::vector<std::string_view> TutorOutputGuardrail::AllowedHighlightIds(std::str
             "btn_ray_overlay",
             "btn_eye_view",
             "black_paper_mask",
+        };
+    }
+    if (labId == "ch04_crystal_melt") {
+        return {
+            "lattice_micro_lens",
+            "kinetic_energy_bar",
+            "lattice_potential_bar",
+            "tt_plateau_band",
+            "substance_selector",
+            "heater_toggle_btn",
+        };
+    }
+    if (labId == "ch04_double_cup") {
+        return {
+            "inner_thermometer",
+            "outer_thermometer",
+            "heat_flux_arrows",
+            "pressure_syringe_slider",
+        };
+    }
+    if (labId == "ch04_white_gas") {
+        return {
+            "magnifier_zone_a",
+            "magnifier_zone_b",
+            "scene_selector",
+            "airflow_arrows",
         };
     }
     if (labId == "ch05_dual_graph") {
@@ -459,6 +501,46 @@ bool TutorOutputGuardrail::ValidateNumericalConsistency(
                 return failWith(q, "optics");
             }
         }
+    } else if (const auto* ch2 = std::get_if<OpticsPhenomenaState>(&snapshot.domainState)) {
+        const std::vector<double> allowedCm = {
+            ch2->objectHeightCm,
+            ch2->imageHeightCm,
+            ch2->uCm,
+            ch2->vCm,
+            ch2->uCm + ch2->vCm,
+        };
+        const std::vector<double> allowedMm = {
+            ch2->apertureMm,
+            1.0,
+            50.0,
+        };
+        const std::vector<double> allowedDeg = {
+            ch2->mirrorTiltDeg,
+            ch2->visualAngleDeg,
+            ch2->surfaceAngleDeg,
+            ch2->incidentAngleDeg,
+            ch2->reflectedAngleDeg,
+            ch2->mirrorRotationDeg,
+            std::fabs(ch2->mirrorRotationDeg),
+            ch2->reflectedDeflectionDeg,
+            std::fabs(ch2->reflectedDeflectionDeg),
+            ch2->redDeviationDeg,
+            ch2->violetDeviationDeg,
+            0.0,
+            10.0,
+            90.0,
+        };
+        for (const auto& q : quantities) {
+            if (q.unit == "cm" && !MatchesAny(q.value, allowedCm, 1.0, 0.04)) {
+                return failWith(q, "optics_ch2");
+            }
+            if (q.unit == "mm" && !MatchesAny(q.value, allowedMm, 0.5, 0.05)) {
+                return failWith(q, "optics_ch2");
+            }
+            if (q.unit == "deg" && !MatchesAny(q.value, allowedDeg, 0.8, 0.04)) {
+                return failWith(q, "optics_ch2");
+            }
+        }
     } else if (const auto* ac = std::get_if<AcousticsState>(&snapshot.domainState)) {
         const std::vector<double> allowedHz = {
             ac->channelAFreqHz,
@@ -512,9 +594,44 @@ bool TutorOutputGuardrail::ValidateNumericalConsistency(
             }
         }
     } else if (const auto* th = std::get_if<ThermalState>(&snapshot.domainState)) {
-        const std::vector<double> allowedTemp = {th->tempC, th->deltaTC, 0.0, 100.0};
+        const std::vector<double> allowedTemp = {
+            th->tempC,
+            th->meltingPointC,
+            th->boilingPointC,
+            th->outerTempC,
+            th->innerTempC,
+            th->deltaTC,
+            th->roomTempC,
+            0.0,
+            100.0,
+        };
+        const std::vector<double> allowedKpa = {
+            th->pressureKpa,
+            58.0,
+            101.3,
+            101.325,
+        };
+        const std::vector<double> allowedW = {
+            th->heatInputW,
+            th->heatFluxW,
+            0.0,
+        };
+        const std::vector<double> allowedPct = {
+            th->latticePotentialRatio * 100.0,
+            0.0,
+            100.0,
+        };
         for (const auto& q : quantities) {
-            if (q.unit == "c" && !MatchesAny(q.value, allowedTemp, 0.5, 0.03)) {
+            if (q.unit == "c" && !MatchesAny(q.value, allowedTemp, 0.6, 0.03)) {
+                return failWith(q, "thermal");
+            }
+            if (q.unit == "kpa" && !MatchesAny(q.value, allowedKpa, 1.0, 0.03)) {
+                return failWith(q, "thermal");
+            }
+            if (q.unit == "w" && !MatchesAny(q.value, allowedW, 1.0, 0.05)) {
+                return failWith(q, "thermal");
+            }
+            if (q.unit == "%" && !MatchesAny(q.value, allowedPct, 2.0, 0.05)) {
                 return failWith(q, "thermal");
             }
         }
@@ -579,10 +696,22 @@ std::vector<std::string> TutorOutputGuardrail::DefaultFallbackChips(
         switch (*activeTag) {
             case MisconceptionTag::M_SOUND_PITCH_LOUDNESS:
                 return {"波峰变密了", "波峰变高了", "需要操作提示"};
+            case MisconceptionTag::M_OPT_MIRROR_SIZE:
+                return {"标尺像高始终没变", "人眼视角张角变小了", "验证虚像光屏无像"};
+            case MisconceptionTag::M_OPT_REFLECT_ANGLE:
+                return {"入射角是与法线夹角", "镜面转10度法线也转10度", "打开法线0度基准"};
+            case MisconceptionTag::M_OPT_SHADOW_IMAGE:
+                return {"小孔成像与孔形无关", "影子是光线没照到的暗区", "拉大孔径对比看看"};
             case MisconceptionTag::M_LENS_HALF_BLOCK:
                 return {"像还是完整的，但变暗了", "像好像缺了一半", "帮我打开光路透视"};
             case MisconceptionTag::M_LENS_VIRTUAL_UNSEEN:
                 return {"折射光线越张越开", "光屏上找不到像", "切到人眼观察视角"};
+            case MisconceptionTag::M_PHASE_TEMP_RISE:
+                return {"温度锁在熔点不动", "热量用来拆散晶格", "切换石蜡对比曲线"};
+            case MisconceptionTag::M_PHASE_BOIL_AT_100:
+                return {"内外温差为0热流归零", "抽气降压可降低沸点", "试试58kPa减压复沸"};
+            case MisconceptionTag::M_PHASE_WHITE_GAS:
+                return {"壶嘴紧贴处透明看不见", "白气是液化小水滴", "切到冰棍场景对比"};
             case MisconceptionTag::M_MOTION_GRAPH_CONFUSE:
                 return {"s-t图水平线说明没动", "v-t图水平线说明匀速", "帮我对比静止和匀速"};
             case MisconceptionTag::M_MOTION_AVG_SPEED:
@@ -594,8 +723,14 @@ std::vector<std::string> TutorOutputGuardrail::DefaultFallbackChips(
     if (labId == "ch01_oscilloscope") {
         return {"波峰变密了", "波峰变高了", "需要操作提示"};
     }
+    if (labId == "ch02_plane_mirror") {
+        return {"像高始终等于物高", "离远只是视角变小", "需要操作提示"};
+    }
     if (labId == "ch03_convex_lens") {
         return {"像变暗但完整", "光线没有汇聚", "需要操作提示"};
+    }
+    if (labId == "ch04_crystal_melt") {
+        return {"熔化平台温度不变", "晶格拆解吸收热量", "切到石蜡看看"};
     }
     return {"我观察到现象变化了", "再给我一点提示", "我想试一次反例"};
 }
