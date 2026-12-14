@@ -28,24 +28,31 @@
       "experiments": [
         {
           "experimentId": 1,
-          "code": "Ch2_Optics_Pinhole",
-          "name": "针孔成像与影子对比",
-          "conceptIds": ["phy_opt_rectilinear"],
-          "targetTags": ["M_OPT_SHADOW_IMAGE"]
+          "code": "Ch2_Optics_PlaneMirror",
+          "name": "双视角平面镜成像沙箱（等大等距与视角张角）",
+          "conceptIds": ["phy_opt_plane_mirror"],
+          "targetTags": ["M_OPT_MIRROR_SIZE"]
         },
         {
           "experimentId": 2,
           "code": "Ch2_Optics_Reflection",
-          "name": "平面镜反射与法线转角",
+          "name": "光的反射量角器与法线高亮仪",
           "conceptIds": ["phy_opt_reflection"],
           "targetTags": ["M_OPT_REFLECT_ANGLE"]
         },
         {
           "experimentId": 3,
-          "code": "Ch2_Optics_PlaneMirror",
-          "name": "平面镜成像视角与等大验证",
-          "conceptIds": ["phy_opt_plane_mirror"],
-          "targetTags": ["M_OPT_MIRROR_SIZE"]
+          "code": "Ch2_Optics_Pinhole",
+          "name": "小孔成像孔径渐变光束透视与影子对比",
+          "conceptIds": ["phy_opt_rectilinear"],
+          "targetTags": ["M_OPT_SHADOW_IMAGE"]
+        },
+        {
+          "experimentId": 4,
+          "code": "Ch2_Optics_Dispersion",
+          "name": "光的色散与物体颜色滤光片沙箱",
+          "conceptIds": ["phy_opt_dispersion"],
+          "targetTags": []
         }
       ]
     },
