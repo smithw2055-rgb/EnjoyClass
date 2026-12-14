@@ -5,8 +5,10 @@
 
 #include "enjoyclass/CurriculumGraph.hpp"
 #include "enjoyclass/IAiTutorProvider.hpp"
+#include "enjoyclass/LocalRuleTutorProvider.hpp"
 #include "enjoyclass/MisconceptionEngine.hpp"
 #include "enjoyclass/PhysicsSnapshot.hpp"
+#include "enjoyclass/TutorOutputGuardrail.hpp"
 
 namespace {
 
@@ -263,7 +265,144 @@ int main() {
         Require(CurriculumGraph::HasMathLink(MisconceptionTag::M_MOTION_AVG_SPEED), "CurriculumGraph link intact");
     }
 
+    // 6. Issue #4: LocalRuleTutorProvider end-to-end across Ch1, Ch3, Ch5 + stuck_turns >= 2 binary convergence
+    {
+        MisconceptionEngine engine;
+        LocalRuleTutorProvider tutor(engine);
+
+        // (a) Ch1 M_SOUND_PITCH_LOUDNESS grounded in AcousticsState
+        {
+            engine.Reset();
+            PhysicsSnapshot snap;
+            snap.chapterId = "g8a_ch01";
+            snap.labId = "ch01_oscilloscope";
+            snap.stage = InquiryStage::HandsOnInquiry;
+            AcousticsState ac;
+            ac.channelAFreqHz = 220.0;
+            ac.channelAAmpNorm = 0.88;
+            ac.channelBFreqHz = 660.0;
+            ac.channelBAmpNorm = 0.25;
+            snap.domainState = ac;
+            engine.OnPredictionLocked(snap, "pred_sound_a_higher_pitch");
+
+            const TutorTurnOutput out = tutor.RespondSync(TutorTurnInput{snap, "", "system_event", false});
+            Require(out.routeUsed == TutorRoute::LocalRuleFastTrack, "Ch1 uses L1 fast track");
+            Require(out.replyText.find("660") != std::string::npos, "Ch1 reply grounded in channel B 660 Hz");
+            Require(!out.highlights.empty() && out.highlights[0].targetElementId == "channelB_blue_peaks", "Ch1 highlights blue peaks");
+            Require(out.quickChips.size() == 3u, "Ch1 provides 3 quick chips");
+            Require(!out.guardrailTriggered, "valid L1 Ch1 prompt must not trip guardrail");
+        }
+
+        // (b) Ch3 M_LENS_HALF_BLOCK + reverse_error_mode + oral rubric pass
+        {
+            engine.Reset();
+            PhysicsSnapshot snap;
+            snap.chapterId = "g8a_ch03";
+            snap.labId = "ch03_convex_lens";
+            snap.stage = InquiryStage::MicroModelView;
+            OpticsState op;
+            op.fCm = 10.0;
+            op.uCm = 25.0;
+            op.vCm = 16.67;
+            op.imageBrightnessRatio = 0.50;
+            op.imageCompleteness = 1.0;
+            op.raysTotal = 20u;
+            op.raysReachingImage = 10u;
+            op.blockMask = "top_half";
+            op.rayOverlayOn = true;
+            snap.domainState = op;
+            engine.OnPredictionLocked(snap, "pred_image_missing_top_half");
+
+            const TutorTurnOutput revOut = tutor.RespondSync(TutorTurnInput{snap, "", "system_event", true});
+            Require(revOut.replyText.find("反驳") != std::string::npos, "reverse_error_mode asks student to rebut");
+            Require(revOut.nextSocraticTier == 3u, "reverse_error_mode uses tier 3");
+
+            const TutorTurnOutput passOut = tutor.RespondSync(
+                TutorTurnInput{snap, "下半镜片还能汇聚光线，所以像依然完整只是亮度变暗了", "voice", false});
+            Require(passOut.rubricPassed, "correct student explanation passes oral rubric");
+        }
+
+        // (c) Ch5 M_MOTION_GRAPH_CONFUSE + stuck_turns >= 2 binary observation convergence + RespondStream
+        {
+            engine.Reset();
+            PhysicsSnapshot snap;
+            snap.chapterId = "g8a_ch05";
+            snap.labId = "ch05_dual_graph";
+            snap.stage = InquiryStage::HandsOnInquiry;
+            KinematicsState kin;
+            kin.mode = "stationary";
+            kin.sM = 5.0;
+            kin.vMs = 0.0;
+            snap.domainState = kin;
+            engine.OnPredictionLocked(snap, "pred_motion_st_horizontal_uniform");
+            engine.RecordStuckTurn(MisconceptionTag::M_MOTION_GRAPH_CONFUSE);
+            engine.RecordStuckTurn(MisconceptionTag::M_MOTION_GRAPH_CONFUSE);
+            engine.PopulateSnapshot(snap);
+
+            std::string streamed;
+            TutorTurnOutput finalOut;
+            tutor.RespondStream(
+                TutorTurnInput{snap, "", "system_event", false},
+                [&](std::string_view chunk) { streamed.append(chunk.data(), chunk.size()); },
+                [&](const TutorTurnOutput& out) { finalOut = out; });
+
+            Require(tutor.State() == AiTutorState::Idle, "RespondStream returns state to Idle");
+            Require(streamed == finalOut.replyText && !streamed.empty(), "streamed chunks assemble exact replyText");
+            Require(finalOut.quickChips.size() == 2u, "stuck_turns >= 2 converges chips to binary observation choice");
+            Require(!finalOut.highlights.empty() && finalOut.highlights[0].durationMs >= 4000u,
+                    "stuck_turns >= 2 emits extended highlight pulse");
+        }
+
+        // (d) Ch5 M_MOTION_AVG_SPEED tier 3 preset action
+        {
+            engine.Reset();
+            PhysicsSnapshot snap;
+            snap.chapterId = "g8a_ch05";
+            snap.labId = "ch05_avg_speed_race";
+            snap.stage = InquiryStage::MicroModelView;
+            engine.OnPredictionLocked(snap, "pred_motion_avg_arithmetic");
+            engine.AdvanceSocraticTier(MisconceptionTag::M_MOTION_AVG_SPEED);
+            engine.AdvanceSocraticTier(MisconceptionTag::M_MOTION_AVG_SPEED);
+            engine.PopulateSnapshot(snap);
+
+            const TutorTurnOutput out = tutor.RespondSync(TutorTurnInput{snap, "", "system_event", false});
+            Require(out.presetAction.enabled, "Ch5 avg speed tier 3 provides equal-time preset action");
+            Require(!out.highlights.empty() && out.highlights[0].targetElementId == "mode_equal_time_btn",
+                    "Ch5 avg speed tier 3 highlights equal-time button");
+        }
+    }
+
+    // 7. Issue #4: TutorOutputGuardrail blocks direct conclusion leaks, filters fake highlights & fills fallback chips
+    {
+        MisconceptionEngine engine;
+        TutorOutputGuardrail guardrail;
+
+        PhysicsSnapshot snap;
+        snap.chapterId = "g8a_ch03";
+        snap.labId = "ch03_convex_lens";
+        snap.stage = InquiryStage::HandsOnInquiry;
+
+        TutorTurnOutput unsafeOut;
+        unsafeOut.routeUsed = TutorRoute::CloudLlmStream;
+        unsafeOut.replyText = "直接告诉你结论：像仍然完整，只是变暗，所以选B。";
+        unsafeOut.highlights.push_back(UiHighlightDirective{"lens_lower_rays", "pulse_orange", 2500u});
+        unsafeOut.highlights.push_back(UiHighlightDirective{"hallucinated_widget_999", "pulse_blue", 2500u});
+        unsafeOut.quickChips.clear();
+
+        const GuardrailReport report = guardrail.Sanitize(
+            snap, MisconceptionTag::M_LENS_HALF_BLOCK, 1u, &engine, unsafeOut);
+
+        Require(report.blockedDirectAnswer, "guardrail must block direct conclusion leak");
+        Require(report.filteredHighlightCount == 1u, "guardrail must filter 1 hallucinated highlight ID");
+        Require(report.filledFallbackChips, "guardrail must fill empty quickChips");
+        Require(unsafeOut.guardrailTriggered, "guardrailTriggered flag set");
+        Require(unsafeOut.replyText.find("像仍然完整，只是变暗") == std::string::npos, "leaked conclusion stripped");
+        Require(unsafeOut.highlights.size() == 1u && unsafeOut.highlights[0].targetElementId == "lens_lower_rays",
+                "only whitelisted highlight survives");
+        Require(!unsafeOut.quickChips.empty(), "fallback chips populated");
+    }
+
     std::cout << "enjoyclass_physics_core_tests passed (" << MisconceptionEngine::kTagCount
-              << " Grade-8 Fall misconception tags, Snapshot v2.0, and 5-state FSM verified).\n";
+              << " Grade-8 Fall tags, Snapshot v2.0, 5-state FSM, L1 Tutor & Guardrail verified).\n";
     return 0;
 }
