@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "enjoyclass/MisconceptionEngine.hpp"
@@ -76,11 +77,31 @@ public:
     [[nodiscard]] static PursuitMeetResult SolvePursuitOrMeet(
         double vAMs, double vBMs, double initialGapM, bool oppositeDirection) noexcept;
 
-    // Deterministic <= 512B JSON snapshot for UiDataBus & AI Socratic Tutor.
+    // Compact <= 512B JSON snapshot for AeroGUI2 UiDataBus slots.
     [[nodiscard]] std::string BuildDualGraphSnapshotJson(
         double tSec,
         InquiryStage stage,
         MisconceptionTag activeTag) const;
+
+    // PhysicsSnapshot v2.0 domain payload & envelope builders.
+    [[nodiscard]] KinematicsState BuildKinematicsState(
+        double tSec,
+        bool cursorLocked = false,
+        std::string_view segmentLabel = {}) const;
+
+    [[nodiscard]] PhysicsSnapshot BuildDualGraphSnapshot(
+        double tSec,
+        InquiryStage stage,
+        const MisconceptionEngine* misconceptions = nullptr,
+        std::string_view sessionId = {},
+        std::uint64_t tickMs = 0u) const;
+
+    void UpdateDualGraphSnapshot(
+        PhysicsSnapshot& snapshot,
+        double tSec,
+        InquiryStage stage,
+        const MisconceptionEngine* misconceptions = nullptr,
+        std::uint64_t tickMs = 0u) const;
 
 private:
     MotionMode mode_ = MotionMode::Stationary;

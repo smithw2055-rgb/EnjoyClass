@@ -1,8 +1,13 @@
 #pragma once
 
 #include <array>
+#include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <string_view>
+#include <vector>
+
+#include "enjoyclass/PhysicsSnapshot.hpp"
 
 namespace enjoyclass {
 
@@ -30,60 +35,111 @@ enum class MisconceptionTag : std::uint8_t {
     Count = 14,
 };
 
-enum class MisconceptionStatus : std::uint8_t {
-    Unseen = 0,
-    Active = 1,
-    Resolved = 2,
-};
-
-enum class TriggerSource : std::uint8_t {
-    BlindPrediction = 0,
-    SimulationActionLog = 1,
-    DialogueClassifier = 2,
-};
-
 struct MisconceptionRecord {
     MisconceptionStatus status = MisconceptionStatus::Unseen;
     TriggerSource lastTrigger = TriggerSource::BlindPrediction;
     std::uint8_t socraticTier = 1u; // 1=Phenomenon, 2=Method/ControlVar, 3=Counterexample
+    std::uint8_t stuckTurns = 0u;
     std::uint32_t triggerCount = 0u;
+    std::uint32_t relapseCount = 0u;
     bool observationVerified = false;
     bool transferPassed = false;
+    bool rubricPassed = false;
 };
 
 struct MisconceptionDescriptor {
     MisconceptionTag tag;
     std::uint8_t chapter;
     std::string_view code;
+    std::string_view requiredVisualCheckId;
     std::string_view tier1Prompt;
     std::string_view tier2Prompt;
     std::string_view tier3Prompt;
 };
 
+// Contextual snapshot slice consumed by EvaluateActionWindow() for action-sequence triggers.
+struct ActionWindowContext {
+    bool opticsLensLabActive = false;
+    double lensUCm = 25.0;
+    double lensFCm = 10.0;
+    bool lensEyeViewOn = false;
+
+    bool motionDualGraphActive = false;
+};
+
 class MisconceptionEngine final {
 public:
     static constexpr std::size_t kTagCount = static_cast<std::size_t>(MisconceptionTag::Count);
+    static constexpr std::uint64_t kVirtualScreenDragWindowMs = 8000u;
+    static constexpr std::size_t kVirtualScreenDragThreshold = 3u;
 
     MisconceptionEngine() = default;
 
     [[nodiscard]] static const MisconceptionDescriptor& Describe(MisconceptionTag tag) noexcept;
     [[nodiscard]] static std::string_view TagCode(MisconceptionTag tag) noexcept;
+    [[nodiscard]] static std::string_view RequiredVisualCheckId(MisconceptionTag tag) noexcept;
 
     void Reset() noexcept;
+
+    // Direct trigger: UNSEEN/ACTIVE/VERIFYING -> ACTIVE; RESOLVED -> RELAPSED (highest priority).
     void Trigger(MisconceptionTag tag, TriggerSource source) noexcept;
+
+    // Trigger 1: Blind prediction lock-in lookup.
+    std::optional<MisconceptionTag> OnPredictionLocked(std::string_view predictionId) noexcept;
+    std::optional<MisconceptionTag> OnPredictionLocked(
+        PhysicsSnapshot& snapshot,
+        std::string_view predictionId);
+
+    // Trigger 2: Sliding action-window anomaly detector (e.g., M_LENS_VIRTUAL_UNSEEN).
+    std::vector<MisconceptionTag> EvaluateActionWindow(
+        const std::vector<ActionEvent>& recentActions,
+        const ActionWindowContext& ctx);
+
+    // Trigger 3: Dialogue lexicon fast-check + optional L2 LLM detected tags.
+    std::vector<MisconceptionTag> OnDialogueClassified(
+        std::string_view utterance,
+        const std::vector<MisconceptionTag>& llmDetectedTags = {});
+
     void AdvanceSocraticTier(MisconceptionTag tag) noexcept;
+    void RecordStuckTurn(MisconceptionTag tag) noexcept;
+
+    // Marks visual observation gate achieved; promotes ACTIVE/RELAPSED -> VERIFYING.
     void MarkObservationVerified(MisconceptionTag tag) noexcept;
+
+    // Synchronizes achieved visual checks from a PhysicsSnapshot into matching tags.
+    void SyncVisualObservations(const std::vector<VisualObservationFlag>& visualChecks) noexcept;
+
     void MarkTransferPassed(MisconceptionTag tag) noexcept;
 
-    // Transitions ACTIVE -> RESOLVED only when both visual observation and transfer are verified.
+    // Dual-gate resolution: requires BOTH visual observation AND (rubricPassed || transferPassed).
     [[nodiscard]] bool TryResolve(MisconceptionTag tag) noexcept;
+    [[nodiscard]] bool TryResolve(MisconceptionTag tag, bool rubricPassed) noexcept;
+    [[nodiscard]] bool TryResolve(
+        MisconceptionTag tag,
+        bool rubricPassed,
+        const std::vector<VisualObservationFlag>& visualChecks) noexcept;
 
     [[nodiscard]] const MisconceptionRecord& GetRecord(MisconceptionTag tag) const noexcept;
     [[nodiscard]] std::string_view GetDeterministicFallbackPrompt(MisconceptionTag tag) const noexcept;
+
+    // ActiveCount() counts all currently unresolved misconceptions (Active + Verifying + Relapsed).
     [[nodiscard]] std::size_t ActiveCount() const noexcept;
+    [[nodiscard]] std::size_t VerifyingCount() const noexcept;
+    [[nodiscard]] std::size_t RelapsedCount() const noexcept;
     [[nodiscard]] std::size_t ResolvedCount() const noexcept;
+    [[nodiscard]] std::size_t CountByStatus(MisconceptionStatus status) const noexcept;
+
+    // Exports non-UNSEEN records sorted by intervention priority (Relapsed -> Active -> Verifying -> Resolved).
+    [[nodiscard]] std::vector<SnapshotMisconceptionEntry> ExportSnapshotEntries() const;
+    void PopulateSnapshot(PhysicsSnapshot& snapshot) const;
 
 private:
+    [[nodiscard]] bool TryResolveInternal(
+        MisconceptionTag tag,
+        bool hasExplicitRubricResult,
+        bool rubricPassed,
+        bool visualCheckSatisfiedInSnapshot) noexcept;
+
     std::array<MisconceptionRecord, kTagCount> records_{};
 };
 
