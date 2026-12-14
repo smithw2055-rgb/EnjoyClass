@@ -86,12 +86,12 @@ private:
 int main() {
     using namespace enjoyclass;
 
-    // 1. Issue #15 Adversarial Guardrail: Numerical hallucination detection across Optics/Acoustics/Kinematics
+    // 1. Issue #15 & #26 Adversarial Guardrail: Numerical hallucination detection across Ch1-Ch5
     {
         MisconceptionEngine engine;
         TutorOutputGuardrail guardrail;
 
-        // (a) Optics: u=25cm, f=10cm => v=16.67cm; LLM hallucinates v=30cm -> BLOCKED
+        // (a) Ch3 Optics: u=25cm, f=10cm => v=16.67cm; LLM hallucinates v=30cm -> BLOCKED
         PhysicsSnapshot optSnap;
         optSnap.chapterId = "g8a_ch03";
         optSnap.labId = "ch03_convex_lens";
@@ -125,7 +125,49 @@ int main() {
         Require(hallucinatedOut.guardrailTriggered, "guardrailTriggered set on numerical hallucination");
         Require(hallucinatedOut.replyText.find("30 cm") == std::string::npos, "hallucinated number stripped");
 
-        // (b) Kinematics: v=0 m/s stationary; LLM hallucinates 12 m/s -> BLOCKED
+        // (b) Ch2 OpticsPhenomena: surface=30°, incident=60°; LLM hallucinates 25° -> BLOCKED
+        PhysicsSnapshot ch2Snap;
+        ch2Snap.chapterId = "g8a_ch02";
+        ch2Snap.labId = "ch02_reflection_protractor";
+        OpticsPhenomenaState ch2;
+        ch2.subMode = "reflection_protractor";
+        ch2.surfaceAngleDeg = 30.0;
+        ch2.incidentAngleDeg = 60.0;
+        ch2.reflectedAngleDeg = 60.0;
+        ch2Snap.domainState = ch2;
+        Require(
+            TutorOutputGuardrail::ValidateNumericalConsistency(
+                ch2Snap, "看量角器，光线与镜面夹角 30° 时，与法线的入射角是 60° 吗？"),
+            "grounded Ch2 reflection angles pass");
+        Require(
+            !TutorOutputGuardrail::ValidateNumericalConsistency(
+                ch2Snap, "我猜此时反射角应该是 25° 吧！", &detail),
+            "hallucinated Ch2 angle 25 deg must be caught");
+        Require(detail.find("optics_ch2_mismatch") != std::string::npos, "mismatch identifies optics_ch2");
+
+        // (c) Ch4 Thermal: 58 kPa lowers boiling point to 84.8°C; LLM hallucinates 200 kPa or 135°C -> BLOCKED
+        PhysicsSnapshot ch4Snap;
+        ch4Snap.chapterId = "g8a_ch04";
+        ch4Snap.labId = "ch04_double_cup";
+        ThermalState th;
+        th.subMode = "double_cup";
+        th.outerTempC = 100.0;
+        th.innerTempC = 84.8;
+        th.boilingPointC = 84.8;
+        th.deltaTC = 15.2;
+        th.pressureKpa = 58.0;
+        ch4Snap.domainState = th;
+        Require(
+            TutorOutputGuardrail::ValidateNumericalConsistency(
+                ch4Snap, "气压降到 58 kPa 后，小试管里的水在 84.8°C 就开始沸腾了吗？"),
+            "grounded Ch4 pressure and boiling point pass");
+        Require(
+            !TutorOutputGuardrail::ValidateNumericalConsistency(
+                ch4Snap, "把气压调到 200 kPa 就可以立刻沸腾！", &detail),
+            "hallucinated Ch4 pressure 200 kPa must be caught");
+        Require(detail.find("thermal_mismatch") != std::string::npos, "mismatch identifies thermal");
+
+        // (d) Ch5 Kinematics: v=0 m/s stationary; LLM hallucinates 12 m/s -> BLOCKED
         PhysicsSnapshot kinSnap;
         kinSnap.chapterId = "g8a_ch05";
         kinSnap.labId = "ch05_dual_graph";
@@ -138,7 +180,7 @@ int main() {
             !TutorOutputGuardrail::ValidateNumericalConsistency(kinSnap, "小车现在正以 12 m/s 飞驰！"),
             "hallucinated kinematics speed must be caught");
 
-        // (c) Acoustics: 220Hz & 660Hz; LLM hallucinates 999 Hz -> BLOCKED
+        // (e) Ch1 Acoustics: 220Hz & 660Hz; LLM hallucinates 999 Hz -> BLOCKED
         PhysicsSnapshot acSnap;
         acSnap.chapterId = "g8a_ch01";
         acSnap.labId = "ch01_oscilloscope";
@@ -308,6 +350,6 @@ int main() {
                 "deferred async timeout safely fell back to L1");
     }
 
-    std::cout << "enjoyclass_hybrid_tutor_tests passed (Guardrail v2, CloudLlmTutorProvider, HybridTutorRouter verified).\n";
+    std::cout << "enjoyclass_hybrid_tutor_tests passed (Ch1-Ch5 Guardrail v2, CloudLlmTutorProvider, HybridTutorRouter verified).\n";
     return 0;
 }

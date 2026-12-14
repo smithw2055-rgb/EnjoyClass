@@ -14,10 +14,11 @@
 #include "enjoyclass/KinematicsEngine.hpp"
 #include "enjoyclass/MisconceptionEngine.hpp"
 #include "enjoyclass/OpticsEngine.hpp"
+#include "enjoyclass/ThermalPhaseEngine.hpp"
 
 namespace enjoyclass {
 
-// Unified session facade coordinating Ch1/Ch3/Ch5 deterministic ILabEngine instances,
+// Unified session facade coordinating all Grade 8 Fall (Ch1-Ch5) deterministic ILabEngine instances,
 // shared MisconceptionEngine, L1/L2 HybridTutorRouter, and IStudentProfileStore persistence.
 class LabSessionManager final {
 public:
@@ -30,7 +31,12 @@ public:
     // Restores persisted misconception states & progress from store on app startup.
     void RestoreFromStore();
 
-    // Switches active lab ("ch01_oscilloscope" | "ch01_echo_vacuum" | "ch03_convex_lens" | "ch05_dual_graph").
+    // Switches active lab across all 5 Grade 8 Fall chapters:
+    //   Ch1: ch01_oscilloscope | ch01_echo_vacuum
+    //   Ch2: ch02_plane_mirror | ch02_reflection_protractor | ch02_pinhole_shadow | ch02_dispersion_color
+    //   Ch3: ch03_convex_lens
+    //   Ch4: ch04_crystal_melt | ch04_double_cup | ch04_white_gas
+    //   Ch5: ch05_dual_graph
     bool SwitchLab(std::string_view labId);
     [[nodiscard]] std::string_view ActiveLabId() const noexcept;
 
@@ -80,7 +86,9 @@ private:
     IStudentProfileStore* store_ = nullptr;
 
     AcousticsEngine ch1Engine_{AcousticsLabMode::Oscilloscope};
-    OpticsEngine ch3Engine_{};
+    OpticsEngine ch2Engine_{OpticsLabMode::PlaneMirror};
+    OpticsEngine ch3Engine_{OpticsLabMode::ConvexLens};
+    ThermalPhaseEngine ch4Engine_{ThermalLabMode::CrystalMelt};
     KinematicsEngine ch5Engine_{};
     MisconceptionEngine misconceptions_{};
     HybridTutorRouter tutorRouter_;

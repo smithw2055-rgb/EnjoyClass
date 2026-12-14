@@ -148,6 +148,19 @@ bool ExtractBool(std::string_view json, std::string_view key, bool& out) {
     return false;
 }
 
+bool IsCh2Lab(std::string_view labId) noexcept {
+    return labId == "ch02_plane_mirror" ||
+           labId == "ch02_reflection_protractor" ||
+           labId == "ch02_pinhole_shadow" ||
+           labId == "ch02_dispersion_color";
+}
+
+bool IsCh4Lab(std::string_view labId) noexcept {
+    return labId == "ch04_crystal_melt" ||
+           labId == "ch04_double_cup" ||
+           labId == "ch04_white_gas";
+}
+
 } // namespace
 
 LabSessionManager::LabSessionManager(
@@ -189,8 +202,14 @@ ILabEngine* LabSessionManager::ActiveEngine() noexcept {
     if (activeLabId_ == "ch01_oscilloscope" || activeLabId_ == "ch01_echo_vacuum") {
         return &ch1Engine_;
     }
+    if (IsCh2Lab(activeLabId_)) {
+        return &ch2Engine_;
+    }
     if (activeLabId_ == "ch03_convex_lens") {
         return &ch3Engine_;
+    }
+    if (IsCh4Lab(activeLabId_)) {
+        return &ch4Engine_;
     }
     return &ch5Engine_;
 }
@@ -199,8 +218,14 @@ const ILabEngine* LabSessionManager::ActiveEngine() const noexcept {
     if (activeLabId_ == "ch01_oscilloscope" || activeLabId_ == "ch01_echo_vacuum") {
         return &ch1Engine_;
     }
+    if (IsCh2Lab(activeLabId_)) {
+        return &ch2Engine_;
+    }
     if (activeLabId_ == "ch03_convex_lens") {
         return &ch3Engine_;
+    }
+    if (IsCh4Lab(activeLabId_)) {
+        return &ch4Engine_;
     }
     return &ch5Engine_;
 }
@@ -212,8 +237,29 @@ bool LabSessionManager::SwitchLab(std::string_view labId) {
     } else if (labId == "ch01_echo_vacuum") {
         ch1Engine_.SetLabMode(AcousticsLabMode::EchoVacuum);
         activeLabId_ = "ch01_echo_vacuum";
+    } else if (labId == "ch02_plane_mirror") {
+        ch2Engine_.SetLabMode(OpticsLabMode::PlaneMirror);
+        activeLabId_ = "ch02_plane_mirror";
+    } else if (labId == "ch02_reflection_protractor") {
+        ch2Engine_.SetLabMode(OpticsLabMode::ReflectionProtractor);
+        activeLabId_ = "ch02_reflection_protractor";
+    } else if (labId == "ch02_pinhole_shadow") {
+        ch2Engine_.SetLabMode(OpticsLabMode::PinholeShadow);
+        activeLabId_ = "ch02_pinhole_shadow";
+    } else if (labId == "ch02_dispersion_color") {
+        ch2Engine_.SetLabMode(OpticsLabMode::DispersionColor);
+        activeLabId_ = "ch02_dispersion_color";
     } else if (labId == "ch03_convex_lens") {
         activeLabId_ = "ch03_convex_lens";
+    } else if (labId == "ch04_crystal_melt") {
+        ch4Engine_.SetLabMode(ThermalLabMode::CrystalMelt);
+        activeLabId_ = "ch04_crystal_melt";
+    } else if (labId == "ch04_double_cup") {
+        ch4Engine_.SetLabMode(ThermalLabMode::DoubleCup);
+        activeLabId_ = "ch04_double_cup";
+    } else if (labId == "ch04_white_gas") {
+        ch4Engine_.SetLabMode(ThermalLabMode::WhiteGas);
+        activeLabId_ = "ch04_white_gas";
     } else if (labId == "ch05_dual_graph") {
         activeLabId_ = "ch05_dual_graph";
     } else {
