@@ -1,0 +1,71 @@
+{
+  "chapterId": 1,
+  "items": [
+    {
+      "id": "tr_ch1_pitch_loudness_01",
+      "targetTag": "M_SOUND_PITCH_LOUDNESS",
+      "prompt": "示波器相同 10 ms 窗口内，波形 A 上下起伏很高但只有 2 个完整波峰，波形 B 上下较矮但包含 6 个完整波峰。哪一段声音听起来更尖细（音调更高）？",
+      "options": [
+        { "key": "A", "text": "波形 A，因为波峰上下更高", "outcome": "retrigger_tag", "mathGapId": "math_wave_axes" },
+        { "key": "B", "text": "波形 B，因为单位时间内波峰更密集（频率更高）", "outcome": "pass" },
+        { "key": "C", "text": "一样尖细，因为都在 10 ms 窗口内", "outcome": "retrigger_tag", "mathGapId": "math_wave_axes" }
+      ],
+      "explanation": "音调由振动频率决定（看横轴时间窗口内的波峰疏密），响度由振幅决定（看纵轴上下高度）。波形 B 更密所以音调更高，波形 A 更高所以响度更大。"
+    },
+    {
+      "id": "tr_ch1_pitch_bottle_02",
+      "targetTag": "M_SOUND_PITCH_LOUDNESS",
+      "prompt": "两个相同的玻璃瓶中装有不同高度的水（甲瓶水多、乙瓶水少）。若用嘴对着瓶口吹气发声，和用筷子敲击瓶身发声，音调更高的分别是哪一瓶？",
+      "options": [
+        { "key": "A", "text": "吹气时甲瓶音调高，敲击时乙瓶音调高", "outcome": "pass" },
+        { "key": "B", "text": "吹气和敲击都是甲瓶音调更高", "outcome": "retrigger_tag", "mathGapId": "math_wave_axes" },
+        { "key": "C", "text": "吹气时乙瓶音调高，敲击时甲瓶音调高", "outcome": "retrigger_tag", "mathGapId": "math_wave_axes" }
+      ],
+      "explanation": "吹气时发声体是瓶内空气柱，甲瓶水多空气柱短、振动频率高故音调高；敲击时发声体是瓶和水，乙瓶水少质量小、振动频率高故音调高。"
+    },
+    {
+      "id": "tr_ch1_speed_loudness_01",
+      "targetTag": "M_SOUND_SPEED_LOUDNESS",
+      "prompt": "在 15°C 的安静操场上，小华用力重敲一面大鼓，小明同时在同一位置轻轻敲击另一面同款大鼓。340 m 外的终点裁判员听到的情况是？",
+      "options": [
+        { "key": "A", "text": "先听到重敲的鼓声，因为响度大传得更快", "outcome": "retrigger_tag", "mathGapId": "math_ratio_svt" },
+        { "key": "B", "text": "同时听到两声（都在 1.0 s 后到达），只是重敲的听起来更响", "outcome": "pass" },
+        { "key": "C", "text": "轻敲的鼓声先到达，因为振幅小阻力小", "outcome": "retrigger_tag", "mathGapId": "math_ratio_svt" }
+      ],
+      "explanation": "声速只与传播介质种类和温度有关，与发声响度（振幅）和音调（频率）无关。15°C 空气中声速均为 340 m/s，走完 340 m 用时均为 t = s/v = 1.0 s。"
+    },
+    {
+      "id": "tr_ch1_speed_pipe_02",
+      "targetTag": "M_SOUND_SPEED_LOUDNESS",
+      "prompt": "在一根足够长且灌满水的铸铁水管一端重敲一下，另一端耳朵贴近管壁的同学最多能听到几声敲击声？最先到达的是通过哪种介质传播的？",
+      "options": [
+        { "key": "A", "text": "3 声，最先到达的是通过铸铁管壁传播的声音", "outcome": "pass" },
+        { "key": "B", "text": "1 声，因为三种介质声速相同", "outcome": "retrigger_tag", "mathGapId": "math_ratio_svt" },
+        { "key": "C", "text": "3 声，最先到达的是通过空气传播的声音", "outcome": "retrigger_tag", "mathGapId": "math_ratio_svt" }
+      ],
+      "explanation": "一般情况下 v_固体 > v_液体 > v_气体（铸铁约 5200 m/s > 水 1500 m/s > 空气 340 m/s），所以铁管传来的声音最先到达，其次是水，最后是空气。"
+    },
+    {
+      "id": "tr_ch1_stop_vibration_01",
+      "targetTag": "M_SOUND_STOP_VIBRATION",
+      "prompt": "敲响音叉后迅速用手捏住叉股使其立即停止振动，下列说法正确的是？",
+      "options": [
+        { "key": "A", "text": "音叉停止振动，已经传到远处空气中的声波也会在瞬间凭空消失", "outcome": "retrigger_tag", "mathGapId": "math_ratio_svt" },
+        { "key": "B", "text": "音叉不再产生新的声波，但此前已进入空气的声波仍会继续向前传播", "outcome": "pass" },
+        { "key": "C", "text": "捏住音叉后，音叉本身仍能继续发出微弱的新声音", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "发声体振动停止意味着“发声”停止，但已经离开发声体、在空气介质中形成的疏密波会继续以声速传播，直到能量衰减或遇到障碍物反射成回声。"
+    },
+    {
+      "id": "tr_ch1_vacuum_bell_02",
+      "targetTag": "M_SOUND_STOP_VIBRATION",
+      "prompt": "把正在响铃的闹钟放入玻璃罩并持续抽气，听到的铃声越来越小直至几乎听不见。由此科学推理得出的核心结论是？",
+      "options": [
+        { "key": "A", "text": "抽气导致闹钟电池没电、停止了振动", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "声音的传播需要介质，真空不能传声", "outcome": "pass" },
+        { "key": "C", "text": "气压越低，声音的传播速度越快", "outcome": "retrigger_tag", "mathGapId": "math_ratio_svt" }
+      ],
+      "explanation": "玻璃罩内难以抽成绝对真空，但随着罩内空气介质越来越稀薄，声音响度单调趋近于 0 dB，通过实验事实加科学推理得出“真空不能传声”。"
+    }
+  ]
+}
