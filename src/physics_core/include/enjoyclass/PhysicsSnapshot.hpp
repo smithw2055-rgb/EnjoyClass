@@ -180,14 +180,33 @@ struct OpticsPhenomenaState {
     std::string perceivedColor = "red";
 };
 
+// Chapter 4 Thermal Phase Change deterministic payload.
 struct ThermalState {
-    std::string substance = "ice";
+    std::string subMode = "crystal_melt"; // "crystal_melt" | "double_cup" | "white_gas"
+    std::string substance = "ice";        // "ice" | "hypo" | "paraffin" | "water"
     bool isCrystalline = true;
     double tempC = 0.0;
-    std::string phase = "solid";
-    double heatInputW = 0.0;
+    double meltingPointC = 0.0;
+    double boilingPointC = 100.0;
+    std::string phase = "solid";          // "solid" | "solid_liquid" | "liquid" | "boiling" | "vapor" | "condensed_droplets"
+    double heatInputW = 50.0;
+    bool heaterOn = true;
+    bool kineticBarLocked = false;
+    double latticePotentialRatio = 0.0;   // [0, 1] fraction of crystal lattice broken
+    double elapsedSec = 0.0;
+    // Exp 2: Double-cup heat transfer & pressure-boiling curve
+    double outerTempC = 100.0;
+    double innerTempC = 100.0;
     double deltaTC = 0.0;
     double heatFluxW = 0.0;
+    double pressureKpa = 101.325;
+    bool innerBoiling = false;
+    // Exp 3: White gas microscopic magnifier
+    std::string whiteGasScene = "kettle"; // "kettle" | "popsicle"
+    double roomTempC = 22.0;
+    std::string magnifierZone = "zone_a_gap"; // "zone_a_gap" | "zone_b_cloud"
+    std::string particleState = "invisible_vapor_molecules";
+    std::string flowDirection = "upward"; // "upward" | "downward"
 };
 
 using DomainStateVariant = std::variant<

@@ -220,20 +220,52 @@ struct DomainStateJsonWriter {
     }
 
     void operator()(const ThermalState& s) const {
-        out += "{\"kind\":\"thermal\",\"substance\":";
+        out += "{\"kind\":\"thermal\",\"sub_mode\":";
+        AppendEscapedString(out, s.subMode);
+        out += ",\"substance\":";
         AppendEscapedString(out, s.substance);
         out += ",\"is_crystalline\":";
         AppendBool(out, s.isCrystalline);
         out += ",\"temp_c\":";
         AppendDouble(out, s.tempC, 2);
+        out += ",\"melting_point_c\":";
+        AppendDouble(out, s.meltingPointC, 1);
+        out += ",\"boiling_point_c\":";
+        AppendDouble(out, s.boilingPointC, 1);
         out += ",\"phase\":";
         AppendEscapedString(out, s.phase);
         out += ",\"heat_input_w\":";
-        AppendDouble(out, s.heatInputW, 2);
+        AppendDouble(out, s.heatInputW, 1);
+        out += ",\"heater_on\":";
+        AppendBool(out, s.heaterOn);
+        out += ",\"kinetic_bar_locked\":";
+        AppendBool(out, s.kineticBarLocked);
+        out += ",\"lattice_potential_ratio\":";
+        AppendDouble(out, s.latticePotentialRatio, 2);
+        out += ",\"elapsed_s\":";
+        AppendDouble(out, s.elapsedSec, 1);
+        out += ",\"outer_temp_c\":";
+        AppendDouble(out, s.outerTempC, 1);
+        out += ",\"inner_temp_c\":";
+        AppendDouble(out, s.innerTempC, 1);
         out += ",\"delta_t_c\":";
         AppendDouble(out, s.deltaTC, 2);
         out += ",\"heat_flux_w\":";
         AppendDouble(out, s.heatFluxW, 2);
+        out += ",\"pressure_kpa\":";
+        AppendDouble(out, s.pressureKpa, 1);
+        out += ",\"inner_boiling\":";
+        AppendBool(out, s.innerBoiling);
+        out += ",\"white_gas_scene\":";
+        AppendEscapedString(out, s.whiteGasScene);
+        out += ",\"room_temp_c\":";
+        AppendDouble(out, s.roomTempC, 1);
+        out += ",\"magnifier_zone\":";
+        AppendEscapedString(out, s.magnifierZone);
+        out += ",\"particle_state\":";
+        AppendEscapedString(out, s.particleState);
+        out += ",\"flow_direction\":";
+        AppendEscapedString(out, s.flowDirection);
         out.push_back('}');
     }
 };
