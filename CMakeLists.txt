@@ -48,6 +48,7 @@ set(ENJOYCLASS_CORE_SOURCES
     src/physics_core/src/KinematicsEngine.cpp
     src/physics_core/src/AcousticsEngine.cpp
     src/physics_core/src/OpticsEngine.cpp
+    src/physics_core/src/ThermalPhaseEngine.cpp
     src/physics_core/src/TutorOutputGuardrail.cpp
     src/physics_core/src/LocalRuleTutorProvider.cpp
     src/physics_core/src/CloudLlmTutorProvider.cpp
@@ -145,6 +146,13 @@ if(ENJOYCLASS_ENABLE_TESTS)
     target_link_libraries(enjoyclass_ch02_light_tests PRIVATE enjoyclass_physics_core)
     enjoyclass_apply_no_rtti(enjoyclass_ch02_light_tests)
     add_test(NAME enjoyclass_ch02_light_tests COMMAND enjoyclass_ch02_light_tests)
+
+    add_executable(enjoyclass_thermal_phase_tests
+        tests/thermal_phase_engine_tests.cpp
+    )
+    target_link_libraries(enjoyclass_thermal_phase_tests PRIVATE enjoyclass_physics_core)
+    enjoyclass_apply_no_rtti(enjoyclass_thermal_phase_tests)
+    add_test(NAME enjoyclass_thermal_phase_tests COMMAND enjoyclass_thermal_phase_tests)
 
     add_executable(enjoyclass_hybrid_tutor_tests
         tests/hybrid_tutor_tests.cpp
