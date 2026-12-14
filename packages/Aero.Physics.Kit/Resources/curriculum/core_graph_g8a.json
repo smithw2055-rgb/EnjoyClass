@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "1.0",
+  "grade": 8,
+  "semester": "Fall",
+  "concepts": [
+    {
+      "id": "phy_sound_pitch_loudness",
+      "name": "音调、响度与音色",
+      "domain": "声与光",
+      "stdCodes": ["MOE2022:2.3.1"],
+      "misconceptionTags": ["M_SOUND_PITCH_LOUDNESS"],
+      "mathLinks": [
+        {
+          "id": "math_wave_axes",
+          "skill": "波形图横轴(频率/周期)与纵轴(振幅)读数",
+          "probeCue": "先分清波形图横轴(时间/周期密度)与纵轴(振幅高度)，再对比音调与响度。"
+        }
+      ]
+    },
+    {
+      "id": "phy_sound_propagation",
+      "name": "声音的产生与传播",
+      "domain": "声与光",
+      "stdCodes": ["MOE2022:2.3.1"],
+      "misconceptionTags": ["M_SOUND_SPEED_LOUDNESS", "M_SOUND_STOP_VIBRATION"],
+      "mathLinks": [
+        {
+          "id": "math_ratio_svt",
+          "skill": "路程-时间-速度比值关系 (v = s/t)",
+          "probeCue": "用 v = s/t 检查：两列波走过相同 340 m 用时相等，说明声速与振幅无关。"
+        }
+      ]
+    },
+    {
+      "id": "phy_opt_rectilinear",
+      "name": "光的直线传播与小孔成像",
+      "domain": "声与光",
+      "stdCodes": ["MOE2022:2.3.2"],
+      "misconceptionTags": ["M_OPT_SHADOW_IMAGE"],
+      "mathLinks": [
+        {
+          "id": "math_similar_triangle",
+          "skill": "相似三角形比例关系",
+          "probeCue": "小孔成像中物距与像距构成相似三角形，像的大小随像距成正比变化。"
+        }
+      ]
+    },
+    {
+      "id": "phy_opt_reflection",
+      "name": "光的反射定律",
+      "domain": "声与光",
+      "stdCodes": ["MOE2022:2.3.3"],
+      "misconceptionTags": ["M_OPT_REFLECT_ANGLE"],
+      "mathLinks": [
+        {
+          "id": "math_complementary_angle",
+          "skill": "垂线与互余角计算",
+          "probeCue": "法线垂直于镜面，入射角与光线-镜面夹角互余(之和为 90 度)。"
+        }
+      ]
+    },
+    {
+      "id": "phy_opt_plane_mirror",
+      "name": "平面镜成像特点",
+      "domain": "声与光",
+      "stdCodes": ["MOE2022:2.3.3"],
+      "misconceptionTags": ["M_OPT_MIRROR_SIZE"],
+      "mathLinks": [
+        {
+          "id": "math_symmetry_visual_angle",
+          "skill": "轴对称图形性质与视角大小比较",
+          "probeCue": "区分轴对称成像的几何高度(像高=物高)与人眼视角夹角(近大远小)。"
+        }
+      ]
+    },
+    {
+      "id": "phy_opt_refraction",
+      "name": "光的折射规律",
+      "domain": "声与光",
+      "stdCodes": ["MOE2022:2.3.4"],
+      "misconceptionTags": ["M_OPT_REFRACT_ALWAYS_NORMAL"],
+      "mathLinks": [
+        {
+          "id": "math_angle_inequality",
+          "skill": "法线两侧角度大小比较",
+          "probeCue": "比较法线两侧角的大小关系：空气中的角度始终大于水或玻璃中的角度。"
+        }
+      ]
+    },
+    {
+      "id": "phy_lens_imaging",
+      "name": "凸透镜成像规律",
+      "domain": "声与光",
+      "stdCodes": ["MOE2022:2.3.5"],
+      "misconceptionTags": ["M_LENS_HALF_BLOCK", "M_LENS_VIRTUAL_UNSEEN"],
+      "mathLinks": [
+        {
+          "id": "math_interval_reverse_ray",
+          "skill": "区间不等式与反向延长线交点",
+          "probeCue": "关注 u < f 区间条件及两条发散射线的反向延长线交点。"
+        }
+      ]
+    },
+    {
+      "id": "phy_phase_vapor_condense",
+      "name": "汽化与液化",
+      "domain": "物质的形态和变化",
+      "stdCodes": ["MOE2022:1.1.2"],
+      "misconceptionTags": ["M_PHASE_WHITE_GAS"],
+      "mathLinks": []
+    },
+    {
+      "id": "phy_phase_melting",
+      "name": "晶体熔化与凝固图像",
+      "domain": "物质的形态和变化",
+      "stdCodes": ["MOE2022:1.1.2"],
+      "misconceptionTags": ["M_PHASE_TEMP_RISE"],
+      "mathLinks": [
+        {
+          "id": "math_piecewise_plateau",
+          "skill": "分段函数图像水平平台段识别",
+          "probeCue": "读取 T-t 分段函数图像：水平平台段表示随时间 t 推进，函数值 T 保持恒定。"
+        }
+      ]
+    },
+    {
+      "id": "phy_phase_boiling",
+      "name": "液体沸腾条件",
+      "domain": "物质的形态和变化",
+      "stdCodes": ["MOE2022:1.1.2"],
+      "misconceptionTags": ["M_PHASE_BOIL_AT_100"],
+      "mathLinks": [
+        {
+          "id": "math_temp_diff_zero",
+          "skill": "温差判据 ΔT = 0",
+          "probeCue": "判断热传递判据 ΔT = T外 - T内 = 0，温差为零时净热流归零。"
+        }
+      ]
+    },
+    {
+      "id": "phy_motion_avg_speed",
+      "name": "速度与平均速度",
+      "domain": "机械运动",
+      "stdCodes": ["MOE2022:2.2.3"],
+      "misconceptionTags": ["M_MOTION_AVG_SPEED"],
+      "mathLinks": [
+        {
+          "id": "math_weighted_ratio",
+          "skill": "总路程与总时间比值（非算术平均）",
+          "probeCue": "两段路程相等但用时不相等时，平均速度是总路程除以总时间，不能算术平均。"
+        }
+      ]
+    },
+    {
+      "id": "phy_motion_st_vt_graph",
+      "name": "s-t 与 v-t 运动图像",
+      "domain": "机械运动",
+      "stdCodes": ["MOE2022:2.2.3"],
+      "misconceptionTags": ["M_MOTION_GRAPH_CONFUSE"],
+      "mathLinks": [
+        {
+          "id": "math_coord_slope",
+          "skill": "直角坐标系读轴与一次函数斜率",
+          "probeCue": "先读纵轴物理量(s 或 v)，再判斜率(s-t 斜率是速度，v-t 水平线表示匀速)。"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    { "from": "phy_sound_propagation", "to": "phy_sound_pitch_loudness", "strength": "soft" },
+    { "from": "phy_opt_rectilinear", "to": "phy_opt_reflection", "strength": "hard" },
+    { "from": "phy_opt_reflection", "to": "phy_opt_plane_mirror", "strength": "hard" },
+    { "from": "phy_opt_reflection", "to": "phy_opt_refraction", "strength": "hard" },
+    { "from": "phy_opt_refraction", "to": "phy_lens_imaging", "strength": "hard" },
+    { "from": "phy_phase_melting", "to": "phy_phase_boiling", "strength": "soft" },
+    { "from": "phy_phase_vapor_condense", "to": "phy_phase_boiling", "strength": "hard" },
+    { "from": "phy_motion_avg_speed", "to": "phy_motion_st_vt_graph", "strength": "hard" }
+  ]
+}

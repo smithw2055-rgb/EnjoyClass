@@ -1,0 +1,113 @@
+{
+  "edition": "suke_2024_g8a",
+  "title": "苏科版初中物理八年级上册（2024–2026修订）",
+  "chapters": [
+    {
+      "chapterId": 1,
+      "name": "声现象",
+      "experiments": [
+        {
+          "experimentId": 1,
+          "code": "Ch1_Sound_Oscilloscope",
+          "name": "双通道示波器：音调、响度与音色",
+          "conceptIds": ["phy_sound_pitch_loudness"],
+          "targetTags": ["M_SOUND_PITCH_LOUDNESS"]
+        },
+        {
+          "experimentId": 2,
+          "code": "Ch1_Sound_Propagation",
+          "name": "340 m 长管赛跑与真空罩停振",
+          "conceptIds": ["phy_sound_propagation"],
+          "targetTags": ["M_SOUND_SPEED_LOUDNESS", "M_SOUND_STOP_VIBRATION"]
+        }
+      ]
+    },
+    {
+      "chapterId": 2,
+      "name": "光现象",
+      "experiments": [
+        {
+          "experimentId": 1,
+          "code": "Ch2_Optics_Pinhole",
+          "name": "针孔成像与影子对比",
+          "conceptIds": ["phy_opt_rectilinear"],
+          "targetTags": ["M_OPT_SHADOW_IMAGE"]
+        },
+        {
+          "experimentId": 2,
+          "code": "Ch2_Optics_Reflection",
+          "name": "平面镜反射与法线转角",
+          "conceptIds": ["phy_opt_reflection"],
+          "targetTags": ["M_OPT_REFLECT_ANGLE"]
+        },
+        {
+          "experimentId": 3,
+          "code": "Ch2_Optics_PlaneMirror",
+          "name": "平面镜成像视角与等大验证",
+          "conceptIds": ["phy_opt_plane_mirror"],
+          "targetTags": ["M_OPT_MIRROR_SIZE"]
+        }
+      ]
+    },
+    {
+      "chapterId": 3,
+      "name": "光的折射 透镜",
+      "experiments": [
+        {
+          "experimentId": 1,
+          "code": "Ch3_Optics_Refraction",
+          "name": "空气-水可逆折射光路",
+          "conceptIds": ["phy_opt_refraction"],
+          "targetTags": ["M_OPT_REFRACT_ALWAYS_NORMAL"]
+        },
+        {
+          "experimentId": 2,
+          "code": "Ch3_Optics_ConvexLens",
+          "name": "凸透镜成像动态光路追踪实验室",
+          "conceptIds": ["phy_lens_imaging"],
+          "targetTags": ["M_LENS_HALF_BLOCK", "M_LENS_VIRTUAL_UNSEEN"]
+        }
+      ]
+    },
+    {
+      "chapterId": 4,
+      "name": "物态变化",
+      "experiments": [
+        {
+          "experimentId": 1,
+          "code": "Ch4_Phase_Melting",
+          "name": "晶体熔化吸热与平台期粒子场",
+          "conceptIds": ["phy_phase_melting"],
+          "targetTags": ["M_PHASE_TEMP_RISE"]
+        },
+        {
+          "experimentId": 2,
+          "code": "Ch4_Phase_Boiling",
+          "name": "套杯沸腾与白气微观放大镜",
+          "conceptIds": ["phy_phase_vapor_condense", "phy_phase_boiling"],
+          "targetTags": ["M_PHASE_WHITE_GAS", "M_PHASE_BOIL_AT_100"]
+        }
+      ]
+    },
+    {
+      "chapterId": 5,
+      "name": "物体的运动",
+      "experiments": [
+        {
+          "experimentId": 1,
+          "code": "Ch5_Motion_DualGraph",
+          "name": "小车运动双图联动槽（s-t / v-t）",
+          "conceptIds": ["phy_motion_st_vt_graph"],
+          "targetTags": ["M_MOTION_GRAPH_CONFUSE"]
+        },
+        {
+          "experimentId": 2,
+          "code": "Ch5_Motion_ExtremeTrack",
+          "name": "100 m 极值赛道与平均速度",
+          "conceptIds": ["phy_motion_avg_speed"],
+          "targetTags": ["M_MOTION_AVG_SPEED"]
+        }
+      ]
+    }
+  ]
+}
