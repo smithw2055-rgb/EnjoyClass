@@ -139,6 +139,13 @@ if(ENJOYCLASS_ENABLE_TESTS)
     enjoyclass_apply_no_rtti(enjoyclass_acoustics_optics_tests)
     add_test(NAME enjoyclass_acoustics_optics_tests COMMAND enjoyclass_acoustics_optics_tests)
 
+    add_executable(enjoyclass_ch02_light_tests
+        tests/ch02_light_engine_tests.cpp
+    )
+    target_link_libraries(enjoyclass_ch02_light_tests PRIVATE enjoyclass_physics_core)
+    enjoyclass_apply_no_rtti(enjoyclass_ch02_light_tests)
+    add_test(NAME enjoyclass_ch02_light_tests COMMAND enjoyclass_ch02_light_tests)
+
     add_executable(enjoyclass_hybrid_tutor_tests
         tests/hybrid_tutor_tests.cpp
     )
