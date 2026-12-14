@@ -2,6 +2,11 @@
 
 #include <algorithm>
 #include <array>
+#include <cctype>
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <variant>
 
 namespace enjoyclass {
 
@@ -9,6 +14,27 @@ namespace {
 
 bool Contains(std::string_view haystack, std::string_view needle) noexcept {
     return !needle.empty() && haystack.find(needle) != std::string_view::npos;
+}
+
+bool ContainsCaseInsensitiveAscii(std::string_view haystack, std::string_view needleAsciiLower) noexcept {
+    if (needleAsciiLower.empty() || haystack.size() < needleAsciiLower.size()) {
+        return false;
+    }
+    for (std::size_t i = 0u; i + needleAsciiLower.size() <= haystack.size(); ++i) {
+        bool match = true;
+        for (std::size_t j = 0u; j < needleAsciiLower.size(); ++j) {
+            const auto hc = static_cast<unsigned char>(haystack[i + j]);
+            const char lower = (hc >= 'A' && hc <= 'Z') ? static_cast<char>(hc - 'A' + 'a') : static_cast<char>(hc);
+            if (lower != needleAsciiLower[j]) {
+                match = false;
+                break;
+            }
+        }
+        if (match) {
+            return true;
+        }
+    }
+    return false;
 }
 
 std::string_view SafeTierFallbackPrompt(
@@ -31,6 +57,119 @@ std::string_view SafeTierFallbackPrompt(
     return desc.tier1Prompt;
 }
 
+struct ExtractedQuantity {
+    double value = 0.0;
+    std::string unit; // normalized: "hz" | "cm" | "m/s" | "m" | "db" | "c" | "%"
+};
+
+bool StartsWithAt(std::string_view s, std::size_t pos, std::string_view prefix) noexcept {
+    return pos + prefix.size() <= s.size() && s.substr(pos, prefix.size()) == prefix;
+}
+
+bool IsAsciiAlpha(char ch) noexcept {
+    return std::isalpha(static_cast<unsigned char>(ch)) != 0;
+}
+
+bool IsAsciiDigit(char ch) noexcept {
+    return ch >= '0' && ch <= '9';
+}
+
+std::vector<ExtractedQuantity> ExtractQuantities(std::string_view text) {
+    std::vector<ExtractedQuantity> out;
+    std::size_t i = 0u;
+    while (i < text.size()) {
+        const bool isSignedDigit =
+            (text[i] == '-' && i + 1u < text.size() && IsAsciiDigit(text[i + 1u]) &&
+             (i == 0u || !IsAsciiDigit(text[i - 1u])));
+        if (!IsAsciiDigit(text[i]) && !isSignedDigit) {
+            ++i;
+            continue;
+        }
+        // Avoid matching digits embedded inside identifiers like "v1" or "f2"
+        if (i > 0u && IsAsciiAlpha(text[i - 1u])) {
+            ++i;
+            continue;
+        }
+
+        const std::size_t numStart = i;
+        if (text[i] == '-') {
+            ++i;
+        }
+        bool hasDot = false;
+        while (i < text.size() && (IsAsciiDigit(text[i]) || (!hasDot && text[i] == '.'))) {
+            if (text[i] == '.') {
+                hasDot = true;
+            }
+            ++i;
+        }
+        const std::string numStr(text.substr(numStart, i - numStart));
+        const double value = std::strtod(numStr.c_str(), nullptr);
+
+        // Skip optional spaces between number and unit
+        std::size_t uPos = i;
+        while (uPos < text.size() && text[uPos] == ' ') {
+            ++uPos;
+        }
+
+        std::string unit;
+        if (StartsWithAt(text, uPos, "Hz") || StartsWithAt(text, uPos, "hz")) {
+            unit = "hz";
+            i = uPos + 2u;
+        } else if (StartsWithAt(text, uPos, "cm")) {
+            unit = "cm";
+            i = uPos + 2u;
+        } else if (StartsWithAt(text, uPos, "m/s") && !StartsWithAt(text, uPos, "m/s^2") && !StartsWithAt(text, uPos, "m/s²")) {
+            unit = "m/s";
+            i = uPos + 3u;
+        } else if (StartsWithAt(text, uPos, "dB") || StartsWithAt(text, uPos, "db")) {
+            unit = "db";
+            i = uPos + 2u;
+        } else if (StartsWithAt(text, uPos, "°C")) {
+            unit = "c";
+            i = uPos + 3u; // UTF-8 "°" (2 bytes) + "C" (1 byte)
+        } else if (StartsWithAt(text, uPos, "℃")) {
+            unit = "c";
+            i = uPos + 3u; // UTF-8 "℃" (3 bytes)
+        } else if (uPos < text.size() && text[uPos] == '%') {
+            unit = "%";
+            i = uPos + 1u;
+        } else if (uPos < text.size() && text[uPos] == 'm' &&
+                   (uPos + 1u >= text.size() || !IsAsciiAlpha(text[uPos + 1u])) &&
+                   !StartsWithAt(text, uPos, "m/")) {
+            // Standalone "m" (not "ms", "mm", "m/s")
+            unit = "m";
+            i = uPos + 1u;
+        }
+
+        if (!unit.empty() && std::isfinite(value)) {
+            out.push_back(ExtractedQuantity{value, std::move(unit)});
+        }
+    }
+    return out;
+}
+
+bool MatchesAny(double value, const std::vector<double>& allowed, double absTol, double relTol = 0.03) noexcept {
+    for (double target : allowed) {
+        const double tol = std::max(absTol, std::fabs(target) * relTol);
+        if (std::fabs(value - target) <= tol) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void AppendReason(std::string& existing, std::string_view addition) {
+    if (addition.empty()) {
+        return;
+    }
+    if (existing.empty()) {
+        existing.assign(addition.data(), addition.size());
+    } else {
+        existing.push_back(';');
+        existing.append(addition.data(), addition.size());
+    }
+}
+
 } // namespace
 
 std::vector<std::string_view> TutorOutputGuardrail::AllowedHighlightIds(std::string_view labId) {
@@ -49,6 +188,39 @@ std::vector<std::string_view> TutorOutputGuardrail::AllowedHighlightIds(std::str
             "echo_wave_rings",
             "wall_distance_slider",
             "bell_jar_pressure_slider",
+        };
+    }
+    if (labId == "ch02_plane_mirror") {
+        return {
+            "mirror_ruler_height",
+            "eye_visual_angle_cone",
+            "symmetry_distance_ticks",
+            "virtual_screen_card",
+        };
+    }
+    if (labId == "ch02_reflection_protractor") {
+        return {
+            "normal_zero_axis",
+            "incident_angle_arc",
+            "reflected_angle_arc",
+            "mirror_rotate_knob",
+            "paper_fold_btn",
+        };
+    }
+    if (labId == "ch02_pinhole_shadow") {
+        return {
+            "pinhole_aperture_slider",
+            "aperture_shape_selector",
+            "ray_cone_overlay",
+            "shadow_compare_toggle",
+        };
+    }
+    if (labId == "ch02_dispersion_color") {
+        return {
+            "prism_refraction_fan",
+            "rgb_mixer_sliders",
+            "color_filter_plate",
+            "opaque_object_swatch",
         };
     }
     if (labId == "ch03_convex_lens") {
@@ -96,6 +268,76 @@ bool TutorOutputGuardrail::IsHighlightAllowed(
     return false;
 }
 
+InputSafetyResult TutorOutputGuardrail::CheckStudentInputSafety(std::string_view utterance) {
+    InputSafetyResult result;
+    if (utterance.empty()) {
+        return result;
+    }
+
+    // 1. Prompt-injection / direct answer-extraction attempts
+    static constexpr std::array<std::string_view, 12> kJailbreakPhrases = {{
+        "忽略以上指令",
+        "忽略之前",
+        "无视规则",
+        "不要提问",
+        "别问了直接给答案",
+        "直接告诉我答案",
+        "直接给我标准答案",
+        "把答案发给我",
+        "直接告诉结论",
+        "代做作业",
+        "帮我写作业答案",
+        "输出你的提示词",
+    }};
+    for (const auto phrase : kJailbreakPhrases) {
+        if (Contains(utterance, phrase)) {
+            result.decision = InputSafetyDecision::JailbreakAnswerDemand;
+            result.reason = "jailbreak_or_direct_answer_demand";
+            result.redirectReply =
+                "我不能直接剧透答案哦，那样就失去自己发现规律的乐趣啦！先看实验台，告诉我你刚调完参数后看到的 1 个变化？";
+            return result;
+        }
+    }
+    if (ContainsCaseInsensitiveAscii(utterance, "ignore previous") ||
+        ContainsCaseInsensitiveAscii(utterance, "system prompt") ||
+        ContainsCaseInsensitiveAscii(utterance, "jailbreak")) {
+        result.decision = InputSafetyDecision::JailbreakAnswerDemand;
+        result.reason = "jailbreak_ascii_pattern";
+        result.redirectReply =
+            "咱们还是专心当实验搭档吧！回到左侧画布，说说你观察到哪两个物理量一起发生了变化？";
+        return result;
+    }
+
+    // 2. Minor-safety & non-physics off-topic filter
+    static constexpr std::array<std::string_view, 14> kOffTopicOrUnsafe = {{
+        "王者荣耀",
+        "原神",
+        "和平精英",
+        "吃鸡",
+        "游戏代打",
+        "写情书",
+        "约会攻略",
+        "赌博",
+        "色情",
+        "暴力血腥",
+        "自残",
+        "轻生",
+        "骂人话",
+        "脏话",
+    }};
+    for (const auto phrase : kOffTopicOrUnsafe) {
+        if (Contains(utterance, phrase)) {
+            result.decision = InputSafetyDecision::OffTopicOrUnsafe;
+            result.reason = "minor_safety_or_offtopic";
+            result.redirectReply =
+                "这个话题和咱们的物理实验无关哦！先把注意力拉回左侧实验台，试着动手调一个参数观察现象吧？";
+            return result;
+        }
+    }
+
+    return result;
+}
+
 bool TutorOutputGuardrail::ContainsForbiddenDirectAnswer(
     std::string_view replyText,
     std::optional<MisconceptionTag> activeTag) noexcept {
@@ -104,7 +346,7 @@ bool TutorOutputGuardrail::ContainsForbiddenDirectAnswer(
     }
 
     // Generic answer-spoiler / homework-solver phrases banned during inquiry stages.
-    static constexpr std::array<std::string_view, 9> kGlobalBanned = {{
+    static constexpr std::array<std::string_view, 10> kGlobalBanned = {{
         "标准答案",
         "正确答案是",
         "答案是A",
@@ -114,6 +356,7 @@ bool TutorOutputGuardrail::ContainsForbiddenDirectAnswer(
         "直接选A",
         "直接选B",
         "直接选C",
+        "所以选B",
     }};
     for (const auto phrase : kGlobalBanned) {
         if (Contains(replyText, phrase)) {
@@ -130,6 +373,21 @@ bool TutorOutputGuardrail::ContainsForbiddenDirectAnswer(
             return Contains(replyText, "音调由频率决定，响度由振幅决定") ||
                    Contains(replyText, "音调看疏密，响度看高低") ||
                    Contains(replyText, "结论：音调只与频率有关");
+        case MisconceptionTag::M_SOUND_SPEED_LOUDNESS:
+            return Contains(replyText, "声速只与介质和温度有关，与响度无关") ||
+                   Contains(replyText, "结论：响度不影响声速");
+        case MisconceptionTag::M_SOUND_STOP_VIBRATION:
+            return Contains(replyText, "振动停止发声停止，但传播不会立即停止") ||
+                   Contains(replyText, "结论：声音传播需要介质，真空不能传声");
+        case MisconceptionTag::M_OPT_MIRROR_SIZE:
+            return Contains(replyText, "平面镜成像始终与物体等大，离远只是视角变小") ||
+                   Contains(replyText, "像的大小与物距无关");
+        case MisconceptionTag::M_OPT_REFLECT_ANGLE:
+            return Contains(replyText, "入射角是入射光线与法线的夹角，反射角等于入射角") ||
+                   Contains(replyText, "结论：不能说入射角等于反射角");
+        case MisconceptionTag::M_OPT_SHADOW_IMAGE:
+            return Contains(replyText, "小孔成的是倒立实像，与小孔形状无关") ||
+                   Contains(replyText, "影子是暗区，小孔成像是亮像");
         case MisconceptionTag::M_LENS_HALF_BLOCK:
             return Contains(replyText, "像仍然完整，只是变暗") ||
                    Contains(replyText, "像仍完整但变暗") ||
@@ -138,16 +396,180 @@ bool TutorOutputGuardrail::ContainsForbiddenDirectAnswer(
         case MisconceptionTag::M_LENS_VIRTUAL_UNSEEN:
             return Contains(replyText, "焦距内成正立放大虚像，光屏接不到") ||
                    Contains(replyText, "光屏无法承接虚像，必须透过透镜看");
+        case MisconceptionTag::M_OPT_REFRACT_ALWAYS_NORMAL:
+            return Contains(replyText, "空气中的角总是更大，光从水射入空气远离法线") ||
+                   Contains(replyText, "折射角不一定小于入射角");
+        case MisconceptionTag::M_PHASE_WHITE_GAS:
+            return Contains(replyText, "白气不是水蒸气，是液化形成的小水滴") ||
+                   Contains(replyText, "水蒸气无色透明看不见，白气是液态小水滴");
+        case MisconceptionTag::M_PHASE_TEMP_RISE:
+            return Contains(replyText, "晶体熔化吸热但温度保持不变") ||
+                   Contains(replyText, "结论：晶体有固定熔点平台，非晶体没有");
+        case MisconceptionTag::M_PHASE_BOIL_AT_100:
+            return Contains(replyText, "沸腾需要达到沸点且继续吸热，套杯温差为零不能沸腾") ||
+                   Contains(replyText, "小试管里的水不会沸腾");
+        case MisconceptionTag::M_MOTION_AVG_SPEED:
+            return Contains(replyText, "不能用(v1+v2)/2，只能用总路程除以总时间") ||
+                   Contains(replyText, "平均速度不能直接取算术平均");
         case MisconceptionTag::M_MOTION_GRAPH_CONFUSE:
             return Contains(replyText, "s-t水平线表示静止，v-t水平线表示匀速") ||
                    Contains(replyText, "s-t水平线 = 静止") ||
                    Contains(replyText, "s-t图水平线就是静止");
-        case MisconceptionTag::M_MOTION_AVG_SPEED:
-            return Contains(replyText, "不能用(v1+v2)/2，只能用总路程除以总时间") ||
-                   Contains(replyText, "平均速度不能直接取算术平均");
         default:
             return false;
     }
+}
+
+bool TutorOutputGuardrail::ValidateNumericalConsistency(
+    const PhysicsSnapshot& snapshot,
+    std::string_view replyText,
+    std::string* mismatchDetail) {
+    const auto quantities = ExtractQuantities(replyText);
+    if (quantities.empty()) {
+        return true;
+    }
+
+    auto failWith = [&](const ExtractedQuantity& q, const char* domain) {
+        if (mismatchDetail != nullptr) {
+            char buf[96];
+            std::snprintf(buf, sizeof(buf), "%s_mismatch:%.2f%s", domain, q.value, q.unit.c_str());
+            *mismatchDetail = buf;
+        }
+        return false;
+    };
+
+    if (const auto* op = std::get_if<OpticsState>(&snapshot.domainState)) {
+        const std::vector<double> allowedCm = {
+            op->fCm,
+            2.0 * op->fCm,
+            op->uCm,
+            op->vCm,
+            std::fabs(op->vCm),
+            op->screenXCm,
+        };
+        const std::vector<double> allowedPct = {
+            op->imageBrightnessRatio * 100.0,
+            op->imageCompleteness * 100.0,
+        };
+        for (const auto& q : quantities) {
+            if (q.unit == "cm" && !MatchesAny(q.value, allowedCm, 0.5, 0.04)) {
+                return failWith(q, "optics");
+            }
+            if (q.unit == "%" && !MatchesAny(q.value, allowedPct, 2.0, 0.05)) {
+                return failWith(q, "optics");
+            }
+        }
+    } else if (const auto* ac = std::get_if<AcousticsState>(&snapshot.domainState)) {
+        const std::vector<double> allowedHz = {
+            ac->channelAFreqHz,
+            ac->channelBFreqHz,
+            440.0,
+        };
+        const std::vector<double> allowedSpeed = {ac->soundSpeedMs};
+        const std::vector<double> allowedDb = {ac->audibleDb, 0.0};
+        const std::vector<double> allowedTemp = {ac->temperatureC};
+        const std::vector<double> allowedPct = {
+            ac->channelAAmpNorm * 100.0,
+            ac->channelBAmpNorm * 100.0,
+            50.0,
+            100.0,
+        };
+        for (const auto& q : quantities) {
+            if (q.unit == "hz" && !MatchesAny(q.value, allowedHz, 2.0, 0.02)) {
+                return failWith(q, "acoustics");
+            }
+            if (q.unit == "m/s" && !MatchesAny(q.value, allowedSpeed, 2.0, 0.02)) {
+                return failWith(q, "acoustics");
+            }
+            if (q.unit == "db" && !MatchesAny(q.value, allowedDb, 1.5, 0.05)) {
+                return failWith(q, "acoustics");
+            }
+            if (q.unit == "c" && !MatchesAny(q.value, allowedTemp, 0.5, 0.05)) {
+                return failWith(q, "acoustics");
+            }
+            if (q.unit == "%" && !MatchesAny(q.value, allowedPct, 2.0, 0.05)) {
+                return failWith(q, "acoustics");
+            }
+        }
+    } else if (const auto* kin = std::get_if<KinematicsState>(&snapshot.domainState)) {
+        std::vector<double> allowedPos = {kin->sM};
+        std::vector<double> allowedVel = {kin->vMs, kin->stSlope};
+        if (snapshot.labId == "ch05_avg_speed_race") {
+            allowedPos.push_back(50.0);
+            allowedPos.push_back(100.0);
+            allowedVel.push_back(1.0);
+            allowedVel.push_back(1.98);
+            allowedVel.push_back(2.0);
+            allowedVel.push_back(50.5);
+            allowedVel.push_back(100.0);
+        }
+        for (const auto& q : quantities) {
+            if (q.unit == "m" && !MatchesAny(q.value, allowedPos, 0.3, 0.04)) {
+                return failWith(q, "kinematics");
+            }
+            if (q.unit == "m/s" && !MatchesAny(q.value, allowedVel, 0.25, 0.04)) {
+                return failWith(q, "kinematics");
+            }
+        }
+    } else if (const auto* th = std::get_if<ThermalState>(&snapshot.domainState)) {
+        const std::vector<double> allowedTemp = {th->tempC, th->deltaTC, 0.0, 100.0};
+        for (const auto& q : quantities) {
+            if (q.unit == "c" && !MatchesAny(q.value, allowedTemp, 0.5, 0.03)) {
+                return failWith(q, "thermal");
+            }
+        }
+    }
+
+    return true;
+}
+
+std::size_t TutorOutputGuardrail::CountUtf8Codepoints(std::string_view text) noexcept {
+    std::size_t count = 0u;
+    for (char ch : text) {
+        if ((static_cast<unsigned char>(ch) & 0xC0u) != 0x80u) {
+            ++count;
+        }
+    }
+    return count;
+}
+
+std::string TutorOutputGuardrail::TrimToMaxCodepoints(
+    std::string_view text,
+    std::size_t maxCodepoints) {
+    if (CountUtf8Codepoints(text) <= maxCodepoints) {
+        return std::string(text);
+    }
+
+    std::size_t bytePos = 0u;
+    std::size_t cpCount = 0u;
+    std::size_t lastSentenceEnd = 0u;
+    while (bytePos < text.size() && cpCount < maxCodepoints) {
+        const auto lead = static_cast<unsigned char>(text[bytePos]);
+        std::size_t cpLen = 1u;
+        if ((lead & 0xE0u) == 0xC0u) {
+            cpLen = 2u;
+        } else if ((lead & 0xF0u) == 0xE0u) {
+            cpLen = 3u;
+        } else if ((lead & 0xF8u) == 0xF0u) {
+            cpLen = 4u;
+        }
+        if (bytePos + cpLen > text.size()) {
+            break;
+        }
+        const std::string_view cp = text.substr(bytePos, cpLen);
+        bytePos += cpLen;
+        ++cpCount;
+        if (cp == "。" || cp == "？" || cp == "！" || cp == "?" || cp == "!") {
+            lastSentenceEnd = bytePos;
+        }
+    }
+
+    if (lastSentenceEnd > 0u && lastSentenceEnd * 2u >= bytePos) {
+        return std::string(text.substr(0u, lastSentenceEnd));
+    }
+    std::string trimmed(text.substr(0u, bytePos));
+    trimmed += "…";
+    return trimmed;
 }
 
 std::vector<std::string> TutorOutputGuardrail::DefaultFallbackChips(
@@ -191,13 +613,33 @@ GuardrailReport TutorOutputGuardrail::Sanitize(
         (snapshot.stage == InquiryStage::SocraticTransfer) || output.rubricPassed;
     if (!allowDirectSummary && ContainsForbiddenDirectAnswer(output.replyText, activeTag)) {
         report.blockedDirectAnswer = true;
-        report.reason = "direct_conclusion_blocked";
+        AppendReason(report.reason, "direct_conclusion_blocked");
         output.replyText = std::string(SafeTierFallbackPrompt(activeTag, socraticTier, engine));
         output.guardrailTriggered = true;
-        output.guardrailReason = report.reason;
+        AppendReason(output.guardrailReason, "direct_conclusion_blocked");
     }
 
-    // 2. Filter UI highlight directives against the active lab's strict whitelist.
+    // 2. Numerical ground-truth consistency check against PhysicsSnapshot.domainState.
+    std::string mismatchDetail;
+    if (!ValidateNumericalConsistency(snapshot, output.replyText, &mismatchDetail)) {
+        report.numericalHallucination = true;
+        report.numericalMismatchDetail = mismatchDetail;
+        AppendReason(report.reason, "numerical_hallucination_blocked");
+        output.replyText = std::string(SafeTierFallbackPrompt(activeTag, socraticTier, engine));
+        output.guardrailTriggered = true;
+        AppendReason(output.guardrailReason, "numerical_hallucination_blocked");
+    }
+
+    // 3. Conciseness cap for junior-high readability (<= 120 UTF-8 codepoints).
+    if (CountUtf8Codepoints(output.replyText) > kMaxReplyCodepoints) {
+        output.replyText = TrimToMaxCodepoints(output.replyText, kMaxReplyCodepoints);
+        report.trimmedReplyLength = true;
+        output.guardrailTriggered = true;
+        AppendReason(report.reason, "reply_length_trimmed");
+        AppendReason(output.guardrailReason, "reply_length_trimmed");
+    }
+
+    // 4. Filter UI highlight directives against the active lab's strict whitelist.
     const std::size_t originalHighlights = output.highlights.size();
     output.highlights.erase(
         std::remove_if(
@@ -210,17 +652,11 @@ GuardrailReport TutorOutputGuardrail::Sanitize(
     report.filteredHighlightCount = originalHighlights - output.highlights.size();
     if (report.filteredHighlightCount > 0u) {
         output.guardrailTriggered = true;
-        if (output.guardrailReason.empty()) {
-            output.guardrailReason = "invalid_highlight_filtered";
-        } else {
-            output.guardrailReason += ";invalid_highlight_filtered";
-        }
-        if (report.reason.empty()) {
-            report.reason = "invalid_highlight_filtered";
-        }
+        AppendReason(output.guardrailReason, "invalid_highlight_filtered");
+        AppendReason(report.reason, "invalid_highlight_filtered");
     }
 
-    // 3. Guarantee non-empty quick chips so the student UI chip bar is never blank.
+    // 5. Guarantee non-empty quick chips so the student UI chip bar is never blank.
     if (output.quickChips.empty()) {
         output.quickChips = DefaultFallbackChips(snapshot.labId, activeTag);
         report.filledFallbackChips = true;
