@@ -36,6 +36,8 @@ add_library(enjoyclass_physics_core STATIC
     src/physics_core/src/KinematicsEngine.cpp
     src/physics_core/src/AcousticsEngine.cpp
     src/physics_core/src/OpticsEngine.cpp
+    src/physics_core/src/TutorOutputGuardrail.cpp
+    src/physics_core/src/LocalRuleTutorProvider.cpp
 )
 target_include_directories(enjoyclass_physics_core
     PUBLIC
