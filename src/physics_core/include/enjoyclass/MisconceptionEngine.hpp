@@ -77,9 +77,13 @@ public:
 
     [[nodiscard]] static const MisconceptionDescriptor& Describe(MisconceptionTag tag) noexcept;
     [[nodiscard]] static std::string_view TagCode(MisconceptionTag tag) noexcept;
+    [[nodiscard]] static std::optional<MisconceptionTag> TagFromCode(std::string_view code) noexcept;
     [[nodiscard]] static std::string_view RequiredVisualCheckId(MisconceptionTag tag) noexcept;
 
     void Reset() noexcept;
+
+    // Restores a persisted MisconceptionRecord verbatim (used on session restart recovery).
+    void RestoreRecord(MisconceptionTag tag, const MisconceptionRecord& record) noexcept;
 
     // Direct trigger: UNSEEN/ACTIVE/VERIFYING -> ACTIVE; RESOLVED -> RELAPSED (highest priority).
     void Trigger(MisconceptionTag tag, TriggerSource source) noexcept;
