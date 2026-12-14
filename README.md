@@ -18,11 +18,11 @@
 ## 里程碑进度（八年级上册）
 
 - [x] **M0 基建底座**：仓库初始化、CMake 构建体系、`Aero.Physics.Kit` 骨架、`PhysicsSnapshot` / `MisconceptionEngine` / `IAiTutorProvider` 核心接口与单元测试
-- [ ] **M1 核心闭环**：第 5 章《物体的运动》（双图联动槽、100 m 极值赛道、参照物与追及沙箱）
-- [ ] **M2 光学与渲染压测**：第 2 章《光现象》& 第 3 章《光的折射 透镜》
-- [ ] **M3 热学与粒子 ECS**：第 4 章《物态变化》
-- [ ] **M4 声学实时 DSP**：第 1 章《声现象》（实验 1–3）
-- [ ] **M5 虚实联动与多端交付**：跨学科微实验（AR 玻璃瓶调音、视频抽帧测速）与桌面/WASM 双端打包
+- [x] **M1 核心闭环**：第 5 章《物体的运动》（`KinematicsEngine`、双图联动槽、100 m 极值赛道、参照物与追及沙箱）
+- [x] **M2 光学与渲染压测**：第 2 章《光现象》& 第 3 章《光的折射 透镜》（`OpticsEngine` 覆盖平面镜/反射量角器/小孔/色散与凸透镜）
+- [x] **M3 热学与粒子 ECS**：第 4 章《物态变化》（`ThermalPhaseEngine` 晶格熔化、套杯沸腾、白气放大镜）
+- [x] **M4 声学与中台合龙**：第 1 章《声现象》（`AcousticsEngine`）、L1/L2 双轨 `HybridTutorRouter`、`IStudentProfileStore`、`EnjoyClassCApi` 与统一主壳 `EnjoyClass_Studio`
+- [ ] **M5 虚实联动与多端交付**：跨学科真实传感器采集（麦克风实时 FFT、视频抽帧测速）与桌面/WASM 双端联调发布
 
 ## 快速构建（M0 物理核心库与单元测试）
 

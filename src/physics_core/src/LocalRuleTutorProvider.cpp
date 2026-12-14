@@ -771,18 +771,6 @@ void LocalRuleTutorProvider::RespondStream(
     }
 }
 
-void LocalRuleTutorProvider::RequestGuidance(const AiTutorRequest& request, AiTutorCallbacks callbacks) {
-    state_ = AiTutorState::FallbackOffline;
-    const std::string_view prompt = engine_.GetDeterministicFallbackPrompt(request.activeTag);
-    if (callbacks.onToken) {
-        callbacks.onToken(request.requestId, prompt);
-    }
-    state_ = AiTutorState::Idle;
-    if (callbacks.onComplete) {
-        callbacks.onComplete(request.requestId, AiTutorState::FallbackOffline, prompt);
-    }
-}
-
 void LocalRuleTutorProvider::Cancel(std::uint64_t /*requestId*/) noexcept {
     state_ = AiTutorState::Idle;
 }

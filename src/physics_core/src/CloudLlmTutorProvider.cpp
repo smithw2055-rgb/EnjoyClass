@@ -482,35 +482,6 @@ void CloudLlmTutorProvider::RespondStream(
         });
 }
 
-void CloudLlmTutorProvider::RequestGuidance(const AiTutorRequest& request, AiTutorCallbacks callbacks) {
-    TutorTurnInput input;
-    input.studentUtterance = request.studentUtterance;
-    input.inputMode = request.studentUtterance.empty() ? "system_event" : "free_text";
-    input.snapshot.misconceptions.push_back(SnapshotMisconceptionEntry{
-        std::string(MisconceptionEngine::TagCode(request.activeTag)),
-        MisconceptionStatus::Active,
-        TriggerSource::BlindPrediction,
-        request.socraticTier,
-        0u,
-        0u,
-    });
-
-    const std::uint64_t reqId = request.requestId;
-    RespondStream(
-        input,
-        [reqId, cbToken = callbacks.onToken](std::string_view chunk) {
-            if (cbToken) {
-                cbToken(reqId, chunk);
-            }
-        },
-        [this, reqId, cbComplete = callbacks.onComplete](const TutorTurnOutput& out) {
-            if (cbComplete) {
-                const AiTutorState finalState = lastTurnFailed_ ? AiTutorState::Error : AiTutorState::Idle;
-                cbComplete(reqId, finalState, out.replyText);
-            }
-        });
-}
-
 void CloudLlmTutorProvider::Cancel(std::uint64_t /*requestId*/) noexcept {
     if (activeHttpHandle_ != 0u) {
         httpClient_.Cancel(activeHttpHandle_);
