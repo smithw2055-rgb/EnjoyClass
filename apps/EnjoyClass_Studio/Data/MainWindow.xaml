@@ -4,7 +4,7 @@
   x:Class="EnjoyClass.Studio.MainWindow"
   xmlns:local="clr-namespace:EnjoyClass.Studio"
   xmlns:kit="clr-namespace:Aero.Physics.Kit"
-  Title="EnjoyClass - 初中物理 AI 探究学习系统 (八年级上册)"
+  Title="EnjoyClass - 初中物理 AI 探究学习系统 (八年级上册全 5 章)"
   Background="#F8FAFC"
   FontFamily="./#Droid Sans Fallback">
 
@@ -15,7 +15,7 @@
     </Grid.RowDefinitions>
 
     <!-- Unified Top Dark Slate Navigation & Telemetry Bar (#1E293B) -->
-    <Border Grid.Row="0" Background="#1E293B" Padding="16,0">
+    <Border Grid.Row="0" Background="#1E293B" Padding="14,0">
       <Grid VerticalAlignment="Center">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto"/>
@@ -24,16 +24,18 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-          <TextBlock Text="EnjoyClass - 八年级上册 AI 物理实验台" Foreground="#F8FAFC" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,12,0"/>
-          <Button x:Name="BtnNavMap" Content="课程地图" Padding="9,5" Margin="2,0"/>
-          <Button x:Name="BtnNavBook" Content="我的迷思本" Padding="9,5" Margin="2,0"/>
-          <Button x:Name="BtnNavCh1" Content="第1章 声学示波器" Padding="9,5" Margin="2,0"/>
-          <Button x:Name="BtnNavCh3" Content="第3章 凸透镜光路" Padding="9,5" Margin="2,0"/>
-          <Button x:Name="BtnNavCh5" Content="第5章 运动双图" Padding="9,5" Margin="2,0"/>
+          <TextBlock Text="EnjoyClass - 八上 AI 物理" Foreground="#F8FAFC" FontSize="14.5" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+          <Button x:Name="BtnNavMap" Content="课程地图" Padding="8,5" Margin="2,0"/>
+          <Button x:Name="BtnNavBook" Content="我的迷思本" Padding="8,5" Margin="2,0"/>
+          <Button x:Name="BtnNavCh1" Content="第1章 声学" Padding="8,5" Margin="2,0"/>
+          <Button x:Name="BtnNavCh2" Content="第2章 光现象" Padding="8,5" Margin="2,0"/>
+          <Button x:Name="BtnNavCh3" Content="第3章 凸透镜" Padding="8,5" Margin="2,0"/>
+          <Button x:Name="BtnNavCh4" Content="第4章 物态变化" Padding="8,5" Margin="2,0"/>
+          <Button x:Name="BtnNavCh5" Content="第5章 运动" Padding="8,5" Margin="2,0"/>
         </StackPanel>
 
         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-          <TextBlock Text="{Binding TelemetryReadout}" Foreground="#38BDF8" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+          <TextBlock Text="{Binding TelemetryReadout}" Foreground="#38BDF8" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
         </StackPanel>
       </Grid>
     </Border>
@@ -41,7 +43,7 @@
     <!-- Main Content Host: Course Map | Misconception Book | 3-Zone Workbench | Transfer Quiz Overlay -->
     <Grid Grid.Row="1">
 
-      <!-- VIEW 1: Course Map Home -->
+      <!-- VIEW 1: Course Map Home (All 5 Chapters Unlocked) -->
       <Grid x:Name="PanelCourseMap" Margin="20" Visibility="Visible">
         <Grid.RowDefinitions>
           <RowDefinition Height="Auto"/>
@@ -55,8 +57,8 @@
               <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0" Orientation="Vertical">
-              <TextBlock Text="苏科版八年级上册 - 科学探究与迷思消解课程地图" Foreground="#0F172A" FontSize="18" FontWeight="Bold" Margin="0,0,0,6"/>
-              <TextBlock Text="确定性物理仿真内核驱动 + L1/L2 双轨 AI 苏格拉底导学。完成可视化反证并通过变式迁移题后，迷思状态自动沉淀进「我的迷思本」。" Foreground="#475569" FontSize="13" TextWrapping="Wrap"/>
+              <TextBlock Text="苏科版八年级上册 - 全 5 章科学探究与迷思消解课程地图" Foreground="#0F172A" FontSize="18" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock Text="确定性物理仿真内核驱动 + L1/L2 双轨 AI 苏格拉底导学。八年级上册 5 大章节已全部解锁，完成反证观察并通过变式迁移题后自动归档至「我的迷思本」。" Foreground="#475569" FontSize="13" TextWrapping="Wrap"/>
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
               <Border Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,0,8,0">
@@ -82,20 +84,21 @@
           <Border Grid.Row="0" Grid.Column="0" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,12,12">
             <StackPanel Orientation="Vertical">
               <TextBlock Text="第一章 - 声现象（已上线）" Foreground="#1D4ED8" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
-              <TextBlock Text="实验 1：乐音三特性实时双通道示波器" Foreground="#0F172A" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
-              <TextBlock Text="靶向迷思：M_SOUND_PITCH_LOUDNESS（音调看波峰疏密 vs 响度看振幅高低）" Foreground="#475569" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <TextBlock Text="实验：乐音三特性实时双通道示波器" Foreground="#0F172A" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+              <TextBlock Text="靶向迷思：M_SOUND_PITCH_LOUDNESS（波峰疏密决定音调 vs 振幅高低决定响度）" Foreground="#475569" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
               <TextBlock Text="{Binding MapStatusCh1}" Foreground="#0D9488" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,10"/>
               <Button x:Name="BtnLaunchCh1" Content="进入第一章实验台" Padding="12,6"/>
             </StackPanel>
           </Border>
 
-          <!-- Ch2 Card -->
-          <Border Grid.Row="0" Grid.Column="1" Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,12,12">
+          <!-- Ch2 Card (Unlocked in Sprint 3) -->
+          <Border Grid.Row="0" Grid.Column="1" Background="#FFFFFF" BorderBrush="#1D4ED8" BorderThickness="1.2" CornerRadius="10" Padding="16" Margin="0,0,12,12">
             <StackPanel Orientation="Vertical">
-              <TextBlock Text="第二章 - 光现象（Sprint 3 排期）" Foreground="#64748B" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
-              <TextBlock Text="双视角平面镜 / 反射量角器 / 小孔渐变 / 色散" Foreground="#334155" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
-              <TextBlock Text="靶向迷思：M_OPT_MIRROR_SIZE、M_OPT_REFLECT_ANGLE、M_OPT_SHADOW_IMAGE" Foreground="#64748B" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
-              <TextBlock Text="细化方案与 5 道迁移题库已齐备" Foreground="#64748B" FontSize="12"/>
+              <TextBlock Text="第二章 - 光现象（已上线）" Foreground="#1D4ED8" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock Text="实验：双视角平面镜 / 反射量角器 / 小孔渐变" Foreground="#0F172A" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+              <TextBlock Text="靶向迷思：M_OPT_MIRROR_SIZE、M_OPT_REFLECT_ANGLE、M_OPT_SHADOW_IMAGE" Foreground="#475569" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <TextBlock Text="{Binding MapStatusCh2}" Foreground="#0D9488" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,10"/>
+              <Button x:Name="BtnLaunchCh2" Content="进入第二章实验台" Padding="12,6"/>
             </StackPanel>
           </Border>
 
@@ -103,47 +106,48 @@
           <Border Grid.Row="0" Grid.Column="2" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,0,12">
             <StackPanel Orientation="Vertical">
               <TextBlock Text="第三章 - 光的折射 透镜（已上线）" Foreground="#EA580C" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
-              <TextBlock Text="实验 2：凸透镜成像动态光路追踪实验室" Foreground="#0F172A" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+              <TextBlock Text="实验：凸透镜成像动态光路追踪实验室" Foreground="#0F172A" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
               <TextBlock Text="靶向迷思：M_LENS_HALF_BLOCK（黑纸遮挡半镜，像仍完整仅亮度减半）" Foreground="#475569" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
               <TextBlock Text="{Binding MapStatusCh3}" Foreground="#0D9488" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,10"/>
               <Button x:Name="BtnLaunchCh3" Content="进入第三章实验台" Padding="12,6"/>
             </StackPanel>
           </Border>
 
-          <!-- Ch4 Card -->
-          <Border Grid.Row="1" Grid.Column="0" Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,12,0">
+          <!-- Ch4 Card (Unlocked in Sprint 3) -->
+          <Border Grid.Row="1" Grid.Column="0" Background="#FFFFFF" BorderBrush="#EA580C" BorderThickness="1.2" CornerRadius="10" Padding="16" Margin="0,0,12,0">
             <StackPanel Orientation="Vertical">
-              <TextBlock Text="第四章 - 物态变化（Sprint 3 排期）" Foreground="#64748B" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
-              <TextBlock Text="晶体熔化晶格解体 / 双层套杯沸腾 / 白气放大镜" Foreground="#334155" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
-              <TextBlock Text="靶向迷思：M_PHASE_TEMP_RISE、M_PHASE_BOIL_AT_100、M_PHASE_WHITE_GAS" Foreground="#64748B" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
-              <TextBlock Text="迁移题库已预备，待落地 ThermalPhaseEngine" Foreground="#64748B" FontSize="12"/>
+              <TextBlock Text="第四章 - 物态变化（已上线）" Foreground="#EA580C" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock Text="实验：晶体熔化晶格解体 / 套杯沸腾 / 白气放大镜" Foreground="#0F172A" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+              <TextBlock Text="靶向迷思：M_PHASE_TEMP_RISE、M_PHASE_BOIL_AT_100、M_PHASE_WHITE_GAS" Foreground="#475569" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <TextBlock Text="{Binding MapStatusCh4}" Foreground="#0D9488" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,10"/>
+              <Button x:Name="BtnLaunchCh4" Content="进入第四章实验台" Padding="12,6"/>
             </StackPanel>
           </Border>
 
           <!-- Ch5 Card -->
-          <Border Grid.Row="1" Grid.Column="1" Background="#FFFFFF" BorderBrush="#1D4ED8" BorderThickness="1.5" CornerRadius="10" Padding="16" Margin="0,0,12,0">
+          <Border Grid.Row="1" Grid.Column="1" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,12,0">
             <StackPanel Orientation="Vertical">
               <TextBlock Text="第五章 - 物体的运动（全链路标杆）" Foreground="#1D4ED8" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
-              <TextBlock Text="实验 1：小车运动双图联动槽（s-t / v-t 双向绑定）" Foreground="#0F172A" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+              <TextBlock Text="实验：小车运动双图联动槽（s-t / v-t 双向绑定）" Foreground="#0F172A" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
               <TextBlock Text="靶向迷思：M_MOTION_GRAPH_CONFUSE（自由拖拽建图 + 快捷芯片 + 变式迁移弹窗）" Foreground="#475569" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
               <TextBlock Text="{Binding MapStatusCh5}" Foreground="#0D9488" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,10"/>
               <Button x:Name="BtnLaunchCh5" Content="进入第五章标杆实验" Padding="12,6"/>
             </StackPanel>
           </Border>
 
-          <!-- Sprint 2 Status Card -->
+          <!-- Sprint 3 Closure Card -->
           <Border Grid.Row="1" Grid.Column="2" Background="#0F172A" CornerRadius="10" Padding="16">
             <StackPanel Orientation="Vertical">
-              <TextBlock Text="Sprint 2 AI 导学闭环特性" Foreground="#38BDF8" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
-              <TextBlock Text="1. L1 本地快轨 + L2 流式打字机 + 越狱防直给护栏" Foreground="#E2E8F0" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
-              <TextBlock Text="2. 同源变式迁移题验收弹窗（答错重挂 + 数学关联提示）" Foreground="#E2E8F0" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
-              <TextBlock Text="3. 「我的迷思本」按 RELAPSED -> ACTIVE -> RESOLVED 排序直达" Foreground="#E2E8F0" FontSize="12" TextWrapping="Wrap"/>
+              <TextBlock Text="八年级上册全 5 章闭环达标" Foreground="#38BDF8" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+              <TextBlock Text="1. 声学 / 光现象 / 凸透镜 / 物态变化 / 运动学 5 大确定性内核全齐备" Foreground="#E2E8F0" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
+              <TextBlock Text="2. L1 本地快轨 + L2 流式网关 + 数值/角度/气压防幻觉护栏" Foreground="#E2E8F0" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
+              <TextBlock Text="3. 全 5 章「我的物理迷思本」动态优先级排序与一键直达复盘" Foreground="#E2E8F0" FontSize="12" TextWrapping="Wrap"/>
             </StackPanel>
           </Border>
         </Grid>
       </Grid>
 
-      <!-- VIEW 2: Personal Physics Misconception Book (PanelMisconceptionBook) -->
+      <!-- VIEW 2: Personal Physics Misconception Book (All 5 Chapters) -->
       <Grid x:Name="PanelMisconceptionBook" Margin="20" Visibility="Collapsed">
         <Grid.RowDefinitions>
           <RowDefinition Height="Auto"/>
@@ -151,15 +155,15 @@
           <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="10" Padding="18" Margin="0,0,0,12">
+        <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,0,10">
           <Grid>
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="*"/>
               <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0" Orientation="Vertical">
-              <TextBlock Text="我的物理迷思本 - 个人学情档案与定向复盘" Foreground="#0F172A" FontSize="18" FontWeight="Bold" Margin="0,0,0,6"/>
-              <TextBlock Text="按干预优先级排列：RELAPSED（复发高优）-> ACTIVE（待攻克）-> VERIFYING（待验收）-> RESOLVED（已消解）。点击任意卡片一键直达对应反证实验台。" Foreground="#475569" FontSize="12.5" TextWrapping="Wrap"/>
+              <TextBlock Text="我的物理迷思本 - 八年级上册全 5 章学情档案与定向复盘" Foreground="#0F172A" FontSize="17.5" FontWeight="Bold" Margin="0,0,0,4"/>
+              <TextBlock Text="按干预优先级动态排序：RELAPSED（复发高优）-> ACTIVE（待攻克）-> VERIFYING（待验收）-> RESOLVED（已消解）。点击卡片一键直达对应反证实验台。" Foreground="#475569" FontSize="12" TextWrapping="Wrap"/>
             </StackPanel>
             <Border Grid.Column="1" Background="#FFF7ED" BorderBrush="#FDBA74" BorderThickness="1" CornerRadius="8" Padding="12,8" VerticalAlignment="Center">
               <TextBlock Text="{Binding BookCountsSummary}" Foreground="#9A3412" FontSize="12.5" FontWeight="Bold"/>
@@ -167,11 +171,15 @@
           </Grid>
         </Border>
 
-        <Border Grid.Row="1" Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
-          <TextBlock Text="{Binding BookMathGapSummary}" Foreground="#1E40AF" FontSize="12.5" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <Border Grid.Row="1" Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,10">
+          <TextBlock Text="{Binding BookMathGapSummary}" Foreground="#1E40AF" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap"/>
         </Border>
 
         <Grid Grid.Row="2">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
@@ -179,38 +187,67 @@
           </Grid.ColumnDefinitions>
 
           <!-- Priority Slot 0 -->
-          <Border Grid.Column="0" Background="#FFFFFF" BorderBrush="#EA580C" BorderThickness="1.5" CornerRadius="10" Padding="16" Margin="0,0,12,0">
+          <Border Grid.Row="0" Grid.Column="0" Background="#FFFFFF" BorderBrush="#EA580C" BorderThickness="1.5" CornerRadius="10" Padding="14" Margin="0,0,10,10">
             <StackPanel Orientation="Vertical">
-              <TextBlock Text="{Binding BookSlot0Header}" Foreground="#EA580C" FontSize="14" FontWeight="Bold" Margin="0,0,0,6"/>
-              <TextBlock Text="{Binding BookSlot0Status}" Foreground="#0F172A" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8"/>
-              <TextBlock Text="{Binding BookSlot0MathCue}" Foreground="#475569" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12"/>
-              <Button x:Name="BtnBookJump0" Content="{Binding BookSlot0Action}" Padding="10,6"/>
+              <TextBlock Text="{Binding BookSlot0Header}" Foreground="#EA580C" FontSize="13.5" FontWeight="Bold" Margin="0,0,0,4"/>
+              <TextBlock Text="{Binding BookSlot0Status}" Foreground="#0F172A" FontSize="12.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
+              <TextBlock Text="{Binding BookSlot0MathCue}" Foreground="#475569" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <Button x:Name="BtnBookJump0" Content="{Binding BookSlot0Action}" Padding="10,5"/>
             </StackPanel>
           </Border>
 
           <!-- Priority Slot 1 -->
-          <Border Grid.Column="1" Background="#FFFFFF" BorderBrush="#1D4ED8" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,12,0">
+          <Border Grid.Row="0" Grid.Column="1" Background="#FFFFFF" BorderBrush="#1D4ED8" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,10,10">
             <StackPanel Orientation="Vertical">
-              <TextBlock Text="{Binding BookSlot1Header}" Foreground="#1D4ED8" FontSize="14" FontWeight="Bold" Margin="0,0,0,6"/>
-              <TextBlock Text="{Binding BookSlot1Status}" Foreground="#0F172A" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8"/>
-              <TextBlock Text="{Binding BookSlot1MathCue}" Foreground="#475569" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12"/>
-              <Button x:Name="BtnBookJump1" Content="{Binding BookSlot1Action}" Padding="10,6"/>
+              <TextBlock Text="{Binding BookSlot1Header}" Foreground="#1D4ED8" FontSize="13.5" FontWeight="Bold" Margin="0,0,0,4"/>
+              <TextBlock Text="{Binding BookSlot1Status}" Foreground="#0F172A" FontSize="12.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
+              <TextBlock Text="{Binding BookSlot1MathCue}" Foreground="#475569" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <Button x:Name="BtnBookJump1" Content="{Binding BookSlot1Action}" Padding="10,5"/>
             </StackPanel>
           </Border>
 
           <!-- Priority Slot 2 -->
-          <Border Grid.Column="2" Background="#FFFFFF" BorderBrush="#0D9488" BorderThickness="1" CornerRadius="10" Padding="16">
+          <Border Grid.Row="0" Grid.Column="2" Background="#FFFFFF" BorderBrush="#1D4ED8" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,0,10">
             <StackPanel Orientation="Vertical">
-              <TextBlock Text="{Binding BookSlot2Header}" Foreground="#0D9488" FontSize="14" FontWeight="Bold" Margin="0,0,0,6"/>
-              <TextBlock Text="{Binding BookSlot2Status}" Foreground="#0F172A" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8"/>
-              <TextBlock Text="{Binding BookSlot2MathCue}" Foreground="#475569" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12"/>
-              <Button x:Name="BtnBookJump2" Content="{Binding BookSlot2Action}" Padding="10,6"/>
+              <TextBlock Text="{Binding BookSlot2Header}" Foreground="#1D4ED8" FontSize="13.5" FontWeight="Bold" Margin="0,0,0,4"/>
+              <TextBlock Text="{Binding BookSlot2Status}" Foreground="#0F172A" FontSize="12.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
+              <TextBlock Text="{Binding BookSlot2MathCue}" Foreground="#475569" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <Button x:Name="BtnBookJump2" Content="{Binding BookSlot2Action}" Padding="10,5"/>
+            </StackPanel>
+          </Border>
+
+          <!-- Priority Slot 3 -->
+          <Border Grid.Row="1" Grid.Column="0" Background="#FFFFFF" BorderBrush="#0D9488" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,10,0">
+            <StackPanel Orientation="Vertical">
+              <TextBlock Text="{Binding BookSlot3Header}" Foreground="#0D9488" FontSize="13.5" FontWeight="Bold" Margin="0,0,0,4"/>
+              <TextBlock Text="{Binding BookSlot3Status}" Foreground="#0F172A" FontSize="12.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
+              <TextBlock Text="{Binding BookSlot3MathCue}" Foreground="#475569" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <Button x:Name="BtnBookJump3" Content="{Binding BookSlot3Action}" Padding="10,5"/>
+            </StackPanel>
+          </Border>
+
+          <!-- Priority Slot 4 -->
+          <Border Grid.Row="1" Grid.Column="1" Background="#FFFFFF" BorderBrush="#0D9488" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,10,0">
+            <StackPanel Orientation="Vertical">
+              <TextBlock Text="{Binding BookSlot4Header}" Foreground="#0D9488" FontSize="13.5" FontWeight="Bold" Margin="0,0,0,4"/>
+              <TextBlock Text="{Binding BookSlot4Status}" Foreground="#0F172A" FontSize="12.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
+              <TextBlock Text="{Binding BookSlot4MathCue}" Foreground="#475569" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <Button x:Name="BtnBookJump4" Content="{Binding BookSlot4Action}" Padding="10,5"/>
+            </StackPanel>
+          </Border>
+
+          <!-- Book Footer Tip Card -->
+          <Border Grid.Row="1" Grid.Column="2" Background="#0F172A" CornerRadius="10" Padding="14">
+            <StackPanel Orientation="Vertical">
+              <TextBlock Text="双门禁消解原则" Foreground="#38BDF8" FontSize="14" FontWeight="Bold" Margin="0,0,0,8"/>
+              <TextBlock Text="门禁 1：必须在左侧实验台完成必需的可视化反证操作（如标尺测高、晶格平台、ΔT=0 热流检查）。" Foreground="#E2E8F0" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,6"/>
+              <TextBlock Text="门禁 2：通过同源变式迁移题验收后才可转为 RESOLVED；答错复发则置顶标红复盘。" Foreground="#E2E8F0" FontSize="11.5" TextWrapping="Wrap"/>
             </StackPanel>
           </Border>
         </Grid>
       </Grid>
 
-      <!-- VIEW 3: Standardized 3-Zone Inquiry Workbench -->
+      <!-- VIEW 3: Standardized 3-Zone Inquiry Workbench (Ch1..Ch5) -->
       <Grid x:Name="PanelWorkbench" Margin="12" Visibility="Collapsed">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="*"/>
@@ -229,16 +266,29 @@
 
           <Border Grid.Row="1" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="8" Padding="10,4" Margin="0,0,0,8">
             <Grid VerticalAlignment="Center">
-              <!-- Ch5 Toolbar -->
-              <StackPanel x:Name="ToolbarCh5" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Visible">
-                <TextBlock Text="运动模式:" Foreground="#334155" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                <Button x:Name="BtnCh5Stationary" Content="静止 (5 m)" Padding="8,4" Margin="2,0"/>
-                <Button x:Name="BtnCh5Uniform" Content="匀速 (2 m/s)" Padding="8,4" Margin="2,0"/>
-                <Button x:Name="BtnCh5Accel" Content="加速 (0.5 m/s^2)" Padding="8,4" Margin="2,0"/>
-                <Button x:Name="BtnCh5FreeDrag" Content="自由拖拽建图" Padding="8,4" Margin="2,0"/>
-                <Button x:Name="BtnCh5StopSegment" Content="三段走走停停 (2s-5s静止)" Padding="8,4" Margin="6,0,2,0"/>
-                <Button x:Name="BtnCh5PlayPause" Content="{Binding Ch5PlayLabel}" Padding="10,4" Margin="8,0,2,0"/>
-                <Button x:Name="BtnCh5Reset" Content="重置" Padding="8,4" Margin="2,0"/>
+              <!-- Ch1 Toolbar -->
+              <StackPanel x:Name="ToolbarCh1" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
+                <TextBlock Text="快捷音调:" Foreground="#334155" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <Button x:Name="BtnCh1Low" Content="低音 220 Hz" Padding="8,4" Margin="2,0"/>
+                <Button x:Name="BtnCh1Mid" Content="中音 440 Hz" Padding="8,4" Margin="2,0"/>
+                <Button x:Name="BtnCh1High" Content="高音 880 Hz" Padding="8,4" Margin="2,0"/>
+                <Button x:Name="BtnCh1AmpDown" Content="振幅 -15%" Padding="8,4" Margin="8,0,2,0"/>
+                <Button x:Name="BtnCh1AmpUp" Content="振幅 +15%" Padding="8,4" Margin="2,0"/>
+                <Button x:Name="BtnCh1TimbreSine" Content="音叉" Padding="7,4" Margin="8,0,2,0"/>
+                <Button x:Name="BtnCh1TimbreFlute" Content="长笛" Padding="7,4" Margin="2,0"/>
+                <Button x:Name="BtnCh1TimbreViolin" Content="小提琴" Padding="7,4" Margin="2,0"/>
+                <Button x:Name="BtnCh1PlayPause" Content="{Binding Ch1PlayLabel}" Padding="9,4" Margin="8,0,2,0"/>
+              </StackPanel>
+
+              <!-- Ch2 Toolbar -->
+              <StackPanel x:Name="ToolbarCh2" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
+                <TextBlock Text="子实验:" Foreground="#334155" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <Button x:Name="BtnCh2ModeMirror" Content="双视角平面镜" Padding="8,4" Margin="2,0"/>
+                <Button x:Name="BtnCh2ModeReflect" Content="反射量角器" Padding="8,4" Margin="2,0"/>
+                <Button x:Name="BtnCh2ModePinhole" Content="小孔与影子" Padding="8,4" Margin="2,0"/>
+                <Button x:Name="BtnCh2ActionA" Content="{Binding Ch2ActionALabel}" Padding="8,4" Margin="10,0,2,0"/>
+                <Button x:Name="BtnCh2ActionB" Content="{Binding Ch2ActionBLabel}" Padding="8,4" Margin="2,0"/>
+                <Button x:Name="BtnCh2ActionC" Content="{Binding Ch2ActionCLabel}" Padding="8,4" Margin="2,0"/>
               </StackPanel>
 
               <!-- Ch3 Toolbar -->
@@ -253,33 +303,61 @@
                 <Button x:Name="BtnCh3AutoFocus" Content="自动对焦" Padding="8,4" Margin="2,0"/>
               </StackPanel>
 
-              <!-- Ch1 Toolbar -->
-              <StackPanel x:Name="ToolbarCh1" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
-                <TextBlock Text="快捷音调:" Foreground="#334155" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                <Button x:Name="BtnCh1Low" Content="低音 220 Hz" Padding="8,4" Margin="2,0"/>
-                <Button x:Name="BtnCh1Mid" Content="中音 440 Hz" Padding="8,4" Margin="2,0"/>
-                <Button x:Name="BtnCh1High" Content="高音 880 Hz" Padding="8,4" Margin="2,0"/>
-                <Button x:Name="BtnCh1AmpDown" Content="振幅 -15%" Padding="8,4" Margin="8,0,2,0"/>
-                <Button x:Name="BtnCh1AmpUp" Content="振幅 +15%" Padding="8,4" Margin="2,0"/>
-                <Button x:Name="BtnCh1TimbreSine" Content="音叉" Padding="7,4" Margin="8,0,2,0"/>
-                <Button x:Name="BtnCh1TimbreFlute" Content="长笛" Padding="7,4" Margin="2,0"/>
-                <Button x:Name="BtnCh1TimbreViolin" Content="小提琴" Padding="7,4" Margin="2,0"/>
-                <Button x:Name="BtnCh1PlayPause" Content="{Binding Ch1PlayLabel}" Padding="9,4" Margin="8,0,2,0"/>
+              <!-- Ch4 Toolbar -->
+              <StackPanel x:Name="ToolbarCh4" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
+                <TextBlock Text="热学实验:" Foreground="#334155" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <Button x:Name="BtnCh4ModeMelt" Content="晶体熔化仪" Padding="8,4" Margin="2,0"/>
+                <Button x:Name="BtnCh4ModeCup" Content="双层套杯沸腾" Padding="8,4" Margin="2,0"/>
+                <Button x:Name="BtnCh4ModeWhiteGas" Content="白气放大镜" Padding="8,4" Margin="2,0"/>
+                <Button x:Name="BtnCh4ActionA" Content="{Binding Ch4ActionALabel}" Padding="8,4" Margin="10,0,2,0"/>
+                <Button x:Name="BtnCh4ActionB" Content="{Binding Ch4ActionBLabel}" Padding="8,4" Margin="2,0"/>
+                <Button x:Name="BtnCh4ActionC" Content="{Binding Ch4ActionCLabel}" Padding="8,4" Margin="2,0"/>
+              </StackPanel>
+
+              <!-- Ch5 Toolbar -->
+              <StackPanel x:Name="ToolbarCh5" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Visible">
+                <TextBlock Text="运动模式:" Foreground="#334155" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <Button x:Name="BtnCh5Stationary" Content="静止 (5 m)" Padding="8,4" Margin="2,0"/>
+                <Button x:Name="BtnCh5Uniform" Content="匀速 (2 m/s)" Padding="8,4" Margin="2,0"/>
+                <Button x:Name="BtnCh5Accel" Content="加速 (0.5 m/s^2)" Padding="8,4" Margin="2,0"/>
+                <Button x:Name="BtnCh5FreeDrag" Content="自由拖拽建图" Padding="8,4" Margin="2,0"/>
+                <Button x:Name="BtnCh5StopSegment" Content="三段走走停停 (2s-5s静止)" Padding="8,4" Margin="6,0,2,0"/>
+                <Button x:Name="BtnCh5PlayPause" Content="{Binding Ch5PlayLabel}" Padding="10,4" Margin="8,0,2,0"/>
+                <Button x:Name="BtnCh5Reset" Content="重置" Padding="8,4" Margin="2,0"/>
               </StackPanel>
             </Grid>
           </Border>
 
           <Grid Grid.Row="2">
-            <!-- Ch5 Lab Stack -->
-            <Grid x:Name="LabViewCh5" Visibility="Visible">
+            <!-- Ch1 Lab Stack -->
+            <Grid x:Name="LabViewCh1" Visibility="Collapsed">
               <Grid.RowDefinitions>
-                <RowDefinition Height="176"/>
+                <RowDefinition Height="156"/>
                 <RowDefinition Height="*"/>
-                <RowDefinition Height="*"/>
+                <RowDefinition Height="54"/>
               </Grid.RowDefinitions>
-              <local:StudioMotionTrackCanvas x:Name="TrackCanvas" Grid.Row="0" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-              <kit:InteractiveChartElement x:Name="ChartST" Grid.Row="1" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-              <kit:InteractiveChartElement x:Name="ChartVT" Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+              <local:StudioSoundSourceCanvas x:Name="SourceCanvas" Grid.Row="0" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+              <local:StudioOscilloscopeCanvas x:Name="ScopeCanvas" Grid.Row="1" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+              <Border Grid.Row="2" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="8" Padding="12,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <TextBlock Text="{Binding Ch1WaveFeatureText}" Foreground="#1D4ED8" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+
+            <!-- Ch2 Lab Stack (Light Phenomena: Plane Mirror / Reflection / Pinhole) -->
+            <Grid x:Name="LabViewCh2" Visibility="Collapsed">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="76"/>
+              </Grid.RowDefinitions>
+              <local:StudioLightPhenomenaCanvas x:Name="LightCanvas" Grid.Row="0" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+              <Border Grid.Row="1" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="8" Padding="12,8">
+                <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                  <TextBlock Text="{Binding Ch2SummaryTitle}" Foreground="#1D4ED8" FontSize="13" FontWeight="Bold" Margin="0,0,0,4"/>
+                  <TextBlock Text="{Binding Ch2SummaryDetail}" Foreground="#334155" FontSize="12" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Border>
             </Grid>
 
             <!-- Ch3 Lab Stack -->
@@ -311,25 +389,31 @@
               </Grid>
             </Grid>
 
-            <!-- Ch1 Lab Stack -->
-            <Grid x:Name="LabViewCh1" Visibility="Collapsed">
+            <!-- Ch4 Lab Stack (Thermal Phase Change: Micro Lens + Synchronized T-t Chart) -->
+            <Grid x:Name="LabViewCh4" Visibility="Collapsed">
               <Grid.RowDefinitions>
-                <RowDefinition Height="156"/>
                 <RowDefinition Height="*"/>
-                <RowDefinition Height="54"/>
+                <RowDefinition Height="215"/>
               </Grid.RowDefinitions>
-              <local:StudioSoundSourceCanvas x:Name="SourceCanvas" Grid.Row="0" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-              <local:StudioOscilloscopeCanvas x:Name="ScopeCanvas" Grid.Row="1" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-              <Border Grid.Row="2" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="8" Padding="12,0">
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                  <TextBlock Text="{Binding Ch1WaveFeatureText}" Foreground="#1D4ED8" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                </StackPanel>
-              </Border>
+              <local:StudioThermalPhaseCanvas x:Name="ThermalCanvas" Grid.Row="0" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+              <kit:InteractiveChartElement x:Name="ChartTT" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+            </Grid>
+
+            <!-- Ch5 Lab Stack -->
+            <Grid x:Name="LabViewCh5" Visibility="Visible">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="176"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+              </Grid.RowDefinitions>
+              <local:StudioMotionTrackCanvas x:Name="TrackCanvas" Grid.Row="0" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+              <kit:InteractiveChartElement x:Name="ChartST" Grid.Row="1" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+              <kit:InteractiveChartElement x:Name="ChartVT" Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
             </Grid>
           </Grid>
         </Grid>
 
-        <!-- Right Standardized AI Socratic Tutor Sidebar (Sprint 2: Streaming + Input + Transfer Quiz) -->
+        <!-- Right Standardized AI Socratic Tutor Sidebar -->
         <Border Grid.Column="1" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="10" Padding="14">
           <StackPanel Orientation="Vertical">
             <Grid Margin="0,0,0,6">
@@ -376,7 +460,7 @@
               <Button x:Name="BtnChip2" Content="{Binding QuickChip2Label}" Padding="7,3" HorizontalAlignment="Stretch"/>
             </StackPanel>
 
-            <!-- Free-form Student Input + Voice Placeholder (L2 Escalation + Safety Guardrail) -->
+            <!-- Free-form Student Input + Voice Placeholder -->
             <Grid Margin="0,0,0,6">
               <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
