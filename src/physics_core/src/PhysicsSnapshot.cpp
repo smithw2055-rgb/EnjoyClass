@@ -91,6 +91,22 @@ struct DomainStateJsonWriter {
         AppendBool(out, s.timebaseFrozen);
         out += ",\"mic_live\":";
         AppendBool(out, s.micLive);
+        out += ",\"medium\":";
+        AppendEscapedString(out, s.medium);
+        out += ",\"temperature_c\":";
+        AppendDouble(out, s.temperatureC, 1);
+        out += ",\"sound_speed_ms\":";
+        AppendDouble(out, s.soundSpeedMs, 1);
+        out += ",\"fork_stopped_ms\":";
+        AppendDouble(out, s.forkStoppedMs, 1);
+        out += ",\"wall_dist_m\":";
+        AppendDouble(out, s.wallDistM, 1);
+        out += ",\"echo_arrived_ms\":";
+        AppendDouble(out, s.echoArrivedMs, 1);
+        out += ",\"bell_jar_pressure_pa\":";
+        AppendDouble(out, s.bellJarPressurePa, 1);
+        out += ",\"audible_db\":";
+        AppendDouble(out, s.audibleDb, 1);
         out.push_back('}');
     }
 
@@ -105,6 +121,12 @@ struct DomainStateJsonWriter {
         AppendDouble(out, s.screenXCm, 2);
         out += ",\"blur_radius\":";
         AppendDouble(out, s.blurRadius, 3);
+        out += ",\"magnification\":";
+        AppendDouble(out, s.magnification, 2);
+        out += ",\"is_at_focus\":";
+        AppendBool(out, s.isAtFocus);
+        out += ",\"is_real\":";
+        AppendBool(out, s.isReal);
         out += ",\"image_type\":";
         AppendEscapedString(out, s.imageType);
         out += ",\"image_brightness_ratio\":";
@@ -117,6 +139,10 @@ struct DomainStateJsonWriter {
         AppendBool(out, s.rayOverlayOn);
         out += ",\"eye_view_on\":";
         AppendBool(out, s.eyeViewOn);
+        out += ",\"rays_total\":";
+        out += std::to_string(s.raysTotal);
+        out += ",\"rays_reaching_image\":";
+        out += std::to_string(s.raysReachingImage);
         out.push_back('}');
     }
 
