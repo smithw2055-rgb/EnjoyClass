@@ -107,12 +107,20 @@ struct KinematicsState {
 
 struct AcousticsState {
     double channelAFreqHz = 220.0;
-    double channelAAmpNorm = 0.0;
+    double channelAAmpNorm = 0.88;
     double channelBFreqHz = 660.0;
-    double channelBAmpNorm = 0.0;
+    double channelBAmpNorm = 0.25;
     std::string waveformType = "sine";
     bool timebaseFrozen = false;
     bool micLive = false;
+    std::string medium = "air";
+    double temperatureC = 15.0;
+    double soundSpeedMs = 340.0;
+    double forkStoppedMs = 0.0;
+    double wallDistM = 34.0;
+    double echoArrivedMs = 200.0;
+    double bellJarPressurePa = 101325.0;
+    double audibleDb = 75.0;
 };
 
 struct OpticsState {
@@ -121,12 +129,17 @@ struct OpticsState {
     double vCm = 16.67;
     double screenXCm = 16.67;
     double blurRadius = 0.0;
+    double magnification = -0.67;
+    bool isAtFocus = false;
+    bool isReal = true;
     std::string imageType = "real_inverted_diminished";
     double imageBrightnessRatio = 1.0;
     double imageCompleteness = 1.0;
     std::string blockMask = "none";
     bool rayOverlayOn = false;
     bool eyeViewOn = false;
+    std::uint32_t raysTotal = 20u;
+    std::uint32_t raysReachingImage = 20u;
 };
 
 struct ThermalState {

@@ -5,6 +5,7 @@
 #include <string_view>
 #include <vector>
 
+#include "enjoyclass/ILabEngine.hpp"
 #include "enjoyclass/MisconceptionEngine.hpp"
 #include "enjoyclass/PhysicsSnapshot.hpp"
 
@@ -55,9 +56,19 @@ struct PursuitMeetResult {
     double meetPositionM = 0.0;
 };
 
-class KinematicsEngine final {
+class KinematicsEngine final : public ILabEngine {
 public:
-    KinematicsEngine() = default;
+    KinematicsEngine();
+
+    // ILabEngine unified contract
+    [[nodiscard]] std::string_view ChapterId() const noexcept override { return "g8a_ch05"; }
+    [[nodiscard]] std::string_view LabId() const noexcept override { return "ch05_dual_graph"; }
+    void Reset() override;
+    LabDispatchResult DispatchAction(
+        const ActionEvent& action,
+        MisconceptionEngine* misconceptions = nullptr) override;
+    [[nodiscard]] PhysicsSnapshot Snapshot(
+        const MisconceptionEngine* misconceptions = nullptr) const override;
 
     void Configure(MotionMode mode, double s0M, double v0Ms, double accelMs2) noexcept;
     [[nodiscard]] MotionMode Mode() const noexcept { return mode_; }
@@ -108,6 +119,10 @@ private:
     double s0M_ = 5.0;
     double v0Ms_ = 0.0;
     double accelMs2_ = 0.0;
+    double currentTSec_ = 0.0;
+    bool observedStationary_ = false;
+    bool observedUniform_ = false;
+    PhysicsSnapshot sessionSnapshot_{};
 };
 
 } // namespace enjoyclass
