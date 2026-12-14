@@ -34,6 +34,8 @@ add_library(enjoyclass_physics_core STATIC
     src/physics_core/src/PhysicsSnapshot.cpp
     src/physics_core/src/MisconceptionEngine.cpp
     src/physics_core/src/KinematicsEngine.cpp
+    src/physics_core/src/AcousticsEngine.cpp
+    src/physics_core/src/OpticsEngine.cpp
 )
 target_include_directories(enjoyclass_physics_core
     PUBLIC
@@ -87,4 +89,11 @@ if(ENJOYCLASS_ENABLE_TESTS)
     target_link_libraries(enjoyclass_kinematics_tests PRIVATE enjoyclass_physics_core)
     enjoyclass_apply_no_rtti(enjoyclass_kinematics_tests)
     add_test(NAME enjoyclass_kinematics_tests COMMAND enjoyclass_kinematics_tests)
+
+    add_executable(enjoyclass_acoustics_optics_tests
+        tests/acoustics_optics_tests.cpp
+    )
+    target_link_libraries(enjoyclass_acoustics_optics_tests PRIVATE enjoyclass_physics_core)
+    enjoyclass_apply_no_rtti(enjoyclass_acoustics_optics_tests)
+    add_test(NAME enjoyclass_acoustics_optics_tests COMMAND enjoyclass_acoustics_optics_tests)
 endif()
