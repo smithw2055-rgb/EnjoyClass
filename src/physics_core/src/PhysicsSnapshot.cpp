@@ -146,6 +146,79 @@ struct DomainStateJsonWriter {
         out.push_back('}');
     }
 
+    void operator()(const OpticsPhenomenaState& s) const {
+        out += "{\"kind\":\"optics_phenomena\",\"sub_mode\":";
+        AppendEscapedString(out, s.subMode);
+        if (s.subMode == "plane_mirror") {
+            out += ",\"object_height_cm\":";
+            AppendDouble(out, s.objectHeightCm, 1);
+            out += ",\"image_height_cm\":";
+            AppendDouble(out, s.imageHeightCm, 1);
+            out += ",\"u_cm\":";
+            AppendDouble(out, s.uCm, 1);
+            out += ",\"v_cm\":";
+            AppendDouble(out, s.vCm, 1);
+            out += ",\"mirror_tilt_deg\":";
+            AppendDouble(out, s.mirrorTiltDeg, 1);
+            out += ",\"visual_angle_deg\":";
+            AppendDouble(out, s.visualAngleDeg, 1);
+            out += ",\"screen_has_image\":";
+            AppendBool(out, s.screenHasImage);
+        } else if (s.subMode == "reflection_protractor") {
+            out += ",\"surface_angle_deg\":";
+            AppendDouble(out, s.surfaceAngleDeg, 1);
+            out += ",\"incident_angle_deg\":";
+            AppendDouble(out, s.incidentAngleDeg, 1);
+            out += ",\"reflected_angle_deg\":";
+            AppendDouble(out, s.reflectedAngleDeg, 1);
+            out += ",\"mirror_rotation_deg\":";
+            AppendDouble(out, s.mirrorRotationDeg, 1);
+            out += ",\"reflected_deflection_deg\":";
+            AppendDouble(out, s.reflectedDeflectionDeg, 1);
+            out += ",\"screen_folded\":";
+            AppendBool(out, s.screenFolded);
+            out += ",\"surface_type\":";
+            AppendEscapedString(out, s.surfaceType);
+        } else if (s.subMode == "pinhole_shadow") {
+            out += ",\"aperture_mm\":";
+            AppendDouble(out, s.apertureMm, 1);
+            out += ",\"aperture_shape\":";
+            AppendEscapedString(out, s.apertureShape);
+            out += ",\"u_cm\":";
+            AppendDouble(out, s.uCm, 1);
+            out += ",\"v_cm\":";
+            AppendDouble(out, s.vCm, 1);
+            out += ",\"image_inverted\":";
+            AppendBool(out, s.imageInverted);
+            out += ",\"image_magnification\":";
+            AppendDouble(out, s.imageMagnification, 2);
+            out += ",\"regime\":";
+            AppendEscapedString(out, s.pinholeRegime);
+            out += ",\"shadow_compare_on\":";
+            AppendBool(out, s.shadowCompareOn);
+        } else {
+            out += ",\"prism_active\":";
+            AppendBool(out, s.prismActive);
+            out += ",\"second_prism_recombine\":";
+            AppendBool(out, s.secondPrismRecombine);
+            out += ",\"red_deviation_deg\":";
+            AppendDouble(out, s.redDeviationDeg, 1);
+            out += ",\"violet_deviation_deg\":";
+            AppendDouble(out, s.violetDeviationDeg, 1);
+            out += ",\"illumination_rgb\":[";
+            out += std::to_string(static_cast<unsigned int>(s.illuminationR));
+            out.push_back(',');
+            out += std::to_string(static_cast<unsigned int>(s.illuminationG));
+            out.push_back(',');
+            out += std::to_string(static_cast<unsigned int>(s.illuminationB));
+            out += "],\"object_base_color\":";
+            AppendEscapedString(out, s.objectBaseColor);
+            out += ",\"perceived_color\":";
+            AppendEscapedString(out, s.perceivedColor);
+        }
+        out.push_back('}');
+    }
+
     void operator()(const ThermalState& s) const {
         out += "{\"kind\":\"thermal\",\"substance\":";
         AppendEscapedString(out, s.substance);
