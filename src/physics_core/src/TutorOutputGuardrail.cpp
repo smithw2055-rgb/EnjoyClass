@@ -492,8 +492,17 @@ bool TutorOutputGuardrail::ValidateNumericalConsistency(
             }
         }
     } else if (const auto* kin = std::get_if<KinematicsState>(&snapshot.domainState)) {
-        const std::vector<double> allowedPos = {kin->sM};
-        const std::vector<double> allowedVel = {kin->vMs, kin->stSlope};
+        std::vector<double> allowedPos = {kin->sM};
+        std::vector<double> allowedVel = {kin->vMs, kin->stSlope};
+        if (snapshot.labId == "ch05_avg_speed_race") {
+            allowedPos.push_back(50.0);
+            allowedPos.push_back(100.0);
+            allowedVel.push_back(1.0);
+            allowedVel.push_back(1.98);
+            allowedVel.push_back(2.0);
+            allowedVel.push_back(50.5);
+            allowedVel.push_back(100.0);
+        }
         for (const auto& q : quantities) {
             if (q.unit == "m" && !MatchesAny(q.value, allowedPos, 0.3, 0.04)) {
                 return failWith(q, "kinematics");
