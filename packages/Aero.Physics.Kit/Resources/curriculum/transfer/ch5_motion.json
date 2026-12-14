@@ -1,0 +1,49 @@
+{
+  "chapterId": 5,
+  "items": [
+    {
+      "id": "tr_ch5_avg_speed_01",
+      "targetTag": "M_MOTION_AVG_SPEED",
+      "prompt": "一辆小车沿直线跑完 100 m，前 50 m 速度为 2 m/s，后 50 m 速度为 10 m/s。全程的平均速度是多少？",
+      "options": [
+        { "key": "A", "text": "6.0 m/s", "outcome": "retrigger_tag", "mathGapId": "math_weighted_ratio" },
+        { "key": "B", "text": "3.33 m/s", "outcome": "pass" },
+        { "key": "C", "text": "5.0 m/s", "outcome": "retrigger_tag", "mathGapId": "math_weighted_ratio" }
+      ],
+      "explanation": "前 50 m 用时 25 s，后 50 m 用时 5 s，总时间 30 s，全程平均速度 v = 100 / 30 ≈ 3.33 m/s。"
+    },
+    {
+      "id": "tr_ch5_avg_speed_02",
+      "targetTag": "M_MOTION_AVG_SPEED",
+      "prompt": "如果小车前 10 s 保持 2 m/s，后 10 s 保持 10 m/s（两段时间相等），全程平均速度是多少？",
+      "options": [
+        { "key": "A", "text": "3.33 m/s", "outcome": "retrigger_tag", "mathGapId": "math_weighted_ratio" },
+        { "key": "B", "text": "6.0 m/s", "outcome": "pass" },
+        { "key": "C", "text": "8.0 m/s", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "等时间分段时，总路程 = 20 m + 100 m = 120 m，总时间 20 s，平均速度刚好等于 (2+10)/2 = 6.0 m/s。"
+    },
+    {
+      "id": "tr_ch5_graph_01",
+      "targetTag": "M_MOTION_GRAPH_CONFUSE",
+      "prompt": "在 v-t 图像中，一条平行于时间轴且纵坐标为 v = 3 m/s 的水平直线，表示小车正在做什么运动？",
+      "options": [
+        { "key": "A", "text": "静止在 3 m 位置不动", "outcome": "retrigger_tag", "mathGapId": "math_coord_slope" },
+        { "key": "B", "text": "以 3 m/s 做匀速直线运动", "outcome": "pass" },
+        { "key": "C", "text": "速度随时间均匀增大", "outcome": "retrigger_tag", "mathGapId": "math_coord_slope" }
+      ],
+      "explanation": "v-t 图纵轴是速度 v，水平线说明任意时刻速度都保持 3 m/s 不变，即匀速直线运动。"
+    },
+    {
+      "id": "tr_ch5_graph_02",
+      "targetTag": "M_MOTION_GRAPH_CONFUSE",
+      "prompt": "在 s-t 图像中，一条平行于时间轴且纵坐标为 s = 5 m 的水平直线，表示小车处于什么状态？",
+      "options": [
+        { "key": "A", "text": "以 5 m/s 做匀速直线运动", "outcome": "retrigger_tag", "mathGapId": "math_coord_slope" },
+        { "key": "B", "text": "静止在 5 m 刻度处", "outcome": "pass" },
+        { "key": "C", "text": "正在做加速运动", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "s-t 图纵轴是路程/位置 s，时间推进而 s 始终停在 5 m，说明小车静止。"
+    }
+  ]
+}
