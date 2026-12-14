@@ -55,24 +55,7 @@ struct TutorTurnOutput {
     std::string guardrailReason;
 };
 
-// Legacy M0/M1 request/callback contract retained for AeroGUI2 UiDataBus backward compatibility.
-struct AiTutorRequest {
-    std::uint64_t requestId = 0u;
-    MisconceptionTag activeTag = MisconceptionTag::M_MOTION_GRAPH_CONFUSE;
-    std::uint8_t socraticTier = 1u;
-    std::string engineSnapshotJson; // Authoritative ground-truth JSON from SimDeterministic
-    std::string studentUtterance;   // Optional student reply
-    std::uint32_t timeoutMs = 2500u;
-};
-
-struct AiTutorCallbacks {
-    // Invoked incrementally as SSE tokens arrive (must be marshaled onto UI thread via UiDataBus).
-    std::function<void(std::uint64_t requestId, std::string_view tokenChunk)> onToken;
-    // Invoked on completion or deterministic fallback.
-    std::function<void(std::uint64_t requestId, AiTutorState finalState, std::string_view fullText)> onComplete;
-};
-
-// Platform-agnostic AI tutor contract (v2 structured turns + legacy async guidance).
+// Platform-agnostic AI tutor contract (v2 structured turns).
 // Implementations MUST remain non-blocking so AeroGUI2 DesktopEventHost::CanSleepIdle()
 // returns to 0% CPU/GPU usage when no stream is active.
 class IAiTutorProvider {
@@ -86,79 +69,8 @@ public:
         std::function<void(std::string_view tokenChunk)> onToken,
         std::function<void(const TutorTurnOutput& finalOutput)> onComplete) = 0;
 
-    // Legacy M0/M1 async callback API.
-    virtual void RequestGuidance(const AiTutorRequest& request, AiTutorCallbacks callbacks) = 0;
     virtual void Cancel(std::uint64_t requestId) noexcept = 0;
     [[nodiscard]] virtual AiTutorState State() const noexcept = 0;
-};
-
-// Minimal deterministic offline provider preserved for M0/M1 CI tests.
-class OfflineSocraticTutorProvider final : public IAiTutorProvider {
-public:
-    explicit OfflineSocraticTutorProvider(const MisconceptionEngine& engine) noexcept
-        : engine_(engine) {}
-
-    TutorTurnOutput RespondSync(const TutorTurnInput& input) override {
-        TutorTurnOutput out;
-        out.routeUsed = TutorRoute::LocalRuleFastTrack;
-        MisconceptionTag tag = MisconceptionTag::M_MOTION_GRAPH_CONFUSE;
-        for (const auto& entry : input.snapshot.misconceptions) {
-            if (entry.status != MisconceptionStatus::Resolved &&
-                entry.status != MisconceptionStatus::Unseen) {
-                for (std::size_t idx = 0u; idx < MisconceptionEngine::kTagCount; ++idx) {
-                    const auto candidate = static_cast<MisconceptionTag>(idx);
-                    if (MisconceptionEngine::TagCode(candidate) == entry.tagId) {
-                        tag = candidate;
-                        out.nextSocraticTier = entry.socraticTier;
-                        break;
-                    }
-                }
-                break;
-            }
-        }
-        out.replyText = std::string(engine_.GetDeterministicFallbackPrompt(tag));
-        out.quickChips = {"我观察到了变化", "需要操作提示"};
-        return out;
-    }
-
-    void RespondStream(
-        const TutorTurnInput& input,
-        std::function<void(std::string_view tokenChunk)> onToken,
-        std::function<void(const TutorTurnOutput& finalOutput)> onComplete) override {
-        state_ = AiTutorState::FallbackOffline;
-        const TutorTurnOutput out = RespondSync(input);
-        if (onToken) {
-            onToken(out.replyText);
-        }
-        if (onComplete) {
-            onComplete(out);
-        }
-        state_ = AiTutorState::Idle;
-    }
-
-    void RequestGuidance(const AiTutorRequest& request, AiTutorCallbacks callbacks) override {
-        state_ = AiTutorState::FallbackOffline;
-        const std::string_view prompt = engine_.GetDeterministicFallbackPrompt(request.activeTag);
-        if (callbacks.onToken) {
-            callbacks.onToken(request.requestId, prompt);
-        }
-        if (callbacks.onComplete) {
-            callbacks.onComplete(request.requestId, AiTutorState::FallbackOffline, prompt);
-        }
-        state_ = AiTutorState::Idle;
-    }
-
-    void Cancel(std::uint64_t /*requestId*/) noexcept override {
-        state_ = AiTutorState::Idle;
-    }
-
-    [[nodiscard]] AiTutorState State() const noexcept override {
-        return state_;
-    }
-
-private:
-    const MisconceptionEngine& engine_;
-    AiTutorState state_ = AiTutorState::Idle;
 };
 
 } // namespace enjoyclass

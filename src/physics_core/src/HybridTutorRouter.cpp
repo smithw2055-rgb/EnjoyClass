@@ -159,37 +159,6 @@ void HybridTutorRouter::RespondStream(
         });
 }
 
-void HybridTutorRouter::RequestGuidance(const AiTutorRequest& request, AiTutorCallbacks callbacks) {
-    TutorTurnInput input;
-    input.studentUtterance = request.studentUtterance;
-    input.inputMode = request.studentUtterance.empty() ? "system_event" : "free_text";
-    input.snapshot.misconceptions.push_back(SnapshotMisconceptionEntry{
-        std::string(MisconceptionEngine::TagCode(request.activeTag)),
-        MisconceptionStatus::Active,
-        TriggerSource::BlindPrediction,
-        request.socraticTier,
-        0u,
-        0u,
-    });
-
-    const std::uint64_t reqId = request.requestId;
-    RespondStream(
-        input,
-        [reqId, cbToken = callbacks.onToken](std::string_view chunk) {
-            if (cbToken) {
-                cbToken(reqId, chunk);
-            }
-        },
-        [reqId, cbComplete = callbacks.onComplete](const TutorTurnOutput& out) {
-            if (cbComplete) {
-                const AiTutorState finalState = (out.routeUsed == TutorRoute::LocalRuleFastTrack)
-                    ? AiTutorState::FallbackOffline
-                    : AiTutorState::Idle;
-                cbComplete(reqId, finalState, out.replyText);
-            }
-        });
-}
-
 void HybridTutorRouter::Cancel(std::uint64_t requestId) noexcept {
     localProvider_.Cancel(requestId);
     if (cloudProvider_ != nullptr) {

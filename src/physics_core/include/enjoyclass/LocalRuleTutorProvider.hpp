@@ -25,7 +25,6 @@ public:
         std::function<void(std::string_view tokenChunk)> onToken,
         std::function<void(const TutorTurnOutput& finalOutput)> onComplete) override;
 
-    void RequestGuidance(const AiTutorRequest& request, AiTutorCallbacks callbacks) override;
     void Cancel(std::uint64_t requestId) noexcept override;
     [[nodiscard]] AiTutorState State() const noexcept override { return state_; }
 

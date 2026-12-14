@@ -58,11 +58,7 @@ int main() {
         Require(engine.ActiveCount() == 0u, "active count after resolve should be 0");
         Require(engine.ResolvedCount() == 1u, "resolved count after resolve should be 1");
 
-        // Verify OfflineSocraticTutorProvider fallback still works seamlessly.
-        OfflineSocraticTutorProvider tutor(engine);
-        bool completed = false;
-        std::string receivedPrompt;
-
+        // Verify compact UiDataBus snapshot builder fits under kMaxSlotBytes.
         PhysicsSnapshotBuilder builder;
         const std::string compactJson = builder
             .SetContext(
@@ -80,25 +76,6 @@ int main() {
         Require(compactJson.find("\"tag\":\"M_MOTION_AVG_SPEED\"") != std::string::npos, "compact snapshot tag field");
         Require(compactJson.find("\"vAvg_ms\":1.98") != std::string::npos, "compact snapshot vAvg_ms field");
         Require(compactJson.size() <= 512u, "compact snapshot must fit in UiDataBus::kMaxSlotBytes");
-
-        AiTutorRequest req;
-        req.requestId = 42u;
-        req.activeTag = MisconceptionTag::M_MOTION_AVG_SPEED;
-        req.socraticTier = 2u;
-        req.engineSnapshotJson = compactJson;
-
-        tutor.RequestGuidance(req, AiTutorCallbacks{
-            nullptr,
-            [&](std::uint64_t id, AiTutorState state, std::string_view text) {
-                Require(id == 42u, "callback requestId mismatch");
-                Require(state == AiTutorState::FallbackOffline, "expected FallbackOffline state");
-                receivedPrompt = std::string(text);
-                completed = true;
-            },
-        });
-        Require(completed, "tutor callback should fire");
-        Require(!receivedPrompt.empty(), "fallback prompt should be non-empty");
-        Require(tutor.State() == AiTutorState::Idle, "tutor should return to Idle");
     }
 
     // 2. Issue #2: PhysicsSnapshot v2.0 envelope, immutable prediction lock, and 10-action sliding window

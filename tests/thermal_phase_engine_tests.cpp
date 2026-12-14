@@ -53,7 +53,8 @@ int main() {
                 "turn heater off");
         Require(eng.DispatchAction(ActionEvent{2500u, "advance_time_s", "drag_end", 30.0, ""}, &misc).accepted,
                 "advance with heater off");
-        const auto* thOff = std::get_if<ThermalState>(&eng.Snapshot(&misc).domainState);
+        const PhysicsSnapshot offSnap = eng.Snapshot(&misc);
+        const auto* thOff = std::get_if<ThermalState>(&offSnap.domainState);
         Require(NearlyEqual(thOff->latticePotentialRatio, 0.50, 0.01), "melting stalls when heater is off");
 
         // Sample curves: Hypo (48C crystal) has horizontal plateau, Paraffin has zero plateau points

@@ -12,7 +12,7 @@ option(ENJOYCLASS_ENABLE_SQLITE "Enable SQLite3 persistence backend for StudentP
 # Enforce zero-RTTI across all EnjoyClass C++17 targets to match AeroGUI2 (/GR- / -fno-rtti).
 function(enjoyclass_apply_no_rtti target_name)
     if(MSVC)
-        target_compile_options(${target_name} PRIVATE /GR- /W4)
+        target_compile_options(${target_name} PRIVATE /utf-8 /GR- /W4)
     else()
         target_compile_options(${target_name} PRIVATE -fno-rtti -Wall -Wextra)
     endif()
@@ -21,10 +21,44 @@ endfunction()
 # Optional AeroGUI2 engine integration
 set(ENJOYCLASS_HAS_AEROGUI2 OFF)
 if(ENJOYCLASS_LINK_AEROGUI2)
-    find_package(AeroGUI2 CONFIG QUIET)
+    if(NOT RealScript_DIR AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../RealScript/build/RealScriptConfig.cmake")
+        set(RealScript_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../RealScript/build" CACHE PATH "Path to RealScript build/install CMake config" FORCE)
+    endif()
+    find_package(AeroGUI2 CONFIG QUIET
+        HINTS "${CMAKE_CURRENT_SOURCE_DIR}/../AeroGUI2/build"
+    )
     if(AeroGUI2_FOUND)
         set(ENJOYCLASS_HAS_AEROGUI2 ON)
         message(STATUS "EnjoyClass: Found AeroGUI2 ${AeroGUI2_VERSION}")
+
+        # Exported AeroGUI2Targets.cmake defines AeroGUI::aerogui_* targets, whereas
+        # AeroSampleApp.cmake and EnjoyClass expect the in-tree ALIAS target names.
+        foreach(_aero_target IN ITEMS
+            AeroGUI::aerogui_foundation
+            AeroGUI::aerogui_app
+            AeroGUI::aerogui_app_runtime
+            AeroGUI::aerogui_stdlib
+            AeroGUI::aero-compiler
+        )
+            if(TARGET ${_aero_target})
+                set_target_properties(${_aero_target} PROPERTIES IMPORTED_GLOBAL TRUE)
+            endif()
+        endforeach()
+        if(NOT TARGET AeroGUI::Foundation AND TARGET AeroGUI::aerogui_foundation)
+            add_library(AeroGUI::Foundation ALIAS AeroGUI::aerogui_foundation)
+        endif()
+        if(NOT TARGET AeroGUI::App AND TARGET AeroGUI::aerogui_app)
+            add_library(AeroGUI::App ALIAS AeroGUI::aerogui_app)
+        endif()
+        if(NOT TARGET AeroGUI::AppRuntime AND TARGET AeroGUI::aerogui_app_runtime)
+            add_library(AeroGUI::AppRuntime ALIAS AeroGUI::aerogui_app_runtime)
+        endif()
+        if(NOT TARGET AeroGUI::Stdlib AND TARGET AeroGUI::aerogui_stdlib)
+            add_library(AeroGUI::Stdlib ALIAS AeroGUI::aerogui_stdlib)
+        endif()
+        if(NOT TARGET aero-compiler AND TARGET AeroGUI::aero-compiler)
+            add_executable(aero-compiler ALIAS AeroGUI::aero-compiler)
+        endif()
     else()
         message(STATUS "EnjoyClass: AeroGUI2 not found; building standalone physics_core library only.")
     endif()
@@ -84,36 +118,66 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND TARGET AeroGUI::Foundation)
     target_compile_definitions(enjoyclass_physics_core PUBLIC ENJOYCLASS_WITH_AEROGUI2=1)
 endif()
 
-# Interactive AeroGUI2 Apps: Unified Studio Shell + Standalone Chapter Samples
+# Interactive AeroGUI2 App: Unified Studio Shell
 if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
+    set(_aero_stdlib_dir "")
+    if(EXISTS "${AeroGUI2_DIR}/../stdlib")
+        set(_aero_stdlib_dir "${AeroGUI2_DIR}/../stdlib")
+    elseif(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../AeroGUI2/stdlib")
+        set(_aero_stdlib_dir "${CMAKE_CURRENT_SOURCE_DIR}/../AeroGUI2/stdlib")
+    endif()
+
+    set(_enjoyclass_pkg_dirs "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Physics.Kit")
+    set(_enjoyclass_pkg_targets)
+    if(COMMAND aero_add_package)
+        aero_add_package(aero_physics_kit
+            PACKAGE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Physics.Kit"
+            ASSEMBLY_NAME "Aero.Physics.Kit"
+            STDLIB_DIR "${_aero_stdlib_dir}"
+        )
+        set(_enjoyclass_pkg_dirs "${CMAKE_BINARY_DIR}/packages")
+        set(_enjoyclass_pkg_targets aero_physics_kit)
+    endif()
+
+    set(_enjoyclass_cjk_font "")
+    foreach(_font_candidate IN ITEMS
+        "$ENV{WINDIR}/Fonts/simhei.ttf"
+        "C:/Windows/Fonts/simhei.ttf"
+        "$ENV{WINDIR}/Fonts/NotoSansSC-VF.ttf"
+        "C:/Windows/Fonts/NotoSansSC-VF.ttf"
+        "$ENV{WINDIR}/Fonts/simkai.ttf"
+        "C:/Windows/Fonts/simkai.ttf"
+        "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf"
+        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+    )
+        if(EXISTS "${_font_candidate}")
+            set(_enjoyclass_cjk_font "${_font_candidate}")
+            break()
+        endif()
+    endforeach()
+
+    function(enjoyclass_stage_cjk_font target_name)
+        if(_enjoyclass_cjk_font)
+            get_filename_component(_font_name "${_enjoyclass_cjk_font}" NAME)
+            add_custom_command(TARGET ${target_name} POST_BUILD
+                COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:${target_name}>/Data"
+                COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                    "${_enjoyclass_cjk_font}"
+                    "$<TARGET_FILE_DIR:${target_name}>/Data/${_font_name}"
+                COMMENT "Staging CJK fallback font (${_font_name}) for ${target_name}"
+            )
+        endif()
+    endfunction()
+
     aero_add_sample_app(enjoyclass_studio
         SAMPLE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/apps/EnjoyClass_Studio"
         TITLE "EnjoyClass - 初中物理 AI 探究学习系统 (八年级上册)"
         WIDTH 1360
         HEIGHT 800
-        PACKAGE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Physics.Kit"
+        PACKAGE_DIRS "${_enjoyclass_pkg_dirs}"
+        PACKAGE_TARGETS ${_enjoyclass_pkg_targets}
     )
-    aero_add_sample_app(enjoyclass_ch5_dual_graph
-        SAMPLE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/apps/Ch5_Motion_DualGraph"
-        TITLE "EnjoyClass - 八上第五章：小车运动双图联动槽"
-        WIDTH 1280
-        HEIGHT 760
-        PACKAGE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Physics.Kit"
-    )
-    aero_add_sample_app(enjoyclass_ch3_optics
-        SAMPLE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/apps/Ch3_Optics_ConvexLens"
-        TITLE "EnjoyClass - 八上第三章：凸透镜成像动态光路追踪实验室"
-        WIDTH 1280
-        HEIGHT 760
-        PACKAGE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Physics.Kit"
-    )
-    aero_add_sample_app(enjoyclass_ch1_sound
-        SAMPLE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/apps/Ch1_Sound_Oscilloscope"
-        TITLE "EnjoyClass - 八上第一章：声现象实时波形示波器"
-        WIDTH 1280
-        HEIGHT 760
-        PACKAGE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Physics.Kit"
-    )
+    enjoyclass_stage_cjk_font(enjoyclass_studio)
 endif()
 
 if(ENJOYCLASS_ENABLE_TESTS)
