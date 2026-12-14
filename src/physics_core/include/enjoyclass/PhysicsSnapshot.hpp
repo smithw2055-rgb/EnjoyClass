@@ -142,6 +142,44 @@ struct OpticsState {
     std::uint32_t raysReachingImage = 20u;
 };
 
+// Chapter 2 Light Phenomena deterministic payload (aligned with docs/CH02_OPTICS_PHENOMENA_DESIGN.md).
+struct OpticsPhenomenaState {
+    std::string subMode = "plane_mirror"; // "plane_mirror" | "reflection_protractor" | "pinhole_shadow" | "dispersion_color"
+    // Exp 1: Dual-perspective plane mirror
+    double objectHeightCm = 160.0;
+    double imageHeightCm = 160.0;
+    double uCm = 80.0;
+    double vCm = 80.0;
+    double mirrorTiltDeg = 90.0;
+    double visualAngleDeg = 53.1;
+    bool screenHasImage = false;
+    // Exp 2: Reflection protractor & normal reference
+    double surfaceAngleDeg = 30.0;
+    double incidentAngleDeg = 60.0;
+    double reflectedAngleDeg = 60.0;
+    double mirrorRotationDeg = 0.0;
+    double reflectedDeflectionDeg = 0.0;
+    bool screenFolded = false;
+    std::string surfaceType = "mirror"; // "mirror" | "diffuse_paper"
+    // Exp 3: Pinhole aperture sweep & shadow contrast
+    double apertureMm = 2.0;
+    std::string apertureShape = "triangle"; // "circle" | "triangle" | "square"
+    bool imageInverted = true;
+    double imageMagnification = 1.5;
+    std::string pinholeRegime = "sharp_pinhole_image";
+    bool shadowCompareOn = false;
+    // Exp 4: Prism dispersion & object color filter
+    bool prismActive = true;
+    bool secondPrismRecombine = false;
+    double redDeviationDeg = 37.2;
+    double violetDeviationDeg = 41.8;
+    std::uint8_t illuminationR = 255u;
+    std::uint8_t illuminationG = 255u;
+    std::uint8_t illuminationB = 255u;
+    std::string objectBaseColor = "red";
+    std::string perceivedColor = "red";
+};
+
 struct ThermalState {
     std::string substance = "ice";
     bool isCrystalline = true;
@@ -157,6 +195,7 @@ using DomainStateVariant = std::variant<
     KinematicsState,
     AcousticsState,
     OpticsState,
+    OpticsPhenomenaState,
     ThermalState>;
 
 // Cross-chapter PhysicsSnapshot v2.0 envelope (Single Source of Truth for UI, storage, and AI Tutor).
@@ -270,7 +309,7 @@ public:
             out += "\"";
         }
         out += ",\"metrics\":{";
-        for (std::size_t i = 0; i < fields_.size(); ++i) {
+        for (std::size_t i = 0u; i < fields_.size(); ++i) {
             if (i > 0u) {
                 out.push_back(',');
             }
