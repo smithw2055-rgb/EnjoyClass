@@ -31,6 +31,7 @@ endif()
 
 # Deterministic physics core & misconception state machine (zero-dependency, /GR- safe)
 add_library(enjoyclass_physics_core STATIC
+    src/physics_core/src/PhysicsSnapshot.cpp
     src/physics_core/src/MisconceptionEngine.cpp
     src/physics_core/src/KinematicsEngine.cpp
 )
