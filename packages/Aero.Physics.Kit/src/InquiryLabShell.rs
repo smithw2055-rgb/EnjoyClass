@@ -91,8 +91,7 @@ public class InquiryLabState
 
     private float _pulseClock = 0.0f;
     private string _streamFullText = "";
-    private int _streamRevealLen = 0;
-    private float _streamAccumSec = 0.0f;
+    private float _streamElapsedSec = 0.0f;
     private bool _isStreaming = false;
 
     public InquiryLabState()
@@ -164,22 +163,21 @@ public class InquiryLabState
         return true;
     }
 
-    // Begins incremental typewriter streaming for L2 / Socratic tutor replies.
+    // UTF-8 safe 2-phase streaming reveal (avoids mid-codepoint Substring slicing in RealScript/WASM).
     public void BeginStreamMessage(string fullText, string routeBadge)
     {
         RouteBadge = routeBadge;
         _streamFullText = fullText;
-        _streamRevealLen = 0;
-        _streamAccumSec = 0.0f;
+        _streamElapsedSec = 0.0f;
         _isStreaming = true;
-        TutorMessage = "";
+        TutorMessage = "AI 导师正在结合实验快照生成启发提示...";
     }
 
     public void SetImmediateMessage(string text, string routeBadge)
     {
         RouteBadge = routeBadge;
         _streamFullText = text;
-        _streamRevealLen = text.Length;
+        _streamElapsedSec = 0.0f;
         _isStreaming = false;
         TutorMessage = text;
     }
@@ -187,21 +185,10 @@ public class InquiryLabState
     public bool StepStream(float dt)
     {
         if (!_isStreaming) { return false; }
-        _streamAccumSec = _streamAccumSec + dt;
-        if (_streamAccumSec < 0.028f) { return false; }
-        _streamAccumSec = 0.0f;
-
-        _streamRevealLen = _streamRevealLen + 2;
-        if (_streamRevealLen >= _streamFullText.Length)
-        {
-            _streamRevealLen = _streamFullText.Length;
-            _isStreaming = false;
-            TutorMessage = _streamFullText;
-        }
-        else
-        {
-            TutorMessage = _streamFullText.Substring(0, _streamRevealLen);
-        }
+        _streamElapsedSec = _streamElapsedSec + dt;
+        if (_streamElapsedSec < 0.16f) { return false; }
+        _isStreaming = false;
+        TutorMessage = _streamFullText;
         return true;
     }
 
