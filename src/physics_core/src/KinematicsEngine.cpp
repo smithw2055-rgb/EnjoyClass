@@ -20,6 +20,112 @@ std::string_view ModeName(MotionMode mode) noexcept {
 
 } // namespace
 
+KinematicsEngine::KinematicsEngine() {
+    Reset();
+}
+
+void KinematicsEngine::Reset() {
+    mode_ = MotionMode::Stationary;
+    s0M_ = 5.0;
+    v0Ms_ = 0.0;
+    accelMs2_ = 0.0;
+    currentTSec_ = 0.0;
+    observedStationary_ = false;
+    observedUniform_ = false;
+    sessionSnapshot_.ResetSession();
+    sessionSnapshot_.chapterId = std::string(ChapterId());
+    sessionSnapshot_.labId = std::string(LabId());
+    sessionSnapshot_.domainState = BuildKinematicsState(currentTSec_);
+}
+
+LabDispatchResult KinematicsEngine::DispatchAction(
+    const ActionEvent& action,
+    MisconceptionEngine* misconceptions) {
+    LabDispatchResult res;
+    sessionSnapshot_.tickMs = action.timestampMs;
+
+    if (action.eventType == "lock_prediction" || action.controlId == "prediction") {
+        const bool locked = sessionSnapshot_.LockPrediction(action.stringValue);
+        if (!locked) {
+            res.accepted = false;
+            res.errorMessage = "prediction already locked or empty";
+            return res;
+        }
+        sessionSnapshot_.PushAction(action);
+        if (misconceptions != nullptr) {
+            if (const auto tag = misconceptions->OnPredictionLocked(action.stringValue); tag.has_value()) {
+                res.newlyTriggeredTags.push_back(*tag);
+            }
+        }
+        sessionSnapshot_.stage = InquiryStage::HandsOnInquiry;
+        res.accepted = true;
+    } else if (action.controlId == "mode_switch") {
+        if (action.stringValue == "stationary") {
+            Configure(MotionMode::Stationary, 5.0, 0.0, 0.0);
+            observedStationary_ = true;
+        } else if (action.stringValue == "uniform_linear") {
+            Configure(MotionMode::UniformLinear, 0.0, 2.0, 0.0);
+            observedUniform_ = true;
+        } else if (action.stringValue == "uniform_accel") {
+            Configure(MotionMode::UniformAccel, 0.0, 0.0, 0.5);
+        } else {
+            res.accepted = false;
+            res.errorMessage = "unknown motion mode";
+            return res;
+        }
+        sessionSnapshot_.PushAction(action);
+        if (observedStationary_ && observedUniform_) {
+            sessionSnapshot_.SetVisualCheck("stop_segment_st_vt_aligned", true, action.timestampMs);
+            if (misconceptions != nullptr) {
+                misconceptions->SyncVisualObservations(sessionSnapshot_.visualChecks);
+            }
+        }
+        if (sessionSnapshot_.stage == InquiryStage::CognitiveConflict) {
+            sessionSnapshot_.stage = InquiryStage::HandsOnInquiry;
+        }
+        res.accepted = true;
+    } else if (action.controlId == "scrub_time_s") {
+        currentTSec_ = std::max(0.0, action.numericValue);
+        sessionSnapshot_.PushAction(action);
+        sessionSnapshot_.stage = InquiryStage::MicroModelView;
+        res.accepted = true;
+    } else if (action.controlId == "graph_match_st_horizontal" ||
+               action.controlId == "graph_match_vt_horizontal") {
+        sessionSnapshot_.PushAction(action);
+        res.accepted = true;
+    } else {
+        res.accepted = false;
+        res.errorMessage = "unhandled kinematics control_id";
+        return res;
+    }
+
+    if (misconceptions != nullptr) {
+        ActionWindowContext ctx;
+        ctx.motionDualGraphActive = true;
+        const auto windowTags = misconceptions->EvaluateActionWindow(sessionSnapshot_.recentActions, ctx);
+        for (const auto tag : windowTags) {
+            res.newlyTriggeredTags.push_back(tag);
+        }
+    }
+
+    sessionSnapshot_.domainState = BuildKinematicsState(currentTSec_);
+    if (misconceptions != nullptr) {
+        misconceptions->PopulateSnapshot(sessionSnapshot_);
+    }
+    return res;
+}
+
+PhysicsSnapshot KinematicsEngine::Snapshot(const MisconceptionEngine* misconceptions) const {
+    PhysicsSnapshot out = sessionSnapshot_;
+    out.chapterId = std::string(ChapterId());
+    out.labId = std::string(LabId());
+    out.domainState = BuildKinematicsState(currentTSec_);
+    if (misconceptions != nullptr) {
+        misconceptions->PopulateSnapshot(out);
+    }
+    return out;
+}
+
 void KinematicsEngine::Configure(MotionMode mode, double s0M, double v0Ms, double accelMs2) noexcept {
     mode_ = mode;
     s0M_ = s0M;
