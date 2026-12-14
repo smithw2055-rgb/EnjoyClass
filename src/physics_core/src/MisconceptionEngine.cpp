@@ -198,6 +198,15 @@ std::string_view MisconceptionEngine::TagCode(MisconceptionTag tag) noexcept {
     return Describe(tag).code;
 }
 
+std::optional<MisconceptionTag> MisconceptionEngine::TagFromCode(std::string_view code) noexcept {
+    for (std::size_t idx = 0u; idx < kTagCount; ++idx) {
+        if (kDescriptors[idx].code == code) {
+            return kDescriptors[idx].tag;
+        }
+    }
+    return std::nullopt;
+}
+
 std::string_view MisconceptionEngine::RequiredVisualCheckId(MisconceptionTag tag) noexcept {
     return Describe(tag).requiredVisualCheckId;
 }
@@ -205,6 +214,13 @@ std::string_view MisconceptionEngine::RequiredVisualCheckId(MisconceptionTag tag
 void MisconceptionEngine::Reset() noexcept {
     for (auto& rec : records_) {
         rec = MisconceptionRecord{};
+    }
+}
+
+void MisconceptionEngine::RestoreRecord(MisconceptionTag tag, const MisconceptionRecord& record) noexcept {
+    const auto idx = static_cast<std::size_t>(tag);
+    if (idx < kTagCount) {
+        records_[idx] = record;
     }
 }
 

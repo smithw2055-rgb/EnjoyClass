@@ -1,0 +1,479 @@
+#include "enjoyclass/LabSessionManager.hpp"
+
+#include <cctype>
+#include <cstdio>
+#include <cstdlib>
+
+namespace enjoyclass {
+
+namespace {
+
+void AppendJsonEscaped(std::string& out, std::string_view value) {
+    out.push_back('"');
+    for (char ch : value) {
+        const auto uc = static_cast<unsigned char>(ch);
+        switch (ch) {
+            case '"': out += "\\\""; break;
+            case '\\': out += "\\\\"; break;
+            case '\b': out += "\\b"; break;
+            case '\f': out += "\\f"; break;
+            case '\n': out += "\\n"; break;
+            case '\r': out += "\\r"; break;
+            case '\t': out += "\\t"; break;
+            default:
+                if (uc < 0x20u) {
+                    char buf[8];
+                    std::snprintf(buf, sizeof(buf), "\\u%04x", static_cast<unsigned int>(uc));
+                    out += buf;
+                } else {
+                    out.push_back(ch);
+                }
+                break;
+        }
+    }
+    out.push_back('"');
+}
+
+bool SkipWs(std::string_view json, std::size_t& pos) noexcept {
+    while (pos < json.size() && std::isspace(static_cast<unsigned char>(json[pos]))) {
+        ++pos;
+    }
+    return pos < json.size();
+}
+
+std::optional<std::size_t> FindFieldValuePos(std::string_view json, std::string_view key) {
+    const std::string needle = "\"" + std::string(key) + "\"";
+    std::size_t pos = 0u;
+    while (pos < json.size()) {
+        const std::size_t found = json.find(needle, pos);
+        if (found == std::string_view::npos) {
+            return std::nullopt;
+        }
+        std::size_t cur = found + needle.size();
+        if (SkipWs(json, cur) && json[cur] == ':') {
+            ++cur;
+            if (SkipWs(json, cur)) {
+                return cur;
+            }
+        }
+        pos = found + needle.size();
+    }
+    return std::nullopt;
+}
+
+bool ExtractString(std::string_view json, std::string_view key, std::string& out) {
+    const auto valPos = FindFieldValuePos(json, key);
+    if (!valPos.has_value()) {
+        return false;
+    }
+    std::size_t pos = *valPos;
+    if (pos >= json.size() || json[pos] != '"') {
+        return false;
+    }
+    ++pos;
+    out.clear();
+    while (pos < json.size()) {
+        const char ch = json[pos++];
+        if (ch == '"') {
+            return true;
+        }
+        if (ch == '\\' && pos < json.size()) {
+            const char esc = json[pos++];
+            switch (esc) {
+                case '"': out.push_back('"'); break;
+                case '\\': out.push_back('\\'); break;
+                case 'n': out.push_back('\n'); break;
+                case 'r': out.push_back('\r'); break;
+                case 't': out.push_back('\t'); break;
+                default: out.push_back(esc); break;
+            }
+        } else {
+            out.push_back(ch);
+        }
+    }
+    return false;
+}
+
+bool ExtractDouble(std::string_view json, std::string_view key, double& out) {
+    const auto valPos = FindFieldValuePos(json, key);
+    if (!valPos.has_value()) {
+        return false;
+    }
+    std::size_t pos = *valPos;
+    if (pos >= json.size() || (!std::isdigit(static_cast<unsigned char>(json[pos])) && json[pos] != '-')) {
+        return false;
+    }
+    std::size_t end = pos;
+    if (json[end] == '-') {
+        ++end;
+    }
+    while (end < json.size() && (std::isdigit(static_cast<unsigned char>(json[end])) || json[end] == '.')) {
+        ++end;
+    }
+    out = std::strtod(std::string(json.substr(pos, end - pos)).c_str(), nullptr);
+    return true;
+}
+
+bool ExtractUInt64(std::string_view json, std::string_view key, std::uint64_t& out) {
+    const auto valPos = FindFieldValuePos(json, key);
+    if (!valPos.has_value()) {
+        return false;
+    }
+    std::size_t pos = *valPos;
+    if (pos >= json.size() || !std::isdigit(static_cast<unsigned char>(json[pos]))) {
+        return false;
+    }
+    std::size_t end = pos;
+    while (end < json.size() && std::isdigit(static_cast<unsigned char>(json[end]))) {
+        ++end;
+    }
+    out = static_cast<std::uint64_t>(std::strtoull(std::string(json.substr(pos, end - pos)).c_str(), nullptr, 10));
+    return true;
+}
+
+bool ExtractBool(std::string_view json, std::string_view key, bool& out) {
+    const auto valPos = FindFieldValuePos(json, key);
+    if (!valPos.has_value()) {
+        return false;
+    }
+    const std::string_view tail = json.substr(*valPos);
+    if (tail.size() >= 4u && tail.substr(0u, 4u) == "true") {
+        out = true;
+        return true;
+    }
+    if (tail.size() >= 5u && tail.substr(0u, 5u) == "false") {
+        out = false;
+        return true;
+    }
+    return false;
+}
+
+} // namespace
+
+LabSessionManager::LabSessionManager(
+    std::string studentId,
+    IStudentProfileStore* externalStore,
+    CloudLlmTutorProvider* cloudProvider,
+    const IHttpStreamClient* transportStatus)
+    : studentId_(studentId.empty() ? "local_student_01" : std::move(studentId)),
+      store_(externalStore != nullptr ? externalStore : &ownedStore_),
+      tutorRouter_(misconceptions_, cloudProvider, transportStatus) {
+    RestoreFromStore();
+}
+
+void LabSessionManager::RestoreFromStore() {
+    if (store_ == nullptr) {
+        return;
+    }
+    const auto savedTags = store_->LoadAllMisconceptions(studentId_);
+    for (const auto& persisted : savedTags) {
+        const auto parsed = MisconceptionEngine::TagFromCode(persisted.tagCode);
+        if (!parsed.has_value()) {
+            continue;
+        }
+        MisconceptionRecord rec;
+        rec.status = persisted.status;
+        rec.lastTrigger = persisted.lastTriggerSource;
+        rec.socraticTier = persisted.socraticTier;
+        rec.stuckTurns = persisted.stuckTurns;
+        rec.triggerCount = persisted.triggerCount;
+        rec.relapseCount = persisted.relapseCount;
+        rec.observationVerified = persisted.observationVerified;
+        rec.transferPassed = persisted.transferPassed;
+        rec.rubricPassed = persisted.rubricPassed;
+        misconceptions_.RestoreRecord(*parsed, rec);
+    }
+}
+
+ILabEngine* LabSessionManager::ActiveEngine() noexcept {
+    if (activeLabId_ == "ch01_oscilloscope" || activeLabId_ == "ch01_echo_vacuum") {
+        return &ch1Engine_;
+    }
+    if (activeLabId_ == "ch03_convex_lens") {
+        return &ch3Engine_;
+    }
+    return &ch5Engine_;
+}
+
+const ILabEngine* LabSessionManager::ActiveEngine() const noexcept {
+    if (activeLabId_ == "ch01_oscilloscope" || activeLabId_ == "ch01_echo_vacuum") {
+        return &ch1Engine_;
+    }
+    if (activeLabId_ == "ch03_convex_lens") {
+        return &ch3Engine_;
+    }
+    return &ch5Engine_;
+}
+
+bool LabSessionManager::SwitchLab(std::string_view labId) {
+    if (labId == "ch01_oscilloscope") {
+        ch1Engine_.SetLabMode(AcousticsLabMode::Oscilloscope);
+        activeLabId_ = "ch01_oscilloscope";
+    } else if (labId == "ch01_echo_vacuum") {
+        ch1Engine_.SetLabMode(AcousticsLabMode::EchoVacuum);
+        activeLabId_ = "ch01_echo_vacuum";
+    } else if (labId == "ch03_convex_lens") {
+        activeLabId_ = "ch03_convex_lens";
+    } else if (labId == "ch05_dual_graph") {
+        activeLabId_ = "ch05_dual_graph";
+    } else {
+        return false;
+    }
+    PersistCurrentProgress(0u);
+    return true;
+}
+
+std::string_view LabSessionManager::ActiveLabId() const noexcept {
+    return activeLabId_;
+}
+
+void LabSessionManager::PersistAllMisconceptions(std::uint64_t timestampMs) {
+    if (store_ == nullptr) {
+        return;
+    }
+    for (std::size_t idx = 0u; idx < MisconceptionEngine::kTagCount; ++idx) {
+        const auto tag = static_cast<MisconceptionTag>(idx);
+        const auto& rec = misconceptions_.GetRecord(tag);
+        if (rec.status == MisconceptionStatus::Unseen) {
+            continue;
+        }
+        PersistedMisconceptionRecord persisted;
+        persisted.studentId = studentId_;
+        persisted.tagCode = std::string(MisconceptionEngine::TagCode(tag));
+        persisted.status = rec.status;
+        persisted.lastTriggerSource = rec.lastTrigger;
+        persisted.socraticTier = rec.socraticTier;
+        persisted.stuckTurns = rec.stuckTurns;
+        persisted.triggerCount = rec.triggerCount;
+        persisted.relapseCount = rec.relapseCount;
+        persisted.observationVerified = rec.observationVerified;
+        persisted.transferPassed = rec.transferPassed;
+        persisted.rubricPassed = rec.rubricPassed;
+        persisted.resolvedAtMs = (rec.status == MisconceptionStatus::Resolved) ? timestampMs : 0u;
+        persisted.updatedAtMs = timestampMs;
+        store_->SaveMisconception(persisted);
+    }
+}
+
+void LabSessionManager::PersistCurrentProgress(std::uint64_t timestampMs) {
+    if (store_ == nullptr) {
+        return;
+    }
+    const PhysicsSnapshot snap = CurrentSnapshot();
+    StudentProgressRecord prog;
+    prog.studentId = studentId_;
+    prog.chapterId = snap.chapterId;
+    prog.labId = snap.labId;
+    prog.stageIndex = static_cast<std::uint8_t>(snap.stage);
+    prog.updatedAtMs = timestampMs;
+    store_->SaveProgress(prog);
+}
+
+LabDispatchResult LabSessionManager::DispatchAction(const ActionEvent& action) {
+    ILabEngine* engine = ActiveEngine();
+    LabDispatchResult res = engine->DispatchAction(action, &misconceptions_);
+    if (res.accepted) {
+        PersistCurrentProgress(action.timestampMs);
+        PersistAllMisconceptions(action.timestampMs);
+        if (store_ != nullptr &&
+            (action.eventType == "lock_prediction" || !res.newlyTriggeredTags.empty())) {
+            const PhysicsSnapshot snap = CurrentSnapshot();
+            store_->AppendLabSnapshot(LabSnapshotRecord{
+                studentId_,
+                snap.chapterId,
+                snap.labId,
+                snap.lockedPredictionId,
+                snap.ToJson(),
+                action.timestampMs,
+            });
+        }
+    }
+    return res;
+}
+
+LabDispatchResult LabSessionManager::DispatchActionJson(std::string_view actionJson) {
+    ActionEvent action;
+    ExtractUInt64(actionJson, "timestamp_ms", action.timestampMs);
+    const bool hasControl = ExtractString(actionJson, "control_id", action.controlId);
+    ExtractString(actionJson, "event_type", action.eventType);
+    ExtractDouble(actionJson, "numeric_value", action.numericValue);
+    ExtractString(actionJson, "string_value", action.stringValue);
+
+    if (!hasControl && action.eventType != "lock_prediction") {
+        LabDispatchResult err;
+        err.accepted = false;
+        err.errorMessage = "missing control_id in action_json";
+        return err;
+    }
+    return DispatchAction(action);
+}
+
+PhysicsSnapshot LabSessionManager::CurrentSnapshot() const {
+    PhysicsSnapshot snap = ActiveEngine()->Snapshot(&misconceptions_);
+    snap.sessionId = studentId_;
+    return snap;
+}
+
+std::string LabSessionManager::CurrentSnapshotJson() const {
+    return CurrentSnapshot().ToJson();
+}
+
+TutorTurnOutput LabSessionManager::RespondTutor(
+    std::string_view studentUtterance,
+    std::string_view inputMode,
+    bool reverseErrorMode) {
+    TutorTurnInput input;
+    input.snapshot = CurrentSnapshot();
+    input.studentUtterance = std::string(studentUtterance);
+    input.inputMode = inputMode.empty() ? "system_event" : std::string(inputMode);
+    input.reverseErrorMode = reverseErrorMode;
+
+    TutorTurnOutput out = tutorRouter_.RespondSync(input);
+
+    // Sync any newly detected dialogue misconception tags back into MisconceptionEngine & store.
+    if (!out.detectedTags.empty()) {
+        std::vector<MisconceptionTag> parsedTags;
+        for (const auto& code : out.detectedTags) {
+            if (const auto tag = MisconceptionEngine::TagFromCode(code); tag.has_value()) {
+                parsedTags.push_back(*tag);
+            }
+        }
+        if (!parsedTags.empty()) {
+            misconceptions_.OnDialogueClassified("", parsedTags);
+            PersistAllMisconceptions(input.snapshot.tickMs);
+        }
+    }
+    return out;
+}
+
+std::string LabSessionManager::SerializeTutorOutputJson(const TutorTurnOutput& output) {
+    std::string out;
+    out.reserve(384u);
+    out += "{\"route\":";
+    AppendJsonEscaped(
+        out,
+        output.routeUsed == TutorRoute::CloudLlmStream ? "cloud_llm_stream" : "local_rule_fast_track");
+    out += ",\"reply_text\":";
+    AppendJsonEscaped(out, output.replyText);
+    out += ",\"next_socratic_tier\":";
+    out += std::to_string(static_cast<unsigned int>(output.nextSocraticTier));
+    out += ",\"rubric_passed\":";
+    out += output.rubricPassed ? "true" : "false";
+    out += ",\"guardrail_triggered\":";
+    out += output.guardrailTriggered ? "true" : "false";
+    out += ",\"guardrail_reason\":";
+    AppendJsonEscaped(out, output.guardrailReason);
+
+    out += ",\"quick_chips\":[";
+    for (std::size_t i = 0u; i < output.quickChips.size(); ++i) {
+        if (i > 0u) {
+            out.push_back(',');
+        }
+        AppendJsonEscaped(out, output.quickChips[i]);
+    }
+    out += "],\"highlights\":[";
+    for (std::size_t i = 0u; i < output.highlights.size(); ++i) {
+        if (i > 0u) {
+            out.push_back(',');
+        }
+        out += "{\"target_element_id\":";
+        AppendJsonEscaped(out, output.highlights[i].targetElementId);
+        out += ",\"style\":";
+        AppendJsonEscaped(out, output.highlights[i].style);
+        out += ",\"duration_ms\":";
+        out += std::to_string(output.highlights[i].durationMs);
+        out.push_back('}');
+    }
+    out += "],\"preset_action\":{\"enabled\":";
+    out += output.presetAction.enabled ? "true" : "false";
+    out += ",\"button_label\":";
+    AppendJsonEscaped(out, output.presetAction.buttonLabel);
+    out += ",\"action_json\":";
+    AppendJsonEscaped(out, output.presetAction.actionJson);
+    out += "},\"detected_tags\":[";
+    for (std::size_t i = 0u; i < output.detectedTags.size(); ++i) {
+        if (i > 0u) {
+            out.push_back(',');
+        }
+        AppendJsonEscaped(out, output.detectedTags[i]);
+    }
+    out += "]}";
+    return out;
+}
+
+std::string LabSessionManager::RespondTutorJson(std::string_view inputJson) {
+    std::string utterance;
+    std::string inputMode = "system_event";
+    bool reverseErrorMode = false;
+    ExtractString(inputJson, "student_utterance", utterance);
+    ExtractString(inputJson, "input_mode", inputMode);
+    ExtractBool(inputJson, "reverse_error_mode", reverseErrorMode);
+    return SerializeTutorOutputJson(RespondTutor(utterance, inputMode, reverseErrorMode));
+}
+
+bool LabSessionManager::TryResolveTag(
+    std::string_view tagCode,
+    bool rubricPassed,
+    std::uint64_t timestampMs) {
+    const auto parsed = MisconceptionEngine::TagFromCode(tagCode);
+    if (!parsed.has_value()) {
+        return false;
+    }
+    const PhysicsSnapshot snap = CurrentSnapshot();
+    const bool resolved = misconceptions_.TryResolve(*parsed, rubricPassed, snap.visualChecks);
+    PersistAllMisconceptions(timestampMs);
+    if (resolved) {
+        PersistCurrentProgress(timestampMs);
+    }
+    return resolved;
+}
+
+bool LabSessionManager::RecordTransferAttempt(
+    std::string_view itemId,
+    std::string_view targetTagCode,
+    std::string_view mathGapId,
+    bool passed,
+    std::uint64_t timestampMs) {
+    if (store_ != nullptr) {
+        store_->RecordTransferAttempt(TransferAttemptRecord{
+            studentId_,
+            std::string(itemId),
+            std::string(targetTagCode),
+            std::string(mathGapId),
+            passed,
+            timestampMs,
+        });
+    }
+
+    const auto parsed = MisconceptionEngine::TagFromCode(targetTagCode);
+    if (!parsed.has_value()) {
+        return passed;
+    }
+
+    const PhysicsSnapshot snap = CurrentSnapshot();
+    if (passed) {
+        misconceptions_.MarkTransferPassed(*parsed);
+        misconceptions_.SyncVisualObservations(snap.visualChecks);
+        const bool resolved = misconceptions_.TryResolve(*parsed);
+        PersistAllMisconceptions(timestampMs);
+        return resolved;
+    }
+
+    // Wrong transfer answer re-triggers the misconception (Active or Relapsed).
+    misconceptions_.Trigger(*parsed, TriggerSource::SimulationActionLog);
+    PersistAllMisconceptions(timestampMs);
+    return false;
+}
+
+MisconceptionBookSummary LabSessionManager::BuildMisconceptionBook() const {
+    if (store_ != nullptr) {
+        return store_->BuildMisconceptionBook(studentId_);
+    }
+    return MisconceptionBookSummary{};
+}
+
+std::string LabSessionManager::BuildMisconceptionBookJson() const {
+    return SerializeMisconceptionBookJson(BuildMisconceptionBook());
+}
+
+} // namespace enjoyclass
