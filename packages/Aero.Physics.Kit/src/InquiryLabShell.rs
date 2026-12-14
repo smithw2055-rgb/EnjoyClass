@@ -44,6 +44,21 @@ public class SuggestedPresetAction
     public string ActionJson { get; set; } = "";
 }
 
+// Mirrors a transfer quiz item from Resources/curriculum/transfer/*.json
+public class TransferQuizItem
+{
+    public string ItemId { get; set; } = "";
+    public string TargetTag { get; set; } = "";
+    public string Prompt { get; set; } = "";
+    public string OptionA { get; set; } = "";
+    public string OptionB { get; set; } = "";
+    public string OptionC { get; set; } = "";
+    public int CorrectIndex { get; set; } = 1; // 0=A, 1=B, 2=C
+    public string MathGapId { get; set; } = "";
+    public string MathProbeCue { get; set; } = "";
+    public string Explanation { get; set; } = "";
+}
+
 // Standardized per-lab inquiry & AI tutor session state (preserved across chapter route switches).
 public class InquiryLabState
 {
@@ -57,6 +72,13 @@ public class InquiryLabState
     public string MisconceptionStatus { get; set; } = "UNSEEN"; // UNSEEN | ACTIVE | VERIFYING | RESOLVED | RELAPSED
     public int SocraticTier { get; set; } = 1;
     public int StuckTurns { get; set; } = 0;
+    public int TriggerCount { get; set; } = 0;
+    public int RelapseCount { get; set; } = 0;
+    public string LastTriggerSource { get; set; } = "prediction_lock";
+    public string MathLinkId { get; set; } = "";
+    public string MathProbeCue { get; set; } = "";
+    public string RouteBadge { get; set; } = "L1 本地快轨 (<20ms)";
+
     public string TutorMessage { get; set; } = "请先观察现象并完成你的初始预测。";
     public string QuickChip0 { get; set; } = "我观察到现象变化了";
     public string QuickChip1 { get; set; } = "再给我一点提示";
@@ -65,13 +87,18 @@ public class InquiryLabState
 
     public SuggestedPresetAction PresetAction { get; set; }
     public UiHighlightDirective ActiveHighlight { get; set; }
+    public TransferQuizItem TransferItem { get; set; }
 
     private float _pulseClock = 0.0f;
+    private string _streamFullText = "";
+    private float _streamElapsedSec = 0.0f;
+    private bool _isStreaming = false;
 
     public InquiryLabState()
     {
         PresetAction = new SuggestedPresetAction();
         ActiveHighlight = new UiHighlightDirective();
+        TransferItem = new TransferQuizItem();
     }
 
     public void SetChips(string c0, string c1, string c2)
@@ -134,6 +161,44 @@ public class InquiryLabState
             ActiveHighlight.TargetElementId = "";
         }
         return true;
+    }
+
+    // UTF-8 safe 2-phase streaming reveal (avoids mid-codepoint Substring slicing in RealScript/WASM).
+    public void BeginStreamMessage(string fullText, string routeBadge)
+    {
+        RouteBadge = routeBadge;
+        _streamFullText = fullText;
+        _streamElapsedSec = 0.0f;
+        _isStreaming = true;
+        TutorMessage = "AI 导师正在结合实验快照生成启发提示...";
+    }
+
+    public void SetImmediateMessage(string text, string routeBadge)
+    {
+        RouteBadge = routeBadge;
+        _streamFullText = text;
+        _streamElapsedSec = 0.0f;
+        _isStreaming = false;
+        TutorMessage = text;
+    }
+
+    public bool StepStream(float dt)
+    {
+        if (!_isStreaming) { return false; }
+        _streamElapsedSec = _streamElapsedSec + dt;
+        if (_streamElapsedSec < 0.16f) { return false; }
+        _isStreaming = false;
+        TutorMessage = _streamFullText;
+        return true;
+    }
+
+    public int PriorityRank()
+    {
+        if (MisconceptionStatus == "RELAPSED") { return 0; }
+        if (MisconceptionStatus == "ACTIVE") { return 1; }
+        if (MisconceptionStatus == "VERIFYING") { return 2; }
+        if (MisconceptionStatus == "RESOLVED") { return 3; }
+        return 4;
     }
 }
 
