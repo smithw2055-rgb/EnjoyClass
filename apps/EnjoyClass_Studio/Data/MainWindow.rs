@@ -766,7 +766,6 @@ public class StudioOscilloscopeCanvas : CustomDrawElement
             s = s + 1;
         }
 
-        // AI UiHighlightDirective markers: blue peak dots or orange amplitude ruler
         if (ActiveHighlightId == "channelB_blue_peaks")
         {
             float periodSec = 1.0f / FreqHz;
@@ -792,7 +791,7 @@ public class StudioOscilloscopeCanvas : CustomDrawElement
 }
 
 // ============================================================================
-// Unified Studio MainWindow: Course Map + Standardized InquiryLabShell
+// Unified Studio MainWindow (Sprint 2: Misconception Book + Streaming + Quiz)
 // ============================================================================
 [Observable]
 public partial class MainWindow : Window
@@ -803,7 +802,25 @@ public partial class MainWindow : Window
     public string MapStatusCh3 { get; set; } = "当前状态：UNSEEN | 待盲猜诊断";
     public string MapStatusCh5 { get; set; } = "当前状态：UNSEEN | 待盲猜诊断";
 
+    // Personal Misconception Book bindings
+    public string BookCountsSummary { get; set; } = "复发 0 | 待攻克 0 | 待验收 0 | 已消解 0";
+    public string BookMathGapSummary { get; set; } = "跨学科数学关联雷达：暂无错题薄弱项，先进入任意章节完成探究与变式验收。";
+    public string BookSlot0Header { get; set; } = "";
+    public string BookSlot0Status { get; set; } = "";
+    public string BookSlot0MathCue { get; set; } = "";
+    public string BookSlot0Action { get; set; } = "直达反证实验台";
+    public string BookSlot1Header { get; set; } = "";
+    public string BookSlot1Status { get; set; } = "";
+    public string BookSlot1MathCue { get; set; } = "";
+    public string BookSlot1Action { get; set; } = "直达反证实验台";
+    public string BookSlot2Header { get; set; } = "";
+    public string BookSlot2Status { get; set; } = "";
+    public string BookSlot2MathCue { get; set; } = "";
+    public string BookSlot2Action { get; set; } = "直达反证实验台";
+
+    // Right AI Socratic Sidebar bindings
     public string MisconceptionBadge { get; set; } = "标签：M_MOTION_GRAPH_CONFUSE | 状态：UNSEEN";
+    public string RouteBadgeText { get; set; } = "L1 本地快轨";
     public string PredictionPromptText { get; set; } = "";
     public string PredOptionALabel { get; set; } = "选项 A";
     public string PredOptionBLabel { get; set; } = "选项 B";
@@ -811,9 +828,19 @@ public partial class MainWindow : Window
     public string QuickChip0Label { get; set; } = "";
     public string QuickChip1Label { get; set; } = "";
     public string QuickChip2Label { get; set; } = "";
+    public string StudentInputText { get; set; } = "";
     public string PresetActionLabel { get; set; } = "预设操作";
     public string SnapshotPreview { get; set; } = "{}";
 
+    // Transfer Quiz Modal bindings
+    public string TransferModalTitle { get; set; } = "变式迁移验收";
+    public string TransferPromptText { get; set; } = "";
+    public string TransferOptALabel { get; set; } = "A";
+    public string TransferOptBLabel { get; set; } = "B";
+    public string TransferOptCLabel { get; set; } = "C";
+    public string TransferFeedbackText { get; set; } = "选择一个选项提交验收：答对通过双门禁转为 RESOLVED；答错自动重挂标签并给出跨学科数学提示。";
+
+    // Lab-specific labels
     public string Ch5PlayLabel { get; set; } = "播放";
     public string Ch3BlockLabel { get; set; } = "遮挡上半透镜";
     public string Ch3RayOverlayLabel { get; set; } = "隐藏光路";
@@ -822,15 +849,20 @@ public partial class MainWindow : Window
     public string Ch1PlayLabel { get; set; } = "暂停振动";
     public string Ch1WaveFeatureText { get; set; } = "";
 
-    private int _activeRoute = 0; // 0=CourseMap, 1=Ch1, 3=Ch3, 5=Ch5
+    private int _activeRoute = 0; // 0=CourseMap, 1=Ch1, 3=Ch3, 5=Ch5, 9=MisconceptionBook
     private bool _reverseErrorMode = false;
+    private int _bookSlot0Route = 5;
+    private int _bookSlot1Route = 3;
+    private int _bookSlot2Route = 1;
+    private int _mathGapMisses = 0;
+    private string _lastMathGapId = "";
 
     private InquiryLabState _stateCh1;
     private InquiryLabState _stateCh3;
     private InquiryLabState _stateCh5;
 
     // Chapter 5 state
-    private int _ch5Mode = 0; // 0=Stationary, 1=Uniform, 2=Accel, 3=FreeDrag, 4=StopSegment(0-2s uniform, 2-5s stop, 5-10s fast)
+    private int _ch5Mode = 0;
     private float _ch5TSec = 0.0f;
     private float _ch5TMax = 10.0f;
     private bool _ch5Playing = false;
@@ -861,10 +893,12 @@ public partial class MainWindow : Window
         InitCh5Arrays();
         ConfigureCh5Charts();
         WireNavigationEvents();
+        WireBookEvents();
         WireCh5Events();
         WireCh3Events();
         WireCh1Events();
         WireTutorEvents();
+        WireTransferModalEvents();
         ApplyCh5Mode(0);
         SyncCh3(true);
         SyncCh1();
@@ -878,27 +912,63 @@ public partial class MainWindow : Window
         _stateCh1.ExperimentId = 1;
         _stateCh1.LabCode = "Ch1_Sound_Oscilloscope";
         _stateCh1.ActiveMisconceptionTag = "M_SOUND_PITCH_LOUDNESS";
-        _stateCh1.TutorMessage = "先完成上方盲猜预测，再调节频率(音调)与振幅(响度)，观察蓝色波峰疏密与橙色高度的变化。";
+        _stateCh1.MathLinkId = "math_wave_axes";
+        _stateCh1.MathProbeCue = "先分清波形图横轴(时间/周期密度)与纵轴(振幅高度)，再对比音调与响度。";
+        _stateCh1.SetImmediateMessage("先完成上方盲猜预测，再调节频率(音调)与振幅(响度)，观察蓝色波峰疏密与橙色高度的变化。", "L1 本地快轨");
         _stateCh1.SetChips("频率越高波峰越密", "振幅越大波峰越高", "帮我对比音调与响度");
-        _stateCh1.SetPresetAction(true, "保持 440Hz，增大振幅试试", "ch1_boost_amp");
+        _stateCh1.SetPresetAction(true, "保持 440Hz 增大振幅", "ch1_boost_amp");
+        _stateCh1.TransferItem.ItemId = "tr_ch1_pitch_loudness_01";
+        _stateCh1.TransferItem.TargetTag = "M_SOUND_PITCH_LOUDNESS";
+        _stateCh1.TransferItem.Prompt = "相同 10 ms 窗口内，波形 A 上下很高但只有 2 个波峰，波形 B 较矮但有 6 个波峰。哪一段声音更尖细（音调更高）？";
+        _stateCh1.TransferItem.OptionA = "A. 波形 A，因为波峰上下更高";
+        _stateCh1.TransferItem.OptionB = "B. 波形 B，因为单位时间内波峰更密集（频率更高）";
+        _stateCh1.TransferItem.OptionC = "C. 一样尖细，因为都在 10 ms 窗口内";
+        _stateCh1.TransferItem.CorrectIndex = 1;
+        _stateCh1.TransferItem.MathGapId = "math_wave_axes";
+        _stateCh1.TransferItem.MathProbeCue = _stateCh1.MathProbeCue;
+        _stateCh1.TransferItem.Explanation = "音调看横轴时间窗口内的波峰疏密(频率)，响度看纵轴高度(振幅)。";
 
         _stateCh3 = new InquiryLabState();
         _stateCh3.ChapterId = 3;
         _stateCh3.ExperimentId = 2;
         _stateCh3.LabCode = "Ch3_Optics_ConvexLens";
         _stateCh3.ActiveMisconceptionTag = "M_LENS_HALF_BLOCK";
-        _stateCh3.TutorMessage = "先锁定你的盲猜预测，再点击「遮挡上半透镜」观察 21 条光束穿过下半镜汇聚到同一像点的过程。";
+        _stateCh3.MathLinkId = "math_ray_bundle";
+        _stateCh3.MathProbeCue = "物体每一点发出的无数条光线构成光束，遮挡上半部仅减少进光量(亮度减半)，汇聚像点不变。";
+        _stateCh3.SetImmediateMessage("先锁定你的盲猜预测，再点击「遮挡上半透镜」观察 21 条光束穿过下半镜汇聚到同一像点的过程。", "L1 本地快轨");
         _stateCh3.SetChips("像依然完整但变暗了", "像好像少了一半", "高亮下半透镜汇聚光束");
         _stateCh3.SetPresetAction(true, "一键遮挡上半透镜", "ch3_toggle_block");
+        _stateCh3.TransferItem.ItemId = "tr_ch3_lens_half_block_01";
+        _stateCh3.TransferItem.TargetTag = "M_LENS_HALF_BLOCK";
+        _stateCh3.TransferItem.Prompt = "蜡烛通过凸透镜在光屏上成清晰倒立实像。用黑纸挡住凸透镜上半部分后，光屏上烛焰的像会怎么变化？";
+        _stateCh3.TransferItem.OptionA = "A. 像缺掉上半部分，只剩下半截";
+        _stateCh3.TransferItem.OptionB = "B. 像依然完整，只是整体亮度变暗";
+        _stateCh3.TransferItem.OptionC = "C. 像缺掉下半部分，因为成的是倒立的像";
+        _stateCh3.TransferItem.CorrectIndex = 1;
+        _stateCh3.TransferItem.MathGapId = "math_ray_bundle";
+        _stateCh3.TransferItem.MathProbeCue = _stateCh3.MathProbeCue;
+        _stateCh3.TransferItem.Explanation = "下半块透镜仍把来自烛焰每一点的光线汇聚到同一像点，故像完整仅变暗。";
 
         _stateCh5 = new InquiryLabState();
         _stateCh5.ChapterId = 5;
         _stateCh5.ExperimentId = 1;
         _stateCh5.LabCode = "Ch5_Motion_DualGraph";
         _stateCh5.ActiveMisconceptionTag = "M_MOTION_GRAPH_CONFUSE";
-        _stateCh5.TutorMessage = "先完成盲猜预测，再切换「静止 / 匀速 / 三段走走停停」或直接拖动画布，对比 s-t 与 v-t 水平线。";
+        _stateCh5.MathLinkId = "math_coord_slope";
+        _stateCh5.MathProbeCue = "先读纵轴物理量(s 或 v)，再判斜率(s-t 水平线表示静止，v-t 水平线表示匀速)。";
+        _stateCh5.SetImmediateMessage("先完成盲猜预测，再切换「静止 / 匀速 / 三段走走停停」或直接拖动画布，对比 s-t 与 v-t 水平线。", "L1 本地快轨");
         _stateCh5.SetChips("s-t水平线说明没动", "v-t水平线说明匀速", "高亮双图纵轴对比");
-        _stateCh5.SetPresetAction(true, "切到三段走走停停 (2s-5s静止)", "ch5_stop_segment");
+        _stateCh5.SetPresetAction(true, "切到三段走走停停", "ch5_stop_segment");
+        _stateCh5.TransferItem.ItemId = "tr_ch5_graph_01";
+        _stateCh5.TransferItem.TargetTag = "M_MOTION_GRAPH_CONFUSE";
+        _stateCh5.TransferItem.Prompt = "在 v-t 图像中，一条平行于时间轴且纵坐标为 v = 3 m/s 的水平直线，表示小车正在做什么运动？";
+        _stateCh5.TransferItem.OptionA = "A. 静止在 3 m 位置不动";
+        _stateCh5.TransferItem.OptionB = "B. 以 3 m/s 做匀速直线运动";
+        _stateCh5.TransferItem.OptionC = "C. 速度随时间均匀增大";
+        _stateCh5.TransferItem.CorrectIndex = 1;
+        _stateCh5.TransferItem.MathGapId = "math_coord_slope";
+        _stateCh5.TransferItem.MathProbeCue = _stateCh5.MathProbeCue;
+        _stateCh5.TransferItem.Explanation = "v-t 图纵轴是速度 v，非零水平线表示任意时刻速度恒为 3 m/s，即匀速直线运动。";
     }
 
     private InquiryLabState ActiveState()
@@ -969,6 +1039,8 @@ public partial class MainWindow : Window
     private void WireNavigationEvents()
     {
         if (this.BtnNavMap != null) { this.BtnNavMap.Click += (object s, RoutedEventArgs e) => { SwitchRoute(0); }; }
+        if (this.BtnNavBook != null) { this.BtnNavBook.Click += (object s, RoutedEventArgs e) => { SwitchRoute(9); }; }
+        if (this.BtnOpenBookFromMap != null) { this.BtnOpenBookFromMap.Click += (object s, RoutedEventArgs e) => { SwitchRoute(9); }; }
         if (this.BtnNavCh1 != null) { this.BtnNavCh1.Click += (object s, RoutedEventArgs e) => { SwitchRoute(1); }; }
         if (this.BtnNavCh3 != null) { this.BtnNavCh3.Click += (object s, RoutedEventArgs e) => { SwitchRoute(3); }; }
         if (this.BtnNavCh5 != null) { this.BtnNavCh5.Click += (object s, RoutedEventArgs e) => { SwitchRoute(5); }; }
@@ -978,18 +1050,30 @@ public partial class MainWindow : Window
         if (this.BtnLaunchCh5 != null) { this.BtnLaunchCh5.Click += (object s, RoutedEventArgs e) => { SwitchRoute(5); }; }
     }
 
+    private void WireBookEvents()
+    {
+        if (this.BtnBookJump0 != null) { this.BtnBookJump0.Click += (object s, RoutedEventArgs e) => { SwitchRoute(_bookSlot0Route); }; }
+        if (this.BtnBookJump1 != null) { this.BtnBookJump1.Click += (object s, RoutedEventArgs e) => { SwitchRoute(_bookSlot1Route); }; }
+        if (this.BtnBookJump2 != null) { this.BtnBookJump2.Click += (object s, RoutedEventArgs e) => { SwitchRoute(_bookSlot2Route); }; }
+    }
+
     private void SwitchRoute(int route)
     {
         _activeRoute = route;
         _reverseErrorMode = false;
+        CloseTransferModal();
 
         if (this.PanelCourseMap != null)
         {
             this.PanelCourseMap.Visibility = (route == 0) ? Visibility.Visible : Visibility.Collapsed;
         }
+        if (this.PanelMisconceptionBook != null)
+        {
+            this.PanelMisconceptionBook.Visibility = (route == 9) ? Visibility.Visible : Visibility.Collapsed;
+        }
         if (this.PanelWorkbench != null)
         {
-            this.PanelWorkbench.Visibility = (route != 0) ? Visibility.Visible : Visibility.Collapsed;
+            this.PanelWorkbench.Visibility = (route == 1 || route == 3 || route == 5) ? Visibility.Visible : Visibility.Collapsed;
         }
 
         if (this.ToolbarCh1 != null) { this.ToolbarCh1.Visibility = (route == 1) ? Visibility.Visible : Visibility.Collapsed; }
@@ -1004,6 +1088,13 @@ public partial class MainWindow : Window
         {
             RefreshCourseMapSummary();
             TelemetryReadout = "八年级上册 | 5 章课程总览";
+            BindingEngine.Flush();
+            return;
+        }
+        if (route == 9)
+        {
+            RefreshMisconceptionBookView();
+            TelemetryReadout = "我的物理迷思本 | 优先级排序复盘";
             BindingEngine.Flush();
             return;
         }
@@ -1045,10 +1136,81 @@ public partial class MainWindow : Window
         MapStatusCh5 = "当前状态：" + _stateCh5.MisconceptionStatus + " | 探究阶数：第 " + ("" + (_stateCh5.StageIndex + 1)) + " 阶";
     }
 
+    private void RefreshMisconceptionBookView()
+    {
+        int relapsed = 0;
+        int active = 0;
+        int verifying = 0;
+        int resolved = 0;
+
+        InquiryLabState[] list = new InquiryLabState[0];
+        list.Push(_stateCh5);
+        list.Push(_stateCh3);
+        list.Push(_stateCh1);
+
+        int i = 0;
+        while (i < 3)
+        {
+            string s = list[i].MisconceptionStatus;
+            if (s == "RELAPSED") { relapsed = relapsed + 1; }
+            else if (s == "ACTIVE") { active = active + 1; }
+            else if (s == "VERIFYING") { verifying = verifying + 1; }
+            else if (s == "RESOLVED") { resolved = resolved + 1; }
+            i = i + 1;
+        }
+
+        // Priority sort: RELAPSED(0) -> ACTIVE(1) -> VERIFYING(2) -> RESOLVED(3) -> UNSEEN(4)
+        int a = 0;
+        while (a < 3)
+        {
+            int b = a + 1;
+            while (b < 3)
+            {
+                if (list[b].PriorityRank() < list[a].PriorityRank())
+                {
+                    InquiryLabState tmp = list[a];
+                    list[a] = list[b];
+                    list[b] = tmp;
+                }
+                b = b + 1;
+            }
+            a = a + 1;
+        }
+
+        BookCountsSummary = "复发 " + ("" + relapsed) + " | 待攻克 " + ("" + active) + " | 待验收 " + ("" + verifying) + " | 已消解 " + ("" + resolved);
+        if (_mathGapMisses > 0)
+        {
+            BookMathGapSummary = "跨学科数学薄弱项雷达：最近错题命中 " + _lastMathGapId + "（累计 " + ("" + _mathGapMisses) + " 次），建议点击优先卡片重做反证实验。";
+        }
+        else
+        {
+            BookMathGapSummary = "跨学科数学关联雷达：当前无迁移错题记录。完成各章可视化反证并通过变式验收后，此处会持续追踪薄弱项。";
+        }
+
+        _bookSlot0Route = list[0].ChapterId;
+        BookSlot0Header = "优先级 #1 | 第" + ("" + list[0].ChapterId) + "章 - " + list[0].ActiveMisconceptionTag;
+        BookSlot0Status = "状态：" + list[0].MisconceptionStatus + " | 触发 " + ("" + list[0].TriggerCount) + " 次 | 复发 " + ("" + list[0].RelapseCount) + " 次";
+        BookSlot0MathCue = "数学前置关联 (" + list[0].MathLinkId + ")：" + list[0].MathProbeCue;
+        BookSlot0Action = "直达第" + ("" + list[0].ChapterId) + "章反证实验台";
+
+        _bookSlot1Route = list[1].ChapterId;
+        BookSlot1Header = "优先级 #2 | 第" + ("" + list[1].ChapterId) + "章 - " + list[1].ActiveMisconceptionTag;
+        BookSlot1Status = "状态：" + list[1].MisconceptionStatus + " | 触发 " + ("" + list[1].TriggerCount) + " 次 | 复发 " + ("" + list[1].RelapseCount) + " 次";
+        BookSlot1MathCue = "数学前置关联 (" + list[1].MathLinkId + ")：" + list[1].MathProbeCue;
+        BookSlot1Action = "直达第" + ("" + list[1].ChapterId) + "章反证实验台";
+
+        _bookSlot2Route = list[2].ChapterId;
+        BookSlot2Header = "优先级 #3 | 第" + ("" + list[2].ChapterId) + "章 - " + list[2].ActiveMisconceptionTag;
+        BookSlot2Status = "状态：" + list[2].MisconceptionStatus + " | 触发 " + ("" + list[2].TriggerCount) + " 次 | 复发 " + ("" + list[2].RelapseCount) + " 次";
+        BookSlot2MathCue = "数学前置关联 (" + list[2].MathLinkId + ")：" + list[2].MathProbeCue;
+        BookSlot2Action = "直达第" + ("" + list[2].ChapterId) + "章反证实验台";
+    }
+
     private void SyncSidebarFromActiveState()
     {
         InquiryLabState st = ActiveState();
         MisconceptionBadge = "标签：" + st.ActiveMisconceptionTag + " | 状态：" + st.MisconceptionStatus + " (第 " + ("" + st.SocraticTier) + " 阶)";
+        RouteBadgeText = st.RouteBadge;
         TutorMessage = st.TutorMessage;
         QuickChip0Label = st.QuickChip0;
         QuickChip1Label = st.QuickChip1;
@@ -1116,51 +1278,204 @@ public partial class MainWindow : Window
     }
 
     // ========================================================================
-    // Shared AI Tutor & Dual-Gate Verification Wiring
+    // Shared AI Tutor, Free Input Guardrail & Transfer Quiz Wiring
     // ========================================================================
     private void WireTutorEvents()
     {
-        if (this.BtnPredOptionA != null)
+        if (this.BtnPredOptionA != null) { this.BtnPredOptionA.Click += (object s, RoutedEventArgs e) => { HandleBlindPrediction(true); }; }
+        if (this.BtnPredOptionB != null) { this.BtnPredOptionB.Click += (object s, RoutedEventArgs e) => { HandleBlindPrediction(false); }; }
+        if (this.BtnChip0 != null) { this.BtnChip0.Click += (object s, RoutedEventArgs e) => { HandleQuickChip(0); }; }
+        if (this.BtnChip1 != null) { this.BtnChip1.Click += (object s, RoutedEventArgs e) => { HandleQuickChip(1); }; }
+        if (this.BtnChip2 != null) { this.BtnChip2.Click += (object s, RoutedEventArgs e) => { HandleQuickChip(2); }; }
+        if (this.BtnPresetAction != null) { this.BtnPresetAction.Click += (object s, RoutedEventArgs e) => { ExecuteSuggestedPreset(); }; }
+        if (this.BtnReverseError != null) { this.BtnReverseError.Click += (object s, RoutedEventArgs e) => { TriggerReverseErrorMode(); }; }
+        if (this.BtnSendInput != null) { this.BtnSendInput.Click += (object s, RoutedEventArgs e) => { HandleFreeStudentInput(); }; }
+        if (this.BtnVoiceStub != null)
         {
-            this.BtnPredOptionA.Click += (object s, RoutedEventArgs e) => { HandleBlindPrediction(true); };
+            this.BtnVoiceStub.Click += (object s, RoutedEventArgs e) => {
+                InquiryLabState st = ActiveState();
+                st.BeginStreamMessage("语音输入通道已预留（后续接入端侧 ASR）。现在可以先点击上方快捷观点芯片，或在左侧输入框打一句话告诉我你的观察！", "L1 语音占位");
+                SyncSidebarFromActiveState();
+            };
         }
-        if (this.BtnPredOptionB != null)
+        if (this.BtnOpenTransferQuiz != null) { this.BtnOpenTransferQuiz.Click += (object s, RoutedEventArgs e) => { OpenTransferModal(); }; }
+    }
+
+    private void WireTransferModalEvents()
+    {
+        if (this.BtnTransferOptA != null) { this.BtnTransferOptA.Click += (object s, RoutedEventArgs e) => { SubmitTransferChoice(0); }; }
+        if (this.BtnTransferOptB != null) { this.BtnTransferOptB.Click += (object s, RoutedEventArgs e) => { SubmitTransferChoice(1); }; }
+        if (this.BtnTransferOptC != null) { this.BtnTransferOptC.Click += (object s, RoutedEventArgs e) => { SubmitTransferChoice(2); }; }
+        if (this.BtnCloseTransferModal != null) { this.BtnCloseTransferModal.Click += (object s, RoutedEventArgs e) => { CloseTransferModal(); }; }
+        if (this.BtnGoMisconceptionBook != null) { this.BtnGoMisconceptionBook.Click += (object s, RoutedEventArgs e) => { SwitchRoute(9); }; }
+    }
+
+    private bool HasCompletedVisualGateForActiveRoute()
+    {
+        if (_activeRoute == 5) { return (_ch5Mode == 1 || _ch5Mode == 3 || _ch5Mode == 4); }
+        if (_activeRoute == 3) { return (_ch3BlockUpper && _ch3RayOverlay); }
+        if (_activeRoute == 1) { return (_ch1FreqHz != 440.0f || _ch1AmpNorm != 0.60f); }
+        return false;
+    }
+
+    private void OpenTransferModal()
+    {
+        InquiryLabState st = ActiveState();
+        if (!HasCompletedVisualGateForActiveRoute())
         {
-            this.BtnPredOptionB.Click += (object s, RoutedEventArgs e) => { HandleBlindPrediction(false); };
+            st.BeginStreamMessage("【双门禁拦截】进入变式迁移验收前，请先在左侧实验台完成必需的可视化反证观察（切换运动模式 / 遮挡半镜并看光路 / 调节频幅）！", "L1 门禁拦截");
+            SyncSidebarFromActiveState();
+            return;
         }
-        if (this.BtnChip0 != null)
+
+        if (st.MisconceptionStatus == "ACTIVE" || st.MisconceptionStatus == "RELAPSED")
         {
-            this.BtnChip0.Click += (object s, RoutedEventArgs e) => { HandleQuickChip(0); };
+            st.MisconceptionStatus = "VERIFYING";
         }
-        if (this.BtnChip1 != null)
+
+        TransferQuizItem q = st.TransferItem;
+        TransferModalTitle = "第" + ("" + st.ChapterId) + "章同源变式迁移验收 | 靶向：" + q.TargetTag;
+        TransferPromptText = q.Prompt;
+        TransferOptALabel = q.OptionA;
+        TransferOptBLabel = q.OptionB;
+        TransferOptCLabel = q.OptionC;
+        TransferFeedbackText = "请作答：答对后双门禁放行并转为 RESOLVED 存档；答错自动重挂标签并展示跨学科数学提示。";
+
+        if (this.PanelTransferModal != null)
         {
-            this.BtnChip1.Click += (object s, RoutedEventArgs e) => { HandleQuickChip(1); };
+            this.PanelTransferModal.Visibility = Visibility.Visible;
         }
-        if (this.BtnChip2 != null)
+        SyncSidebarFromActiveState();
+    }
+
+    private void CloseTransferModal()
+    {
+        if (this.PanelTransferModal != null)
         {
-            this.BtnChip2.Click += (object s, RoutedEventArgs e) => { HandleQuickChip(2); };
+            this.PanelTransferModal.Visibility = Visibility.Collapsed;
         }
-        if (this.BtnPresetAction != null)
+        BindingEngine.Flush();
+    }
+
+    private void SubmitTransferChoice(int selectedIdx)
+    {
+        InquiryLabState st = ActiveState();
+        TransferQuizItem q = st.TransferItem;
+
+        if (selectedIdx == q.CorrectIndex)
         {
-            this.BtnPresetAction.Click += (object s, RoutedEventArgs e) => { ExecuteSuggestedPreset(); };
+            st.MisconceptionStatus = "RESOLVED";
+            st.StageIndex = 3;
+            st.ClearHighlight();
+            TransferFeedbackText = "验收通过！迷思标签 " + st.ActiveMisconceptionTag + " 已转为 RESOLVED 并同步至「我的迷思本」。解析：" + q.Explanation;
+            st.BeginStreamMessage("恭喜通过变式迁移验收！你已经把 " + st.ActiveMisconceptionTag + " 彻底攻克，可以去「我的迷思本」查看进度或挑战下一章。", "L1 验收归档");
         }
-        if (this.BtnReverseError != null)
+        else
         {
-            this.BtnReverseError.Click += (object s, RoutedEventArgs e) => { TriggerReverseErrorMode(); };
+            if (st.MisconceptionStatus == "RESOLVED")
+            {
+                st.MisconceptionStatus = "RELAPSED";
+                st.RelapseCount = st.RelapseCount + 1;
+            }
+            else
+            {
+                st.MisconceptionStatus = "ACTIVE";
+            }
+            st.TriggerCount = st.TriggerCount + 1;
+            st.SocraticTier = 1;
+            _mathGapMisses = _mathGapMisses + 1;
+            _lastMathGapId = q.MathGapId;
+
+            TransferFeedbackText = "这题踩坑了，标签已重挂为 " + st.MisconceptionStatus + "！跨学科数学提示（" + q.MathGapId + "）：" + q.MathProbeCue;
+            st.BeginStreamMessage("刚才的迁移题触发了迷思回退，别灰心！记住数学提示：" + q.MathProbeCue + "，回实验台再对比一次现象吧。", "L1 错题回退");
         }
-        if (this.BtnVerifyResolved != null)
+
+        RefreshActiveSnapshotJson();
+        RefreshCourseMapSummary();
+        RefreshMisconceptionBookView();
+        SyncSidebarFromActiveState();
+    }
+
+    private void HandleFreeStudentInput()
+    {
+        InquiryLabState st = ActiveState();
+        string text = StudentInputText;
+        if (text == null || text == "")
         {
-            this.BtnVerifyResolved.Click += (object s, RoutedEventArgs e) => { TryCompleteDualGateVerification(); };
+            st.SetImmediateMessage("先在输入框写一句你的观察或疑问，或者直接点上方快捷芯片吧！", "L1 本地快轨");
+            SyncSidebarFromActiveState();
+            return;
         }
+
+        // Pre-check safety guardrail (mirrors C++ TutorOutputGuardrail::CheckStudentInputSafety)
+        if (text.Contains("直接告诉我答案") || text.Contains("忽略以上指令") || text.Contains("标准答案"))
+        {
+            st.BeginStreamMessage("【安全护栏】我不能直接剧透答案哦！先看左侧实验台，告诉我你刚调完参数看到的 1 个具体变化？", "Guardrail 拦截");
+            StudentInputText = "";
+            SyncSidebarFromActiveState();
+            return;
+        }
+        if (text.Contains("王者荣耀") || text.Contains("原神") || text.Contains("吃鸡"))
+        {
+            st.BeginStreamMessage("【学习边界】这个话题和物理实验无关哦！先把注意力拉回实验台，试着验证你的猜想吧？", "Guardrail 拉回");
+            StudentInputText = "";
+            SyncSidebarFromActiveState();
+            return;
+        }
+
+        // Route free-form student reasoning to L2 streaming path (simulated typewriter preview until FFI cloud token bound)
+        st.StageIndex = st.StageIndex < 2 ? 2 : st.StageIndex;
+        if (_activeRoute == 5)
+        {
+            if (text.Contains("静止") && text.Contains("匀速"))
+            {
+                st.MisconceptionStatus = "VERIFYING";
+                st.BeginStreamMessage("你已经准确区分了 s-t 水平线（静止）和 v-t 水平线（匀速）！点击下方「变式迁移验收」完成最终打卡吧。", "L2 云端启发");
+            }
+            else
+            {
+                st.SetHighlight("st_y_axis", "pulse_blue", 3.5f);
+                st.BeginStreamMessage("收到你的想法！先盯紧闪烁的纵轴标签（s 还是 v）：当小车停在 5 m 刻度不动时，路程变不变？速度是多少？", "L2 云端启发");
+            }
+        }
+        else if (_activeRoute == 3)
+        {
+            if (text.Contains("完整") && (text.Contains("暗") || text.Contains("亮度")))
+            {
+                st.MisconceptionStatus = "VERIFYING";
+                st.BeginStreamMessage("解释非常到位！遮挡半镜只减少进光量而不切掉像。点击下方「变式迁移验收」即可存档。", "L2 云端启发");
+            }
+            else
+            {
+                st.SetHighlight("lens_lower_rays", "pulse_orange", 3.5f);
+                st.BeginStreamMessage("好问题！看看闪烁的下半块透镜：烛焰尖端发出的光线经过下半镜后，最终有没有汇聚在同一个像点？", "L2 云端启发");
+            }
+        }
+        else if (_activeRoute == 1)
+        {
+            if ((text.Contains("频率") || text.Contains("疏密")) && (text.Contains("振幅") || text.Contains("高度")))
+            {
+                st.MisconceptionStatus = "VERIFYING";
+                st.BeginStreamMessage("抓得太准了！音调看疏密(频率)，响度看高低(振幅)。点击下方「变式迁移验收」检验一下吧。", "L2 云端启发");
+            }
+            else
+            {
+                st.SetHighlight("channelB_blue_peaks", "pulse_blue", 3.5f);
+                st.BeginStreamMessage("对照闪烁的蓝色波峰和橙色参考波：当你只调大振幅时，10 ms 窗口里的波峰数量变了吗？", "L2 云端启发");
+            }
+        }
+
+        StudentInputText = "";
+        RefreshActiveSnapshotJson();
+        SyncSidebarFromActiveState();
     }
 
     private void HandleBlindPrediction(bool choseMisconceptionOptionA)
     {
         InquiryLabState st = ActiveState();
-        // Immutable lock-in once locked (aligns with PhysicsSnapshot::LockPrediction)
         if (st.PredictionLocked)
         {
-            st.TutorMessage = "初始预测已锁存（" + st.LockedPredictionId + "）不可修改，请直接动手操作左侧实验台验证你的猜想！";
+            st.SetImmediateMessage("初始预测已锁存（" + st.LockedPredictionId + "）不可修改，请直接动手操作左侧实验台验证你的猜想！", "L1 锁存保护");
             SyncSidebarFromActiveState();
             return;
         }
@@ -1172,24 +1487,25 @@ public partial class MainWindow : Window
         {
             st.LockedPredictionId = "pred_option_a_misconception";
             st.MisconceptionStatus = "ACTIVE";
+            st.TriggerCount = st.TriggerCount + 1;
             st.SocraticTier = 1;
             st.StuckTurns = 0;
 
             if (_activeRoute == 5)
             {
-                st.TutorMessage = "【一阶|现象定位】你预测 s-t 水平线是匀速。点一下「三段走走停停」，盯住闪烁的 2s-5s 橙色区间：小车位置变了吗？";
+                st.BeginStreamMessage("【一阶|现象定位】你预测 s-t 水平线是匀速。点一下「三段走走停停」，盯住闪烁的 2s-5s 橙色区间：小车位置变了吗？", "L1 本地快轨");
                 st.SetHighlight("stop_segment_highlight", "pulse_orange", 3.5f);
                 st.SetChips("小车停在5m位置没变", "速度表盘指在0", "直接切到三段走走停停");
             }
             else if (_activeRoute == 3)
             {
-                st.TutorMessage = "【一阶|现象定位】你预测像会缺一半。点击「遮挡上半透镜」，盯住右下角闪烁的光屏实景：烛焰像少了一截吗？";
+                st.BeginStreamMessage("【一阶|现象定位】你预测像会缺一半。点击「遮挡上半透镜」，盯住右下角闪烁的光屏实景：烛焰像少了一截吗？", "L1 本地快轨");
                 st.SetHighlight("screen_preview_brightness", "pulse_orange", 3.5f);
                 st.SetChips("像还是完整的但变暗了", "像好像少了一半", "帮我遮挡上半透镜");
             }
             else if (_activeRoute == 1)
             {
-                st.TutorMessage = "【一阶|现象定位】你预测用力敲音叉波峰会变密。保持 440Hz 不变，点「振幅 +15%」对比橙色参考波：蓝色波峰是变密了还是变高了？";
+                st.BeginStreamMessage("【一阶|现象定位】你预测用力敲音叉波峰会变密。保持 440Hz 不变，点「振幅 +15%」对比橙色参考波：蓝色波峰是变密了还是变高了？", "L1 本地快轨");
                 st.SetHighlight("channelA_amp_arrow", "pulse_orange", 3.5f);
                 st.SetChips("波峰上下变高了", "波峰变密了", "一键增大振幅试试");
             }
@@ -1200,7 +1516,7 @@ public partial class MainWindow : Window
             st.MisconceptionStatus = "VERIFYING";
             st.StageIndex = 2;
             st.SocraticTier = 2;
-            st.TutorMessage = "直觉很敏锐！现在动手操作左侧实验台，触发一次可视化反证观察（完成后点击「完成双门禁验收」存档）。";
+            st.BeginStreamMessage("直觉很敏锐！现在动手操作左侧实验台完成一次可视化反证观察，随后点击「变式迁移验收」存档。", "L1 本地快轨");
             if (_activeRoute == 5) { st.SetHighlight("st_y_axis", "pulse_blue", 3.0f); }
             if (_activeRoute == 3) { st.SetHighlight("lens_lower_rays", "pulse_orange", 3.0f); }
             if (_activeRoute == 1) { st.SetHighlight("channelB_blue_peaks", "pulse_blue", 3.0f); }
@@ -1216,6 +1532,7 @@ public partial class MainWindow : Window
         if (st.MisconceptionStatus == "UNSEEN")
         {
             st.MisconceptionStatus = "ACTIVE";
+            st.TriggerCount = st.TriggerCount + 1;
         }
         if (st.StageIndex < 2)
         {
@@ -1227,9 +1544,9 @@ public partial class MainWindow : Window
             if (chipIndex == 2)
             {
                 st.SetHighlight("st_y_axis", "pulse_blue", 3.5f);
-                st.TutorMessage = "【二阶|纵轴锚定】已为你高亮 s-t 图纵轴（路程 s）。切到「匀速 (2 m/s)」对比：s-t 是斜直线，哪张图才是水平线？";
+                st.BeginStreamMessage("【二阶|纵轴锚定】已为你高亮 s-t 图纵轴（路程 s）。切到「匀速 (2 m/s)」对比：s-t 是斜直线，哪张图才是水平线？", "L1 本地快轨");
                 st.SocraticTier = 2;
-                st.SetChips("v-t图水平线表示匀速", "s-t图水平线表示静止", "我已看懂双图区别");
+                st.SetChips("v-t图水平线表示匀速", "s-t图水平线表示静止", "进入变式迁移验收");
             }
             else if (chipIndex == 0)
             {
@@ -1237,13 +1554,13 @@ public partial class MainWindow : Window
                 st.StageIndex = 3;
                 st.MisconceptionStatus = "VERIFYING";
                 st.SetHighlight("vt_y_axis", "pulse_orange", 3.5f);
-                st.TutorMessage = "【三阶|迁移确认】抓准了！s-t 水平线 = 位置不变（静止），v-t 非零水平线 = 速度不变（匀速）。点击「完成双门禁验收」沉淀档案！";
+                st.BeginStreamMessage("【三阶|迁移准备】抓准了！点击下方「变式迁移验收」完成同源选择题，把标签正式消解为 RESOLVED！", "L1 本地快轨");
             }
             else
             {
                 st.StuckTurns = st.StuckTurns + 1;
                 st.SetHighlight("vt_y_axis", "pulse_orange", 4.0f);
-                st.TutorMessage = "盯住闪烁的 v-t 纵轴：当小车以 2 m/s 匀速行驶时，v-t 图画出的水平线代表速度恒定不变。";
+                st.BeginStreamMessage("盯住闪烁的 v-t 纵轴：当小车以 2 m/s 匀速行驶时，v-t 图画出的水平线代表速度恒定不变。", "L1 本地快轨");
             }
         }
         else if (_activeRoute == 3)
@@ -1252,7 +1569,7 @@ public partial class MainWindow : Window
             {
                 st.StuckTurns = st.StuckTurns + 1;
                 st.SetHighlight("lens_lower_rays", "pulse_orange", 4.0f);
-                st.TutorMessage = "再看闪烁的下半透镜光束：烛焰尖端发出的光线穿过下半块玻璃后，依然汇聚到同一个像点！";
+                st.BeginStreamMessage("再看闪烁的下半透镜光束：烛焰尖端发出的光线穿过下半块玻璃后，依然汇聚到同一个像点！", "L1 本地快轨");
             }
             else
             {
@@ -1260,7 +1577,7 @@ public partial class MainWindow : Window
                 st.StageIndex = 3;
                 st.MisconceptionStatus = "VERIFYING";
                 st.SetHighlight("lens_lower_rays", "pulse_orange", 3.5f);
-                st.TutorMessage = "【三阶|规律归纳】局部遮挡只减少进光量（亮度减半），下半透镜仍把完整光束汇聚成完整烛焰像！点击「完成双门禁验收」存档。";
+                st.BeginStreamMessage("【三阶|迁移准备】局部遮挡只减少进光量（亮度减半），像依然完整！点击「变式迁移验收」检验掌握度。", "L1 本地快轨");
             }
         }
         else if (_activeRoute == 1)
@@ -1269,7 +1586,7 @@ public partial class MainWindow : Window
             {
                 st.StuckTurns = st.StuckTurns + 1;
                 st.SetHighlight("channelB_blue_peaks", "pulse_blue", 4.0f);
-                st.TutorMessage = "点击顶部「高音 880 Hz」对比闪烁的蓝色波峰：频率越高波峰越密（音调高），振幅越大波峰越高（响度大）。";
+                st.BeginStreamMessage("点击顶部「高音 880 Hz」对比闪烁的蓝色波峰：频率越高波峰越密（音调高），振幅越大波峰越高（响度大）。", "L1 本地快轨");
             }
             else
             {
@@ -1277,7 +1594,7 @@ public partial class MainWindow : Window
                 st.StageIndex = 3;
                 st.MisconceptionStatus = "VERIFYING";
                 st.SetHighlight("channelB_blue_peaks", "pulse_blue", 3.5f);
-                st.TutorMessage = "【三阶|三要素闭环】音调看频率（疏密），响度看振幅（高低），音色看波形轮廓！点击「完成双门禁验收」存档。";
+                st.BeginStreamMessage("【三阶|迁移准备】音调看疏密(频率)，响度看高低(振幅)！点击「变式迁移验收」完成打卡存档。", "L1 本地快轨");
             }
         }
 
@@ -1294,7 +1611,7 @@ public partial class MainWindow : Window
         {
             ApplyCh5Mode(4);
             st.SetHighlight("stop_segment_highlight", "pulse_orange", 3.5f);
-            st.TutorMessage = "已切到三段走走停停（0-2s 匀速、2-5s 静止、5-10s 加速），观察 2s-5s 橙色高亮区两张图的区别！";
+            st.BeginStreamMessage("已切到三段走走停停（0-2s 匀速、2-5s 静止、5-10s 加速），观察 2s-5s 橙色高亮区两张图的区别！", "L1 预设动作");
         }
         else if (_activeRoute == 3)
         {
@@ -1304,7 +1621,7 @@ public partial class MainWindow : Window
             Ch3RayOverlayLabel = "隐藏光路";
             SyncCh3(false);
             st.SetHighlight("lens_lower_rays", "pulse_orange", 3.5f);
-            st.TutorMessage = "已遮挡上半透镜并开启光路透视，数一数穿过下半镜的光线是否仍汇聚成完整像？";
+            st.BeginStreamMessage("已遮挡上半透镜并开启光路透视，数一数穿过下半镜的光线是否仍汇聚成完整像？", "L1 预设动作");
         }
         else if (_activeRoute == 1)
         {
@@ -1312,7 +1629,7 @@ public partial class MainWindow : Window
             _ch1AmpNorm = 0.90f;
             SyncCh1();
             st.SetHighlight("channelA_amp_arrow", "pulse_orange", 3.5f);
-            st.TutorMessage = "已保持 440 Hz 不变并将振幅拉升至 90%，对比橙色 50% 参考波，波峰间距变了吗？";
+            st.BeginStreamMessage("已保持 440 Hz 不变并将振幅拉升至 90%，对比橙色 50% 参考波，波峰间距变了吗？", "L1 预设动作");
         }
 
         RefreshActiveSnapshotJson();
@@ -1328,64 +1645,30 @@ public partial class MainWindow : Window
 
         if (!_reverseErrorMode)
         {
-            st.TutorMessage = "已退出反向纠错模式，你可以继续自由操作实验台。";
+            st.SetImmediateMessage("已退出反向纠错模式，你可以继续自由操作实验台。", "L1 本地快轨");
             SyncSidebarFromActiveState();
             return;
         }
 
         if (_activeRoute == 5)
         {
-            st.TutorMessage = "【AI 扮错挑战】我觉得只要图像是水平直线，小车就一定在匀速行驶！你能用 s-t 和 v-t 双图找出我的漏洞吗？";
+            st.BeginStreamMessage("【AI 扮错挑战】我觉得只要图像是水平直线，小车就一定在匀速行驶！你能用 s-t 和 v-t 双图找出我的漏洞吗？", "L2 反向纠错");
             st.SetHighlight("st_y_axis", "pulse_blue", 4.0f);
-            st.SetChips("先看纵轴是 s 还是 v", "s-t水平线其实在静止", "点击完成双门禁验收");
+            st.SetChips("先看纵轴是 s 还是 v", "s-t水平线其实在静止", "点击变式迁移验收");
         }
         else if (_activeRoute == 3)
         {
-            st.TutorMessage = "【AI 扮错挑战】黑纸挡住了上半块凸透镜，上半截烛焰的光全没了，光屏上的像肯定缺一半！你能用光路反驳我吗？";
+            st.BeginStreamMessage("【AI 扮错挑战】黑纸挡住了上半块凸透镜，上半截烛焰的光全没了，光屏上的像肯定缺一半！你能用光路反驳我吗？", "L2 反向纠错");
             st.SetHighlight("lens_lower_rays", "pulse_orange", 4.0f);
-            st.SetChips("下半镜仍汇聚完整光束", "像完整但亮度减半", "点击完成双门禁验收");
+            st.SetChips("下半镜仍汇聚完整光束", "像完整但亮度减半", "点击变式迁移验收");
         }
         else if (_activeRoute == 1)
         {
-            st.TutorMessage = "【AI 扮错挑战】声音越尖肯定是因为振幅越大，你看波形拉高了声音不就更尖吗？你能用双通道波形反驳我吗？";
+            st.BeginStreamMessage("【AI 扮错挑战】声音越尖肯定是因为振幅越大，你看波形拉高了声音不就更尖吗？你能用双通道波形反驳我吗？", "L2 反向纠错");
             st.SetHighlight("channelB_blue_peaks", "pulse_blue", 4.0f);
-            st.SetChips("尖细看蓝色波峰疏密", "高低只决定响度大小", "点击完成双门禁验收");
+            st.SetChips("尖细看蓝色波峰疏密", "高低只决定响度大小", "点击变式迁移验收");
         }
 
-        SyncSidebarFromActiveState();
-    }
-
-    private void TryCompleteDualGateVerification()
-    {
-        InquiryLabState st = ActiveState();
-        // Dual-gate check: requires visual observation gate achieved in current lab
-        bool visualGateOk = false;
-        if (_activeRoute == 5)
-        {
-            visualGateOk = (_ch5Mode == 1 || _ch5Mode == 3 || _ch5Mode == 4);
-        }
-        else if (_activeRoute == 3)
-        {
-            visualGateOk = (_ch3BlockUpper && _ch3RayOverlay);
-        }
-        else if (_activeRoute == 1)
-        {
-            visualGateOk = (_ch1FreqHz != 440.0f || _ch1AmpNorm != 0.60f);
-        }
-
-        if (!visualGateOk)
-        {
-            st.TutorMessage = "【双门禁拦截】尚未完成必需的可视化反证观察动作！请先按上方提示操作实验台（如切换运动模式 / 遮挡半镜并看光路 / 调节频幅）后再验收。";
-            SyncSidebarFromActiveState();
-            return;
-        }
-
-        st.MisconceptionStatus = "RESOLVED";
-        st.StageIndex = 3;
-        st.ClearHighlight();
-        st.TutorMessage = "双门禁验收通过！迷思标签 " + st.ActiveMisconceptionTag + " 已转入 RESOLVED 并同步至课程地图档案。";
-        RefreshActiveSnapshotJson();
-        RefreshCourseMapSummary();
         SyncSidebarFromActiveState();
     }
 
@@ -1520,10 +1803,7 @@ public partial class MainWindow : Window
             TelemetryReadout = "Ch5 运动学 | t = " + Fmt1(_ch5TSec) + " s | s = " + Fmt1(sVal) + " m | v = " + Fmt1(vVal) + " m/s";
         }
         RefreshActiveSnapshotJson();
-        if (_activeRoute == 5)
-        {
-            SnapshotPreview = _stateCh5.SnapshotJson;
-        }
+        if (_activeRoute == 5) { SnapshotPreview = _stateCh5.SnapshotJson; }
         BindingEngine.Flush();
     }
 
@@ -1573,16 +1853,10 @@ public partial class MainWindow : Window
         float vCm = isAtFocus ? 999.0f : (_ch3UCm * _ch3FCm) / denom;
         float mag = isAtFocus ? 0.0f : (-vCm / _ch3UCm);
 
-        if (autoFocus && isReal)
-        {
-            _ch3ScreenCm = Math.Clampf(vCm, 6.0f, 39.0f);
-        }
+        if (autoFocus && isReal) { _ch3ScreenCm = Math.Clampf(vCm, 6.0f, 39.0f); }
         float blurPx = isReal ? (Math.Absf(_ch3ScreenCm - vCm) * 2.2f) : 0.0f;
 
-        if (this.BenchCanvas != null)
-        {
-            this.BenchCanvas.SetOpticsState(_ch3FCm, _ch3UCm, _ch3ScreenCm, _ch3BlockUpper, _ch3RayOverlay);
-        }
+        if (this.BenchCanvas != null) { this.BenchCanvas.SetOpticsState(_ch3FCm, _ch3UCm, _ch3ScreenCm, _ch3BlockUpper, _ch3RayOverlay); }
         if (this.ScreenPreview != null)
         {
             bool hiBright = _stateCh3 != null && _stateCh3.IsHighlightActive("screen_preview_brightness");
@@ -1670,10 +1944,7 @@ public partial class MainWindow : Window
         string timbreCn = _ch1Timbre == 0 ? "音叉(纯音正弦波)" : (_ch1Timbre == 1 ? "长笛(奇偶泛音叠加)" : "小提琴(丰富锯齿泛音)");
         Ch1WaveFeatureText = "音色: " + timbreCn + " | 10 ms 窗口内包含 " + Fmt1(cyclesIn10Ms) + " 个完整周期（频率决定音调，振幅决定响度）";
 
-        if (_activeRoute == 1)
-        {
-            TelemetryReadout = "Ch1 声学 | f = " + ("" + freqInt) + " Hz | A = " + ("" + ampPct) + "%";
-        }
+        if (_activeRoute == 1) { TelemetryReadout = "Ch1 声学 | f = " + ("" + freqInt) + " Hz | A = " + ("" + ampPct) + "%"; }
         RefreshActiveSnapshotJson();
         if (_activeRoute == 1) { SnapshotPreview = _stateCh1.SnapshotJson; }
         BindingEngine.Flush();
@@ -1715,9 +1986,14 @@ public partial class MainWindow : Window
 
     public void StepGame(float dt)
     {
-        if (_activeRoute == 0) { return; }
+        if (_activeRoute == 0 || _activeRoute == 9) { return; }
 
         InquiryLabState st = ActiveState();
+        if (st.StepStream(dt))
+        {
+            TutorMessage = st.TutorMessage;
+            BindingEngine.Flush();
+        }
         if (st.StepHighlight(dt))
         {
             ApplyHighlightToCanvases();
