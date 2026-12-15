@@ -1,4 +1,4 @@
-"""Validate Grade 8 Fall curriculum JSONs, C++ misconception tags, and FallLesson mapping (no Pillow required)."""
+"""Validate Grade 8 Fall curriculum JSONs, editions, tutor rules, C++ tags, and FallLesson mapping."""
 import json
 import re
 from pathlib import Path
@@ -7,8 +7,9 @@ from pathlib import Path
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
     kit = root / "packages/Aero.Physics.Kit"
+    curr = kit / "Resources/curriculum"
 
-    graph = json.loads((kit / "Resources/curriculum/core_graph_g8a.json").read_text(encoding="utf-8-sig"))
+    graph = json.loads((curr / "core_graph_g8a.json").read_text(encoding="utf-8-sig"))
     concepts = {c["id"]: c for c in graph["concepts"]}
     assert len(concepts) == len(graph["concepts"]), "Duplicate concept IDs in core_graph_g8a.json"
     for c in graph["concepts"]:
@@ -20,15 +21,35 @@ def main() -> None:
     cpp_tags = set(re.findall(r"\b(M_[A-Z0-9_]+)\s*=", hpp))
     assert len(cpp_tags) >= 15, f"Expected >= 15 C++ misconception tags, found {len(cpp_tags)}"
 
-    edition = json.loads((kit / "Resources/curriculum/editions/suke_2024_g8a.json").read_text(encoding="utf-8-sig"))
-    for ch in edition["chapters"]:
-        for exp in ch["experiments"]:
-            for cid in exp["conceptIds"]:
-                assert cid in concepts, f"Unknown conceptId in suke_2024_g8a.json: {cid}"
-            for tag in exp["targetTags"]:
-                assert tag in cpp_tags, f"Unknown targetTag in suke_2024_g8a.json: {tag}"
+    # Validate all textbook editions (SuKe + RenJiao)
+    edition_files = sorted((curr / "editions").glob("*.json"))
+    assert len(edition_files) >= 2, f"Expected >= 2 textbook editions, found {len(edition_files)}"
+    for ef in edition_files:
+        edition = json.loads(ef.read_text(encoding="utf-8-sig"))
+        section_count = 0
+        for ch in edition["chapters"]:
+            for sec in ch.get("sections", []):
+                section_count += 1
+                assert sec["conceptId"] in concepts, f"Unknown section conceptId in {ef.name}: {sec['conceptId']}"
+                for tag in sec.get("targetTags", []):
+                    assert tag in cpp_tags, f"Unknown section targetTag in {ef.name}: {tag}"
+            for exp in ch["experiments"]:
+                for cid in exp["conceptIds"]:
+                    assert cid in concepts, f"Unknown conceptId in {ef.name}: {cid}"
+                for tag in exp["targetTags"]:
+                    assert tag in cpp_tags, f"Unknown targetTag in {ef.name}: {tag}"
+        if ef.name == "suke_2024_g8a.json":
+            assert section_count == 22, f"Expected 22 sections in suke_2024_g8a.json, found {section_count}"
+        else:
+            assert section_count >= 20, f"Expected >= 20 sections in {ef.name}, found {section_count}"
 
-    transfer_dir = kit / "Resources/curriculum/transfer"
+    # Validate externalized L1 tutor rules & guardrail JSON
+    rules = json.loads((curr / "tutor_rules_g8a.json").read_text(encoding="utf-8-sig"))
+    rule_tags = {r["tagId"] for r in rules["tagRules"]}
+    assert rule_tags == cpp_tags, f"tutor_rules_g8a.json tag mismatch: {rule_tags ^ cpp_tags}"
+    assert len(rules["labHighlights"]) >= 12, "Expected >= 12 lab highlight whitelists"
+
+    transfer_dir = curr / "transfer"
     transfer_files = sorted(transfer_dir.glob("*.json"))
     assert len(transfer_files) == 5, f"Expected 5 chapter transfer files, found {len(transfer_files)}"
     total_items = 0
@@ -51,8 +72,8 @@ def main() -> None:
         assert len(obs.split("|")) == 6 and len(practice.split("|")) == 3
 
     print(
-        f"OK: {len(concepts)} concepts, {len(cpp_tags)} C++ tags, "
-        f"{total_items} transfer items across 5 chapters, and 22 lessons validated."
+        f"OK: {len(concepts)} concepts, {len(cpp_tags)} C++ tags, {len(edition_files)} editions, "
+        f"{len(rule_tags)} tutor rule sets, {total_items} transfer items, and 22 lessons validated."
     )
 
 
