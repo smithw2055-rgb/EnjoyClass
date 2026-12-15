@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "1.0",
+  "grade": 8,
+  "semester": "Fall",
+  "globalBannedPhrases": [
+    "标准答案",
+    "正确答案是",
+    "答案是A",
+    "答案是B",
+    "答案是C",
+    "答案是D",
+    "直接选A",
+    "直接选B",
+    "直接选C",
+    "所以选B"
+  ],
+  "labHighlights": [
+    {
+      "labId": "ch01_oscilloscope",
+      "allowed": ["channelA_amp_arrow", "channelB_blue_peaks", "timbre_selector", "freq_slider", "amp_slider"]
+    },
+    {
+      "labId": "ch01_echo_vacuum",
+      "allowed": ["fork_stop_button", "echo_wave_rings", "wall_distance_slider", "bell_jar_pressure_slider"]
+    },
+    {
+      "labId": "ch02_plane_mirror",
+      "allowed": ["mirror_ruler_height", "eye_visual_angle_cone", "symmetry_distance_ticks", "virtual_screen_card"]
+    },
+    {
+      "labId": "ch02_reflection_protractor",
+      "allowed": ["normal_zero_axis", "incident_angle_arc", "reflected_angle_arc", "mirror_rotate_knob", "paper_fold_btn"]
+    },
+    {
+      "labId": "ch02_pinhole_shadow",
+      "allowed": ["pinhole_aperture_slider", "aperture_shape_selector", "ray_cone_overlay", "shadow_compare_toggle"]
+    },
+    {
+      "labId": "ch02_dispersion_color",
+      "allowed": ["prism_refraction_fan", "rgb_mixer_sliders", "color_filter_plate", "opaque_object_swatch"]
+    },
+    {
+      "labId": "ch03_convex_lens",
+      "allowed": ["lens_lower_rays", "lens_diverging_rays", "screen_preview_brightness", "btn_ray_overlay", "btn_eye_view", "black_paper_mask"]
+    },
+    {
+      "labId": "ch04_crystal_melt",
+      "allowed": ["lattice_micro_lens", "kinetic_energy_bar", "lattice_potential_bar", "tt_plateau_band", "substance_selector", "heater_toggle_btn"]
+    },
+    {
+      "labId": "ch04_double_cup",
+      "allowed": ["inner_thermometer", "outer_thermometer", "heat_flux_arrows", "pressure_syringe_slider"]
+    },
+    {
+      "labId": "ch04_white_gas",
+      "allowed": ["magnifier_zone_a", "magnifier_zone_b", "scene_selector", "airflow_arrows"]
+    },
+    {
+      "labId": "ch05_dual_graph",
+      "allowed": ["st_y_axis", "vt_y_axis", "stop_segment_highlight", "motion_track_cart", "time_cursor"]
+    },
+    {
+      "labId": "ch05_avg_speed_race",
+      "allowed": ["time_share_bar", "v_avg_readout", "mode_equal_time_btn", "slider_v2"]
+    }
+  ],
+  "tagRules": [
+    {
+      "tagId": "M_SOUND_PITCH_LOUDNESS",
+      "bannedPhrases": ["音调由频率决定，响度由振幅决定", "音调看疏密，响度看高低"],
+      "fallbackChips": ["波峰变密了", "波峰变高了", "需要操作提示"],
+      "tier1Template": "对比通道 A（{freq_a_hz} Hz）与通道 B（{freq_b_hz} Hz）：轻声唱高音时，波峰是变密了还是上下变高了？",
+      "tier2Template": "保持频率锁定不变只增大振幅，观察等时窗内的波峰个数和波峰高度哪一个变了？",
+      "tier3Template": "切换音叉和小提琴发同一个 440 Hz 音，频率和振幅不变时波形轮廓发生了什么变化？"
+    },
+    {
+      "tagId": "M_SOUND_SPEED_LOUDNESS",
+      "bannedPhrases": ["声速只与介质和温度有关，与响度无关"],
+      "fallbackChips": ["两列波同时到达", "切换介质再试试", "需要操作提示"],
+      "tier1Template": "当前介质声速为 {sound_speed_ms} m/s，重敲和轻敲的两列声波到达终点有时间差吗？",
+      "tier2Template": "保持温度不变，把介质从空气换成水或钢铁，到达时间发生什么变化？",
+      "tier3Template": "声速真正取决于发声力度还是传播介质与温度？"
+    },
+    {
+      "tagId": "M_SOUND_STOP_VIBRATION",
+      "bannedPhrases": ["振动停止发声停止，但传播不会立即停止"],
+      "fallbackChips": ["已发出的波继续传播", "抽气后响度趋近0", "需要操作提示"],
+      "tier1Template": "捏住音叉使其停振后，一毫秒前离开音叉的声波是瞬间消失还是继续向前传播？",
+      "tier2Template": "持续抽走玻璃罩内空气，观察罩内振动和罩外接收信号（{audible_db} dB）各有什么变化？",
+      "tier3Template": "发声体停振与抽成真空分别改变了声音产生与传播的哪个环节？"
+    },
+    {
+      "tagId": "M_OPT_MIRROR_SIZE",
+      "bannedPhrases": ["平面镜成像始终与物体等大，离远只是视角变小"],
+      "fallbackChips": ["标尺像高始终没变", "人眼视角张角变小了", "验证虚像光屏无像"],
+      "tier1Template": "人物退到物距 {u_cm} cm 处，看上方标尺：镜中像的身高（{image_height_cm} cm）变小了吗？",
+      "tier2Template": "像的实际高度始终不变，对比下方进入人眼的视角夹角（{visual_angle_deg}°）发生了什么变化？",
+      "tier3Template": "在镜后像的位置放上光屏能接到像吗？用一句话区分像高与人眼视角。"
+    },
+    {
+      "tagId": "M_OPT_REFLECT_ANGLE",
+      "bannedPhrases": ["入射角是入射光线与法线的夹角，反射角等于入射角"],
+      "fallbackChips": ["入射角是与法线夹角", "镜面转10度反射光转20度", "打开法线0度基准"],
+      "tier1Template": "盯住量角器 0° 法线：当前入射光线与法线夹角读数是 {incident_deg}°，它是从镜面还是从法线量起的？",
+      "tier2Template": "保持入射光不动、转动镜面 10°，垂直于镜面的法线和反射光线各转了多少度？",
+      "tier3Template": "实验中先改入射角还是先改反射角？怎样准确表述两角相等的因果关系？"
+    },
+    {
+      "tagId": "M_OPT_SHADOW_IMAGE",
+      "bannedPhrases": ["小孔成的是倒立实像，与小孔形状无关"],
+      "fallbackChips": ["小孔成像与孔形无关", "影子是光线没照到的暗区", "拉大孔径对比看看"],
+      "tier1Template": "孔径为 {aperture_mm} mm 时切换圆形、三角形、方形孔，光屏上的倒立烛焰像变形了吗？",
+      "tier2Template": "把孔径拉大到 40 mm 再对比影子模式：哪个是挡光形成的暗区，哪个是直线汇聚成的亮像？",
+      "tier3Template": "只把小孔板移近蜡烛，由相似三角形比例判断屏上的倒立像会变大还是变小？"
+    },
+    {
+      "tagId": "M_OPT_COLOR_DISPERSION",
+      "bannedPhrases": ["不透明物体的颜色由它反射的色光决定"],
+      "fallbackChips": ["红裙只反射红光", "蓝光下红裙变黑", "串联滤片不是色光叠加"],
+      "tier1Template": "把追光灯切成单色绿光或蓝光，对比白卡与红卡：红卡现在还有色光可以反射吗？",
+      "tier2Template": "打开三棱镜色散，红光和紫光谁的偏折程度更大？再放入第二块倒置棱镜看看发生什么？",
+      "tier3Template": "白光先后通过红滤片和蓝滤片，末端为什么几乎无光？对比色光叠加与滤片过滤的区别。"
+    },
+    {
+      "tagId": "M_LENS_HALF_BLOCK",
+      "bannedPhrases": ["像仍然完整，只是变暗", "像仍完整但变暗"],
+      "fallbackChips": ["像还是完整的，但变暗了", "像好像缺了一半", "帮我打开光路透视"],
+      "tier1Template": "物距 {u_cm} cm、焦距 {f_cm} cm 时挡住上半块凸透镜，看光屏实景：烛焰像少了一半吗？",
+      "tier2Template": "开启光路透视：烛焰尖端发出的光线穿过下半块透镜后，最终汇聚在 {v_cm} cm 处同一个像点吗？",
+      "tier3Template": "如果换成只挡住透镜正中央一小块，像会出现黑洞还是依然完整略暗？"
+    },
+    {
+      "tagId": "M_LENS_VIRTUAL_UNSEEN",
+      "bannedPhrases": ["焦距内成正立放大虚像，光屏接不到"],
+      "fallbackChips": ["折射光线越张越开", "光屏上找不到像", "切到人眼观察视角"],
+      "tier1Template": "当前物距 {u_cm} cm 小于焦距 {f_cm} cm，看光路透视：折射光线是汇聚还是越张越开？",
+      "tier2Template": "发散光线在透镜右侧永远不相交，光屏放在右侧能承接到实像吗？",
+      "tier3Template": "切到人眼透过透镜观察视角：反向延长线交在哪里？看到的像正倒和大小如何？"
+    },
+    {
+      "tagId": "M_OPT_REFRACT_ALWAYS_NORMAL",
+      "bannedPhrases": ["空气中的角总是更大，光从水射入空气远离法线"],
+      "fallbackChips": ["空气中的角更大", "光路具有可逆性", "换水入空气试试"],
+      "tier1Template": "对比光从空气斜射入水与从水斜射入空气：两种情况折射光线都向法线靠拢吗？",
+      "tier2Template": "把空气入水的光路箭头全部反向，观察水中与空气中哪一侧和法线的夹角更大？",
+      "tier3Template": "站在岸边斜看池底石头时，光线从水入空气如何偏折？眼睛沿反向延长线会觉得石头更深还是更浅？"
+    },
+    {
+      "tagId": "M_PHASE_WHITE_GAS",
+      "bannedPhrases": ["白气不是水蒸气，是液化形成的小水滴"],
+      "fallbackChips": ["壶嘴紧贴处透明看不见", "白气是液化小水滴", "切到冰棍场景对比"],
+      "tier1Template": "把放大镜移到紧贴壶嘴的 A 区：如果水蒸气是白色的，为什么温度最高的壶嘴口反而是透明的？",
+      "tier2Template": "移到上方 B 区白雾处：高温水蒸气遇冷放热聚成了什么态的微粒？属于汽化还是液化？",
+      "tier3Template": "切到夏日冰棍场景：冰棍周围下沉的白气，它的水蒸气原本来自冰棍内部还是周围空气？"
+    },
+    {
+      "tagId": "M_PHASE_TEMP_RISE",
+      "bannedPhrases": ["晶体熔化吸热但温度保持不变"],
+      "fallbackChips": ["温度锁在熔点不动", "热量用来拆散晶格", "切换石蜡对比曲线"],
+      "tier1Template": "当前温度锁在 {temp_c}°C，酒精灯仍在持续供热——蓝色分子动能条有上升吗？",
+      "tier2Template": "观察微观镜下方的橙色晶格势能条：吸收的热量既然没用来升温，究竟跑去做什么了？",
+      "tier3Template": "把样品切换成石蜡重新加热，对比两者的 T-t 曲线，为什么非晶体没有水平平台？"
+    },
+    {
+      "tagId": "M_PHASE_BOIL_AT_100",
+      "bannedPhrases": ["沸腾需要达到沸点且继续吸热，套杯温差为零不能沸腾"],
+      "fallbackChips": ["内外温差为0热流归零", "抽气降压可降低沸点", "试试58kPa减压复沸"],
+      "tier1Template": "小试管水温已达 {temp_c}°C，但内外温差 ΔT = {delta_t_c}°C，看热流箭头还有热量传入吗？",
+      "tier2Template": "当前管内气压 {pressure_kpa} kPa，用针筒抽气降压后管内沸点和 ΔT 会发生什么变化？",
+      "tier3Template": "总结液体持续沸腾必须同时满足哪两个条件？"
+    },
+    {
+      "tagId": "M_MOTION_AVG_SPEED",
+      "bannedPhrases": ["不能用(v1+v2)/2，只能用总路程除以总时间"],
+      "fallbackChips": ["慢速段占了绝大多数时间", "用总路程除以总时间", "切到等时间分段看看"],
+      "tier1Template": "前半程 50 m 已花掉 50 s，就算后半程几乎瞬间完成，全程 100 m 的平均速度能超过 2 m/s 吗？",
+      "tier2Template": "观察两段用时占比：为什么等路程分段时不能直接拿两个速度相加除以 2？",
+      "tier3Template": "切到等时间分段模式对比：满足什么条件时全程平均速度才刚好等于算术平均？"
+    },
+    {
+      "tagId": "M_MOTION_GRAPH_CONFUSE",
+      "bannedPhrases": ["s-t水平线表示静止，v-t水平线表示匀速"],
+      "fallbackChips": ["s-t图水平线说明没动", "v-t图水平线说明匀速", "帮我对比静止和匀速"],
+      "tier1Template": "小车停在 s = {s_m} m、速度 v = {v_ms} m/s 时，上方 s-t 图和下方 v-t 图分别画出什么线？",
+      "tier2Template": "切到匀速模式盯紧两张图纵轴标签（s 与 v）：哪张图变成了斜直线，哪张图是水平线？",
+      "tier3Template": "用一句话区分 s-t 水平线和 v-t 非零水平线各自代表的运动状态。"
+    }
+  ]
+}
