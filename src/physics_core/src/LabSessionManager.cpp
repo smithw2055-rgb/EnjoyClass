@@ -546,15 +546,16 @@ void LabSessionManager::RespondTutorAsync(
             AppendJsonEscaped(ev, chunk);
             ev.push_back('}');
             std::lock_guard<std::mutex> lock(asyncMutex_);
-            asyncEvents_.push(std::move(ev));
+            asyncEvents_.push(QueuedTutorEvent{std::move(ev), {}, 0u});
         },
         [this, tickMs](const TutorTurnOutput& out) {
             std::string ev = "{\"type\":\"complete\",\"output\":";
             ev += SerializeTutorOutputJson(out);
             ev.push_back('}');
+            // Defer SyncDetectedTags() to PollTutorEventJson() on the main/UI thread
+            // so background HTTP workers never mutate misconceptions_ or store_ concurrently.
             std::lock_guard<std::mutex> lock(asyncMutex_);
-            SyncDetectedTags(out.detectedTags, tickMs);
-            asyncEvents_.push(std::move(ev));
+            asyncEvents_.push(QueuedTutorEvent{std::move(ev), out.detectedTags, tickMs});
         });
 }
 
@@ -569,12 +570,19 @@ void LabSessionManager::RespondTutorAsyncJson(std::string_view inputJson) {
 }
 
 bool LabSessionManager::PollTutorEventJson(std::string& outEventJson) {
-    std::lock_guard<std::mutex> lock(asyncMutex_);
-    if (asyncEvents_.empty()) {
-        return false;
+    QueuedTutorEvent item;
+    {
+        std::lock_guard<std::mutex> lock(asyncMutex_);
+        if (asyncEvents_.empty()) {
+            return false;
+        }
+        item = std::move(asyncEvents_.front());
+        asyncEvents_.pop();
     }
-    outEventJson = std::move(asyncEvents_.front());
-    asyncEvents_.pop();
+    if (!item.detectedTags.empty()) {
+        SyncDetectedTags(item.detectedTags, item.tickMs);
+    }
+    outEventJson = std::move(item.eventJson);
     return true;
 }
 

@@ -201,8 +201,8 @@ public class StudioOpticalBenchCanvas : CustomDrawElement
         float objX = lensX - ObjectDistCm * pxPerCm;
         float tipY = axisY - candleH;
         float denom = ObjectDistCm - FocalCm;
-        bool isAtFocus = Math.Absf(denom) < 0.0001f;
-        bool isReal = denom > 0.0001f;
+        bool isAtFocus = Math.Absf(denom) < 0.05f;
+        bool isReal = denom >= 0.05f;
         float imgDistCm = isAtFocus ? 999.0f : (ObjectDistCm * FocalCm) / denom;
         float mag = isAtFocus ? 0.0f : (-imgDistCm / ObjectDistCm);
         float imgX = lensX + imgDistCm * pxPerCm;
