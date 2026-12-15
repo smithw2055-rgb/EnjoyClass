@@ -31,6 +31,13 @@ public:
         CloudLlmTutorProvider* cloudProvider = nullptr,
         const IHttpStreamClient* transportStatus = nullptr) noexcept;
 
+    void SetCloudProvider(
+        CloudLlmTutorProvider* cloudProvider,
+        const IHttpStreamClient* transportStatus = nullptr) noexcept {
+        cloudProvider_ = cloudProvider;
+        transportStatus_ = transportStatus;
+    }
+
     [[nodiscard]] TutorRoute ChooseRoute(const TutorTurnInput& input) const noexcept;
     [[nodiscard]] const HybridRouterMetrics& Metrics() const noexcept { return metrics_; }
 
