@@ -584,13 +584,13 @@ public class FreeBench : CustomDrawElement
         if (Id == 111 && Mode < 2 && x > 370.0f)
         {
             float correction = 9700.0f / (x - 370.0f) - A.Value() + (Mode == 0 ? 0.0f : 4.0f);
-            B.Seek((correction + 10.0f) / 20.0f);
+            B.Seek((correction + 8.0f) / 16.0f);
         }
         if (Id == 112) { A.Seek((x - 100.0f) / 600.0f); }
         if (Id == 113) { B.Seek((y - 133.0f) / 120.0f); }
         if (Id == 116) { A.Seek((x - 185.0f) / 80.0f); }
         if (Id == 117) { B.Seek((208.0f - y) / 140.0f); }
-        if (Id == 118)
+        if (Id == 118 && Mode < 2)
         {
             if (drag == 3) { A.Seek((x - 100.0f) / 200.0f); }
             else { B.Seek(((x - 100.0f) / 40.0f - A.Value() - 1.0f) / 9.0f); }
@@ -605,7 +605,7 @@ public class FreeBench : CustomDrawElement
         float x = e.X - this.LayoutX;
         float y = e.Y - this.LayoutY;
         drag = y >= 391.0f ? 2 : (y >= 310.0f ? 1 : 3);
-        if (Id == 118 && drag == 3 && x > 100.0f + 40.0f * (A.Value() + B.Value() * 0.5f)) { drag = 4; }
+        if (Id == 118 && Mode < 2 && drag == 3 && x > 100.0f + 40.0f * (A.Value() + B.Value() * 0.5f)) { drag = 4; }
         this.CaptureMouse();
         DragAt(x, y);
         e.Handled = true;
@@ -737,6 +737,10 @@ public class FreeBench : CustomDrawElement
                         if (Mode == 3) { dc.DrawLine(600.0f, endpoint, 653.0f, 191.0f, ParseUtil.ParseColor(col), 2.0f); }
                         i = i + 1;
                     }
+                    float probeY = 163.0f + (700.0f - b) * 56.0f / 300.0f;
+                    dc.DrawLine(350.0f, 155.0f, 600.0f, probeY, white, 1.4f);
+                    dc.FillEllipse(600.0f, probeY, 4.5f, 4.5f, yellow);
+                    Label(dc, F(b) + " nm   偏折 " + Round2(output) + "°", 480.0f, 92.0f, yellow);
                     if (Mode == 3) { Ray(dc, 653.0f, 191.0f, 740.0f, 191.0f, white); }
                 }
             }
@@ -865,7 +869,7 @@ public class FreeBench : CustomDrawElement
             uint mix = ParseUtil.PackArgb(255u, red, green, Mode == 1 ? 255u : 0u);
             if (red > 0u) { dc.DrawLine(216.0f, 90.0f, 343.0f, 150.0f, ParseUtil.ParseColor("#FFFF7469"), 1.0f + a * 0.08f); }
             if (green > 0u) { dc.DrawLine(216.0f, 150.0f, 343.0f, 150.0f, ParseUtil.ParseColor("#FF65E892"), 1.0f + b * 0.08f); }
-            if (green > 0u) { if (Mode == 1) { dc.DrawLine(216.0f, 210.0f, 343.0f, 150.0f, blue, 9.0f); } }
+            if (Mode == 1) { dc.DrawLine(216.0f, 210.0f, 343.0f, 150.0f, blue, 9.0f); }
             dc.DrawLine(343.0f, 150.0f, 475.0f, 150.0f, mix, 18.0f);
             dc.FillEllipse(343.0f, 150.0f, 31.0f, 31.0f, mix);
             dc.FillRoundedRect(507.0f, 90.0f, 92.0f, 120.0f, 2.0f, 2.0f, mix);
