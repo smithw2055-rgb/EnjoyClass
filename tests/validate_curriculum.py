@@ -1,4 +1,4 @@
-"""Validate Grade 8 Fall curriculum JSONs, editions, tutor rules, C++ tags, and FallLesson mapping."""
+"""Validate Grade 8 Fall curriculum JSONs, editions, tutor rules, C++ tags, DynamicMisconceptionBook, and FallLesson."""
 import json
 import re
 from pathlib import Path
@@ -20,6 +20,11 @@ def main() -> None:
     hpp = (root / "src/physics_core/include/enjoyclass/MisconceptionEngine.hpp").read_text(encoding="utf-8")
     cpp_tags = set(re.findall(r"\b(M_[A-Z0-9_]+)\s*=", hpp))
     assert len(cpp_tags) >= 15, f"Expected >= 15 C++ misconception tags, found {len(cpp_tags)}"
+
+    # Validate Studio DynamicMisconceptionBook covers 100% of C++ Grade-8 Fall misconception tags
+    book_rs = (kit / "src/DynamicMisconceptionBook.rs").read_text(encoding="utf-8-sig")
+    ui_book_tags = set(re.findall(r'MakeEntry\("(M_[A-Z0-9_]+)"', book_rs))
+    assert ui_book_tags == cpp_tags, f"DynamicMisconceptionBook tag mismatch: {ui_book_tags ^ cpp_tags}"
 
     # Validate all textbook editions (SuKe + RenJiao)
     edition_files = sorted((curr / "editions").glob("*.json"))
@@ -72,7 +77,7 @@ def main() -> None:
         assert len(obs.split("|")) == 6 and len(practice.split("|")) == 3
 
     print(
-        f"OK: {len(concepts)} concepts, {len(cpp_tags)} C++ tags, {len(edition_files)} editions, "
+        f"OK: {len(concepts)} concepts, {len(cpp_tags)} C++ & UI book tags, {len(edition_files)} editions, "
         f"{len(rule_tags)} tutor rule sets, {total_items} transfer items, and 22 lessons validated."
     )
 
