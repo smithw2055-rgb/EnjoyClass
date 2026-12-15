@@ -124,6 +124,17 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND TARGET AeroGUI::Foundation)
     target_compile_definitions(enjoyclass_physics_core PUBLIC ENJOYCLASS_WITH_AEROGUI2=1)
 endif()
 
+# Studio native Single-Source-of-Truth bridge (links directly to enjoyclass_physics_core)
+add_library(enjoyclass_studio_bridge STATIC
+    src/studio/PhysicsCoreBridge.cpp
+)
+target_include_directories(enjoyclass_studio_bridge
+    PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src/studio>
+)
+target_link_libraries(enjoyclass_studio_bridge PUBLIC enjoyclass_physics_core)
+enjoyclass_apply_no_rtti(enjoyclass_studio_bridge)
+
 # Interactive AeroGUI2 App: Unified Studio Shell
 if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
     set(_aero_stdlib_dir "")
@@ -183,6 +194,17 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
         PACKAGE_DIRS "${_enjoyclass_pkg_dirs}"
         PACKAGE_TARGETS ${_enjoyclass_pkg_targets}
     )
+    # Link Studio directly against enjoyclass_physics_core via enjoyclass_studio_bridge (Single Source of Truth).
+    target_link_libraries(enjoyclass_studio PRIVATE enjoyclass_studio_bridge)
+
+    # Stage runtime curriculum JSON assets (transfer/*.json, tutor_rules_g8a.json, editions/*.json) alongside Studio.
+    add_custom_command(TARGET enjoyclass_studio POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Physics.Kit/Resources/curriculum"
+            "$<TARGET_FILE_DIR:enjoyclass_studio>/Data/curriculum"
+        COMMENT "Staging EnjoyClass curriculum JSON assets for enjoyclass_studio"
+    )
+
     # The upstream sample launcher has no application-specific startup/exit hooks.
     # Keep its command-line and host setup intact, inserting only our lifecycle guard.
     if(WIN32)
@@ -284,4 +306,15 @@ if(ENJOYCLASS_ENABLE_TESTS)
     )
     enjoyclass_apply_no_rtti(enjoyclass_curriculum_loader_tests)
     add_test(NAME enjoyclass_curriculum_loader_tests COMMAND enjoyclass_curriculum_loader_tests)
+
+    add_executable(enjoyclass_studio_bridge_tests
+        tests/studio_bridge_tests.cpp
+    )
+    target_link_libraries(enjoyclass_studio_bridge_tests PRIVATE enjoyclass_studio_bridge)
+    target_compile_definitions(enjoyclass_studio_bridge_tests
+        PRIVATE
+            ENJOYCLASS_CURRICULUM_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Physics.Kit/Resources/curriculum"
+    )
+    enjoyclass_apply_no_rtti(enjoyclass_studio_bridge_tests)
+    add_test(NAME enjoyclass_studio_bridge_tests COMMAND enjoyclass_studio_bridge_tests)
 endif()

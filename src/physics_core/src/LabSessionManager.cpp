@@ -133,7 +133,6 @@ bool ParseJsonString(std::string_view json, std::size_t& pos, std::string& out) 
     return false;
 }
 
-// String-aware, depth-aware top-level JSON object key scanner.
 std::optional<std::size_t> FindFieldValuePos(std::string_view json, std::string_view key) {
     std::size_t pos = 0u;
     if (!SkipWs(json, pos) || json[pos] != '{') {
@@ -293,6 +292,12 @@ LabSessionManager::LabSessionManager(
     RestoreFromStore();
 }
 
+void LabSessionManager::AttachCloudProvider(
+    CloudLlmTutorProvider* cloudProvider,
+    const IHttpStreamClient* transportStatus) noexcept {
+    tutorRouter_.SetCloudProvider(cloudProvider, transportStatus);
+}
+
 void LabSessionManager::RestoreFromStore() {
     if (store_ == nullptr) {
         return;
@@ -315,6 +320,10 @@ void LabSessionManager::RestoreFromStore() {
         rec.rubricPassed = persisted.rubricPassed;
         misconceptions_.RestoreRecord(*parsed, rec);
     }
+}
+
+std::size_t LabSessionManager::LoadCurriculumDir(const std::string& curriculumRootDir) {
+    return assets_.LoadCurriculumRoot(curriculumRootDir);
 }
 
 ILabEngine* LabSessionManager::ActiveEngine() noexcept {
@@ -434,6 +443,24 @@ void LabSessionManager::PersistCurrentProgress(std::uint64_t timestampMs) {
     store_->SaveProgress(prog);
 }
 
+void LabSessionManager::SyncDetectedTags(
+    const std::vector<std::string>& detectedTags,
+    std::uint64_t tickMs) {
+    if (detectedTags.empty()) {
+        return;
+    }
+    std::vector<MisconceptionTag> parsedTags;
+    for (const auto& code : detectedTags) {
+        if (const auto tag = MisconceptionEngine::TagFromCode(code); tag.has_value()) {
+            parsedTags.push_back(*tag);
+        }
+    }
+    if (!parsedTags.empty()) {
+        misconceptions_.OnDialogueClassified("", parsedTags);
+        PersistAllMisconceptions(tickMs);
+    }
+}
+
 LabDispatchResult LabSessionManager::DispatchAction(const ActionEvent& action) {
     ILabEngine* engine = ActiveEngine();
     LabDispatchResult res = engine->DispatchAction(action, &misconceptions_);
@@ -494,21 +521,76 @@ TutorTurnOutput LabSessionManager::RespondTutor(
     input.reverseErrorMode = reverseErrorMode;
 
     TutorTurnOutput out = tutorRouter_.RespondSync(input);
-
-    // Sync any newly detected dialogue misconception tags back into MisconceptionEngine & store.
-    if (!out.detectedTags.empty()) {
-        std::vector<MisconceptionTag> parsedTags;
-        for (const auto& code : out.detectedTags) {
-            if (const auto tag = MisconceptionEngine::TagFromCode(code); tag.has_value()) {
-                parsedTags.push_back(*tag);
-            }
-        }
-        if (!parsedTags.empty()) {
-            misconceptions_.OnDialogueClassified("", parsedTags);
-            PersistAllMisconceptions(input.snapshot.tickMs);
-        }
-    }
+    SyncDetectedTags(out.detectedTags, input.snapshot.tickMs);
     return out;
+}
+
+void LabSessionManager::RespondTutorAsync(
+    std::string_view studentUtterance,
+    std::string_view inputMode,
+    bool reverseErrorMode) {
+    TutorTurnInput input;
+    input.snapshot = CurrentSnapshot();
+    input.studentUtterance = std::string(studentUtterance);
+    input.inputMode = inputMode.empty() ? "system_event" : std::string(inputMode);
+    input.reverseErrorMode = reverseErrorMode;
+    const std::uint64_t tickMs = input.snapshot.tickMs;
+
+    tutorRouter_.RespondStream(
+        input,
+        [this](std::string_view chunk) {
+            if (chunk.empty()) {
+                return;
+            }
+            std::string ev = "{\"type\":\"token\",\"delta\":";
+            AppendJsonEscaped(ev, chunk);
+            ev.push_back('}');
+            std::lock_guard<std::mutex> lock(asyncMutex_);
+            asyncEvents_.push(std::move(ev));
+        },
+        [this, tickMs](const TutorTurnOutput& out) {
+            std::string ev = "{\"type\":\"complete\",\"output\":";
+            ev += SerializeTutorOutputJson(out);
+            ev.push_back('}');
+            std::lock_guard<std::mutex> lock(asyncMutex_);
+            SyncDetectedTags(out.detectedTags, tickMs);
+            asyncEvents_.push(std::move(ev));
+        });
+}
+
+void LabSessionManager::RespondTutorAsyncJson(std::string_view inputJson) {
+    std::string utterance;
+    std::string inputMode = "system_event";
+    bool reverseErrorMode = false;
+    ExtractString(inputJson, "student_utterance", utterance);
+    ExtractString(inputJson, "input_mode", inputMode);
+    ExtractBool(inputJson, "reverse_error_mode", reverseErrorMode);
+    RespondTutorAsync(utterance, inputMode, reverseErrorMode);
+}
+
+bool LabSessionManager::PollTutorEventJson(std::string& outEventJson) {
+    std::lock_guard<std::mutex> lock(asyncMutex_);
+    if (asyncEvents_.empty()) {
+        return false;
+    }
+    outEventJson = std::move(asyncEvents_.front());
+    asyncEvents_.pop();
+    return true;
+}
+
+bool LabSessionManager::HasPendingTutorEvents() const {
+    std::lock_guard<std::mutex> lock(asyncMutex_);
+    return !asyncEvents_.empty();
+}
+
+std::string LabSessionManager::GetNextTransferItemJson(
+    std::string_view tagCode,
+    std::string_view excludeItemId) const {
+    const auto item = assets_.SelectQuestionForTag(tagCode, excludeItemId);
+    if (!item.has_value()) {
+        return "{}";
+    }
+    return CurriculumAssetLoader::SerializeTransferItemJson(*item);
 }
 
 std::string LabSessionManager::SerializeTutorOutputJson(const TutorTurnOutput& output) {
@@ -624,10 +706,88 @@ bool LabSessionManager::RecordTransferAttempt(
         return resolved;
     }
 
-    // Wrong transfer answer re-triggers the misconception (Active or Relapsed).
     misconceptions_.Trigger(*parsed, TriggerSource::SimulationActionLog);
     PersistAllMisconceptions(timestampMs);
     return false;
+}
+
+bool LabSessionManager::SaveSyncLesson(const SyncLessonRecord& record) {
+    if (store_ == nullptr) {
+        return false;
+    }
+    SyncLessonRecord copy = record;
+    if (copy.studentId.empty()) {
+        copy.studentId = studentId_;
+    }
+    return store_->SaveSyncLesson(copy);
+}
+
+bool LabSessionManager::SaveCapstone(const CapstoneRecord& record) {
+    if (store_ == nullptr) {
+        return false;
+    }
+    CapstoneRecord copy = record;
+    if (copy.studentId.empty()) {
+        copy.studentId = studentId_;
+    }
+    return store_->SaveCapstone(copy);
+}
+
+std::size_t LabSessionManager::ImportLegacyStudyText(
+    std::string_view legacyText,
+    std::uint64_t timestampMs) {
+    if (store_ == nullptr) {
+        return 0u;
+    }
+    return enjoyclass::ImportLegacyStudyText(*store_, studentId_, legacyText, timestampMs);
+}
+
+std::string LabSessionManager::BuildSyncStateJson() const {
+    if (store_ == nullptr) {
+        return "{\"lessons\":[],\"capstones\":[]}";
+    }
+    const auto lessons = store_->LoadAllSyncLessons(studentId_);
+    const auto capstones = store_->LoadAllCapstones(studentId_);
+
+    std::string out;
+    out.reserve(512u);
+    out += "{\"lessons\":[";
+    for (std::size_t i = 0u; i < lessons.size(); ++i) {
+        if (i > 0u) {
+            out.push_back(',');
+        }
+        const auto& l = lessons[i];
+        out += "{\"section\":";
+        out += std::to_string(l.sectionIndex);
+        out += ",\"phase\":";
+        out += std::to_string(l.phase);
+        out += ",\"observed_mask\":";
+        out += std::to_string(l.observedMask);
+        out += ",\"misses\":";
+        out += std::to_string(l.misses);
+        out += ",\"prediction\":";
+        out += std::to_string(l.prediction);
+        out += ",\"record_a\":";
+        AppendJsonEscaped(out, l.recordA);
+        out += ",\"record_b\":";
+        AppendJsonEscaped(out, l.recordB);
+        out += ",\"reason\":";
+        AppendJsonEscaped(out, l.reason);
+        out.push_back('}');
+    }
+    out += "],\"capstones\":[";
+    for (std::size_t i = 0u; i < capstones.size(); ++i) {
+        if (i > 0u) {
+            out.push_back(',');
+        }
+        out += "{\"index\":";
+        out += std::to_string(capstones[i].capstoneIndex);
+        out += ",\"evidence\":";
+        AppendJsonEscaped(out, capstones[i].evidenceText);
+        out.push_back('}');
+    }
+    out += "]}";
+    return out;
 }
 
 MisconceptionBookSummary LabSessionManager::BuildMisconceptionBook() const {
