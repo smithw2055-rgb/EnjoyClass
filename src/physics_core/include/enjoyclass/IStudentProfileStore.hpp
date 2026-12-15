@@ -57,6 +57,28 @@ struct TransferAttemptRecord {
     std::uint64_t attemptedAtMs = 0u;
 };
 
+// Table 5: sync_lesson_progress (22 Grade-8 Fall FallLesson sections)
+struct SyncLessonRecord {
+    std::string studentId;
+    int sectionIndex = 0;      // 0..21
+    int phase = 0;             // 0=Check, 1=Observe/Evidence, 2=Transfer, 3=Completed
+    int observedMask = 0;      // Bitmask of observed cases (bits 0..2)
+    int misses = 0;
+    int prediction = 0;        // 0=none, 1/2=option
+    std::string recordA;
+    std::string recordB;
+    std::string reason;
+    std::uint64_t updatedAtMs = 0u;
+};
+
+// Table 6: capstone_records (9 Grade-8 Fall intro/capstone/interdisciplinary projects)
+struct CapstoneRecord {
+    std::string studentId;
+    int capstoneIndex = 0;     // 0..8
+    std::string evidenceText;
+    std::uint64_t updatedAtMs = 0u;
+};
+
 struct MisconceptionBookItem {
     std::string tagCode;
     std::uint8_t chapter = 0u;
@@ -84,8 +106,8 @@ struct MisconceptionBookSummary {
     std::vector<MathGapSummary> mathGaps;     // Sorted by descending missCount
 };
 
-// Persistence abstraction for local student profile & "My Physics Misconception Book".
-// Zero-RTTI, /GR- safe; supports InMemory (CI / WASM) and SQLite3 backends.
+// Persistence abstraction for local student profile, sync lessons, capstones & Misconception Book.
+// Zero-RTTI, /GR- safe; supports InMemory (CI / WASM) and crash-safe SQLite3 WAL backends.
 class IStudentProfileStore {
 public:
     virtual ~IStudentProfileStore() = default;
@@ -107,6 +129,14 @@ public:
     [[nodiscard]] virtual std::vector<TransferAttemptRecord> LoadTransferAttempts(
         std::string_view studentId) const = 0;
 
+    virtual bool SaveSyncLesson(const SyncLessonRecord& record) = 0;
+    [[nodiscard]] virtual std::vector<SyncLessonRecord> LoadAllSyncLessons(
+        std::string_view studentId) const = 0;
+
+    virtual bool SaveCapstone(const CapstoneRecord& record) = 0;
+    [[nodiscard]] virtual std::vector<CapstoneRecord> LoadAllCapstones(
+        std::string_view studentId) const = 0;
+
     [[nodiscard]] virtual MisconceptionBookSummary BuildMisconceptionBook(
         std::string_view studentId) const = 0;
 
@@ -120,5 +150,13 @@ public:
     const std::vector<TransferAttemptRecord>& attempts);
 
 [[nodiscard]] std::string SerializeMisconceptionBookJson(const MisconceptionBookSummary& book);
+
+// Migrates legacy plain-text `g8a-study-v1.txt` (tab-delimited 32-row format) into unified store.
+// Returns total count of imported sync-lesson + capstone records.
+std::size_t ImportLegacyStudyText(
+    IStudentProfileStore& store,
+    std::string_view studentId,
+    std::string_view legacyText,
+    std::uint64_t timestampMs = 0u);
 
 } // namespace enjoyclass

@@ -32,6 +32,12 @@ bool SqliteStudentProfileStore::Open() {
         Close();
         return false;
     }
+    // Enable WAL mode for crash-safe immediate state persistence (ignored harmlessly on :memory:).
+    char* errMsg = nullptr;
+    sqlite3_exec(db_, "PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;", nullptr, nullptr, &errMsg);
+    if (errMsg != nullptr) {
+        sqlite3_free(errMsg);
+    }
     return InitSchema();
 }
 
@@ -85,6 +91,26 @@ bool SqliteStudentProfileStore::InitSchema() {
         "  math_gap_id TEXT NOT NULL,"
         "  passed INTEGER NOT NULL,"
         "  attempted_at_ms INTEGER NOT NULL"
+        ");"
+        "CREATE TABLE IF NOT EXISTS sync_lesson_progress ("
+        "  student_id TEXT NOT NULL,"
+        "  section_index INTEGER NOT NULL,"
+        "  phase INTEGER NOT NULL,"
+        "  observed_mask INTEGER NOT NULL,"
+        "  misses INTEGER NOT NULL,"
+        "  prediction INTEGER NOT NULL,"
+        "  record_a TEXT NOT NULL,"
+        "  record_b TEXT NOT NULL,"
+        "  reason TEXT NOT NULL,"
+        "  updated_at_ms INTEGER NOT NULL,"
+        "  PRIMARY KEY (student_id, section_index)"
+        ");"
+        "CREATE TABLE IF NOT EXISTS capstone_records ("
+        "  student_id TEXT NOT NULL,"
+        "  capstone_index INTEGER NOT NULL,"
+        "  evidence_text TEXT NOT NULL,"
+        "  updated_at_ms INTEGER NOT NULL,"
+        "  PRIMARY KEY (student_id, capstone_index)"
         ");";
     char* errMsg = nullptr;
     const int rc = sqlite3_exec(db_, kSchemaSql, nullptr, nullptr, &errMsg);
@@ -317,6 +343,114 @@ std::vector<TransferAttemptRecord> SqliteStudentProfileStore::LoadTransferAttemp
     return out;
 }
 
+bool SqliteStudentProfileStore::SaveSyncLesson(const SyncLessonRecord& record) {
+    if (db_ == nullptr || record.studentId.empty() || record.sectionIndex < 0) {
+        return false;
+    }
+    static constexpr const char* kSql =
+        "INSERT OR REPLACE INTO sync_lesson_progress "
+        "(student_id, section_index, phase, observed_mask, misses, prediction, "
+        " record_a, record_b, reason, updated_at_ms) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+    sqlite3_stmt* stmt = nullptr;
+    if (sqlite3_prepare_v2(db_, kSql, -1, &stmt, nullptr) != SQLITE_OK) {
+        return false;
+    }
+    sqlite3_bind_text(stmt, 1, record.studentId.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_int(stmt, 2, record.sectionIndex);
+    sqlite3_bind_int(stmt, 3, record.phase);
+    sqlite3_bind_int(stmt, 4, record.observedMask);
+    sqlite3_bind_int(stmt, 5, record.misses);
+    sqlite3_bind_int(stmt, 6, record.prediction);
+    sqlite3_bind_text(stmt, 7, record.recordA.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 8, record.recordB.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 9, record.reason.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_int64(stmt, 10, static_cast<sqlite3_int64>(record.updatedAtMs));
+    const bool ok = (sqlite3_step(stmt) == SQLITE_DONE);
+    sqlite3_finalize(stmt);
+    return ok;
+}
+
+std::vector<SyncLessonRecord> SqliteStudentProfileStore::LoadAllSyncLessons(
+    std::string_view studentId) const {
+    std::vector<SyncLessonRecord> out;
+    if (db_ == nullptr) {
+        return out;
+    }
+    static constexpr const char* kSql =
+        "SELECT student_id, section_index, phase, observed_mask, misses, prediction, "
+        "       record_a, record_b, reason, updated_at_ms "
+        "FROM sync_lesson_progress WHERE student_id = ? ORDER BY section_index ASC;";
+    sqlite3_stmt* stmt = nullptr;
+    if (sqlite3_prepare_v2(db_, kSql, -1, &stmt, nullptr) != SQLITE_OK) {
+        return out;
+    }
+    sqlite3_bind_text(stmt, 1, studentId.data(), static_cast<int>(studentId.size()), SQLITE_TRANSIENT);
+    while (sqlite3_step(stmt) == SQLITE_ROW) {
+        SyncLessonRecord rec;
+        rec.studentId = ColumnText(stmt, 0);
+        rec.sectionIndex = sqlite3_column_int(stmt, 1);
+        rec.phase = sqlite3_column_int(stmt, 2);
+        rec.observedMask = sqlite3_column_int(stmt, 3);
+        rec.misses = sqlite3_column_int(stmt, 4);
+        rec.prediction = sqlite3_column_int(stmt, 5);
+        rec.recordA = ColumnText(stmt, 6);
+        rec.recordB = ColumnText(stmt, 7);
+        rec.reason = ColumnText(stmt, 8);
+        rec.updatedAtMs = static_cast<std::uint64_t>(sqlite3_column_int64(stmt, 9));
+        out.push_back(std::move(rec));
+    }
+    sqlite3_finalize(stmt);
+    return out;
+}
+
+bool SqliteStudentProfileStore::SaveCapstone(const CapstoneRecord& record) {
+    if (db_ == nullptr || record.studentId.empty() || record.capstoneIndex < 0) {
+        return false;
+    }
+    static constexpr const char* kSql =
+        "INSERT OR REPLACE INTO capstone_records "
+        "(student_id, capstone_index, evidence_text, updated_at_ms) "
+        "VALUES (?, ?, ?, ?);";
+    sqlite3_stmt* stmt = nullptr;
+    if (sqlite3_prepare_v2(db_, kSql, -1, &stmt, nullptr) != SQLITE_OK) {
+        return false;
+    }
+    sqlite3_bind_text(stmt, 1, record.studentId.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_int(stmt, 2, record.capstoneIndex);
+    sqlite3_bind_text(stmt, 3, record.evidenceText.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_int64(stmt, 4, static_cast<sqlite3_int64>(record.updatedAtMs));
+    const bool ok = (sqlite3_step(stmt) == SQLITE_DONE);
+    sqlite3_finalize(stmt);
+    return ok;
+}
+
+std::vector<CapstoneRecord> SqliteStudentProfileStore::LoadAllCapstones(
+    std::string_view studentId) const {
+    std::vector<CapstoneRecord> out;
+    if (db_ == nullptr) {
+        return out;
+    }
+    static constexpr const char* kSql =
+        "SELECT student_id, capstone_index, evidence_text, updated_at_ms "
+        "FROM capstone_records WHERE student_id = ? ORDER BY capstone_index ASC;";
+    sqlite3_stmt* stmt = nullptr;
+    if (sqlite3_prepare_v2(db_, kSql, -1, &stmt, nullptr) != SQLITE_OK) {
+        return out;
+    }
+    sqlite3_bind_text(stmt, 1, studentId.data(), static_cast<int>(studentId.size()), SQLITE_TRANSIENT);
+    while (sqlite3_step(stmt) == SQLITE_ROW) {
+        CapstoneRecord rec;
+        rec.studentId = ColumnText(stmt, 0);
+        rec.capstoneIndex = sqlite3_column_int(stmt, 1);
+        rec.evidenceText = ColumnText(stmt, 2);
+        rec.updatedAtMs = static_cast<std::uint64_t>(sqlite3_column_int64(stmt, 3));
+        out.push_back(std::move(rec));
+    }
+    sqlite3_finalize(stmt);
+    return out;
+}
+
 MisconceptionBookSummary SqliteStudentProfileStore::BuildMisconceptionBook(
     std::string_view studentId) const {
     return AssembleMisconceptionBook(
@@ -329,11 +463,13 @@ void SqliteStudentProfileStore::ClearStudentData(std::string_view studentId) {
     if (db_ == nullptr) {
         return;
     }
-    static constexpr const char* kTables[4] = {
+    static constexpr const char* kTables[6] = {
         "DELETE FROM student_progress WHERE student_id = ?;",
         "DELETE FROM misconception_records WHERE student_id = ?;",
         "DELETE FROM lab_action_snapshots WHERE student_id = ?;",
         "DELETE FROM transfer_attempts WHERE student_id = ?;",
+        "DELETE FROM sync_lesson_progress WHERE student_id = ?;",
+        "DELETE FROM capstone_records WHERE student_id = ?;",
     };
     for (const char* sql : kTables) {
         sqlite3_stmt* stmt = nullptr;
