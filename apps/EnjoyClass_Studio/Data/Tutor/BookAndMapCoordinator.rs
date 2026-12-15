@@ -4,24 +4,18 @@ import Aero.UI;
 import Aero.Physics.Kit;
 import RealScript.Math;
 
-// Coordinates top navigation, Course Map mastery summary, DynamicMisconceptionBook view,
-// and active sidebar/canvas highlight synchronization.
+// Coordinates top navigation, Course Map mastery summary, Dynamic Scrollable MisconceptionBook view
+// (all 15 Grade-8 Fall tags), and active sidebar/canvas highlight synchronization.
 public class BookAndMapCoordinator
 {
     private MainWindow _win;
     private StudyStateStore _store;
-    private int[] _slotRoutes;
+    private int _filterMode = 0; // 0=All, 1=Open, 2=Resolved
 
     public BookAndMapCoordinator(MainWindow win, StudyStateStore store)
     {
         _win = win;
         _store = store;
-        _slotRoutes = new int[0];
-        _slotRoutes.Push(5);
-        _slotRoutes.Push(4);
-        _slotRoutes.Push(3);
-        _slotRoutes.Push(2);
-        _slotRoutes.Push(1);
     }
 
     public void WireNavigationEvents()
@@ -44,11 +38,73 @@ public class BookAndMapCoordinator
 
     public void WireBookEvents()
     {
-        if (_win.BtnBookJump0 != null) { _win.BtnBookJump0.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(_slotRoutes[0]); }; }
-        if (_win.BtnBookJump1 != null) { _win.BtnBookJump1.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(_slotRoutes[1]); }; }
-        if (_win.BtnBookJump2 != null) { _win.BtnBookJump2.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(_slotRoutes[2]); }; }
-        if (_win.BtnBookJump3 != null) { _win.BtnBookJump3.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(_slotRoutes[3]); }; }
-        if (_win.BtnBookJump4 != null) { _win.BtnBookJump4.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(_slotRoutes[4]); }; }
+        if (_win.BtnBookFilterAll != null)
+        {
+            _win.BtnBookFilterAll.Click += (object s, RoutedEventArgs e) => {
+                _filterMode = 0;
+                if (_win.BookListCanvas != null) { _win.BookListCanvas.ScrollToTop(); }
+                RefreshMisconceptionBookView();
+            };
+        }
+        if (_win.BtnBookFilterOpen != null)
+        {
+            _win.BtnBookFilterOpen.Click += (object s, RoutedEventArgs e) => {
+                _filterMode = 1;
+                if (_win.BookListCanvas != null) { _win.BookListCanvas.ScrollToTop(); }
+                RefreshMisconceptionBookView();
+            };
+        }
+        if (_win.BtnBookFilterResolved != null)
+        {
+            _win.BtnBookFilterResolved.Click += (object s, RoutedEventArgs e) => {
+                _filterMode = 2;
+                if (_win.BookListCanvas != null) { _win.BookListCanvas.ScrollToTop(); }
+                RefreshMisconceptionBookView();
+            };
+        }
+        if (_win.BtnBookScrollUp != null)
+        {
+            _win.BtnBookScrollUp.Click += (object s, RoutedEventArgs e) => {
+                if (_win.BookListCanvas != null) { _win.BookListCanvas.ScrollBy(-304.0f); }
+            };
+        }
+        if (_win.BtnBookScrollDown != null)
+        {
+            _win.BtnBookScrollDown.Click += (object s, RoutedEventArgs e) => {
+                if (_win.BookListCanvas != null) { _win.BookListCanvas.ScrollBy(304.0f); }
+            };
+        }
+        if (_win.BookListCanvas != null)
+        {
+            _win.BookListCanvas.OnEntryClicked = (MisconceptionBookEntry entry) => {
+                NavigateToBookEntry(entry);
+            };
+        }
+    }
+
+    public void NavigateToBookEntry(MisconceptionBookEntry entry)
+    {
+        if (entry == null) { return; }
+        if (entry.FreeBenchLessonIndex >= 0)
+        {
+            _win.Lessons.OpenLesson(entry.FreeBenchLessonIndex);
+            _win.Lessons.GoToLessonLab();
+            return;
+        }
+        _win.SwitchRoute(entry.ChapterId);
+        if (entry.ChapterId == 2)
+        {
+            _win.Ch2.SetSubMode(entry.SubMode);
+        }
+        else if (entry.ChapterId == 4)
+        {
+            _win.Ch4.SetSubMode(entry.SubMode);
+        }
+        else if (entry.ChapterId == 3 && entry.TagId == "M_LENS_VIRTUAL_UNSEEN")
+        {
+            _win.Ch3.UCm = _win.Ch3.FCm * 0.65f;
+            _win.Ch3.Sync(false);
+        }
     }
 
     public void RefreshCourseMapSummary()
@@ -67,46 +123,56 @@ public class BookAndMapCoordinator
         _win.MapStatusCh5 = "当前状态：" + _win.StateCh5.MisconceptionStatus + " | 探究阶数：第 " + ("" + (_win.StateCh5.StageIndex + 1)) + " 阶";
     }
 
-    private MisconceptionBookEntry ToBookEntry(InquiryLabState st)
+    private void SyncLabStateIntoBook(DynamicMisconceptionBook book, InquiryLabState st)
     {
-        MisconceptionBookEntry e = new MisconceptionBookEntry();
-        e.TagId = st.ActiveMisconceptionTag;
-        e.ChapterId = st.ChapterId;
-        e.LabId = st.LabCode;
-        e.State = st.MisconceptionStatus;
-        e.TriggerCount = st.TriggerCount;
-        e.RelapseCount = st.RelapseCount;
-        e.MathLinkId = st.MathLinkId;
-        e.MathProbeCue = st.MathProbeCue;
-        return e;
+        if (st == null || st.ActiveMisconceptionTag == "") { return; }
+        book.UpdateStatus(st.ActiveMisconceptionTag, st.MisconceptionStatus, st.TriggerCount, st.RelapseCount);
     }
 
     public void RefreshMisconceptionBookView()
     {
-        _win.BookCourseEvidence.Text = _store.CourseEvidenceSummary();
-
-        DynamicMisconceptionBook book = new DynamicMisconceptionBook();
-        book.Upsert(ToBookEntry(_win.StateCh5));
-        book.Upsert(ToBookEntry(_win.StateCh4));
-        book.Upsert(ToBookEntry(_win.StateCh3));
-        book.Upsert(ToBookEntry(_win.StateCh2));
-        book.Upsert(ToBookEntry(_win.StateCh1));
-
-        // Surface action-window detected misconceptions (e.g. M_LENS_VIRTUAL_UNSEEN) into priority ranking.
-        if (_win.Tutor != null && _win.Tutor.CoreClient != null && _win.Tutor.CoreClient.VirtualUnseenTriggered)
+        if (_win.BookCourseEvidence != null)
         {
-            MisconceptionBookEntry virt = new MisconceptionBookEntry();
-            virt.TagId = "M_LENS_VIRTUAL_UNSEEN";
-            virt.ChapterId = 3;
-            virt.LabId = "ch03_convex_lens";
-            virt.State = "ACTIVE";
-            virt.TriggerCount = 1;
-            virt.MathLinkId = "math_interval_reverse_ray";
-            virt.MathProbeCue = "关注 u < f 区间条件及两条发散射线的反向延长线交点。";
-            book.Upsert(virt);
+            _win.BookCourseEvidence.Text = _store.CourseEvidenceSummary();
         }
 
-        MisconceptionBookEntry[] sorted = book.SortedEntries();
+        DynamicMisconceptionBook book = DynamicMisconceptionBook.CreateGrade8FallCatalog();
+        SyncLabStateIntoBook(book, _win.StateCh1);
+        SyncLabStateIntoBook(book, _win.StateCh2);
+        SyncLabStateIntoBook(book, _win.StateCh3);
+        SyncLabStateIntoBook(book, _win.StateCh4);
+        SyncLabStateIntoBook(book, _win.StateCh5);
+
+        // Reflect PhysicsCoreClient action-window anomalies and sub-mode observation gates across all 15 tags.
+        if (_win.Tutor != null && _win.Tutor.CoreClient != null)
+        {
+            PhysicsCoreClient core = _win.Tutor.CoreClient;
+            if (core.VirtualUnseenTriggered)
+            {
+                book.UpdateStatus("M_LENS_VIRTUAL_UNSEEN", "ACTIVE", 1, 0);
+            }
+            if (core.Ch2ReflectChecked)
+            {
+                MisconceptionBookEntry r = book.Find("M_OPT_REFLECT_ANGLE");
+                if (r != null && r.State == "UNSEEN") { r.State = "VERIFYING"; }
+            }
+            if (core.Ch2PinholeChecked)
+            {
+                MisconceptionBookEntry p = book.Find("M_OPT_SHADOW_IMAGE");
+                if (p != null && p.State == "UNSEEN") { p.State = "VERIFYING"; }
+            }
+            if (core.Ch4DoubleCupObserved)
+            {
+                MisconceptionBookEntry d = book.Find("M_PHASE_BOIL_AT_100");
+                if (d != null && d.State == "UNSEEN") { d.State = "VERIFYING"; }
+            }
+            if (core.Ch4WhiteGasZoneA && core.Ch4WhiteGasZoneB)
+            {
+                MisconceptionBookEntry w = book.Find("M_PHASE_WHITE_GAS");
+                if (w != null && w.State == "UNSEEN") { w.State = "VERIFYING"; }
+            }
+        }
+
         _win.BookCountsSummary = book.CountsSummaryText();
         if (_win.Tutor.MathGapMisses > 0)
         {
@@ -114,38 +180,14 @@ public class BookAndMapCoordinator
         }
         else
         {
-            _win.BookMathGapSummary = "跨学科数学关联雷达：覆盖八上全 5 章数学前置技能（波形坐标、轴对称视角、光束比例、分段平台与函数斜率）。";
+            _win.BookMathGapSummary = "跨学科数学关联雷达：已纳入八上全 5 章 15 项高频迷思及其数学前置技能（波形坐标、轴对称视角、光束比例、分段平台与函数斜率）。";
         }
 
-        _slotRoutes[0] = sorted[0].ChapterId;
-        _win.BookSlot0Header = "优先级 #1 | 第" + ("" + sorted[0].ChapterId) + "章 - " + sorted[0].TagId;
-        _win.BookSlot0Status = "状态：" + sorted[0].State + " | 触发 " + ("" + sorted[0].TriggerCount) + " 次 | 复发 " + ("" + sorted[0].RelapseCount) + " 次";
-        _win.BookSlot0MathCue = "数学前置 (" + sorted[0].MathLinkId + ")：" + sorted[0].MathProbeCue;
-        _win.BookSlot0Action = "直达第" + ("" + sorted[0].ChapterId) + "章反证实验台";
-
-        _slotRoutes[1] = sorted[1].ChapterId;
-        _win.BookSlot1Header = "优先级 #2 | 第" + ("" + sorted[1].ChapterId) + "章 - " + sorted[1].TagId;
-        _win.BookSlot1Status = "状态：" + sorted[1].State + " | 触发 " + ("" + sorted[1].TriggerCount) + " 次 | 复发 " + ("" + sorted[1].RelapseCount) + " 次";
-        _win.BookSlot1MathCue = "数学前置 (" + sorted[1].MathLinkId + ")：" + sorted[1].MathProbeCue;
-        _win.BookSlot1Action = "直达第" + ("" + sorted[1].ChapterId) + "章反证实验台";
-
-        _slotRoutes[2] = sorted[2].ChapterId;
-        _win.BookSlot2Header = "优先级 #3 | 第" + ("" + sorted[2].ChapterId) + "章 - " + sorted[2].TagId;
-        _win.BookSlot2Status = "状态：" + sorted[2].State + " | 触发 " + ("" + sorted[2].TriggerCount) + " 次 | 复发 " + ("" + sorted[2].RelapseCount) + " 次";
-        _win.BookSlot2MathCue = "数学前置 (" + sorted[2].MathLinkId + ")：" + sorted[2].MathProbeCue;
-        _win.BookSlot2Action = "直达第" + ("" + sorted[2].ChapterId) + "章反证实验台";
-
-        _slotRoutes[3] = sorted[3].ChapterId;
-        _win.BookSlot3Header = "优先级 #4 | 第" + ("" + sorted[3].ChapterId) + "章 - " + sorted[3].TagId;
-        _win.BookSlot3Status = "状态：" + sorted[3].State + " | 触发 " + ("" + sorted[3].TriggerCount) + " 次 | 复发 " + ("" + sorted[3].RelapseCount) + " 次";
-        _win.BookSlot3MathCue = "数学前置 (" + sorted[3].MathLinkId + ")：" + sorted[3].MathProbeCue;
-        _win.BookSlot3Action = "直达第" + ("" + sorted[3].ChapterId) + "章反证实验台";
-
-        _slotRoutes[4] = sorted[4].ChapterId;
-        _win.BookSlot4Header = "优先级 #5 | 第" + ("" + sorted[4].ChapterId) + "章 - " + sorted[4].TagId;
-        _win.BookSlot4Status = "状态：" + sorted[4].State + " | 触发 " + ("" + sorted[4].TriggerCount) + " 次 | 复发 " + ("" + sorted[4].RelapseCount) + " 次";
-        _win.BookSlot4MathCue = "数学前置 (" + sorted[4].MathLinkId + ")：" + sorted[4].MathProbeCue;
-        _win.BookSlot4Action = "直达第" + ("" + sorted[4].ChapterId) + "章反证实验台";
+        if (_win.BookListCanvas != null)
+        {
+            _win.BookListCanvas.SetEntries(book.FilteredSortedEntries(_filterMode));
+        }
+        BindingEngine.Flush();
     }
 
     public void SyncSidebarFromActiveState()
