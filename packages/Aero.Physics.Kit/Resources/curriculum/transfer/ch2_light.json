@@ -18,7 +18,7 @@
       "prompt": "一只小鸟距离平静湖面 4 m 水平飞过，湖水深 2 m，此时小鸟在湖中的倒影距离小鸟本身多远？",
       "options": [
         { "key": "A", "text": "4 m", "outcome": "retrigger_tag", "mathGapId": "math_symmetry_visual_angle" },
-        { "key": "B", "text": "6 m", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "6 m", "outcome": "retrigger_tag", "mathGapId": "math_symmetry_visual_angle" },
         { "key": "C", "text": "8 m", "outcome": "pass" }
       ],
       "explanation": "平静湖面相当于平面镜，像与物关于湖面对称（与水深无关），像距水面也是 4 m，因此像与小鸟相距 4 m + 4 m = 8 m。"
@@ -47,7 +47,7 @@
     },
     {
       "id": "tr_ch2_dispersion_color_01",
-      "targetTag": "CH02_COLOR_DISPERSION",
+      "targetTag": "M_OPT_COLOR_DISPERSION",
       "prompt": "舞台上一位演员穿着白色上衣和红色长裙。当舞台追光灯只发出纯绿色光照射她时，台下观众看到她的上衣和长裙分别呈现什么颜色？",
       "options": [
         { "key": "A", "text": "上衣绿色，长裙黑色", "outcome": "pass" },

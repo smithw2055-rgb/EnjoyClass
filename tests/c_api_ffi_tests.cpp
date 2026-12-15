@@ -58,10 +58,10 @@ int main() {
     Require(cApiSnap.find("\"mode\":\"uniform_linear\"") != std::string::npos, "C ABI reflects uniform_linear");
     Require(cApiSnap.find("\"stop_segment_st_vt_aligned\"") != std::string::npos, "C ABI reflects achieved visual gate");
 
-    // 3. Query L1 Tutor via C ABI JSON
+    // 3. Query L1 Tutor via C ABI JSON (including \uXXXX escaped input)
     const int nTutor = ec_tutor_respond_json(
         session,
-        "{\"student_utterance\":\"\",\"input_mode\":\"system_event\",\"reverse_error_mode\":false}",
+        "{\"student_utterance\":\"\\u4e3a\\u4ec0\\u4e48\",\"input_mode\":\"system_event\",\"reverse_error_mode\":false}",
         buf, sizeof(buf));
     Require(nTutor > 0, "ec_tutor_respond_json succeeds");
     const std::string tutorJson(buf);
@@ -73,7 +73,7 @@ int main() {
         ec_record_transfer_attempt(session, "tr_ch5_graph_01", "M_MOTION_GRAPH_CONFUSE", "math_coord_slope", 1, 2500u) == 1,
         "passing transfer attempt resolves Ch5 tag");
 
-    // 5. Ch2 (Light Phenomena): plane mirror lifecycle via C ABI
+    // 5. Ch2 (Light Phenomena): plane mirror & color dispersion (M_OPT_COLOR_DISPERSION + legacy alias) via C ABI
     Require(ec_session_switch_lab(session, "ch02_plane_mirror") == 1, "switch to ch02_plane_mirror");
     Require(ec_dispatch_action_json(
         session,
@@ -90,6 +90,16 @@ int main() {
         buf, sizeof(buf)) > 0, "ch2 L1 tutor response");
     Require(std::string(buf).find("mirror_ruler_height") != std::string::npos, "ch2 tutor highlights mirror_ruler_height");
     Require(ec_try_resolve_tag(session, "M_OPT_MIRROR_SIZE", 1) == 1, "ch2 M_OPT_MIRROR_SIZE resolves");
+
+    Require(ec_session_switch_lab(session, "ch02_dispersion_color") == 1, "switch to ch02_dispersion_color");
+    Require(ec_record_transfer_attempt(session, "tr_ch2_dispersion_color_01", "CH02_COLOR_DISPERSION", "math_rgb_set_filter", 0, 3500u) == 0,
+            "failed color transfer triggers M_OPT_COLOR_DISPERSION via legacy alias");
+    Require(ec_dispatch_action_json(
+        session,
+        "{\"timestamp_ms\":3600,\"control_id\":\"illumination_color\",\"event_type\":\"toggle\",\"string_value\":\"green\"}",
+        buf, sizeof(buf)) > 0, "ch2 color filter test");
+    Require(ec_record_transfer_attempt(session, "tr_ch2_dispersion_color_01", "M_OPT_COLOR_DISPERSION", "math_rgb_set_filter", 1, 3700u) == 1,
+            "passing M_OPT_COLOR_DISPERSION transfer resolves after visual check");
 
     // 6. Ch4 (Thermal Phase Change): double-cup zero deltaT + depressurize reboil via C ABI
     Require(ec_session_switch_lab(session, "ch04_double_cup") == 1, "switch to ch04_double_cup");
@@ -121,6 +131,7 @@ int main() {
     const std::string bookJson(buf);
     Require(bookJson.find("\"M_LENS_HALF_BLOCK\"") != std::string::npos, "book includes Ch3 active tag");
     Require(bookJson.find("\"M_OPT_MIRROR_SIZE\"") != std::string::npos, "book retains Ch2 resolved tag");
+    Require(bookJson.find("\"M_OPT_COLOR_DISPERSION\"") != std::string::npos, "book retains Ch2 color dispersion tag");
     Require(bookJson.find("\"M_PHASE_BOIL_AT_100\"") != std::string::npos, "book retains Ch4 resolved tag");
     Require(bookJson.find("\"M_MOTION_GRAPH_CONFUSE\"") != std::string::npos, "book retains Ch5 resolved tag");
 

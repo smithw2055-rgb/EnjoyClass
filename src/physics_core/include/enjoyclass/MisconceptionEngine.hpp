@@ -11,7 +11,7 @@
 
 namespace enjoyclass {
 
-// All 14 core misconception tags for Grade 8 Fall (SuKe 2024-2026 Chapters 1-5).
+// Core misconception tags for Grade 8 Fall (SuKe 2024-2026 Chapters 1-5).
 enum class MisconceptionTag : std::uint8_t {
     // Chapter 1: Sound
     M_SOUND_PITCH_LOUDNESS = 0,
@@ -32,7 +32,9 @@ enum class MisconceptionTag : std::uint8_t {
     // Chapter 5: Motion of Objects
     M_MOTION_AVG_SPEED = 12,
     M_MOTION_GRAPH_CONFUSE = 13,
-    Count = 14,
+    // Chapter 2 Exp 4: Color & Dispersion (migrated from legacy CH02_COLOR_DISPERSION)
+    M_OPT_COLOR_DISPERSION = 14,
+    Count = 15,
 };
 
 struct MisconceptionRecord {
