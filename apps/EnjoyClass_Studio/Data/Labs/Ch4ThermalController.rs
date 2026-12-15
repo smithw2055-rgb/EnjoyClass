@@ -16,8 +16,13 @@ public class Ch4ThermalController
     public int WgScene { get; set; } = 0;
     public int MagZone { get; set; } = 0;
     public bool VisualDone { get; set; } = false;
+
+    // Records the time instant at which the spirit lamp was turned off so melting & warming stall.
+    private float _heaterOffSec = -1.0f;
     private float[] _ts;
     private float[] _temps;
+    private float[] _pressures;
+    private float[] _boilTemps;
 
     public Ch4ThermalController(MainWindow win)
     {
@@ -30,6 +35,31 @@ public class Ch4ThermalController
             _ts.Push((float)i * 2.0f);
             _temps.Push(0.0f);
             i = i + 1;
+        }
+        _pressures = new float[0];
+        _boilTemps = new float[0];
+        int p = 0;
+        while (p < 51)
+        {
+            float pk = 50.0f + (float)p * 2.0f;
+            _pressures.Push(pk);
+            _boilTemps.Push(LabPresetsCatalog.ComputeBoilingPointC(pk));
+            p = p + 1;
+        }
+    }
+
+    private string CurrentLabId()
+    {
+        if (SubMode == 0) { return "ch04_crystal_melt"; }
+        if (SubMode == 1) { return "ch04_double_cup"; }
+        return "ch04_white_gas";
+    }
+
+    private void DispatchCore(string controlId, string eventType, float numVal, string strVal)
+    {
+        if (_win.Tutor != null && _win.Tutor.CoreClient != null)
+        {
+            _win.Tutor.CoreClient.DispatchAction(CurrentLabId(), controlId, eventType, numVal, strVal);
         }
     }
 
@@ -45,9 +75,18 @@ public class Ch4ThermalController
             _win.ChartTT.MinY = -15.0f;
             _win.ChartTT.MaxY = 85.0f;
             _win.ChartTT.SeriesColorRgba = PhysicsThemeTokens.AmberAccent();
-            _win.ChartTT.OnCursorScrubbed = (float scrubbedT) => {
-                TimeSec = Math.Clampf(scrubbedT, 0.0f, 120.0f);
+            _win.ChartTT.OnCursorScrubbed = (float scrubbedX) => {
                 VisualDone = true;
+                if (SubMode == 1)
+                {
+                    PressureKpa = Math.Clampf(scrubbedX, 50.0f, 150.0f);
+                    DispatchCore("set_pressure_kpa", "drag_end", PressureKpa, "");
+                }
+                else
+                {
+                    TimeSec = Math.Clampf(scrubbedX, 0.0f, 120.0f);
+                    DispatchCore("advance_time_s", "drag_end", TimeSec, "");
+                }
                 Sync();
             };
         }
@@ -63,9 +102,9 @@ public class Ch4ThermalController
         {
             _win.BtnCh4ActionA.Click += (object s, RoutedEventArgs e) => {
                 VisualDone = true;
-                if (SubMode == 0) { Substance = 0; }
-                else if (SubMode == 1) { PressureKpa = 101.3f; }
-                else { WgScene = 0; }
+                if (SubMode == 0) { Substance = 0; HeaterOn = true; _heaterOffSec = -1.0f; DispatchCore("set_substance", "toggle", 0.0f, "ice"); }
+                else if (SubMode == 1) { PressureKpa = 101.3f; DispatchCore("set_pressure_kpa", "drag_end", PressureKpa, ""); }
+                else { WgScene = 0; DispatchCore("set_white_gas_scene", "toggle", 0.0f, "kettle"); }
                 Sync();
             };
         }
@@ -73,9 +112,9 @@ public class Ch4ThermalController
         {
             _win.BtnCh4ActionB.Click += (object s, RoutedEventArgs e) => {
                 VisualDone = true;
-                if (SubMode == 0) { Substance = 2; }
-                else if (SubMode == 1) { PressureKpa = 58.0f; }
-                else { WgScene = 1; }
+                if (SubMode == 0) { Substance = 2; HeaterOn = true; _heaterOffSec = -1.0f; DispatchCore("set_substance", "toggle", 2.0f, "paraffin"); }
+                else if (SubMode == 1) { PressureKpa = 58.0f; DispatchCore("set_pressure_kpa", "drag_end", PressureKpa, ""); }
+                else { WgScene = 1; DispatchCore("set_white_gas_scene", "toggle", 1.0f, "popsicle"); }
                 Sync();
             };
         }
@@ -83,9 +122,18 @@ public class Ch4ThermalController
         {
             _win.BtnCh4ActionC.Click += (object s, RoutedEventArgs e) => {
                 VisualDone = true;
-                if (SubMode == 0) { TimeSec = 60.0f; HeaterOn = !HeaterOn; }
-                else if (SubMode == 1) { PressureKpa = 150.0f; }
-                else { MagZone = (MagZone == 0) ? 1 : 0; }
+                if (SubMode == 0)
+                {
+                    HeaterOn = !HeaterOn;
+                    _heaterOffSec = HeaterOn ? -1.0f : TimeSec;
+                    DispatchCore("toggle_heater", "toggle", HeaterOn ? 1.0f : 0.0f, HeaterOn ? "on" : "off");
+                }
+                else if (SubMode == 1) { PressureKpa = 150.0f; DispatchCore("set_pressure_kpa", "drag_end", PressureKpa, ""); }
+                else
+                {
+                    MagZone = (MagZone == 0) ? 1 : 0;
+                    DispatchCore("magnifier_zone", "toggle", (float)MagZone, MagZone == 0 ? "zone_a_gap" : "zone_b_cloud");
+                }
                 Sync();
             };
         }
@@ -96,7 +144,11 @@ public class Ch4ThermalController
         SubMode = 0;
         Substance = 1;
         TimeSec = 60.0f;
+        HeaterOn = true;
+        _heaterOffSec = -1.0f;
         VisualDone = true;
+        DispatchCore("set_substance", "toggle", 1.0f, "hypo");
+        DispatchCore("advance_time_s", "drag_end", TimeSec, "");
         Sync();
     }
 
@@ -114,32 +166,51 @@ public class Ch4ThermalController
             _win.Ch4ActionALabel = "常压 101.3 kPa";
             _win.Ch4ActionBLabel = "抽气 58 kPa (复沸)";
             _win.Ch4ActionCLabel = "加压 150 kPa";
+            DispatchCore("inspect_heat_flux", "toggle", 1.0f, "on");
         }
         else
         {
             _win.Ch4ActionALabel = "开水壶嘴场景";
             _win.Ch4ActionBLabel = "夏日冰棍场景";
             _win.Ch4ActionCLabel = "切换 A/B 放大区";
+            DispatchCore("magnifier_zone", "toggle", (float)MagZone, MagZone == 0 ? "zone_a_gap" : "zone_b_cloud");
+        }
+        if (_win.Tutor != null && _win.Tutor.CoreClient != null)
+        {
+            _win.Tutor.CoreClient.SwitchLab(CurrentLabId());
         }
         Sync();
     }
 
+    private float EffectiveHeatingTime(float tSec)
+    {
+        if (!HeaterOn && _heaterOffSec >= 0.0f && tSec > _heaterOffSec)
+        {
+            return _heaterOffSec;
+        }
+        return tSec;
+    }
+
     public float EvalTempAt(float tSec)
     {
+        float effT = EffectiveHeatingTime(tSec);
         if (Substance == 2)
         {
-            return 30.0f + tSec * 0.42f;
+            return 30.0f + effT * 0.42f;
         }
         float mp = (Substance == 1) ? 48.0f : 0.0f;
         float tStart = mp - 10.0f;
-        if (tSec <= 40.0f) { return tStart + tSec * 0.25f; }
-        if (tSec <= 80.0f) { return mp; }
-        return mp + (tSec - 80.0f) * 0.25f;
+        if (effT <= 40.0f) { return tStart + effT * 0.25f; }
+        if (effT <= 80.0f) { return mp; }
+        return mp + (effT - 80.0f) * 0.25f;
     }
 
     public void Sync()
     {
-        int i = 0;
+        // Keep stall anchor synchronized even when HeaterOn is toggled directly by scripts/tests.
+        if (HeaterOn) { _heaterOffSec = -1.0f; }
+        else if (_heaterOffSec < 0.0f) { _heaterOffSec = TimeSec; }
+
         _win.ThermalDevice.Visibility = SubMode == 0 ? Visibility.Visible : Visibility.Collapsed;
         _win.BtnCh4Hypo.Visibility = SubMode == 0 ? Visibility.Visible : Visibility.Collapsed;
         if (_win.ActiveRoute == 4)
@@ -153,11 +224,14 @@ public class Ch4ThermalController
             }
             _win.Instruments.ReadInstrument();
         }
+
+        int i = 0;
         while (i < 61)
         {
             _temps[i] = EvalTempAt(_ts[i]);
             i = i + 1;
         }
+        float effT = EffectiveHeatingTime(TimeSec);
         float curT = EvalTempAt(TimeSec);
         float latRatio = 0.0f;
         if (Substance == 2)
@@ -166,9 +240,9 @@ public class Ch4ThermalController
         }
         else
         {
-            if (TimeSec <= 40.0f) { latRatio = 0.0f; }
-            else if (TimeSec >= 80.0f) { latRatio = 1.0f; }
-            else { latRatio = (TimeSec - 40.0f) / 40.0f; }
+            if (effT <= 40.0f) { latRatio = 0.0f; }
+            else if (effT >= 80.0f) { latRatio = 1.0f; }
+            else { latRatio = (effT - 40.0f) / 40.0f; }
         }
 
         if (_win.ActiveRoute == 4 && SubMode == 0)
@@ -184,7 +258,12 @@ public class Ch4ThermalController
                 piece = piece + 1;
             }
         }
-        bool innerBoiling = (PressureKpa < 95.0f);
+
+        float boilPointC = LabPresetsCatalog.ComputeBoilingPointC(PressureKpa);
+        float innerTempC = boilPointC < 100.0f ? boilPointC : 100.0f;
+        float deltaTC = 100.0f - innerTempC;
+        bool innerBoiling = deltaTC > 0.1f;
+
         InquiryLabState st = _win.StateCh4;
         string hiId = (st != null && st.ActiveHighlight != null) ? st.ActiveHighlight.TargetElementId : "";
         if (_win.ThermalCanvas != null)
@@ -193,21 +272,44 @@ public class Ch4ThermalController
         }
         if (_win.ChartTT != null)
         {
-            _win.ChartTT.SetSamples(_ts, _temps, 61);
-            _win.ChartTT.SetCursor(TimeSec, curT);
-            bool hiPlat = (Substance != 2);
-            _win.ChartTT.SetHighlightFlags(false, false, hiPlat, 40.0f, 80.0f, "BC 晶体恒温熔化平台", 0.7f);
+            if (SubMode == 1)
+            {
+                _win.ChartTT.Title = "气压-沸点曲线 (T_沸-P) | 拖动游标调节内管气压观察减压复沸";
+                _win.ChartTT.XAxisLabel = "P / kPa";
+                _win.ChartTT.YAxisLabel = "T / C";
+                _win.ChartTT.MinX = 50.0f;
+                _win.ChartTT.MaxX = 150.0f;
+                _win.ChartTT.MinY = 75.0f;
+                _win.ChartTT.MaxY = 115.0f;
+                _win.ChartTT.SetSamples(_pressures, _boilTemps, 51);
+                _win.ChartTT.SetCursor(PressureKpa, boilPointC);
+                _win.ChartTT.SetHighlightFlags(false, false, true, 50.0f, 100.0f, "降压沸点 < 100°C (复沸区)", 0.65f);
+            }
+            else
+            {
+                _win.ChartTT.Title = "温度-时间同步曲线 (T-t) | 拖动游标联动上方晶格与双能量条";
+                _win.ChartTT.XAxisLabel = "t / s";
+                _win.ChartTT.YAxisLabel = "T / C";
+                _win.ChartTT.MinX = 0.0f;
+                _win.ChartTT.MaxX = 120.0f;
+                _win.ChartTT.MinY = -15.0f;
+                _win.ChartTT.MaxY = 85.0f;
+                _win.ChartTT.SetSamples(_ts, _temps, 61);
+                _win.ChartTT.SetCursor(TimeSec, curT);
+                bool hiPlat = (SubMode == 0 && Substance != 2);
+                _win.ChartTT.SetHighlightFlags(false, false, hiPlat, 40.0f, 80.0f, "BC 晶体恒温熔化平台", 0.7f);
+            }
         }
 
         if (_win.ActiveRoute == 4)
         {
             if (SubMode == 0)
             {
-                _win.TelemetryReadout = "Ch4 物态变化 | t = " + LabPresetsCatalog.Fmt1(TimeSec) + " s | T = " + LabPresetsCatalog.Fmt1(curT) + " C | 晶格拆解 " + ("" + (int)(latRatio * 100.0f)) + "%";
+                _win.TelemetryReadout = "Ch4 物态变化 | t = " + LabPresetsCatalog.Fmt1(TimeSec) + " s | T = " + LabPresetsCatalog.Fmt1(curT) + " C | 晶格拆解 " + ("" + (int)(latRatio * 100.0f)) + "%" + (HeaterOn ? "" : " (熄火停滞)");
             }
             else if (SubMode == 1)
             {
-                _win.TelemetryReadout = "Ch4 套杯沸腾 | 气压 = " + LabPresetsCatalog.Fmt1(PressureKpa) + " kPa | " + (innerBoiling ? "沸点降至 ~84.8 C (复沸)" : "ΔT = 0 C (不沸腾)");
+                _win.TelemetryReadout = "Ch4 套杯沸腾 | 气压 = " + LabPresetsCatalog.Fmt1(PressureKpa) + " kPa | 沸点 = " + LabPresetsCatalog.Fmt1(boilPointC) + " C | " + (innerBoiling ? ("ΔT = " + LabPresetsCatalog.Fmt1(deltaTC) + " C (复沸)") : "ΔT = 0.0 C (不沸腾)");
             }
             else
             {
@@ -216,7 +318,7 @@ public class Ch4ThermalController
         }
 
         RefreshSnapshot();
-        if (_win.ActiveRoute == 4) { _win.SnapshotPreview = st.SnapshotJson; }
+        if (_win.ActiveRoute == 4 && st != null) { _win.SnapshotPreview = st.SnapshotJson; }
         BindingEngine.Flush();
     }
 
@@ -224,8 +326,30 @@ public class Ch4ThermalController
     {
         InquiryLabState st = _win.StateCh4;
         if (st == null) { return; }
+        float effT = EffectiveHeatingTime(TimeSec);
         float curT = EvalTempAt(TimeSec);
+        float boilPointC = LabPresetsCatalog.ComputeBoilingPointC(PressureKpa);
+        float innerTempC = boilPointC < 100.0f ? boilPointC : 100.0f;
+        float deltaTC = 100.0f - innerTempC;
+        bool innerBoiling = deltaTC > 0.1f;
+        float latRatio = Substance == 2
+            ? Math.Clampf((curT - 45.0f) / 25.0f, 0.0f, 1.0f)
+            : (effT <= 40.0f ? 0.0f : (effT >= 80.0f ? 1.0f : (effT - 40.0f) / 40.0f));
         string subStr = SubMode == 0 ? "crystal_melt" : (SubMode == 1 ? "double_cup" : "white_gas");
-        st.SnapshotJson = "{\"schema_version\":\"2.0.0\",\"chapter_id\":\"g8a_ch04\",\"lab_id\":\"ch04_" + subStr + "\",\"state\":\"" + st.MisconceptionStatus + "\",\"domain_state\":{\"sub_mode\":\"" + subStr + "\",\"time_s\":" + LabPresetsCatalog.Fmt1(TimeSec) + ",\"temp_c\":" + LabPresetsCatalog.Fmt1(curT) + ",\"pressure_kpa\":" + LabPresetsCatalog.Fmt1(PressureKpa) + "}}";
+        st.SnapshotJson = "{\"schema_version\":\"2.0.0\",\"chapter_id\":\"g8a_ch04\",\"lab_id\":\"ch04_" + subStr
+            + "\",\"state\":\"" + st.MisconceptionStatus
+            + "\",\"domain_state\":{\"kind\":\"thermal\",\"sub_mode\":\"" + subStr
+            + "\",\"elapsed_s\":" + LabPresetsCatalog.Fmt1(TimeSec)
+            + ",\"temp_c\":" + LabPresetsCatalog.Fmt1(curT)
+            + ",\"heater_on\":" + (HeaterOn ? "true" : "false")
+            + ",\"lattice_potential_ratio\":" + LabPresetsCatalog.Fmt1(latRatio)
+            + ",\"pressure_kpa\":" + LabPresetsCatalog.Fmt1(PressureKpa)
+            + ",\"boiling_point_c\":" + LabPresetsCatalog.Fmt1(boilPointC)
+            + ",\"delta_t_c\":" + LabPresetsCatalog.Fmt1(deltaTC)
+            + ",\"inner_boiling\":" + (innerBoiling ? "true" : "false") + "}}";
+        if (_win.Tutor != null && _win.Tutor.CoreClient != null)
+        {
+            _win.Tutor.CoreClient.RecordNativeSnapshot("ch04_" + subStr, st.SnapshotJson);
+        }
     }
 }

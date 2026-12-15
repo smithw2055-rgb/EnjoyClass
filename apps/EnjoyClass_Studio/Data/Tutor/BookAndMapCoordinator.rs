@@ -92,6 +92,20 @@ public class BookAndMapCoordinator
         book.Upsert(ToBookEntry(_win.StateCh2));
         book.Upsert(ToBookEntry(_win.StateCh1));
 
+        // Surface action-window detected misconceptions (e.g. M_LENS_VIRTUAL_UNSEEN) into priority ranking.
+        if (_win.Tutor != null && _win.Tutor.CoreClient != null && _win.Tutor.CoreClient.VirtualUnseenTriggered)
+        {
+            MisconceptionBookEntry virt = new MisconceptionBookEntry();
+            virt.TagId = "M_LENS_VIRTUAL_UNSEEN";
+            virt.ChapterId = 3;
+            virt.LabId = "ch03_convex_lens";
+            virt.State = "ACTIVE";
+            virt.TriggerCount = 1;
+            virt.MathLinkId = "math_interval_reverse_ray";
+            virt.MathProbeCue = "关注 u < f 区间条件及两条发散射线的反向延长线交点。";
+            book.Upsert(virt);
+        }
+
         MisconceptionBookEntry[] sorted = book.SortedEntries();
         _win.BookCountsSummary = book.CountsSummaryText();
         if (_win.Tutor.MathGapMisses > 0)
@@ -178,11 +192,13 @@ public class BookAndMapCoordinator
             {
                 float u = _win.Ch3.UCm;
                 float f = _win.Ch3.FCm;
-                bool isReal = (u - f) > 0.0001f;
-                float vCm = Math.Absf(u - f) < 0.0001f ? 999.0f : (u * f) / (u - f);
-                float mag = -vCm / u;
+                float denom = u - f;
+                bool isAtFocus = Math.Absf(denom) < 0.05f;
+                bool isReal = denom >= 0.05f;
+                float vCm = isAtFocus ? 999.0f : (u * f) / denom;
+                float mag = isAtFocus ? 0.0f : (-vCm / u);
                 float blur = isReal ? Math.Absf(_win.Ch3.ScreenCm - vCm) * 2.2f : 0.0f;
-                _win.ScreenPreview.SetPreview(isReal, mag, blur, _win.Ch3.BlockUpper, hiId == "screen_preview_brightness", Math.Absf(u - f) < 0.0001f);
+                _win.ScreenPreview.SetPreview(isReal, mag, blur, _win.Ch3.BlockUpper, hiId == "screen_preview_brightness", isAtFocus);
             }
         }
         else if (route == 2)

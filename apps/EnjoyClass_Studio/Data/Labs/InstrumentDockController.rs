@@ -58,37 +58,41 @@ public class InstrumentDockController
     public void AdjustInstrument(float v)
     {
         int route = _win.ActiveRoute;
+        PhysicsCoreClient core = (_win.Tutor != null) ? _win.Tutor.CoreClient : null;
         if (route == 1)
         {
-            if (Channel == 0) { _win.Ch1.FreqHz = v; } else { _win.Ch1.AmpNorm = v / 100.0f; }
+            if (Channel == 0) { _win.Ch1.FreqHz = v; if (core != null) { core.DispatchAction("ch01_oscilloscope", "set_channel_a_freq", "drag_end", v, ""); } }
+            else { _win.Ch1.AmpNorm = v / 100.0f; if (core != null) { core.DispatchAction("ch01_oscilloscope", "set_channel_a_amp", "drag_end", _win.Ch1.AmpNorm, ""); } }
             _win.Ch1.Sync();
         }
         else if (route == 2)
         {
-            if (_win.Ch2.SubMode == 0) { _win.Ch2.MirrorUCm = v; }
-            else if (_win.Ch2.SubMode == 1) { _win.Ch2.ReflectSurfDeg = 90.0f + _win.Ch2.MirrorRotDeg - v; }
-            else { _win.Ch2.PinholeApMm = v; }
+            if (_win.Ch2.SubMode == 0) { _win.Ch2.MirrorUCm = v; if (core != null) { core.DispatchAction("ch02_plane_mirror", "mirror_u_cm", "drag_end", v, ""); } }
+            else if (_win.Ch2.SubMode == 1) { _win.Ch2.ReflectSurfDeg = 90.0f + _win.Ch2.MirrorRotDeg - v; if (core != null) { core.DispatchAction("ch02_reflection_protractor", "incident_angle_deg", "drag_end", v, ""); } }
+            else { _win.Ch2.PinholeApMm = v; if (core != null) { core.DispatchAction("ch02_pinhole_shadow", "pinhole_aperture_slider", "drag_end", v, ""); } }
             _win.Ch2.VisualDone = true;
             _win.Ch2.Sync();
         }
         else if (route == 3)
         {
-            if (Channel == 0) { _win.Ch3.UCm = v; }
-            else if (Channel == 1) { _win.Ch3.ScreenCm = v; }
-            else { _win.Ch3.FCm = v; }
+            if (Channel == 0) { _win.Ch3.UCm = v; if (core != null) { core.DispatchAction("ch03_convex_lens", "candle_u_cm", "drag_end", v, ""); } }
+            else if (Channel == 1) { _win.Ch3.ScreenCm = v; if (core != null) { core.DispatchAction("ch03_convex_lens", "screen_x_cm", "drag_end", v, ""); } }
+            else { _win.Ch3.FCm = v; if (core != null) { core.DispatchAction("ch03_convex_lens", "set_focal_cm", "drag_end", v, ""); } }
             _win.Ch3.Sync(false);
         }
         else if (route == 4)
         {
-            if (_win.Ch4.SubMode == 0) { _win.Ch4.TimeSec = v; }
-            else if (_win.Ch4.SubMode == 1) { _win.Ch4.PressureKpa = v < 1.0f ? 58.0f : (v < 2.0f ? 101.3f : 150.0f); }
-            else { _win.Ch4.MagZone = (int)v; }
+            if (_win.Ch4.SubMode == 0) { _win.Ch4.TimeSec = v; if (core != null) { core.DispatchAction("ch04_crystal_melt", "advance_time_s", "drag_end", v, ""); } }
+            else if (_win.Ch4.SubMode == 1) { _win.Ch4.PressureKpa = v < 1.0f ? 58.0f : (v < 2.0f ? 101.3f : 150.0f); if (core != null) { core.DispatchAction("ch04_double_cup", "set_pressure_kpa", "drag_end", _win.Ch4.PressureKpa, ""); } }
+            else { _win.Ch4.MagZone = (int)v; if (core != null) { core.DispatchAction("ch04_white_gas", "magnifier_zone", "toggle", (float)_win.Ch4.MagZone, _win.Ch4.MagZone == 0 ? "zone_a_gap" : "zone_b_cloud"); } }
+            _win.Ch4.VisualDone = true;
             _win.Ch4.Sync();
         }
         else if (route == 5)
         {
             _win.Ch5.Playing = false;
             _win.Ch5PlayLabel = "播放";
+            if (core != null) { core.DispatchAction("ch05_dual_graph", "scrub_time_s", "drag_end", v, ""); }
             _win.Ch5.SyncAtTime(v);
         }
     }
@@ -115,7 +119,7 @@ public class InstrumentDockController
         else if (route == 2)
         {
             if (_win.Ch2.SubMode == 0) { Meter("镜前标尺 · 物距", "cm", 40.0f, 320.0f, 1.0f, _win.Ch2.MirrorUCm); }
-            else if (_win.Ch2.SubMode == 1) { Meter("量角器 · 入射角", "°", 0.0f, 89.0f, 1.0f, 90.0f - _win.Ch2.ReflectSurfDeg + _win.Ch2.MirrorRotDeg); }
+            else if (_win.Ch2.SubMode == 1) { Meter("量角器 · 入射角", "°", 0.0f, 89.0f, 1.0f, _win.Ch2.EffectiveIncidentDeg()); }
             else { Meter("小孔板 · 孔径", "mm", 1.0f, 40.0f, 0.1f, _win.Ch2.PinholeApMm); }
         }
         else if (route == 3)
