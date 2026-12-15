@@ -79,6 +79,7 @@ endif()
 set(ENJOYCLASS_CORE_SOURCES
     src/physics_core/src/PhysicsSnapshot.cpp
     src/physics_core/src/MisconceptionEngine.cpp
+    src/physics_core/src/CurriculumAssetLoader.cpp
     src/physics_core/src/KinematicsEngine.cpp
     src/physics_core/src/AcousticsEngine.cpp
     src/physics_core/src/OpticsEngine.cpp
@@ -272,4 +273,15 @@ if(ENJOYCLASS_ENABLE_TESTS)
     target_link_libraries(enjoyclass_c_api_ffi_tests PRIVATE enjoyclass_physics_core)
     enjoyclass_apply_no_rtti(enjoyclass_c_api_ffi_tests)
     add_test(NAME enjoyclass_c_api_ffi_tests COMMAND enjoyclass_c_api_ffi_tests)
+
+    add_executable(enjoyclass_curriculum_loader_tests
+        tests/curriculum_loader_tests.cpp
+    )
+    target_link_libraries(enjoyclass_curriculum_loader_tests PRIVATE enjoyclass_physics_core)
+    target_compile_definitions(enjoyclass_curriculum_loader_tests
+        PRIVATE
+            ENJOYCLASS_CURRICULUM_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Physics.Kit/Resources/curriculum"
+    )
+    enjoyclass_apply_no_rtti(enjoyclass_curriculum_loader_tests)
+    add_test(NAME enjoyclass_curriculum_loader_tests COMMAND enjoyclass_curriculum_loader_tests)
 endif()
