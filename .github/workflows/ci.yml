@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  core-and-curriculum:
+    name: Build & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository (skip LFS artwork)
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Install SQLite3 development library (Ubuntu)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsqlite3-dev
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configure CMake (Linux + SQLite3 WAL)
+        if: runner.os == 'Linux'
+        run: >
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=Release
+          -DENJOYCLASS_LINK_AEROGUI2=OFF
+          -DENJOYCLASS_ENABLE_TESTS=ON
+          -DENJOYCLASS_ENABLE_SQLITE=ON
+
+      - name: Configure CMake (Windows MSVC /GR-)
+        if: runner.os == 'Windows'
+        run: >
+          cmake -S . -B build
+          -DENJOYCLASS_LINK_AEROGUI2=OFF
+          -DENJOYCLASS_ENABLE_TESTS=ON
+
+      - name: Build core, bridge, and test targets
+        run: cmake --build build --config Release --parallel
+
+      - name: Run CTest suite (10 targets)
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Validate curriculum assets & tag consistency
+        run: python tests/validate_curriculum.py
