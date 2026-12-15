@@ -52,7 +52,7 @@
           "code": "Ch2_Optics_Dispersion",
           "name": "光的色散与物体颜色滤光片沙箱",
           "conceptIds": ["phy_opt_dispersion"],
-          "targetTags": []
+          "targetTags": ["M_OPT_COLOR_DISPERSION"]
         }
       ]
     },

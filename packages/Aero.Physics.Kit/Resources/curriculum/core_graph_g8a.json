@@ -78,7 +78,7 @@
       "name": "光的色散与物体的颜色",
       "domain": "声与光",
       "stdCodes": ["MOE2022:2.3.6"],
-      "misconceptionTags": [],
+      "misconceptionTags": ["M_OPT_COLOR_DISPERSION"],
       "mathLinks": [
         {
           "id": "math_rgb_set_filter",
@@ -188,81 +188,141 @@
       "id": "phy_sound_noise",
       "name": "噪声及其控制",
       "domain": "声与光",
-      "stdCodes": [],
+      "stdCodes": ["MOE2022:2.3.1"],
       "misconceptionTags": [],
-      "mathLinks": []
+      "mathLinks": [
+        {
+          "id": "math_db_attenuation",
+          "skill": "分贝级衰减差值与传播距离比较",
+          "probeCue": "区分声源、传播路径与接收端三环节对测点分贝示数的不同影响。"
+        }
+      ]
     },
     {
       "id": "phy_sound_spectrum",
       "name": "人耳听不到的声音",
       "domain": "声与光",
-      "stdCodes": [],
+      "stdCodes": ["MOE2022:2.3.1"],
       "misconceptionTags": [],
-      "mathLinks": []
+      "mathLinks": [
+        {
+          "id": "math_freq_interval_echo",
+          "skill": "频率区间划分 (20–20000 Hz) 与回波单程距离 s = vt/2",
+          "probeCue": "先按频率区间区分次声/可听声/超声，声呐测距需将往返总路程除以 2。"
+        }
+      ]
     },
     {
       "id": "phy_lens_types",
       "name": "透镜",
       "domain": "声与光",
-      "stdCodes": [],
+      "stdCodes": ["MOE2022:2.3.5"],
       "misconceptionTags": [],
-      "mathLinks": []
+      "mathLinks": [
+        {
+          "id": "math_focal_ray_geometry",
+          "skill": "主光轴对称与平行光会聚/反向延长交点",
+          "probeCue": "凸透镜平行光汇聚于实焦点，凹透镜发散光线的反向延长线交于入射侧虚焦点。"
+        }
+      ]
     },
     {
       "id": "phy_lens_application",
       "name": "透镜的应用",
       "domain": "声与光",
-      "stdCodes": [],
+      "stdCodes": ["MOE2022:2.3.5"],
       "misconceptionTags": [],
-      "mathLinks": []
+      "mathLinks": [
+        {
+          "id": "math_lens_power_interval",
+          "skill": "物距区间分类与屈光力叠加",
+          "probeCue": "先按是否投屏与放大/缩小锁定物距区间，再用正负镜片微调会聚点到视网膜。"
+        }
+      ]
     },
     {
       "id": "phy_opt_invisible",
       "name": "人眼看不见的光",
       "domain": "声与光",
-      "stdCodes": [],
+      "stdCodes": ["MOE2022:2.3.6"],
       "misconceptionTags": [],
-      "mathLinks": []
+      "mathLinks": [
+        {
+          "id": "math_wavelength_band",
+          "skill": "光谱波长区间划分 (<380 nm / 380–780 nm / >780 nm)",
+          "probeCue": "沿波长坐标对比可见光区与两端不可见区的专用探测器响应。"
+        }
+      ]
     },
     {
       "id": "phy_phase_temperature",
       "name": "物质的三态与温度测量",
       "domain": "物质的形态和变化",
-      "stdCodes": [],
+      "stdCodes": ["MOE2022:1.1.1"],
       "misconceptionTags": [],
-      "mathLinks": []
+      "mathLinks": [
+        {
+          "id": "math_signed_scale_reading",
+          "skill": "正负数轴分度值计算与零下刻度读数",
+          "probeCue": "先由相邻标注刻度与格数求分度值，再判断液柱在 0 °C 以上还是以下。"
+        }
+      ]
     },
     {
       "id": "phy_phase_sublimation",
       "name": "升华和凝华",
       "domain": "物质的形态和变化",
-      "stdCodes": [],
+      "stdCodes": ["MOE2022:1.1.2"],
       "misconceptionTags": [],
-      "mathLinks": []
+      "mathLinks": [
+        {
+          "id": "math_state_transition_graph",
+          "skill": "三态有向转化路径与吸放热符号判断",
+          "probeCue": "先确定变化前后的初态与末态，检验是否直接跨越液态再判定吸放热。"
+        }
+      ]
     },
     {
       "id": "phy_phase_cycle",
       "name": "水循环",
       "domain": "物质的形态和变化",
-      "stdCodes": [],
+      "stdCodes": ["MOE2022:1.1.3"],
       "misconceptionTags": [],
-      "mathLinks": []
+      "mathLinks": [
+        {
+          "id": "math_altitude_dewpoint",
+          "skill": "高度-温度线性递减与饱和高度求交",
+          "probeCue": "按高度递减率追踪气团温度与露点交点，区分相变吸放热与无相变径流。"
+        }
+      ]
     },
     {
       "id": "phy_motion_measure",
       "name": "长度与时间的测量",
       "domain": "机械运动",
-      "stdCodes": [],
+      "stdCodes": ["MOE2022:2.2.1"],
       "misconceptionTags": [],
-      "mathLinks": []
+      "mathLinks": [
+        {
+          "id": "math_interval_diff_average",
+          "skill": "非零起点差值估读与多次周期均值减误差",
+          "probeCue": "长度等于末刻度减初刻度；测多次总时间再除以次数可减小随机计时误差。"
+        }
+      ]
     },
     {
       "id": "phy_motion_relative",
       "name": "运动的相对性",
       "domain": "机械运动",
-      "stdCodes": [],
+      "stdCodes": ["MOE2022:2.2.2"],
       "misconceptionTags": [],
-      "mathLinks": []
+      "mathLinks": [
+        {
+          "id": "math_relative_velocity_frame",
+          "skill": "一维坐标系平移与相对速度差值 v_BA = v_B - v_A",
+          "probeCue": "切换参照物即平移坐标原点，同一时刻两车间距不变，追及时间等于初距除以速度差。"
+        }
+      ]
     }
   ],
   "edges": [
