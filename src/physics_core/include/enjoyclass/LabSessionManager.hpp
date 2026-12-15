@@ -5,6 +5,7 @@
 #include <queue>
 #include <string>
 #include <string_view>
+#include <vector>
 
 #include "enjoyclass/AcousticsEngine.hpp"
 #include "enjoyclass/CloudLlmTutorProvider.hpp"
@@ -108,6 +109,12 @@ public:
     [[nodiscard]] static std::string SerializeTutorOutputJson(const TutorTurnOutput& output);
 
 private:
+    struct QueuedTutorEvent {
+        std::string eventJson;
+        std::vector<std::string> detectedTags;
+        std::uint64_t tickMs = 0u;
+    };
+
     [[nodiscard]] ILabEngine* ActiveEngine() noexcept;
     [[nodiscard]] const ILabEngine* ActiveEngine() const noexcept;
     void PersistAllMisconceptions(std::uint64_t timestampMs);
@@ -130,7 +137,7 @@ private:
     std::string activeLabId_ = "ch05_dual_graph";
 
     mutable std::mutex asyncMutex_;
-    std::queue<std::string> asyncEvents_;
+    std::queue<QueuedTutorEvent> asyncEvents_;
 };
 
 } // namespace enjoyclass

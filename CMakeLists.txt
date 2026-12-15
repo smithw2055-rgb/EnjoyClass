@@ -112,6 +112,9 @@ enjoyclass_apply_no_rtti(enjoyclass_physics_core)
 
 if(WIN32)
     target_link_libraries(enjoyclass_physics_core PUBLIC winhttp)
+else()
+    find_package(Threads REQUIRED)
+    target_link_libraries(enjoyclass_physics_core PUBLIC Threads::Threads)
 endif()
 
 if(ENJOYCLASS_HAS_SQLITE)
