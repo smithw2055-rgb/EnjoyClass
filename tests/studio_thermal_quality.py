@@ -17,8 +17,8 @@ def different(a, b, box):
 def render(app, out, source, name, width, height, time=60, heater=True):
     startup = "        SwitchRoute(0);"
     assert source.count(startup) == 1
-    scenario = ("        SwitchRoute(4); ShowHypoPlateau(); "
-                f"_ch4HeaterOn = {str(heater).lower()}; _ch4TimeSec = {time:.1f}f; SyncCh4();")
+    scenario = ("        SwitchRoute(4); Ch4.ShowHypoPlateau(); "
+                f"Ch4.HeaterOn = {str(heater).lower()}; Ch4.TimeSec = {time:.1f}f; Ch4.Sync();")
     (app/"Data/MainWindow.rs").write_text(source.replace(startup,scenario),encoding="utf-8")
     ppm = out/f"{name}.ppm"
     run([app/"enjoyclass_studio.exe","--headless","--frames","4","--no-cache",

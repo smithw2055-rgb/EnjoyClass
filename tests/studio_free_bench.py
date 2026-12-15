@@ -17,7 +17,7 @@ with TemporaryDirectory(dir=build) as root:
     startup = "        SwitchRoute(0);"
     assert source.count(startup) == 1
     for i, lab in enumerate(labs + [113, 118]):
-        changes = f"OpenLesson({lab-100}); GoToLessonLab(); RecordBench();"
+        changes = f"Lessons.OpenLesson({lab-100}); Lessons.GoToLessonLab(); Capstones.SetBenchPrediction(1); Capstones.RecordBench();"
         if i >= 13:
             changes += " Bench.Cycle(); Bench.Seek(1, 0.25f); Bench.Seek(2, 0.5f);"
         code.write_text(source.replace(startup, changes), encoding="utf-8")

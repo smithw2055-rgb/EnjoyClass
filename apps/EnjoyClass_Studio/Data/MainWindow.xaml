@@ -447,7 +447,7 @@
             <TextBlock x:Name="MeterValue" Foreground="#53DFED" FontSize="23" FontWeight="Bold" Margin="4,0,0,12"/>
             <Grid Width="160" Height="300" HorizontalAlignment="Center">
               <MotionView x:Name="LabPart" Width="160" Height="300" Stretch="None" IsHitTestVisible="False"/>
-              <local:LabScale x:Name="LabRuler" Width="160" Height="300"/>
+              <kit:LabScale x:Name="LabRuler" Width="160" Height="300"/>
             </Grid>
             <TextBlock Text="上下拖动标尺调节" Foreground="#9DB1C6" FontSize="12" Margin="4,10,0,6"/>
             <TextBlock x:Name="MeterStep" Foreground="#DBE7F3" FontSize="12" Margin="4,0,0,10"/>
@@ -542,9 +542,9 @@
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="54"/>
               </Grid.RowDefinitions>
-              <local:StudioSoundSourceCanvas x:Name="SourceCanvas" Grid.Row="0" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+              <kit:StudioSoundSourceCanvas x:Name="SourceCanvas" Grid.Row="0" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
               <MotionView x:Name="SourceDevice" Source="lab6.amob" Grid.Row="0" Width="80" Height="160" Stretch="None" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False"/>
-              <local:StudioOscilloscopeCanvas x:Name="ScopeCanvas" Grid.Row="1" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+              <kit:StudioOscilloscopeCanvas x:Name="ScopeCanvas" Grid.Row="1" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
               <Border Grid.Row="2" Background="#182535" BorderBrush="#34485C" BorderThickness="1" CornerRadius="8" Padding="12,0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                   <TextBlock Text="{Binding Ch1WaveFeatureText}" Foreground="#53DFED" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
@@ -558,7 +558,7 @@
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="76"/>
               </Grid.RowDefinitions>
-              <local:StudioLightPhenomenaCanvas x:Name="LightCanvas" Grid.Row="0" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+              <kit:StudioLightPhenomenaCanvas x:Name="LightCanvas" Grid.Row="0" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
               <Border Grid.Row="1" Background="#182535" BorderBrush="#34485C" BorderThickness="1" CornerRadius="8" Padding="12,8">
                 <StackPanel Orientation="Vertical" VerticalAlignment="Center">
                   <TextBlock Text="{Binding Ch2SummaryTitle}" Foreground="#53DFED" FontSize="13" FontWeight="Bold" Margin="0,0,0,4"/>
@@ -573,7 +573,7 @@
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="164"/>
               </Grid.RowDefinitions>
-              <local:StudioOpticalBenchCanvas x:Name="BenchCanvas" Grid.Row="0" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+              <kit:StudioOpticalBenchCanvas x:Name="BenchCanvas" Grid.Row="0" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
               <MotionView x:Name="BenchDevice" Source="lab8.amob" Grid.Row="0" Width="80" Height="160" Stretch="None" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False"/>
               <Grid Grid.Row="1">
                 <Grid.ColumnDefinitions>
@@ -593,7 +593,7 @@
                     </StackPanel>
                   </StackPanel>
                 </Border>
-                <local:StudioScreenPreviewCanvas x:Name="ScreenPreview" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                <kit:StudioScreenPreviewCanvas x:Name="ScreenPreview" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
               </Grid>
             </Grid>
 
@@ -603,7 +603,7 @@
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="215"/>
               </Grid.RowDefinitions>
-              <local:StudioThermalPhaseCanvas x:Name="ThermalCanvas" Grid.Row="0" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+              <kit:StudioThermalPhaseCanvas x:Name="ThermalCanvas" Grid.Row="0" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
               <MotionView x:Name="ThermalDevice" Source="lab9.amob" Grid.Row="0" Width="280" Margin="58,32,0,42" Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Stretch" IsHitTestVisible="False"/>
               <kit:InteractiveChartElement x:Name="ChartTT" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
             </Grid>
@@ -615,7 +615,7 @@
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="*"/>
               </Grid.RowDefinitions>
-              <local:StudioMotionTrackCanvas x:Name="TrackCanvas" Grid.Row="0" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+              <kit:StudioMotionTrackCanvas x:Name="TrackCanvas" Grid.Row="0" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
               <MotionView x:Name="TrackDevice" Source="lab10.amob" Grid.Row="0" Width="80" Height="160" Stretch="None" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False"/>
               <kit:InteractiveChartElement x:Name="ChartST" Grid.Row="1" Margin="0,0,0,8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
               <kit:InteractiveChartElement x:Name="ChartVT" Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>

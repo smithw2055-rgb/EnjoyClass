@@ -1,0 +1,228 @@
+module EnjoyClass.Studio;
+
+import Aero.UI;
+import Aero.Physics.Kit;
+import RealScript.Math;
+
+// Chapter 5 Kinematics Dual-Graph & Free-Drag track controller.
+public class Ch5MotionController
+{
+    private MainWindow _win;
+    public int Mode { get; set; } = 0;
+    public float TSec { get; set; } = 0.0f;
+    public float TMax { get; set; } = 10.0f;
+    public bool Playing { get; set; } = false;
+    private float[] _ts;
+    private float[] _ss;
+    private float[] _vs;
+    private float[] _strobes;
+
+    public Ch5MotionController(MainWindow win)
+    {
+        _win = win;
+        _ts = new float[0];
+        _ss = new float[0];
+        _vs = new float[0];
+        _strobes = new float[0];
+        int i = 0;
+        while (i < 101)
+        {
+            _ts.Push(i * 0.1f);
+            _ss.Push(0.0f);
+            _vs.Push(0.0f);
+            i = i + 1;
+        }
+        int s = 0;
+        while (s < 12)
+        {
+            _strobes.Push(0.0f);
+            s = s + 1;
+        }
+    }
+
+    public void ConfigureCharts()
+    {
+        if (_win.ChartST != null)
+        {
+            _win.ChartST.Title = "路程-时间图像 (s-t) | 青色";
+            _win.ChartST.XAxisLabel = "t / s";
+            _win.ChartST.YAxisLabel = "s / m";
+            _win.ChartST.MinX = 0.0f;
+            _win.ChartST.MaxX = TMax;
+            _win.ChartST.MinY = 0.0f;
+            _win.ChartST.MaxY = 25.0f;
+            _win.ChartST.SeriesColorRgba = PhysicsThemeTokens.CobaltPrimary();
+            _win.ChartST.OnCursorScrubbed = (float scrubbedT) => {
+                Playing = false;
+                _win.Ch5PlayLabel = "播放";
+                SyncAtTime(scrubbedT);
+            };
+        }
+        if (_win.ChartVT != null)
+        {
+            _win.ChartVT.Title = "速度-时间图像 (v-t) | 琥珀橙";
+            _win.ChartVT.XAxisLabel = "t / s";
+            _win.ChartVT.YAxisLabel = "v (m/s)";
+            _win.ChartVT.MinX = 0.0f;
+            _win.ChartVT.MaxX = TMax;
+            _win.ChartVT.MinY = 0.0f;
+            _win.ChartVT.MaxY = 6.0f;
+            _win.ChartVT.SeriesColorRgba = PhysicsThemeTokens.AmberAccent();
+            _win.ChartVT.OnCursorScrubbed = (float scrubbedT) => {
+                Playing = false;
+                _win.Ch5PlayLabel = "播放";
+                SyncAtTime(scrubbedT);
+            };
+        }
+    }
+
+    public void Wire()
+    {
+        if (_win.BtnCh5Stationary != null) { _win.BtnCh5Stationary.Click += (object s, RoutedEventArgs e) => { ApplyMode(0); }; }
+        if (_win.BtnCh5Uniform != null) { _win.BtnCh5Uniform.Click += (object s, RoutedEventArgs e) => { ApplyMode(1); }; }
+        if (_win.BtnCh5Accel != null) { _win.BtnCh5Accel.Click += (object s, RoutedEventArgs e) => { ApplyMode(2); }; }
+        if (_win.BtnCh5FreeDrag != null) { _win.BtnCh5FreeDrag.Click += (object s, RoutedEventArgs e) => { ApplyMode(3); }; }
+        if (_win.BtnCh5StopSegment != null) { _win.BtnCh5StopSegment.Click += (object s, RoutedEventArgs e) => { ApplyMode(4); }; }
+
+        if (_win.BtnCh5PlayPause != null)
+        {
+            _win.BtnCh5PlayPause.Click += (object s, RoutedEventArgs e) => {
+                Playing = !Playing;
+                _win.Ch5PlayLabel = Playing ? "暂停" : "播放";
+                BindingEngine.Flush();
+            };
+        }
+        if (_win.BtnCh5Reset != null)
+        {
+            _win.BtnCh5Reset.Click += (object s, RoutedEventArgs e) => {
+                Playing = false;
+                _win.Ch5PlayLabel = "播放";
+                SyncAtTime(0.0f);
+            };
+        }
+        if (_win.TrackCanvas != null)
+        {
+            _win.TrackCanvas.OnCartDraggedM = (float newPosM) => {
+                if (Mode != 3) { return; }
+                int idx = (int)(TSec * 10.0f + 0.5f);
+                if (idx < 0) { idx = 0; }
+                if (idx > 100) { idx = 100; }
+                float prevS = idx > 0 ? _ss[idx - 1] : newPosM;
+                float instV = Math.Clampf(Math.Absf(newPosM - prevS) / 0.1f, 0.0f, 6.0f);
+                int k = idx;
+                while (k < 101)
+                {
+                    _ss[k] = newPosM;
+                    _vs[k] = (k == idx) ? instV : 0.0f;
+                    k = k + 1;
+                }
+                if (_win.ChartST != null) { _win.ChartST.SetSamples(_ts, _ss, 101); }
+                if (_win.ChartVT != null) { _win.ChartVT.SetSamples(_ts, _vs, 101); }
+                SyncAtTime(TSec);
+            };
+        }
+    }
+
+    public float EvalS(float t)
+    {
+        if (Mode == 0) { return 5.0f; }
+        if (Mode == 1) { return 2.0f * t; }
+        if (Mode == 2) { return 0.25f * t * t; }
+        if (Mode == 4)
+        {
+            if (t <= 2.0f) { return 2.5f * t; }
+            if (t <= 5.0f) { return 5.0f; }
+            return 5.0f + 4.0f * (t - 5.0f);
+        }
+        if (_win.ChartST != null) { return _win.ChartST.SampleYAtX(t); }
+        return 5.0f;
+    }
+
+    public float EvalV(float t)
+    {
+        if (Mode == 0) { return 0.0f; }
+        if (Mode == 1) { return 2.0f; }
+        if (Mode == 2) { return 0.5f * t; }
+        if (Mode == 4)
+        {
+            if (t <= 2.0f) { return 2.5f; }
+            if (t <= 5.0f) { return 0.0f; }
+            return 4.0f;
+        }
+        if (_win.ChartVT != null) { return _win.ChartVT.SampleYAtX(t); }
+        return 0.0f;
+    }
+
+    public void ApplyMode(int mode)
+    {
+        Mode = mode;
+        if (mode != 3)
+        {
+            int i = 0;
+            while (i < 101)
+            {
+                float t = _ts[i];
+                _ss[i] = EvalS(t);
+                _vs[i] = EvalV(t);
+                i = i + 1;
+            }
+            if (_win.ChartST != null) { _win.ChartST.SetSamples(_ts, _ss, 101); }
+            if (_win.ChartVT != null) { _win.ChartVT.SetSamples(_ts, _vs, 101); }
+        }
+        if (_win.StateCh5 != null && _win.StateCh5.StageIndex < 2 && mode != 0) { _win.StateCh5.StageIndex = 2; }
+        SyncAtTime(TSec);
+        if (_win.ActiveRoute == 5) { _win.BookMap.SyncSidebarFromActiveState(); }
+    }
+
+    public void SyncAtTime(float tSec)
+    {
+        TSec = Math.Clampf(tSec, 0.0f, TMax);
+        float sVal = EvalS(TSec);
+        if (_win.ActiveRoute == 5) { _win.Instruments.ReadInstrument(); }
+        float vVal = EvalV(TSec);
+
+        int strobeCount = 0;
+        float st = 0.0f;
+        while (st <= TSec && strobeCount < 11)
+        {
+            _strobes[strobeCount] = EvalS(st);
+            strobeCount = strobeCount + 1;
+            st = st + 1.0f;
+        }
+
+        if (_win.TrackCanvas != null) { _win.TrackCanvas.SetState(TSec, sVal, vVal, _strobes, strobeCount, Mode == 3); }
+        if (_win.ChartST != null) { _win.ChartST.SetCursor(TSec, sVal); }
+        if (_win.ChartVT != null) { _win.ChartVT.SetCursor(TSec, vVal); }
+
+        if (_win.ActiveRoute == 5)
+        {
+            _win.TelemetryReadout = "Ch5 运动学 | t = " + LabPresetsCatalog.Fmt1(TSec) + " s | s = " + LabPresetsCatalog.Fmt1(sVal) + " m | v = " + LabPresetsCatalog.Fmt1(vVal) + " m/s";
+        }
+        RefreshSnapshot();
+        if (_win.ActiveRoute == 5) { _win.SnapshotPreview = _win.StateCh5.SnapshotJson; }
+        BindingEngine.Flush();
+    }
+
+    public void Step(float dt)
+    {
+        if (!Playing) { return; }
+        float nextT = TSec + dt;
+        if (nextT >= TMax)
+        {
+            nextT = TMax;
+            Playing = false;
+            _win.Ch5PlayLabel = "播放";
+        }
+        SyncAtTime(nextT);
+    }
+
+    public void RefreshSnapshot()
+    {
+        InquiryLabState st = _win.StateCh5;
+        if (st == null) { return; }
+        float sVal = EvalS(TSec);
+        float vVal = EvalV(TSec);
+        string modeStr = Mode == 0 ? "stationary" : (Mode == 1 ? "uniform_linear" : (Mode == 2 ? "uniform_accel" : (Mode == 3 ? "free_drag" : "stop_segment")));
+        st.SnapshotJson = "{\"schema_version\":\"2.0.0\",\"chapter_id\":\"g8a_ch05\",\"lab_id\":\"ch05_dual_graph\",\"state\":\"" + st.MisconceptionStatus + "\",\"domain_state\":{\"mode\":\"" + modeStr + "\",\"t_s\":" + LabPresetsCatalog.Fmt1(TSec) + ",\"s_m\":" + LabPresetsCatalog.Fmt1(sVal) + ",\"v_ms\":" + LabPresetsCatalog.Fmt1(vVal) + "}}";
+    }
+}

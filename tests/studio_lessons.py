@@ -39,71 +39,71 @@ exercise = """
         int sectionTest = 0;
         while (sectionTest < 22)
         {
-            OpenLesson(sectionTest);
-            int first = _lesson.Check[4] == "0" ? 0 : (_lesson.Check[4] == "1" ? 1 : 2);
-            int second = _lesson.Transfer[4] == "0" ? 0 : (_lesson.Transfer[4] == "1" ? 1 : 2);
-            AnswerLesson((first + 1) % 3);
-            if (_phase[sectionTest] != 0 || _misses[sectionTest] != 1) { passedAll = false; }
-            AnswerLesson(first);
-            AdvanceLesson();
-            if (_phase[sectionTest] != 1) { passedAll = false; }
-            Observe(1);
-            Observe(2);
-            if (RequiresEvidence())
+            Lessons.OpenLesson(sectionTest);
+            int first = Study.CurrentLesson.Check[4] == "0" ? 0 : (Study.CurrentLesson.Check[4] == "1" ? 1 : 2);
+            int second = Study.CurrentLesson.Transfer[4] == "0" ? 0 : (Study.CurrentLesson.Transfer[4] == "1" ? 1 : 2);
+            Lessons.AnswerLesson((first + 1) % 3);
+            if (Study.Phase[sectionTest] != 0 || Study.Misses[sectionTest] != 1) { passedAll = false; }
+            Lessons.AnswerLesson(first);
+            Lessons.AdvanceLesson();
+            if (Study.Phase[sectionTest] != 1) { passedAll = false; }
+            Lessons.Observe(1);
+            Lessons.Observe(2);
+            if (Study.RequiresEvidence())
             {
-                AdvanceLesson();
-                if (_phase[sectionTest] != 1) { passedAll = false; }
-                GoToLessonLab();
-                RecordBench();
-                if (HasLessonEvidence()) { passedAll = false; }
-                SetBenchPrediction(1);
+                Lessons.AdvanceLesson();
+                if (Study.Phase[sectionTest] != 1) { passedAll = false; }
+                Lessons.GoToLessonLab();
+                Capstones.RecordBench();
+                if (Study.HasLessonEvidence()) { passedAll = false; }
+                Capstones.SetBenchPrediction(1);
                 if (sectionTest == 6)
                 {
                     Bench.Seek(2, 0.3333333f);
-                    RecordBench();
-                    if (HasLessonEvidence()) { passedAll = false; }
+                    Capstones.RecordBench();
+                    if (Study.HasLessonEvidence()) { passedAll = false; }
                     Bench.Cycle();
-                    RecordBench();
+                    Capstones.RecordBench();
                 }
-                if (sectionTest == 14) { Bench.Cycle(); RecordBench(); }
+                if (sectionTest == 14) { Bench.Cycle(); Capstones.RecordBench(); }
                 if (sectionTest == 18)
                 {
                     Bench.Cycle(); Bench.Cycle();
-                    RecordBench();
-                    if (HasLessonEvidence()) { passedAll = false; }
+                    Capstones.RecordBench();
+                    if (Study.HasLessonEvidence()) { passedAll = false; }
                     Bench.Cycle();
-                    RecordBench();
+                    Capstones.RecordBench();
                 }
-                if (!HasLessonEvidence()) { passedAll = false; }
-                OpenLesson(sectionTest);
-                AdvanceLesson();
-                if (_phase[sectionTest] != 1) { passedAll = false; }
+                if (!Study.HasLessonEvidence()) { passedAll = false; }
+                Lessons.OpenLesson(sectionTest);
+                Lessons.AdvanceLesson();
+                if (Study.Phase[sectionTest] != 1) { passedAll = false; }
                 StudyReasonInput.Text = "由对照记录判断，只改变一个条件。";
-                SaveLessonReason();
+                Lessons.SaveLessonReason();
             }
-            AdvanceLesson();
-            AnswerLesson((second + 1) % 3);
-            if (_phase[sectionTest] != 2) { passedAll = false; }
-            AnswerLesson(second);
-            if (_phase[sectionTest] != 3) { passedAll = false; }
-            if (_lesson.Lab > 0)
+            Lessons.AdvanceLesson();
+            Lessons.AnswerLesson((second + 1) % 3);
+            if (Study.Phase[sectionTest] != 2) { passedAll = false; }
+            Lessons.AnswerLesson(second);
+            if (Study.Phase[sectionTest] != 3) { passedAll = false; }
+            if (Study.CurrentLesson.Lab > 0)
             {
-                GoToLessonLab();
-                if (LessonLab() >= 100)
+                Lessons.GoToLessonLab();
+                if (Study.LessonLabId() >= 100)
                 {
-                    if (_activeRoute != 7 || Bench.Id != LessonLab()) { passedAll = false; }
+                    if (ActiveRoute != 7 || Bench.Id != Study.LessonLabId()) { passedAll = false; }
                 }
-                else if (_activeRoute < 1 || _activeRoute > 5) { passedAll = false; }
-                OpenLesson(sectionTest);
-                if (_phase[sectionTest] != 3) { passedAll = false; }
+                else if (ActiveRoute < 1 || ActiveRoute > 5) { passedAll = false; }
+                Lessons.OpenLesson(sectionTest);
+                if (Study.Phase[sectionTest] != 3) { passedAll = false; }
             }
             sectionTest = sectionTest + 1;
         }
-        OpenLesson(8);
-        Observe(1);
-        _showSolution = true;
-        DisplaySolution();
-        if (!passedAll || _phase[8] != 3) { PanelLessons.Visibility = Visibility.Collapsed; }
+        Lessons.OpenLesson(8);
+        Lessons.Observe(1);
+        Lessons.ShowSolution = true;
+        Lessons.DisplaySolution();
+        if (!passedAll || Study.Phase[8] != 3) { PanelLessons.Visibility = Visibility.Collapsed; }
 """
 with TemporaryDirectory(dir=build) as root:
     app = copytree(studio, Path(root) / "studio")
@@ -113,7 +113,7 @@ with TemporaryDirectory(dir=build) as root:
     assert source.count(startup) == 1
     cases = {"map": startup, "complete": exercise}
     for i in range(22):
-        cases[f"{i+1:02}"] = f"OpenLesson({i}); Observe(1); Observe(2); Observe({i % 3});"
+        cases[f"{i+1:02}"] = f"Lessons.OpenLesson({i}); Lessons.Observe(1); Lessons.Observe(2); Lessons.Observe({i % 3});"
     sheet = Image.new("RGB", (1200, 8*237), "#102030")
     for idx, (name, commands) in enumerate(cases.items()):
         code.write_text(source.replace(startup, commands), encoding="utf-8")

@@ -7,40 +7,40 @@ from tempfile import TemporaryDirectory
 
 studio = Path("build/samples/enjoyclass_studio/Release").resolve()
 startup = "        SwitchRoute(0);"
-marker = "        _studyDirty = false;\n        StudySummary();"
+marker = "            StudySummary();"
 first = """
-        OpenLesson(6); Observe(1); Observe(2); AnswerLesson(2);
-        AdvanceLesson();
-        if (_phase[6] == 1)
+        Lessons.OpenLesson(6); Lessons.Observe(1); Lessons.Observe(2); Lessons.AnswerLesson(2);
+        Lessons.AdvanceLesson();
+        if (Study.Phase[6] == 1)
         {
-            GoToLessonLab(); RecordBench();
-            if (_recordA[6] == "")
+            Lessons.GoToLessonLab(); Capstones.RecordBench();
+            if (Study.RecordA[6] == "")
             {
-                SetBenchPrediction(2); Bench.Seek(2, 0.3333333f); RecordBench();
-                Bench.Cycle(); RecordBench();
+                Capstones.SetBenchPrediction(2); Bench.Seek(2, 0.3333333f); Capstones.RecordBench();
+                Bench.Cycle(); Capstones.RecordBench();
             }
         }
-        OpenLesson(6); StudyReasonInput.Text = "光屏在像的位置也接不到像。"; SaveLessonReason(); AdvanceLesson(); AnswerLesson(2);
-        OpenLesson(14); GoToLessonLab(); SetBenchPrediction(1); Bench.Cycle(); RecordBench();
-        OpenLesson(18); GoToLessonLab(); SetBenchPrediction(1);
-        Bench.Cycle(); Bench.Cycle(); RecordBench(); Bench.Cycle(); RecordBench();
-        OpenLesson(19); GoToLessonLab(); ExtraSpeedInput.Text = "2"; CheckSpeedReading(); RecordBench();
-        if (_recordA[19] == "")
+        Lessons.OpenLesson(6); StudyReasonInput.Text = "光屏在像的位置也接不到像。"; Lessons.SaveLessonReason(); Lessons.AdvanceLesson(); Lessons.AnswerLesson(2);
+        Lessons.OpenLesson(14); Lessons.GoToLessonLab(); Capstones.SetBenchPrediction(1); Bench.Cycle(); Capstones.RecordBench();
+        Lessons.OpenLesson(18); Lessons.GoToLessonLab(); Capstones.SetBenchPrediction(1);
+        Bench.Cycle(); Bench.Cycle(); Capstones.RecordBench(); Bench.Cycle(); Capstones.RecordBench();
+        Lessons.OpenLesson(19); Lessons.GoToLessonLab(); ExtraSpeedInput.Text = "2"; Capstones.CheckSpeedReading(); Capstones.RecordBench();
+        if (Study.RecordA[19] == "")
         {
-            ExtraSpeedInput.Text = "3.33"; CheckSpeedReading(); RecordBench();
+            ExtraSpeedInput.Text = "3.33"; Capstones.CheckSpeedReading(); Capstones.RecordBench();
         }
         int cap = 0;
-        while (cap < 9) { OpenCapstone(cap); cap = cap + 1; }
+        while (cap < 9) { Capstones.OpenCapstone(cap); cap = cap + 1; }
         CapstoneInput.Text = "预测：冷杯先出水滴\\n对照：擦干杯壁";
-        RecordCapstone();
-        OpenLesson(14);
+        Capstones.RecordCapstone();
+        Lessons.OpenLesson(14);
 """
 second = """
-        if (_section == 14 && _phase[6] == 3 && _recordB[6].Contains("光屏") &&
-            _recordA[14].Contains("实验") && _recordB[18].Contains("十次") &&
-            _recordA[19] != "" && _capstoneEvidence[8].Contains("\\n"))
+        if (Study.Section == 14 && Study.Phase[6] == 3 && Study.RecordB[6].Contains("光屏") &&
+            Study.RecordA[14].Contains("实验") && Study.RecordB[18].Contains("十次") &&
+            Study.RecordA[19] != "" && Study.CapstoneEvidence[8].Contains("\\n"))
         {
-            OpenLesson(18);
+            Lessons.OpenLesson(18);
         }
 """
 with TemporaryDirectory(dir=studio.parents[2], prefix="g8a-integrated-") as folder:
