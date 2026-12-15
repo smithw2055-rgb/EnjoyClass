@@ -1,0 +1,106 @@
+#pragma once
+#include "aero/app/AeroAppHost.hpp"
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <string>
+#include <windows.h>
+
+namespace enjoyclass {
+class StudyPersistence final {
+    static constexpr DWORD MaxBytes = 256u * 1024u;
+    aero::AeroAppHost& host_;
+    std::filesystem::path path_;
+    std::string loaded_;
+
+    static std::wstring Env(const wchar_t* name) {
+        const DWORD n = GetEnvironmentVariableW(name, nullptr, 0);
+        if (n == 0 || n > 32768) return {};
+        std::wstring value(n, L'\0');
+        const DWORD actual = GetEnvironmentVariableW(name, value.data(), n);
+        if (!actual || actual >= n) return {};
+        value.resize(actual);
+        return value;
+    }
+    static std::filesystem::path Resolve(bool headless) {
+        const auto overridePath = Env(L"ENJOYCLASS_STUDY_FILE");
+        if (!overridePath.empty()) {
+            const std::filesystem::path path(overridePath);
+            return path.is_absolute() ? path : std::filesystem::path{};
+        }
+        if (headless) return {};
+        const std::filesystem::path base(Env(L"LOCALAPPDATA"));
+        if (!base.is_absolute()) return {};
+        return base / L"EnjoyClass" / L"g8a-study-v1.txt";
+    }
+    std::string Read() const {
+        std::ifstream in(path_, std::ios::binary | std::ios::ate);
+        if (!in) return {};
+        const auto size = static_cast<std::streamoff>(in.tellg());
+        if (size <= 0 || size > MaxBytes) return {};
+        std::string data(static_cast<std::size_t>(size), '\0');
+        in.seekg(0);
+        if (!in.read(data.data(), static_cast<std::streamsize>(size))) return {};
+        return data;
+    }
+    bool Write(const std::string& data) const {
+        std::error_code ec;
+        std::filesystem::create_directories(path_.parent_path(), ec);
+        if (ec) return false;
+        auto temp = path_;
+        temp += L"." + std::to_wstring(GetCurrentProcessId()) + L".tmp";
+        HANDLE file = CreateFileW(temp.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS,
+                                  FILE_ATTRIBUTE_NORMAL, nullptr);
+        if (file == INVALID_HANDLE_VALUE) return false;
+        const DWORD size = static_cast<DWORD>(data.size());
+        DWORD written = 0;
+        const bool flushed = WriteFile(file, data.data(), size, &written, nullptr) &&
+                             written == size && FlushFileBuffers(file);
+        const bool closed = CloseHandle(file) != 0;
+        if (flushed && closed && MoveFileExW(temp.c_str(), path_.c_str(),
+                               MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) return true;
+        DeleteFileW(temp.c_str());
+        return false;
+    }
+    std::string Export() const {
+        aero::UnifiedValue result{};
+        if (!host_.InvokeScriptMethod(host_.RootScriptObject(), "ExportStudyState", {}, &result)) return {};
+        if (const auto* str = std::get_if<aero::rs_rt::StringValue>(&result)) return str->str();
+        if (const auto* ref = std::get_if<aero::rs_rt::ObjectRef>(&result);
+            ref && ref->valid() && ref->kind == aero::rs_rt::ObjectKind::String) {
+            if (const auto str = host_.Domains().stringViewAcrossDomains(*ref)) return std::string(*str);
+        }
+        return {};
+    }
+public:
+    StudyPersistence(aero::AeroAppHost& host, bool headless) : host_(host), path_(Resolve(headless)) {
+        if (path_.empty()) return;
+        std::error_code ec;
+        const bool existing = std::filesystem::exists(path_, ec);
+        loaded_ = Read();
+        if (ec || (existing && loaded_.empty())) {
+            std::cerr << "[EnjoyClass] Study progress file is unreadable; original file retained.\n";
+            path_.clear();
+            return;
+        }
+        if (!loaded_.empty() && !host_.InvokeScriptMethod(host_.RootScriptObject(), "ImportStudyState",
+                {aero::UnifiedValue{aero::rs_rt::StringValue{std::string_view(loaded_)}}})) {
+            std::cerr << "[EnjoyClass] Could not restore study progress; original file retained.\n";
+            path_.clear();
+        }
+    }
+    ~StudyPersistence() noexcept {
+        try {
+            if (path_.empty()) return;
+            const auto data = Export();
+            if (data.empty() || data == loaded_) return;
+            if (data.size() > MaxBytes || !Write(data))
+                std::cerr << "[EnjoyClass] Could not save study progress.\n";
+        } catch (...) {
+            std::cerr << "[EnjoyClass] Could not save study progress.\n";
+        }
+    }
+    StudyPersistence(const StudyPersistence&) = delete;
+    StudyPersistence& operator=(const StudyPersistence&) = delete;
+};
+} // namespace enjoyclass

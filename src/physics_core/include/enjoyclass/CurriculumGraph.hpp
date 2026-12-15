@@ -40,7 +40,7 @@ private:
             "phy_sound_pitch_loudness",
             "MOE2022:2.3.1",
             "math_wave_axes",
-            "先分清波形图横轴(时间/周期密度)与纵轴(振幅高度)，再对比音调与响度。",
+            "横轴表示时间，纵轴表示瞬时信号。比较等时窗内的周期数和偏离平衡位置的最大值。",
         },
         {
             MisconceptionTag::M_SOUND_SPEED_LOUDNESS,
