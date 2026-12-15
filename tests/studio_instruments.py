@@ -9,13 +9,13 @@ from PIL import Image
 build = Path("build").resolve()
 studio = build / "samples/enjoyclass_studio/Release"
 cases = [
-    ("sound", "SwitchRoute(1); AdjustInstrument(879.0f); LabRuler.Nudge(1.0f);", 730 / 850),
-    ("light", "SwitchRoute(2); SetCh2SubMode(1); AdjustInstrument(40.0f);", 40 / 89),
-    ("lens", "SwitchRoute(3); AdjustInstrument(25.0f); SyncCh3(true);", 21 / 34),
-    ("thermal", "SwitchRoute(4); AdjustInstrument(60.0f);", 0.5),
-    ("motion", "SwitchRoute(5); ApplyCh5Mode(1); AdjustInstrument(7.5f);", 0.75),
-    ("min", "SwitchRoute(5); AdjustInstrument(0.0f); LabRuler.Nudge(-1.0f);", 0),
-    ("max", "SwitchRoute(5); AdjustInstrument(10.0f); LabRuler.Nudge(1.0f);", 1),
+    ("sound", "SwitchRoute(1); Instruments.AdjustInstrument(879.0f); LabRuler.Nudge(1.0f);", 730 / 850),
+    ("light", "SwitchRoute(2); Ch2.SetSubMode(1); Instruments.AdjustInstrument(40.0f);", 40 / 89),
+    ("lens", "SwitchRoute(3); Instruments.AdjustInstrument(25.0f); Ch3.Sync(true);", 21 / 34),
+    ("thermal", "SwitchRoute(4); Instruments.AdjustInstrument(60.0f);", 0.5),
+    ("motion", "SwitchRoute(5); Ch5.ApplyMode(1); Instruments.AdjustInstrument(7.5f);", 0.75),
+    ("min", "SwitchRoute(5); Instruments.AdjustInstrument(0.0f); LabRuler.Nudge(-1.0f);", 0),
+    ("max", "SwitchRoute(5); Instruments.AdjustInstrument(10.0f); LabRuler.Nudge(1.0f);", 1),
 ]
 
 with TemporaryDirectory(dir=build) as work:

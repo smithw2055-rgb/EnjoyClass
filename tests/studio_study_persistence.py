@@ -13,6 +13,8 @@ with TemporaryDirectory(prefix="enjoyclass-study-") as folder:
     root = Path(folder)
     app = copytree(studio.parent, root / "studio")
     data = app / "Data"
+    for old_rs in list(data.rglob("*.rs")):
+        old_rs.unlink()
     (data / "MainWindow.xaml").write_text(
         '<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" '
         'xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" '

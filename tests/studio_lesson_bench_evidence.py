@@ -10,28 +10,28 @@ from PIL import Image, ImageChops, ImageDraw
 build = Path("build").resolve()
 out = build / "lesson-bench-evidence"
 out.mkdir(exist_ok=True)
-base = "OpenLesson(0); GoToLessonLab();"
-refl = "OpenLesson(7); GoToLessonLab(); AdjustInstrument(40.0f);"
-pinhole = "OpenLesson(5); GoToLessonLab();"
-opt = "OpenLesson(10); GoToLessonLab();"
-cups = "OpenLesson(14); OpenReferenceLab();"
-motion = "OpenLesson(20); GoToLessonLab();"
+base = "Lessons.OpenLesson(0); Lessons.GoToLessonLab();"
+refl = "Lessons.OpenLesson(7); Lessons.GoToLessonLab(); Instruments.AdjustInstrument(40.0f);"
+pinhole = "Lessons.OpenLesson(5); Lessons.GoToLessonLab();"
+opt = "Lessons.OpenLesson(10); Lessons.GoToLessonLab();"
+cups = "Lessons.OpenLesson(14); OpenReferenceLab();"
+motion = "Lessons.OpenLesson(20); Lessons.GoToLessonLab();"
 cases = {
     "01-fork": base,
     "02-held": base + " Bench.Cycle();",
     "03-bell-air": base + " Bench.Cycle(); Bench.Cycle();",
     "04-bell-low-air": base + " Bench.Cycle(); Bench.Cycle(); Bench.Seek(2, 0.0f);",
     "05-flat-paper": refl,
-    "06-fold-paper": refl + ' string before = Ch2SummaryTitle; ToggleCh2Evidence(); if (before != Ch2SummaryTitle || !LightCanvas.PaperFolded) { LightCanvas.Visibility = Visibility.Collapsed; }',
+    "06-fold-paper": refl + ' string before = Ch2SummaryTitle; Ch2.ToggleEvidence(); if (before != Ch2SummaryTitle || !LightCanvas.PaperFolded) { LightCanvas.Visibility = Visibility.Collapsed; }',
     "07-small-round": pinhole,
-    "08-small-triangle": pinhole + " ToggleCh2Evidence();",
+    "08-small-triangle": pinhole + " Ch2.ToggleEvidence();",
     "09-image": opt,
-    "10-image-half": opt + " _ch3BlockUpper = true; SyncCh3(false);",
-    "11-at-focus": opt + " _ch3UCm = _ch3FCm; SyncCh3(false);",
-    "12-water-normal": cups + " _ch4PressureKpa = 101.3f; SyncCh4();",
-    "13-water-low-pressure": cups + " _ch4PressureKpa = 58.0f; SyncCh4();",
-    "14-cart-moving": motion + " SyncCh5AtTime(1.5f);",
-    "15-cart-held": motion + " SyncCh5AtTime(3.5f);",
+    "10-image-half": opt + " Ch3.BlockUpper = true; Ch3.Sync(false);",
+    "11-at-focus": opt + " Ch3.UCm = Ch3.FCm; Ch3.Sync(false);",
+    "12-water-normal": cups + " Ch4.PressureKpa = 101.3f; Ch4.Sync();",
+    "13-water-low-pressure": cups + " Ch4.PressureKpa = 58.0f; Ch4.Sync();",
+    "14-cart-moving": motion + " Ch5.SyncAtTime(1.5f);",
+    "15-cart-held": motion + " Ch5.SyncAtTime(3.5f);",
 }
 
 frames = {}

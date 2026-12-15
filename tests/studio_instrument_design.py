@@ -9,15 +9,15 @@ from PIL import Image, ImageChops, ImageDraw
 
 FREE = [102, 103, 104, 108, 109, 111, 112, 113, 116, 117, 118, 119, 121]
 CHAPTERS = {
-    "01-sound":"SwitchRoute(1); AdjustInstrument(440.0f);",
-    "02-reflection":"SwitchRoute(2); SetCh2SubMode(1); AdjustInstrument(50.0f);",
-    "03-lens":"SwitchRoute(3); AdjustInstrument(25.0f); SyncCh3(true);",
-    "04-water-bath":"SwitchRoute(4); ShowHypoPlateau(); _ch4TimeSec = 60.0f; SyncCh4();",
-    "05-track":"SwitchRoute(5); ApplyCh5Mode(1); AdjustInstrument(5.0f);",
-    "06-mirror":"SwitchRoute(2); SetCh2SubMode(0);",
-    "07-pinhole":"SwitchRoute(2); SetCh2SubMode(2); AdjustInstrument(4.0f);",
-    "08-cups":"SwitchRoute(4); SetCh4SubMode(1);",
-    "09-condensation":"SwitchRoute(4); SetCh4SubMode(2);",
+    "01-sound":"SwitchRoute(1); Instruments.AdjustInstrument(440.0f);",
+    "02-reflection":"SwitchRoute(2); Ch2.SetSubMode(1); Instruments.AdjustInstrument(50.0f);",
+    "03-lens":"SwitchRoute(3); Instruments.AdjustInstrument(25.0f); Ch3.Sync(true);",
+    "04-water-bath":"SwitchRoute(4); Ch4.ShowHypoPlateau(); Ch4.TimeSec = 60.0f; Ch4.Sync();",
+    "05-track":"SwitchRoute(5); Ch5.ApplyMode(1); Instruments.AdjustInstrument(5.0f);",
+    "06-mirror":"SwitchRoute(2); Ch2.SetSubMode(0);",
+    "07-pinhole":"SwitchRoute(2); Ch2.SetSubMode(2); Instruments.AdjustInstrument(4.0f);",
+    "08-cups":"SwitchRoute(4); Ch4.SetSubMode(1);",
+    "09-condensation":"SwitchRoute(4); Ch4.SetSubMode(2);",
 }
 
 def sheet(pairs, out, size, columns):
@@ -36,8 +36,8 @@ def main():
     parser.add_argument("--baseline",type=Path)
     args=parser.parse_args()
     build=Path("build").resolve()
-    suite = {**CHAPTERS, **{str(i):f"OpenLesson({i-100}); GoToLessonLab(); RecordBench();" for i in FREE}}
-    suite["109-concave"]="OpenLesson(9); GoToLessonLab(); Bench.Cycle(); RecordBench();"
+    suite = {**CHAPTERS, **{str(i):f"Lessons.OpenLesson({i-100}); Lessons.GoToLessonLab(); Capstones.SetBenchPrediction(1); Capstones.RecordBench();" for i in FREE}}
+    suite["109-concave"]="Lessons.OpenLesson(9); Lessons.GoToLessonLab(); Bench.Cycle(); Capstones.RecordBench();"
     out=args.out.resolve()
     out.mkdir(parents=True,exist_ok=True)
     main,free,changes=[],[],{}
