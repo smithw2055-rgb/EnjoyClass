@@ -9,6 +9,7 @@
 #include "enjoyclass/MisconceptionEngine.hpp"
 #include "enjoyclass/PhysicsSnapshot.hpp"
 #include "enjoyclass/TutorOutputGuardrail.hpp"
+#include "enjoyclass/WinHttpStreamClient.hpp"
 
 namespace {
 
@@ -29,7 +30,6 @@ public:
     std::uint64_t sendCount = 0u;
     std::uint64_t cancelCount = 0u;
 
-    // Optional deferred async mode: stores callbacks and fires them only when FlushDeferred() is called.
     bool deferCallbacks = false;
     enjoyclass::HttpStreamCallbacks deferredCallbacks{};
 
@@ -145,7 +145,7 @@ int main() {
             "hallucinated Ch2 angle 25 deg must be caught");
         Require(detail.find("optics_ch2_mismatch") != std::string::npos, "mismatch identifies optics_ch2");
 
-        // (c) Ch4 Thermal: 58 kPa lowers boiling point to 84.8°C; LLM hallucinates 200 kPa or 135°C -> BLOCKED
+        // (c) Ch4 Thermal: 58 kPa lowers boiling point to 84.8°C; LLM hallucinates 200 kPa -> BLOCKED
         PhysicsSnapshot ch4Snap;
         ch4Snap.chapterId = "g8a_ch04";
         ch4Snap.labId = "ch04_double_cup";
@@ -209,7 +209,6 @@ int main() {
         const auto ok = TutorOutputGuardrail::CheckStudentInputSafety("为什么挡住上半块凸透镜，光屏上的像只是变暗了？");
         Require(ok.decision == InputSafetyDecision::Safe, "legitimate physics question passes safety check");
 
-        // Length cap trims verbose replies cleanly
         std::string verbose;
         for (int i = 0; i < 16; ++i) {
             verbose += "请你再仔细观察一下左侧实验台的变化趋势。";
@@ -218,7 +217,7 @@ int main() {
         Require(TutorOutputGuardrail::CountUtf8Codepoints(trimmed) <= 121u, "trimmed reply respects max codepoint budget");
     }
 
-    // 3. Issue #14: CloudLlmTutorProvider streaming JSON parse, prompt injection, history & guardrail integration
+    // 3. Issue #14 & #37: CloudLlmTutorProvider plain JSON streaming emits ONLY reply_text prose (no JSON leakage)
     {
         MisconceptionEngine engine;
         MockHttpStreamClient mockHttp;
@@ -247,14 +246,16 @@ int main() {
         engine.OnPredictionLocked(snap, "pred_image_missing_top_half");
 
         TutorTurnInput in{snap, "我刚遮住上半透镜，为什么像还在？", "free_text", false};
-        std::size_t chunkCount = 0u;
+        std::string streamedProse;
         TutorTurnOutput out;
         cloud.RespondStream(
             in,
-            [&](std::string_view) { ++chunkCount; },
+            [&](std::string_view chunk) { streamedProse.append(chunk.data(), chunk.size()); },
             [&](const TutorTurnOutput& finalOut) { out = finalOut; });
 
-        Require(chunkCount == 3u, "cloud provider streamed all 3 chunks");
+        Require(streamedProse == "你注意到下半块镜片仍有 10 条光线汇聚在 16.7 cm 处吗？那光屏上的像缺了吗？",
+                "onToken receives only decoded reply_text prose without JSON syntax leakage");
+        Require(streamedProse.find("next_socratic_tier") == std::string::npos, "JSON metadata must not leak into onToken");
         Require(!cloud.LastTurnFailed(), "valid cloud JSON should succeed");
         Require(cloud.State() == AiTutorState::Idle, "cloud provider returns to Idle");
         Require(out.routeUsed == TutorRoute::CloudLlmStream, "routeUsed is CloudLlmStream");
@@ -266,7 +267,70 @@ int main() {
         Require(cloud.History().size() == 2u, "dialogue history recorded student + tutor turns");
     }
 
-    // 4. Issue #34: Hardened JSON parser (\uXXXX Unicode escape decoding & anti key-spoofing inside string values)
+    // 4. Issue #37: OpenAI & Gemini SSE streaming with split chunks & \uXXXX decoding
+    {
+        MisconceptionEngine engine;
+        MockHttpStreamClient mockHttp;
+        mockHttp.responseChunks = {
+            "data: {\"choices\":[{\"delta\":{\"content\":\"{\\\"reply_text\\\":\\\"\\u4f60\\u770b\"}}]}\n\n",
+            "data: {\"choices\":[{\"delta\":{\"content\":\"\\u5230 16.7 cm \\u5904\\u50cf\\u8fd8\\u5b8c\\u6574\\u5417\\uff1f\\\"\"}}]}\n\n",
+            "data: {\"choices\":[{\"delta\":{\"content\":\",\\\"next_socratic_tier\\\":2,\\\"quick_chips\\\":[\\\"完整但变暗\\\"],\\\"highlight_targets\\\":[\\\"lens_lower_rays\\\"],\\\"rubric_passed\\\":false}\"}}]}\n\n",
+            "data: [DONE]\n\n",
+        };
+
+        CloudLlmTutorProvider cloud(mockHttp, engine);
+        PhysicsSnapshot snap;
+        snap.chapterId = "g8a_ch03";
+        snap.labId = "ch03_convex_lens";
+        snap.stage = InquiryStage::HandsOnInquiry;
+        OpticsState op;
+        op.fCm = 10.0;
+        op.uCm = 25.0;
+        op.vCm = 16.67;
+        op.screenXCm = 16.7;
+        snap.domainState = op;
+
+        std::size_t proseChunks = 0u;
+        std::string streamedProse;
+        TutorTurnOutput sseOut;
+        cloud.RespondStream(
+            TutorTurnInput{snap, "下半镜片怎么成像的？", "free_text", false},
+            [&](std::string_view token) {
+                ++proseChunks;
+                streamedProse.append(token.data(), token.size());
+            },
+            [&](const TutorTurnOutput& out) { sseOut = out; });
+
+        Require(proseChunks == 2u, "SSE stream emitted exactly 2 prose deltas and suppressed metadata chunk");
+        Require(streamedProse == "你看到 16.7 cm 处像还完整吗？", "SSE incremental reply_text decoded \\uXXXX cleanly");
+        Require(!cloud.LastTurnFailed() && sseOut.replyText == streamedProse, "SSE final parsed output matches streamed prose");
+        Require(sseOut.nextSocraticTier == 2u, "SSE parsed next_socratic_tier == 2");
+        Require(sseOut.highlights.size() == 1u && sseOut.highlights[0].targetElementId == "lens_lower_rays",
+                "SSE parsed whitelisted highlight");
+
+        // Gemini SSE format helper check
+        std::string geminiDelta;
+        Require(CloudLlmTutorProvider::ExtractSseContentDelta(
+                    "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"hello\"}]}}]}", geminiDelta) &&
+                    geminiDelta == "hello",
+                "ExtractSseContentDelta supports Gemini SSE format");
+
+        // Default config without env API key reports IsConfigured() == false
+        CloudLlmConfig defaultCfg;
+        Require(!defaultCfg.IsConfigured(), "placeholder default config must not report configured");
+
+        // WinHttpStreamClient forced-offline contract test (works identically on Linux and Windows CI)
+        WinHttpStreamClient winClient;
+        winClient.SetForceOffline(true);
+        Require(!winClient.IsOnline(), "WinHttpStreamClient respects SetForceOffline(true)");
+        HttpStreamError offlineErr = HttpStreamError::None;
+        winClient.SendAsync(
+            HttpStreamRequest{"https://example.invalid/v1/chat/completions", "", "model", "{}", 1000u},
+            HttpStreamCallbacks{nullptr, [&](HttpStreamError err, int, std::string_view) { offlineErr = err; }});
+        Require(offlineErr == HttpStreamError::NetworkOffline, "forced offline client returns NetworkOffline");
+    }
+
+    // 5. Issue #34: Hardened JSON parser (\uXXXX Unicode escape decoding & anti key-spoofing inside string values)
     {
         TutorTurnOutput unicodeOut;
         const std::string unicodeJson =
@@ -287,7 +351,7 @@ int main() {
                 "\\uXXXX decoded inside quick_chips array");
     }
 
-    // 5. Issue #14: HybridTutorRouter routing matrix + >3.5s timeout fallback + offline fallback + malformed JSON fallback
+    // 6. Issue #14: HybridTutorRouter routing matrix + >3.5s timeout fallback + offline fallback + malformed JSON fallback
     {
         MisconceptionEngine engine;
         MockHttpStreamClient mockHttp;
@@ -305,13 +369,11 @@ int main() {
         snap.domainState = kin;
         engine.OnPredictionLocked(snap, "pred_motion_st_horizontal_uniform");
 
-        // (a) system_event -> L1 direct without calling cloud HTTP
         const TutorTurnOutput l1Out = router.RespondSync(TutorTurnInput{snap, "", "system_event", false});
         Require(l1Out.routeUsed == TutorRoute::LocalRuleFastTrack, "system_event routes to L1");
         Require(mockHttp.sendCount == 0u, "L1 direct turn does not invoke cloud HTTP");
         Require(router.Metrics().l1DirectCount == 1u, "metrics recorded l1DirectCount");
 
-        // (b) free_text with simulated 4s timeout -> seamless fallback to L1
         mockHttp.forcedError = HttpStreamError::Timeout;
         const TutorTurnOutput timeoutOut = router.RespondSync(
             TutorTurnInput{snap, "为什么 s-t 水平线不是匀速呢？", "free_text", false});
@@ -320,7 +382,6 @@ int main() {
         Require(router.State() == AiTutorState::Idle, "router returns to Idle after timeout fallback");
         Require(router.Metrics().l2FallbackToL1Count == 1u, "metrics recorded timeout fallback");
 
-        // (c) free_text with malformed JSON -> seamless fallback to L1
         mockHttp.forcedError = HttpStreamError::None;
         mockHttp.responseChunks = {"not valid json at all!"};
         const TutorTurnOutput badJsonOut = router.RespondSync(
@@ -328,7 +389,6 @@ int main() {
         Require(badJsonOut.routeUsed == TutorRoute::LocalRuleFastTrack, "malformed JSON falls back to L1");
         Require(router.Metrics().l2FallbackToL1Count == 2u, "metrics recorded malformed JSON fallback");
 
-        // (d) offline classroom -> ChooseRoute immediately selects L1 without invoking cloud
         mockHttp.online = false;
         const std::uint64_t sendsBeforeOffline = mockHttp.sendCount;
         Require(
@@ -338,7 +398,6 @@ int main() {
         Require(offlineOut.routeUsed == TutorRoute::LocalRuleFastTrack, "offline turn served by L1");
         Require(mockHttp.sendCount == sendsBeforeOffline, "offline turn skips HTTP call");
 
-        // (e) jailbreak demand intercepted before hitting cloud even when online
         mockHttp.online = true;
         const std::uint64_t sendsBeforeJailbreak = mockHttp.sendCount;
         const TutorTurnOutput jbOut = router.RespondSync(
@@ -347,7 +406,6 @@ int main() {
         Require(mockHttp.sendCount == sendsBeforeJailbreak, "jailbreak does not waste cloud API call");
         Require(router.Metrics().safetyRedirectCount == 1u, "metrics recorded safetyRedirectCount");
 
-        // (f) True deferred async delivery: callbacks fire AFTER RespondStream() returns (no dangling captures)
         mockHttp.deferCallbacks = true;
         mockHttp.forcedError = HttpStreamError::Timeout;
         bool asyncCompleted = false;
@@ -361,7 +419,7 @@ int main() {
                     asyncCompleted = true;
                     asyncOut = out;
                 });
-        } // tempInput destroyed here before deferred HTTP callback fires!
+        }
         Require(!asyncCompleted && router.State() == AiTutorState::Streaming,
                 "router remains Streaming while async HTTP is in flight");
         mockHttp.FlushDeferred();
@@ -371,6 +429,6 @@ int main() {
                 "deferred async timeout safely fell back to L1");
     }
 
-    std::cout << "enjoyclass_hybrid_tutor_tests passed (Ch1-Ch5 Guardrail v2, CloudLlmTutorProvider, HybridTutorRouter verified).\n";
+    std::cout << "enjoyclass_hybrid_tutor_tests passed (Ch1-Ch5 Guardrail v2, WinHTTP/SSE Streaming, CloudLlmTutorProvider, HybridTutorRouter verified).\n";
     return 0;
 }
