@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cstdio>
+#include <cstdlib>
 
 #include "enjoyclass/CurriculumGraph.hpp"
 
@@ -78,6 +79,52 @@ void AppendJsonEscaped(std::string& out, std::string_view value) {
         }
     }
     out.push_back('"');
+}
+
+std::vector<std::string_view> SplitTabs(std::string_view line) {
+    std::vector<std::string_view> cols;
+    std::size_t start = 0u;
+    for (std::size_t i = 0u; i <= line.size(); ++i) {
+        if (i == line.size() || line[i] == '\t') {
+            cols.push_back(line.substr(start, i - start));
+            start = i + 1u;
+        }
+    }
+    return cols;
+}
+
+std::string UnescapeLegacyField(std::string_view raw) {
+    std::string out;
+    out.reserve(raw.size());
+    for (std::size_t i = 0u; i < raw.size(); ++i) {
+        if (raw[i] == '%' && i + 1u < raw.size()) {
+            const char next = raw[i + 1u];
+            if (next == 'n') {
+                out.push_back('\n');
+                ++i;
+                continue;
+            }
+            if (next == 't') {
+                out.push_back('\t');
+                ++i;
+                continue;
+            }
+            if (next == '%') {
+                out.push_back('%');
+                ++i;
+                continue;
+            }
+        }
+        out.push_back(raw[i]);
+    }
+    return out;
+}
+
+int ParseIntSafe(std::string_view s) noexcept {
+    if (s.empty()) {
+        return 0;
+    }
+    return std::atoi(std::string(s).c_str());
 }
 
 } // namespace
@@ -216,6 +263,75 @@ std::string SerializeMisconceptionBookJson(const MisconceptionBookSummary& book)
     return out;
 }
 
+std::size_t ImportLegacyStudyText(
+    IStudentProfileStore& store,
+    std::string_view studentId,
+    std::string_view legacyText,
+    std::uint64_t timestampMs) {
+    if (studentId.empty() || legacyText.empty()) {
+        return 0u;
+    }
+    std::vector<std::string_view> lines;
+    std::size_t start = 0u;
+    for (std::size_t i = 0u; i <= legacyText.size(); ++i) {
+        if (i == legacyText.size() || legacyText[i] == '\n') {
+            std::string_view line = legacyText.substr(start, i - start);
+            if (!line.empty() && line.back() == '\r') {
+                line.remove_suffix(1u);
+            }
+            lines.push_back(line);
+            start = i + 1u;
+        }
+    }
+    // Legacy format: row 0 = header, rows 1..22 = 22 sync lessons, rows 23..31 = 9 capstones.
+    if (lines.size() < 23u) {
+        return 0u;
+    }
+
+    std::size_t imported = 0u;
+    const std::size_t lessonRows = std::min<std::size_t>(22u, lines.size() - 1u);
+    for (std::size_t i = 0u; i < lessonRows; ++i) {
+        const auto cols = SplitTabs(lines[1u + i]);
+        if (cols.empty()) {
+            continue;
+        }
+        SyncLessonRecord rec;
+        rec.studentId = std::string(studentId);
+        rec.sectionIndex = static_cast<int>(i);
+        rec.phase = ParseIntSafe(cols[0]);
+        if (cols.size() > 1u) { rec.observedMask = ParseIntSafe(cols[1]); }
+        if (cols.size() > 2u) { rec.misses = ParseIntSafe(cols[2]); }
+        if (cols.size() > 3u) { rec.prediction = ParseIntSafe(cols[3]); }
+        if (cols.size() > 4u) { rec.recordA = UnescapeLegacyField(cols[4]); }
+        if (cols.size() > 5u) { rec.recordB = UnescapeLegacyField(cols[5]); }
+        if (cols.size() > 6u) { rec.reason = UnescapeLegacyField(cols[6]); }
+        rec.updatedAtMs = timestampMs;
+
+        const bool hasAnyData = (rec.phase != 0 || rec.observedMask != 0 || rec.misses != 0 ||
+                                 rec.prediction != 0 || !rec.recordA.empty() ||
+                                 !rec.recordB.empty() || !rec.reason.empty());
+        if (hasAnyData && store.SaveSyncLesson(rec)) {
+            ++imported;
+        }
+    }
+
+    for (std::size_t c = 0u; c < 9u && (23u + c) < lines.size(); ++c) {
+        const std::string evidence = UnescapeLegacyField(lines[23u + c]);
+        if (!evidence.empty()) {
+            CapstoneRecord cap;
+            cap.studentId = std::string(studentId);
+            cap.capstoneIndex = static_cast<int>(c);
+            cap.evidenceText = evidence;
+            cap.updatedAtMs = timestampMs;
+            if (store.SaveCapstone(cap)) {
+                ++imported;
+            }
+        }
+    }
+
+    return imported;
+}
+
 bool InMemoryStudentProfileStore::SaveProgress(const StudentProgressRecord& record) {
     if (record.studentId.empty() || record.labId.empty()) {
         return false;
@@ -310,6 +426,62 @@ std::vector<TransferAttemptRecord> InMemoryStudentProfileStore::LoadTransferAtte
     return out;
 }
 
+bool InMemoryStudentProfileStore::SaveSyncLesson(const SyncLessonRecord& record) {
+    if (record.studentId.empty() || record.sectionIndex < 0) {
+        return false;
+    }
+    for (auto& existing : syncLessons_) {
+        if (existing.studentId == record.studentId && existing.sectionIndex == record.sectionIndex) {
+            existing = record;
+            return true;
+        }
+    }
+    syncLessons_.push_back(record);
+    return true;
+}
+
+std::vector<SyncLessonRecord> InMemoryStudentProfileStore::LoadAllSyncLessons(
+    std::string_view studentId) const {
+    std::vector<SyncLessonRecord> out;
+    for (const auto& rec : syncLessons_) {
+        if (rec.studentId == studentId) {
+            out.push_back(rec);
+        }
+    }
+    std::sort(out.begin(), out.end(), [](const SyncLessonRecord& a, const SyncLessonRecord& b) {
+        return a.sectionIndex < b.sectionIndex;
+    });
+    return out;
+}
+
+bool InMemoryStudentProfileStore::SaveCapstone(const CapstoneRecord& record) {
+    if (record.studentId.empty() || record.capstoneIndex < 0) {
+        return false;
+    }
+    for (auto& existing : capstones_) {
+        if (existing.studentId == record.studentId && existing.capstoneIndex == record.capstoneIndex) {
+            existing = record;
+            return true;
+        }
+    }
+    capstones_.push_back(record);
+    return true;
+}
+
+std::vector<CapstoneRecord> InMemoryStudentProfileStore::LoadAllCapstones(
+    std::string_view studentId) const {
+    std::vector<CapstoneRecord> out;
+    for (const auto& rec : capstones_) {
+        if (rec.studentId == studentId) {
+            out.push_back(rec);
+        }
+    }
+    std::sort(out.begin(), out.end(), [](const CapstoneRecord& a, const CapstoneRecord& b) {
+        return a.capstoneIndex < b.capstoneIndex;
+    });
+    return out;
+}
+
 MisconceptionBookSummary InMemoryStudentProfileStore::BuildMisconceptionBook(
     std::string_view studentId) const {
     return AssembleMisconceptionBook(
@@ -331,6 +503,8 @@ void InMemoryStudentProfileStore::ClearStudentData(std::string_view studentId) {
     removeByStudent(misconceptions_);
     removeByStudent(snapshots_);
     removeByStudent(attempts_);
+    removeByStudent(syncLessons_);
+    removeByStudent(capstones_);
 }
 
 } // namespace enjoyclass

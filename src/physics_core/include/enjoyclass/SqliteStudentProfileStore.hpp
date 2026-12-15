@@ -11,9 +11,10 @@ struct sqlite3;
 
 namespace enjoyclass {
 
-// SQLite3 local persistence backend for desktop / tablet apps (compiled when ENJOYCLASS_ENABLE_SQLITE=ON).
-// Stores anonymized student_id across 4 tables: student_progress, misconception_records,
-// lab_action_snapshots, and transfer_attempts.
+// Crash-safe SQLite3 WAL persistence backend for desktop / tablet apps (ENJOYCLASS_ENABLE_SQLITE=ON).
+// Stores anonymized student_id across 6 unified tables:
+//   student_progress, misconception_records, lab_action_snapshots,
+//   transfer_attempts, sync_lesson_progress, and capstone_records.
 class SqliteStudentProfileStore final : public IStudentProfileStore {
 public:
     explicit SqliteStudentProfileStore(std::string dbPath);
@@ -41,6 +42,14 @@ public:
 
     bool RecordTransferAttempt(const TransferAttemptRecord& record) override;
     [[nodiscard]] std::vector<TransferAttemptRecord> LoadTransferAttempts(
+        std::string_view studentId) const override;
+
+    bool SaveSyncLesson(const SyncLessonRecord& record) override;
+    [[nodiscard]] std::vector<SyncLessonRecord> LoadAllSyncLessons(
+        std::string_view studentId) const override;
+
+    bool SaveCapstone(const CapstoneRecord& record) override;
+    [[nodiscard]] std::vector<CapstoneRecord> LoadAllCapstones(
         std::string_view studentId) const override;
 
     [[nodiscard]] MisconceptionBookSummary BuildMisconceptionBook(
