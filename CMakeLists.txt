@@ -86,6 +86,7 @@ set(ENJOYCLASS_CORE_SOURCES
     src/physics_core/src/TutorOutputGuardrail.cpp
     src/physics_core/src/LocalRuleTutorProvider.cpp
     src/physics_core/src/CloudLlmTutorProvider.cpp
+    src/physics_core/src/WinHttpStreamClient.cpp
     src/physics_core/src/HybridTutorRouter.cpp
     src/physics_core/src/InMemoryStudentProfileStore.cpp
     src/physics_core/src/LabSessionManager.cpp
@@ -107,6 +108,10 @@ target_include_directories(enjoyclass_physics_core
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src/physics_core/include>
 )
 enjoyclass_apply_no_rtti(enjoyclass_physics_core)
+
+if(WIN32)
+    target_link_libraries(enjoyclass_physics_core PUBLIC winhttp)
+endif()
 
 if(ENJOYCLASS_HAS_SQLITE)
     target_link_libraries(enjoyclass_physics_core PUBLIC SQLite::SQLite3)

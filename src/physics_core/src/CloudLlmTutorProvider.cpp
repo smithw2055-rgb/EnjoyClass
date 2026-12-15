@@ -5,9 +5,38 @@
 #include <cstdlib>
 #include <memory>
 
+#if defined(_WIN32)
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
+
 namespace enjoyclass {
 
 namespace {
+
+std::string ReadEnvVar(const char* name) {
+#if defined(_WIN32)
+    const DWORD needed = GetEnvironmentVariableA(name, nullptr, 0);
+    if (needed == 0 || needed > 32768) {
+        return {};
+    }
+    std::string value(static_cast<std::size_t>(needed), '\0');
+    const DWORD actual = GetEnvironmentVariableA(name, value.data(), needed);
+    if (actual == 0 || actual >= needed) {
+        return {};
+    }
+    value.resize(static_cast<std::size_t>(actual));
+    return value;
+#else
+    const char* raw = std::getenv(name);
+    return (raw != nullptr) ? std::string(raw) : std::string{};
+#endif
+}
 
 void AppendJsonEscaped(std::string& out, std::string_view value) {
     out.push_back('"');
@@ -76,6 +105,22 @@ bool ParseHex4(std::string_view json, std::size_t pos, std::uint32_t& out) noexc
     return true;
 }
 
+std::size_t ExpectedUtf8Len(unsigned char lead) noexcept {
+    if ((lead & 0x80u) == 0u) {
+        return 1u;
+    }
+    if ((lead & 0xE0u) == 0xC0u) {
+        return 2u;
+    }
+    if ((lead & 0xF0u) == 0xE0u) {
+        return 3u;
+    }
+    if ((lead & 0xF8u) == 0xF0u) {
+        return 4u;
+    }
+    return 1u;
+}
+
 std::string_view StripMarkdownJsonFence(std::string_view raw) noexcept {
     std::size_t start = 0u;
     while (start < raw.size() && std::isspace(static_cast<unsigned char>(raw[start]))) {
@@ -133,7 +178,6 @@ bool ParseJsonString(std::string_view json, std::size_t& pos, std::string& out) 
                         return false;
                     }
                     pos += 4u;
-                    // Decode UTF-16 surrogate pair if present.
                     if (cp >= 0xD800u && cp <= 0xDBFFu &&
                         pos + 6u <= json.size() && json[pos] == '\\' && json[pos + 1u] == 'u') {
                         std::uint32_t low = 0u;
@@ -155,7 +199,6 @@ bool ParseJsonString(std::string_view json, std::size_t& pos, std::string& out) 
 }
 
 // String-aware, depth-aware top-level JSON object key scanner.
-// Skips string values and nested objects/arrays so prose inside reply_text cannot spoof keys.
 std::optional<std::size_t> FindFieldValuePos(std::string_view json, std::string_view key) {
     std::size_t pos = 0u;
     if (!SkipWs(json, pos) || json[pos] != '{') {
@@ -224,6 +267,31 @@ std::optional<std::size_t> FindFieldValuePos(std::string_view json, std::string_
         ++pos;
     }
     return std::nullopt;
+}
+
+// Finds the first string value for a named key anywhere inside a nested JSON object (for SSE delta frames).
+bool ExtractNestedStringField(std::string_view json, std::string_view key, std::string& out) {
+    std::size_t pos = 0u;
+    while (pos < json.size()) {
+        if (json[pos] != '"') {
+            ++pos;
+            continue;
+        }
+        std::string candidate;
+        const std::size_t afterQuote = pos;
+        if (!ParseJsonString(json, pos, candidate)) {
+            return false;
+        }
+        (void)afterQuote;
+        std::size_t cur = pos;
+        if (SkipWs(json, cur) && json[cur] == ':') {
+            ++cur;
+            if (SkipWs(json, cur) && candidate == key && json[cur] == '"') {
+                return ParseJsonString(json, cur, out);
+            }
+        }
+    }
+    return false;
 }
 
 bool ExtractStringField(std::string_view json, std::string_view key, std::string& out) {
@@ -312,6 +380,262 @@ std::optional<MisconceptionTag> TagFromCode(std::string_view code) noexcept {
 
 } // namespace
 
+CloudLlmConfig CloudLlmConfig::FromEnvironment() {
+    CloudLlmConfig cfg;
+    if (const std::string ep = ReadEnvVar("ENJOYCLASS_LLM_ENDPOINT"); !ep.empty()) {
+        cfg.endpointUrl = ep;
+    }
+    if (const std::string key = ReadEnvVar("ENJOYCLASS_LLM_API_KEY"); !key.empty()) {
+        cfg.apiKey = key;
+    }
+    if (const std::string model = ReadEnvVar("ENJOYCLASS_LLM_MODEL"); !model.empty()) {
+        cfg.modelName = model;
+    }
+    if (const std::string timeout = ReadEnvVar("ENJOYCLASS_LLM_TIMEOUT_MS"); !timeout.empty()) {
+        const long parsed = std::strtol(timeout.c_str(), nullptr, 10);
+        if (parsed >= 500 && parsed <= 30000) {
+            cfg.timeoutMs = static_cast<std::uint32_t>(parsed);
+        }
+    }
+    return cfg;
+}
+
+bool CloudLlmConfig::IsConfigured() const noexcept {
+    if (apiKey.empty() || endpointUrl.empty()) {
+        return false;
+    }
+    return endpointUrl.find("enjoyclass.local") == std::string::npos;
+}
+
+void ReplyTextStreamExtractor::Reset() noexcept {
+    state_ = State::SeekObject;
+    depth_ = 0;
+    inEscape_ = false;
+    inUnicodeEscape_ = false;
+    unicodeHex_.clear();
+    pendingHighSurrogate_ = 0u;
+    awaitingLowSurrogateSlash_ = false;
+    awaitingLowSurrogateU_ = false;
+    currentKey_.clear();
+    currentKeyIsReplyText_ = false;
+    utf8Hold_.clear();
+}
+
+void ReplyTextStreamExtractor::EmitPendingUtf8(char byte, std::string& outDelta) {
+    const auto ub = static_cast<unsigned char>(byte);
+    if (utf8Hold_.empty()) {
+        const std::size_t expected = ExpectedUtf8Len(ub);
+        if (expected == 1u) {
+            outDelta.push_back(byte);
+        } else {
+            utf8Hold_.push_back(byte);
+        }
+        return;
+    }
+    utf8Hold_.push_back(byte);
+    const std::size_t expected = ExpectedUtf8Len(static_cast<unsigned char>(utf8Hold_[0]));
+    if (utf8Hold_.size() >= expected) {
+        outDelta.append(utf8Hold_);
+        utf8Hold_.clear();
+    }
+}
+
+void ReplyTextStreamExtractor::ProcessChar(char ch, std::string& outDelta) {
+    if (state_ == State::Done) {
+        return;
+    }
+
+    switch (state_) {
+        case State::SeekObject:
+            if (ch == '{') {
+                depth_ = 1;
+                state_ = State::InObjectExpectKey;
+            }
+            return;
+
+        case State::InObjectExpectKey:
+            if (ch == '"') {
+                currentKey_.clear();
+                inEscape_ = false;
+                state_ = State::InKeyString;
+            } else if (ch == '}') {
+                state_ = State::Done;
+            }
+            return;
+
+        case State::InKeyString:
+            if (inEscape_) {
+                currentKey_.push_back(ch);
+                inEscape_ = false;
+            } else if (ch == '\\') {
+                inEscape_ = true;
+            } else if (ch == '"') {
+                currentKeyIsReplyText_ = (currentKey_ == "reply_text");
+                state_ = State::AfterKeySeekColon;
+            } else {
+                currentKey_.push_back(ch);
+            }
+            return;
+
+        case State::AfterKeySeekColon:
+            if (ch == ':') {
+                state_ = State::AfterColonSeekValue;
+            }
+            return;
+
+        case State::AfterColonSeekValue:
+            if (std::isspace(static_cast<unsigned char>(ch))) {
+                return;
+            }
+            if (ch == '"') {
+                inEscape_ = false;
+                inUnicodeEscape_ = false;
+                unicodeHex_.clear();
+                pendingHighSurrogate_ = 0u;
+                awaitingLowSurrogateSlash_ = false;
+                awaitingLowSurrogateU_ = false;
+                state_ = currentKeyIsReplyText_ ? State::InReplyString : State::SkipValueString;
+            } else if (ch == '{' || ch == '[') {
+                ++depth_;
+                state_ = State::SkipValueOther;
+            } else {
+                state_ = State::SkipValueOther;
+            }
+            return;
+
+        case State::SkipValueString:
+            if (inEscape_) {
+                inEscape_ = false;
+            } else if (ch == '\\') {
+                inEscape_ = true;
+            } else if (ch == '"') {
+                state_ = (depth_ == 1) ? State::SkipValueOther : State::SkipValueOther;
+            }
+            return;
+
+        case State::SkipValueOther:
+            if (ch == '"') {
+                inEscape_ = false;
+                state_ = State::SkipValueString;
+            } else if (ch == '{' || ch == '[') {
+                ++depth_;
+            } else if (ch == '}' || ch == ']') {
+                --depth_;
+                if (depth_ <= 0) {
+                    state_ = State::Done;
+                }
+            } else if (ch == ',' && depth_ == 1) {
+                state_ = State::InObjectExpectKey;
+            }
+            return;
+
+        case State::InReplyString: {
+            if (awaitingLowSurrogateSlash_) {
+                awaitingLowSurrogateSlash_ = false;
+                if (ch == '\\') {
+                    awaitingLowSurrogateU_ = true;
+                    return;
+                }
+                AppendUtf8Codepoint(outDelta, pendingHighSurrogate_);
+                pendingHighSurrogate_ = 0u;
+            }
+            if (awaitingLowSurrogateU_) {
+                awaitingLowSurrogateU_ = false;
+                if (ch == 'u') {
+                    inUnicodeEscape_ = true;
+                    unicodeHex_.clear();
+                    return;
+                }
+                AppendUtf8Codepoint(outDelta, pendingHighSurrogate_);
+                pendingHighSurrogate_ = 0u;
+                inEscape_ = true;
+            }
+            if (inUnicodeEscape_) {
+                unicodeHex_.push_back(ch);
+                if (unicodeHex_.size() == 4u) {
+                    inUnicodeEscape_ = false;
+                    std::uint32_t cp = 0u;
+                    if (ParseHex4(unicodeHex_, 0u, cp)) {
+                        if (pendingHighSurrogate_ != 0u) {
+                            if (cp >= 0xDC00u && cp <= 0xDFFFu) {
+                                const std::uint32_t combined =
+                                    0x10000u + (((pendingHighSurrogate_ - 0xD800u) << 10u) | (cp - 0xDC00u));
+                                AppendUtf8Codepoint(outDelta, combined);
+                            } else {
+                                AppendUtf8Codepoint(outDelta, pendingHighSurrogate_);
+                                AppendUtf8Codepoint(outDelta, cp);
+                            }
+                            pendingHighSurrogate_ = 0u;
+                        } else if (cp >= 0xD800u && cp <= 0xDBFFu) {
+                            pendingHighSurrogate_ = cp;
+                            awaitingLowSurrogateSlash_ = true;
+                        } else {
+                            AppendUtf8Codepoint(outDelta, cp);
+                        }
+                    }
+                    unicodeHex_.clear();
+                }
+                return;
+            }
+            if (inEscape_) {
+                inEscape_ = false;
+                switch (ch) {
+                    case '"': outDelta.push_back('"'); break;
+                    case '\\': outDelta.push_back('\\'); break;
+                    case '/': outDelta.push_back('/'); break;
+                    case 'b': outDelta.push_back('\b'); break;
+                    case 'f': outDelta.push_back('\f'); break;
+                    case 'n': outDelta.push_back('\n'); break;
+                    case 'r': outDelta.push_back('\r'); break;
+                    case 't': outDelta.push_back('\t'); break;
+                    case 'u':
+                        inUnicodeEscape_ = true;
+                        unicodeHex_.clear();
+                        break;
+                    default: outDelta.push_back(ch); break;
+                }
+                return;
+            }
+            if (ch == '\\') {
+                inEscape_ = true;
+                return;
+            }
+            if (ch == '"') {
+                if (pendingHighSurrogate_ != 0u) {
+                    AppendUtf8Codepoint(outDelta, pendingHighSurrogate_);
+                    pendingHighSurrogate_ = 0u;
+                }
+                if (!utf8Hold_.empty()) {
+                    outDelta.append(utf8Hold_);
+                    utf8Hold_.clear();
+                }
+                state_ = State::Done;
+                return;
+            }
+            EmitPendingUtf8(ch, outDelta);
+            return;
+        }
+
+        case State::Done:
+            return;
+    }
+}
+
+std::string ReplyTextStreamExtractor::Feed(std::string_view modelTextChunk) {
+    std::string delta;
+    if (state_ == State::Done || modelTextChunk.empty()) {
+        return delta;
+    }
+    delta.reserve(modelTextChunk.size());
+    for (char ch : modelTextChunk) {
+        ProcessChar(ch, delta);
+        if (state_ == State::Done) {
+            break;
+        }
+    }
+    return delta;
+}
+
 CloudLlmTutorProvider::CloudLlmTutorProvider(
     IHttpStreamClient& httpClient,
     const MisconceptionEngine& engine,
@@ -389,9 +713,41 @@ std::string CloudLlmTutorProvider::BuildRequestPayloadJson(const TutorTurnInput&
     return out;
 }
 
+bool CloudLlmTutorProvider::ExtractSseContentDelta(
+    std::string_view sseDataJson,
+    std::string& outDelta) {
+    outDelta.clear();
+    if (sseDataJson.empty() || sseDataJson == "[DONE]") {
+        return false;
+    }
+    // OpenAI Chat Completions SSE: {"choices":[{"delta":{"content":"..."}}]}
+    if (sseDataJson.find("\"delta\"") != std::string_view::npos &&
+        ExtractNestedStringField(sseDataJson, "content", outDelta)) {
+        return !outDelta.empty();
+    }
+    // Gemini SSE: {"candidates":[{"content":{"parts":[{"text":"..."}]}}]}
+    if (sseDataJson.find("\"candidates\"") != std::string_view::npos &&
+        ExtractNestedStringField(sseDataJson, "text", outDelta)) {
+        return !outDelta.empty();
+    }
+    // OpenAI non-streaming message fallback: {"choices":[{"message":{"content":"..."}}]}
+    if (sseDataJson.find("\"choices\"") != std::string_view::npos &&
+        ExtractNestedStringField(sseDataJson, "content", outDelta)) {
+        return !outDelta.empty();
+    }
+    return false;
+}
+
 bool CloudLlmTutorProvider::ParseStructuredResponse(
     std::string_view rawResponse,
     TutorTurnOutput& outOutput) {
+    // If the entire response is an OpenAI/Gemini non-streaming envelope, unwrap its inner content first.
+    std::string unwrapped;
+    if (rawResponse.find("\"reply_text\"") == std::string_view::npos &&
+        ExtractSseContentDelta(rawResponse, unwrapped)) {
+        rawResponse = unwrapped;
+    }
+
     const std::string_view json = StripMarkdownJsonFence(rawResponse);
     if (json.size() < 2u || json.front() != '{' || json.back() != '}') {
         return false;
@@ -518,10 +874,102 @@ void CloudLlmTutorProvider::RespondStream(
     struct PendingCloudStream {
         TutorTurnInput inputCopy;
         ActiveContext ctx;
-        std::string accumulated;
+        std::string rawAccumulated;
+        std::string sseLineBuffer;
+        std::string modelTextAccumulated;
+        bool modeDetected = false;
+        bool isSseStream = false;
+        ReplyTextStreamExtractor replyExtractor;
         std::function<void(std::string_view tokenChunk)> onToken;
         std::function<void(const TutorTurnOutput& finalOutput)> onComplete;
+
+        void ConsumeModelText(std::string_view text) {
+            if (text.empty()) {
+                return;
+            }
+            modelTextAccumulated.append(text.data(), text.size());
+            const std::string replyDelta = replyExtractor.Feed(text);
+            if (!replyDelta.empty() && onToken) {
+                onToken(replyDelta);
+            }
+        }
+
+        void ProcessSseLine(std::string_view line) {
+            if (!line.empty() && line.back() == '\r') {
+                line.remove_suffix(1u);
+            }
+            if (line.size() < 5u || line.substr(0u, 5u) != "data:") {
+                return;
+            }
+            std::string_view payload = line.substr(5u);
+            while (!payload.empty() && (payload.front() == ' ' || payload.front() == '\t')) {
+                payload.remove_prefix(1u);
+            }
+            std::string delta;
+            if (CloudLlmTutorProvider::ExtractSseContentDelta(payload, delta)) {
+                ConsumeModelText(delta);
+            }
+        }
+
+        void FeedHttpChunk(std::string_view chunk) {
+            rawAccumulated.append(chunk.data(), chunk.size());
+            if (!modeDetected) {
+                std::size_t idx = 0u;
+                while (idx < rawAccumulated.size() &&
+                       std::isspace(static_cast<unsigned char>(rawAccumulated[idx]))) {
+                    ++idx;
+                }
+                if (idx < rawAccumulated.size()) {
+                    const std::string_view head = std::string_view(rawAccumulated).substr(idx);
+                    if (head.size() >= 5u && head.substr(0u, 5u) == "data:") {
+                        modeDetected = true;
+                        isSseStream = true;
+                    } else if (head.size() >= 6u && head.substr(0u, 6u) == "event:") {
+                        modeDetected = true;
+                        isSseStream = true;
+                    } else if (head.front() == '{' || head.front() == '`') {
+                        modeDetected = true;
+                        isSseStream = false;
+                    } else if (head.size() >= 6u) {
+                        modeDetected = true;
+                        isSseStream = false;
+                    } else {
+                        return; // Wait for a few more bytes before deciding SSE vs plain JSON.
+                    }
+                    if (!isSseStream) {
+                        ConsumeModelText(rawAccumulated);
+                        return;
+                    }
+                    sseLineBuffer = rawAccumulated;
+                } else {
+                    return;
+                }
+            } else if (!isSseStream) {
+                ConsumeModelText(chunk);
+                return;
+            } else {
+                sseLineBuffer.append(chunk.data(), chunk.size());
+            }
+
+            // Drain complete lines in SSE mode.
+            std::size_t nl = std::string::npos;
+            while ((nl = sseLineBuffer.find('\n')) != std::string::npos) {
+                const std::string line = sseLineBuffer.substr(0u, nl);
+                sseLineBuffer.erase(0u, nl + 1u);
+                ProcessSseLine(line);
+            }
+        }
+
+        void FlushPending() {
+            if (isSseStream && !sseLineBuffer.empty()) {
+                ProcessSseLine(sseLineBuffer);
+                sseLineBuffer.clear();
+            } else if (!modeDetected && !rawAccumulated.empty()) {
+                ConsumeModelText(rawAccumulated);
+            }
+        }
     };
+
     auto pending = std::make_shared<PendingCloudStream>();
     pending->inputCopy = input;
     pending->ctx = ctx;
@@ -532,17 +980,11 @@ void CloudLlmTutorProvider::RespondStream(
         req,
         HttpStreamCallbacks{
             [pending](std::string_view chunk) {
-                pending->accumulated.append(chunk.data(), chunk.size());
-                if (pending->onToken) {
-                    pending->onToken(chunk);
-                }
+                pending->FeedHttpChunk(chunk);
             },
             [this, pending](HttpStreamError error, int httpStatus, std::string_view fullBody) {
                 activeHttpHandle_ = 0u;
                 TutorTurnOutput parsed;
-                const std::string_view payload = fullBody.empty()
-                    ? std::string_view(pending->accumulated)
-                    : fullBody;
 
                 if (error != HttpStreamError::None || (httpStatus != 0 && (httpStatus < 200 || httpStatus >= 300))) {
                     lastTurnFailed_ = true;
@@ -558,6 +1000,15 @@ void CloudLlmTutorProvider::RespondStream(
                     }
                     return;
                 }
+
+                if (pending->rawAccumulated.empty() && !fullBody.empty()) {
+                    pending->FeedHttpChunk(fullBody);
+                }
+                pending->FlushPending();
+
+                const std::string_view payload = !pending->modelTextAccumulated.empty()
+                    ? std::string_view(pending->modelTextAccumulated)
+                    : (fullBody.empty() ? std::string_view(pending->rawAccumulated) : fullBody);
 
                 if (!ParseStructuredResponse(payload, parsed)) {
                     lastTurnFailed_ = true;
