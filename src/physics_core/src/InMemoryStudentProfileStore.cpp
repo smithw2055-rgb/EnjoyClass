@@ -33,6 +33,8 @@ std::string_view RecommendedLabForTag(MisconceptionTag tag) noexcept {
             return "ch02_reflection_protractor";
         case MisconceptionTag::M_OPT_SHADOW_IMAGE:
             return "ch02_pinhole_shadow";
+        case MisconceptionTag::M_OPT_COLOR_DISPERSION:
+            return "ch02_dispersion_color";
         case MisconceptionTag::M_LENS_HALF_BLOCK:
         case MisconceptionTag::M_LENS_VIRTUAL_UNSEEN:
         case MisconceptionTag::M_OPT_REFRACT_ALWAYS_NORMAL:

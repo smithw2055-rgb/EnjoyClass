@@ -133,6 +133,15 @@ constexpr std::array<MisconceptionDescriptor, MisconceptionEngine::kTagCount> kD
         "让小车以 2 m/s 做匀速直线运动，对比 s-t 图的斜直线和 v-t 图的水平线，纵坐标各代表什么物理量？",
         "分别在 s-t 图和 v-t 图中指认一条不与横轴重合的水平线，它们各自对应的运动状态是什么？",
     },
+    {
+        MisconceptionTag::M_OPT_COLOR_DISPERSION,
+        2u,
+        "M_OPT_COLOR_DISPERSION",
+        "color_reflection_transmission_tested",
+        "把舞台追光灯切成纯蓝光照射红裙时，红裙只反射红光——现在还有光反射进观众眼睛吗？",
+        "对比白纸和红裙在纯绿光下的明暗差异：不透明物体的颜色是由它本身发光还是由反射的色光决定的？",
+        "白光先后穿过红色和蓝色两片理想滤光片，末端还有光透过吗？对比串联滤光和三原色光叠加的区别。",
+    },
 }};
 
 struct PredictionRule {
@@ -140,13 +149,14 @@ struct PredictionRule {
     MisconceptionTag tag;
 };
 
-constexpr std::array<PredictionRule, 15> kPredictionRules = {{
+constexpr std::array<PredictionRule, 16> kPredictionRules = {{
     {"pred_sound_a_higher_pitch", MisconceptionTag::M_SOUND_PITCH_LOUDNESS},
     {"pred_sound_loud_faster", MisconceptionTag::M_SOUND_SPEED_LOUDNESS},
     {"pred_sound_stop_vanish", MisconceptionTag::M_SOUND_STOP_VIBRATION},
     {"pred_mirror_far_smaller", MisconceptionTag::M_OPT_MIRROR_SIZE},
     {"pred_reflect_surface_angle", MisconceptionTag::M_OPT_REFLECT_ANGLE},
     {"pred_shadow_is_image", MisconceptionTag::M_OPT_SHADOW_IMAGE},
+    {"pred_color_constant_under_monochrome", MisconceptionTag::M_OPT_COLOR_DISPERSION},
     {"pred_lens_missing_half", MisconceptionTag::M_LENS_HALF_BLOCK},
     {"pred_image_missing_top_half", MisconceptionTag::M_LENS_HALF_BLOCK},
     {"pred_lens_virtual_on_screen", MisconceptionTag::M_LENS_VIRTUAL_UNSEEN},
@@ -199,6 +209,9 @@ std::string_view MisconceptionEngine::TagCode(MisconceptionTag tag) noexcept {
 }
 
 std::optional<MisconceptionTag> MisconceptionEngine::TagFromCode(std::string_view code) noexcept {
+    if (code == "CH02_COLOR_DISPERSION") {
+        return MisconceptionTag::M_OPT_COLOR_DISPERSION;
+    }
     for (std::size_t idx = 0u; idx < kTagCount; ++idx) {
         if (kDescriptors[idx].code == code) {
             return kDescriptors[idx].tag;
@@ -367,6 +380,10 @@ std::vector<MisconceptionTag> MisconceptionEngine::OnDialogueClassified(
         }
         if (Contains(utterance, "停止振动") && Contains(utterance, "消失")) {
             emit(MisconceptionTag::M_SOUND_STOP_VIBRATION);
+        }
+        if ((Contains(utterance, "红裙") || Contains(utterance, "衣服颜色")) &&
+            (Contains(utterance, "不会变") || Contains(utterance, "永远是红"))) {
+            emit(MisconceptionTag::M_OPT_COLOR_DISPERSION);
         }
         if (Contains(utterance, "缺一半") || Contains(utterance, "少了一半") ||
             Contains(utterance, "半截像")) {

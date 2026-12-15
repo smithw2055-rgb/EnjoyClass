@@ -19,9 +19,20 @@
       "options": [
         { "key": "A", "text": "3.33 m/s", "outcome": "retrigger_tag", "mathGapId": "math_weighted_ratio" },
         { "key": "B", "text": "6.0 m/s", "outcome": "pass" },
-        { "key": "C", "text": "8.0 m/s", "outcome": "retrigger_tag" }
+        { "key": "C", "text": "8.0 m/s", "outcome": "retrigger_tag", "mathGapId": "math_weighted_ratio" }
       ],
       "explanation": "等时间分段时，总路程 = 20 m + 100 m = 120 m，总时间 20 s，平均速度刚好等于 (2+10)/2 = 6.0 m/s。"
+    },
+    {
+      "id": "tr_ch5_avg_speed_stop_03",
+      "targetTag": "M_MOTION_AVG_SPEED",
+      "prompt": "小明骑行 900 m 共用去骑行时间 150 s，途中因等红灯停留了 30 s。他从出发到到达全程的平均速度是多少？",
+      "options": [
+        { "key": "A", "text": "6.0 m/s（停留时间不计入总时间）", "outcome": "retrigger_tag", "mathGapId": "math_weighted_ratio" },
+        { "key": "B", "text": "5.0 m/s（总路程 900 m 除以总时间 180 s）", "outcome": "pass" },
+        { "key": "C", "text": "7.5 m/s", "outcome": "retrigger_tag", "mathGapId": "math_weighted_ratio" }
+      ],
+      "explanation": "计算全程平均速度必须包含中途停留时间：总时间 t = 150 s + 30 s = 180 s，v = 900 m / 180 s = 5.0 m/s。"
     },
     {
       "id": "tr_ch5_graph_01",
@@ -41,9 +52,20 @@
       "options": [
         { "key": "A", "text": "以 5 m/s 做匀速直线运动", "outcome": "retrigger_tag", "mathGapId": "math_coord_slope" },
         { "key": "B", "text": "静止在 5 m 刻度处", "outcome": "pass" },
-        { "key": "C", "text": "正在做加速运动", "outcome": "retrigger_tag" }
+        { "key": "C", "text": "正在做加速运动", "outcome": "retrigger_tag", "mathGapId": "math_coord_slope" }
       ],
       "explanation": "s-t 图纵轴是路程/位置 s，时间推进而 s 始终停在 5 m，说明小车静止。"
+    },
+    {
+      "id": "tr_ch5_graph_slope_03",
+      "targetTag": "M_MOTION_GRAPH_CONFUSE",
+      "prompt": "某小车的 s-t 图像在 0–2 s 从 0 m 上升到 6 m，在 2–5 s 保持 6 m 水平不动。那么 2–5 s 这一段的平均速度是多少？",
+      "options": [
+        { "key": "A", "text": "2.0 m/s", "outcome": "retrigger_tag", "mathGapId": "math_coord_slope" },
+        { "key": "B", "text": "1.2 m/s", "outcome": "retrigger_tag", "mathGapId": "math_coord_slope" },
+        { "key": "C", "text": "0 m/s（该时间段内新增路程为 0）", "outcome": "pass" }
+      ],
+      "explanation": "s-t 图像水平段表示位置始终停留在 6 m，2–5 s 内路程增量 Δs = 6 m - 6 m = 0 m，因此该段平均速度为 0 m/s。"
     }
   ]
 }

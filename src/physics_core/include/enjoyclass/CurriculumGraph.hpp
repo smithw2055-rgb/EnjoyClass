@@ -146,6 +146,14 @@ private:
             "math_coord_slope",
             "先读纵轴物理量(s 或 v)，再判斜率(s-t 斜率是速度，v-t 水平线表示匀速)。",
         },
+        {
+            MisconceptionTag::M_OPT_COLOR_DISPERSION,
+            2u,
+            "phy_opt_dispersion",
+            "MOE2022:2.3.6",
+            "math_rgb_set_filter",
+            "不透明物体只反射与其颜色匹配的色光；用纯蓝光照射只反射红光的物体时，反射光交集为空(呈黑色)。",
+        },
     }};
 };
 
