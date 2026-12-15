@@ -34,6 +34,47 @@ void AppendJsonEscaped(std::string& out, std::string_view value) {
     out.push_back('"');
 }
 
+void AppendUtf8Codepoint(std::string& out, std::uint32_t cp) {
+    if (cp <= 0x7Fu) {
+        out.push_back(static_cast<char>(cp));
+    } else if (cp <= 0x7FFu) {
+        out.push_back(static_cast<char>(0xC0u | (cp >> 6u)));
+        out.push_back(static_cast<char>(0x80u | (cp & 0x3Fu)));
+    } else if (cp <= 0xFFFFu) {
+        out.push_back(static_cast<char>(0xE0u | (cp >> 12u)));
+        out.push_back(static_cast<char>(0x80u | ((cp >> 6u) & 0x3Fu)));
+        out.push_back(static_cast<char>(0x80u | (cp & 0x3Fu)));
+    } else if (cp <= 0x10FFFFu) {
+        out.push_back(static_cast<char>(0xF0u | (cp >> 18u)));
+        out.push_back(static_cast<char>(0x80u | ((cp >> 12u) & 0x3Fu)));
+        out.push_back(static_cast<char>(0x80u | ((cp >> 6u) & 0x3Fu)));
+        out.push_back(static_cast<char>(0x80u | (cp & 0x3Fu)));
+    }
+}
+
+bool ParseHex4(std::string_view json, std::size_t pos, std::uint32_t& out) noexcept {
+    if (pos + 4u > json.size()) {
+        return false;
+    }
+    std::uint32_t val = 0u;
+    for (std::size_t i = 0u; i < 4u; ++i) {
+        const char c = json[pos + i];
+        std::uint32_t digit = 0u;
+        if (c >= '0' && c <= '9') {
+            digit = static_cast<std::uint32_t>(c - '0');
+        } else if (c >= 'a' && c <= 'f') {
+            digit = static_cast<std::uint32_t>(10 + (c - 'a'));
+        } else if (c >= 'A' && c <= 'F') {
+            digit = static_cast<std::uint32_t>(10 + (c - 'A'));
+        } else {
+            return false;
+        }
+        val = (val << 4u) | digit;
+    }
+    out = val;
+    return true;
+}
+
 bool SkipWs(std::string_view json, std::size_t& pos) noexcept {
     while (pos < json.size() && std::isspace(static_cast<unsigned char>(json[pos]))) {
         ++pos;
@@ -41,22 +82,124 @@ bool SkipWs(std::string_view json, std::size_t& pos) noexcept {
     return pos < json.size();
 }
 
-std::optional<std::size_t> FindFieldValuePos(std::string_view json, std::string_view key) {
-    const std::string needle = "\"" + std::string(key) + "\"";
-    std::size_t pos = 0u;
+bool ParseJsonString(std::string_view json, std::size_t& pos, std::string& out) {
+    if (!SkipWs(json, pos) || json[pos] != '"') {
+        return false;
+    }
+    ++pos;
+    out.clear();
     while (pos < json.size()) {
-        const std::size_t found = json.find(needle, pos);
-        if (found == std::string_view::npos) {
+        const char ch = json[pos++];
+        if (ch == '"') {
+            return true;
+        }
+        if (ch == '\\') {
+            if (pos >= json.size()) {
+                return false;
+            }
+            const char esc = json[pos++];
+            switch (esc) {
+                case '"': out.push_back('"'); break;
+                case '\\': out.push_back('\\'); break;
+                case '/': out.push_back('/'); break;
+                case 'b': out.push_back('\b'); break;
+                case 'f': out.push_back('\f'); break;
+                case 'n': out.push_back('\n'); break;
+                case 'r': out.push_back('\r'); break;
+                case 't': out.push_back('\t'); break;
+                case 'u': {
+                    std::uint32_t cp = 0u;
+                    if (!ParseHex4(json, pos, cp)) {
+                        return false;
+                    }
+                    pos += 4u;
+                    if (cp >= 0xD800u && cp <= 0xDBFFu &&
+                        pos + 6u <= json.size() && json[pos] == '\\' && json[pos + 1u] == 'u') {
+                        std::uint32_t low = 0u;
+                        if (ParseHex4(json, pos + 2u, low) && low >= 0xDC00u && low <= 0xDFFFu) {
+                            pos += 6u;
+                            cp = 0x10000u + (((cp - 0xD800u) << 10u) | (low - 0xDC00u));
+                        }
+                    }
+                    AppendUtf8Codepoint(out, cp);
+                    break;
+                }
+                default: out.push_back(esc); break;
+            }
+        } else {
+            out.push_back(ch);
+        }
+    }
+    return false;
+}
+
+// String-aware, depth-aware top-level JSON object key scanner.
+std::optional<std::size_t> FindFieldValuePos(std::string_view json, std::string_view key) {
+    std::size_t pos = 0u;
+    if (!SkipWs(json, pos) || json[pos] != '{') {
+        return std::nullopt;
+    }
+    ++pos;
+
+    int depth = 1;
+    bool expectKey = true;
+    while (pos < json.size()) {
+        if (!SkipWs(json, pos)) {
             return std::nullopt;
         }
-        std::size_t cur = found + needle.size();
-        if (SkipWs(json, cur) && json[cur] == ':') {
-            ++cur;
-            if (SkipWs(json, cur)) {
-                return cur;
+        const char ch = json[pos];
+        if (ch == '"') {
+            if (depth == 1 && expectKey) {
+                std::string parsedKey;
+                if (!ParseJsonString(json, pos, parsedKey)) {
+                    return std::nullopt;
+                }
+                if (!SkipWs(json, pos) || json[pos] != ':') {
+                    return std::nullopt;
+                }
+                ++pos;
+                if (!SkipWs(json, pos)) {
+                    return std::nullopt;
+                }
+                if (parsedKey == key) {
+                    return pos;
+                }
+                expectKey = false;
+            } else {
+                ++pos;
+                while (pos < json.size()) {
+                    if (json[pos] == '\\') {
+                        pos += 2u;
+                        continue;
+                    }
+                    if (json[pos] == '"') {
+                        ++pos;
+                        break;
+                    }
+                    ++pos;
+                }
             }
+            continue;
         }
-        pos = found + needle.size();
+        if (ch == '{' || ch == '[') {
+            ++depth;
+            ++pos;
+            continue;
+        }
+        if (ch == '}' || ch == ']') {
+            --depth;
+            ++pos;
+            if (depth <= 0) {
+                return std::nullopt;
+            }
+            continue;
+        }
+        if (ch == ',' && depth == 1) {
+            expectKey = true;
+            ++pos;
+            continue;
+        }
+        ++pos;
     }
     return std::nullopt;
 }
@@ -67,31 +210,7 @@ bool ExtractString(std::string_view json, std::string_view key, std::string& out
         return false;
     }
     std::size_t pos = *valPos;
-    if (pos >= json.size() || json[pos] != '"') {
-        return false;
-    }
-    ++pos;
-    out.clear();
-    while (pos < json.size()) {
-        const char ch = json[pos++];
-        if (ch == '"') {
-            return true;
-        }
-        if (ch == '\\' && pos < json.size()) {
-            const char esc = json[pos++];
-            switch (esc) {
-                case '"': out.push_back('"'); break;
-                case '\\': out.push_back('\\'); break;
-                case 'n': out.push_back('\n'); break;
-                case 'r': out.push_back('\r'); break;
-                case 't': out.push_back('\t'); break;
-                default: out.push_back(esc); break;
-            }
-        } else {
-            out.push_back(ch);
-        }
-    }
-    return false;
+    return ParseJsonString(json, pos, out);
 }
 
 bool ExtractDouble(std::string_view json, std::string_view key, double& out) {
