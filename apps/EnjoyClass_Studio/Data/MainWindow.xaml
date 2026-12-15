@@ -41,7 +41,7 @@
       </Grid>
     </Border>
 
-    <!-- Main Content Host: Course Map | Misconception Book | 3-Zone Workbench | Transfer Quiz Overlay -->
+    <!-- Main Content Host: Course Map | Extra Bench | Lessons | Capstone | Misconception Book | 3-Zone Workbench | Transfer Quiz Overlay -->
     <Grid Grid.Row="1">
 
       <!-- VIEW 1: Course Map Home (All 5 Chapters Unlocked) -->
@@ -95,7 +95,7 @@
             </StackPanel>
           </Border>
 
-          <!-- Ch2 Card (Unlocked in Sprint 3) -->
+          <!-- Ch2 Card -->
           <Border Grid.Row="0" Grid.Column="1" Background="#182535" BorderBrush="#53DFED" BorderThickness="1.2" CornerRadius="10" Padding="16" Margin="0,0,12,12">
             <StackPanel Orientation="Vertical">
               <TextBlock Text="第二章 - 光现象" Foreground="#53DFED" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
@@ -123,7 +123,7 @@
             </StackPanel>
           </Border>
 
-          <!-- Ch4 Card (Unlocked in Sprint 3) -->
+          <!-- Ch4 Card -->
           <Border Grid.Row="1" Grid.Column="0" Background="#182535" BorderBrush="#FFB65E" BorderThickness="1.2" CornerRadius="10" Padding="16" Margin="0,0,12,0">
             <StackPanel Orientation="Vertical">
               <TextBlock Text="第四章 - 物态变化" Foreground="#FFB65E" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
@@ -156,7 +156,7 @@
               <TextBlock Text="继续学习" Foreground="#EDF5FF" FontSize="16" FontWeight="Bold"/>
               <TextBlock x:Name="CourseCount" Foreground="#53DFED" FontSize="18" Margin="0,10,0,12"/>
               <Button x:Name="BtnCapstone" Content="引言、进阶与跨学科实践" Padding="8,6" Margin="0,0,0,8"/>
-              <TextBlock Text="每节包含三组观察、一题证据判断和一题迁移应用。进度在本次打开应用期间保留。" Foreground="#B7C7D9" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,16"/>
+              <TextBlock Text="每节包含三组观察、一题证据判断和一题迁移应用。Windows 正常关闭后自动保存进度，重启可续学。" Foreground="#B7C7D9" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,16"/>
               <Button x:Name="BtnStudyResume" Content="打开同步课程" Padding="12,7"/>
             </StackPanel>
           </Border>
@@ -331,9 +331,10 @@
         </Border>
       </Grid>
 
-      <!-- VIEW 2: Personal Physics Misconception Book (All 5 Chapters) -->
+      <!-- VIEW 2: Dynamic Scrollable Personal Physics Misconception Book (All 15 Grade-8 Fall Tags) -->
       <Grid x:Name="PanelMisconceptionBook" Margin="20" Visibility="Collapsed">
         <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
           <RowDefinition Height="Auto"/>
           <RowDefinition Height="Auto"/>
           <RowDefinition Height="*"/>
@@ -346,8 +347,8 @@
               <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0" Orientation="Vertical">
-              <TextBlock Text="我的物理迷思本 - 八年级上册全 5 章学情档案与定向复盘" Foreground="#EDF5FF" FontSize="17.5" FontWeight="Bold" Margin="0,0,0,4"/>
-              <TextBlock Text="按干预优先级动态排序：RELAPSED（复发高优）-> ACTIVE（待攻克）-> VERIFYING（待验收）-> RESOLVED（已消解）。点击卡片一键直达对应反证实验台。" Foreground="#B7C7D9" FontSize="12" TextWrapping="Wrap"/>
+              <TextBlock Text="我的物理迷思本 - 八年级上册全 15 项学情档案与定向复盘" Foreground="#EDF5FF" FontSize="17.5" FontWeight="Bold" Margin="0,0,0,4"/>
+              <TextBlock Text="按干预优先级动态排序：RELAPSED（复发高优）-> ACTIVE（待攻克）-> VERIFYING（待验收）-> RESOLVED（已消解）。支持上下拖拽或右侧滚动条浏览，点击任意卡片一键直达对应反证实验台。" Foreground="#B7C7D9" FontSize="12" TextWrapping="Wrap"/>
             </StackPanel>
             <Border Grid.Column="1" Background="#342A24" BorderBrush="#755834" BorderThickness="1" CornerRadius="8" Padding="12,8" VerticalAlignment="Center">
               <TextBlock Text="{Binding BookCountsSummary}" Foreground="#FFD29B" FontSize="12.5" FontWeight="Bold"/>
@@ -356,80 +357,33 @@
         </Border>
 
         <Border Grid.Row="1" Background="#142E41" BorderBrush="#27536B" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,10">
-          <TextBlock x:Name="BookCourseEvidence" Foreground="#CBDCE8" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8"/>
-              <TextBlock Text="{Binding BookMathGapSummary}" Foreground="#8AD9FF" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          <StackPanel Orientation="Vertical">
+            <TextBlock x:Name="BookCourseEvidence" Foreground="#CBDCE8" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
+            <TextBlock Text="{Binding BookMathGapSummary}" Foreground="#8AD9FF" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          </StackPanel>
         </Border>
 
-        <Grid Grid.Row="2">
-          <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="*"/>
-          </Grid.RowDefinitions>
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
-          </Grid.ColumnDefinitions>
-
-          <!-- Priority Slot 0 -->
-          <Border Grid.Row="0" Grid.Column="0" Background="#182535" BorderBrush="#FFB65E" BorderThickness="1.5" CornerRadius="10" Padding="14" Margin="0,0,10,10">
-            <StackPanel Orientation="Vertical">
-              <TextBlock Text="{Binding BookSlot0Header}" Foreground="#FFB65E" FontSize="13.5" FontWeight="Bold" Margin="0,0,0,4"/>
-              <TextBlock Text="{Binding BookSlot0Status}" Foreground="#EDF5FF" FontSize="12.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
-              <TextBlock Text="{Binding BookSlot0MathCue}" Foreground="#B7C7D9" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,10"/>
-              <Button x:Name="BtnBookJump0" Content="{Binding BookSlot0Action}" Padding="10,5"/>
+        <Border Grid.Row="2" Background="#182535" BorderBrush="#34485C" BorderThickness="1" CornerRadius="8" Padding="10,6" Margin="0,0,0,10">
+          <Grid VerticalAlignment="Center">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+              <TextBlock Text="筛选视图：" Foreground="#B7C7D9" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0"/>
+              <Button x:Name="BtnBookFilterAll" Content="全部 15 项" Padding="10,5" Margin="0,0,6,0"/>
+              <Button x:Name="BtnBookFilterOpen" Content="复发 / 待攻克 / 待验收" Padding="10,5" Margin="0,0,6,0"/>
+              <Button x:Name="BtnBookFilterResolved" Content="已消解归档" Padding="10,5"/>
             </StackPanel>
-          </Border>
-
-          <!-- Priority Slot 1 -->
-          <Border Grid.Row="0" Grid.Column="1" Background="#182535" BorderBrush="#53DFED" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,10,10">
-            <StackPanel Orientation="Vertical">
-              <TextBlock Text="{Binding BookSlot1Header}" Foreground="#53DFED" FontSize="13.5" FontWeight="Bold" Margin="0,0,0,4"/>
-              <TextBlock Text="{Binding BookSlot1Status}" Foreground="#EDF5FF" FontSize="12.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
-              <TextBlock Text="{Binding BookSlot1MathCue}" Foreground="#B7C7D9" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,10"/>
-              <Button x:Name="BtnBookJump1" Content="{Binding BookSlot1Action}" Padding="10,5"/>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+              <TextBlock Text="双门禁消解原则：可视化反证 + 迁移验收" Foreground="#79E4DD" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,12,0"/>
+              <Button x:Name="BtnBookScrollUp" Content="上一页" Padding="9,5" Margin="0,0,6,0"/>
+              <Button x:Name="BtnBookScrollDown" Content="下一页" Padding="9,5"/>
             </StackPanel>
-          </Border>
+          </Grid>
+        </Border>
 
-          <!-- Priority Slot 2 -->
-          <Border Grid.Row="0" Grid.Column="2" Background="#182535" BorderBrush="#53DFED" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,0,10">
-            <StackPanel Orientation="Vertical">
-              <TextBlock Text="{Binding BookSlot2Header}" Foreground="#53DFED" FontSize="13.5" FontWeight="Bold" Margin="0,0,0,4"/>
-              <TextBlock Text="{Binding BookSlot2Status}" Foreground="#EDF5FF" FontSize="12.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
-              <TextBlock Text="{Binding BookSlot2MathCue}" Foreground="#B7C7D9" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,10"/>
-              <Button x:Name="BtnBookJump2" Content="{Binding BookSlot2Action}" Padding="10,5"/>
-            </StackPanel>
-          </Border>
-
-          <!-- Priority Slot 3 -->
-          <Border Grid.Row="1" Grid.Column="0" Background="#182535" BorderBrush="#4CDCC9" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,10,0">
-            <StackPanel Orientation="Vertical">
-              <TextBlock Text="{Binding BookSlot3Header}" Foreground="#4CDCC9" FontSize="13.5" FontWeight="Bold" Margin="0,0,0,4"/>
-              <TextBlock Text="{Binding BookSlot3Status}" Foreground="#EDF5FF" FontSize="12.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
-              <TextBlock Text="{Binding BookSlot3MathCue}" Foreground="#B7C7D9" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,10"/>
-              <Button x:Name="BtnBookJump3" Content="{Binding BookSlot3Action}" Padding="10,5"/>
-            </StackPanel>
-          </Border>
-
-          <!-- Priority Slot 4 -->
-          <Border Grid.Row="1" Grid.Column="1" Background="#182535" BorderBrush="#4CDCC9" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,10,0">
-            <StackPanel Orientation="Vertical">
-              <TextBlock Text="{Binding BookSlot4Header}" Foreground="#4CDCC9" FontSize="13.5" FontWeight="Bold" Margin="0,0,0,4"/>
-              <TextBlock Text="{Binding BookSlot4Status}" Foreground="#EDF5FF" FontSize="12.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
-              <TextBlock Text="{Binding BookSlot4MathCue}" Foreground="#B7C7D9" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,10"/>
-              <Button x:Name="BtnBookJump4" Content="{Binding BookSlot4Action}" Padding="10,5"/>
-            </StackPanel>
-          </Border>
-
-          <!-- Book Footer Tip Card -->
-          <Border Grid.Row="1" Grid.Column="2" Background="#EDF5FF" CornerRadius="10" Padding="14">
-            <StackPanel Orientation="Vertical">
-              <TextBlock Text="双门禁消解原则" Foreground="#38BDF8" FontSize="14" FontWeight="Bold" Margin="0,0,0,8"/>
-              <TextBlock Text="门禁 1：必须在左侧实验台完成必需的可视化反证操作（如标尺测高、晶格平台、ΔT=0 热流检查）。" Foreground="#3F5266" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,6"/>
-              <TextBlock Text="门禁 2：通过同源变式迁移题验收后才可转为 RESOLVED；答错复发则置顶标红复盘。" Foreground="#3F5266" FontSize="11.5" TextWrapping="Wrap"/>
-            </StackPanel>
-          </Border>
-        </Grid>
+        <kit:MisconceptionBookCanvas x:Name="BookListCanvas" Grid.Row="3" ClipToBounds="True" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
       </Grid>
 
       <!-- VIEW 3: Standardized 3-Zone Inquiry Workbench (Ch1..Ch5) -->
