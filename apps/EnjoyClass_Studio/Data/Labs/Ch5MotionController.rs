@@ -40,6 +40,14 @@ public class Ch5MotionController
         }
     }
 
+    private void DispatchCore(string controlId, string eventType, float numVal, string strVal)
+    {
+        if (_win.Tutor != null && _win.Tutor.CoreClient != null)
+        {
+            _win.Tutor.CoreClient.DispatchAction("ch05_dual_graph", controlId, eventType, numVal, strVal);
+        }
+    }
+
     public void ConfigureCharts()
     {
         if (_win.ChartST != null)
@@ -55,6 +63,7 @@ public class Ch5MotionController
             _win.ChartST.OnCursorScrubbed = (float scrubbedT) => {
                 Playing = false;
                 _win.Ch5PlayLabel = "播放";
+                DispatchCore("scrub_time_s", "drag_end", scrubbedT, "");
                 SyncAtTime(scrubbedT);
             };
         }
@@ -71,6 +80,7 @@ public class Ch5MotionController
             _win.ChartVT.OnCursorScrubbed = (float scrubbedT) => {
                 Playing = false;
                 _win.Ch5PlayLabel = "播放";
+                DispatchCore("scrub_time_s", "drag_end", scrubbedT, "");
                 SyncAtTime(scrubbedT);
             };
         }
@@ -118,6 +128,7 @@ public class Ch5MotionController
                 }
                 if (_win.ChartST != null) { _win.ChartST.SetSamples(_ts, _ss, 101); }
                 if (_win.ChartVT != null) { _win.ChartVT.SetSamples(_ts, _vs, 101); }
+                DispatchCore("cart_free_drag_m", "drag_end", newPosM, "");
                 SyncAtTime(TSec);
             };
         }
@@ -156,6 +167,8 @@ public class Ch5MotionController
     public void ApplyMode(int mode)
     {
         Mode = mode;
+        string modeStr = mode == 0 ? "stationary" : (mode == 1 ? "uniform_linear" : (mode == 2 ? "uniform_accel" : (mode == 3 ? "free_drag" : "stop_segment")));
+        DispatchCore("mode_switch", "toggle", (float)mode, modeStr);
         if (mode != 3)
         {
             int i = 0;
@@ -199,7 +212,7 @@ public class Ch5MotionController
             _win.TelemetryReadout = "Ch5 运动学 | t = " + LabPresetsCatalog.Fmt1(TSec) + " s | s = " + LabPresetsCatalog.Fmt1(sVal) + " m | v = " + LabPresetsCatalog.Fmt1(vVal) + " m/s";
         }
         RefreshSnapshot();
-        if (_win.ActiveRoute == 5) { _win.SnapshotPreview = _win.StateCh5.SnapshotJson; }
+        if (_win.ActiveRoute == 5 && _win.StateCh5 != null) { _win.SnapshotPreview = _win.StateCh5.SnapshotJson; }
         BindingEngine.Flush();
     }
 
@@ -223,6 +236,10 @@ public class Ch5MotionController
         float sVal = EvalS(TSec);
         float vVal = EvalV(TSec);
         string modeStr = Mode == 0 ? "stationary" : (Mode == 1 ? "uniform_linear" : (Mode == 2 ? "uniform_accel" : (Mode == 3 ? "free_drag" : "stop_segment")));
-        st.SnapshotJson = "{\"schema_version\":\"2.0.0\",\"chapter_id\":\"g8a_ch05\",\"lab_id\":\"ch05_dual_graph\",\"state\":\"" + st.MisconceptionStatus + "\",\"domain_state\":{\"mode\":\"" + modeStr + "\",\"t_s\":" + LabPresetsCatalog.Fmt1(TSec) + ",\"s_m\":" + LabPresetsCatalog.Fmt1(sVal) + ",\"v_ms\":" + LabPresetsCatalog.Fmt1(vVal) + "}}";
+        st.SnapshotJson = "{\"schema_version\":\"2.0.0\",\"chapter_id\":\"g8a_ch05\",\"lab_id\":\"ch05_dual_graph\",\"state\":\"" + st.MisconceptionStatus + "\",\"domain_state\":{\"kind\":\"kinematics\",\"mode\":\"" + modeStr + "\",\"t_s\":" + LabPresetsCatalog.Fmt1(TSec) + ",\"s_m\":" + LabPresetsCatalog.Fmt1(sVal) + ",\"v_ms\":" + LabPresetsCatalog.Fmt1(vVal) + "}}";
+        if (_win.Tutor != null && _win.Tutor.CoreClient != null)
+        {
+            _win.Tutor.CoreClient.RecordNativeSnapshot("ch05_dual_graph", st.SnapshotJson);
+        }
     }
 }
