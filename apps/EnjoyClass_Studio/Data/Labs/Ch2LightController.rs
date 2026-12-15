@@ -23,6 +23,26 @@ public class Ch2LightController
         _win = win;
     }
 
+    private string CurrentLabId()
+    {
+        if (SubMode == 0) { return "ch02_plane_mirror"; }
+        if (SubMode == 1) { return "ch02_reflection_protractor"; }
+        return "ch02_pinhole_shadow";
+    }
+
+    private void DispatchCore(string controlId, string eventType, float numVal, string strVal)
+    {
+        if (_win.Tutor != null && _win.Tutor.CoreClient != null)
+        {
+            _win.Tutor.CoreClient.DispatchAction(CurrentLabId(), controlId, eventType, numVal, strVal);
+        }
+    }
+
+    public float EffectiveIncidentDeg()
+    {
+        return Math.Clampf((90.0f - ReflectSurfDeg) + MirrorRotDeg, 0.0f, 89.0f);
+    }
+
     public void Wire()
     {
         if (_win.LightCanvas != null)
@@ -30,6 +50,7 @@ public class Ch2LightController
             _win.LightCanvas.OnMirrorUCmDragged = (float newU) => {
                 MirrorUCm = newU;
                 VisualDone = true;
+                DispatchCore("mirror_u_cm", "drag_end", MirrorUCm, "");
                 Sync();
             };
         }
@@ -43,9 +64,9 @@ public class Ch2LightController
         {
             _win.BtnCh2ActionA.Click += (object s, RoutedEventArgs e) => {
                 VisualDone = true;
-                if (SubMode == 0) { MirrorUCm = 240.0f; }
-                else if (SubMode == 1) { MirrorRotDeg = 0.0f; }
-                else { PinholeApMm = 2.0f; ShadowCompare = false; }
+                if (SubMode == 0) { MirrorUCm = 240.0f; DispatchCore("mirror_u_cm", "drag_end", MirrorUCm, ""); }
+                else if (SubMode == 1) { MirrorRotDeg = 0.0f; DispatchCore("mirror_rotate_knob", "drag_end", MirrorRotDeg, ""); }
+                else { PinholeApMm = 2.0f; ShadowCompare = false; DispatchCore("pinhole_aperture_slider", "drag_end", PinholeApMm, ""); }
                 Sync();
             };
         }
@@ -53,9 +74,9 @@ public class Ch2LightController
         {
             _win.BtnCh2ActionB.Click += (object s, RoutedEventArgs e) => {
                 VisualDone = true;
-                if (SubMode == 0) { MirrorUCm = 80.0f; }
-                else if (SubMode == 1) { MirrorRotDeg = 10.0f; }
-                else { PinholeApMm = 40.0f; ShadowCompare = false; }
+                if (SubMode == 0) { MirrorUCm = 80.0f; DispatchCore("mirror_u_cm", "drag_end", MirrorUCm, ""); }
+                else if (SubMode == 1) { MirrorRotDeg = 10.0f; DispatchCore("mirror_rotate_knob", "drag_end", MirrorRotDeg, ""); }
+                else { PinholeApMm = 40.0f; ShadowCompare = false; DispatchCore("pinhole_aperture_slider", "drag_end", PinholeApMm, ""); }
                 Sync();
             };
         }
@@ -63,9 +84,9 @@ public class Ch2LightController
         {
             _win.BtnCh2ActionC.Click += (object s, RoutedEventArgs e) => {
                 VisualDone = true;
-                if (SubMode == 0) { _win.StateCh2.SetHighlight("mirror_ruler_height", "pulse_blue", 3.0f); }
-                else if (SubMode == 1) { MirrorRotDeg = -10.0f; }
-                else { ShadowCompare = !ShadowCompare; }
+                if (SubMode == 0) { _win.StateCh2.SetHighlight("mirror_ruler_height", "pulse_blue", 3.0f); DispatchCore("mirror_ruler_check", "toggle", 1.0f, "on"); }
+                else if (SubMode == 1) { MirrorRotDeg = -10.0f; DispatchCore("mirror_rotate_knob", "drag_end", MirrorRotDeg, ""); }
+                else { ShadowCompare = !ShadowCompare; DispatchCore("shadow_compare_toggle", "toggle", ShadowCompare ? 1.0f : 0.0f, ShadowCompare ? "on" : "off"); }
                 Sync();
             };
         }
@@ -73,8 +94,17 @@ public class Ch2LightController
 
     public void ToggleEvidence()
     {
-        if (SubMode == 1) { PaperFolded = !PaperFolded; }
-        else if (SubMode == 2) { PinholeShape = (PinholeShape + 1) % 3; }
+        if (SubMode == 1)
+        {
+            PaperFolded = !PaperFolded;
+            DispatchCore("paper_fold_btn", "toggle", PaperFolded ? 1.0f : 0.0f, PaperFolded ? "on" : "off");
+        }
+        else if (SubMode == 2)
+        {
+            PinholeShape = (PinholeShape + 1) % 3;
+            string sName = PinholeShape == 0 ? "circle" : (PinholeShape == 1 ? "triangle" : "square");
+            DispatchCore("aperture_shape_selector", "toggle", (float)PinholeShape, sName);
+        }
         else { return; }
         VisualDone = true;
         Sync();
@@ -102,12 +132,19 @@ public class Ch2LightController
             _win.Ch2ActionBLabel = "大孔 40 mm";
             _win.Ch2ActionCLabel = "切换影子对比";
         }
+        if (_win.Tutor != null && _win.Tutor.CoreClient != null)
+        {
+            _win.Tutor.CoreClient.SwitchLab(CurrentLabId());
+        }
         Sync();
     }
 
     public void Sync()
     {
-        ReflectSurfDeg = Math.Clampf(ReflectSurfDeg, 1.0f + MirrorRotDeg, 90.0f + MirrorRotDeg);
+        // Keep base surface angle immutable under mirror rotation; only clamp effective incident angle.
+        float effInc = EffectiveIncidentDeg();
+        float alphaDeg = LabPresetsCatalog.PlaneMirrorVisualAngleDeg(160.0f, MirrorUCm);
+
         InquiryLabState st = _win.StateCh2;
         string hiId = (st != null && st.ActiveHighlight != null) ? st.ActiveHighlight.TargetElementId : "";
         if (_win.ActiveRoute == 2) { _win.Instruments.ReadInstrument(); }
@@ -119,15 +156,12 @@ public class Ch2LightController
 
         if (SubMode == 0)
         {
-            float alphaDeg = 53.1f * (80.0f / MirrorUCm);
-            if (alphaDeg > 65.0f) { alphaDeg = 65.0f; }
             _win.Ch2SummaryTitle = "平面镜成像特点：像高 = 物高 = 160.0 cm | 像距 v = 物距 u = " + LabPresetsCatalog.Fmt1(MirrorUCm) + " cm";
             _win.Ch2SummaryDetail = "当前人眼视角张角约 " + LabPresetsCatalog.Fmt1(alphaDeg) + " 度：向后退远时像的实际高度不变，仅视角夹角缩小。";
             if (_win.ActiveRoute == 2) { _win.TelemetryReadout = "Ch2 光现象 | 平面镜 u=v=" + LabPresetsCatalog.Fmt1(MirrorUCm) + " cm | 像高=160 cm"; }
         }
         else if (SubMode == 1)
         {
-            float effInc = Math.Clampf((90.0f - ReflectSurfDeg) + MirrorRotDeg, 0.0f, 89.0f);
             float defl = 2.0f * MirrorRotDeg;
             _win.Ch2SummaryTitle = "反射定律量角器：入射角 i = 反射角 r = " + LabPresetsCatalog.Fmt1(effInc) + " 度 | 反射光线偏转 " + LabPresetsCatalog.Fmt1(defl) + " 度";
             _win.Ch2SummaryDetail = "法线始终垂直于镜面（0 度基准）：镜面转过 " + LabPresetsCatalog.Fmt1(MirrorRotDeg) + " 度时，法线同步转 " + LabPresetsCatalog.Fmt1(MirrorRotDeg) + " 度，反射光线转 2 倍角度。";
@@ -146,7 +180,7 @@ public class Ch2LightController
             _win.Ch2SummaryDetail = "镜面与光源没有移动，反射方向不变。右半纸板已折离原平面，因此板上看不到反射光迹。";
         }
         RefreshSnapshot();
-        if (_win.ActiveRoute == 2) { _win.SnapshotPreview = st.SnapshotJson; }
+        if (_win.ActiveRoute == 2 && st != null) { _win.SnapshotPreview = st.SnapshotJson; }
         BindingEngine.Flush();
     }
 
@@ -155,6 +189,27 @@ public class Ch2LightController
         InquiryLabState st = _win.StateCh2;
         if (st == null) { return; }
         string subStr = SubMode == 0 ? "plane_mirror" : (SubMode == 1 ? "reflection_protractor" : "pinhole_shadow");
-        st.SnapshotJson = "{\"schema_version\":\"2.0.0\",\"chapter_id\":\"g8a_ch02\",\"lab_id\":\"ch02_" + subStr + "\",\"state\":\"" + st.MisconceptionStatus + "\",\"domain_state\":{\"sub_mode\":\"" + subStr + "\",\"incidence_deg\":" + LabPresetsCatalog.Fmt1(90.0f - ReflectSurfDeg + MirrorRotDeg) + ",\"mirror_rotation_deg\":" + LabPresetsCatalog.Fmt1(MirrorRotDeg) + ",\"u_cm\":" + LabPresetsCatalog.Fmt1(MirrorUCm) + ",\"image_height_cm\":160.0,\"aperture_mm\":" + LabPresetsCatalog.Fmt1(PinholeApMm) + ",\"paper_folded\":" + (PaperFolded ? "true" : "false") + ",\"aperture_shape\":" + PinholeShape + "}}";
+        float effInc = EffectiveIncidentDeg();
+        float surfAngle = 90.0f - effInc;
+        float alphaDeg = LabPresetsCatalog.PlaneMirrorVisualAngleDeg(160.0f, MirrorUCm);
+        string shapeStr = PinholeShape == 0 ? "circle" : (PinholeShape == 1 ? "triangle" : "square");
+        st.SnapshotJson = "{\"schema_version\":\"2.0.0\",\"chapter_id\":\"g8a_ch02\",\"lab_id\":\"ch02_" + subStr
+            + "\",\"state\":\"" + st.MisconceptionStatus
+            + "\",\"domain_state\":{\"kind\":\"optics_phenomena\",\"sub_mode\":\"" + subStr
+            + "\",\"u_cm\":" + LabPresetsCatalog.Fmt1(MirrorUCm)
+            + ",\"v_cm\":" + LabPresetsCatalog.Fmt1(MirrorUCm)
+            + ",\"image_height_cm\":160.0,\"visual_angle_deg\":" + LabPresetsCatalog.Fmt1(alphaDeg)
+            + ",\"surface_angle_deg\":" + LabPresetsCatalog.Fmt1(surfAngle)
+            + ",\"incident_angle_deg\":" + LabPresetsCatalog.Fmt1(effInc)
+            + ",\"reflected_angle_deg\":" + LabPresetsCatalog.Fmt1(effInc)
+            + ",\"mirror_rotation_deg\":" + LabPresetsCatalog.Fmt1(MirrorRotDeg)
+            + ",\"reflected_deflection_deg\":" + LabPresetsCatalog.Fmt1(2.0f * MirrorRotDeg)
+            + ",\"screen_folded\":" + (PaperFolded ? "true" : "false")
+            + ",\"aperture_mm\":" + LabPresetsCatalog.Fmt1(PinholeApMm)
+            + ",\"aperture_shape\":\"" + shapeStr + "\"}}";
+        if (_win.Tutor != null && _win.Tutor.CoreClient != null)
+        {
+            _win.Tutor.CoreClient.RecordNativeSnapshot("ch02_" + subStr, st.SnapshotJson);
+        }
     }
 }

@@ -191,12 +191,12 @@ public class StudioThermalPhaseCanvas : CustomDrawElement
         float tx = artX + 188.0f * scale;
         float ty = artY + 64.0f * scale;
         dc.DrawLine(artX + 166.0f * scale, artY + 98.0f * scale, tx, ty + 16.0f, guide, 1.1f);
-        string temp = TempC == 48.0f ? "48.0 °C" : ("" + TempC + " °C");
+        string temp = LabPresetsCatalog.Fmt1(TempC) + " °C";
         Readout(dc, temp, tx, ty, 91.0f, iceInk);
-        Readout(dc, platform ? "吸热拆解 · 温度恒定" : "微观晶格透视", lx - 79.0f,
+        Readout(dc, platform ? (HeaterOn ? "吸热拆解 · 温度恒定" : "已熄火 · 熔化停滞") : "微观晶格透视", lx - 79.0f,
             ly + lr + 12.0f, 157.0f, iceInk);
-        dc.DrawText(HeaterOn ? "酒精灯 · 持续加热" : "酒精灯 · 已熄火", 19.0f, h - 25.0f,
-            185.0f, 18.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AmberAccent());
+        dc.DrawText(HeaterOn ? "酒精灯 · 持续加热" : "酒精灯 · 已熄火（停止熔化）", 19.0f, h - 25.0f,
+            205.0f, 18.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AmberAccent());
 
         float rigRight = artX + 280.0f * scale;
         float railStart = rigRight + 14.0f;
@@ -256,7 +256,6 @@ public class StudioThermalPhaseCanvas : CustomDrawElement
         _materials.Metal(dc, cx + 30.0f, topY + 14.0f, 8.0f, 15.0f, 3.0f);
         dc.StrokeEllipse(cx, topY + 26.0f, 32.0f, 5.0f, ParseUtil.ParseColor("#A4A7BEC7"), 2.0f);
 
-
         // The pressure setting is for the sealed inner tube only; the
         // surrounding water is still the reference bath.
         dc.FillRoundedRect(cx - 24.0f, topY + 9.0f, 48.0f, 10.0f, 3.0f, 3.0f, ParseUtil.ParseColor("#FF293745"));
@@ -282,18 +281,23 @@ public class StudioThermalPhaseCanvas : CustomDrawElement
             dc.DrawLine(cx + 42.0f, topY + outerH * 0.52f, cx + 64.0f, topY + outerH * 0.52f, zCol, 2.0f);
         }
 
-        // Right telemetry card
+        // Right telemetry card (Clausius-Clapeyron boiling point readout)
+        float bpC = LabPresetsCatalog.ComputeBoilingPointC(PressureKpa);
+        float innerC = bpC < 100.0f ? bpC : 100.0f;
+        float deltaT = 100.0f - innerC;
         float rx = w * 0.62f;
         float rw = w - rx - 24.0f;
         dc.FillRoundedRect(rx, 58.0f, rw, outerH, 8.0f, 8.0f, PhysicsThemeTokens.BenchBackground());
         dc.StrokeRoundedRect(rx, 58.0f, rw, outerH, 8.0f, 8.0f, hiFlux ? PhysicsThemeTokens.PulseOrangeStroke() : PhysicsThemeTokens.GridLine(), hiFlux ? 2.4f : 1.0f);
-        string statusTxt = InnerBoiling ? "小试管状态：正在剧烈沸腾！(降压恢复 ΔT > 0)" : "小试管状态：不沸腾！(ΔT = 0 C，净热流归零)";
+        string statusTxt = InnerBoiling
+            ? ("小试管状态：正在剧烈沸腾！(沸点 " + LabPresetsCatalog.Fmt1(bpC) + "°C，ΔT = " + LabPresetsCatalog.Fmt1(deltaT) + "°C)")
+            : ("小试管状态：不沸腾！(当前沸点 " + LabPresetsCatalog.Fmt1(bpC) + "°C，ΔT = 0.0°C)");
         dc.DrawText(statusTxt, rx + 12.0f, 74.0f, rw - 24.0f, 38.0f, "Droid Sans Fallback", 12.5f, InnerBoiling ? PhysicsThemeTokens.AmberAccent() : PhysicsThemeTokens.CobaltPrimary());
-        dc.DrawText("外杯水温：100 °C（模型基准）", rx + 12.0f, 107.0f, rw - 24.0f, 19.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AxisInk());
-        string pair = InnerBoiling ? "内管较冷：外杯 → 内管有净热流"
-            : (PressureKpa > 110.0f ? "内管沸点高于外杯水温" : "内外同温：无持续净热流");
-        dc.DrawText(pair, rx + 12.0f, 132.0f, rw - 24.0f, 18.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AxisInk());
-        dc.DrawText("气压越低，液体沸点越低。抽气至 58 kPa 时管内沸点降至约 84.8 C，与 100 C 外杯产生温差从而持续吸热复沸。", rx + 12.0f, 164.0f, rw - 24.0f, 80.0f, "Droid Sans Fallback", 11.5f, PhysicsThemeTokens.AxisInk());
+        dc.DrawText("外杯水温：100.0 °C | 内管水温：" + LabPresetsCatalog.Fmt1(innerC) + " °C", rx + 12.0f, 112.0f, rw - 24.0f, 19.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AxisInk());
+        string pair = InnerBoiling ? "内管较冷：外杯 → 内管有持续净热流"
+            : (bpC > 100.1f ? "加压使内管沸点高于外杯水温，达不到沸点" : "内外同温：无持续净热流");
+        dc.DrawText(pair, rx + 12.0f, 136.0f, rw - 24.0f, 18.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AxisInk());
+        dc.DrawText("气压越低，液体沸点越低。拖动下方气压-沸点曲线或点击按钮将气压降至 58 kPa，沸点降至约 84.8°C，与外杯恢复温差而复沸。", rx + 12.0f, 164.0f, rw - 24.0f, 80.0f, "Droid Sans Fallback", 11.5f, PhysicsThemeTokens.AxisInk());
     }
 
     private void RenderWhiteGas(DrawingContext dc, float w, float h)
