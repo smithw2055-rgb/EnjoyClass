@@ -32,6 +32,11 @@ typedef struct EcSessionOpaque* EcSessionHandle;
 ENJOYCLASS_API EcSessionHandle ec_session_create(const char* student_id);
 ENJOYCLASS_API void ec_session_destroy(EcSessionHandle handle);
 
+// Loads transfer/*.json and tutor_rules_g8a.json from curriculum_dir. Returns item count or -1.
+ENJOYCLASS_API int ec_session_load_curriculum_dir(
+    EcSessionHandle handle,
+    const char* curriculum_dir);
+
 // Returns 1 on success, 0 on unknown lab_id or invalid handle.
 ENJOYCLASS_API int ec_session_switch_lab(EcSessionHandle handle, const char* lab_id);
 
@@ -49,10 +54,30 @@ ENJOYCLASS_API int ec_get_snapshot_json(
     char* out_buf,
     size_t buf_cap);
 
-// Invokes HybridTutorRouter grounded in current PhysicsSnapshot and writes TutorTurnOutput JSON.
+// Invokes HybridTutorRouter synchronously grounded in current PhysicsSnapshot.
 ENJOYCLASS_API int ec_tutor_respond_json(
     EcSessionHandle handle,
     const char* input_json,
+    char* out_buf,
+    size_t buf_cap);
+
+// Starts a non-blocking async tutor turn (returns 1 if queued, 0 on invalid handle).
+ENJOYCLASS_API int ec_tutor_respond_async(
+    EcSessionHandle handle,
+    const char* input_json);
+
+// Polls the next queued tutor stream event JSON ({"type":"token",...} or {"type":"complete",...}).
+// Returns bytes written (>0), 0 if queue is currently empty, or negative error code.
+ENJOYCLASS_API int ec_tutor_poll_event_json(
+    EcSessionHandle handle,
+    char* out_buf,
+    size_t buf_cap);
+
+// Writes next isomorphic transfer quiz JSON for tag_code (rotating past exclude_item_id).
+ENJOYCLASS_API int ec_get_next_transfer_item_json(
+    EcSessionHandle handle,
+    const char* tag_code,
+    const char* exclude_item_id,
     char* out_buf,
     size_t buf_cap);
 
@@ -70,6 +95,32 @@ ENJOYCLASS_API int ec_record_transfer_attempt(
     const char* math_gap_id,
     int passed,
     uint64_t timestamp_ms);
+
+// Immediately persists a sync-lesson record (0..21). Returns 1 on success, 0 on failure, -1 if invalid.
+ENJOYCLASS_API int ec_save_sync_lesson(
+    EcSessionHandle handle,
+    int section_index,
+    int phase,
+    int observed_mask,
+    int misses,
+    int prediction,
+    const char* record_a,
+    const char* record_b,
+    const char* reason,
+    uint64_t timestamp_ms);
+
+// Immediately persists a capstone evidence record (0..8). Returns 1 on success, 0 on failure, -1 if invalid.
+ENJOYCLASS_API int ec_save_capstone(
+    EcSessionHandle handle,
+    int capstone_index,
+    const char* evidence_text,
+    uint64_t timestamp_ms);
+
+// Writes all persisted sync-lesson & capstone records as JSON into out_buf.
+ENJOYCLASS_API int ec_get_sync_state_json(
+    EcSessionHandle handle,
+    char* out_buf,
+    size_t buf_cap);
 
 // Writes the student's priority-sorted Misconception Book JSON into out_buf.
 ENJOYCLASS_API int ec_get_misconception_book_json(
