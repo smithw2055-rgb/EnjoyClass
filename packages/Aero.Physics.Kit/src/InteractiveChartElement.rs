@@ -223,18 +223,31 @@ public class InteractiveChartElement : CustomDrawElement
             dc.DrawText(YAxisLabel, 6.0f, padT, 38.0f, 18.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AxisInk());
         }
 
-        // Gridlines (4x4)
-        int g = 1;
-        while (g <= 4)
+        // Five intervals for distance, six for speed, four for temperature.
+        int rows = MaxY == 25.0f ? 5 : (MaxY == 6.0f ? 6 : 4);
+        int g = 0;
+        while (g <= rows)
         {
-            float gx = padL + innerW * (g * 0.25f);
-            float gy = padT + innerH * (g * 0.25f);
-            dc.DrawLine(gx, padT, gx, padT + innerH, PhysicsThemeTokens.GridLine(), 1.0f);
+            float gy = padT + innerH * (float)g / (float)rows;
+            float yVal = MaxY - spanY * (float)g / (float)rows;
+            if (g > 0)
+            {
+                dc.DrawText("" + (int)yVal, 12.0f, gy - 7.0f, 32.0f, 15.0f, "Droid Sans Fallback", 10.5f, PhysicsThemeTokens.SlateMuted());
+            }
             dc.DrawLine(padL, gy, padL + innerW, gy, PhysicsThemeTokens.GridLine(), 1.0f);
             g = g + 1;
         }
 
-        // Axes (highlight Y-axis stroke when requested by AI directive)
+        int cols = MaxX == 120.0f ? 6 : 5;
+        g = 0;
+        while (g <= cols)
+        {
+            float gx = padL + innerW * (float)g / (float)cols;
+            dc.DrawLine(gx, padT, gx, padT + innerH, PhysicsThemeTokens.GridLine(), 1.0f);
+            float xVal = MinX + spanX * (float)g / (float)cols;
+            dc.DrawText("" + (int)xVal, gx - 7.0f, padT + innerH + 6.0f, 30.0f, 16.0f, "Droid Sans Fallback", 10.5f, PhysicsThemeTokens.SlateMuted());
+            g = g + 1;
+        }
         uint yAxisCol = HighlightYAxis ? PhysicsThemeTokens.PulseOrangeStroke() : PhysicsThemeTokens.AxisInk();
         float yAxisW = HighlightYAxis ? 3.2f : 1.5f;
         dc.DrawLine(padL, padT, padL, padT + innerH, yAxisCol, yAxisW);

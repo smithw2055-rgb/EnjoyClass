@@ -5,25 +5,25 @@ import Aero.UI;
 import RealScript.Math;
 
 // Unified visual palette & 4-stage inquiry state tokens for Grade 8 physics labs.
-// Light workbench (#F8FAFC) + dark slate telemetry bar (#1E293B) + cobalt/amber/teal semantics.
+// Dark workbench with cyan, amber and teal traces.
 public class PhysicsThemeTokens
 {
-    public static uint BenchBackground() { return ParseUtil.ParseColor("#FFF8FAFC"); }
+    public static uint BenchBackground() { return ParseUtil.ParseColor("#FF0D1521"); }
     public static uint TelemetrySurface() { return ParseUtil.ParseColor("#FF1E293B"); }
-    public static uint CardSurface() { return ParseUtil.ParseColor("#FFFFFFFF"); }
-    public static uint GridLine() { return ParseUtil.ParseColor("#FFCBD5E1"); }
-    public static uint AxisInk() { return ParseUtil.ParseColor("#FF334155"); }
-    public static uint CobaltPrimary() { return ParseUtil.ParseColor("#FF1D4ED8"); }  // Distance / Freq / Cooling
-    public static uint AmberAccent() { return ParseUtil.ParseColor("#FFEA580C"); }    // Velocity / Amp / Heating
-    public static uint TealSecondary() { return ParseUtil.ParseColor("#FF0D9488"); }  // Strobe / Coexistence / TrueVal
+    public static uint CardSurface() { return ParseUtil.ParseColor("#FF182535"); }
+    public static uint GridLine() { return ParseUtil.ParseColor("#FF34485C"); }
+    public static uint AxisInk() { return ParseUtil.ParseColor("#FFDBE7F3"); }
+    public static uint CobaltPrimary() { return ParseUtil.ParseColor("#FF53DFED"); }  // Distance / Freq / Cooling
+    public static uint AmberAccent() { return ParseUtil.ParseColor("#FFFFB65E"); }    // Velocity / Amp / Heating
+    public static uint TealSecondary() { return ParseUtil.ParseColor("#FF4CDCC9"); }  // Strobe / Coexistence / TrueVal
 
     // Extended semantic tokens for AI highlight pulses & status pills
-    public static uint PulseBlueStroke() { return ParseUtil.ParseColor("#FF1D4ED8"); }
+    public static uint PulseBlueStroke() { return ParseUtil.ParseColor("#FF53DFED"); }
     public static uint PulseBlueFill() { return ParseUtil.ParseColor("#261D4ED8"); }
-    public static uint PulseOrangeStroke() { return ParseUtil.ParseColor("#FFEA580C"); }
+    public static uint PulseOrangeStroke() { return ParseUtil.ParseColor("#FFFFB65E"); }
     public static uint PulseOrangeFill() { return ParseUtil.ParseColor("#26EA580C"); }
     public static uint TealSoftFill() { return ParseUtil.ParseColor("#220D9488"); }
-    public static uint SlateMuted() { return ParseUtil.ParseColor("#FF64748B"); }
+    public static uint SlateMuted() { return ParseUtil.ParseColor("#FF9DB1C6"); }
     public static uint DarkSnapshotBg() { return ParseUtil.ParseColor("#FF0F172A"); }
 }
 

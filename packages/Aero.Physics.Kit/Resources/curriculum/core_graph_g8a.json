@@ -12,8 +12,8 @@
       "mathLinks": [
         {
           "id": "math_wave_axes",
-          "skill": "波形图横轴(频率/周期)与纵轴(振幅)读数",
-          "probeCue": "先分清波形图横轴(时间/周期密度)与纵轴(振幅高度)，再对比音调与响度。"
+          "skill": "时域波形图的周期与振幅读数",
+          "probeCue": "横轴表示时间，纵轴表示瞬时信号。比较等时窗内的周期数和偏离平衡位置的最大值。"
         }
       ]
     },
@@ -183,9 +183,107 @@
           "probeCue": "先读纵轴物理量(s 或 v)，再判斜率(s-t 斜率是速度，v-t 水平线表示匀速)。"
         }
       ]
+    },
+    {
+      "id": "phy_sound_noise",
+      "name": "噪声及其控制",
+      "domain": "声与光",
+      "stdCodes": [],
+      "misconceptionTags": [],
+      "mathLinks": []
+    },
+    {
+      "id": "phy_sound_spectrum",
+      "name": "人耳听不到的声音",
+      "domain": "声与光",
+      "stdCodes": [],
+      "misconceptionTags": [],
+      "mathLinks": []
+    },
+    {
+      "id": "phy_lens_types",
+      "name": "透镜",
+      "domain": "声与光",
+      "stdCodes": [],
+      "misconceptionTags": [],
+      "mathLinks": []
+    },
+    {
+      "id": "phy_lens_application",
+      "name": "透镜的应用",
+      "domain": "声与光",
+      "stdCodes": [],
+      "misconceptionTags": [],
+      "mathLinks": []
+    },
+    {
+      "id": "phy_opt_invisible",
+      "name": "人眼看不见的光",
+      "domain": "声与光",
+      "stdCodes": [],
+      "misconceptionTags": [],
+      "mathLinks": []
+    },
+    {
+      "id": "phy_phase_temperature",
+      "name": "物质的三态与温度测量",
+      "domain": "物质的形态和变化",
+      "stdCodes": [],
+      "misconceptionTags": [],
+      "mathLinks": []
+    },
+    {
+      "id": "phy_phase_sublimation",
+      "name": "升华和凝华",
+      "domain": "物质的形态和变化",
+      "stdCodes": [],
+      "misconceptionTags": [],
+      "mathLinks": []
+    },
+    {
+      "id": "phy_phase_cycle",
+      "name": "水循环",
+      "domain": "物质的形态和变化",
+      "stdCodes": [],
+      "misconceptionTags": [],
+      "mathLinks": []
+    },
+    {
+      "id": "phy_motion_measure",
+      "name": "长度与时间的测量",
+      "domain": "机械运动",
+      "stdCodes": [],
+      "misconceptionTags": [],
+      "mathLinks": []
+    },
+    {
+      "id": "phy_motion_relative",
+      "name": "运动的相对性",
+      "domain": "机械运动",
+      "stdCodes": [],
+      "misconceptionTags": [],
+      "mathLinks": []
     }
   ],
   "edges": [
+    { "from": "phy_sound_propagation", "to": "phy_sound_noise", "strength": "soft" },
+    { "from": "phy_sound_pitch_loudness", "to": "phy_sound_spectrum", "strength": "soft" },
+    { "from": "phy_opt_refraction", "to": "phy_lens_types", "strength": "soft" },
+    { "from": "phy_lens_types", "to": "phy_lens_imaging", "strength": "hard" },
+    { "from": "phy_lens_imaging", "to": "phy_lens_application", "strength": "hard" },
+    { "from": "phy_opt_plane_mirror", "to": "phy_lens_application", "strength": "soft" },
+    { "from": "phy_opt_dispersion", "to": "phy_opt_invisible", "strength": "soft" },
+    { "from": "phy_phase_temperature", "to": "phy_phase_vapor_condense", "strength": "soft" },
+    { "from": "phy_phase_temperature", "to": "phy_phase_melting", "strength": "soft" },
+    { "from": "phy_phase_temperature", "to": "phy_phase_sublimation", "strength": "soft" },
+    { "from": "phy_phase_vapor_condense", "to": "phy_phase_cycle", "strength": "soft" },
+    { "from": "phy_phase_melting", "to": "phy_phase_cycle", "strength": "soft" },
+    { "from": "phy_phase_sublimation", "to": "phy_phase_cycle", "strength": "soft" },
+    { "from": "phy_motion_measure", "to": "phy_motion_avg_speed", "strength": "soft" },
+    { "from": "phy_motion_measure", "to": "phy_phase_temperature", "strength": "soft" },
+    { "from": "phy_motion_avg_speed", "to": "phy_motion_relative", "strength": "soft" },
+    { "from": "phy_motion_avg_speed", "to": "phy_sound_propagation", "strength": "soft" },
+    { "from": "phy_sound_spectrum", "to": "phy_opt_invisible", "strength": "soft" },
     { "from": "phy_sound_propagation", "to": "phy_sound_pitch_loudness", "strength": "soft" },
     { "from": "phy_opt_rectilinear", "to": "phy_opt_reflection", "strength": "hard" },
     { "from": "phy_opt_reflection", "to": "phy_opt_plane_mirror", "strength": "hard" },

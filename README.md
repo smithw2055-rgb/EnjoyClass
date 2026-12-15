@@ -1,5 +1,15 @@
 # EnjoyClass — 基于 AeroGUI2 的初中物理 AI 研学课平台
 
+八上设计归档 · [22 节课程与评价体系](docs/G8A_SYSTEM.md) · [MotionView 器具库与标定规格](docs/G8A_INSTRUMENTS.md) · [教师使用手册](docs/G8A_TEACHING_GUIDE.md)
+
+## 同步课程
+
+打开 Studio 后从课程地图选择任一章的“同步学习”。顶栏“同步课程”返回当前小节。五章共 22 节，包含 66 组对照观察、44 道判断与迁移题、22 项开放任务。22 节都可从课程入口进入配套实验台。另有 [引言、五章素养进阶和三项跨学科实践](docs/G8A_CAPSTONE_CONTENT.md)。
+
+小节通过条件为看完三组观察并答对两题；2.3、4.2、5.1 还需完成预测、实验取证和解释，才可进入迁移题。Windows 正常关闭 Studio 后，将同步课程与探究任务记录保存到本机，重启可续学。迷思本显示三节证据课的进度，但不会拿一次正确或一条文字解释替代旧实验台的迷思诊断。题目、条件与提示见 [FallLesson.rs](packages/Aero.Physics.Kit/src/FallLesson.rs)，图示见 [LessonDiagram.rs](packages/Aero.Physics.Kit/src/LessonDiagram.rs)。
+
+构建 Release 后在根目录执行 `python tests/studio_lessons.py` 检查课程关联、答题状态、实验跳转和 22 节渲染。执行 `python tests/studio_instruments.py` 验证实验游标。两项测试需要 Pillow。执行 `python tests/studio_g8a_evidence.py` 验证实验门槛、分段测速计算、跨学科记录及实际进程重启。
+
 **教材基准**：2024–2026 修订版苏科版初中物理（首期覆盖八年级上册第 1–5 章）  
 **核心架构**：“确定性仿真引擎算事实，AI 大模型管启发”双核分离架构，基于 [AeroGUI2](https://github.com/smithw2055-rgb/AeroGUI2) 3.0 微内核构建。
 
@@ -11,7 +21,7 @@
    - 异步 `IAiTutorProvider` 接口支持流式 SSE 导学与超时/离线自动降级至本地三阶苏格拉底脚手架，确保不破坏 `0% CPU Idle Sleep`。
 2. **RealScript 研学 UI 套件（`packages/Aero.Physics.Kit/`）**
    - 独立 `.aeropkg` 扩展包，零侵入 `Aero.UI.Core`（严守裁剪后 `<Window>` `.rsb < 6.5 MB` 红线）。
-   - 提供统一“浅灰白实验台 + 深岩灰遥测栏 + 右侧 AI 导学面板”母版、四阶探究闭环容器与 `InteractiveChartElement` 图景双向绑定曲线控件。
+   - 深色三栏工作台包含 MotionView 器具标尺、中央实验场景、AI 导学面板与可拖动的联动曲线。
 3. **教学大纲与技术验证路线**
    - 完整 12 周分阶段研发计划见 [`docs/ROADMAP_G8_FALL.md`](docs/ROADMAP_G8_FALL.md)。
 

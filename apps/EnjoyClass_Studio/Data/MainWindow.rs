@@ -5,11 +5,293 @@ import Aero.UI;
 import Aero.Physics.Kit;
 import RealScript.Math;
 
+
+
+// Material palette for apparatus drawn at live experiment coordinates.
+// Brushes are owned by the canvas, not recreated for every rendered frame.
+public class BenchMaterials
+{
+    private LinearGradientBrush _metal;
+    private LinearGradientBrush _tintedGlass;
+    private LinearGradientBrush _ceramic;
+    private LinearGradientBrush _wood;
+    private RadialGradientBrush _ember;
+    private RadialGradientBrush _droplet;
+
+    public BenchMaterials()
+    {
+        _metal = new LinearGradientBrush(0.0f, 0.0f, 0.86f, 1.0f);
+        _metal.AddStop(ParseUtil.ParseColor("#FFF1F7F9"), 0.0f);
+        _metal.AddStop(ParseUtil.ParseColor("#FF94B0BF"), 0.26f);
+        _metal.AddStop(ParseUtil.ParseColor("#FF3D5467"), 0.65f);
+        _metal.AddStop(ParseUtil.ParseColor("#FF728D9E"), 0.91f);
+        _metal.AddStop(ParseUtil.ParseColor("#FF263947"), 1.0f);
+        _tintedGlass = new LinearGradientBrush(0.0f, 0.04f, 0.94f, 0.55f);
+        _tintedGlass.AddStop(ParseUtil.ParseColor("#9CE2F8FF"), 0.0f);
+        _tintedGlass.AddStop(ParseUtil.ParseColor("#355CABCF"), 0.24f);
+        _tintedGlass.AddStop(ParseUtil.ParseColor("#112F6C91"), 0.53f);
+        _tintedGlass.AddStop(ParseUtil.ParseColor("#476EADC9"), 0.79f);
+        _tintedGlass.AddStop(ParseUtil.ParseColor("#98B8E3F4"), 1.0f);
+        _ceramic = new LinearGradientBrush(0.0f, 0.0f, 0.94f, 1.0f);
+        _ceramic.AddStop(ParseUtil.ParseColor("#FFF5F5E7"), 0.0f);
+        _ceramic.AddStop(ParseUtil.ParseColor("#FFD1DFE1"), 0.44f);
+        _ceramic.AddStop(ParseUtil.ParseColor("#FF8B9CA7"), 1.0f);
+        _wood = new LinearGradientBrush(0.0f, 0.0f, 0.12f, 1.0f);
+        _wood.AddStop(ParseUtil.ParseColor("#FFDBB185"), 0.0f);
+        _wood.AddStop(ParseUtil.ParseColor("#FF8A5A39"), 0.3f);
+        _wood.AddStop(ParseUtil.ParseColor("#FF4D3128"), 0.93f);
+        _wood.AddStop(ParseUtil.ParseColor("#FF775035"), 1.0f);
+        _ember = new RadialGradientBrush(0.50f, 0.5f, 0.45f, 0.58f, 0.53f, 0.53f);
+        _ember.AddStop(ParseUtil.ParseColor("#FFFFFFE7"), 0.0f);
+        _ember.AddStop(ParseUtil.ParseColor("#E9FFD287"), 0.23f);
+        _ember.AddStop(ParseUtil.ParseColor("#6CFF892F"), 0.50f);
+        _ember.AddStop(ParseUtil.ParseColor("#00FF741D"), 1.0f);
+        _droplet = new RadialGradientBrush(0.48f, 0.45f, 0.29f, 0.25f, 0.70f, 0.70f);
+        _droplet.AddStop(ParseUtil.ParseColor("#FFF1FBFF"), 0.0f);
+        _droplet.AddStop(ParseUtil.ParseColor("#FF80BECF"), 0.31f);
+        _droplet.AddStop(ParseUtil.ParseColor("#D7275974"), 0.85f);
+        _droplet.AddStop(ParseUtil.ParseColor("#6BA4DAE7"), 1.0f);
+    }
+
+    public void Metal(DrawingContext dc, float x, float y, float w, float h, float r)
+    {
+        dc.FillRoundedRect(x, y + 2.0f, w, h, r, r, ParseUtil.ParseColor("#92050C15"));
+        dc.FillRoundedRect(x, y, w, h, r, r, _metal);
+    }
+
+    public void GlassFace(DrawingContext dc, float x, float y, float w, float h, float r)
+    {
+        dc.FillRoundedRect(x, y, w, h, r, r, _tintedGlass);
+        dc.StrokeRoundedRect(x, y, w, h, r, r, ParseUtil.ParseColor("#A6BADBE9"), 1.05f);
+    }
+
+    public void GlassLens(DrawingContext dc, float x, float y, float rx, float ry)
+    {
+        dc.FillEllipse(x, y, rx, ry, _tintedGlass);
+        dc.StrokeEllipse(x, y, rx, ry, ParseUtil.ParseColor("#B8A5DAE9"), 1.35f);
+        dc.FillEllipse(x - rx * 0.33f, y - ry * 0.11f, rx * 0.17f, ry * 0.67f, _tintedGlass);
+        dc.StrokeEllipse(x + 1.9f, y, rx * 0.84f, ry * 0.97f, ParseUtil.ParseColor("#6996C6D7"), 1.0f);
+    }
+
+    public void Screen(DrawingContext dc, float x, float y, float w, float h)
+    {
+        Metal(dc, x, y, w, h, 3.5f);
+        dc.FillRoundedRect(x + 2.0f, y + 3.0f, w - 5.0f, h - 6.0f, 2.0f, 2.0f, _ceramic);
+        dc.DrawLine(x + w - 2.0f, y + 4.0f, x + w - 2.0f, y + h - 4.0f, ParseUtil.ParseColor("#FF3E596E"), 2.0f);
+    }
+
+    public void Wood(DrawingContext dc, float x, float y, float w, float h)
+    {
+        dc.FillRoundedRect(x, y + 4.0f, w, h, 3.0f, 3.0f, ParseUtil.ParseColor("#90060B12"));
+        dc.FillRoundedRect(x, y, w, h, 3.0f, 3.0f, _wood);
+        dc.DrawLine(x + 3.0f, y + 2.0f, x + w - 3.0f, y + 2.0f, ParseUtil.ParseColor("#ACE3B080"), 1.0f);
+    }
+
+    public void Flame(DrawingContext dc, float x, float y, float scale)
+    {
+        dc.FillEllipse(x, y, 16.0f * scale, 22.0f * scale, _ember);
+        dc.FillEllipse(x, y + 3.0f * scale, 4.1f * scale, 7.0f * scale, _ember);
+    }
+
+    public void Drop(DrawingContext dc, float x, float y, float r)
+    {
+        dc.FillEllipse(x, y, r, r, _droplet);
+    }
+
+    public void LensHolder(DrawingContext dc, float x, float y, float ry)
+    {
+        GlassLens(dc, x, y, 15.0f, ry);
+        // Narrow projected view of the retaining ring, with a clamp foot.
+        dc.StrokeEllipse(x, y, 19.0f, ry + 3.0f, ParseUtil.ParseColor("#FF243745"), 4.1f);
+        dc.StrokeEllipse(x - 1.6f, y - 0.65f, 18.5f, ry + 2.8f, ParseUtil.ParseColor("#FFD1E3EC"), 1.1f);
+        dc.StrokeEllipse(x + 1.8f, y + 0.65f, 18.5f, ry + 2.5f, ParseUtil.ParseColor("#FF668091"), 1.15f);
+        Metal(dc, x - 11.0f, y + ry + 2.0f, 22.0f, 10.0f, 2.0f);
+        BenchSurface.Bolt(dc, x, y + ry + 7.0f);
+    }
+
+}
+
+public class BenchSurface
+{
+
+
+    // The contact point of each instrument is its physical x coordinate on the rail.
+    public static void Rail(DrawingContext dc, float x, float y, float width)
+    {
+        dc.FillRoundedRect(x, y + 1.0f, width, 12.0f, 2.0f, 2.0f, ParseUtil.ParseColor("#FF263749"));
+        dc.DrawLine(x, y + 1.0f, x + width, y + 1.0f, ParseUtil.ParseColor("#FFCEDFE6"), 3.0f);
+        dc.DrawLine(x, y + 4.0f, x + width, y + 4.0f, ParseUtil.ParseColor("#FF899EAD"), 3.0f);
+        dc.DrawLine(x, y + 9.0f, x + width, y + 9.0f, ParseUtil.ParseColor("#FF526676"), 2.0f);
+        dc.DrawLine(x, y + 12.0f, x + width, y + 12.0f, ParseUtil.ParseColor("#FF92A8BA"), 1.0f);
+    }
+    public static void Post(DrawingContext dc, float x, float top, float bottom)
+    {
+        if (bottom <= top) { return; }
+        dc.DrawLine(x, top, x, bottom, ParseUtil.ParseColor("#FF526575"), 10.0f);
+        dc.DrawLine(x - 1.5f, top, x - 1.5f, bottom, ParseUtil.ParseColor("#FF9EB3BF"), 5.5f);
+        dc.DrawLine(x - 2.0f, top, x - 2.0f, bottom, ParseUtil.ParseColor("#FFF3FBFF"), 1.5f);
+        dc.DrawLine(x + 4.0f, top, x + 4.0f, bottom, ParseUtil.ParseColor("#FFB3C2C9"), 1.0f);
+    }
+    public static void Bolt(DrawingContext dc, float x, float y)
+    {
+        dc.FillEllipse(x, y, 5.0f, 5.0f, ParseUtil.ParseColor("#FF172638"));
+        dc.FillEllipse(x, y, 3.8f, 3.8f, ParseUtil.ParseColor("#FF9BAFBC"));
+        dc.DrawLine(x - 2.0f, y + 2.0f, x + 2.0f, y - 2.0f, ParseUtil.ParseColor("#FF243544"), 1.5f);
+    }
+    public static void Mount(DrawingContext dc, float x, float top, float y)
+    {
+        Post(dc, x, top, y - 12.0f);
+        dc.FillRoundedRect(x - 10.0f, y - 31.0f, 20.0f, 20.0f, 3.0f, 3.0f, ParseUtil.ParseColor("#FF718797"));
+        dc.DrawLine(x - 7.0f, y - 29.0f, x - 7.0f, y - 12.0f, ParseUtil.ParseColor("#FFB4C5D1"), 2.0f);
+        dc.FillRoundedRect(x + 8.0f, y - 25.0f, 11.0f, 7.0f, 2.0f, 2.0f, ParseUtil.ParseColor("#FF24313E"));
+        Bolt(dc, x, y - 22.0f);
+        Rail(dc, x - 23.0f, y - 13.0f, 46.0f);
+        dc.DrawLine(x, y - 12.0f, x, y + 4.0f, ParseUtil.ParseColor("#FFFF885A"), 2.0f);
+    }
+    public static void Glass(DrawingContext dc, float x, float y, float w, float h, float surface)
+    {
+        uint edge = ParseUtil.ParseColor("#B1CFEAF3");
+        float center = x + w * 0.5f;
+        dc.FillRoundedRect(x, y, w, h, 9.0f, 9.0f, ParseUtil.ParseColor("#1CACE0F9"));
+        dc.FillEllipse(center, surface, w * 0.49f, 8.0f, ParseUtil.ParseColor("#7079CEE8"));
+        dc.StrokeEllipse(center, surface, w * 0.49f, 8.0f, edge, 1.1f);
+        dc.StrokeRoundedRect(x, y, w, h, 8.0f, 8.0f, edge, 1.6f);
+        dc.FillEllipse(center, y, w * 0.52f, 9.0f, ParseUtil.ParseColor("#3CADDDFA"));
+        dc.StrokeEllipse(center, y, w * 0.52f, 9.0f, edge, 2.6f);
+        dc.StrokeEllipse(center, y + h - 5.0f, w * 0.49f, 7.0f, edge, 1.2f);
+        dc.DrawLine(x + 9.0f, y + 8.0f, x + 9.0f, y + h - 10.0f, ParseUtil.ParseColor("#69F1FCFF"), 6.0f);
+        dc.DrawLine(x + 15.0f, y + 9.0f, x + 15.0f, y + h - 12.0f, ParseUtil.ParseColor("#90FFFFFF"), 1.5f);
+        dc.DrawLine(x + w - 7.0f, y + 6.0f, x + w - 7.0f, y + h - 10.0f, ParseUtil.ParseColor("#448AB5D5"), 7.0f);
+        int i = 0;
+        while (i <= 16)
+        {
+            float mark = y + h * (0.15f + 0.045f * (float)i);
+            dc.DrawLine(x + w - 11.0f, mark, x + w - (i % 4 == 0 ? 31.0f : 20.0f), mark, edge, 1.0f);
+            i = i + 1;
+        }
+    }
+    public static void Draw(DrawingContext dc, float w, float h)
+    {
+        dc.FillRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, ParseUtil.ParseColor("#FF101E2D"));
+        uint grid = ParseUtil.ParseColor("#30345268");
+        float x = 24.0f;
+        while (x < w - 4.0f)
+        {
+            dc.DrawLine(x, 4.0f, x, h - 4.0f, grid, 1.0f);
+            x = x + 36.0f;
+        }
+        float y = 36.0f;
+        while (y < h - 4.0f)
+        {
+            dc.DrawLine(4.0f, y, w - 4.0f, y, grid, 1.0f);
+            y = y + 36.0f;
+        }
+    }
+}
+
+public class LabScale : CustomDrawElement
+{
+    public Action<float> Changed;
+    private float low = 0.0f;
+    private float high = 1.0f;
+    private float value = 0.0f;
+    private float step = 0.1f;
+    private bool dragging = false;
+    private bool fine = true;
+    private bool loaded = false;
+
+    public override string GetTypeName() { return "LabScale"; }
+
+    public void BindReading(MotionView view, float min, float max, float increment, float current)
+    {
+        low = min;
+        high = max;
+        step = increment;
+        value = Math.Clampf(current, low, high);
+        loaded = view.IsSourceLoaded;
+        float y = 270.0f - 240.0f * (value - low) / (high - low);
+        view.SetNodeTarget("Carriage", 34.0f, y);
+        view.SetNodeTarget("Index", 43.0f, y);
+        InvalidateDraw();
+    }
+
+    public static void Temperature(MotionView part, float x, float top, float temp)
+    {
+        float y = top + (70.0f - Math.Clampf(temp, -10.0f, 70.0f)) * 1.5f;
+        int i = 0;
+        while (i < 12)
+        {
+            float center = y - 5.0f - (float)i * 10.0f;
+            part.SetNodeTarget("Cover" + i, x, center < top - 5.0f ? top - 5.0f : center);
+            i = i + 1;
+        }
+        part.SetNodeTarget("Meniscus", x, y);
+    }
+
+    public void ToggleTicks() { fine = !fine; InvalidateDraw(); }
+
+    private void Commit(float v)
+    {
+        int n = (int)((Math.Clampf(v, low, high) - low) / step + 0.50001f);
+        var cb = Changed;
+        if (cb != null) { cb(Math.Clampf(low + (float)n * step, low, high)); }
+    }
+    public void Nudge(float direction) { Commit(value + direction * step); }
+    private void ReadAt(float y) { Commit(low + (270.0f - y) * (high - low) / 240.0f); }
+    public override void OnMouseLeftButtonDown(MouseButtonEventArgs e)
+    {
+        dragging = true;
+        this.CaptureMouse();
+        ReadAt(e.Y - this.LayoutY);
+        e.Handled = true;
+    }
+    public override void OnMouseMove(MouseEventArgs e)
+    {
+        if (dragging) { ReadAt(e.Y - this.LayoutY); e.Handled = true; }
+    }
+    public override void OnMouseLeftButtonUp(MouseButtonEventArgs e)
+    {
+        dragging = false;
+        this.ReleaseMouseCapture();
+        e.Handled = true;
+    }
+    public override void OnRender(DrawingContext dc)
+    {
+        uint ink = PhysicsThemeTokens.AxisInk();
+        int intervals = (int)((high - low) / step + 0.5f);
+        int ticks = intervals <= 2 ? intervals : (fine ? 50 : 10);
+        int i = 0;
+        while (i <= ticks)
+        {
+            float frac = (float)i / (float)ticks;
+            float y = 270.0f - 240.0f * frac;
+            bool major = ticks <= 10 || i % 5 == 0;
+            dc.DrawLine(37.0f, y, major ? 52.0f : 43.0f, y, ink, major ? 1.5f : 0.8f);
+            if (major)
+            {
+                int tenths = (int)((low + frac * (high - low)) * 10.0f + 0.5f);
+                string label = "" + (tenths / 10);
+                if (tenths % 10 != 0) { label = label + "." + (tenths % 10); }
+                dc.DrawText(label, 55.0f, y - 7.0f, 44.0f, 15.0f, "Droid Sans Fallback", 11.0f, ink);
+            }
+            i = i + 1;
+        }
+        if (!loaded)
+        {
+            float py = 270.0f - 240.0f * (value - low) / (high - low);
+            dc.DrawLine(18.0f, py, 52.0f, py, PhysicsThemeTokens.AmberAccent(), 3.0f);
+        }
+    }
+}
+
+
 // ============================================================================
 // Chapter 5 Canvas: Linear Motion Track with Free-Drag & AI Highlight Support
 // ============================================================================
 public class StudioMotionTrackCanvas : CustomDrawElement
 {
+    private BenchMaterials _materials = new BenchMaterials();
+    public MotionView Device;
     public float PositionM { get; set; } = 5.0f;
     public float VelocityMs { get; set; } = 0.0f;
     public float MaxTrackM { get; set; } = 25.0f;
@@ -110,7 +392,7 @@ public class StudioMotionTrackCanvas : CustomDrawElement
         float railW = w - padX * 2.0f;
         if (railW <= 20.0f) { return; }
 
-        dc.FillRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, PhysicsThemeTokens.CardSurface());
+        BenchSurface.Draw(dc, w, h);
         dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, PhysicsThemeTokens.GridLine(), 1.0f);
 
         string header = FreeDragEnabled
@@ -118,15 +400,28 @@ public class StudioMotionTrackCanvas : CustomDrawElement
             : "直线运动实验轨道（拖动下方任意图表可双向回放时刻 | 切到「自由拖拽建图」可直接拖小车）";
         dc.DrawText(header, 16.0f, 9.0f, w - 32.0f, 18.0f, "Droid Sans Fallback", 12.0f, PhysicsThemeTokens.AxisInk());
 
-        dc.DrawLine(padX, railY, padX + railW, railY, PhysicsThemeTokens.AxisInk(), 2.5f);
+        _materials.Wood(dc, 18.0f, railY + 5.0f, w - 36.0f, 18.0f);
+        _materials.Metal(dc, 9.0f, railY - 4.0f, w - 18.0f, 12.0f, 3.0f);
+        dc.DrawLine(12.0f, railY - 3.0f, w - 12.0f, railY - 3.0f, ParseUtil.ParseColor("#D1E2F1F7"), 1.2f);
+        float cardX = w - 245.0f;
+        dc.FillRoundedRect(cardX, 27.0f, 227.0f, 28.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#CC0B1827"));
+        dc.DrawText("t " + BenchAxis.Format(CurrentTimeSec) + " s   s " + BenchAxis.Format(PositionM) + " m   v " + BenchAxis.Format(VelocityMs) + " m/s",
+            cardX + 6.0f, 33.0f, 218.0f, 17.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AxisInk());
         int tick = 0;
+        int minor = 0;
+        while (minor <= 25)
+        {
+            float px = padX + railW * (float)minor / 25.0f;
+            dc.DrawLine(px, railY, px, railY + 8.0f, ParseUtil.ParseColor("#FF102135"), 1.0f);
+            minor = minor + 1;
+        }
         while (tick <= 5)
         {
             float frac = tick * 0.2f;
             float tx = padX + railW * frac;
-            dc.DrawLine(tx, railY, tx, railY + 9.0f, PhysicsThemeTokens.AxisInk(), 1.5f);
+            dc.DrawLine(tx, railY, tx, railY + 12.0f, ParseUtil.ParseColor("#FF132334"), 1.5f);
             string label = ("" + (tick * 5)) + " m";
-            dc.DrawText(label, tx - 16.0f, railY + 12.0f, 36.0f, 16.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AxisInk());
+            dc.DrawText(label, tx - 16.0f, railY + 16.0f, 36.0f, 16.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AxisInk());
             tick = tick + 1;
         }
 
@@ -149,14 +444,17 @@ public class StudioMotionTrackCanvas : CustomDrawElement
             dc.StrokeRoundedRect(cartX - 22.0f - padHalo, railY - 34.0f - padHalo, 44.0f + padHalo * 2.0f, 26.0f + padHalo * 2.0f, 8.0f, 8.0f, PhysicsThemeTokens.PulseOrangeStroke(), 2.0f);
         }
 
-        dc.FillRoundedRect(cartX - 22.0f, railY - 32.0f, 44.0f, 22.0f, 5.0f, 5.0f, PhysicsThemeTokens.CobaltPrimary());
-        dc.FillEllipse(cartX - 12.0f, railY - 7.0f, 5.5f, 5.5f, PhysicsThemeTokens.TelemetrySurface());
-        dc.FillEllipse(cartX + 12.0f, railY - 7.0f, 5.5f, 5.5f, PhysicsThemeTokens.TelemetrySurface());
+        if (Device == null || !Device.IsSourceLoaded)
+        {
+            dc.FillRoundedRect(cartX - 22.0f, railY - 32.0f, 44.0f, 22.0f, 5.0f, 5.0f, PhysicsThemeTokens.CobaltPrimary());
+            dc.FillEllipse(cartX - 12.0f, railY - 7.0f, 5.5f, 5.5f, PhysicsThemeTokens.TelemetrySurface());
+            dc.FillEllipse(cartX + 12.0f, railY - 7.0f, 5.5f, 5.5f, PhysicsThemeTokens.TelemetrySurface());
+        }
 
         if (VelocityMs > 0.05f)
         {
             float arrowLen = Math.Clampf(VelocityMs * 22.0f, 14.0f, 130.0f);
-            float ay = railY - 43.0f;
+            float ay = railY - 49.0f;
             dc.DrawLine(cartX, ay, cartX + arrowLen, ay, PhysicsThemeTokens.AmberAccent(), 3.0f);
             dc.DrawLine(cartX + arrowLen, ay, cartX + arrowLen - 8.0f, ay - 5.0f, PhysicsThemeTokens.AmberAccent(), 2.5f);
             dc.DrawLine(cartX + arrowLen, ay, cartX + arrowLen - 8.0f, ay + 5.0f, PhysicsThemeTokens.AmberAccent(), 2.5f);
@@ -169,6 +467,7 @@ public class StudioMotionTrackCanvas : CustomDrawElement
 // ============================================================================
 public class StudioLightPhenomenaCanvas : CustomDrawElement
 {
+    private BenchMaterials _materials = new BenchMaterials();
     public int SubMode { get; set; } = 0; // 0=PlaneMirror, 1=Reflection, 2=Pinhole
     public float MirrorUCm { get; set; } = 80.0f;
     public float ReflectSurfaceDeg { get; set; } = 30.0f;
@@ -176,6 +475,7 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
     public float PinholeApertureMm { get; set; } = 2.0f;
     public int PinholeShape { get; set; } = 1; // 0=circle, 1=triangle, 2=square
     public bool ShadowCompare { get; set; } = false;
+    public bool PaperFolded { get; set; } = false;
     public string ActiveHighlightId { get; set; } = "";
     public Action<float> OnMirrorUCmDragged;
 
@@ -217,10 +517,10 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
         if (SubMode != 0) { return; }
         float w = this.ActualWidth > 200.0f ? this.ActualWidth : 820.0f;
         float mirrorX = w * 0.50f;
-        float spanPx = mirrorX - 52.0f;
+        float spanPx = mirrorX - 56.0f;
         if (spanPx < 40.0f) { return; }
-        float distNorm = Math.Clampf((mirrorX - localX) / spanPx, 0.12f, 0.96f);
-        float newU = 40.0f + distNorm * 280.0f;
+        float distNorm = Math.Clampf((mirrorX - localX) / spanPx, 0.125f, 1.0f);
+        float newU = distNorm * 320.0f;
         MirrorUCm = newU;
         InvalidateDraw();
         var cb = this.OnMirrorUCmDragged;
@@ -258,7 +558,7 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
         float w = this.ActualWidth > 200.0f ? this.ActualWidth : 820.0f;
         float h = this.ActualHeight > 160.0f ? this.ActualHeight : 440.0f;
 
-        dc.FillRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, PhysicsThemeTokens.CardSurface());
+        BenchSurface.Draw(dc, w, h);
         dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, PhysicsThemeTokens.GridLine(), 1.0f);
 
         if (SubMode == 0)
@@ -282,7 +582,7 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
         float midY = h * 0.52f;
         float mirrorX = w * 0.50f;
         float spanPx = mirrorX - 56.0f;
-        float frac = Math.Clampf((MirrorUCm - 40.0f) / 280.0f, 0.12f, 0.96f);
+        float frac = Math.Clampf(MirrorUCm / 320.0f, 0.125f, 1.0f);
         float dx = frac * spanPx;
         float objX = mirrorX - dx;
         float imgX = mirrorX + dx;
@@ -291,7 +591,9 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
         float floorY = midY - 24.0f;
         float personH = 92.0f;
         dc.DrawLine(28.0f, floorY, w - 28.0f, floorY, PhysicsThemeTokens.GridLine(), 1.5f);
-        dc.DrawLine(mirrorX, 38.0f, mirrorX, midY - 10.0f, _colMirror, 4.0f);
+        _materials.Metal(dc, mirrorX - 19.0f, floorY + 1.0f, 38.0f, 8.0f, 2.5f);
+        _materials.GlassFace(dc, mirrorX - 7.5f, 51.0f, 15.0f, floorY - 51.0f, 3.0f);
+        dc.DrawLine(mirrorX, 50.0f, mirrorX, floorY, _colMirror, 1.5f);
         dc.DrawText("平面镜 (90度)", mirrorX - 38.0f, 36.0f, 86.0f, 16.0f, "Droid Sans Fallback", 11.0f, _colMirror);
 
         // Object (cobalt)
@@ -337,21 +639,56 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
 
     private void RenderReflectionProtractor(DrawingContext dc, float w, float h)
     {
-        dc.DrawText("光的反射量角器与法线 0 度基准（钴蓝虚线 = 法线 | 镜面旋转 dTheta -> 反射光线偏转 2*dTheta）", 14.0f, 10.0f, w - 28.0f, 20.0f, "Droid Sans Fallback", 12.0f, PhysicsThemeTokens.AxisInk());
+        dc.DrawText("光的反射  ·  以法线为 0°，左右对称读数。固定入射方向，转动镜面观察反射光线。", 14.0f, 10.0f, w - 28.0f, 20.0f, "Droid Sans Fallback", 12.0f, PhysicsThemeTokens.AxisInk());
 
         float cx = w * 0.50f;
-        float cy = h * 0.72f;
-        float rProtractor = Math.Clampf(h * 0.48f, 110.0f, 190.0f);
+        float cy = h * 0.61f;
+        float rProtractor = Math.Clampf(h * 0.45f, 104.0f, 216.0f);
         float degToRad = 0.01745329f;
-
-        // Protractor arc
-        dc.StrokeEllipse(cx, cy, rProtractor, rProtractor, PhysicsThemeTokens.GridLine(), 1.4f);
 
         // Mirror plane rotated by MirrorRotDeg
         float rotRad = MirrorRotDeg * degToRad;
+        float tangentX = Math.Cosf(rotRad);
+        float tangentY = Math.Sinf(rotRad);
+        // A single acrylic silhouette avoids repeated translucent overlaps.
+        uint rim = ParseUtil.ParseColor("#C9D2E7F4");
+        string plate = "M 0 100 C 0 44.772 44.772 0 100 0 C 155.228 0 200 44.772 200 100 Z";
+        dc.PushTransform(cx, cy, 1.0f, 1.0f, MirrorRotDeg);
+        dc.DrawPath(plate, -rProtractor, -rProtractor, 2.0f * rProtractor, rProtractor,
+            ParseUtil.ParseColor("#525A88A3"), ParseUtil.ParseColor("#80BDD6E4"), 1.0f);
+        dc.PopTransform();
+        BenchSurface.Mount(dc, cx, cy, cy + 78.0f);
+        BenchSurface.Rail(dc, cx - rProtractor - 40.0f, cy + 78.0f, 2.0f * rProtractor + 80.0f);
+        float prevX = cx - tangentX * rProtractor;
+        float prevY = cy - tangentY * rProtractor;
+        int degree = -90;
+        while (degree <= 90)
+        {
+            float a = rotRad + (float)degree * degToRad;
+            float ux = Math.Sinf(a);
+            float uy = -Math.Cosf(a);
+            bool major = degree % 10 == 0;
+            float len = major ? 14.0f : (degree % 5 == 0 ? 9.0f : 4.0f);
+            float edgeX = cx + ux * rProtractor;
+            float edgeY = cy + uy * rProtractor;
+            dc.DrawLine(prevX, prevY, edgeX, edgeY, rim, 2.0f);
+            prevX = edgeX;
+            prevY = edgeY;
+            float inner = rProtractor - len;
+            dc.DrawLine(cx + ux * inner, cy + uy * inner, cx + ux * rProtractor, cy + uy * rProtractor, major ? PhysicsThemeTokens.AxisInk() : rim, 1.0f);
+            if (major && degree != 0 && degree != -90 && degree != 90)
+            {
+                float labelR = rProtractor - 26.0f;
+                dc.DrawText("" + (degree < 0 ? -degree : degree), cx + ux * labelR - 7.0f, cy + uy * labelR - 7.0f, 22.0f, 16.0f, "Droid Sans Fallback", 10.0f, PhysicsThemeTokens.AxisInk());
+            }
+            degree = degree + 1;
+        }
         float mx = Math.Cosf(rotRad) * (rProtractor + 30.0f);
         float my = Math.Sinf(rotRad) * (rProtractor + 30.0f);
-        dc.DrawLine(cx - mx, cy - my, cx + mx, cy + my, _colMirror, 4.5f);
+        dc.DrawLine(cx - mx, cy - my + 9.0f, cx + mx, cy + my + 9.0f, ParseUtil.ParseColor("#FF536978"), 13.0f);
+        dc.DrawLine(cx - mx, cy - my + 4.0f, cx + mx, cy + my + 4.0f, ParseUtil.ParseColor("#FFA6BFCB"), 6.0f);
+        dc.DrawLine(cx - mx, cy - my, cx + mx, cy + my, ParseUtil.ParseColor("#FFE1FBFF"), 2.5f);
+        BenchSurface.Bolt(dc, cx, cy + 9.0f);
 
         // Normal axis (perpendicular to mirror, 0 deg reference)
         float nx = Math.Sinf(rotRad) * (rProtractor + 16.0f);
@@ -366,16 +703,61 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
         float incWorldRad = (-90.0f - baseIncDeg) * degToRad;
         float ix = cx + Math.Cosf(incWorldRad) * (rProtractor + 10.0f);
         float iy = cy + Math.Sinf(incWorldRad) * (rProtractor + 10.0f);
-        dc.DrawLine(ix, iy, cx, cy, PhysicsThemeTokens.CobaltPrimary(), 3.0f);
-        dc.DrawText("入射光线", ix - 24.0f, iy - 18.0f, 72.0f, 16.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.CobaltPrimary());
+
+        float dx = Math.Cosf(incWorldRad);
+        float dy = Math.Sinf(incWorldRad);
+        dc.DrawLine(ix, iy, ix + dx * 75.0f, iy + dy * 75.0f, ParseUtil.ParseColor("#FF354957"), 24.0f);
+        dc.DrawLine(ix, iy, ix + dx * 75.0f, iy + dy * 75.0f, ParseUtil.ParseColor("#FF93ABBD"), 19.0f);
+        dc.DrawLine(ix - dy * 5.0f, iy + dx * 5.0f, ix + dx * 75.0f - dy * 5.0f, iy + dy * 75.0f + dx * 5.0f, ParseUtil.ParseColor("#FFD8EBF5"), 4.0f);
+        int band = 0;
+        while (band < 6)
+        {
+            float offset = 48.0f + 4.0f * (float)band;
+            float bx = ix + dx * offset;
+            float by = iy + dy * offset;
+            dc.DrawLine(bx - dy * 11.0f, by + dx * 11.0f, bx + dy * 11.0f, by - dx * 11.0f, ParseUtil.ParseColor("#FF273B48"), 2.5f);
+            band = band + 1;
+        }
+        // Rotating emitter carrier: all parts share the same optical zero.
+        float sx = ix + dx * 59.0f;
+        float sy = iy + dy * 59.0f;
+        dc.DrawLine(sx - dy * 34.0f, sy + dx * 34.0f, sx + dy * 26.0f, sy - dx * 26.0f, ParseUtil.ParseColor("#FF415569"), 11.0f);
+        dc.DrawLine(sx - dy * 34.0f, sy + dx * 34.0f, sx + dy * 26.0f, sy - dx * 26.0f, ParseUtil.ParseColor("#FF8EA8BA"), 5.0f);
+        dc.DrawLine(sx - dy * 23.0f, sy + dx * 23.0f, sx + dy * 15.0f, sy - dx * 15.0f, ParseUtil.ParseColor("#FF283D51"), 1.8f);
+        BenchSurface.Bolt(dc, sx - dy * 27.0f, sy + dx * 27.0f);
+        BenchSurface.Bolt(dc, sx + dy * 19.0f, sy - dx * 19.0f);
+        dc.FillEllipse(ix, iy, 9.5f, 9.5f, ParseUtil.ParseColor("#FF344956"));
+        _materials.Flame(dc, ix, iy, 0.66f);
+        dc.DrawLine(ix, iy, cx, cy, ParseUtil.ParseColor("#16FF5645"), 13.0f);
+        dc.DrawLine(ix, iy, cx, cy, ParseUtil.ParseColor("#90FF6455"), 4.4f);
+        dc.DrawLine(ix, iy, cx, cy, ParseUtil.ParseColor("#FFFFDDD4"), 1.25f);
+        dc.DrawText("入射光线", ix - 24.0f + dy * 34.0f, iy - 7.0f - dx * 34.0f, 72.0f, 16.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FFFF9889"));
 
         // Reflected ray: rotated by +2*MirrorRotDeg from symmetric baseline
         float effInc = Math.Clampf(baseIncDeg + MirrorRotDeg, 0.0f, 89.0f);
         float refWorldRad = (-90.0f + effInc + MirrorRotDeg) * degToRad;
         float rx = cx + Math.Cosf(refWorldRad) * (rProtractor + 10.0f);
         float ry = cy + Math.Sinf(refWorldRad) * (rProtractor + 10.0f);
-        dc.DrawLine(cx, cy, rx, ry, PhysicsThemeTokens.AmberAccent(), 3.0f);
-        dc.DrawText("反射光线", rx - 20.0f, ry - 18.0f, 72.0f, 16.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AmberAccent());
+        // Paper is a detector, not a mirror. Folding it never changes the
+        // incident ray or the direction predicted by the reflection law.
+        float wingW = rProtractor * 0.38f;
+        float wingY = cy - rProtractor * 0.64f;
+        if (PaperFolded)
+        {
+            dc.PushTransform(cx, cy, 1.0f, 1.0f, MirrorRotDeg);
+            dc.DrawPath("M 0 0 L 64 43 L 64 100 L 0 100 Z", 4.0f, wingY - cy, wingW, cy - wingY,
+                ParseUtil.ParseColor("#B946596A"), ParseUtil.ParseColor("#BDACC4CE"), 1.4f);
+            dc.PopTransform();
+            dc.DrawText("右纸板折离 · 板上无光迹", cx + 15.0f, wingY - 23.0f, 167.0f, 20.0f, "Droid Sans Fallback", 11.5f, PhysicsThemeTokens.AxisInk());
+        }
+        else
+        {
+            dc.DrawText("右纸板展开 · 可见反射光迹", cx + 15.0f, wingY - 23.0f, 174.0f, 20.0f, "Droid Sans Fallback", 11.5f, PhysicsThemeTokens.AxisInk());
+            dc.DrawLine(cx, cy, rx, ry, ParseUtil.ParseColor("#34FF983D"), 10.0f);
+            dc.DrawLine(cx, cy, rx, ry, ParseUtil.ParseColor("#A8FFA34F"), 4.5f);
+            dc.DrawLine(cx, cy, rx, ry, ParseUtil.ParseColor("#FFFFDEC1"), 1.25f);
+            dc.DrawText("反射光线", rx - 20.0f, ry - 18.0f, 72.0f, 16.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AmberAccent());
+        }
     }
 
     private void RenderPinholeShadow(DrawingContext dc, float w, float h)
@@ -389,8 +771,11 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
         float candleH = 68.0f;
 
         // Candle
-        dc.FillRoundedRect(candleX - 7.0f, axisY - candleH + 16.0f, 14.0f, candleH - 16.0f, 3.0f, 3.0f, PhysicsThemeTokens.CobaltPrimary());
-        dc.FillEllipse(candleX, axisY - candleH + 8.0f, 7.0f, 11.0f, PhysicsThemeTokens.AmberAccent());
+        _materials.Metal(dc, candleX - 19.0f, axisY - 2.0f, 38.0f, 10.0f, 3.0f);
+        _materials.Wood(dc, candleX - 8.0f, axisY - candleH + 16.0f, 16.0f, candleH - 16.0f);
+        dc.FillRoundedRect(candleX - 6.0f, axisY - candleH + 17.0f, 12.0f, candleH - 19.0f, 2.0f, 2.0f, ParseUtil.ParseColor("#B8FFF1C8"));
+        dc.DrawLine(candleX, axisY - candleH + 9.0f, candleX, axisY - candleH + 19.0f, ParseUtil.ParseColor("#FF453127"), 1.8f);
+        _materials.Flame(dc, candleX, axisY - candleH + 8.0f, 1.0f);
         dc.DrawText("发光烛焰", candleX - 24.0f, axisY + 14.0f, 68.0f, 16.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.CobaltPrimary());
 
         if (ShadowCompare)
@@ -399,7 +784,7 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
             dc.FillEllipse(boardX, axisY - 12.0f, 24.0f, 34.0f, _colDarkShadow);
             dc.DrawLine(candleX, axisY - candleH + 8.0f, screenX, axisY - 68.0f, _colCone, 1.5f);
             dc.DrawLine(candleX, axisY - candleH + 8.0f, screenX, axisY + 52.0f, _colCone, 1.5f);
-            dc.FillRoundedRect(screenX - 5.0f, axisY - 96.0f, 10.0f, 192.0f, 3.0f, 3.0f, PhysicsThemeTokens.TelemetrySurface());
+            _materials.Screen(dc, screenX - 5.0f, axisY - 96.0f, 21.0f, 192.0f);
             dc.FillEllipse(screenX + 46.0f, axisY - 6.0f, 36.0f, 52.0f, _colDarkShadow);
             dc.DrawText("影子 = 光线被挡住的暗区", screenX - 54.0f, axisY + 106.0f, 160.0f, 16.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AmberAccent());
             return;
@@ -407,18 +792,46 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
 
         // Pinhole barrier with variable opening
         float gapHalf = Math.Clampf(PinholeApertureMm * 0.85f, 3.0f, 44.0f);
-        dc.FillRoundedRect(boardX - 5.0f, axisY - 110.0f, 10.0f, 110.0f - gapHalf, 2.0f, 2.0f, PhysicsThemeTokens.TelemetrySurface());
-        dc.FillRoundedRect(boardX - 5.0f, axisY + gapHalf, 10.0f, 110.0f - gapHalf, 2.0f, 2.0f, PhysicsThemeTokens.TelemetrySurface());
+        _materials.Metal(dc, boardX - 7.0f, axisY - 110.0f, 14.0f, 110.0f - gapHalf, 2.0f);
+        _materials.Metal(dc, boardX - 7.0f, axisY + gapHalf, 14.0f, 110.0f - gapHalf, 2.0f);
+        dc.DrawLine(boardX + 4.0f, axisY - 106.0f, boardX + 4.0f, axisY - gapHalf - 1.0f, ParseUtil.ParseColor("#FF142131"), 6.0f);
+        dc.DrawLine(boardX + 4.0f, axisY + gapHalf + 1.0f, boardX + 4.0f, axisY + 106.0f, ParseUtil.ParseColor("#FF142131"), 6.0f);
         string shapeStr = PinholeShape == 0 ? "圆形孔" : (PinholeShape == 1 ? "三角形孔" : "方形孔");
         dc.DrawText(shapeStr, boardX - 24.0f, axisY + 114.0f, 70.0f, 16.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AxisInk());
+
+        // The physical board is side-on; a face-on inspection inset shows
+        // the selected aperture without moving the plate or the screen.
+        float insetX = boardX;
+        float insetY = axisY - 155.0f;
+        _materials.Metal(dc, insetX - 27.0f, insetY - 26.0f, 54.0f, 49.0f, 4.0f);
+        dc.FillRoundedRect(insetX - 22.0f, insetY - 22.0f, 44.0f, 42.0f, 3.0f, 3.0f, ParseUtil.ParseColor("#FF172838"));
+        float opening = Math.Clampf(PinholeApertureMm * 0.26f, 4.0f, 15.0f);
+        uint faceLight = ParseUtil.ParseColor("#FFCF9961");
+        if (PinholeShape == 0)
+        {
+            dc.FillEllipse(insetX, insetY, opening, opening, faceLight);
+        }
+        else if (PinholeShape == 1)
+        {
+            dc.DrawPath("M 50 0 L 100 100 L 0 100 Z", insetX - opening, insetY - opening, opening * 2.0f, opening * 2.0f,
+                faceLight, 0u, 0.0f);
+        }
+        else
+        {
+            dc.FillRoundedRect(insetX - opening, insetY - opening, opening * 2.0f, opening * 2.0f, 0.0f, 0.0f, faceLight);
+        }
+        dc.DrawText("孔板正视（放大）", insetX - 47.0f, insetY - 46.0f, 104.0f, 16.0f, "Droid Sans Fallback", 10.0f, PhysicsThemeTokens.AxisInk());
 
         // Crossing straight rays
         dc.DrawLine(candleX, axisY - candleH + 8.0f, screenX, axisY + 64.0f, PhysicsThemeTokens.AmberAccent(), 1.8f);
         dc.DrawLine(candleX, axisY, screenX, axisY - 56.0f, PhysicsThemeTokens.CobaltPrimary(), 1.8f);
 
         // Screen + resulting image / spot
-        dc.FillRoundedRect(screenX - 5.0f, axisY - 104.0f, 10.0f, 208.0f, 3.0f, 3.0f, PhysicsThemeTokens.TelemetrySurface());
+        _materials.Screen(dc, screenX - 5.0f, axisY - 104.0f, 21.0f, 208.0f);
         float px = screenX + 48.0f;
+        dc.FillRoundedRect(px - 37.0f, axisY - 61.0f, 74.0f, 121.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#D5162637"));
+        dc.StrokeRoundedRect(px - 37.0f, axisY - 61.0f, 74.0f, 121.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#7F95B6C9"), 1.1f);
+        dc.DrawText("光屏正视", px - 24.0f, axisY - 79.0f, 65.0f, 16.0f, "Droid Sans Fallback", 10.5f, PhysicsThemeTokens.AxisInk());
         if (PinholeApertureMm <= 8.0f)
         {
             // Sharp inverted flame independent of aperture shape
@@ -453,6 +866,7 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
 // ============================================================================
 public class StudioThermalPhaseCanvas : CustomDrawElement
 {
+    private BenchMaterials _materials = new BenchMaterials();
     public int SubMode { get; set; } = 0; // 0=CrystalMelt, 1=DoubleCup, 2=WhiteGas
     public int Substance { get; set; } = 0; // 0=Ice(0C), 1=Hypo(48C), 2=Paraffin
     public float TempC { get; set; } = 0.0f;
@@ -467,12 +881,38 @@ public class StudioThermalPhaseCanvas : CustomDrawElement
     private uint _colBeaker = 0u;
     private uint _colWater = 0u;
     private uint _colDroplet = 0u;
+    private RadialGradientBrush _beadSolid;
+    private RadialGradientBrush _beadLoose;
+    private RadialGradientBrush _lensGlass;
+    private LinearGradientBrush _lensMetal;
 
     public StudioThermalPhaseCanvas() : base()
     {
         _colBeaker = ParseUtil.ParseColor("#FF475569");
         _colWater = ParseUtil.ParseColor("#4438BDF8");
         _colDroplet = ParseUtil.ParseColor("#CC0D9488");
+        _beadSolid = new RadialGradientBrush(0.46f, 0.46f, 0.30f, 0.27f, 0.70f, 0.70f);
+        _beadSolid.AddStop(ParseUtil.ParseColor("#FFE3F7FB"), 0.0f);
+        _beadSolid.AddStop(ParseUtil.ParseColor("#FFABDCE9"), 0.21f);
+        _beadSolid.AddStop(ParseUtil.ParseColor("#FF579AB6"), 0.57f);
+        _beadSolid.AddStop(ParseUtil.ParseColor("#FF265574"), 0.92f);
+        _beadSolid.AddStop(ParseUtil.ParseColor("#FF285171"), 1.0f);
+        _beadLoose = new RadialGradientBrush(0.48f, 0.46f, 0.30f, 0.26f, 0.71f, 0.71f);
+        _beadLoose.AddStop(ParseUtil.ParseColor("#FFD3F1F9"), 0.0f);
+        _beadLoose.AddStop(ParseUtil.ParseColor("#FF83C3DB"), 0.30f);
+        _beadLoose.AddStop(ParseUtil.ParseColor("#FF3E789C"), 0.71f);
+        _beadLoose.AddStop(ParseUtil.ParseColor("#FF24435E"), 1.0f);
+        _lensGlass = new RadialGradientBrush(0.52f, 0.44f, 0.33f, 0.32f, 0.69f, 0.69f);
+        _lensGlass.AddStop(ParseUtil.ParseColor("#FF48718B"), 0.0f);
+        _lensGlass.AddStop(ParseUtil.ParseColor("#FF2B4F69"), 0.40f);
+        _lensGlass.AddStop(ParseUtil.ParseColor("#FF193249"), 0.90f);
+        _lensGlass.AddStop(ParseUtil.ParseColor("#FF111E2F"), 1.0f);
+        _lensMetal = new LinearGradientBrush(0.18f, 0.05f, 0.85f, 0.94f);
+        _lensMetal.AddStop(ParseUtil.ParseColor("#FFF6FAFD"), 0.0f);
+        _lensMetal.AddStop(ParseUtil.ParseColor("#FF9DB0BE"), 0.28f);
+        _lensMetal.AddStop(ParseUtil.ParseColor("#FF4B6276"), 0.59f);
+        _lensMetal.AddStop(ParseUtil.ParseColor("#FFD1E4EB"), 0.91f);
+        _lensMetal.AddStop(ParseUtil.ParseColor("#FF788D9E"), 1.0f);
     }
 
     public override string GetTypeName()
@@ -500,7 +940,7 @@ public class StudioThermalPhaseCanvas : CustomDrawElement
         float w = this.ActualWidth > 200.0f ? this.ActualWidth : 820.0f;
         float h = this.ActualHeight > 140.0f ? this.ActualHeight : 320.0f;
 
-        dc.FillRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, PhysicsThemeTokens.CardSurface());
+        BenchSurface.Draw(dc, w, h);
         dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, PhysicsThemeTokens.GridLine(), 1.0f);
 
         if (SubMode == 0)
@@ -517,72 +957,126 @@ public class StudioThermalPhaseCanvas : CustomDrawElement
         }
     }
 
+    private void Readout(DrawingContext dc, string value, float x, float y, float w, uint color)
+    {
+        dc.FillRoundedRect(x, y, w, 24.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#F1243445"));
+        dc.StrokeRoundedRect(x, y, w, 24.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF5B7080"), 1.0f);
+        dc.DrawText(value, x + 7.0f, y + 4.0f, w - 12.0f, 19.0f, "Droid Sans Fallback", 12.0f, color);
+    }
+
+    private void LatticeBead(DrawingContext dc, float x, float y, float r, bool loose)
+    {
+        dc.FillEllipse(x, y + 1.8f, r + 0.9f, r + 0.9f, ParseUtil.ParseColor("#A00B1826"));
+        if (loose) { dc.FillEllipse(x, y, r, r, _beadLoose); }
+        else { dc.FillEllipse(x, y, r, r, _beadSolid); }
+    }
+
     private void RenderCrystalMelt(DrawingContext dc, float w, float h)
     {
-        string subName = Substance == 0 ? "冰 (晶体 熔点 0 C)" : (Substance == 1 ? "海波 (晶体 熔点 48 C)" : "石蜡 (非晶体 无固定熔点)");
-        dc.DrawText("晶体熔化晶格解体与双能量槽 - 当前物质: " + subName, 14.0f, 10.0f, w - 28.0f, 20.0f, "Droid Sans Fallback", 12.0f, PhysicsThemeTokens.AxisInk());
+        uint iceInk = ParseUtil.ParseColor("#FFE4F4FC");
+        uint guide = ParseUtil.ParseColor("#9EB1D2E3");
+        string medium = Substance == 0 ? "冰" : (Substance == 1 ? "海波" : "石蜡");
+        bool platform = Substance != 2 && LatticeRatio > 0.0f && LatticeRatio < 1.0f;
+        dc.DrawText("水浴加热 · " + medium + (platform ? " · 固液共存" : ""), 15.0f, 10.0f,
+            w - 30.0f, 21.0f, "Droid Sans Fallback", 14.0f, iceInk);
 
-        // Left: Beaker + burner
-        float bx = 74.0f;
-        float by = 64.0f;
-        float bw = 110.0f;
-        float bh = h - 134.0f;
-        if (bh < 60.0f) { bh = 60.0f; }
-        dc.FillRoundedRect(bx, by + bh * 0.28f, bw, bh * 0.72f, 6.0f, 6.0f, _colWater);
-        dc.StrokeRoundedRect(bx, by, bw, bh, 6.0f, 6.0f, _colBeaker, 2.2f);
-        if (HeaterOn)
-        {
-            dc.FillEllipse(bx + bw * 0.5f, by + bh + 22.0f, 16.0f, 12.0f, PhysicsThemeTokens.AmberAccent());
-            dc.DrawText("酒精灯持续供热", bx + 4.0f, by + bh + 38.0f, 110.0f, 16.0f, "Droid Sans Fallback", 10.5f, PhysicsThemeTokens.AmberAccent());
-        }
-        else
-        {
-            dc.DrawText("已熄火 (熔化停滞)", bx, by + bh + 24.0f, 120.0f, 16.0f, "Droid Sans Fallback", 10.5f, PhysicsThemeTokens.SlateMuted());
-        }
+        float scale = Math.Clampf((h - 66.0f) / 420.0f, 0.1f, 1.0f);
+        float artX = 198.0f - 140.0f * scale;
+        float artY = 32.0f + Math.Clampf(h - 66.0f - 420.0f, 0.0f, 2000.0f) * 0.5f;
+        float ax = artX + 171.0f * scale;
+        float ay = artY + 240.0f * scale;
+        float lr = Math.Clampf(h * 0.248f, 48.0f, 130.0f);
+        float lx = Math.Clampf(w * 0.60f, lr + 10.0f, w - lr - 30.0f);
+        float ly = Math.Clampf(h * 0.48f, lr + 37.0f, h - lr - 94.0f);
 
-        // Center: Microscopic crystal lattice breakdown lens
-        float lx = w * 0.44f;
-        float ly = h * 0.54f;
-        float lr = Math.Clampf(h * 0.30f, 52.0f, 84.0f);
-        dc.FillEllipse(lx, ly, lr, lr, PhysicsThemeTokens.BenchBackground());
-        dc.StrokeEllipse(lx, ly, lr, lr, PhysicsThemeTokens.CobaltPrimary(), 2.2f);
-        dc.DrawText("微观晶格透视镜", lx - 48.0f, ly - lr - 18.0f, 106.0f, 16.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.CobaltPrimary());
+        dc.DrawLine(ax, ay - 7.0f, lx - lr * 0.69f, ly - lr * 0.73f, guide, 1.2f);
+        dc.DrawLine(ax, ay + 6.0f, lx - lr * 0.69f, ly + lr * 0.73f, guide, 1.2f);
+        dc.DrawLine(lx + lr * 0.68f, ly + lr * 0.66f, lx + lr * 1.36f, ly + lr * 1.37f, ParseUtil.ParseColor("#FF0C1621"), 26.0f);
+        dc.DrawLine(lx + lr * 0.68f, ly + lr * 0.66f, lx + lr * 1.36f, ly + lr * 1.37f, ParseUtil.ParseColor("#FF3D5263"), 19.0f);
+        dc.DrawLine(lx + lr * 0.72f, ly + lr * 0.65f, lx + lr * 1.37f, ly + lr * 1.34f, ParseUtil.ParseColor("#FF879EAC"), 3.2f);
+        dc.DrawLine(lx + lr * 0.66f, ly + lr * 0.66f, lx + lr * 0.90f, ly + lr * 0.90f, ParseUtil.ParseColor("#FFA1B7C5"), 23.0f);
+        dc.FillEllipse(lx, ly + 5.0f, lr + 9.0f, lr + 9.0f, ParseUtil.ParseColor("#A5091420"));
+        dc.FillEllipse(lx, ly, lr + 7.0f, lr + 7.0f, _lensMetal);
+        dc.StrokeEllipse(lx, ly - 0.9f, lr + 5.9f, lr + 5.9f, ParseUtil.ParseColor("#A2E9F6FD"), 1.25f);
+        dc.FillEllipse(lx, ly + 1.0f, lr + 0.5f, lr + 0.5f, ParseUtil.ParseColor("#FF162431"));
+        dc.FillEllipse(lx, ly, lr - 3.5f, lr - 3.5f, _lensGlass);
 
-        int r = 0;
-        while (r < 3)
+        if (HeaterOn && platform)
         {
-            int c = 0;
-            while (c < 4)
+            uint heat = ParseUtil.ParseColor("#C9FFBD6A");
+            int arrow = -1;
+            while (arrow < 2)
             {
-                float jitter = LatticeRatio * 14.0f;
-                float px = lx - 42.0f + (float)c * 28.0f + (((r + c) % 2 == 0) ? jitter : -jitter) * 0.5f;
-                float py = ly - 24.0f + (float)r * 24.0f + ((c % 2 == 0) ? -jitter : jitter) * 0.4f;
-                uint col = (LatticeRatio > 0.25f && (r + c) % 2 == 1) ? PhysicsThemeTokens.TealSecondary() : PhysicsThemeTokens.CobaltPrimary();
-                dc.FillEllipse(px, py, 5.5f, 5.5f, col);
-                c = c + 1;
+                float at = ly + (float)arrow * lr * 0.30f;
+                float tail = lx + lr * 0.54f;
+                float head = lx + lr * 0.17f;
+                dc.DrawLine(tail, at - 1.0f, head, at, heat, 2.0f);
+                dc.DrawLine(head, at, head + 7.0f, at - 4.0f, heat, 2.0f);
+                dc.DrawLine(head, at, head + 7.0f, at + 4.0f, heat, 2.0f);
+                arrow = arrow + 1;
             }
-            r = r + 1;
         }
+        // A circular visibility test keeps the entire bead inside the lens.
+        // Ordered columns give way to dispersed particles as the solid fraction drops.
+        int row = 0;
+        while (row < 7)
+        {
+            int col = 0;
+            while (col < 8)
+            {
+                float dx = ((float)col - 3.7f) * lr * 0.212f + (row % 2 == 0 ? 0.0f : lr * 0.10f);
+                float dy = ((float)row - 3.0f) * lr * 0.187f;
+                bool loose = (float)(col + 1) > (1.0f - LatticeRatio) * 8.0f;
+                if (loose)
+                {
+                    dx = dx + ((row + col) % 3 == 0 ? 1.0f : -1.0f) * lr * 0.11f;
+                    dy = dy + (col % 2 == 0 ? -1.0f : 1.0f) * lr * 0.104f;
+                }
+                float bead = lr * (loose ? 0.077f : 0.104f);
+                float limit = lr - bead - 7.0f;
+                if (dx * dx + dy * dy < limit * limit && (!loose || (row + col) % 3 == 0))
+                {
+                    LatticeBead(dc, lx + dx, ly + dy, bead, loose);
+                }
+                col = col + 1;
+            }
+            row = row + 1;
+        }
+        dc.FillEllipse(lx - lr * 0.38f, ly - lr * 0.69f, lr * 0.25f, lr * 0.055f, ParseUtil.ParseColor("#47E7FAFF"));
+        dc.FillEllipse(lx - lr * 0.44f, ly - lr * 0.71f, lr * 0.13f, lr * 0.020f, ParseUtil.ParseColor("#67F3FAFF"));
+        dc.StrokeEllipse(lx, ly, lr - 3.0f, lr - 3.0f, ParseUtil.ParseColor("#8856AFCC"), 1.2f);
+        float tx = artX + 188.0f * scale;
+        float ty = artY + 64.0f * scale;
+        dc.DrawLine(artX + 166.0f * scale, artY + 98.0f * scale, tx, ty + 16.0f, guide, 1.1f);
+        string temp = TempC == 48.0f ? "48.0 °C" : ("" + TempC + " °C");
+        Readout(dc, temp, tx, ty, 91.0f, iceInk);
+        Readout(dc, platform ? "吸热拆解 · 温度恒定" : "微观晶格透视", lx - 79.0f,
+            ly + lr + 12.0f, 157.0f, iceInk);
+        dc.DrawText(HeaterOn ? "酒精灯 · 持续加热" : "酒精灯 · 已熄火", 19.0f, h - 25.0f,
+            185.0f, 18.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AmberAccent());
 
-        // Right: Dual Energy Bars (Kinetic Energy = Temp vs Lattice Breakdown Potential)
-        float barX = w * 0.68f;
-        float barW = w - barX - 28.0f;
-        if (barW < 100.0f) { barW = 100.0f; }
+        float rigRight = artX + 280.0f * scale;
+        float railStart = rigRight + 14.0f;
+        float barX = w * 0.40f > railStart ? w * 0.40f : railStart;
+        if (barX > w - 165.0f) { barX = w - 165.0f; }
+        float barW = w - barX - 22.0f;
+        float railY = h - 49.0f;
+        float split = (barW - 15.0f) * 0.5f;
+        float kin = Math.Clampf((TempC + 10.0f) / 80.0f, 0.04f, 1.0f);
+        this.EnergyRail(dc, "平均动能", barX, railY, split, kin, PhysicsThemeTokens.CobaltPrimary(),
+            ActiveHighlightId == "kinetic_energy_bar");
+        this.EnergyRail(dc, "晶格拆解势能", barX + split + 15.0f, railY, split, LatticeRatio, PhysicsThemeTokens.AmberAccent(),
+            ActiveHighlightId == "lattice_potential_bar");
+    }
 
-        bool hiKin = (ActiveHighlightId == "kinetic_energy_bar");
-        bool hiPot = (ActiveHighlightId == "lattice_potential_bar");
-
-        dc.DrawText("分子平均动能条（对应温度计示数）", barX, 66.0f, barW, 18.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.CobaltPrimary());
-        dc.FillRoundedRect(barX, 88.0f, barW, 24.0f, 5.0f, 5.0f, PhysicsThemeTokens.BenchBackground());
-        float kinNorm = Math.Clampf((TempC + 10.0f) / 80.0f, 0.12f, 1.0f);
-        dc.FillRoundedRect(barX, 88.0f, barW * kinNorm, 24.0f, 5.0f, 5.0f, PhysicsThemeTokens.CobaltPrimary());
-        dc.StrokeRoundedRect(barX, 88.0f, barW, 24.0f, 5.0f, 5.0f, hiKin ? PhysicsThemeTokens.PulseOrangeStroke() : PhysicsThemeTokens.GridLine(), hiKin ? 2.5f : 1.0f);
-
-        dc.DrawText("晶格拆解势能条（晶体 BC 平台持续增长）", barX, 134.0f, barW, 18.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AmberAccent());
-        dc.FillRoundedRect(barX, 156.0f, barW, 24.0f, 5.0f, 5.0f, PhysicsThemeTokens.BenchBackground());
-        float potNorm = Math.Clampf(LatticeRatio, 0.05f, 1.0f);
-        dc.FillRoundedRect(barX, 156.0f, barW * potNorm, 24.0f, 5.0f, 5.0f, PhysicsThemeTokens.AmberAccent());
-        dc.StrokeRoundedRect(barX, 156.0f, barW, 24.0f, 5.0f, 5.0f, hiPot ? PhysicsThemeTokens.PulseOrangeStroke() : PhysicsThemeTokens.GridLine(), hiPot ? 2.5f : 1.0f);
+    private void EnergyRail(DrawingContext dc, string label, float x, float y, float w,
+                            float fraction, uint fill, bool emphasized)
+    {
+        dc.DrawText(label, x, y, w, 18.0f, "Droid Sans Fallback", 11.0f, fill);
+        dc.FillRoundedRect(x, y + 18.0f, w, 11.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FF0C1826"));
+        if (fraction > 0.0f) { dc.FillRoundedRect(x, y + 18.0f, w * fraction, 11.0f, 4.0f, 4.0f, fill); }
+        dc.StrokeRoundedRect(x, y + 18.0f, w, 11.0f, 4.0f, 4.0f,
+            emphasized ? PhysicsThemeTokens.PulseOrangeStroke() : PhysicsThemeTokens.GridLine(), emphasized ? 2.0f : 1.0f);
     }
 
     private void RenderDoubleCup(DrawingContext dc, float w, float h)
@@ -594,15 +1088,39 @@ public class StudioThermalPhaseCanvas : CustomDrawElement
         float outerH = h - 104.0f;
         if (outerH < 80.0f) { outerH = 80.0f; }
 
+        // Support the inner tube from the side, not from the bottom of the bath.
+        float baseY = topY + outerH + 7.0f;
+        float standX = cx - 142.0f;
+        _materials.Metal(dc, standX - 37.0f, baseY, 94.0f, 13.0f, 3.0f);
+        BenchSurface.Post(dc, standX, topY - 36.0f, baseY + 1.0f);
+        _materials.Metal(dc, standX - 3.0f, topY + 11.0f, 112.0f, 7.0f, 2.0f);
+        BenchSurface.Bolt(dc, standX, topY + 14.0f);
+
         // Outer boiling beaker (100 C)
         dc.FillRoundedRect(cx - 95.0f, topY + 26.0f, 190.0f, outerH - 26.0f, 8.0f, 8.0f, _colWater);
-        dc.StrokeRoundedRect(cx - 95.0f, topY, 190.0f, outerH, 8.0f, 8.0f, _colBeaker, 2.5f);
+        _materials.Metal(dc, cx - 108.0f, topY + outerH - 1.0f, 216.0f, 13.0f, 4.0f);
+        _materials.GlassFace(dc, cx - 95.0f, topY, 190.0f, outerH, 8.0f);
+        BenchSurface.Glass(dc, cx - 95.0f, topY, 190.0f, outerH, topY + 26.0f);
         dc.DrawText("大烧杯沸水: 100.0 C", cx - 180.0f, topY + 28.0f, 120.0f, 18.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.CobaltPrimary());
 
         // Inner test tube
-        dc.FillRoundedRect(cx - 32.0f, topY + 18.0f, 64.0f, outerH - 42.0f, 10.0f, 10.0f, PhysicsThemeTokens.CardSurface());
-        dc.FillRoundedRect(cx - 30.0f, topY + 42.0f, 60.0f, outerH - 68.0f, 8.0f, 8.0f, _colWater);
-        dc.StrokeRoundedRect(cx - 32.0f, topY + 18.0f, 64.0f, outerH - 42.0f, 10.0f, 10.0f, PhysicsThemeTokens.CobaltPrimary(), 2.2f);
+        dc.FillRoundedRect(cx - 30.0f, topY + 42.0f, 60.0f, outerH - 68.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#233C7997"));
+        _materials.GlassFace(dc, cx - 32.0f, topY + 18.0f, 64.0f, outerH - 42.0f, 11.0f);
+        dc.StrokeEllipse(cx, topY + 18.0f, 32.0f, 6.0f, ParseUtil.ParseColor("#AFD3EDF5"), 1.6f);
+        dc.StrokeEllipse(cx, topY + 42.0f, 29.0f, 5.0f, ParseUtil.ParseColor("#9B8ED4E8"), 1.2f);
+        // Rubber-lined jaws squeeze the outside of the tube; its mouth stays open.
+        _materials.Metal(dc, cx - 39.0f, topY + 14.0f, 9.0f, 15.0f, 3.0f);
+        _materials.Metal(dc, cx + 30.0f, topY + 14.0f, 8.0f, 15.0f, 3.0f);
+        dc.StrokeEllipse(cx, topY + 26.0f, 32.0f, 5.0f, ParseUtil.ParseColor("#A4A7BEC7"), 2.0f);
+
+
+        // The pressure setting is for the sealed inner tube only; the
+        // surrounding water is still the reference bath.
+        dc.FillRoundedRect(cx - 24.0f, topY + 9.0f, 48.0f, 10.0f, 3.0f, 3.0f, ParseUtil.ParseColor("#FF293745"));
+        dc.DrawLine(cx + 6.0f, topY + 10.0f, cx + 6.0f, topY - 3.0f, ParseUtil.ParseColor("#FF91ACBB"), 3.0f);
+        dc.DrawLine(cx + 6.0f, topY - 3.0f, cx + 64.0f, topY - 3.0f, ParseUtil.ParseColor("#FF91ACBB"), 3.0f);
+        dc.DrawText("内管气路 " + BenchAxis.Format(PressureKpa) + " kPa", cx + 72.0f, topY - 10.0f, 147.0f, 19.0f,
+            "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AxisInk());
 
         // Heat flux arrows or zero-flux barrier
         bool hiFlux = (ActiveHighlightId == "heat_flux_arrows");
@@ -628,7 +1146,11 @@ public class StudioThermalPhaseCanvas : CustomDrawElement
         dc.StrokeRoundedRect(rx, 58.0f, rw, outerH, 8.0f, 8.0f, hiFlux ? PhysicsThemeTokens.PulseOrangeStroke() : PhysicsThemeTokens.GridLine(), hiFlux ? 2.4f : 1.0f);
         string statusTxt = InnerBoiling ? "小试管状态：正在剧烈沸腾！(降压恢复 ΔT > 0)" : "小试管状态：不沸腾！(ΔT = 0 C，净热流归零)";
         dc.DrawText(statusTxt, rx + 12.0f, 74.0f, rw - 24.0f, 38.0f, "Droid Sans Fallback", 12.5f, InnerBoiling ? PhysicsThemeTokens.AmberAccent() : PhysicsThemeTokens.CobaltPrimary());
-        dc.DrawText("气压越低，液体沸点越低。抽气至 58 kPa 时管内沸点降至约 84.8 C，与 100 C 外杯产生温差从而持续吸热复沸。", rx + 12.0f, 126.0f, rw - 24.0f, 80.0f, "Droid Sans Fallback", 11.5f, PhysicsThemeTokens.AxisInk());
+        dc.DrawText("外杯水温：100 °C（模型基准）", rx + 12.0f, 107.0f, rw - 24.0f, 19.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AxisInk());
+        string pair = InnerBoiling ? "内管较冷：外杯 → 内管有净热流"
+            : (PressureKpa > 110.0f ? "内管沸点高于外杯水温" : "内外同温：无持续净热流");
+        dc.DrawText(pair, rx + 12.0f, 132.0f, rw - 24.0f, 18.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AxisInk());
+        dc.DrawText("气压越低，液体沸点越低。抽气至 58 kPa 时管内沸点降至约 84.8 C，与 100 C 外杯产生温差从而持续吸热复沸。", rx + 12.0f, 164.0f, rw - 24.0f, 80.0f, "Droid Sans Fallback", 11.5f, PhysicsThemeTokens.AxisInk());
     }
 
     private void RenderWhiteGas(DrawingContext dc, float w, float h)
@@ -641,16 +1163,25 @@ public class StudioThermalPhaseCanvas : CustomDrawElement
         float sy = h * 0.64f;
         if (WhiteGasScene == 0)
         {
-            dc.FillRoundedRect(sx - 64.0f, sy, 86.0f, 54.0f, 8.0f, 8.0f, PhysicsThemeTokens.TelemetrySurface());
-            dc.DrawLine(sx + 20.0f, sy + 18.0f, sx + 54.0f, sy - 10.0f, PhysicsThemeTokens.TelemetrySurface(), 10.0f);
+            dc.FillEllipse(sx - 18.0f, sy + 55.0f, 60.0f, 10.0f, ParseUtil.ParseColor("#90060C14"));
+            dc.StrokeEllipse(sx - 19.0f, sy - 3.0f, 31.0f, 21.0f, ParseUtil.ParseColor("#FF637C8D"), 6.0f);
+            dc.DrawLine(sx + 16.0f, sy + 22.0f, sx + 54.0f, sy - 10.0f, ParseUtil.ParseColor("#FF3A5364"), 16.0f);
+            dc.DrawLine(sx + 17.0f, sy + 19.0f, sx + 54.0f, sy - 12.0f, ParseUtil.ParseColor("#FFB5CCD6"), 6.0f);
+            _materials.Metal(dc, sx - 64.0f, sy, 86.0f, 54.0f, 14.0f);
+            _materials.Metal(dc, sx - 57.0f, sy - 1.0f, 72.0f, 11.0f, 4.0f);
+            BenchSurface.Bolt(dc, sx - 21.0f, sy - 6.0f);
             dc.DrawText("A区(紧贴壶嘴:透明)", sx + 56.0f, sy - 38.0f, 130.0f, 16.0f, "Droid Sans Fallback", 10.5f, PhysicsThemeTokens.CobaltPrimary());
-            dc.FillEllipse(sx + 84.0f, sy - 86.0f, 36.0f, 24.0f, PhysicsThemeTokens.TealSoftFill());
+            dc.FillEllipse(sx + 84.0f, sy - 86.0f, 36.0f, 24.0f, _lensGlass);
+            _materials.Drop(dc, sx + 78.0f, sy - 94.0f, 9.0f);
+            _materials.Drop(dc, sx + 99.0f, sy - 82.0f, 11.0f);
+            _materials.Drop(dc, sx + 65.0f, sy - 81.0f, 6.0f);
             dc.DrawText("B区(上方白气:小水滴)", sx + 56.0f, sy - 118.0f, 140.0f, 16.0f, "Droid Sans Fallback", 10.5f, PhysicsThemeTokens.TealSecondary());
         }
         else
         {
             dc.FillRoundedRect(sx - 18.0f, sy - 76.0f, 36.0f, 74.0f, 10.0f, 10.0f, PhysicsThemeTokens.CobaltPrimary());
-            dc.FillRoundedRect(sx - 4.0f, sy - 2.0f, 8.0f, 36.0f, 2.0f, 2.0f, PhysicsThemeTokens.AmberAccent());
+            _materials.Wood(dc, sx - 4.0f, sy - 2.0f, 8.0f, 36.0f);
+            _materials.GlassFace(dc, sx - 18.0f, sy - 76.0f, 36.0f, 74.0f, 10.0f);
             dc.FillEllipse(sx, sy + 22.0f, 44.0f, 24.0f, PhysicsThemeTokens.TealSoftFill());
             dc.DrawText("冷白气向下沉", sx - 36.0f, sy + 52.0f, 100.0f, 16.0f, "Droid Sans Fallback", 10.5f, PhysicsThemeTokens.TealSecondary());
         }
@@ -659,8 +1190,11 @@ public class StudioThermalPhaseCanvas : CustomDrawElement
         float mx = w * 0.70f;
         float my = h * 0.54f;
         float mr = Math.Clampf(h * 0.34f, 60.0f, 94.0f);
-        dc.FillEllipse(mx, my, mr, mr, PhysicsThemeTokens.BenchBackground());
-        dc.StrokeEllipse(mx, my, mr, mr, MagnifierZone == 0 ? PhysicsThemeTokens.CobaltPrimary() : PhysicsThemeTokens.AmberAccent(), 3.0f);
+        dc.DrawLine(mx + mr * 0.68f, my + mr * 0.70f, mx + mr * 1.26f, my + mr * 1.26f, ParseUtil.ParseColor("#FF40596C"), 19.0f);
+        dc.DrawLine(mx + mr * 0.74f, my + mr * 0.67f, mx + mr * 1.29f, my + mr * 1.20f, ParseUtil.ParseColor("#B38BA9BA"), 3.0f);
+        dc.FillEllipse(mx, my, mr + 6.0f, mr + 6.0f, _lensMetal);
+        dc.FillEllipse(mx, my, mr, mr, _lensGlass);
+        dc.StrokeEllipse(mx, my, mr, mr, MagnifierZone == 0 ? PhysicsThemeTokens.CobaltPrimary() : PhysicsThemeTokens.AmberAccent(), 1.3f);
 
         if (MagnifierZone == 0)
         {
@@ -673,10 +1207,10 @@ public class StudioThermalPhaseCanvas : CustomDrawElement
         else
         {
             dc.DrawText("放大镜 B 区：液化形成的大量小水滴团", mx - 102.0f, my - mr - 20.0f, 220.0f, 16.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AmberAccent());
-            dc.FillEllipse(mx - 26.0f, my - 12.0f, 12.0f, 12.0f, _colDroplet);
-            dc.FillEllipse(mx + 18.0f, my - 18.0f, 14.0f, 14.0f, _colDroplet);
-            dc.FillEllipse(mx - 4.0f, my + 20.0f, 15.0f, 15.0f, _colDroplet);
-            dc.FillEllipse(mx + 34.0f, my + 18.0f, 11.0f, 11.0f, _colDroplet);
+            _materials.Drop(dc, mx - 26.0f, my - 12.0f, 12.0f);
+            _materials.Drop(dc, mx + 18.0f, my - 18.0f, 14.0f);
+            _materials.Drop(dc, mx - 4.0f, my + 20.0f, 15.0f);
+            _materials.Drop(dc, mx + 34.0f, my + 18.0f, 11.0f);
         }
     }
 }
@@ -686,6 +1220,8 @@ public class StudioThermalPhaseCanvas : CustomDrawElement
 // ============================================================================
 public class StudioOpticalBenchCanvas : CustomDrawElement
 {
+    private BenchMaterials _materials = new BenchMaterials();
+    public MotionView Device;
     public float FocalCm { get; set; } = 10.0f;
     public float ObjectDistCm { get; set; } = 24.0f;
     public float ScreenDistCm { get; set; } = 17.1f;
@@ -716,11 +1252,11 @@ public class StudioOpticalBenchCanvas : CustomDrawElement
         _colRayPrincipal = ParseUtil.ParseColor("#FFEA580C");
         _colRayVirtual = ParseUtil.ParseColor("#CC0D9488");
         _colLensFill = ParseUtil.ParseColor("#3338BDF8");
-        _colLensStroke = ParseUtil.ParseColor("#FF0284C7");
+        _colLensStroke = ParseUtil.ParseColor("#FFB1DCEB");
         _colFlameOuter = ParseUtil.ParseColor("#FFEA580C");
         _colFlameInner = ParseUtil.ParseColor("#FFFACC15");
         _colBlocker = ParseUtil.ParseColor("#E80F172A");
-        _colScreenCard = ParseUtil.ParseColor("#FF334155");
+        _colScreenCard = ParseUtil.ParseColor("#FFA2BACF");
     }
 
     public override string GetTypeName()
@@ -832,14 +1368,21 @@ public class StudioOpticalBenchCanvas : CustomDrawElement
         float lensHalfH = Math.Clampf(h * 0.34f, 68.0f, 128.0f);
         float candleH = Math.Clampf(h * 0.16f, 34.0f, 56.0f);
 
-        dc.FillRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, PhysicsThemeTokens.CardSurface());
+        BenchSurface.Draw(dc, w, h);
         dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, PhysicsThemeTokens.GridLine(), 1.0f);
         dc.DrawText("光具座动态光路追踪（拖动左侧蜡烛或右侧光屏，实时观察光束汇聚与遮挡效应）", 14.0f, 10.0f, w - 28.0f, 20.0f, "Droid Sans Fallback", 12.0f, PhysicsThemeTokens.AxisInk());
 
         dc.DrawLine(24.0f, axisY, w - 24.0f, axisY, PhysicsThemeTokens.AxisInk(), 1.5f);
 
         float railY = h - 34.0f;
-        dc.DrawLine(24.0f, railY, w - 24.0f, railY, PhysicsThemeTokens.GridLine(), 2.0f);
+        BenchSurface.Rail(dc, 24.0f, railY - 12.0f, w - 48.0f);
+        int mark = -40;
+        while (mark <= 40)
+        {
+            float px = lensX + (float)mark * pxPerCm;
+            dc.DrawLine(px, railY, px, railY + (mark % 5 == 0 ? 9.0f : 4.0f), PhysicsThemeTokens.AxisInk(), 1.0f);
+            mark = mark + 1;
+        }
         int cm = -40;
         while (cm <= 40)
         {
@@ -869,13 +1412,23 @@ public class StudioOpticalBenchCanvas : CustomDrawElement
         float objX = lensX - ObjectDistCm * pxPerCm;
         float tipY = axisY - candleH;
         float denom = ObjectDistCm - FocalCm;
-        bool isAtFocus = Math.Absf(denom) < 0.25f;
-        bool isReal = denom > 0.25f;
+        bool isAtFocus = Math.Absf(denom) < 0.0001f;
+        bool isReal = denom > 0.0001f;
         float imgDistCm = isAtFocus ? 999.0f : (ObjectDistCm * FocalCm) / denom;
         float mag = isAtFocus ? 0.0f : (-imgDistCm / ObjectDistCm);
         float imgX = lensX + imgDistCm * pxPerCm;
         float imgTipY = axisY - candleH * mag;
         float screenX = lensX + ScreenDistCm * pxPerCm;
+        BenchSurface.Mount(dc, objX, tipY + 65.0f, railY - 12.0f);
+        BenchSurface.Mount(dc, lensX, axisY + lensHalfH, railY - 12.0f);
+        BenchSurface.Mount(dc, screenX, axisY + lensHalfH - 6.0f, railY - 12.0f);
+        // Matte ground-glass plate in an upright frame. Its left projected
+        // edge is the unchanged optical plane and the right edge shows depth.
+        float plateW = Math.Clampf(w - screenX - 8.0f, 18.0f, 52.0f);
+        _materials.Screen(dc, screenX - 3.0f, axisY - lensHalfH + 6.0f, plateW, (lensHalfH - 6.0f) * 2.0f);
+        dc.DrawLine(screenX + plateW - 5.0f, axisY - lensHalfH + 13.0f, screenX + plateW - 5.0f, axisY + lensHalfH - 10.0f, ParseUtil.ParseColor("#E2657B89"), 2.0f);
+        _materials.Metal(dc, screenX + plateW * 0.27f, axisY - lensHalfH + 8.0f, 12.0f, 7.0f, 1.5f);
+        _materials.Metal(dc, screenX + plateW * 0.27f, axisY + lensHalfH - 15.0f, 12.0f, 7.0f, 1.5f);
 
         bool hiLowerRays = (ActiveHighlightId == "lens_lower_rays");
         bool hiDiverging = (ActiveHighlightId == "lens_diverging_rays");
@@ -930,8 +1483,7 @@ public class StudioOpticalBenchCanvas : CustomDrawElement
             }
         }
 
-        dc.FillEllipse(lensX, axisY, 11.0f, lensHalfH, _colLensFill);
-        dc.StrokeEllipse(lensX, axisY, 11.0f, lensHalfH, _colLensStroke, 2.2f);
+        _materials.LensHolder(dc, lensX, axisY, lensHalfH);
         dc.DrawText("凸透镜 O", lensX - 24.0f, axisY - lensHalfH - 20.0f, 64.0f, 16.0f, "Droid Sans Fallback", 11.0f, _colLensStroke);
 
         if (BlockUpperHalf)
@@ -944,16 +1496,22 @@ public class StudioOpticalBenchCanvas : CustomDrawElement
             dc.DrawText("黑纸遮挡", lensX - 66.0f, axisY - lensHalfH + 6.0f, 52.0f, 16.0f, "Droid Sans Fallback", 10.0f, _colBlocker);
         }
 
-        dc.FillRoundedRect(objX - 6.0f, axisY - candleH + 14.0f, 12.0f, candleH - 14.0f, 3.0f, 3.0f, PhysicsThemeTokens.CobaltPrimary());
-        dc.FillEllipse(objX, tipY + 7.0f, 5.5f, 9.0f, _colFlameOuter);
-        dc.FillEllipse(objX, tipY + 9.0f, 2.8f, 4.5f, _colFlameInner);
-        dc.DrawText("蜡烛 (拖动)", objX - 28.0f, axisY + 12.0f, 70.0f, 16.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.CobaltPrimary());
-
-        if (isReal && imgX > lensX + 10.0f && imgX < w - 20.0f)
+        if (Device == null || !Device.IsSourceLoaded)
         {
-            float ih = Math.Clampf(Math.Absf(imgTipY - axisY), 10.0f, lensHalfH * 1.1f);
-            dc.DrawLine(imgX, axisY, imgX, axisY + ih, PhysicsThemeTokens.AmberAccent(), 3.0f);
-            dc.FillEllipse(imgX, axisY + ih, 4.5f, 4.5f, _colFlameOuter);
+            dc.FillRoundedRect(objX - 6.0f, axisY - candleH + 14.0f, 12.0f, candleH - 14.0f, 3.0f, 3.0f, PhysicsThemeTokens.CobaltPrimary());
+            dc.FillEllipse(objX, tipY + 7.0f, 5.5f, 9.0f, _colFlameOuter);
+            dc.FillEllipse(objX, tipY + 9.0f, 2.8f, 4.5f, _colFlameInner);
+        }
+        dc.DrawText("蜡烛 (拖动)", objX - 28.0f, tipY - 24.0f, 70.0f, 16.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.CobaltPrimary());
+
+        if (isReal && Math.Absf(ScreenDistCm - imgDistCm) <= 0.8f)
+        {
+            float imageH = Math.Clampf(Math.Absf(candleH * mag), 10.0f, lensHalfH * 0.58f);
+            float faceX = screenX + plateW * 0.41f;
+            uint wax = BlockUpperHalf ? ParseUtil.ParseColor("#6F9A663F") : ParseUtil.ParseColor("#B6AD733C");
+            uint flame = BlockUpperHalf ? ParseUtil.ParseColor("#7EE89639") : ParseUtil.ParseColor("#E9FF9D36");
+            dc.FillRoundedRect(faceX - 3.1f, axisY + 3.0f, 6.2f, imageH - 3.0f, 1.4f, 1.4f, wax);
+            dc.FillEllipse(faceX, axisY + imageH + 4.0f, 3.7f, 6.0f, flame);
         }
         else if (!isAtFocus && !isReal && imgX > 20.0f && imgX < lensX - 8.0f)
         {
@@ -963,8 +1521,8 @@ public class StudioOpticalBenchCanvas : CustomDrawElement
             dc.DrawText("正立放大虚像", imgX - 34.0f, axisY - vh - 18.0f, 84.0f, 16.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.TealSecondary());
         }
 
-        dc.FillRoundedRect(screenX - 4.0f, axisY - lensHalfH + 6.0f, 8.0f, (lensHalfH - 6.0f) * 2.0f, 3.0f, 3.0f, _colScreenCard);
-        dc.DrawText("光屏 (拖动)", screenX - 28.0f, axisY + lensHalfH + 2.0f, 70.0f, 16.0f, "Droid Sans Fallback", 11.0f, _colScreenCard);
+        dc.DrawLine(screenX, axisY - lensHalfH + 6.0f, screenX, axisY + lensHalfH - 6.0f, ParseUtil.ParseColor("#FFFCF8E7"), 2.0f);
+        dc.DrawText("光屏 (拖动)", screenX - 28.0f, axisY - lensHalfH - 16.0f, 70.0f, 16.0f, "Droid Sans Fallback", 11.0f, _colScreenCard);
     }
 }
 
@@ -998,9 +1556,11 @@ public class StudioScreenPreviewCanvas : CustomDrawElement
         return "StudioScreenPreviewCanvas";
     }
 
-    public void SetPreview(bool hasReal, float mag, float blurPx, bool halfBlocked, bool highlightBrightness)
+    private bool _atFocalPlane = false;
+    public void SetPreview(bool hasReal, float mag, float blurPx, bool halfBlocked, bool highlightBrightness, bool atFocalPlane)
     {
         HasRealImage = hasReal;
+        _atFocalPlane = atFocalPlane;
         Magnification = mag;
         BlurRadiusPx = blurPx;
         IsHalfBlocked = halfBlocked;
@@ -1018,7 +1578,7 @@ public class StudioScreenPreviewCanvas : CustomDrawElement
         float borderW = HighlightBrightness ? 2.5f : 1.0f;
         dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, borderCol, borderW);
 
-        string header = IsHalfBlocked ? "光屏实景（像完整 | 亮度 50%）" : "光屏实景（亮度 100%）";
+        string header = !HasRealImage ? "光屏观察" : (IsHalfBlocked ? "光屏实景（像完整 | 亮度 50%）" : "光屏实景（亮度 100%）");
         dc.DrawText(header, 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FF94A3B8"));
 
         float cx = w * 0.5f;
@@ -1027,7 +1587,7 @@ public class StudioScreenPreviewCanvas : CustomDrawElement
         if (!HasRealImage)
         {
             dc.DrawText("光屏无实像", cx - 34.0f, cy - 12.0f, 90.0f, 18.0f, "Droid Sans Fallback", 13.0f, ParseUtil.ParseColor("#FF38BDF8"));
-            dc.DrawText("u < f 折射光线发散成虚像", cx - 74.0f, cy + 12.0f, 160.0f, 16.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FF94A3B8"));
+            dc.DrawText(_atFocalPlane ? "u = f 出射光近似平行" : "u < f 折射光线发散成虚像", cx - 74.0f, cy + 12.0f, 160.0f, 16.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FF94A3B8"));
             return;
         }
 
@@ -1058,6 +1618,7 @@ public class StudioScreenPreviewCanvas : CustomDrawElement
 // ============================================================================
 public class StudioSoundSourceCanvas : CustomDrawElement
 {
+    public MotionView Device;
     public float FreqHz { get; set; } = 440.0f;
     public float AmpNorm { get; set; } = 0.6f;
     public float PhaseRad { get; set; } = 0.0f;
@@ -1093,22 +1654,50 @@ public class StudioSoundSourceCanvas : CustomDrawElement
         float w = this.ActualWidth > 200.0f ? this.ActualWidth : 820.0f;
         float h = this.ActualHeight > 80.0f ? this.ActualHeight : 156.0f;
 
-        dc.FillRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, PhysicsThemeTokens.CardSurface());
+        BenchSurface.Draw(dc, w, h);
         dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, PhysicsThemeTokens.GridLine(), 1.0f);
         dc.DrawText("声源振动与空气疏密纵波传播（频率决定波峰疏密，振幅决定摆幅与疏密对比度）", 14.0f, 8.0f, w - 28.0f, 18.0f, "Droid Sans Fallback", 12.0f, PhysicsThemeTokens.AxisInk());
 
         float forkX = 82.0f;
         float cy = h * 0.57f;
-        float vibOffset = Math.Sinf(PhaseRad * 2.0f) * (AmpNorm * 9.0f);
+        float vibOffset = Math.Sinf(PhaseRad) * (AmpNorm * 7.0f);
+        if (Device == null || !Device.IsSourceLoaded)
+        {
+            dc.DrawLine(forkX, cy + 16.0f, forkX, cy + 44.0f, _colFork, 5.0f);
+            dc.FillRoundedRect(forkX - 18.0f, cy + 42.0f, 36.0f, 8.0f, 3.0f, 3.0f, PhysicsThemeTokens.TelemetrySurface());
+            dc.DrawLine(forkX - 14.0f, cy + 16.0f, forkX - 14.0f - vibOffset, cy - 34.0f, _colFork, 4.5f);
+            dc.DrawLine(forkX + 14.0f, cy + 16.0f, forkX + 14.0f + vibOffset, cy - 34.0f, _colFork, 4.5f);
+            dc.DrawLine(forkX - 14.0f, cy + 16.0f, forkX + 14.0f, cy + 16.0f, _colFork, 4.5f);
+        }
 
-        dc.DrawLine(forkX, cy + 16.0f, forkX, cy + 44.0f, _colFork, 5.0f);
-        dc.FillRoundedRect(forkX - 18.0f, cy + 42.0f, 36.0f, 8.0f, 3.0f, 3.0f, PhysicsThemeTokens.TelemetrySurface());
-        dc.DrawLine(forkX - 14.0f, cy + 16.0f, forkX - 14.0f - vibOffset, cy - 34.0f, _colFork, 4.5f);
-        dc.DrawLine(forkX + 14.0f, cy + 16.0f, forkX + 14.0f + vibOffset, cy - 34.0f, _colFork, 4.5f);
-        dc.DrawLine(forkX - 14.0f, cy + 16.0f, forkX + 14.0f, cy + 16.0f, _colFork, 4.5f);
-
-        float startX = 148.0f;
-        float spanW = w - startX - 24.0f;
+        // Wavefront accents remain local to the fork; the calibrated particle grid is separate.
+        int ring = 0;
+        while (ring < 3)
+        {
+            float offset = 24.0f + 7.0f * (float)ring + vibOffset * 0.3f;
+            int side = -1;
+            while (side <= 1)
+            {
+                float lastX = forkX + (float)side * offset * 0.77f;
+                float lastY = cy - 22.0f;
+                int pt = 1;
+                while (pt <= 13)
+                {
+                    float a = -0.69f + 1.38f * (float)pt / 13.0f;
+                    float ux = forkX + (float)side * offset * Math.Cosf(a);
+                    float uy = cy + offset * Math.Sinf(a) * 1.42f;
+                    if (pt > 1) { dc.DrawLine(lastX, lastY, ux, uy, ParseUtil.ParseColor("#255DDAE9"), 3.5f); }
+                    if (pt > 1) { dc.DrawLine(lastX, lastY, ux, uy, ParseUtil.ParseColor("#9C64D0E0"), 1.0f); }
+                    lastX = ux;
+                    lastY = uy;
+                    pt = pt + 1;
+                }
+                side = side + 2;
+            }
+            ring = ring + 1;
+        }
+        float startX = 143.0f;
+        float spanW = w - startX - 27.0f;
         if (spanW < 60.0f) { return; }
 
         int cols = 42;
@@ -1373,6 +1962,7 @@ public partial class MainWindow : Window
     public string Ch2ActionALabel { get; set; } = "拉远至 240 cm";
     public string Ch2ActionBLabel { get; set; } = "拉近至 80 cm";
     public string Ch2ActionCLabel { get; set; } = "标尺测高核对";
+    public string Ch2FoldLabel { get; set; } = "折右纸板";
     public string Ch2SummaryTitle { get; set; } = "";
     public string Ch2SummaryDetail { get; set; } = "";
     public string Ch3BlockLabel { get; set; } = "遮挡上半透镜";
@@ -1381,7 +1971,7 @@ public partial class MainWindow : Window
     public string Ch3DetailText { get; set; } = "";
     public string Ch4ActionALabel { get; set; } = "冰 (0 C 晶体)";
     public string Ch4ActionBLabel { get; set; } = "石蜡 (非晶体)";
-    public string Ch4ActionCLabel { get; set; } = "推进至 BC 平台";
+    public string Ch4ActionCLabel { get; set; } = "到 BC 平台";
     public string Ch5PlayLabel { get; set; } = "播放";
 
     private int _activeRoute = 0; // 0=Map, 1=Ch1, 2=Ch2, 3=Ch3, 4=Ch4, 5=Ch5, 9=MisconceptionBook
@@ -1415,6 +2005,7 @@ public partial class MainWindow : Window
     private float _ch2PinholeApMm = 2.0f;
     private int _ch2PinholeShape = 1;
     private bool _ch2ShadowCompare = false;
+    private bool _ch2PaperFolded = false;
     private bool _ch2VisualDone = false;
 
     // Chapter 3 state
@@ -1446,15 +2037,153 @@ public partial class MainWindow : Window
     private float[] _ch5Vs;
     private float[] _ch5Strobes;
 
+    private int _channel = 0;
+
+    private void PositionDevice()
+    {
+        if (_activeRoute == 1)
+        {
+            SourceDevice.SetMargin4(42.0f, SourceCanvas.ActualHeight * 0.57f - 67.0f, 0.0f, 0.0f);
+            float vib = Math.Sinf(_ch1PhaseRad) * _ch1AmpNorm * 2.5f;
+            SourceDevice.SetNodeTarget("Left", 26.0f - vib, 58.0f);
+            SourceDevice.SetNodeTarget("Right", 54.0f + vib, 58.0f);
+            SourceDevice.SetNodeTarget("LeftEdge", 25.0f - vib, 58.0f);
+            SourceDevice.SetNodeTarget("RightEdge", 53.0f + vib, 58.0f);
+        }
+        if (_activeRoute == 3)
+        {
+            float w = BenchCanvas.ActualWidth;
+            float h = BenchCanvas.ActualHeight;
+            BenchDevice.SetMargin4(w * 0.5f - _ch3UCm * (w - 64.0f) / 84.0f - 40.0f, h * 0.54f - Math.Clampf(h * 0.16f, 34.0f, 56.0f) - 75.0f, 0.0f, 0.0f);
+        }
+
+        if (_activeRoute == 5)
+        {
+            TrackDevice.SetMargin4(4.0f + (TrackCanvas.ActualWidth - 88.0f) * TrackCanvas.PositionM / 25.0f, TrackCanvas.ActualHeight - 126.0f, 0.0f, 0.0f);
+        }
+    }
+
+    private void WireInstruments()
+    {
+        SourceCanvas.Device = SourceDevice;
+        BenchCanvas.Device = BenchDevice;
+        TrackCanvas.Device = TrackDevice;
+        LabRuler.Changed = (float v) => { AdjustInstrument(v); };
+        BtnLess.Click += (object s, RoutedEventArgs e) => { LabRuler.Nudge(-1.0f); };
+        BtnMore.Click += (object s, RoutedEventArgs e) => { LabRuler.Nudge(1.0f); };
+        BtnTicks.Click += (object s, RoutedEventArgs e) => { LabRuler.ToggleTicks(); };
+        BtnChannel.Click += (object s, RoutedEventArgs e) => {
+            if (_activeRoute == 1) { _channel = 1 - _channel; }
+            if (_activeRoute == 3) { _channel = (_channel + 1) % 3; }
+            ReadInstrument();
+        };
+    }
+
+    private void AdjustInstrument(float v)
+    {
+        if (_activeRoute == 1)
+        {
+            if (_channel == 0) { _ch1FreqHz = v; } else { _ch1AmpNorm = v / 100.0f; }
+            SyncCh1();
+        }
+        else if (_activeRoute == 2)
+        {
+            if (_ch2SubMode == 0) { _ch2MirrorUCm = v; }
+            else if (_ch2SubMode == 1) { _ch2ReflectSurfDeg = 90.0f + _ch2MirrorRotDeg - v; }
+            else { _ch2PinholeApMm = v; }
+            _ch2VisualDone = true;
+            SyncCh2();
+        }
+        else if (_activeRoute == 3)
+        {
+            if (_channel == 0) { _ch3UCm = v; }
+            else if (_channel == 1) { _ch3ScreenCm = v; }
+            else { _ch3FCm = v; }
+            SyncCh3(false);
+        }
+        else if (_activeRoute == 4)
+        {
+            if (_ch4SubMode == 0) { _ch4TimeSec = v; }
+            else if (_ch4SubMode == 1) { _ch4PressureKpa = v < 1.0f ? 58.0f : (v < 2.0f ? 101.3f : 150.0f); }
+            else { _ch4MagZone = (int)v; }
+            SyncCh4();
+        }
+        else if (_activeRoute == 5)
+        {
+            _ch5Playing = false;
+            Ch5PlayLabel = "播放";
+            SyncCh5AtTime(v);
+        }
+    }
+
+    private void Meter(string title, string unit, float min, float max, float step, float v)
+    {
+        MeterTitle.Text = title;
+        MeterValue.Text = Fmt1(v) + " " + unit;
+        MeterStep.Text = "微调步长   " + Fmt1(step) + " " + unit;
+        BtnTicks.IsEnabled = max - min > 2.0f * step;
+        LabRuler.BindReading(LabPart, min, max, step, v);
+    }
+
+    private void ReadInstrument()
+    {
+        if (_activeRoute < 1 || _activeRoute > 5) { return; }
+        BtnChannel.Visibility = (_activeRoute == 1 || _activeRoute == 3) ? Visibility.Visible : Visibility.Collapsed;
+        if (_activeRoute == 1)
+        {
+            if (_channel == 0) { Meter("信号源 · 频率", "Hz", 150.0f, 1000.0f, 1.0f, _ch1FreqHz); }
+            else { Meter("信号源 · 振幅", "%", 15.0f, 100.0f, 1.0f, _ch1AmpNorm * 100.0f); }
+        }
+        else if (_activeRoute == 2)
+        {
+            if (_ch2SubMode == 0) { Meter("镜前标尺 · 物距", "cm", 40.0f, 320.0f, 1.0f, _ch2MirrorUCm); }
+            else if (_ch2SubMode == 1) { Meter("量角器 · 入射角", "°", 0.0f, 89.0f, 1.0f, 90.0f - _ch2ReflectSurfDeg + _ch2MirrorRotDeg); }
+            else { Meter("小孔板 · 孔径", "mm", 1.0f, 40.0f, 0.1f, _ch2PinholeApMm); }
+        }
+        else if (_activeRoute == 3)
+        {
+            if (_channel == 0) { Meter("光具座 · 物距", "cm", 4.0f, 38.0f, 0.1f, _ch3UCm); }
+            else if (_channel == 1) { Meter("光具座 · 屏距", "cm", 5.0f, 39.0f, 0.1f, _ch3ScreenCm); }
+            else { Meter("凸透镜 · 焦距", "cm", 8.0f, 12.0f, 0.1f, _ch3FCm); }
+        }
+        else if (_activeRoute == 4)
+        {
+            if (_ch4SubMode == 0)
+            {
+                Meter("加热曲线 · 时刻", "s", 0.0f, 120.0f, 1.0f, _ch4TimeSec);
+                float temp = EvalCh4TempAt(_ch4TimeSec);
+                LabScale.Temperature(LabPart, 116.0f, 80.0f, temp);
+                LabScale.Temperature(ThermalDevice, 158.0f, 80.0f, temp);
+                float flameX = _ch4HeaterOn ? 158.0f : -500.0f;
+                ThermalDevice.SetNodeTarget("HeatHalo", flameX, 313.0f);
+                ThermalDevice.SetNodeTarget("Flame", flameX, 312.0f);
+                ThermalDevice.SetNodeTarget("WickGlow", flameX, 317.0f);
+                MeterTitle.Text = "温度计   " + Fmt1(temp) + " °C";
+            }
+            else if (_ch4SubMode == 1)
+            {
+                Meter("气压档位", "档", 0.0f, 2.0f, 1.0f, _ch4PressureKpa < 90.0f ? 0.0f : (_ch4PressureKpa > 110.0f ? 2.0f : 1.0f));
+                MeterValue.Text = Fmt1(_ch4PressureKpa) + " kPa";
+            }
+            else { Meter("微观放大镜 · 区域", "区", 0.0f, 1.0f, 1.0f, (float)_ch4MagZone); }
+        }
+        else { Meter("运动计时器", "s", 0.0f, _ch5TMax, 0.1f, _ch5TSec); }
+    }
+
     public MainWindow()
     {
         this.InitializeComponent();
         this.DataContext = this;
         InitStates();
+        WireInstruments();
+        BindingEngine.AddFrameTickHook((float dt) => { PositionDevice(); });
         InitCh5Arrays();
         InitCh4Arrays();
         ConfigureCh5Charts();
         ConfigureCh4Chart();
+        WireLessons();
+        WireCapstones();
+        WireExtra();
         WireNavigationEvents();
         WireBookEvents();
         WireCh1Events();
@@ -1480,7 +2209,7 @@ public partial class MainWindow : Window
         _stateCh1.LabCode = "Ch1_Sound_Oscilloscope";
         _stateCh1.ActiveMisconceptionTag = "M_SOUND_PITCH_LOUDNESS";
         _stateCh1.MathLinkId = "math_wave_axes";
-        _stateCh1.MathProbeCue = "先分清波形图横轴(时间/周期密度)与纵轴(振幅高度)，再对比音调与响度。";
+        _stateCh1.MathProbeCue = "横轴表示时间，纵轴表示瞬时信号。比较等时窗内的周期数和偏离平衡位置的最大值。";
         _stateCh1.SetImmediateMessage("先完成上方盲猜预测，再调节频率(音调)与振幅(响度)，观察蓝色波峰疏密与橙色高度的变化。", "L1 本地快轨");
         _stateCh1.SetChips("频率越高波峰越密", "振幅越大波峰越高", "帮我对比音调与响度");
         _stateCh1.SetPresetAction(true, "保持 440Hz 增大振幅", "ch1_boost_amp");
@@ -1545,7 +2274,7 @@ public partial class MainWindow : Window
         _stateCh4.MathLinkId = "math_piecewise_plateau";
         _stateCh4.MathProbeCue = "读取 T-t 分段函数图像：水平平台段表示随时间 t 推进，温度 T 保持恒定，吸热用于拆散晶格。";
         _stateCh4.SetImmediateMessage("先完成盲猜预测，再拖动下方 T-t 曲线游标进入 BC 熔化平台，观察蓝色动能条锁温与橙色晶格势能条增长！", "L1 本地快轨");
-        _stateCh4.SetChips("熔化平台温度锁在0度不变", "热量用来拆散规则晶格", "切到石蜡对比非晶体曲线");
+        _stateCh4.SetChips("熔化平台温度锁在熔点不变", "热量用来拆散规则晶格", "切到石蜡对比非晶体曲线");
         _stateCh4.SetPresetAction(true, "一键切换双层套杯 ΔT=0", "ch4_double_cup");
         _stateCh4.TransferItem.ItemId = "tr_ch4_temp_rise_melt_01";
         _stateCh4.TransferItem.TargetTag = "M_PHASE_TEMP_RISE";
@@ -1628,7 +2357,7 @@ public partial class MainWindow : Window
     {
         if (this.ChartST != null)
         {
-            this.ChartST.Title = "路程-时间图像 (s-t) | 钴蓝";
+            this.ChartST.Title = "路程-时间图像 (s-t) | 青色";
             this.ChartST.XAxisLabel = "t / s";
             this.ChartST.YAxisLabel = "s / m";
             this.ChartST.MinX = 0.0f;
@@ -1680,6 +2409,630 @@ public partial class MainWindow : Window
         }
     }
 
+    // The course reader keeps progress per section, separate from chapter lab diagnoses.
+    private int _section = 0;
+    private bool _showSolution = false;
+    public string SolutionLabel { get; set; } = "";
+    private int _chapterStart = 0;
+    private FallLesson _lesson;
+    private int[] _observed = new int[0];
+    private int[] _phase = new int[0];
+    private int[] _lastCase = new int[0];
+    private int[] _misses = new int[0];
+    private int[] _predictions = new int[0];
+    private string[] _recordA = new string[0];
+    private string[] _recordB = new string[0];
+    private string[] _pairKey = new string[0];
+    private string[] _reason = new string[0];
+    public string ExtraPredA { get; set; } = "";
+    public string ExtraPredB { get; set; } = "";
+    public string SectionLabel0 { get; set; } = "";
+    public string SectionLabel1 { get; set; } = "";
+    public string SectionLabel2 { get; set; } = "";
+    public string SectionLabel3 { get; set; } = "";
+    public string SectionLabel4 { get; set; } = "";
+    public string CaseLabel0 { get; set; } = "";
+    public string CaseLabel1 { get; set; } = "";
+    public string CaseLabel2 { get; set; } = "";
+    public string ChoiceLabel0 { get; set; } = "";
+    public string ChoiceLabel1 { get; set; } = "";
+    public string ChoiceLabel2 { get; set; } = "";
+    public string StudyLabLabel { get; set; } = "";
+    public string StudyAdvanceLabel { get; set; } = "";
+
+    private bool _studyDirty = false;
+    private string _studySerialized = "";
+
+    private void SaveStudy() { _studyDirty = true; }
+
+    private int StudyNumber(string s, int max, int fallback)
+    {
+        if (s.Length == 0 || s.Length > 3) { return fallback; }
+        string digits = "0123456789";
+        int value = 0;
+        int p = 0;
+        while (p < s.Length)
+        {
+            int d = digits.IndexOf(s.Substring(p, 1));
+            if (d < 0) { return fallback; }
+            value = value * 10 + d;
+            p = p + 1;
+        }
+        return value <= max ? value : fallback;
+    }
+
+    private string StudyField(string value)
+    {
+        return "_" + value.Replace("%", "%p").Replace("\t", "%t").Replace("\n", "%n").Replace("\r", "%r");
+    }
+
+    private string ReadStudyField(string field)
+    {
+        return field.Length <= 1 ? "" : field.Substring(1).Replace("%t", "\t").Replace("%n", "\n").Replace("%r", "\r").Replace("%p", "%");
+    }
+
+    public string ExportStudyState()
+    {
+        if (!_studyDirty) { return _studySerialized; }
+        string state = "enjoyclass-g8a-v1\t" + _section;
+        int i = 0;
+        while (i < 22)
+        {
+            state = state + "\n" + _phase[i] + "\t" + _observed[i] + "\t" + _lastCase[i] +
+                "\t" + (_misses[i] > 999 ? 999 : _misses[i]) + "\t" + _predictions[i] +
+                "\t" + StudyField(_recordA[i]) + "\t" + StudyField(_recordB[i]) + "\t" + StudyField(_pairKey[i]) + "\t" + StudyField(_reason[i]);
+            i = i + 1;
+        }
+        int j = 0;
+        while (j < 9) { state = state + "\n" + StudyField(_capstoneEvidence[j]); j = j + 1; }
+        _studySerialized = state;
+        _studyDirty = false;
+        return state;
+    }
+
+    public void ImportStudyState(string state)
+    {
+        if (state == null || state == "" || state.Length > 65536) { return; }
+        var rows = state.Split("\n");
+        if (rows.Length != 23 && rows.Length != 32) { return; }
+        var header = rows[0].Split("\t");
+        if (header.Length != 2 || header[0] != "enjoyclass-g8a-v1") { return; }
+        int i = 0;
+        while (i < 22)
+        {
+            var row = rows[i + 1].Split("\t");
+            if ((row.Length >= 7 && row.Length <= 9) && row[5].Length > 0 && row[6].Length > 0 &&
+                row[5].Substring(0, 1) == "_" && row[6].Substring(0, 1) == "_")
+            {
+                _phase[i] = StudyNumber(row[0], 3, 0);
+                _observed[i] = StudyNumber(row[1], 7, 0);
+                _lastCase[i] = StudyNumber(row[2], 2, 0);
+                _misses[i] = StudyNumber(row[3], 999, 0);
+                _predictions[i] = StudyNumber(row[4], 2, 0);
+                _recordA[i] = ReadStudyField(row[5]);
+                _recordB[i] = ReadStudyField(row[6]);
+                if (row.Length >= 8) { _pairKey[i] = ReadStudyField(row[7]); }
+                if (row.Length == 9) { _reason[i] = ReadStudyField(row[8]); }
+                if ((_phase[i] > 1 && _observed[i] != 7) ||
+                    ((i == 6 || i == 14 || i == 18) && _phase[i] > 1 &&
+                    (_predictions[i] == 0 || _recordA[i] == "" || (i != 14 && _recordB[i] == "") || _reason[i] == "")))
+                {
+                    _phase[i] = 0;
+                }
+            }
+            i = i + 1;
+        }
+        if (rows.Length == 32)
+        {
+            int j = 0;
+            while (j < 9)
+            {
+                string item = rows[23 + j];
+                if (item.Length > 1 && item.Length <= 1601 && item.Substring(0, 1) == "_") { _capstoneEvidence[j] = ReadStudyField(item); }
+                j = j + 1;
+            }
+        }
+        _section = StudyNumber(header[1], 21, 0);
+        _studySerialized = state;
+        _studyDirty = false;
+        StudySummary();
+    }
+
+    private void RefreshStudySaveStatus()
+    {
+        StudySaveStatus.Text = "正常退出后，可在这台设备续学。";
+    }
+
+    private int _capstone = 0;
+    private string[] _capstoneEvidence = new string[0];
+
+    private void OpenCapstone(int index)
+    {
+        if (index < 0 || index >= 9) { return; }
+        _capstone = index;
+        var card = G8ACapstone.At(index);
+        CapstoneTitle.Text = card[0] + " · " + card[1];
+        CapstoneTask.Text = card[2];
+        CapstoneSubmit.Text = card[3];
+        CapstoneInput.Text = _capstoneEvidence[index];
+        CapstoneReference.Text = "";
+        CapstoneStatus.Text = _capstoneEvidence[index] == "" ? "未记录" : "已记录；可查看参考进行自评。";
+        BtnCapstoneReference.IsEnabled = _capstoneEvidence[index] != "";
+        SwitchRoute(10);
+    }
+
+    private void WireCapstones()
+    {
+        int i = 0;
+        while (i < 9) { _capstoneEvidence.Push(""); i = i + 1; }
+        BtnCapstone.Click += (object s, RoutedEventArgs e) => { OpenCapstone(0); };
+        BtnCap0.Click += (object s, RoutedEventArgs e) => { OpenCapstone(0); };
+        BtnCap1.Click += (object s, RoutedEventArgs e) => { OpenCapstone(1); };
+        BtnCap2.Click += (object s, RoutedEventArgs e) => { OpenCapstone(2); };
+        BtnCap3.Click += (object s, RoutedEventArgs e) => { OpenCapstone(3); };
+        BtnCap4.Click += (object s, RoutedEventArgs e) => { OpenCapstone(4); };
+        BtnCap5.Click += (object s, RoutedEventArgs e) => { OpenCapstone(5); };
+        BtnCap6.Click += (object s, RoutedEventArgs e) => { OpenCapstone(6); };
+        BtnCap7.Click += (object s, RoutedEventArgs e) => { OpenCapstone(7); };
+        BtnCap8.Click += (object s, RoutedEventArgs e) => { OpenCapstone(8); };
+        BtnCapstoneSave.Click += (object s, RoutedEventArgs e) => { RecordCapstone(); };
+        BtnCapstoneReference.Click += (object s, RoutedEventArgs e) => {
+            if (_capstoneEvidence[_capstone] != "") { CapstoneReference.Text = G8ACapstone.At(_capstone)[4]; }
+        };
+    }
+
+    private void RecordCapstone()
+    {
+        string evidence = CapstoneInput.Text;
+        if (evidence == null || evidence.Trim().Length == 0)
+        {
+            CapstoneStatus.Text = "请先写一条证据或解释，再提交。";
+            return;
+        }
+        _capstoneEvidence[_capstone] = evidence.Length > 800 ? evidence.Substring(0, 800) : evidence;
+        SaveStudy();
+        BtnCapstoneReference.IsEnabled = true;
+        CapstoneStatus.Text = "已记录；可查看参考进行自评。";
+    }
+
+    private string _speedCase = "";
+    private bool _speedAnswered = false;
+
+    private void CheckSpeedReading()
+    {
+        if (Bench.Id != 119) { return; }
+        string raw = ExtraSpeedInput.Text;
+        if (raw == null) { raw = ""; }
+        var parts = raw.Trim().Split(".");
+        int whole = parts.Length > 0 ? StudyNumber(parts[0], 99, -1) : -1;
+        int frac = parts.Length == 2 ? StudyNumber(parts[1], 99, -1) : 0;
+        if (whole < 0 || parts.Length > 2 || frac < 0 || (parts.Length == 2 && parts[1].Length > 2))
+        {
+            ExtraSpeedStatus.Text = "输入 m/s 数值，最多两位小数，不用写单位。";
+            return;
+        }
+        float submitted = (float)whole + (float)frac / (parts.Length == 2 && parts[1].Length == 1 ? 10.0f : 100.0f);
+        float total = 50.0f / Bench.A.Value() + 50.0f / Bench.B.Value() +
+            (Bench.Mode == 0 ? 0.0f : (Bench.Mode == 1 ? 10.0f : 30.0f));
+        if (Math.Absf(submitted - 100.0f / total) > 0.021f)
+        {
+            ExtraSpeedStatus.Text = "再核对：100 m 除以包含停留的全程时间，不是两段速度的平均。";
+            return;
+        }
+        _speedAnswered = true;
+        ExtraSpeedStatus.Text = "计算正确。可以记下这组数据，换一个停留时长复测。";
+        SyncExtra();
+    }
+
+    private void WireExtra()
+    {
+        Bench.Parts = BenchView;
+        Bench.Changed = (int id) => { SyncExtra(); };
+        BtnExtraSpeedCheck.Click += (object s, RoutedEventArgs e) => { CheckSpeedReading(); };
+        BtnExtraBack.Click += (object s, RoutedEventArgs e) => { OpenLesson(_section); };
+        BtnExtraMode.Click += (object s, RoutedEventArgs e) => { Bench.Cycle(); };
+        BtnExtraReset.Click += (object s, RoutedEventArgs e) => { Bench.Start(Bench.Id); };
+        BtnExtraPredictA.Click += (object s, RoutedEventArgs e) => { SetBenchPrediction(1); };
+        BtnExtraPredictB.Click += (object s, RoutedEventArgs e) => { SetBenchPrediction(2); };
+        BtnExtraReference.Click += (object s, RoutedEventArgs e) => { OpenReferenceLab(); };
+        BtnExtraRecord.Click += (object s, RoutedEventArgs e) => { RecordBench(); };
+        BtnExtraAMinus.Click += (object s, RoutedEventArgs e) => { Bench.Nudge(1, -1); };
+        BtnExtraAPlus.Click += (object s, RoutedEventArgs e) => { Bench.Nudge(1, 1); };
+        BtnExtraBMinus.Click += (object s, RoutedEventArgs e) => { Bench.Nudge(2, -1); };
+        BtnExtraBPlus.Click += (object s, RoutedEventArgs e) => { Bench.Nudge(2, 1); };
+    }
+
+    private void RecordBench()
+    {
+        if (!CanRecordBench()) { return; }
+        string sample = Bench.Summary() + "；" + Bench.Evidence;
+        if (RequiresEvidence())
+        {
+            if (_section != 14)
+            {
+                string pair = "" + Bench.A.Index;
+                if (_section == 18) { pair = pair + ":" + Bench.B.Index; }
+                if (_pairKey[_section] != "" && _pairKey[_section] != pair)
+                {
+                    ExtraRecordStatus.Text = "请把基准条件调回第一组；如需换基准，在本节点「重新探究」。";
+                    return;
+                }
+                _pairKey[_section] = pair;
+            }
+            if (_section == 14 || Bench.ConditionKey() == 1) { _recordA[_section] = sample; }
+            else if (Bench.ConditionKey() == 2) { _recordB[_section] = sample; }
+        }
+        else
+        {
+            if (sample == _recordA[_section]) { return; }
+            _recordB[_section] = _recordA[_section];
+            _recordA[_section] = sample;
+        }
+        SaveStudy();
+        SyncExtra();
+    }
+
+    private bool RequiresEvidence() { return _section == 6 || _section == 14 || _section == 18; }
+
+    private bool HasLessonEvidence()
+    {
+        return !RequiresEvidence() || (_predictions[_section] != 0 && _recordA[_section] != "" &&
+            (_section == 14 || _recordB[_section] != ""));
+    }
+
+    private string EvidenceInstructions()
+    {
+        if (_section == 6) { return "记录两组：替代物与像重合；再把光屏放到对称位置，检验能否承接像。"; }
+        if (_section == 14) { return "记录两盘在同一时刻的读数。两盘只能有一个条件不同。"; }
+        return "各记录一组：测 1 个周期；再测多个周期，取每周期的平均时间。";
+    }
+
+    private void SetBenchPrediction(int choice)
+    {
+        if (!RequiresEvidence() || _predictions[_section] != 0) { return; }
+        _predictions[_section] = choice;
+        SaveStudy();
+        SyncExtra();
+    }
+
+    private bool CanRecordBench()
+    {
+        if (Bench.Result == "读数无效" || Bench.Hidden(1) || Bench.Hidden(2) || (Bench.Id == 119 && !_speedAnswered)) { return false; }
+        return !RequiresEvidence() || (_predictions[_section] != 0 && Bench.EvidenceReady() && Bench.ConditionKey() > 0);
+    }
+
+    private int LessonLab()
+    {
+        if (_section == 6) { return 106; }
+        if (_section == 14) { return 114; }
+        if (_section == 15) { return 115; }
+        return _lesson.Lab;
+    }
+
+    private void SyncExtra()
+    {
+        ExtraMode.Text = Bench.ModeName();
+        ExtraA.Text = Bench.A.Name + "   " + (Bench.Hidden(1) ? "待估读" : Bench.A.Reading());
+        ExtraB.Text = Bench.B.Name + "   " + (Bench.Hidden(2) ? "待估读" : Bench.B.Reading());
+        ExtraStepA.Text = "每步  " + Bench.A.Increment();
+        ExtraStepB.Text = "每步  " + Bench.B.Increment();
+        var bVisibility = Bench.AxisActive(2) ? Visibility.Visible : Visibility.Collapsed;
+        ExtraB.Visibility = bVisibility;
+        ExtraStepB.Visibility = bVisibility;
+        BtnExtraBMinus.Visibility = bVisibility;
+        BtnExtraBPlus.Visibility = bVisibility;
+        ExtraGoal.Text = Bench.Goal;
+        ExtraModel.Text = Bench.Assumptions;
+        ExtraSpeedPanel.Visibility = Bench.Id == 119 ? Visibility.Visible : Visibility.Collapsed;
+        if (Bench.Id == 119)
+        {
+            string next = "" + Bench.Mode + ":" + Bench.A.Index + ":" + Bench.B.Index;
+            if (_speedCase != next)
+            {
+                _speedCase = next;
+                _speedAnswered = false;
+                ExtraSpeedInput.Text = "";
+                ExtraSpeedStatus.Text = "";
+            }
+        }
+        else { _speedCase = ""; _speedAnswered = false; }
+        ExtraResult.Text = Bench.Id == 119 && !_speedAnswered ? "先读总时间，再算全程平均速度" : Bench.Result;
+        ExtraEvidence.Text = Bench.Evidence;
+        ExtraLatest.Text = _recordA[_section];
+        ExtraOlder.Text = _recordB[_section];
+        BtnExtraRecord.IsEnabled = CanRecordBench();
+        ExtraPredictionPanel.Visibility = RequiresEvidence() ? Visibility.Visible : Visibility.Collapsed;
+        BtnExtraReference.Visibility = (_section == 6 || _section == 14 || _section == 15) ? Visibility.Visible : Visibility.Collapsed;
+        bool readyToOperate = !RequiresEvidence() || _predictions[_section] != 0;
+        Bench.Visibility = readyToOperate ? Visibility.Visible : Visibility.Hidden;
+        BenchView.Visibility = Bench.Visibility;
+        BtnExtraMode.IsEnabled = readyToOperate;
+        BtnExtraAMinus.IsEnabled = readyToOperate;
+        BtnExtraAPlus.IsEnabled = readyToOperate;
+        BtnExtraBMinus.IsEnabled = readyToOperate;
+        BtnExtraBPlus.IsEnabled = readyToOperate;
+        if (!readyToOperate) { ExtraResult.Text = "先作预测，实验台随后开放"; ExtraEvidence.Text = ""; }
+        if (RequiresEvidence())
+        {
+            int pred = _predictions[_section];
+            string a = _section == 6 ? "光屏能接到像" : (_section == 14 ? "改变的条件会使实验盘失水更多" : "多周期平均更稳定");
+            string b = _section == 6 ? "光屏接不到像" : (_section == 14 ? "两盘失水一样多" : "单周期更稳定");
+            ExtraPredA = a;
+            ExtraPredB = b;
+            BtnExtraPredictA.Visibility = pred == 0 ? Visibility.Visible : Visibility.Collapsed;
+            BtnExtraPredictB.Visibility = pred == 0 ? Visibility.Visible : Visibility.Collapsed;
+            ExtraPrediction.Text = pred == 0 ? "先预测实验结果" : "原预测：" + (pred == 1 ? a : b);
+            ExtraRecordStatus.Text = HasLessonEvidence() ? "证据已齐，返回本节完成迁移题。" : EvidenceInstructions();
+        }
+        else { ExtraRecordStatus.Text = ""; }
+        BindingEngine.Flush();
+    }
+
+    private void WireLessons()
+    {
+        int i = 0;
+        while (i < 22)
+        {
+            _observed.Push(0);
+            _phase.Push(0);
+            _lastCase.Push(0);
+            _misses.Push(0);
+            _predictions.Push(0);
+            _recordA.Push("");
+            _recordB.Push("");
+            _pairKey.Push("");
+            _reason.Push("");
+            i = i + 1;
+        }
+        ChapterTab0.Click += (object sender, RoutedEventArgs args) => { OpenLesson(0); };
+        StartCourse0.Click += (object sender, RoutedEventArgs args) => { OpenLesson(0); };
+        SectionTab0.Click += (object sender, RoutedEventArgs args) => { OpenLesson(_chapterStart + 0); };
+        ChapterTab1.Click += (object sender, RoutedEventArgs args) => { OpenLesson(4); };
+        StartCourse1.Click += (object sender, RoutedEventArgs args) => { OpenLesson(4); };
+        SectionTab1.Click += (object sender, RoutedEventArgs args) => { OpenLesson(_chapterStart + 1); };
+        ChapterTab2.Click += (object sender, RoutedEventArgs args) => { OpenLesson(8); };
+        StartCourse2.Click += (object sender, RoutedEventArgs args) => { OpenLesson(8); };
+        SectionTab2.Click += (object sender, RoutedEventArgs args) => { OpenLesson(_chapterStart + 2); };
+        ChapterTab3.Click += (object sender, RoutedEventArgs args) => { OpenLesson(13); };
+        StartCourse3.Click += (object sender, RoutedEventArgs args) => { OpenLesson(13); };
+        SectionTab3.Click += (object sender, RoutedEventArgs args) => { OpenLesson(_chapterStart + 3); };
+        ChapterTab4.Click += (object sender, RoutedEventArgs args) => { OpenLesson(18); };
+        StartCourse4.Click += (object sender, RoutedEventArgs args) => { OpenLesson(18); };
+        SectionTab4.Click += (object sender, RoutedEventArgs args) => { OpenLesson(_chapterStart + 4); };
+        CaseTab0.Click += (object sender, RoutedEventArgs args) => { Observe(0); };
+        StudyChoice0.Click += (object sender, RoutedEventArgs args) => { AnswerLesson(0); };
+        CaseTab1.Click += (object sender, RoutedEventArgs args) => { Observe(1); };
+        StudyChoice1.Click += (object sender, RoutedEventArgs args) => { AnswerLesson(1); };
+        CaseTab2.Click += (object sender, RoutedEventArgs args) => { Observe(2); };
+        StudyChoice2.Click += (object sender, RoutedEventArgs args) => { AnswerLesson(2); };
+        BtnStudy.Click += (object sender, RoutedEventArgs args) => { OpenLesson(_section); };
+        BtnStudyResume.Click += (object sender, RoutedEventArgs args) => { OpenLesson(_section); };
+        BtnStudyLab.Click += (object sender, RoutedEventArgs args) => { GoToLessonLab(); };
+        BtnSolution.Click += (object sender, RoutedEventArgs args) => {
+            _showSolution = !_showSolution;
+            DisplaySolution();
+        };
+        BtnStudyAdvance.Click += (object sender, RoutedEventArgs args) => { AdvanceLesson(); };
+        BtnStudyReason.Click += (object sender, RoutedEventArgs args) => { SaveLessonReason(); };
+        BtnStudyRetry.Click += (object sender, RoutedEventArgs args) => {
+            _phase[_section] = 0; _observed[_section] = 0; _misses[_section] = 0; _lastCase[_section] = 0;
+            _predictions[_section] = 0; _recordA[_section] = ""; _recordB[_section] = ""; _pairKey[_section] = ""; _reason[_section] = "";
+            SaveStudy(); OpenLesson(_section);
+        };
+    }
+
+    private string SectionName(int offset)
+    {
+        int i = _chapterStart + offset;
+        if (i >= 22 || (offset == 4 && (_chapterStart == 0 || _chapterStart == 4))) { return ""; }
+        string mark = i == _section ? "> " : (_phase[i] == 3 ? "已过 " : "");
+        return mark + FallLesson.At(i).Title;
+    }
+
+    private void StudySummary()
+    {
+        int count = 0;
+        int i = 0;
+        while (i < 22)
+        {
+            if (_phase[i] == 3) { count = count + 1; }
+            i = i + 1;
+        }
+        StudyProgress.Text = "累计通过  " + count + " / 22 节";
+        CourseCount.Text = "累计通过  " + count + " / 22 节";
+    }
+
+    private void DisplaySolution()
+    {
+        StudySolution.Text = _showSolution ? _lesson.Practice[1] : "";
+        SolutionLabel = _showSolution ? "收起参考思路" : "查看参考思路";
+        BindingEngine.Flush();
+    }
+
+    private void OpenLesson(int index)
+    {
+        if (index < 0 || index >= 22) { return; }
+        _section = index;
+        _lesson = FallLesson.At(index);
+        SwitchRoute(8);
+        if (index < 4) { _chapterStart = 0; StudyChapter.Text = "声现象"; }
+        else if (index < 8) { _chapterStart = 4; StudyChapter.Text = "光现象"; }
+        else if (index < 13) { _chapterStart = 8; StudyChapter.Text = "光的折射与透镜"; }
+        else if (index < 18) { _chapterStart = 13; StudyChapter.Text = "物态变化"; }
+        else if (index < 22) { _chapterStart = 18; StudyChapter.Text = "物体的运动"; }
+        SectionLabel0 = SectionName(0);
+        SectionLabel1 = SectionName(1);
+        SectionLabel2 = SectionName(2);
+        SectionLabel3 = SectionName(3);
+        SectionLabel4 = SectionName(4);
+        SectionTab4.Visibility = SectionLabel4 == "" ? Visibility.Collapsed : Visibility.Visible;
+        StudyTitle.Text = _lesson.Title;
+        StudyGoal.Text = _lesson.Goal;
+        StudyPractice.Text = _lesson.Practice[0];
+        _showSolution = false;
+        DisplaySolution();
+        BtnStudyLab.Visibility = Visibility.Visible;
+        StudyLabLabel = "进入配套实验台";
+        StudySummary();
+        Observe(_lastCase[index]);
+        ShowCheck();
+    }
+
+    private void Observe(int which)
+    {
+        _lastCase[_section] = which;
+        int bit = which == 0 ? 1 : (which == 1 ? 2 : 4);
+        int mask = _observed[_section];
+        if ((mask / bit) % 2 == 0) { _observed[_section] = mask + bit; }
+        SaveStudy();
+        int seen = _observed[_section];
+        CaseLabel0 = (which == 0 ? "> " : "") + _lesson.Cases[0];
+        CaseLabel1 = (which == 1 ? "> " : "") + _lesson.Cases[2];
+        CaseLabel2 = (which == 2 ? "> " : "") + _lesson.Cases[4];
+        StudyEvidence.Text = _lesson.Cases[which * 2] + "   ·   " + _lesson.Cases[which * 2 + 1];
+        StudyRule.Text = seen == 7 ? _lesson.Rule : "再观察 " + ((seen == 1 || seen == 2 || seen == 4) ? "两组" : "一组") + " 条件，归纳它们的共同点和差异。";
+        StudyDiagram.ShowCase(_section, which);
+        if (_phase[_section] == 1 && seen == 7) { ShowCheck(); }
+        BindingEngine.Flush();
+    }
+
+    private bool HasLessonExplanation() { return !RequiresEvidence() || _reason[_section] != ""; }
+
+    private void SaveLessonReason()
+    {
+        if (!RequiresEvidence() || !HasLessonEvidence()) { return; }
+        string reason = StudyReasonInput.Text;
+        if (reason == null || reason.Trim().Length == 0)
+        {
+            StudyEvidenceStatus.Text = "请用记录里的现象或读数写一句解释。";
+            return;
+        }
+        _reason[_section] = reason.Length > 280 ? reason.Substring(0, 280) : reason;
+        SaveStudy();
+        ShowCheck();
+    }
+
+    private string ReasonPrompt()
+    {
+        if (_section == 6) { return "替代物重合说明什么？为什么光屏仍无像？"; }
+        if (_section == 14) { return "两盘只改了什么？质量差支持什么结论？"; }
+        return "相同反应差下，测一次和测十次所得的单周期偏差有何不同？";
+    }
+
+    private void ShowCheck()
+    {
+        int phase = _phase[_section];
+        string[] q = phase < 2 ? _lesson.Check : _lesson.Transfer;
+        StudyPhase.Text = phase < 2 ? "01    证据判断" : "02    迁移应用";
+        StudyQuestion.Text = q[0];
+        ChoiceLabel0 = "A    " + q[1];
+        StudyChoice0.IsEnabled = phase == 0 || phase == 2;
+        ChoiceLabel1 = "B    " + q[2];
+        StudyChoice1.IsEnabled = phase == 0 || phase == 2;
+        ChoiceLabel2 = "C    " + q[3];
+        StudyChoice2.IsEnabled = phase == 0 || phase == 2;
+        StudyFeedback.Text = "选择一个答案，再用左侧的观察结果解释。";
+        StudyEvidenceStatus.Text = RequiresEvidence() ? (HasLessonEvidence() ? "实验对照已记录" : EvidenceInstructions()) : "";
+        bool showReason = RequiresEvidence() && HasLessonEvidence() && phase > 0;
+        StudyReasonPanel.Visibility = showReason ? Visibility.Visible : Visibility.Collapsed;
+        if (showReason)
+        {
+            StudyReasonPrompt.Text = ReasonPrompt();
+            StudyReasonInput.Text = _reason[_section];
+            StudyReasonInput.IsReadOnly = phase > 1;
+            BtnStudyReason.Visibility = phase == 1 ? Visibility.Visible : Visibility.Collapsed;
+        }
+        RefreshStudySaveStatus();
+        BtnStudyAdvance.Visibility = Visibility.Collapsed;
+        if (phase == 1)
+        {
+            StudyFeedback.Text = "判断正确。 " + q[1 + (q[4] == "0" ? 0 : (q[4] == "1" ? 1 : 2))] + "。 " + _lesson.Check[5] + (_observed[_section] == 7 ? "" : " 请看完三组观察再进入迁移题。");
+            StudyAdvanceLabel = "做迁移题";
+            if (_observed[_section] == 7 && HasLessonEvidence() && HasLessonExplanation()) { BtnStudyAdvance.Visibility = Visibility.Visible; }
+            if (!HasLessonEvidence()) { StudyFeedback.Text = StudyFeedback.Text + " 请在配套实验台提交证据。"; }
+            else if (!HasLessonExplanation()) { StudyFeedback.Text = StudyFeedback.Text + " 请先用已记录的证据解释。"; }
+        }
+        if (phase == 3)
+        {
+            StudyFeedback.Text = "本节已通过。 " + _lesson.Transfer[5] + (_misses[_section] > 0 ? " 本轮曾答错，可稍后再练。" : "");
+            StudyAdvanceLabel = _section == 21 ? "返回课程地图" : "学习下一节";
+            BtnStudyAdvance.Visibility = Visibility.Visible;
+        }
+        BindingEngine.Flush();
+    }
+
+    private void AnswerLesson(int choice)
+    {
+        int phase = _phase[_section];
+        if ((phase != 0 && phase != 2) || (phase == 2 && (!HasLessonEvidence() || !HasLessonExplanation()))) { return; }
+        string[] q = phase == 0 ? _lesson.Check : _lesson.Transfer;
+        if (q[4] != ("" + choice))
+        {
+            _misses[_section] = _misses[_section] + 1;
+            SaveStudy();
+            StudyFeedback.Text = "再想一想。 " + (phase == 0 ? q[5] : _lesson.Practice[2]);
+            return;
+        }
+        _phase[_section] = phase + 1;
+        SaveStudy();
+        StudySummary();
+        ShowCheck();
+    }
+
+    private void AdvanceLesson()
+    {
+        if (_phase[_section] == 1 && _observed[_section] == 7 && HasLessonEvidence() && HasLessonExplanation())
+        {
+            _phase[_section] = 2;
+            SaveStudy();
+            ShowCheck();
+        }
+        else if (_phase[_section] == 3)
+        {
+            if (_section < 21) { OpenLesson(_section + 1); }
+            else { SwitchRoute(0); }
+        }
+    }
+
+    private void GoToLessonLab()
+    {
+        int lab = LessonLab();
+        if (lab >= 100)
+        {
+            SwitchRoute(7);
+            ExtraTitle.Text = _lesson.Title;
+            Bench.Start(lab);
+            return;
+        }
+        OpenReferenceLab();
+    }
+
+    private void OpenReferenceLab()
+    {
+        int lab = _lesson.Lab;
+        if (lab == 0 || lab >= 100) { return; }
+        if (lab >= 40)
+        {
+            if (lab == 40) { _ch4Substance = 0; _ch4TimeSec = 60.0f; _ch4HeaterOn = true; }
+            SwitchRoute(4);
+            SetCh4SubMode(lab - 40);
+        }
+        else if (lab >= 20)
+        {
+            if (lab == 21) { _ch2MirrorRotDeg = 0.0f; _ch2ReflectSurfDeg = 70.0f; _ch2PaperFolded = false; }
+            if (lab == 22) { _ch2ShadowCompare = false; _ch2PinholeApMm = 2.0f; _ch2PinholeShape = 0; }
+            SwitchRoute(2);
+            SetCh2SubMode(lab - 20);
+        }
+        else
+        {
+            if (lab == 1) { _ch1Timbre = 0; _ch1FreqHz = 220.0f; }
+            if (lab == 3) { _ch3FCm = 10.0f; _ch3UCm = 30.0f; _ch3ScreenCm = 15.0f; _ch3BlockUpper = false; }
+            SwitchRoute(lab);
+            if (lab == 5) { ApplyCh5Mode(4); }
+        }
+    }
+
     private void WireNavigationEvents()
     {
         if (this.BtnNavMap != null) { this.BtnNavMap.Click += (object s, RoutedEventArgs e) => { SwitchRoute(0); }; }
@@ -1710,6 +3063,11 @@ public partial class MainWindow : Window
     private void SwitchRoute(int route)
     {
         _activeRoute = route;
+        PanelExtra.Visibility = route == 7 ? Visibility.Visible : Visibility.Collapsed;
+        PanelLessons.Visibility = route == 8 ? Visibility.Visible : Visibility.Collapsed;
+        PanelCapstone.Visibility = route == 10 ? Visibility.Visible : Visibility.Collapsed;
+        _channel = 0;
+        if (route >= 1 && route <= 5) { LabPart.Source = "lab" + route + ".amob"; }
         _reverseErrorMode = false;
         CloseTransferModal();
 
@@ -1732,8 +3090,16 @@ public partial class MainWindow : Window
         if (this.LabViewCh4 != null) { this.LabViewCh4.Visibility = (route == 4) ? Visibility.Visible : Visibility.Collapsed; }
         if (this.LabViewCh5 != null) { this.LabViewCh5.Visibility = (route == 5) ? Visibility.Visible : Visibility.Collapsed; }
 
+        if (route == 7) { TelemetryReadout = "自由实验"; return; }
+        if (route == 10) { TelemetryReadout = "八上 · 探究任务"; BindingEngine.Flush(); return; }
+        if (route == 8)
+        {
+            TelemetryReadout = "八上   ·   同步课程";
+            return;
+        }
         if (route == 0)
         {
+            StudySummary();
             RefreshCourseMapSummary();
             TelemetryReadout = "八年级上册 | 全 5 章课程总览";
             BindingEngine.Flush();
@@ -1804,6 +3170,18 @@ public partial class MainWindow : Window
 
     private void RefreshMisconceptionBookView()
     {
+        string course = "同步课程 · 探究证据";
+        int lessonIndex = 0;
+        while (lessonIndex < 22)
+        {
+            if (lessonIndex == 6 || lessonIndex == 14 || lessonIndex == 18)
+            {
+                string progress = _phase[lessonIndex] == 3 ? "已完成迁移" : (_reason[lessonIndex] != "" ? "待做迁移" : (_recordA[lessonIndex] != "" ? "已有实验记录" : "未记录"));
+                course = course + "\n" + FallLesson.At(lessonIndex).Title + "：" + progress + (_misses[lessonIndex] > 0 ? " · 曾答错 " + _misses[lessonIndex] + " 次" : "");
+            }
+            lessonIndex = lessonIndex + 1;
+        }
+        BookCourseEvidence.Text = course;
         int relapsed = 0;
         int active = 0;
         int verifying = 0;
@@ -1926,11 +3304,11 @@ public partial class MainWindow : Window
             if (this.BenchCanvas != null) { this.BenchCanvas.SetHighlight(hiId, alpha); }
             if (this.ScreenPreview != null)
             {
-                bool isReal = (_ch3UCm - _ch3FCm) > 0.25f;
-                float vCm = Math.Absf(_ch3UCm - _ch3FCm) < 0.25f ? 999.0f : (_ch3UCm * _ch3FCm) / (_ch3UCm - _ch3FCm);
+                bool isReal = (_ch3UCm - _ch3FCm) > 0.0001f;
+                float vCm = Math.Absf(_ch3UCm - _ch3FCm) < 0.0001f ? 999.0f : (_ch3UCm * _ch3FCm) / (_ch3UCm - _ch3FCm);
                 float mag = -vCm / _ch3UCm;
                 float blur = isReal ? Math.Absf(_ch3ScreenCm - vCm) * 2.2f : 0.0f;
-                this.ScreenPreview.SetPreview(isReal, mag, blur, _ch3BlockUpper, hiId == "screen_preview_brightness");
+                this.ScreenPreview.SetPreview(isReal, mag, blur, _ch3BlockUpper, hiId == "screen_preview_brightness", Math.Absf(_ch3UCm - _ch3FCm) < 0.0001f);
             }
         }
         else if (_activeRoute == 2)
@@ -2184,7 +3562,7 @@ public partial class MainWindow : Window
             }
             else if (_activeRoute == 4)
             {
-                st.BeginStreamMessage("【一阶|现象定位】你预测吸热一定升温。点击「推进至 BC 平台」或拖动 T-t 游标到 60s：蓝色动能条与温度计上升了吗？", "L1 本地快轨");
+                st.BeginStreamMessage("【一阶|现象定位】你预测吸热一定升温。点击「到 BC 平台」或拖动 T-t 游标到 60s：蓝色动能条与温度计上升了吗？", "L1 本地快轨");
                 st.SetHighlight("lattice_potential_bar", "pulse_orange", 3.5f);
             }
             else if (_activeRoute == 3)
@@ -2401,6 +3779,8 @@ public partial class MainWindow : Window
         if (this.BtnCh2ModeReflect != null) { this.BtnCh2ModeReflect.Click += (object s, RoutedEventArgs e) => { SetCh2SubMode(1); }; }
         if (this.BtnCh2ModePinhole != null) { this.BtnCh2ModePinhole.Click += (object s, RoutedEventArgs e) => { SetCh2SubMode(2); }; }
 
+        BtnCh2Fold.Click += (object s, RoutedEventArgs e) => { ToggleCh2Evidence(); };
+
         if (this.BtnCh2ActionA != null)
         {
             this.BtnCh2ActionA.Click += (object s, RoutedEventArgs e) => {
@@ -2433,9 +3813,19 @@ public partial class MainWindow : Window
         }
     }
 
+    private void ToggleCh2Evidence()
+    {
+        if (_ch2SubMode == 1) { _ch2PaperFolded = !_ch2PaperFolded; }
+        else if (_ch2SubMode == 2) { _ch2PinholeShape = (_ch2PinholeShape + 1) % 3; }
+        else { return; }
+        _ch2VisualDone = true;
+        SyncCh2();
+    }
+
     private void SetCh2SubMode(int mode)
     {
         _ch2SubMode = mode;
+        BtnCh2Fold.Visibility = mode != 0 ? Visibility.Visible : Visibility.Collapsed;
         if (mode == 0)
         {
             Ch2ActionALabel = "拉远至 240 cm";
@@ -2459,9 +3849,12 @@ public partial class MainWindow : Window
 
     private void SyncCh2()
     {
+        _ch2ReflectSurfDeg = Math.Clampf(_ch2ReflectSurfDeg, 1.0f + _ch2MirrorRotDeg, 90.0f + _ch2MirrorRotDeg);
         string hiId = (_stateCh2 != null && _stateCh2.ActiveHighlight != null) ? _stateCh2.ActiveHighlight.TargetElementId : "";
+        if (_activeRoute == 2) { ReadInstrument(); }
         if (this.LightCanvas != null)
         {
+            this.LightCanvas.PaperFolded = _ch2PaperFolded;
             this.LightCanvas.SetCh2State(_ch2SubMode, _ch2MirrorUCm, _ch2ReflectSurfDeg, _ch2MirrorRotDeg, _ch2PinholeApMm, _ch2PinholeShape, _ch2ShadowCompare, hiId);
         }
 
@@ -2484,10 +3877,15 @@ public partial class MainWindow : Window
         else
         {
             Ch2SummaryTitle = _ch2ShadowCompare ? "影子对照模式：不透明障碍物挡光形成的暗区" : ("小孔成像孔径 = " + Fmt1(_ch2PinholeApMm) + " mm | " + (_ch2PinholeApMm <= 8.0f ? "清晰倒立实像（与孔形无关）" : "孔径过大糊成孔形亮斑"));
-            Ch2SummaryDetail = "小孔成像是光线直线传播汇聚形成的亮像，孔径够小时像的形状只与发光物体一致，与小孔形状无关。";
+            Ch2SummaryDetail = "小孔只允许各物点的一小束光沿直线通过。来自不同物点的光在孔处交叉，在屏上形成倒像；孔足够小时，孔形不决定像形。";
             if (_activeRoute == 2) { TelemetryReadout = "Ch2 光现象 | 小孔孔径 " + Fmt1(_ch2PinholeApMm) + " mm"; }
         }
 
+        Ch2FoldLabel = _ch2SubMode == 2 ? "只换孔形" : (_ch2PaperFolded ? "展开右纸板" : "折右纸板");
+        if (_ch2SubMode == 1 && _ch2PaperFolded)
+        {
+            Ch2SummaryDetail = "镜面与光源没有移动，反射方向不变。右半纸板已折离原平面，因此板上看不到反射光迹。";
+        }
         RefreshActiveSnapshotJson();
         if (_activeRoute == 2) { SnapshotPreview = _stateCh2.SnapshotJson; }
         BindingEngine.Flush();
@@ -2502,6 +3900,10 @@ public partial class MainWindow : Window
         if (this.BtnCh4ModeCup != null) { this.BtnCh4ModeCup.Click += (object s, RoutedEventArgs e) => { SetCh4SubMode(1); }; }
         if (this.BtnCh4ModeWhiteGas != null) { this.BtnCh4ModeWhiteGas.Click += (object s, RoutedEventArgs e) => { SetCh4SubMode(2); }; }
 
+        if (this.BtnCh4Hypo != null)
+        {
+            this.BtnCh4Hypo.Click += (object sender, RoutedEventArgs e) => ShowHypoPlateau();
+        }
         if (this.BtnCh4ActionA != null)
         {
             this.BtnCh4ActionA.Click += (object s, RoutedEventArgs e) => {
@@ -2532,6 +3934,15 @@ public partial class MainWindow : Window
                 SyncCh4();
             };
         }
+    }
+
+    private void ShowHypoPlateau()
+    {
+        _ch4SubMode = 0;
+        _ch4Substance = 1;
+        _ch4TimeSec = 60.0f;
+        _ch4VisualDone = true;
+        SyncCh4();
     }
 
     private void SetCh4SubMode(int mode)
@@ -2574,6 +3985,19 @@ public partial class MainWindow : Window
     private void SyncCh4()
     {
         int i = 0;
+        ThermalDevice.Visibility = _ch4SubMode == 0 ? Visibility.Visible : Visibility.Collapsed;
+        BtnCh4Hypo.Visibility = _ch4SubMode == 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (_activeRoute == 4)
+        {
+            if (_ch4SubMode == 0)
+            {
+                PredictionPromptText = _ch4Substance == 1
+                    ? "水浴持续加热 48°C 海波，固体尚未完全熔化时，温度计示数怎么变？"
+                    : "对 0°C 冰水混合物持续加热，冰全部熔化前温度计示数怎么变？";
+                PredOptionBLabel = _ch4Substance == 1 ? "保持 48°C（熔化平台）" : "保持 0°C（熔化平台）";
+            }
+            ReadInstrument();
+        }
         while (i < 61)
         {
             _ch4Temps[i] = EvalCh4TempAt(_ch4Ts[i]);
@@ -2592,6 +4016,19 @@ public partial class MainWindow : Window
             else { latRatio = (_ch4TimeSec - 40.0f) / 40.0f; }
         }
 
+        if (_activeRoute == 4 && _ch4SubMode == 0)
+        {
+            int piece = 0;
+            while (piece < 6)
+            {
+                bool present = _ch4Substance != 2 && (float)piece < (1.0f - latRatio) * 6.0f;
+                float x = present ? 158.0f + (piece % 2 == 0 ? -1.0f : 1.0f) * (7.0f + (float)(piece % 3) * 1.4f) : -500.0f;
+                float y = 242.0f - (float)(piece / 2) * 7.0f + (piece % 2 == 0 ? 0.0f : 3.0f);
+                ThermalDevice.SetNodeTarget("Crystal" + piece, x, y);
+                ThermalDevice.SetNodeTarget("Crystal" + piece + "Glint", x - 1.0f, y - 3.0f);
+                piece = piece + 1;
+            }
+        }
         bool innerBoiling = (_ch4PressureKpa < 95.0f);
         string hiId = (_stateCh4 != null && _stateCh4.ActiveHighlight != null) ? _stateCh4.ActiveHighlight.TargetElementId : "";
         if (this.ThermalCanvas != null)
@@ -2732,6 +4169,7 @@ public partial class MainWindow : Window
     {
         _ch5TSec = Math.Clampf(tSec, 0.0f, _ch5TMax);
         float sVal = EvalCh5S(_ch5TSec);
+        if (_activeRoute == 5) { ReadInstrument(); }
         float vVal = EvalCh5V(_ch5TSec);
 
         int strobeCount = 0;
@@ -2797,8 +4235,8 @@ public partial class MainWindow : Window
     private void SyncCh3(bool autoFocus)
     {
         float denom = _ch3UCm - _ch3FCm;
-        bool isAtFocus = Math.Absf(denom) < 0.25f;
-        bool isReal = denom > 0.25f;
+        bool isAtFocus = Math.Absf(denom) < 0.0001f;
+        bool isReal = denom > 0.0001f;
         float vCm = isAtFocus ? 999.0f : (_ch3UCm * _ch3FCm) / denom;
         float mag = isAtFocus ? 0.0f : (-vCm / _ch3UCm);
 
@@ -2806,10 +4244,11 @@ public partial class MainWindow : Window
         float blurPx = isReal ? (Math.Absf(_ch3ScreenCm - vCm) * 2.2f) : 0.0f;
 
         if (this.BenchCanvas != null) { this.BenchCanvas.SetOpticsState(_ch3FCm, _ch3UCm, _ch3ScreenCm, _ch3BlockUpper, _ch3RayOverlay); }
+        if (_activeRoute == 3) { ReadInstrument(); }
         if (this.ScreenPreview != null)
         {
             bool hiBright = _stateCh3 != null && _stateCh3.IsHighlightActive("screen_preview_brightness");
-            this.ScreenPreview.SetPreview(isReal, mag, blurPx, _ch3BlockUpper, hiBright);
+            this.ScreenPreview.SetPreview(isReal, mag, blurPx, _ch3BlockUpper, hiBright, isAtFocus);
         }
 
         if (isAtFocus)
@@ -2819,12 +4258,12 @@ public partial class MainWindow : Window
         }
         else if (isReal)
         {
-            if (_ch3UCm > _ch3FCm * 2.0f + 0.4f)
+            if (_ch3UCm > _ch3FCm * 2.0f + 0.0001f)
             {
                 Ch3RegimeText = "成像性质：倒立、缩小、实像（照相机原理）";
                 Ch3DetailText = "u > 2f，像距在 f 与 2f 之间。到达像点光线：" + (_ch3BlockUpper ? "10/20 条（亮度 50%）" : "20/20 条（亮度 100%）") + "。";
             }
-            else if (Math.Absf(_ch3UCm - _ch3FCm * 2.0f) <= 0.4f)
+            else if (Math.Absf(_ch3UCm - _ch3FCm * 2.0f) <= 0.0001f)
             {
                 Ch3RegimeText = "成像性质：倒立、等大、实像（测焦距临界点）";
                 Ch3DetailText = "u = 2f 时 v = 2f，像与物等大，可用于测量凸透镜焦距。";
@@ -2884,6 +4323,7 @@ public partial class MainWindow : Window
     private void SyncCh1()
     {
         string hiId = (_stateCh1 != null && _stateCh1.ActiveHighlight != null) ? _stateCh1.ActiveHighlight.TargetElementId : "";
+        if (_activeRoute == 1) { ReadInstrument(); }
         if (this.SourceCanvas != null) { this.SourceCanvas.SetWaveState(_ch1FreqHz, _ch1AmpNorm, _ch1PhaseRad, _ch1Timbre); }
         if (this.ScopeCanvas != null) { this.ScopeCanvas.SetWaveState(_ch1FreqHz, _ch1AmpNorm, _ch1PhaseRad, _ch1Timbre, hiId); }
 
@@ -2912,18 +4352,18 @@ public partial class MainWindow : Window
         {
             float curT = EvalCh4TempAt(_ch4TimeSec);
             string subStr = _ch4SubMode == 0 ? "crystal_melt" : (_ch4SubMode == 1 ? "double_cup" : "white_gas");
-            _stateCh4.SnapshotJson = "{\"schema_version\":\"2.0.0\",\"chapter_id\":\"g8a_ch04\",\"lab_id\":\"ch04_" + subStr + "\",\"state\":\"" + _stateCh4.MisconceptionStatus + "\",\"domain_state\":{\"sub_mode\":\"" + subStr + "\",\"temp_c\":" + Fmt1(curT) + ",\"pressure_kpa\":" + Fmt1(_ch4PressureKpa) + "}}";
+            _stateCh4.SnapshotJson = "{\"schema_version\":\"2.0.0\",\"chapter_id\":\"g8a_ch04\",\"lab_id\":\"ch04_" + subStr + "\",\"state\":\"" + _stateCh4.MisconceptionStatus + "\",\"domain_state\":{\"sub_mode\":\"" + subStr + "\",\"time_s\":" + Fmt1(_ch4TimeSec) + ",\"temp_c\":" + Fmt1(curT) + ",\"pressure_kpa\":" + Fmt1(_ch4PressureKpa) + "}}";
         }
         if (_stateCh3 != null)
         {
             string blkStr = _ch3BlockUpper ? "top_half" : "none";
             string raysStr = _ch3BlockUpper ? "10" : "20";
-            _stateCh3.SnapshotJson = "{\"schema_version\":\"2.0.0\",\"chapter_id\":\"g8a_ch03\",\"lab_id\":\"ch03_convex_lens\",\"state\":\"" + _stateCh3.MisconceptionStatus + "\",\"domain_state\":{\"f_cm\":" + Fmt1(_ch3FCm) + ",\"u_cm\":" + Fmt1(_ch3UCm) + ",\"block_mask\":\"" + blkStr + "\",\"rays_reaching_image\":" + raysStr + ",\"image_completeness\":1.0}}";
+            _stateCh3.SnapshotJson = "{\"schema_version\":\"2.0.0\",\"chapter_id\":\"g8a_ch03\",\"lab_id\":\"ch03_convex_lens\",\"state\":\"" + _stateCh3.MisconceptionStatus + "\",\"domain_state\":{\"f_cm\":" + Fmt1(_ch3FCm) + ",\"u_cm\":" + Fmt1(_ch3UCm) + ",\"screen_cm\":" + Fmt1(_ch3ScreenCm) + ",\"block_mask\":\"" + blkStr + "\",\"rays_reaching_image\":" + raysStr + ",\"image_completeness\":1.0}}";
         }
         if (_stateCh2 != null)
         {
             string subStr = _ch2SubMode == 0 ? "plane_mirror" : (_ch2SubMode == 1 ? "reflection_protractor" : "pinhole_shadow");
-            _stateCh2.SnapshotJson = "{\"schema_version\":\"2.0.0\",\"chapter_id\":\"g8a_ch02\",\"lab_id\":\"ch02_" + subStr + "\",\"state\":\"" + _stateCh2.MisconceptionStatus + "\",\"domain_state\":{\"sub_mode\":\"" + subStr + "\",\"u_cm\":" + Fmt1(_ch2MirrorUCm) + ",\"image_height_cm\":160.0,\"aperture_mm\":" + Fmt1(_ch2PinholeApMm) + "}}";
+            _stateCh2.SnapshotJson = "{\"schema_version\":\"2.0.0\",\"chapter_id\":\"g8a_ch02\",\"lab_id\":\"ch02_" + subStr + "\",\"state\":\"" + _stateCh2.MisconceptionStatus + "\",\"domain_state\":{\"sub_mode\":\"" + subStr + "\",\"incidence_deg\":" + Fmt1(90.0f - _ch2ReflectSurfDeg + _ch2MirrorRotDeg) + ",\"mirror_rotation_deg\":" + Fmt1(_ch2MirrorRotDeg) + ",\"u_cm\":" + Fmt1(_ch2MirrorUCm) + ",\"image_height_cm\":160.0,\"aperture_mm\":" + Fmt1(_ch2PinholeApMm) + ",\"paper_folded\":" + (_ch2PaperFolded ? "true" : "false") + ",\"aperture_shape\":" + _ch2PinholeShape + "}}";
         }
         if (_stateCh1 != null)
         {
@@ -2946,7 +4386,7 @@ public partial class MainWindow : Window
 
     public void StepGame(float dt)
     {
-        if (_activeRoute == 0 || _activeRoute == 9) { return; }
+        if (_activeRoute == 0 || _activeRoute == 7 || _activeRoute == 8 || _activeRoute == 9 || _activeRoute == 10) { return; }
 
         InquiryLabState st = ActiveState();
         if (st.StepStream(dt))
