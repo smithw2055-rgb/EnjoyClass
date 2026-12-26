@@ -17,9 +17,7 @@ enum class FluidLabMode : std::uint8_t {
 };
 
 // Deterministic Chapter 9 Pressure & Buoyancy Engine (C++17, zero-dependency, /GR- safe).
-// Models p = F/S with inclined/pressed/wall variants, p = rho*g*h vessel independence,
-// Torricelli column & pressure-difference suction, Archimedes piecewise F_buoy(h),
-// and stone-in-boat equivalent displaced-volume water level drop.
+// Delegates domain math to decoupled Ch9PressureSolver and Ch9BuoyancySolver.
 class FluidBuoyancyEngine final : public ILabEngine {
 public:
     static constexpr double kDefaultG = 10.0;
@@ -48,11 +46,19 @@ public:
     void SetVesselShape(std::string_view shape) noexcept;
     void SetLiquidDensityKgM3(double rho) noexcept;
     void SetDepthCm(double depthCm) noexcept;
+    void SetUTubeAirLeak(bool leak) noexcept;
     void SetInnerPressureKpa(double pInKpa) noexcept;
     void SetOuterPressureKpa(double pOutKpa) noexcept;
+    void SetTubeAirBubbleKpa(double airKpa) noexcept;
     void SetCupSealed(bool sealed) noexcept;
     void SetWinchDepthCm(double depthCm) noexcept;
+    void SetOverflowCupFull(bool full) noexcept;
+    void SetReverseBucketOrder(bool reversed) noexcept;
     void SetStoneDropped(bool dropped) noexcept;
+
+    [[nodiscard]] double EvalIceMeltDeltaMm(double iceMassKg = 1.0) const noexcept;
+    [[nodiscard]] double EvalHydrometerDepthCm(double massG = 20.0, double areaCm2 = 2.0) const noexcept;
+    [[nodiscard]] double EvalBernoulliLiftPa(double vBottomMs, double vTopMs) const noexcept;
 
     [[nodiscard]] FluidBuoyancyState BuildState() const;
 
@@ -73,17 +79,21 @@ private:
     std::string vesselShape_ = "cylinder";
     double liquidDensityKgM3_ = kWaterDensityKgM3;
     double depthCm_ = 20.0;
+    bool utubeAirLeak_ = false;
 
     // 9.3 Atmospheric pressure
     double pOutKpa_ = kStdAtmKpa;
     double pInKpa_ = kStdAtmKpa;
+    double tubeAirBubbleKpa_ = 0.0;
     bool cupSealed_ = false;
 
-    // 9.4 Buoyancy depth
+    // 9.4 Buoyancy depth & Archimedes 4-step order
     double blockHeightCm_ = 10.0;
     double blockAreaCm2_ = 100.0;
     double blockMassKg_ = 2.0;
     double winchDepthCm_ = 0.0;
+    bool overflowCupFull_ = true;
+    bool reverseBucketOrder_ = false;
 
     // 9.5 Float/sink & stone-in-boat
     bool stoneDropped_ = false;

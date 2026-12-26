@@ -59,12 +59,17 @@ void MechanicsEngine::Reset() {
     massKg_ = 2.0;
     springK_ = 100.0;
     springPullN_ = 0.0;
+    bothEndsPullMode_ = false;
     slopeDeg_ = 30.0;
     mu_ = (labMode_ == MechanicsLabMode::GalileoTrack) ? 0.4 : 0.25;
     pullN_ = 0.0;
     walkPushMode_ = false;
+    pullBoardMode_ = false;
+    contactAreaSideways_ = false;
     tablePresent_ = true;
     sameBodyHighlight_ = true;
+    cardboardTwistDeg_ = 0.0;
+    cardboardCut_ = false;
     v0Ms_ = 4.0;
     brakeForceN_ = 10.0;
     refMassKg_ = 1.0;
@@ -121,6 +126,17 @@ void MechanicsEngine::SetWalkPushMode(bool enabled) noexcept {
     }
 }
 
+void MechanicsEngine::SetPullBoardMode(bool enabled) noexcept {
+    pullBoardMode_ = enabled;
+    if (enabled) {
+        sawSlidingAccel_ = true;
+    }
+}
+
+void MechanicsEngine::SetContactAreaSideways(bool sideways) noexcept {
+    contactAreaSideways_ = sideways;
+}
+
 void MechanicsEngine::SetTablePresent(bool present) noexcept {
     tablePresent_ = present;
     if (!present) {
@@ -130,6 +146,17 @@ void MechanicsEngine::SetTablePresent(bool present) noexcept {
 
 void MechanicsEngine::SetSameBodyHighlight(bool sameBody) noexcept {
     sameBodyHighlight_ = sameBody;
+}
+
+void MechanicsEngine::SetCardboardTwistDeg(double deg) noexcept {
+    cardboardTwistDeg_ = Clamp(deg, -60.0, 60.0);
+}
+
+void MechanicsEngine::SetCardboardCut(bool cut) noexcept {
+    cardboardCut_ = cut;
+    if (cut) {
+        sawTableRemoved_ = true;
+    }
 }
 
 void MechanicsEngine::SetV0Ms(double v0Ms) noexcept {
@@ -146,10 +173,24 @@ void MechanicsEngine::SetSpringPullN(double pullN) noexcept {
     springPullN_ = Clamp(pullN, 0.0, 20.0);
 }
 
+void MechanicsEngine::SetBothEndsPullMode(bool enabled) noexcept {
+    bothEndsPullMode_ = enabled;
+}
+
 void MechanicsEngine::SetRefCar(double refMassKg, double refV0Ms) noexcept {
     refMassKg_ = Clamp(refMassKg, 0.5, 10.0);
     refV0Ms_ = Clamp(refV0Ms, 0.5, 20.0);
     sawBrakeCompare_ = true;
+}
+
+bool MechanicsEngine::IsCardboardEquilibrium() const noexcept {
+    // Two-force equilibrium requires same body (uncut) and collinearity (twist ~ 0 deg).
+    return !cardboardCut_ && std::fabs(cardboardTwistDeg_) < 0.5;
+}
+
+double MechanicsEngine::SpringDynamometerReadingN() const noexcept {
+    // Whether anchored to a wall or pulled equally on both ends, internal spring tension equals F.
+    return std::min(springPullN_, 10.0);
 }
 
 void MechanicsEngine::CheckVisualGates(MisconceptionEngine* misconceptions) {
@@ -192,10 +233,10 @@ MechanicsState MechanicsEngine::BuildState() const {
     st.massKg = massKg_;
     st.weightN = massKg_ * g_;
 
-    // 7.1 Hooke's law (elastic limit at 10 N)
+    // 7.1 Hooke's law (elastic limit at 10 N; dual-end equal pull still reads F)
     st.springK = springK_;
     st.elasticLimitExceeded = (springPullN_ > 10.0);
-    const double effPull = std::min(springPullN_, 10.0);
+    const double effPull = SpringDynamometerReadingN();
     st.springExtensionCm = (effPull / springK_) * 100.0;
 
     // 7.2 Gravity slope
@@ -206,7 +247,7 @@ MechanicsState MechanicsEngine::BuildState() const {
         ? st.weightN * std::cos(rad)
         : st.weightN;
 
-    // 7.3 Piecewise friction model
+    // 7.3 Piecewise friction model (contactAreaSideways_ intentionally does NOT alter mu * N)
     st.mu = mu_;
     st.pullN = (labMode_ == MechanicsLabMode::ElasticSpring) ? springPullN_ : pullN_;
     st.maxStaticFrictionN = mu_ * st.normalN;
@@ -217,6 +258,15 @@ MechanicsState MechanicsEngine::BuildState() const {
         st.frictionDirection = (mu_ > 0.001) ? "forward" : "none";
         st.accelMs2 = st.frictionN / massKg_;
         st.pullSpeedMs = (mu_ > 0.001) ? 1.2 : 0.0;
+    } else if (pullBoardMode_) {
+        // Improved lab: stationary block held by fixed dynamometer while board slides underneath
+        // regardless of board speed or pulling force.
+        st.sliding = true;
+        st.frictionN = st.maxStaticFrictionN;
+        st.pullN = st.frictionN;
+        st.frictionDirection = (mu_ > 0.001) ? "forward" : "none";
+        st.accelMs2 = 0.0;
+        st.pullSpeedMs = 0.0;
     } else if (pullN_ <= st.maxStaticFrictionN + 1e-6) {
         st.sliding = false;
         st.frictionN = pullN_;
@@ -306,14 +356,29 @@ LabDispatchResult MechanicsEngine::DispatchAction(
     } else if (action.controlId == "set_spring_pull_n") {
         SetSpringPullN(action.numericValue);
         res.accepted = true;
+    } else if (action.controlId == "set_both_ends_pull") {
+        SetBothEndsPullMode(action.numericValue >= 0.5 || action.stringValue == "true");
+        res.accepted = true;
     } else if (action.controlId == "set_walk_push") {
         SetWalkPushMode(action.numericValue >= 0.5 || action.stringValue == "true");
+        res.accepted = true;
+    } else if (action.controlId == "set_pull_board_mode") {
+        SetPullBoardMode(action.numericValue >= 0.5 || action.stringValue == "true");
+        res.accepted = true;
+    } else if (action.controlId == "set_contact_sideways") {
+        SetContactAreaSideways(action.numericValue >= 0.5 || action.stringValue == "true");
         res.accepted = true;
     } else if (action.controlId == "set_table_present") {
         SetTablePresent(action.numericValue >= 0.5 && action.stringValue != "false");
         res.accepted = true;
     } else if (action.controlId == "set_same_body") {
         SetSameBodyHighlight(action.numericValue >= 0.5 && action.stringValue != "false");
+        res.accepted = true;
+    } else if (action.controlId == "set_cardboard_twist_deg") {
+        SetCardboardTwistDeg(action.numericValue);
+        res.accepted = true;
+    } else if (action.controlId == "set_cardboard_cut") {
+        SetCardboardCut(action.numericValue >= 0.5 || action.stringValue == "true");
         res.accepted = true;
     } else if (action.controlId == "set_v0_ms") {
         SetV0Ms(action.numericValue);
