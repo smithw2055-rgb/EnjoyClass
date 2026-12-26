@@ -73,6 +73,55 @@ public class LessonDiagram : CustomDrawElement
         dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF1F3850"), 1.0f);
 
         int k = example;
+        if (topic == 0)
+        {
+            if (k < 2)
+            {
+                // Tuning fork + suspended ping-pong ball (vibrating vs pinched stop)
+                float fx = mid - 90.0f;
+                dc.FillRoundedRect(fx - 26.0f, 118.0f + yOff, 52.0f, 18.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FF7A5230"));
+                dc.DrawLine(fx, 118.0f + yOff, fx, 94.0f + yOff, ink, 4.0f);
+                float spread = k == 0 ? 5.0f : 0.0f;
+                dc.DrawLine(fx - 12.0f, 94.0f + yOff, fx - 12.0f - spread, 44.0f + yOff, cyan, 3.5f);
+                dc.DrawLine(fx + 12.0f, 94.0f + yOff, fx + 12.0f + spread, 44.0f + yOff, cyan, 3.5f);
+                dc.DrawLine(fx - 12.0f, 94.0f + yOff, fx + 12.0f, 94.0f + yOff, cyan, 3.5f);
+                float bx = fx + 18.0f + (k == 0 ? 48.0f : 8.0f);
+                float by = (k == 0 ? 54.0f : 72.0f) + yOff;
+                dc.DrawLine(fx + 22.0f, 22.0f + yOff, bx, by, axisGrid, 1.5f);
+                dc.FillEllipse(bx, by, 10.0f, 10.0f, amber);
+                if (k == 0)
+                {
+                    dc.StrokeEllipse(fx + 14.0f, 66.0f + yOff, 18.0f, 22.0f, ParseUtil.ParseColor("#6638D9F5"), 1.5f);
+                    dc.StrokeEllipse(fx + 14.0f, 66.0f + yOff, 30.0f, 34.0f, ParseUtil.ParseColor("#4438D9F5"), 1.2f);
+                    Caption(dc, "音叉振动 → 弹开轻球并产生声波", mid + 10.0f, 54.0f + yOff, cyan);
+                }
+                else
+                {
+                    dc.FillRoundedRect(fx - 20.0f, 56.0f + yOff, 40.0f, 12.0f, 4.0f, 4.0f, amber);
+                    Caption(dc, "按住叉臂 → 停振不发新声（已发声波续传）", mid + 10.0f, 54.0f + yOff, amber);
+                }
+            }
+            else
+            {
+                // Bell in vacuum bell jar
+                dc.StrokeRoundedRect(mid - 70.0f, 28.0f + yOff, 140.0f, 102.0f, 48.0f, 48.0f, cyan, 2.0f);
+                dc.FillRoundedRect(mid - 82.0f, 126.0f + yOff, 164.0f, 14.0f, 4.0f, 4.0f, axisGrid);
+                dc.FillEllipse(mid, 78.0f + yOff, 18.0f, 18.0f, amber);
+                Vector(dc, mid + 78.0f, 118.0f + yOff, mid + 145.0f, 118.0f + yOff, cyan);
+                Caption(dc, "持续抽气 → 罩内电铃仍振", 20.0f, 24.0f + yOff, amber);
+                Caption(dc, "罩外声音渐弱趋近 0", mid + 86.0f, 66.0f + yOff, cyan);
+            }
+            return;
+        }
+        if (topic == 2)
+        {
+            // 1.3 Noise control: Source -> Path -> Receiver dB attenuation comparison
+            Sequence(dc, w, yOff, "声源端 (减振 -6dB)", "传播路径 (隔声屏 -10dB)", "接收端 (耳罩 -15dB)");
+            float hlX = (w / 3.0f) * (float)k + 16.0f;
+            dc.StrokeRoundedRect(hlX, 39.0f + yOff, (w / 3.0f) - 38.0f, 84.0f, 9.0f, 9.0f, cyan, 2.5f);
+            Caption(dc, k == 0 ? "改变声源振动，全场声级下降" : (k == 1 ? "阻断传播路径，屏后声级下降" : "仅减弱佩戴者入耳声，旁侧声级计不变"), 18.0f, 134.0f + yOff, amber);
+            return;
+        }
         if (topic == 1)
         {
             int cycles = k == 1 ? 8 : 4;
@@ -92,13 +141,15 @@ public class LessonDiagram : CustomDrawElement
             {
                 float u = (float)i / 320.0f;
                 float x = 28.0f + (w - 56.0f) * u;
-                float y = 80.0f + yOff - amp * Math.Sinf(u * 6.2831853f * (float)cycles);
+                float th = u * 6.2831853f * (float)cycles;
+                float waveVal = k == 2 ? (1.16f * (0.72f * Math.Sinf(th) + 0.24f * Math.Sinf(2.0f * th) + 0.14f * Math.Sinf(3.0f * th))) : Math.Sinf(th);
+                float y = 80.0f + yOff - amp * waveVal;
                 dc.DrawLine(px, py, x, y, cyan, 2.2f);
                 px = x;
                 py = y;
                 i = i + 1;
             }
-            Caption(dc, "等时观察窗   ·   " + cycles + " 个周期", 22.0f, 8.0f + yOff, ink);
+            Caption(dc, k == 2 ? "等时窗 · 振幅加倍并叠加泛音(音色轮廓)" : ("等时观察窗   ·   " + cycles + " 个周期"), 22.0f, 8.0f + yOff, ink);
             Caption(dc, "0 ms", 22.0f, 136.0f + yOff, ink);
             Caption(dc, "10 ms", w - 68.0f, 136.0f + yOff, ink);
             return;
@@ -206,7 +257,17 @@ public class LessonDiagram : CustomDrawElement
             dc.DrawLine(mid, 20.0f + yOff, mid, 145.0f + yOff, ink, 4.0f);
             dc.DrawLine(mid - d, 105.0f + yOff, mid + d, 105.0f + yOff, axisGrid, 1.0f);
             Vector(dc, mid - d, 105.0f + yOff, mid - d, 45.0f + yOff, amber);
-            Vector(dc, mid + d, 105.0f + yOff, mid + d, 45.0f + yOff, cyan);
+            if (k == 2)
+            {
+                // Opaque screen and hollow virtual-image outline
+                dc.DrawLine(mid + d + 12.0f, 30.0f + yOff, mid + d + 12.0f, 118.0f + yOff, ink, 2.0f);
+                Caption(dc, "屏", mid + d + 16.0f, 30.0f + yOff, ink);
+                dc.StrokeRoundedRect(mid + d - 3.0f, 45.0f + yOff, 6.0f, 60.0f, 1.0f, 1.0f, cyan, 1.4f);
+            }
+            else
+            {
+                Vector(dc, mid + d, 105.0f + yOff, mid + d, 45.0f + yOff, cyan);
+            }
             Caption(dc, k == 0 ? "物距 40 cm" : "物距 80 cm", mid - d - 25.0f, 120.0f + yOff, amber);
             Caption(dc, k == 2 ? "屏接不到虚像" : (k == 0 ? "像距 40 cm" : "像距 80 cm"), mid + d - 36.0f, 120.0f + yOff, cyan);
             return;
@@ -294,10 +355,18 @@ public class LessonDiagram : CustomDrawElement
         }
         if (topic == 13)
         {
-            float stem = (k == 1 ? 136.0f : 106.0f) + yOff;
+            float stem = 136.0f + yOff;
             dc.FillRoundedRect(mid - 85.0f, 77.0f + yOff, 170.0f, 64.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FF235376"));
             dc.StrokeRoundedRect(mid - 85.0f, 54.0f + yOff, 170.0f, 87.0f, 4.0f, 4.0f, ink, 2.0f);
             dc.DrawLine(mid, 15.0f + yOff, mid, stem, ink, 9.0f);
+            // Fixed thermometer scale ticks so 46 °C visually reads higher than 40 °C
+            int tk = 0;
+            while (tk <= 4)
+            {
+                float ty = stem - 20.0f * (float)tk;
+                dc.DrawLine(mid + 6.0f, ty, mid + 15.0f, ty, ink, 1.1f);
+                tk = tk + 1;
+            }
             dc.DrawLine(mid, stem - (k == 0 ? 22.0f : (k == 1 ? 92.0f : 80.0f)), mid, stem, amber, 4.0f);
             dc.FillEllipse(mid, stem, 6.0f, 6.0f, amber);
             Caption(dc, k == 0 ? "示数变化中" : (k == 1 ? "46 °C" : "40 °C"), mid + 25.0f, 27.0f + yOff, amber);
@@ -356,12 +425,6 @@ public class LessonDiagram : CustomDrawElement
             Caption(dc, k == 0 ? "1 s 后向右 20 m" : (k == 1 ? "1 s 后位置不变" : "1 s 后向左 5 m"), mid, 110.0f + yOff, cyan);
             return;
         }
-        if (topic == 0 && k == 0) { Sequence(dc, w, yOff, "敲击音叉", "叉臂振动", "轻球弹开"); }
-        if (topic == 0 && k == 1) { Sequence(dc, w, yOff, "按住叉臂", "停止振动", "不再发声"); }
-        if (topic == 0 && k == 2) { Sequence(dc, w, yOff, "电铃仍振动", "空气减少", "传声减弱"); }
-        if (topic == 2 && k == 0) { Sequence(dc, w, yOff, "声源处", "机座减振", "振动减弱"); }
-        if (topic == 2 && k == 1) { Sequence(dc, w, yOff, "传播途中", "设置隔声屏", "传入声减弱"); }
-        if (topic == 2 && k == 2) { Sequence(dc, w, yOff, "接收端", "耳罩隔声", "入耳声减弱"); }
         if (topic == 14 && k == 0) { Sequence(dc, w, yOff, "水面", "蒸发吸热", "水蒸气"); }
         if (topic == 14 && k == 1) { Sequence(dc, w, yOff, "液体内部和表面", "沸腾吸热", "水蒸气"); }
         if (topic == 14 && k == 2) { Sequence(dc, w, yOff, "水蒸气", "液化放热", "小水滴"); }
