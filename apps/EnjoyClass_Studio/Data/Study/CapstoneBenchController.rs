@@ -41,6 +41,13 @@ public class CapstoneBenchController
         };
         if (_win.BtnCapstoneLab != null) { _win.BtnCapstoneLab.Click += (object s, RoutedEventArgs e) => { LaunchCapstoneLab(_store.CapstoneIndex); }; }
 
+        // Left collapsible chapter-section switcher inside PanelExtra
+        if (_win.BtnExtraSec0 != null) { _win.BtnExtraSec0.Click += (object s, RoutedEventArgs e) => { SwitchSectionLab(0); }; }
+        if (_win.BtnExtraSec1 != null) { _win.BtnExtraSec1.Click += (object s, RoutedEventArgs e) => { SwitchSectionLab(1); }; }
+        if (_win.BtnExtraSec2 != null) { _win.BtnExtraSec2.Click += (object s, RoutedEventArgs e) => { SwitchSectionLab(2); }; }
+        if (_win.BtnExtraSec3 != null) { _win.BtnExtraSec3.Click += (object s, RoutedEventArgs e) => { SwitchSectionLab(3); }; }
+        if (_win.BtnExtraSec4 != null) { _win.BtnExtraSec4.Click += (object s, RoutedEventArgs e) => { SwitchSectionLab(4); }; }
+
         _win.Bench.Parts = _win.BenchView;
         _win.Bench.Changed = (int id) => { SyncExtra(); };
         _win.BtnExtraSpeedCheck.Click += (object s, RoutedEventArgs e) => { CheckSpeedReading(); };
@@ -56,6 +63,15 @@ public class CapstoneBenchController
         _win.BtnExtraAPlus.Click += (object s, RoutedEventArgs e) => { _win.Bench.Nudge(1, 1); };
         _win.BtnExtraBMinus.Click += (object s, RoutedEventArgs e) => { _win.Bench.Nudge(2, -1); };
         _win.BtnExtraBPlus.Click += (object s, RoutedEventArgs e) => { _win.Bench.Nudge(2, 1); };
+    }
+
+    private void SwitchSectionLab(int offset)
+    {
+        int target = _store.ChapterStart + offset;
+        if (target < 0 || target >= 22) { return; }
+        Host_PlaySound("ec-audio:stop", 0.0f);
+        _win.Lessons.OpenLesson(target);
+        _win.Lessons.GoToLessonLab();
     }
 
     public void OpenCapstone(int index)
@@ -75,15 +91,15 @@ public class CapstoneBenchController
 
     public void LaunchCapstoneLab(int idx)
     {
-        if (idx == 0) { _win.SwitchRoute(5); return; } // INTRO -> Ch5 incline cart timing
-        if (idx == 1) { _win.Lessons.OpenLesson(2); _win.Lessons.GoToLessonLab(); return; } // CAP-01 -> 1.3 noise control bench 102
-        if (idx == 2) { _win.Lessons.OpenLesson(6); _win.Lessons.GoToLessonLab(); return; } // CAP-02 -> 2.3 plane mirror bench 106
-        if (idx == 3) { _win.SwitchRoute(3); _win.Ch3.FCm = 10.0f; _win.Ch3.UCm = 25.0f; _win.Ch3.Sync(true); return; } // CAP-03 -> Ch3 convex lens
-        if (idx == 4) { _win.SwitchRoute(4); _win.Ch4.ShowHypoPlateau(); return; } // CAP-04 -> Ch4 crystal melt
-        if (idx == 5) { _win.Lessons.OpenLesson(19); _win.Lessons.GoToLessonLab(); return; } // CAP-05 -> 5.2 speed bench 119
-        if (idx == 6) { _win.SwitchRoute(1); _win.Ch1.SetSubMode(2); _win.Ch1.TriggerPluckOrTone(3); return; } // PRJ-01 -> Ch1 oscilloscope ruler/mic lab
-        if (idx == 7) { _win.Lessons.OpenLesson(11); _win.Lessons.GoToLessonLab(); return; } // PRJ-03 -> 3.4 telescope/lens app bench 111
-        _win.Lessons.OpenLesson(16); _win.Lessons.GoToLessonLab(); // PRJ-04 -> 4.4 freezer frost/condensation bench 116
+        if (idx == 0) { _win.SwitchRoute(5); return; }
+        if (idx == 1) { _win.Lessons.OpenLesson(2); _win.Lessons.GoToLessonLab(); return; }
+        if (idx == 2) { _win.Lessons.OpenLesson(6); _win.Lessons.GoToLessonLab(); return; }
+        if (idx == 3) { _win.SwitchRoute(3); _win.Ch3.FCm = 10.0f; _win.Ch3.UCm = 25.0f; _win.Ch3.Sync(true); return; }
+        if (idx == 4) { _win.SwitchRoute(4); _win.Ch4.ShowHypoPlateau(); return; }
+        if (idx == 5) { _win.Lessons.OpenLesson(19); _win.Lessons.GoToLessonLab(); return; }
+        if (idx == 6) { _win.SwitchRoute(1); _win.Ch1.SetSubMode(2); _win.Ch1.TriggerPluckOrTone(3); return; }
+        if (idx == 7) { _win.Lessons.OpenLesson(11); _win.Lessons.GoToLessonLab(); return; }
+        _win.Lessons.OpenLesson(16); _win.Lessons.GoToLessonLab();
     }
 
     public void RecordCapstone()
@@ -211,20 +227,46 @@ public class CapstoneBenchController
         }
     }
 
+    private void SetExtraSecVis(Border bg, Border bar, bool active)
+    {
+        Visibility v = active ? Visibility.Visible : Visibility.Collapsed;
+        if (bg != null) { bg.Visibility = v; }
+        if (bar != null) { bar.Visibility = v; }
+    }
+
+    private void SyncExtraOutliner(int sec)
+    {
+        if (_win.ExtraChapterHeader != null && _win.StudyChapter != null && _win.StudyChapter.Text != "")
+        {
+            _win.ExtraChapterHeader.Text = _win.StudyChapter.Text;
+        }
+        if (_win.BtnExtraSec4 != null)
+        {
+            _win.BtnExtraSec4.Visibility = _win.SectionLabel4 == "" ? Visibility.Collapsed : Visibility.Visible;
+        }
+        int off = sec - _store.ChapterStart;
+        SetExtraSecVis(_win.ExtraSecSel0, _win.ExtraSecBar0, off == 0);
+        SetExtraSecVis(_win.ExtraSecSel1, _win.ExtraSecBar1, off == 1);
+        SetExtraSecVis(_win.ExtraSecSel2, _win.ExtraSecBar2, off == 2);
+        SetExtraSecVis(_win.ExtraSecSel3, _win.ExtraSecBar3, off == 3);
+        SetExtraSecVis(_win.ExtraSecSel4, _win.ExtraSecBar4, off == 4);
+    }
+
     public void SyncExtra()
     {
         FreeBench bench = _win.Bench;
         int sec = _store.Section;
+        SyncExtraOutliner(sec);
         if (_win.BtnExtraListen != null)
         {
             bool showAudio = (bench.Id == 100 || bench.Id == 102 || (bench.Id == 103 && bench.Mode < 3));
             _win.BtnExtraListen.Visibility = showAudio ? Visibility.Visible : Visibility.Collapsed;
         }
         _win.ExtraMode.Text = bench.ModeName();
-        _win.ExtraA.Text = bench.A.Name + "   " + (bench.Hidden(1) ? "待估读" : bench.A.Reading());
-        _win.ExtraB.Text = bench.B.Name + "   " + (bench.Hidden(2) ? "待估读" : bench.B.Reading());
-        _win.ExtraStepA.Text = "每步  " + bench.A.Increment();
-        _win.ExtraStepB.Text = "每步  " + bench.B.Increment();
+        _win.ExtraA.Text = bench.A.Name + "  " + (bench.Hidden(1) ? "待估读" : bench.A.Reading());
+        _win.ExtraB.Text = bench.B.Name + "  " + (bench.Hidden(2) ? "待估读" : bench.B.Reading());
+        _win.ExtraStepA.Text = "步长 " + bench.A.Increment();
+        _win.ExtraStepB.Text = "步长 " + bench.B.Increment();
         var bVisibility = bench.AxisActive(2) ? Visibility.Visible : Visibility.Collapsed;
         _win.ExtraB.Visibility = bVisibility;
         _win.ExtraStepB.Visibility = bVisibility;
@@ -247,8 +289,8 @@ public class CapstoneBenchController
         else { _speedCase = ""; _speedAnswered = false; }
         _win.ExtraResult.Text = bench.Id == 119 && !_speedAnswered ? "先读总时间，再算全程平均速度" : bench.Result;
         _win.ExtraEvidence.Text = bench.Evidence;
-        _win.ExtraLatest.Text = _store.RecordA[sec];
-        _win.ExtraOlder.Text = _store.RecordB[sec];
+        _win.ExtraLatest.Text = _store.RecordA[sec] != "" ? ("#1  " + _store.RecordA[sec]) : "尚未记录实验证据";
+        _win.ExtraOlder.Text = _store.RecordB[sec] != "" ? ("#2  " + _store.RecordB[sec]) : "";
         _win.BtnExtraRecord.IsEnabled = CanRecordBench();
         _win.ExtraPredictionPanel.Visibility = _store.RequiresEvidence() ? Visibility.Visible : Visibility.Collapsed;
         _win.BtnExtraReference.Visibility = (sec == 6 || sec == 14 || sec == 15) ? Visibility.Visible : Visibility.Collapsed;
@@ -274,6 +316,7 @@ public class CapstoneBenchController
             _win.ExtraRecordStatus.Text = _store.HasLessonEvidence() ? "证据已齐，返回本节完成迁移题。" : _store.EvidenceInstructions();
         }
         else { _win.ExtraRecordStatus.Text = ""; }
+        _win.SyncUnifiedChrome();
         BindingEngine.Flush();
     }
 }

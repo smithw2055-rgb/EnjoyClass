@@ -60,6 +60,7 @@ public class LessonFlowController
         int count = _store.PassedCount();
         _win.StudyProgress.Text = "累计通过  " + count + " / 22 节";
         _win.CourseCount.Text = "累计通过  " + count + " / 22 节";
+        _win.TopProgressPillText = "八上 " + count + "/22 节";
     }
 
     public void DisplaySolution()
@@ -69,23 +70,50 @@ public class LessonFlowController
         BindingEngine.Flush();
     }
 
+    private void SetPairVis(Border a, Border b, bool active)
+    {
+        Visibility v = active ? Visibility.Visible : Visibility.Collapsed;
+        if (a != null) { a.Visibility = v; }
+        if (b != null) { b.Visibility = v; }
+    }
+
+    private void SyncOutlinerHighlights(int index)
+    {
+        int chIdx = index < 4 ? 0 : (index < 8 ? 1 : (index < 13 ? 2 : (index < 18 ? 3 : 4)));
+        int secOff = index - _store.ChapterStart;
+        if (_win.LessonChSel0 != null) { _win.LessonChSel0.Visibility = chIdx == 0 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.LessonChSel1 != null) { _win.LessonChSel1.Visibility = chIdx == 1 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.LessonChSel2 != null) { _win.LessonChSel2.Visibility = chIdx == 2 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.LessonChSel3 != null) { _win.LessonChSel3.Visibility = chIdx == 3 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.LessonChSel4 != null) { _win.LessonChSel4.Visibility = chIdx == 4 ? Visibility.Visible : Visibility.Collapsed; }
+
+        SetPairVis(_win.LessonSecSel0, _win.LessonSecBar0, secOff == 0);
+        SetPairVis(_win.LessonSecSel1, _win.LessonSecBar1, secOff == 1);
+        SetPairVis(_win.LessonSecSel2, _win.LessonSecBar2, secOff == 2);
+        SetPairVis(_win.LessonSecSel3, _win.LessonSecBar3, secOff == 3);
+        SetPairVis(_win.LessonSecSel4, _win.LessonSecBar4, secOff == 4);
+    }
+
     public void OpenLesson(int index)
     {
         if (index < 0 || index >= 22) { return; }
         _store.Section = index;
         _store.CurrentLesson = FallLesson.At(index);
+        _win.SetSemesterSilent(0);
         _win.SwitchRoute(8);
-        if (index < 4) { _store.ChapterStart = 0; _win.StudyChapter.Text = "声现象"; }
-        else if (index < 8) { _store.ChapterStart = 4; _win.StudyChapter.Text = "光现象"; }
-        else if (index < 13) { _store.ChapterStart = 8; _win.StudyChapter.Text = "光的折射与透镜"; }
-        else if (index < 18) { _store.ChapterStart = 13; _win.StudyChapter.Text = "物态变化"; }
-        else if (index < 22) { _store.ChapterStart = 18; _win.StudyChapter.Text = "物体的运动"; }
+        if (index < 4) { _store.ChapterStart = 0; _win.StudyChapter.Text = "第一章 · 声现象"; }
+        else if (index < 8) { _store.ChapterStart = 4; _win.StudyChapter.Text = "第二章 · 光现象"; }
+        else if (index < 13) { _store.ChapterStart = 8; _win.StudyChapter.Text = "第三章 · 折射与透镜"; }
+        else if (index < 18) { _store.ChapterStart = 13; _win.StudyChapter.Text = "第四章 · 物态变化"; }
+        else if (index < 22) { _store.ChapterStart = 18; _win.StudyChapter.Text = "第五章 · 物体的运动"; }
         _win.SectionLabel0 = _store.SectionDisplayTitle(0);
         _win.SectionLabel1 = _store.SectionDisplayTitle(1);
         _win.SectionLabel2 = _store.SectionDisplayTitle(2);
         _win.SectionLabel3 = _store.SectionDisplayTitle(3);
         _win.SectionLabel4 = _store.SectionDisplayTitle(4);
         _win.SectionTab4.Visibility = _win.SectionLabel4 == "" ? Visibility.Collapsed : Visibility.Visible;
+        SyncOutlinerHighlights(index);
+
         _win.StudyTitle.Text = _store.CurrentLesson.Title;
         _win.StudyGoal.Text = _store.CurrentLesson.Goal;
         if (_win.StudyLinkBanner != null) { _win.StudyLinkBanner.Text = FallLesson.KnowledgeLinkText(index); }
@@ -93,10 +121,11 @@ public class LessonFlowController
         ShowSolution = false;
         DisplaySolution();
         _win.BtnStudyLab.Visibility = Visibility.Visible;
-        _win.StudyLabLabel = "进入配套实验台";
+        _win.StudyLabLabel = "进入互动实验 →";
         StudySummary();
         Observe(_store.LastCase[index]);
         ShowCheck();
+        _win.SyncUnifiedChrome();
     }
 
     public void Observe(int which)
@@ -109,9 +138,13 @@ public class LessonFlowController
         _store.MarkDirty();
         int seen = _store.Observed[sec];
         FallLesson lesson = _store.CurrentLesson;
-        _win.CaseLabel0 = (which == 0 ? "> " : "") + lesson.Cases[0];
-        _win.CaseLabel1 = (which == 1 ? "> " : "") + lesson.Cases[2];
-        _win.CaseLabel2 = (which == 2 ? "> " : "") + lesson.Cases[4];
+        _win.CaseLabel0 = lesson.Cases[0];
+        _win.CaseLabel1 = lesson.Cases[2];
+        _win.CaseLabel2 = lesson.Cases[4];
+        if (_win.CaseSel0 != null) { _win.CaseSel0.Visibility = which == 0 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.CaseSel1 != null) { _win.CaseSel1.Visibility = which == 1 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.CaseSel2 != null) { _win.CaseSel2.Visibility = which == 2 ? Visibility.Visible : Visibility.Collapsed; }
+
         _win.StudyEvidence.Text = lesson.Cases[which * 2] + "   ·   " + lesson.Cases[which * 2 + 1];
         _win.StudyRule.Text = seen == 7 ? lesson.Rule : "再观察 " + ((seen == 1 || seen == 2 || seen == 4) ? "两组" : "一组") + " 条件，归纳它们的共同点和差异。";
         _win.StudyDiagram.ShowCase(sec, which);
@@ -139,7 +172,10 @@ public class LessonFlowController
         int phase = _store.Phase[sec];
         FallLesson lesson = _store.CurrentLesson;
         string[] q = phase < 2 ? lesson.Check : lesson.Transfer;
-        _win.StudyPhase.Text = phase < 2 ? "01    证据判断" : "02    迁移应用";
+        _win.StudyPhase.Text = phase < 2 ? "当前步骤 · 01 证据判断" : (phase == 3 ? "本节已通过 ✓" : "当前步骤 · 02 迁移应用");
+        if (_win.Phase0Pill != null) { _win.Phase0Pill.Opacity = phase < 2 ? 1.0f : 0.48f; }
+        if (_win.Phase1Pill != null) { _win.Phase1Pill.Opacity = phase >= 2 ? 1.0f : 0.48f; }
+
         _win.StudyQuestion.Text = q[0];
         _win.ChoiceLabel0 = "A    " + q[1];
         _win.StudyChoice0.IsEnabled = phase == 0 || phase == 2;
@@ -163,7 +199,7 @@ public class LessonFlowController
         if (phase == 1)
         {
             _win.StudyFeedback.Text = "判断正确。 " + q[1 + (q[4] == "0" ? 0 : (q[4] == "1" ? 1 : 2))] + "。 " + lesson.Check[5] + (_store.Observed[sec] == 7 ? "" : " 请看完三组观察再进入迁移题。");
-            _win.StudyAdvanceLabel = "做迁移题";
+            _win.StudyAdvanceLabel = "做迁移题 →";
             if (_store.Observed[sec] == 7 && _store.HasLessonEvidence() && _store.HasLessonExplanation()) { _win.BtnStudyAdvance.Visibility = Visibility.Visible; }
             if (!_store.HasLessonEvidence()) { _win.StudyFeedback.Text = _win.StudyFeedback.Text + " 请在配套实验台提交证据。"; }
             else if (!_store.HasLessonExplanation()) { _win.StudyFeedback.Text = _win.StudyFeedback.Text + " 请先用已记录的证据解释。"; }
@@ -171,7 +207,7 @@ public class LessonFlowController
         if (phase == 3)
         {
             _win.StudyFeedback.Text = "本节已通过。 " + lesson.Transfer[5] + (_store.Misses[sec] > 0 ? " 本轮曾答错，可稍后再练。" : "");
-            _win.StudyAdvanceLabel = sec == 21 ? "返回课程地图" : "学习下一节";
+            _win.StudyAdvanceLabel = sec == 21 ? "返回物理知识树" : "学习下一节 →";
             _win.BtnStudyAdvance.Visibility = Visibility.Visible;
         }
         BindingEngine.Flush();
@@ -209,7 +245,7 @@ public class LessonFlowController
         else if (_store.Phase[sec] == 3)
         {
             if (sec < 21) { OpenLesson(sec + 1); }
-            else { _win.SwitchRoute(0); }
+            else { _win.SwitchRoute(11); }
         }
     }
 

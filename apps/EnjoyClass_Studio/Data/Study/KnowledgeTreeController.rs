@@ -8,8 +8,7 @@ import RealScript.Math;
 // Coordinates the 2-level Jiangsu Junior High navigation architecture:
 //   L1 (Route 0):  App Multi-Subject Home Page (SubjectPortalCanvas + live hover progress popover)
 //   L2 (Route 11): Single-Subject SuKe Physics Knowledge Tree (18 chapters across 4 semesters,
-//                  4 distinct node learning states: Unlearned / InProgress / Mastered / Locked,
-//                  Godot-style collapsible left outliner, growth animation, and right inspector).
+//                  4 distinct node learning states, synced left outliner selection & clickable 2x2 section pills).
 public class KnowledgeTreeController
 {
     private MainWindow _win;
@@ -35,6 +34,17 @@ public class KnowledgeTreeController
         if (_win.BtnHomeGradePill != null) { _win.BtnHomeGradePill.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(11); }; }
         if (_win.BtnTreeBackHome != null) { _win.BtnTreeBackHome.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(0); }; }
         if (_win.BtnTreeOpenBook != null) { _win.BtnTreeOpenBook.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(9); }; }
+
+        // Collapsible left outliner handle
+        if (_win.BtnTreeCollapseNav != null)
+        {
+            _win.BtnTreeCollapseNav.Click += (object s, RoutedEventArgs e) => {
+                if (_win.TreeSidebarPanel != null)
+                {
+                    _win.TreeSidebarPanel.Visibility = _win.TreeSidebarPanel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+                }
+            };
+        }
 
         // L1 Home Portal callbacks
         if (_win.HomePortal != null)
@@ -103,6 +113,13 @@ public class KnowledgeTreeController
         if (_win.BtnTreeCh15 != null) { _win.BtnTreeCh15.Click += (object s, RoutedEventArgs e) => { SelectChapter(15); }; }
         if (_win.BtnTreeCh16 != null) { _win.BtnTreeCh16.Click += (object s, RoutedEventArgs e) => { SelectChapter(16); }; }
         if (_win.BtnTreeCh17 != null) { _win.BtnTreeCh17.Click += (object s, RoutedEventArgs e) => { SelectChapter(17); }; }
+
+        // Right inspector clickable 2x2 section pills
+        if (_win.BtnTreeSec0 != null) { _win.BtnTreeSec0.Click += (object s, RoutedEventArgs e) => { LaunchSelectedSection(0); }; }
+        if (_win.BtnTreeSec1 != null) { _win.BtnTreeSec1.Click += (object s, RoutedEventArgs e) => { LaunchSelectedSection(1); }; }
+        if (_win.BtnTreeSec2 != null) { _win.BtnTreeSec2.Click += (object s, RoutedEventArgs e) => { LaunchSelectedSection(2); }; }
+        if (_win.BtnTreeSec3 != null) { _win.BtnTreeSec3.Click += (object s, RoutedEventArgs e) => { LaunchSelectedSection(3); }; }
+        if (_win.BtnTreeSec4 != null) { _win.BtnTreeSec4.Click += (object s, RoutedEventArgs e) => { LaunchSelectedSection(4); }; }
 
         // Bottom playback & zoom controls
         if (_win.BtnTreePlay != null)
@@ -263,7 +280,6 @@ public class KnowledgeTreeController
 
     private void ComputeChapterMetrics(int chIdx, int[] outMetrics)
     {
-        // outMetrics: [0]=state (0=Unlearned,1=InProgress,2=Mastered,3=Locked), [1]=passed, [2]=total
         if (chIdx >= 10)
         {
             outMetrics[0] = 3;
@@ -295,7 +311,6 @@ public class KnowledgeTreeController
             outMetrics[0] = (passed >= len) ? 2 : ((passed > 0 || started) ? 1 : 0);
             return;
         }
-        // G8B (chIdx 5..9 -> Ch6..10)
         int bStart = G8BChapterStart(chIdx);
         int bLen = G8BChapterLen(chIdx);
         int bPassed = 0;
@@ -331,9 +346,9 @@ public class KnowledgeTreeController
 
     private string StatePrefix(int state)
     {
-        if (state == 2) { return "[✓] "; }
-        if (state == 1) { return "[•] "; }
-        if (state == 0) { return "[ ] "; }
+        if (state == 2) { return "✓ "; }
+        if (state == 1) { return "◐ "; }
+        if (state == 0) { return "○ "; }
         return "";
     }
 
@@ -343,7 +358,36 @@ public class KnowledgeTreeController
         ComputeChapterMetrics(chIdx, m);
         string nm = chIdx == 5 ? "物质的物理属性" : (chIdx == 9 ? "从粒子到宇宙" : PhysicsKnowledgeTreeCanvas.ChapterShortName(chIdx));
         string tail = m[0] == 3 ? "" : (" (" + m[1] + "/" + m[2] + ")");
-        return (chIdx + 1) + ". " + nm + tail;
+        return StatePrefix(m[0]) + (chIdx + 1) + ". " + nm + tail;
+    }
+
+    private void SetRowSel(Border bg, Border bar, bool active)
+    {
+        Visibility v = active ? Visibility.Visible : Visibility.Collapsed;
+        if (bg != null) { bg.Visibility = v; }
+        if (bar != null) { bar.Visibility = v; }
+    }
+
+    private void SyncOutlinerSelection()
+    {
+        SetRowSel(_win.TreeRowSel0, _win.TreeRowBar0, SelectedChapter == 0);
+        SetRowSel(_win.TreeRowSel1, _win.TreeRowBar1, SelectedChapter == 1);
+        SetRowSel(_win.TreeRowSel2, _win.TreeRowBar2, SelectedChapter == 2);
+        SetRowSel(_win.TreeRowSel3, _win.TreeRowBar3, SelectedChapter == 3);
+        SetRowSel(_win.TreeRowSel4, _win.TreeRowBar4, SelectedChapter == 4);
+        SetRowSel(_win.TreeRowSel5, _win.TreeRowBar5, SelectedChapter == 5);
+        SetRowSel(_win.TreeRowSel6, _win.TreeRowBar6, SelectedChapter == 6);
+        SetRowSel(_win.TreeRowSel7, _win.TreeRowBar7, SelectedChapter == 7);
+        SetRowSel(_win.TreeRowSel8, _win.TreeRowBar8, SelectedChapter == 8);
+        SetRowSel(_win.TreeRowSel9, _win.TreeRowBar9, SelectedChapter == 9);
+        SetRowSel(_win.TreeRowSel10, _win.TreeRowBar10, SelectedChapter == 10);
+        SetRowSel(_win.TreeRowSel11, _win.TreeRowBar11, SelectedChapter == 11);
+        SetRowSel(_win.TreeRowSel12, _win.TreeRowBar12, SelectedChapter == 12);
+        SetRowSel(_win.TreeRowSel13, _win.TreeRowBar13, SelectedChapter == 13);
+        SetRowSel(_win.TreeRowSel14, _win.TreeRowBar14, SelectedChapter == 14);
+        SetRowSel(_win.TreeRowSel15, _win.TreeRowBar15, SelectedChapter == 15);
+        SetRowSel(_win.TreeRowSel16, _win.TreeRowBar16, SelectedChapter == 16);
+        SetRowSel(_win.TreeRowSel17, _win.TreeRowBar17, SelectedChapter == 17);
     }
 
     private void SyncOutlinerLabels()
@@ -366,6 +410,7 @@ public class KnowledgeTreeController
         _win.TreeChLabel15 = FormatChapterRow(15);
         _win.TreeChLabel16 = FormatChapterRow(16);
         _win.TreeChLabel17 = FormatChapterRow(17);
+        SyncOutlinerSelection();
     }
 
     private void SyncOutlinerVisibility()
@@ -388,19 +433,16 @@ public class KnowledgeTreeController
         {
             _win.KnowledgeTreeCanvas.SetSemesterFilter(filter);
         }
+        if (_win.TreeFilterBg0 != null) { _win.TreeFilterBg0.Visibility = filter == 0 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.TreeFilterBg1 != null) { _win.TreeFilterBg1.Visibility = filter == 1 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.TreeFilterBg2 != null) { _win.TreeFilterBg2.Visibility = filter == 2 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.TreeFilterBg3 != null) { _win.TreeFilterBg3.Visibility = filter == 3 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.TreeFilterBg4 != null) { _win.TreeFilterBg4.Visibility = filter == 4 ? Visibility.Visible : Visibility.Collapsed; }
         if (filter == 1) { _expG8A = true; }
         else if (filter == 2) { _expG8B = true; }
         else if (filter == 3) { _expG9A = true; }
         else if (filter == 4) { _expG9B = true; }
         SyncOutlinerVisibility();
-    }
-
-    private string ChapterSemesterText(int chIdx)
-    {
-        if (chIdx < 5) { return "苏科版八年级上册 · 已上线"; }
-        if (chIdx < 10) { return "苏科版八年级下册 · 已上线"; }
-        if (chIdx < 14) { return "苏科版九年级上册 · 即将开放"; }
-        return "苏科版九年级下册 · 即将开放";
     }
 
     private string ChapterMathCue(int chIdx)
@@ -451,6 +493,7 @@ public class KnowledgeTreeController
     {
         string raw = ChapterSectionsList(chIdx);
         string[] parts = raw.Split(" · ");
+        bool unlocked = (chIdx < 10);
         if (_win.TreeSecPill0 != null) { _win.TreeSecPill0.Text = parts.Length > 0 ? parts[0] : ""; }
         if (_win.TreeSecPill1 != null) { _win.TreeSecPill1.Text = parts.Length > 1 ? parts[1] : ""; }
         if (_win.TreeSecPill2 != null) { _win.TreeSecPill2.Text = parts.Length > 2 ? parts[2] : ""; }
@@ -458,12 +501,23 @@ public class KnowledgeTreeController
         if (_win.TreeSecPill4 != null) { _win.TreeSecPill4.Text = parts.Length > 4 ? parts[4] : ""; }
         if (_win.TreeSecChip3 != null) { _win.TreeSecChip3.Visibility = parts.Length > 3 ? Visibility.Visible : Visibility.Collapsed; }
         if (_win.TreeSecChip4 != null) { _win.TreeSecChip4.Visibility = parts.Length > 4 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.BtnTreeSec0 != null) { _win.BtnTreeSec0.IsEnabled = unlocked; }
+        if (_win.BtnTreeSec1 != null) { _win.BtnTreeSec1.IsEnabled = unlocked; }
+        if (_win.BtnTreeSec2 != null) { _win.BtnTreeSec2.IsEnabled = unlocked; }
+        if (_win.BtnTreeSec3 != null) { _win.BtnTreeSec3.IsEnabled = unlocked; }
+        if (_win.BtnTreeSec4 != null) { _win.BtnTreeSec4.IsEnabled = unlocked; }
     }
 
     public void SelectChapter(int chIdx)
     {
         if (chIdx < 0 || chIdx >= 18) { return; }
         SelectedChapter = chIdx;
+        if (chIdx < 5) { _expG8A = true; }
+        else if (chIdx < 10) { _expG8B = true; }
+        else if (chIdx < 14) { _expG9A = true; }
+        else { _expG9B = true; }
+        SyncOutlinerVisibility();
+
         if (_win.KnowledgeTreeCanvas != null)
         {
             _win.KnowledgeTreeCanvas.SelectChapter(chIdx);
@@ -499,8 +553,8 @@ public class KnowledgeTreeController
         if (_win.TreeNodeStatusBadge != null)
         {
             _win.TreeNodeStatusBadge.Text = st == 2 ? "已掌握"
-                : (st == 1 ? "迷思消解"
-                : (st == 0 ? "待开启" : "待开放 (九年级)"));
+                : (st == 1 ? "学习中 · 迷思消解"
+                : (st == 0 ? "未学习 · 待开启" : "待开放 (九年级)"));
         }
         if (_win.TreeNodeProgress != null)
         {
@@ -518,16 +572,16 @@ public class KnowledgeTreeController
         if (_win.TreeNodeDesc != null)
         {
             _win.TreeNodeDesc.Text = st == 3
-                ? "九年级课程与动态电路/简单机械求解器将在下一阶段开放，当前可先预览知识结构与前置依赖。"
-                : (st == 2 ? "本章全部同步课已通过！可随时重进互动实验台复习反证或挑战变式迁移题。"
-                : (st == 1 ? "已开启本章探索，建议继续完成剩余小节观察与配套实验台硬门禁取证。"
-                : "本章尚未学习（节点呈虚线暗态）。点击下方按钮开始同步学习或进入互动实验台点亮节点！"));
+                ? "九年级课程与动态电路/简单机械求解器将在下一阶段开放。"
+                : (st == 2 ? "本章全部同步课已通过！"
+                : (st == 1 ? "已开启本章探索，继续完成剩余小节与实验取证。"
+                : "点击进入同步课程或互动实验点亮本章节点。"));
         }
         bool unlocked = (chIdx < 10);
         if (_win.BtnTreeLaunchLab != null) { _win.BtnTreeLaunchLab.IsEnabled = unlocked; }
         if (_win.BtnTreeLaunchLesson != null) { _win.BtnTreeLaunchLesson.IsEnabled = unlocked; }
         _win.TreeLaunchLabLabel = unlocked ? "进入互动实验" : "九年级实验即将开放";
-        _win.TreeLaunchLessonLabel = unlocked ? "同步课程学习" : "九年级同步课即将开放";
+        _win.TreeLaunchLessonLabel = unlocked ? "进入同步课程" : "九年级同步课即将开放";
         SyncOutlinerLabels();
         BindingEngine.Flush();
     }
@@ -543,6 +597,23 @@ public class KnowledgeTreeController
             _win.TreeZoomText.Text = zPct + "%";
         }
         BindingEngine.Flush();
+    }
+
+    public void LaunchSelectedSection(int offset)
+    {
+        if (SelectedChapter >= 10) { return; }
+        if (SelectedChapter < 5)
+        {
+            int len = G8AChapterLen(SelectedChapter);
+            if (offset < 0 || offset >= len) { return; }
+            _win.SetSemesterSilent(0);
+            _win.Lessons.OpenLesson(G8AChapterStart(SelectedChapter) + offset);
+            return;
+        }
+        int bLen = G8BChapterLen(SelectedChapter);
+        if (offset < 0 || offset >= bLen) { return; }
+        _win.SetSemesterSilent(1);
+        if (_win.G8B != null) { _win.G8B.OpenLesson(G8BChapterStart(SelectedChapter) + offset); }
     }
 
     public void LaunchSelectedLab()
@@ -562,14 +633,6 @@ public class KnowledgeTreeController
 
     public void LaunchSelectedLesson()
     {
-        if (SelectedChapter >= 10) { return; }
-        if (SelectedChapter < 5)
-        {
-            _win.SetSemesterSilent(0);
-            _win.Lessons.OpenLesson(G8AChapterStart(SelectedChapter));
-            return;
-        }
-        _win.SetSemesterSilent(1);
-        if (_win.G8B != null) { _win.G8B.OpenLesson(G8BChapterStart(SelectedChapter)); }
+        LaunchSelectedSection(0);
     }
 }

@@ -5,11 +5,11 @@ import Aero.UI;
 import RealScript.Math;
 
 // Single-Subject Knowledge Tree Canvas strictly aligned with Jiangsu SuKe Edition Physics (18 Chapters across 4 Semesters).
-// Lush organic 4-strand glowing botanical tree architecture:
-//   - Seamless infinite blueprint grid + soft RadialGradientBrush nebula bloom + subtle ruler ticks + star dots
-//   - Thick luminous bundled central trunk with graceful sweeping roots & tangential branching twigs (NO radial spoke hubs!)
-//   - Delicate inter-chapter prerequisite dashed links + glowing cyan bridge curve from selected node to right inspector
-//   - 18 layered glowing orbs with crisp MTSDF SVG icons & distinct 4-state progress visuals
+// Lush organic 4-strand glowing botanical tree architecture with clear 4-state learning visuals:
+//   0 = UNLEARNED   (dim slate disc, muted dashed hollow ring, subtle icon, no bright bloom unless selected)
+//   1 = IN_PROGRESS (breathing radial bloom, glowing partial progress arc, amber status dot)
+//   2 = MASTERED    (radiant full bloom, solid double ring, bright white icon, emerald ✓ checkmark badge)
+//   3 = LOCKED (G9) (translucent slate disc, faint dashed outline, mini lock icon at top-right)
 public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
 {
     public Action<int> OnChapterSelected; // 0..17 (Chapter 1..18)
@@ -130,7 +130,6 @@ public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
 
     private void InitTreeCoordinates()
     {
-        // Tightly balanced lush botanical canopy matching Reference Mockup 2
         // Upper-Left Canopy: G8A (Ch1..5, cyan-blue)
         _nx[0] = -0.53f; _ny[0] = 0.14f; // 声现象
         _nx[1] = -0.32f; _ny[1] = 0.09f; // 光现象
@@ -372,7 +371,6 @@ public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
         dc.DrawText(text, x, ty, w, h, font, size, col, hAlign, VerticalAlignment.Top);
     }
 
-    // Evaluate cubic Bezier point & tangent for true sequential botanical branching
     private float EvalCubicX(float x0, float c1x, float c2x, float x1, float t)
     {
         float u = 1.0f - t;
@@ -397,7 +395,6 @@ public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
         return 3.0f * u * u * (c1y - y0) + 6.0f * u * t * (c2y - c1y) + 3.0f * t * t * (y1 - c2y);
     }
 
-    // True filled tapered botanical ribbon via AeroGUI2 MTSDF DrawPath (thick at trunk -> slender at tip, ZERO seams!)
     private void DrawTaperedRibbon(DrawingContext dc, float x0, float y0, float c1x, float c1y, float c2x, float c2y, float x1, float y1, float w0, float w1, uint fillCol)
     {
         int steps = 16;
@@ -421,7 +418,6 @@ public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
             float len = Math.Sqrtf(dx * dx + dy * dy);
             float nx = len > 0.001f ? (-dy / len) : 0.0f;
             float ny = len > 0.001f ? (dx / len) : 1.0f;
-            // Smooth ease-out taper from base half-width w0*0.5 to tip half-width w1*0.5
             float hw = (w0 + (w1 - w0) * (t * 0.85f + t * t * 0.15f)) * 0.5f;
             float ax = px + nx * hw;
             float ay = py + ny * hw;
@@ -459,7 +455,6 @@ public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
         dc.DrawPath(d, minX, minY, bw < 1.0f ? 1.0f : bw, bh < 1.0f ? 1.0f : bh, fillCol, 0u, 0.0f);
     }
 
-    // Lush tapered luminous botanical branch (6 soft layered filled ribbons for smooth Gaussian-like aura!)
     private void DrawTaperedOrganicBeam(DrawingContext dc, float x0, float y0, float c1x, float c1y, float c2x, float c2y, float x1, float y1, float w0, float w1, int sem, bool dimmed)
     {
         if (dimmed)
@@ -475,7 +470,6 @@ public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
         DrawTaperedRibbon(dc, x0, y0, c1x, c1y, c2x, c2y, x1, y1, w0 * 0.28f, w1 * 0.28f, SemesterCore(sem));
     }
 
-    // Botanical tangential twig peeling gracefully out of parent limb at parameter t with matched tangent!
     private void DrawBranchTwig(DrawingContext dc, float px0, float py0, float pc1x, float pc1y, float pc2x, float pc2y, float px1, float py1, float tStart, float txEnd, float tyEnd, float wBase, float wTip, int sem, bool dimmed)
     {
         float sx = EvalCubicX(px0, pc1x, pc2x, px1, tStart);
@@ -728,6 +722,14 @@ public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
         dc.DrawPath("M 24 84 Q 18 28 84 16 Q 76 76 24 84 Z M 26 82 Q 52 54 78 24", cx + s * 0.06f, cy - s * 0.80f, s * 0.90f, s * 0.92f, ParseUtil.ParseColor("#CC3FE088"), ParseUtil.ParseColor("#FFA8FFCD"), 1.2f);
     }
 
+    private void DrawMiniLock(DrawingContext dc, float bx, float by)
+    {
+        dc.FillEllipse(bx, by, 8.5f, 8.5f, ParseUtil.ParseColor("#FF1A2D40"));
+        dc.StrokeEllipse(bx, by, 8.5f, 8.5f, ParseUtil.ParseColor("#FF4A647E"), 1.1f);
+        dc.StrokeEllipse(bx, by - 2.2f, 2.8f, 2.8f, ParseUtil.ParseColor("#FF8DA6BE"), 1.3f);
+        dc.FillRoundedRect(bx - 4.0f, by - 0.5f, 8.0f, 5.5f, 1.5f, 1.5f, ParseUtil.ParseColor("#FF8DA6BE"));
+    }
+
     private void DrawCrosshairRuler(DrawingContext dc, float w, float h)
     {
         float mx = w * 0.50f;
@@ -769,9 +771,8 @@ public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
         uint emerald = ParseUtil.ParseColor("#FF2BE0B8");
         uint cyan = ParseUtil.ParseColor("#FF38D9F5");
         uint amber = ParseUtil.ParseColor("#FFFFB84D");
-        uint violet = ParseUtil.ParseColor("#FFA876FF");
 
-        // 1. SEAMLESS infinite blueprint background (NO rectangle box border!)
+        // 1. Seamless infinite blueprint background
         dc.FillRect(0.0f, 0.0f, w, h, bg);
         dc.FillRect(0.0f, 0.0f, w, h, _treeNebula);
         dc.FillRect(0.0f, 0.0f, w, h, _trunkGlow);
@@ -784,7 +785,7 @@ public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
         DrawCrosshairRuler(dc, w, h);
         DrawAmbientStars(dc, w, h);
 
-        // 2. Unified Luminous Tapered Botanical Trunk + Flaring Roots + Tangential Limbs (matching Reference Mockup 2!)
+        // 2. Unified Luminous Tapered Botanical Trunk + Sweeping Roots + Tangential Limbs
         float tx = w * 0.50f;
         float rootY = h * 0.855f;
 
@@ -793,16 +794,14 @@ public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
         bool d3 = (SemesterFilter != 0 && SemesterFilter != 3);
         bool d4 = (SemesterFilter != 0 && SemesterFilter != 4);
 
-        // Soft luminous core bloom inside the unified central trunk (zero hard oval edge!)
         dc.FillRect(tx - 64.0f, h * 0.34f, 128.0f, h * 0.56f, _trunkGlow);
 
-        // Sweeping downward-arching organic roots (no sharp 90° horizontal needles!)
         DrawTaperedOrganicBeam(dc, tx - 5.0f, rootY - 38.0f, tx - 14.0f, rootY - 8.0f, tx - 44.0f, rootY + 6.0f, tx - 108.0f, rootY + 26.0f, 9.0f, 0.4f, 1, d1);
         DrawTaperedOrganicBeam(dc, tx - 2.0f, rootY - 36.0f, tx - 8.0f, rootY - 4.0f, tx - 26.0f, rootY + 12.0f, tx - 62.0f, rootY + 32.0f, 8.5f, 0.4f, 2, d2);
         DrawTaperedOrganicBeam(dc, tx + 2.0f, rootY - 36.0f, tx + 8.0f, rootY - 4.0f, tx + 26.0f, rootY + 12.0f, tx + 62.0f, rootY + 32.0f, 8.5f, 0.4f, 3, d3);
         DrawTaperedOrganicBeam(dc, tx + 5.0f, rootY - 38.0f, tx + 14.0f, rootY - 8.0f, tx + 44.0f, rootY + 6.0f, tx + 108.0f, rootY + 26.0f, 9.0f, 0.4f, 4, d4);
 
-        // ---- G8A (Cyan-Blue) oak crown arching WIDE from lower crotch (~54% height) ----
+        // G8A (Cyan-Blue)
         float a0x = tx - 5.0f; float a0y = rootY - 30.0f;
         float ac1x = tx - 6.0f; float ac1y = h * 0.56f;
         float ac2x = tx - w * 0.08f * Zoom; float ac2y = h * 0.40f;
@@ -813,7 +812,7 @@ public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
         DrawBranchTwig(dc, a0x, a0y, ac1x, ac1y, ac2x, ac2y, a1x, a1y, 0.72f, _sx[1], _sy[1], 4.4f, 2.2f, 1, d1);
         DrawBranchTwig(dc, a0x, a0y, ac1x, ac1y, ac2x, ac2y, a1x, a1y, 0.82f, _sx[3], _sy[3], 4.2f, 2.2f, 1, d1);
 
-        // ---- G8B (Amber-Gold) sweeping gracefully lower-left ----
+        // G8B (Amber-Gold)
         float b0x = tx - 9.0f; float b0y = rootY - 28.0f;
         float bc1x = tx - 10.0f; float bc1y = h * 0.64f;
         float bc2x = tx - 56.0f; float bc2y = h * 0.58f;
@@ -824,7 +823,7 @@ public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
         DrawBranchTwig(dc, b0x, b0y, bc1x, bc1y, bc2x, bc2y, b1x, b1y, 0.62f, _sx[6], _sy[6], 4.6f, 2.2f, 2, d2);
         DrawBranchTwig(dc, b0x, b0y, bc1x, bc1y, bc2x, bc2y, b1x, b1y, 0.76f, _sx[5], _sy[5], 4.2f, 2.2f, 2, d2);
 
-        // ---- G9A (Emerald-Mint) oak crown arching WIDE from lower crotch (~54% height) ----
+        // G9A (Emerald-Mint)
         float c0x = tx + 5.0f; float c0y = rootY - 30.0f;
         float cc1x = tx + 6.0f; float cc1y = h * 0.56f;
         float cc2x = tx + w * 0.08f * Zoom; float cc2y = h * 0.40f;
@@ -834,7 +833,7 @@ public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
         DrawBranchTwig(dc, c0x, c0y, cc1x, cc1y, cc2x, cc2y, c1x, c1y, 0.64f, _sx[11], _sy[11], 4.4f, 2.0f, 3, d3);
         DrawBranchTwig(dc, c0x, c0y, cc1x, cc1y, cc2x, cc2y, c1x, c1y, 0.76f, _sx[13], _sy[13], 4.0f, 2.0f, 3, d3);
 
-        // ---- G9B (Violet-Purple) sweeping gracefully lower-right ----
+        // G9B (Violet-Purple)
         float e0x = tx + 9.0f; float e0y = rootY - 28.0f;
         float ec1x = tx + 10.0f; float ec1y = h * 0.64f;
         float ec2x = tx + 56.0f; float ec2y = h * 0.58f;
@@ -844,27 +843,27 @@ public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
         DrawBranchTwig(dc, e0x, e0y, ec1x, ec1y, ec2x, ec2y, e1x, e1y, 0.46f, _sx[14], _sy[14], 4.2f, 2.0f, 4, d4);
         DrawBranchTwig(dc, e0x, e0y, ec1x, ec1y, ec2x, ec2y, e1x, e1y, 0.58f, _sx[17], _sy[17], 4.2f, 2.0f, 4, d4);
 
-        // Clean flowing light particles on active/mastered main limbs
-        if (!d1 && (_nodeState[0] == 1 || _nodeState[0] == 2))
+        // Flowing light particles on active/mastered main limbs
+        if (!d1 && (_nodeState[0] == 1 || _nodeState[0] == 2 || _nodeState[1] == 1 || _nodeState[1] == 2))
         {
             float ph1 = _clock * 0.45f;
             float pf1 = ph1 - (float)((int)ph1);
             DrawCurveParticle(dc, a0x, a0y, ac1x, ac1y, ac2x, ac2y, a1x, a1y, pf1, SemesterMidGlow(1), ink, 3.2f);
         }
-        if (!d2 && (_nodeState[8] == 1 || _nodeState[8] == 2))
+        if (!d2 && (_nodeState[8] == 1 || _nodeState[8] == 2 || _nodeState[5] == 1 || _nodeState[5] == 2))
         {
             float ph2 = _clock * 0.32f + 0.4f;
             float pf2 = ph2 - (float)((int)ph2);
             DrawCurveParticle(dc, b0x, b0y, bc1x, bc1y, bc2x, bc2y, b1x, b1y, pf2, SemesterMidGlow(2), ink, 2.8f);
         }
 
-        // Clean semester labels tucked in open air completely clear of every node caption and branch curve
+        // Semester labels tucked in open air clear of nodes
         DrawTextMid(dc, "八年级上册", tx - 122.0f, h * 0.415f, 92.0f, 22.0f, "Droid Sans Fallback", 12.2f, d1 ? ParseUtil.ParseColor("#555A748C") : SemesterCore(1), HorizontalAlignment.Center);
         DrawTextMid(dc, "八年级下册", tx - 118.0f, h * 0.515f, 92.0f, 22.0f, "Droid Sans Fallback", 12.2f, d2 ? ParseUtil.ParseColor("#555A748C") : SemesterCore(2), HorizontalAlignment.Center);
         DrawTextMid(dc, "九年级上册", tx + 34.0f, h * 0.415f, 92.0f, 22.0f, "Droid Sans Fallback", 12.2f, d3 ? ParseUtil.ParseColor("#555A748C") : SemesterCore(3), HorizontalAlignment.Center);
         DrawTextMid(dc, "九年级下册", tx + 26.0f, h * 0.515f, 92.0f, 22.0f, "Droid Sans Fallback", 12.2f, d4 ? ParseUtil.ParseColor("#555A748C") : SemesterCore(4), HorizontalAlignment.Center);
 
-        // 3. Delicate Cross-Chapter Prerequisite Dashed Links (matching Mockup 2)
+        // 3. Delicate Cross-Chapter Prerequisite Dashed Links
         if (SemesterFilter == 0)
         {
             uint faintLink = ParseUtil.ParseColor("#447AA8C8");
@@ -874,7 +873,7 @@ public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
             DrawDashedQuad(dc, _sx[12], _sy[12], (_sx[12] + _sx[15]) * 0.5f + 26.0f, (_sy[12] + _sy[15]) * 0.5f, _sx[15], _sy[15], faintLink, 1.0f, 20);
         }
 
-        // 4. Glowing Cyan Dashed Connector Curve from Selected Node straight to a glowing anchor dot on Right Card edge!
+        // 4. Glowing Cyan Dashed Connector Curve from Selected Node straight to Right Inspector Card edge
         if (SelectedChapter >= 0 && SelectedChapter < 18)
         {
             float sx0 = _sx[SelectedChapter];
@@ -886,7 +885,8 @@ public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
             dc.FillEllipse(w - 4.0f, endY, 3.5f, 3.5f, ParseUtil.ParseColor("#FFE8FCFF"));
         }
 
-        // 5. Render All 18 Layered Glowing Chapter Nodes
+        // 5. Render All 18 Chapter Nodes with Distinct 4-State Visuals
+        float nodeScale = Math.Clampf((GrowthProgress - 0.30f) / 0.70f, 0.20f, 1.0f);
         int n = 0;
         while (n < 18)
         {
@@ -899,7 +899,7 @@ public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
             uint core = SemesterCore(sem);
             float cx = _sx[n];
             float cy = _sy[n];
-            float r = _nodeR + (isSel ? 4.0f : (isHov ? 2.5f : 0.0f));
+            float r = _nodeR * nodeScale + (isSel ? 4.0f : (isHov ? 2.5f : 0.0f));
 
             if (dimmed)
             {
@@ -910,57 +910,85 @@ public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
             else
             {
                 float pulse = isSel ? (Math.Sinf(_clock * 3.8f) * 3.5f) : (st == 1 ? Math.Sinf(_clock * 2.5f + (float)n) * 2.2f : 0.0f);
-                float haloR = r + (isSel || st == 2 ? 32.0f : 22.0f) + pulse;
-                dc.FillEllipse(cx, cy, haloR, haloR, _semHalo[sem - 1]);
-                dc.FillEllipse(cx, cy, r, r, _semDisc[sem - 1]);
 
+                // Glow halo ONLY for Mastered (2), In-Progress (1), or actively Selected/Hovered
+                if (st == 2 || st == 1 || isSel || isHov)
+                {
+                    float haloR = r + (isSel || st == 2 ? 32.0f : 22.0f) + pulse;
+                    dc.FillEllipse(cx, cy, haloR, haloR, _semHalo[sem - 1]);
+                }
+
+                // Disc interior strictly differentiated by state
+                if (st == 2 || st == 1)
+                {
+                    dc.FillEllipse(cx, cy, r, r, _semDisc[sem - 1]);
+                }
+                else if (st == 0)
+                {
+                    dc.FillEllipse(cx, cy, r, r, isSel ? ParseUtil.ParseColor("#FF142A3E") : ParseUtil.ParseColor("#EE0E1B2A"));
+                }
+                else
+                {
+                    dc.FillEllipse(cx, cy, r, r, ParseUtil.ParseColor("#B80A1520"));
+                }
+
+                // State-specific ring treatment
                 if (st == 2)
                 {
+                    // MASTERED: radiant solid accent ring + emerald outer ring
                     dc.StrokeEllipse(cx, cy, r, r, accent, 3.0f);
                     dc.StrokeEllipse(cx, cy, r + 4.5f, r + 4.5f, emerald, 2.0f);
                 }
                 else if (st == 1)
                 {
+                    // IN PROGRESS: dark track + smooth glowing progress arc
                     dc.StrokeEllipse(cx, cy, r + 3.0f, r + 3.0f, ParseUtil.ParseColor("#FF28435C"), 3.2f);
                     float frac = _nodeTotal[n] > 0 ? ((float)_nodePassed[n] / (float)_nodeTotal[n]) : 0.25f;
                     if (frac < 0.24f) { frac = 0.24f; }
-                    DrawSmoothArc(dc, cx, cy, r + 1.4f, frac, accent, 3.2f);
+                    DrawSmoothArc(dc, cx, cy, r + 1.4f, frac, amber, 3.4f);
                 }
                 else if (st == 0)
                 {
-                    dc.StrokeEllipse(cx, cy, r - 2.0f, r - 2.0f, ParseUtil.ParseColor("#33FFFFFF"), 1.0f);
-                    DrawDashedCircle(dc, cx, cy, r + 1.5f, isSel ? core : accent, isSel ? 2.4f : 1.7f);
+                    // UNLEARNED: dim dashed hollow ring (unmistakably unlearned)
+                    DrawDashedCircle(dc, cx, cy, r + 1.0f, isSel ? core : ParseUtil.ParseColor("#AA5E7B96"), isSel ? 2.2f : 1.5f);
                 }
                 else
                 {
-                    dc.StrokeEllipse(cx, cy, r, r, accent, 2.0f);
-                    dc.StrokeEllipse(cx, cy, r + 4.5f, r + 4.5f, SemesterSoftGlow(sem), 1.4f);
+                    // LOCKED (G9 upcoming): faint dashed slate outline
+                    DrawDashedCircle(dc, cx, cy, r + 1.0f, isSel ? accent : ParseUtil.ParseColor("#6648637D"), 1.3f);
                 }
 
                 if (isSel)
                 {
-                    dc.StrokeEllipse(cx, cy, r + 8.0f, r + 8.0f, ParseUtil.ParseColor("#D8FFFFFF"), 1.8f);
+                    dc.StrokeEllipse(cx, cy, r + 8.0f, r + 8.0f, ParseUtil.ParseColor("#E0FFFFFF"), 1.8f);
                 }
 
-                uint iconCol = (st == 0 || st == 3) ? core : ink;
-                DrawChapterIcon(dc, n, cx, cy, r, iconCol, accent);
+                uint iconCol = (st == 2 || st == 1 || isSel) ? ink
+                    : (st == 0 ? ParseUtil.ParseColor("#BB7D9AB5") : ParseUtil.ParseColor("#88607B96"));
+                uint iconAcc = (st == 2 || st == 1 || isSel) ? accent : ParseUtil.ParseColor("#9964829E");
+                DrawChapterIcon(dc, n, cx, cy, r, iconCol, iconAcc);
 
+                // Corner status badge (top-right): ✓ Mastered, amber dot InProgress, mini lock Locked
+                float bx = cx + r * 0.72f;
+                float by = cy - r * 0.72f;
                 if (st == 2)
                 {
-                    float bx = cx + r * 0.72f;
-                    float by = cy - r * 0.72f;
                     dc.FillEllipse(bx, by, 9.0f, 9.0f, emerald);
                     dc.DrawPath("M 16 54 L 40 78 L 86 24", bx - 5.5f, by - 5.5f, 11.0f, 11.0f, 0u, ParseUtil.ParseColor("#FF061B29"), 2.1f);
                 }
                 else if (st == 1)
                 {
-                    float bx = cx + r * 0.72f;
-                    float by = cy - r * 0.72f;
                     dc.FillEllipse(bx, by, 7.5f, 7.5f, amber);
                     dc.FillEllipse(bx, by, 3.0f, 3.0f, ParseUtil.ParseColor("#FF0B1623"));
                 }
+                else if (st == 3)
+                {
+                    DrawMiniLock(dc, bx, by);
+                }
 
-                DrawTextMid(dc, ChapterShortName(n), cx - 56.0f, cy + r + 5.0f, 112.0f, 22.0f, "Droid Sans Fallback", isSel ? 13.0f : 12.0f, isSel || st == 2 ? ink : core, HorizontalAlignment.Center);
+                uint lblCol = (isSel || st == 2 || st == 1) ? ink
+                    : (st == 0 ? muted : ParseUtil.ParseColor("#AA6F88A0"));
+                DrawTextMid(dc, ChapterShortName(n), cx - 56.0f, cy + r + 5.0f, 112.0f, 22.0f, "Droid Sans Fallback", isSel ? 13.0f : 12.0f, lblCol, HorizontalAlignment.Center);
             }
             n = n + 1;
         }
@@ -968,25 +996,29 @@ public class PhysicsKnowledgeTreeCanvas : CustomDrawElement
         // 6. Clean Centered Trunk Root Title
         DrawTextMid(dc, "苏科版初中物理", tx - 110.0f, rootY + 14.0f, 220.0f, 30.0f, "Droid Sans Fallback", 20.0f, ink, HorizontalAlignment.Center);
 
-        // 7. Bottom Centered Legend Pill (matching Mockup 2)
-        float lw = 382.0f;
+        // 7. Bottom Centered 4-State + Link Legend Pill
+        float lw = 432.0f;
         float lx = (w - lw) * 0.5f;
         float ly = h - 38.0f;
         float cyLeg = ly + 14.0f;
         dc.FillRoundedRect(lx, ly, lw, 28.0f, 14.0f, 14.0f, ParseUtil.ParseColor("#DD0E1E2E"));
         dc.StrokeRoundedRect(lx, ly, lw, 28.0f, 14.0f, 14.0f, ParseUtil.ParseColor("#FF25405A"), 1.0f);
 
-        dc.FillEllipse(lx + 24.0f, cyLeg, 4.5f, 4.5f, cyan);
-        DrawTextMid(dc, "八上", lx + 34.0f, ly, 36.0f, 28.0f, "Droid Sans Fallback", 11.5f, muted, HorizontalAlignment.Left);
-        dc.FillEllipse(lx + 84.0f, cyLeg, 4.5f, 4.5f, amber);
-        DrawTextMid(dc, "八下", lx + 94.0f, ly, 36.0f, 28.0f, "Droid Sans Fallback", 11.5f, muted, HorizontalAlignment.Left);
-        dc.FillEllipse(lx + 144.0f, cyLeg, 4.5f, 4.5f, emerald);
-        DrawTextMid(dc, "九上", lx + 154.0f, ly, 36.0f, 28.0f, "Droid Sans Fallback", 11.5f, muted, HorizontalAlignment.Left);
-        dc.FillEllipse(lx + 204.0f, cyLeg, 4.5f, 4.5f, violet);
-        DrawTextMid(dc, "九下", lx + 214.0f, ly, 36.0f, 28.0f, "Droid Sans Fallback", 11.5f, muted, HorizontalAlignment.Left);
-        dc.DrawLine(lx + 262.0f, cyLeg, lx + 272.0f, cyLeg, ParseUtil.ParseColor("#AA8DA6BE"), 1.6f);
-        dc.DrawLine(lx + 276.0f, cyLeg, lx + 286.0f, cyLeg, ParseUtil.ParseColor("#AA8DA6BE"), 1.6f);
-        DrawTextMid(dc, "前置链路", lx + 294.0f, ly, 68.0f, 28.0f, "Droid Sans Fallback", 11.5f, muted, HorizontalAlignment.Left);
+        DrawDashedCircle(dc, lx + 24.0f, cyLeg, 5.2f, ParseUtil.ParseColor("#FF7A96B0"), 1.4f);
+        DrawTextMid(dc, "未学习", lx + 35.0f, ly, 46.0f, 28.0f, "Droid Sans Fallback", 11.2f, muted, HorizontalAlignment.Left);
+
+        dc.StrokeEllipse(lx + 96.0f, cyLeg, 5.2f, 5.2f, amber, 2.0f);
+        DrawTextMid(dc, "学习中", lx + 107.0f, ly, 46.0f, 28.0f, "Droid Sans Fallback", 11.2f, amber, HorizontalAlignment.Left);
+
+        dc.FillEllipse(lx + 168.0f, cyLeg, 5.8f, 5.8f, emerald);
+        DrawTextMid(dc, "已掌握", lx + 179.0f, ly, 46.0f, 28.0f, "Droid Sans Fallback", 11.2f, emerald, HorizontalAlignment.Left);
+
+        DrawDashedCircle(dc, lx + 242.0f, cyLeg, 5.0f, ParseUtil.ParseColor("#FF4A647E"), 1.2f);
+        DrawTextMid(dc, "待开放(九年级)", lx + 253.0f, ly, 86.0f, 28.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FF7B93AC"), HorizontalAlignment.Left);
+
+        dc.DrawLine(lx + 344.0f, cyLeg, lx + 354.0f, cyLeg, ParseUtil.ParseColor("#AA8DA6BE"), 1.6f);
+        dc.DrawLine(lx + 358.0f, cyLeg, lx + 368.0f, cyLeg, ParseUtil.ParseColor("#AA8DA6BE"), 1.6f);
+        DrawTextMid(dc, "前置链路", lx + 374.0f, ly, 54.0f, 28.0f, "Droid Sans Fallback", 11.0f, muted, HorizontalAlignment.Left);
     }
 }
 
