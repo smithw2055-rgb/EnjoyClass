@@ -6,13 +6,13 @@
   xmlns:local="clr-namespace:EnjoyClass.Studio"
   xmlns:kit="clr-namespace:Aero.Physics.Kit"
   xmlns:motion="clr-namespace:Aero.UI.Motion;assembly=Aero.UI.Motion"
-  Title="EnjoyClass - 初中物理 AI 探究学习系统 (八年级上册全 5 章)"
+  Title="EnjoyClass - 江苏初中 AI 研学课平台（苏科版初中物理）"
   Background="#0D1521"
   FontFamily="./#Droid Sans Fallback">
 
   <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
     <Grid.RowDefinitions>
-      <RowDefinition Height="56"/>
+      <RowDefinition Height="54"/>
       <RowDefinition Height="*"/>
     </Grid.RowDefinitions>
 
@@ -26,6 +26,8 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button x:Name="BtnNavHome" Content="首页" Background="#14283B" BorderBrush="#2E5475" Foreground="#E8F4FC" FontSize="12.5" FontWeight="Bold" Padding="9,5" Margin="0,0,4,0"/>
+          <Button x:Name="BtnNavTree" Content="物理知识树" Background="#17384F" BorderBrush="#38D9F5" Foreground="#53DFED" FontSize="12.5" FontWeight="Bold" Padding="9,5" Margin="0,0,6,0"/>
           <Button x:Name="BtnTermSwitch" Content="{Binding TermSwitchLabel}" Background="#182A3D" BorderBrush="#38D9F5" Foreground="#E8F4FC" FontSize="12.5" FontWeight="Bold" Padding="9,5" Margin="0,0,8,0"/>
           <StackPanel x:Name="NavStripG8A" Orientation="Horizontal" VerticalAlignment="Center">
             <Button x:Name="BtnNavMap" Content="课程地图" Padding="8,5" Margin="2,0"/>
@@ -57,11 +59,162 @@
       </Grid>
     </Border>
 
-    <!-- Main Content Host: Course Map | Extra Bench | Lessons | Capstone | Misconception Book | 3-Zone Workbench | Transfer Quiz Overlay -->
+    <!-- Main Content Host -->
     <Grid Grid.Row="1">
 
-      <!-- VIEW 1: Course Map Home (All 5 Chapters Unlocked) -->
-      <Grid x:Name="PanelCourseMap" Margin="20" Visibility="Visible">
+      <!-- VIEW 0 (APP HOME): Jiangsu Multi-Subject Portal with Live Hover Progress Popover -->
+      <Grid x:Name="PanelSubjectHome" Visibility="Visible">
+        <kit:SubjectPortalCanvas x:Name="HomePortal" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+      </Grid>
+
+      <!-- VIEW 11 (SINGLE-SUBJECT KNOWLEDGE TREE): Jiangsu SuKe Physics 18 Chapters (4 Semesters, 4 Node States) -->
+      <Grid x:Name="PanelKnowledgeTree" Margin="12" Visibility="Collapsed">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="46"/>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="44"/>
+        </Grid.RowDefinitions>
+
+        <!-- Tree Breadcrumb & Semester Filter Bar -->
+        <Border Grid.Row="0" Background="#141E2B" BorderBrush="#243447" BorderThickness="1" CornerRadius="9" Padding="12,4" Margin="0,0,0,8">
+          <Grid VerticalAlignment="Center">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+              <Button x:Name="BtnTreeBackHome" Content="← 返回全学科首页" Padding="9,4" Margin="0,0,10,0"/>
+              <TextBlock Text="江苏初中教材 > 物理（苏科版全四册 · 18章）" Foreground="#CBDCE8" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Button x:Name="BtnTreeFilterAll" Content="全四册 (18章)" Background="#17384F" BorderBrush="#38D9F5" Foreground="#EFFFFF" Padding="9,4" Margin="2,0"/>
+              <Button x:Name="BtnTreeFilterG8A" Content="八上 (1-5章)" Padding="8,4" Margin="2,0"/>
+              <Button x:Name="BtnTreeFilterG8B" Content="八下 (6-10章)" Padding="8,4" Margin="2,0"/>
+              <Button x:Name="BtnTreeFilterG9A" Content="九上 (11-14章)" Padding="8,4" Margin="2,0"/>
+              <Button x:Name="BtnTreeFilterG9B" Content="九下 (15-18章)" Padding="8,4" Margin="2,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+              <Border Background="#102537" BorderBrush="#254C68" BorderThickness="1" CornerRadius="7" Padding="10,4" Margin="0,0,8,0">
+                <TextBlock x:Name="TreeMasteryText" Text="物理掌握度 0% (0/43 节)" Foreground="#53DFED" FontSize="12" FontWeight="Bold"/>
+              </Border>
+              <Button x:Name="BtnTreeOpenBook" Content="迷思本" Padding="9,4"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <!-- Main 3-Column Tree Workspace: Collapsible Outliner | Luminous Knowledge Tree | Node Inspector -->
+        <Grid Grid.Row="1" Margin="0,0,0,8">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="244"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="316"/>
+          </Grid.ColumnDefinitions>
+
+          <!-- Left Godot-Style Hierarchical Chapter Outliner -->
+          <Border Grid.Column="0" Background="#141E2B" BorderBrush="#243447" BorderThickness="1" CornerRadius="10" Padding="10" Margin="0,0,10,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <StackPanel Orientation="Vertical">
+                <TextBlock Text="苏科版物理目录树" Foreground="#E8F4FC" FontSize="14" FontWeight="Bold" Margin="4,2,0,8"/>
+
+                <Button x:Name="BtnTreeToggleG8A" Content="{Binding TreeGroupG8ALabel}" Foreground="#38D9F5" Padding="6,5" Margin="0,0,0,4" HorizontalAlignment="Stretch"/>
+                <StackPanel x:Name="TreeListG8A" Orientation="Vertical" Margin="8,0,0,6">
+                  <Button x:Name="BtnTreeCh0" Content="{Binding TreeChLabel0}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh1" Content="{Binding TreeChLabel1}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh2" Content="{Binding TreeChLabel2}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh3" Content="{Binding TreeChLabel3}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh4" Content="{Binding TreeChLabel4}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+
+                <Button x:Name="BtnTreeToggleG8B" Content="{Binding TreeGroupG8BLabel}" Foreground="#FFB65E" Padding="6,5" Margin="0,0,0,4" HorizontalAlignment="Stretch"/>
+                <StackPanel x:Name="TreeListG8B" Orientation="Vertical" Margin="8,0,0,6">
+                  <Button x:Name="BtnTreeCh5" Content="{Binding TreeChLabel5}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh6" Content="{Binding TreeChLabel6}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh7" Content="{Binding TreeChLabel7}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh8" Content="{Binding TreeChLabel8}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh9" Content="{Binding TreeChLabel9}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+
+                <Button x:Name="BtnTreeToggleG9A" Content="{Binding TreeGroupG9ALabel}" Foreground="#2DD4BF" Padding="6,5" Margin="0,0,0,4" HorizontalAlignment="Stretch"/>
+                <StackPanel x:Name="TreeListG9A" Orientation="Vertical" Margin="8,0,0,6" Visibility="Collapsed">
+                  <Button x:Name="BtnTreeCh10" Content="{Binding TreeChLabel10}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh11" Content="{Binding TreeChLabel11}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh12" Content="{Binding TreeChLabel12}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh13" Content="{Binding TreeChLabel13}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+
+                <Button x:Name="BtnTreeToggleG9B" Content="{Binding TreeGroupG9BLabel}" Foreground="#A855F7" Padding="6,5" Margin="0,0,0,4" HorizontalAlignment="Stretch"/>
+                <StackPanel x:Name="TreeListG9B" Orientation="Vertical" Margin="8,0,0,4" Visibility="Collapsed">
+                  <Button x:Name="BtnTreeCh14" Content="{Binding TreeChLabel14}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh15" Content="{Binding TreeChLabel15}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh16" Content="{Binding TreeChLabel16}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh17" Content="{Binding TreeChLabel17}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+              </StackPanel>
+            </ScrollViewer>
+          </Border>
+
+          <!-- Center Luminous Single-Subject Physics Knowledge Tree Canvas -->
+          <kit:PhysicsKnowledgeTreeCanvas x:Name="KnowledgeTreeCanvas" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+
+          <!-- Right Floating Node Inspector Card -->
+          <Border Grid.Column="2" Background="#141E2B" BorderBrush="#2C4E69" BorderThickness="1.2" CornerRadius="10" Padding="16" Margin="10,0,0,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <StackPanel Orientation="Vertical">
+                <TextBlock x:Name="TreeNodeTitle" Text="第 9 章 · 压强和浮力" Foreground="#EDF5FF" FontSize="19" FontWeight="Bold" TextWrapping="Wrap"/>
+                <TextBlock x:Name="TreeNodeSemester" Text="苏科版八年级下册 · 已上线" Foreground="#8FA6BC" FontSize="12.5" Margin="0,4,0,12"/>
+
+                <Border Background="#102537" BorderBrush="#264C69" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,12">
+                  <StackPanel Orientation="Vertical">
+                    <TextBlock x:Name="TreeNodeStatusBadge" Text="状态：未学习 ○" Foreground="#53DFED" FontSize="14" FontWeight="Bold"/>
+                    <TextBlock x:Name="TreeNodeProgress" Text="章节掌握度 0%  ·  已通过 0 / 5 节" Foreground="#DBE7F3" FontSize="12.5" Margin="0,6,0,0"/>
+                  </StackPanel>
+                </Border>
+
+                <Border Background="#13293B" BorderBrush="#26435A" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,12">
+                  <TextBlock x:Name="TreeNodeMathCue" Text="前置数学：面积换算、p=ρgh 线性关系与 F浮-h 分段图" Foreground="#8AD9FF" FontSize="12" TextWrapping="Wrap"/>
+                </Border>
+
+                <TextBlock Text="教材小节目录" Foreground="#FFB65E" FontSize="13" FontWeight="Bold" Margin="0,0,0,6"/>
+                <Border Background="#0F1C2A" BorderBrush="#22364B" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,12">
+                  <TextBlock x:Name="TreeNodeSections" Text="9.1 压强 · 9.2 液体的压强 · 9.3 气体的压强 · 9.4 浮力 · 9.5 物体的浮与沉" Foreground="#CBDCE8" FontSize="12.5" TextWrapping="Wrap"/>
+                </Border>
+
+                <TextBlock x:Name="TreeNodeDesc" Text="点击下方按钮进入配套实验台或逐节同步学习，完成后将点亮知识树对应节点。" Foreground="#9DB1C6" FontSize="12.5" TextWrapping="Wrap" Margin="0,0,0,16"/>
+
+                <Button x:Name="BtnTreeLaunchLab" Content="{Binding TreeLaunchLabLabel}" Background="#175269" BorderBrush="#38D9F5" Foreground="#EFFFFF" FontWeight="Bold" Padding="12,9" Margin="0,0,0,8" HorizontalAlignment="Stretch"/>
+                <Button x:Name="BtnTreeLaunchLesson" Content="{Binding TreeLaunchLessonLabel}" Padding="12,8" HorizontalAlignment="Stretch"/>
+              </StackPanel>
+            </ScrollViewer>
+          </Border>
+        </Grid>
+
+        <!-- Bottom Growth Animation & Zoom Bar -->
+        <Border Grid.Row="2" Background="#141E2B" BorderBrush="#243447" BorderThickness="1" CornerRadius="9" Padding="12,4">
+          <Grid VerticalAlignment="Center">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+              <Button x:Name="BtnTreePlay" Content="{Binding TreePlayLabel}" Padding="9,4" Margin="0,0,6,0"/>
+              <Button x:Name="BtnTreeReplay" Content="重播生长动画" Padding="9,4" Margin="0,0,6,0"/>
+              <Button x:Name="BtnTreeSpeed" Content="{Binding TreeSpeedLabel}" Padding="8,4"/>
+            </StackPanel>
+            <TextBlock Grid.Column="1" Text="点击树上任意节点查看章节状态与前置依赖 · 虚线暗态 = 未学习，发光进度环 = 学习中，翠绿 ✓ = 已掌握" Foreground="#8FA6BC" FontSize="11.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+              <Button x:Name="BtnTreeZoomOut" Content="-" Width="30" Padding="4,4" Margin="0,0,4,0"/>
+              <TextBlock x:Name="TreeZoomText" Text="100%" Foreground="#DBE7F3" FontSize="12" VerticalAlignment="Center" Margin="4,0"/>
+              <Button x:Name="BtnTreeZoomIn" Content="+" Width="30" Padding="4,4" Margin="4,0,6,0"/>
+              <Button x:Name="BtnTreeZoomFit" Content="自适应" Padding="8,4"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+      </Grid>
+
+      <!-- VIEW 1 (LEGACY G8A CARD MAP): Retained for backward compatibility -->
+      <Grid x:Name="PanelCourseMap" Margin="20" Visibility="Collapsed">
         <Grid.RowDefinitions>
           <RowDefinition Height="Auto"/>
           <RowDefinition Height="*"/>
@@ -97,7 +250,6 @@
             <ColumnDefinition Width="*"/>
           </Grid.ColumnDefinitions>
 
-          <!-- Ch1 Card -->
           <Border Grid.Row="0" Grid.Column="0" Background="#182535" BorderBrush="#34485C" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,12,12">
             <StackPanel Orientation="Vertical">
               <TextBlock Text="第一章 - 声现象" Foreground="#53DFED" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
@@ -111,7 +263,6 @@
             </StackPanel>
           </Border>
 
-          <!-- Ch2 Card -->
           <Border Grid.Row="0" Grid.Column="1" Background="#182535" BorderBrush="#53DFED" BorderThickness="1.2" CornerRadius="10" Padding="16" Margin="0,0,12,12">
             <StackPanel Orientation="Vertical">
               <TextBlock Text="第二章 - 光现象" Foreground="#53DFED" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
@@ -125,7 +276,6 @@
             </StackPanel>
           </Border>
 
-          <!-- Ch3 Card -->
           <Border Grid.Row="0" Grid.Column="2" Background="#182535" BorderBrush="#34485C" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,0,12">
             <StackPanel Orientation="Vertical">
               <TextBlock Text="第三章 - 光的折射 透镜" Foreground="#FFB65E" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
@@ -139,7 +289,6 @@
             </StackPanel>
           </Border>
 
-          <!-- Ch4 Card -->
           <Border Grid.Row="1" Grid.Column="0" Background="#182535" BorderBrush="#FFB65E" BorderThickness="1.2" CornerRadius="10" Padding="16" Margin="0,0,12,0">
             <StackPanel Orientation="Vertical">
               <TextBlock Text="第四章 - 物态变化" Foreground="#FFB65E" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
@@ -153,7 +302,6 @@
             </StackPanel>
           </Border>
 
-          <!-- Ch5 Card -->
           <Border Grid.Row="1" Grid.Column="1" Background="#182535" BorderBrush="#34485C" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,12,0">
             <StackPanel Orientation="Vertical">
               <TextBlock Text="第五章 - 物体的运动" Foreground="#53DFED" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
@@ -176,7 +324,6 @@
               <Button x:Name="BtnStudyResume" Content="打开同步课程" Padding="12,7"/>
             </StackPanel>
           </Border>
-
         </Grid>
       </Grid>
 
@@ -352,7 +499,7 @@
         </Border>
       </Grid>
 
-      <!-- VIEW 2: Dynamic Scrollable Personal Physics Misconception Book (All 15 Grade-8 Fall Tags) -->
+      <!-- VIEW 2: Dynamic Scrollable Personal Physics Misconception Book -->
       <Grid x:Name="PanelMisconceptionBook" Margin="20" Visibility="Collapsed">
         <Grid.RowDefinitions>
           <RowDefinition Height="Auto"/>
@@ -407,7 +554,7 @@
         <kit:MisconceptionBookCanvas x:Name="BookListCanvas" Grid.Row="3" ClipToBounds="True" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
       </Grid>
 
-      <!-- VIEW 3: High-Skeuomorphism 3-Column Studio Workbench (design/01..05) -->
+      <!-- VIEW 3: High-Skeuomorphism 3-Column Studio Workbench (G8A Ch1..Ch5) -->
       <Grid x:Name="PanelWorkbench" Margin="10" Visibility="Collapsed">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="244"/>
@@ -415,13 +562,11 @@
           <ColumnDefinition Width="346"/>
         </Grid.ColumnDefinitions>
 
-        <!-- LEFT COLUMN: 4-Stage Inquiry Flow + 2x3 Apparatus Shelf + Live Telemetry + Compact Vernier Controls -->
         <StackPanel Grid.Column="0" Margin="0,0,10,0" Orientation="Vertical">
           <kit:VerticalInquiryFlowElement x:Name="LeftInquiryFlow" Height="168" Margin="0,0,0,8" HorizontalAlignment="Stretch"/>
           <kit:ApparatusShelfElement x:Name="LeftApparatusShelf" Height="194" Margin="0,0,0,8" HorizontalAlignment="Stretch"/>
           <kit:LiveTelemetryCard x:Name="LeftTelemetryCard" Height="172" Margin="0,0,0,8" HorizontalAlignment="Stretch"/>
 
-          <!-- Legacy Vernier Calibrator kept collapsed so bottom dock sliders remain single source of control -->
           <Border Background="#141E2B" BorderBrush="#243447" BorderThickness="1" CornerRadius="10" Padding="10,8" Visibility="Collapsed">
             <StackPanel Orientation="Vertical">
               <Grid Margin="0,0,0,4">
@@ -447,7 +592,6 @@
           </Border>
         </StackPanel>
 
-        <!-- CENTER COLUMN: Sub-Experiment Tabs + Full-Stage Interactive 2.5D Apparatus + Bottom Tactile Control Dock -->
         <Grid Grid.Column="1" Margin="0,0,10,0">
           <Grid.RowDefinitions>
             <RowDefinition Height="42"/>
@@ -455,16 +599,12 @@
             <RowDefinition Height="76"/>
           </Grid.RowDefinitions>
 
-          <!-- Top Floating Sub-Experiment & Preset Switcher Bar -->
           <Border Grid.Row="0" Background="#141E2B" BorderBrush="#243447" BorderThickness="1" CornerRadius="9" Padding="10,4" Margin="0,0,0,8">
             <Grid VerticalAlignment="Center">
-              <!-- Ch1 Toolbar: 3 Focused Sub-Experiments (Fork / Vacuum Bell Jar / Oscilloscope & Multi-Source Audio) -->
               <StackPanel x:Name="ToolbarCh1" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
                 <Button x:Name="BtnCh1ModeFork" Content="1. 音叉" Padding="8,4" Margin="0,0,2,0"/>
                 <Button x:Name="BtnCh1ModeVacuum" Content="2. 真空罩" Padding="8,4" Margin="2,0"/>
                 <Button x:Name="BtnCh1ModeScope" Content="3. 示波器" Padding="8,4" Margin="2,0,10,0"/>
-
-                <!-- SubMode 0: Tuning Fork tools -->
                 <StackPanel x:Name="Ch1ToolsFork" Orientation="Horizontal" VerticalAlignment="Center">
                   <Button x:Name="BtnCh1Low" Content="220Hz" Padding="6,4" Margin="2,0"/>
                   <Button x:Name="BtnCh1Mid" Content="440Hz" Padding="6,4" Margin="2,0"/>
@@ -473,15 +613,11 @@
                   <Button x:Name="BtnCh1AmpUp" Content="响度+" Padding="6,4" Margin="2,0"/>
                   <Button x:Name="BtnCh1PlayPause" Content="{Binding Ch1PlayLabel}" Padding="7,4" Margin="6,0,0,0"/>
                 </StackPanel>
-
-                <!-- SubMode 1: Vacuum Bell Jar tools -->
                 <StackPanel x:Name="Ch1ToolsVacuum" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
                   <Button x:Name="BtnCh1VacAtm" Content="常压 101" Padding="7,4" Margin="2,0"/>
                   <Button x:Name="BtnCh1VacMid" Content="减压 32" Padding="7,4" Margin="2,0"/>
                   <Button x:Name="BtnCh1VacLow" Content="近真空 2" Padding="7,4" Margin="2,0"/>
                 </StackPanel>
-
-                <!-- SubMode 2: Oscilloscope & Multi-Source Sound Playback + Voice Compare tools -->
                 <StackPanel x:Name="Ch1ToolsScope" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
                   <Button x:Name="BtnCh1TimbreSine" Content="音叉" Padding="6,4" Margin="1,0"/>
                   <Button x:Name="BtnCh1TimbreFlute" Content="长笛" Padding="6,4" Margin="1,0"/>
@@ -495,7 +631,6 @@
                 </StackPanel>
               </StackPanel>
 
-              <!-- Ch2 Toolbar -->
               <StackPanel x:Name="ToolbarCh2" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
                 <Button x:Name="BtnCh2ModeReflect" Content="光的反射" Padding="8,4" Margin="0,0,2,0"/>
                 <Button x:Name="BtnCh2ModeMirror" Content="平面镜" Padding="8,4" Margin="2,0"/>
@@ -506,7 +641,6 @@
                 <Button x:Name="BtnCh2Fold" Content="{Binding Ch2FoldLabel}" Padding="7,4" Margin="2,0"/>
               </StackPanel>
 
-              <!-- Ch3 Toolbar -->
               <StackPanel x:Name="ToolbarCh3" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
                 <Button x:Name="BtnCh3Far" Content="u &gt; 2f" Padding="7,4" Margin="0,0,2,0"/>
                 <Button x:Name="BtnCh3At2F" Content="u = 2f" Padding="7,4" Margin="2,0"/>
@@ -520,7 +654,6 @@
                 <Button x:Name="BtnCh3F12" Content="f=12" Padding="5,4" Margin="1,0"/>
               </StackPanel>
 
-              <!-- Ch4 Toolbar -->
               <StackPanel x:Name="ToolbarCh4" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
                 <Button x:Name="BtnCh4ModeMelt" Content="熔化水浴" Padding="7,4" Margin="0,0,2,0"/>
                 <Button x:Name="BtnCh4ModeCup" Content="套杯沸腾" Padding="7,4" Margin="2,0"/>
@@ -532,7 +665,6 @@
                 <Button x:Name="BtnCh4PlayPause" Content="{Binding Ch4PlayLabel}" Padding="7,4" Margin="6,0,2,0"/>
               </StackPanel>
 
-              <!-- Ch5 Toolbar -->
               <StackPanel x:Name="ToolbarCh5" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
                 <Button x:Name="BtnCh5Accel" Content="{Binding Ch5AccelLabel}" Padding="8,4" Margin="0,0,3,0"/>
                 <Button x:Name="BtnCh5Uniform" Content="{Binding Ch5UniformLabel}" Padding="8,4" Margin="2,0"/>
@@ -545,9 +677,7 @@
             </Grid>
           </Border>
 
-          <!-- MAIN INTERACTIVE 2.5D HIGH-SKEUOMORPHISM APPARATUS STAGE -->
           <Grid Grid.Row="1" Margin="0,0,0,8">
-            <!-- Primary Rigged Stage (Blueprint Grid + AeroStudio .amob MotionView + Interactive Overlay) -->
             <Grid x:Name="PrimaryRigHost" Visibility="Visible">
               <kit:StudioStageBackdrop HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
               <motion:MotionView x:Name="StageRigCh1" Source="stage_ch1.amob" Stretch="Uniform" Visibility="Collapsed" IsHitTestVisible="False"/>
@@ -558,13 +688,11 @@
               <kit:StudioStageOverlay x:Name="StageOverlay" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
             </Grid>
 
-            <!-- Sub-Mode Specialized Canvases (Ch1 Oscilloscope / Ch2 Mirror & Pinhole / Ch4 Double Cup & White Gas) -->
             <kit:StudioOscilloscopeCanvas x:Name="ScopeCanvas" Visibility="Collapsed" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
             <kit:StudioLightPhenomenaCanvas x:Name="LightCanvas" Visibility="Collapsed" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
             <kit:StudioThermalPhaseCanvas x:Name="ThermalCanvas" Visibility="Collapsed" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
           </Grid>
 
-          <!-- BOTTOM TACTILE CONTROL DOCK (3 Linear Sliders + Primary Cyan CTA + Secondary Pill Actions) -->
           <Border Grid.Row="2" Background="#141E2B" BorderBrush="#243447" BorderThickness="1" CornerRadius="10" Padding="12,10">
             <Grid VerticalAlignment="Center">
               <Grid.ColumnDefinitions>
@@ -585,17 +713,14 @@
           </Border>
         </Grid>
 
-        <!-- RIGHT COLUMN: Real-Time Scientific Chart Card + AI Socratic Inquiry Assistant -->
         <Grid Grid.Column="2">
           <Grid.RowDefinitions>
             <RowDefinition Height="244"/>
             <RowDefinition Height="*"/>
           </Grid.RowDefinitions>
 
-          <!-- Top: Per-Chapter Real-Time Data Visualization Card -->
           <kit:RightScienceChartCard x:Name="RightChartCard" Grid.Row="0" Margin="0,0,0,10" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
 
-          <!-- Bottom: AI Socratic Inquiry Assistant -->
           <Border Grid.Row="1" Background="#141E2B" BorderBrush="#243447" BorderThickness="1" CornerRadius="10" Padding="12">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
               <StackPanel Orientation="Vertical">
@@ -621,7 +746,6 @@
                   </Border>
                 </Grid>
 
-                <!-- Stage 1: Blind Prediction (collapses automatically once locked) -->
                 <StackPanel x:Name="PredictionPanel" Orientation="Vertical" Margin="0,0,0,8">
                   <TextBlock Text="{Binding PredictionPromptText}" Foreground="#CBDCE8" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,6"/>
                   <StackPanel Orientation="Horizontal">
@@ -630,12 +754,10 @@
                   </StackPanel>
                 </StackPanel>
 
-                <!-- Socratic AI Dialogue Bubble -->
                 <Border Background="#1B2838" BorderBrush="#35526E" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,8">
                   <TextBlock Text="{Binding TutorMessage}" Foreground="#E8F4FC" FontSize="12" TextWrapping="Wrap"/>
                 </Border>
 
-                <!-- Quick Suggestion Chips (single horizontal row) -->
                 <Grid Margin="0,0,0,8">
                   <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -647,7 +769,6 @@
                   <Button x:Name="BtnChip2" Grid.Column="2" Content="{Binding QuickChip2Label}" Padding="4,4" Margin="4,0,0,0" HorizontalAlignment="Stretch"/>
                 </Grid>
 
-                <!-- Student Input + Transfer Verification -->
                 <Grid Margin="0,0,0,8">
                   <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
