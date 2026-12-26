@@ -6,11 +6,11 @@
       "targetTag": "M_LENS_HALF_BLOCK",
       "prompt": "蜡烛通过凸透镜在光屏上成清晰的倒立缩小实像。此时用一块不透明黑纸挡住凸透镜的上半部分，光屏上烛焰的像会发生什么变化？",
       "options": [
-        { "key": "A", "text": "像缺掉上半部分，只剩下半截", "outcome": "retrigger_tag", "mathGapId": "math_ray_bundle" },
-        { "key": "B", "text": "像依然完整，只是整体亮度变暗", "outcome": "pass" },
+        { "key": "A", "text": "像依然完整，只是整体亮度变暗", "outcome": "pass" },
+        { "key": "B", "text": "像缺掉上半部分，只剩下半截", "outcome": "retrigger_tag", "mathGapId": "math_ray_bundle" },
         { "key": "C", "text": "像缺掉下半部分，因为成的是倒立的像", "outcome": "retrigger_tag", "mathGapId": "math_ray_bundle" }
       ],
-      "explanation": "物体上每一点发出的无数条光线会射向整个透镜。遮挡上半部分后，仍有下半部分镜片将来自物体各点的光线汇聚到同一像点，因此像完整不变，仅进光量减半而变暗。"
+      "explanation": "物体上每一点发出的无数条光线会射向整个透镜。遮挡上半部分后，仍有下半部分镜片将来自物体各点的光线会聚到同一像点，因此像完整不变，仅进光量减半而变暗。"
     },
     {
       "id": "tr_ch3_lens_bug_center_02",
@@ -18,10 +18,10 @@
       "prompt": "用焦距 f = 10 cm 的照相机给远处的风景拍照时，一只小飞虫恰好停在了镜头正中央的镜片表面上。拍出来的照片上会出现什么现象？",
       "options": [
         { "key": "A", "text": "照片正中央会出现一个清晰的大飞虫黑影", "outcome": "retrigger_tag", "mathGapId": "math_ray_bundle" },
-        { "key": "B", "text": "风景画面依然完整，不会出现飞虫的清晰像，只是整体略微变暗", "outcome": "pass" },
-        { "key": "C", "text": "照片上半部分彻底消失", "outcome": "retrigger_tag", "mathGapId": "math_ray_bundle" }
+        { "key": "B", "text": "照片上半部分彻底消失", "outcome": "retrigger_tag", "mathGapId": "math_ray_bundle" },
+        { "key": "C", "text": "风景画面依然完整，不会出现飞虫的清晰像，只是整体略微变暗", "outcome": "pass" }
       ],
-      "explanation": "飞虫贴在镜片表面（u ≈ 0 < f），无法在感光底片上成实像，它仅相当于遮挡了一小块进光孔径，周围未遮挡镜片仍汇聚完整风景像，仅亮度略微降低。"
+      "explanation": "飞虫贴在镜片表面（u ≈ 0 < f），无法在感光底片上成实像，它仅相当于遮挡了一小块进光孔径，周围未遮挡镜片仍会聚完整风景像，仅亮度略微降低。"
     },
     {
       "id": "tr_ch3_lens_virtual_01",
@@ -29,7 +29,7 @@
       "prompt": "用焦距 f = 10 cm 的凸透镜做实验，将点燃的蜡烛移到距透镜 u = 6 cm 处。小明在透镜另一侧来回移动光屏都找不到清晰的像，正确原因是？",
       "options": [
         { "key": "A", "text": "光具座太短，实像成在更远处", "outcome": "retrigger_tag", "mathGapId": "math_interval_reverse_ray" },
-        { "key": "B", "text": "此时 u < f，折射光线发散不能在光屏上汇聚，成的是正立放大虚像，需从光屏一侧透过透镜观察", "outcome": "pass" },
+        { "key": "B", "text": "此时 u < f，折射光线发散不能在光屏上会聚，成的是正立放大虚像，需从光屏一侧透过透镜观察", "outcome": "pass" },
         { "key": "C", "text": "凸透镜在焦距以内不会成像，所以眼睛也看不到任何像", "outcome": "retrigger_tag", "mathGapId": "math_interval_reverse_ray" }
       ],
       "explanation": "当 u < f 时，通过凸透镜后的折射光线是发散的，无法交于光屏，故光屏接不到实像；但其反向延长线在物体同侧相交形成正立放大虚像，人眼迎着发散光透过透镜即可看到。"
@@ -51,10 +51,10 @@
       "prompt": "一束激光从水底斜射向空气水面时，关于折射光线偏折方向与角度大小，下列说法正确的是？",
       "options": [
         { "key": "A", "text": "只要发生折射，光线就一定向法线靠拢", "outcome": "retrigger_tag", "mathGapId": "math_angle_inequality" },
-        { "key": "B", "text": "折射光线远离法线，空气中的折射角大于水中的入射角", "outcome": "pass" },
-        { "key": "C", "text": "折射光线沿直线射出，不发生偏折", "outcome": "retrigger_tag", "mathGapId": "math_angle_inequality" }
+        { "key": "B", "text": "折射光线沿直线射出，不发生偏折", "outcome": "retrigger_tag", "mathGapId": "math_angle_inequality" },
+        { "key": "C", "text": "折射光线远离法线，空气中的折射角大于水中的入射角", "outcome": "pass" }
       ],
-      "explanation": "光路具有可逆性。光从空气斜射入水时向法线靠拢（空气角大）；反之从水斜射入空气时必然远离法线，规律始终是“空气中的角更大”。"
+      "explanation": "光路具有可逆性。光从空气斜射入水时向法线靠拢（空气角大）；反之从水斜射入空气时（能够射出水面、小于临界角时）必然远离法线，规律始终是“空气中的角更大”。"
     },
     {
       "id": "tr_ch3_refract_fish_02",

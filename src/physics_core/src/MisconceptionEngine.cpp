@@ -306,13 +306,12 @@ std::vector<MisconceptionTag> MisconceptionEngine::EvaluateActionWindow(
     };
 
     // Rule 1: M_LENS_VIRTUAL_UNSEEN
-    // When u < f and eye-view is not enabled, >= 3 screen drags within an 8-second window.
-    if (ctx.opticsLensLabActive && ctx.lensUCm < ctx.lensFCm && !ctx.lensEyeViewOn) {
+    // When u < f (excluding focal point u == f) and eye-view is not enabled, >= 3 discrete drag_end events within 8s.
+    if (ctx.opticsLensLabActive && (ctx.lensUCm < ctx.lensFCm - 0.25) && !ctx.lensEyeViewOn) {
         std::vector<std::uint64_t> dragTimestamps;
         dragTimestamps.reserve(recentActions.size());
         for (const auto& ev : recentActions) {
-            if (ev.controlId == "screen_x_cm" &&
-                (ev.eventType == "drag_end" || ev.eventType == "drag")) {
+            if (ev.controlId == "screen_x_cm" && ev.eventType == "drag_end") {
                 dragTimestamps.push_back(ev.timestampMs);
             }
         }
@@ -369,43 +368,69 @@ std::vector<MisconceptionTag> MisconceptionEngine::OnDialogueClassified(
     };
 
     if (!utterance.empty()) {
-        if ((Contains(utterance, "越尖") && Contains(utterance, "越大")) ||
-            Contains(utterance, "音调高就是响度大")) {
+        const auto hasNegation = [](std::string_view s) noexcept {
+            return Contains(s, "不是") || Contains(s, "不会") || Contains(s, "不能") ||
+                   Contains(s, "并非") || Contains(s, "不等于") || Contains(s, "不一定") ||
+                   Contains(s, "没有") || Contains(s, "不对") || Contains(s, "不可能");
+        };
+        const bool negated = hasNegation(utterance);
+        if (!negated &&
+            ((Contains(utterance, "越尖") && Contains(utterance, "越大")) ||
+             Contains(utterance, "音调高就是响度大"))) {
             emit(MisconceptionTag::M_SOUND_PITCH_LOUDNESS);
         }
-        if ((Contains(utterance, "越响") || Contains(utterance, "越大") || Contains(utterance, "用力")) &&
+        if (!negated &&
+            (Contains(utterance, "越响") || Contains(utterance, "越大") || Contains(utterance, "用力")) &&
             Contains(utterance, "越快") &&
             (Contains(utterance, "声") || Contains(utterance, "鼓"))) {
             emit(MisconceptionTag::M_SOUND_SPEED_LOUDNESS);
         }
-        if (Contains(utterance, "停止振动") && Contains(utterance, "消失")) {
+        if (!negated && Contains(utterance, "停止振动") &&
+            (Contains(utterance, "立刻消失") || Contains(utterance, "马上消失") || Contains(utterance, "消失"))) {
             emit(MisconceptionTag::M_SOUND_STOP_VIBRATION);
         }
-        if ((Contains(utterance, "红裙") || Contains(utterance, "衣服颜色")) &&
+        if (!negated && (Contains(utterance, "像变小") || Contains(utterance, "像缩小")) &&
+            Contains(utterance, "镜")) {
+            emit(MisconceptionTag::M_OPT_MIRROR_SIZE);
+        }
+        if (!negated && Contains(utterance, "入射角") && Contains(utterance, "镜面")) {
+            emit(MisconceptionTag::M_OPT_REFLECT_ANGLE);
+        }
+        if (!negated && Contains(utterance, "影子") && Contains(utterance, "小孔成像")) {
+            emit(MisconceptionTag::M_OPT_SHADOW_IMAGE);
+        }
+        if (!negated && (Contains(utterance, "红裙") || Contains(utterance, "衣服颜色")) &&
             (Contains(utterance, "不会变") || Contains(utterance, "永远是红"))) {
             emit(MisconceptionTag::M_OPT_COLOR_DISPERSION);
         }
-        if (Contains(utterance, "缺一半") || Contains(utterance, "少了一半") ||
-            Contains(utterance, "半截像")) {
+        if (!negated && (Contains(utterance, "缺一半") || Contains(utterance, "少了一半") ||
+                         Contains(utterance, "半截像"))) {
             emit(MisconceptionTag::M_LENS_HALF_BLOCK);
         }
-        if (Contains(utterance, "白气") && Contains(utterance, "水蒸气")) {
+        if (!negated && Contains(utterance, "焦距内") && Contains(utterance, "光屏")) {
+            emit(MisconceptionTag::M_LENS_VIRTUAL_UNSEEN);
+        }
+        if (!negated && Contains(utterance, "折射角") &&
+            (Contains(utterance, "一定小于") || Contains(utterance, "永远小于"))) {
+            emit(MisconceptionTag::M_OPT_REFRACT_ALWAYS_NORMAL);
+        }
+        if (!negated && Contains(utterance, "白气") && Contains(utterance, "水蒸气")) {
             emit(MisconceptionTag::M_PHASE_WHITE_GAS);
         }
-        if (Contains(utterance, "吸热") &&
+        if (!negated && Contains(utterance, "吸热") &&
             (Contains(utterance, "一定升温") || Contains(utterance, "温度升高") ||
              Contains(utterance, "一直升温"))) {
             emit(MisconceptionTag::M_PHASE_TEMP_RISE);
         }
-        if ((Contains(utterance, "100") && Contains(utterance, "一定沸腾")) ||
-            Contains(utterance, "到100度就沸腾")) {
+        if (!negated && ((Contains(utterance, "100") && Contains(utterance, "一定沸腾")) ||
+                         Contains(utterance, "到100度就沸腾"))) {
             emit(MisconceptionTag::M_PHASE_BOIL_AT_100);
         }
-        if (Contains(utterance, "平均速度") &&
+        if (!negated && Contains(utterance, "平均速度") &&
             (Contains(utterance, "除以2") || Contains(utterance, "(v1+v2)/2"))) {
             emit(MisconceptionTag::M_MOTION_AVG_SPEED);
         }
-        if (Contains(utterance, "s-t") && Contains(utterance, "水平线") &&
+        if (!negated && Contains(utterance, "s-t") && Contains(utterance, "水平线") &&
             Contains(utterance, "匀速")) {
             emit(MisconceptionTag::M_MOTION_GRAPH_CONFUSE);
         }

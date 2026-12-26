@@ -6,9 +6,9 @@
       "targetTag": "M_PHASE_WHITE_GAS",
       "prompt": "烧水时，电水壶嘴上方几厘米处冒出浓浓的“白气”，但紧贴壶嘴口那一小段反而是透明看不见的。关于“白气”的本质，说法正确的是？",
       "options": [
-        { "key": "A", "text": "“白气”是汽化产生的白色水蒸气", "outcome": "retrigger_tag" },
-        { "key": "B", "text": "“白气”是高温水蒸气遇冷空气液化形成的大量小水滴", "outcome": "pass" },
-        { "key": "C", "text": "紧贴壶嘴口处没有水蒸气，上方才有水蒸气", "outcome": "retrigger_tag" }
+        { "key": "A", "text": "“白气”是汽化产生的白色水蒸气", "outcome": "retrigger_tag", "mathGapId": "math_control_variable_rate" },
+        { "key": "B", "text": "紧贴壶嘴口处没有水蒸气，上方才有水蒸气", "outcome": "retrigger_tag", "mathGapId": "math_control_variable_rate" },
+        { "key": "C", "text": "“白气”是高温水蒸气遇冷空气液化形成的大量小水滴", "outcome": "pass" }
       ],
       "explanation": "水蒸气是无色透明气体、肉眼看不见（紧贴壶嘴温度高尚未液化故透明）；飘到上方遇冷空气放热液化成大量微小液态水滴，散射光线呈现为“白气”。"
     },
@@ -18,15 +18,15 @@
       "prompt": "炎热的夏天剥开一根冰棍，周围会冒出向下沉的“白气”。这些“白气”的水蒸气原本来自哪里？",
       "options": [
         { "key": "A", "text": "来自周围较热的空气中，遇冷冰棍放热液化成小水滴", "outcome": "pass" },
-        { "key": "B", "text": "来自冰棍内部熔化喷出的水蒸气", "outcome": "retrigger_tag" },
-        { "key": "C", "text": "来自冰棍升华直接变成的白色气体", "outcome": "retrigger_tag" }
+        { "key": "B", "text": "来自冰棍内部熔化喷出的水蒸气", "outcome": "retrigger_tag", "mathGapId": "math_control_variable_rate" },
+        { "key": "C", "text": "来自冰棍升华直接变成的白色气体", "outcome": "retrigger_tag", "mathGapId": "math_control_variable_rate" }
       ],
       "explanation": "冰棍温度很低，使周围空气中的水蒸气遇冷放热液化成小水滴形成“白气”；由于冰棍附近冷空气密度比周围大，因此“白气”向下沉。"
     },
     {
       "id": "tr_ch4_temp_rise_melt_01",
       "targetTag": "M_PHASE_TEMP_RISE",
-      "prompt": "对 0°C 的冰水混合物持续用酒精灯缓慢加热，在冰块全部熔化之前，温度计示数和分子能量去向如何变化？",
+      "prompt": "标准大气压下，对 0°C 的冰水混合物持续用酒精灯缓慢加热，在冰块全部熔化之前，温度计示数和分子能量去向如何变化？",
       "options": [
         { "key": "A", "text": "只要持续吸热，温度就一定会不断升高", "outcome": "retrigger_tag", "mathGapId": "math_piecewise_plateau" },
         { "key": "B", "text": "温度保持 0°C 不变（T-t 图呈水平平台），吸收的热量用于拆散晶体规则晶格结构", "outcome": "pass" },
@@ -51,8 +51,8 @@
       "prompt": "标准大气压下，大烧杯中盛有正在剧烈沸腾的纯水（100°C），把一支盛有冷水的小试管浸在大烧杯水中（不接触杯底）。最终小试管中的水会怎样？",
       "options": [
         { "key": "A", "text": "升到 100°C 后与大烧杯里的水一起剧烈沸腾", "outcome": "retrigger_tag", "mathGapId": "math_temp_diff_zero" },
-        { "key": "B", "text": "温度能达到 100°C，但因内外温差 ΔT = 0 无法继续吸热，所以不会沸腾", "outcome": "pass" },
-        { "key": "C", "text": "温度永远达不到 100°C", "outcome": "retrigger_tag", "mathGapId": "math_temp_diff_zero" }
+        { "key": "B", "text": "温度永远达不到 100°C", "outcome": "retrigger_tag", "mathGapId": "math_temp_diff_zero" },
+        { "key": "C", "text": "温度能达到 100°C，但因内外温差 ΔT = 0 无法继续吸热，所以不会沸腾", "outcome": "pass" }
       ],
       "explanation": "液体沸腾需同时满足“达到沸点”和“继续吸热”两个条件。小试管水温达到 100°C 后与外杯沸水温差 ΔT = 0，净热流归零，无法继续吸热，因此不能沸腾。"
     },

@@ -18,6 +18,7 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
     public int PinholeShape { get; set; } = 1; // 0=circle, 1=triangle, 2=square
     public bool ShadowCompare { get; set; } = false;
     public bool PaperFolded { get; set; } = false;
+    public float AnimTime { get; set; } = 0.0f;
     public string ActiveHighlightId { get; set; } = "";
     public Action<float> OnMirrorUCmDragged;
 
@@ -52,6 +53,33 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
         ShadowCompare = shadowCmp;
         ActiveHighlightId = hiId;
         InvalidateDraw();
+    }
+
+    public void SetAnimTime(float animTime)
+    {
+        AnimTime = animTime;
+        InvalidateDraw();
+    }
+
+    private float Frac01(float x)
+    {
+        float y = x - (float)((int)x);
+        if (y < 0.0f) { y = y + 1.0f; }
+        return y;
+    }
+
+    private void DrawLightPulse(DrawingContext dc, float x1, float y1, float x2, float y2, float tNorm, uint col, float r)
+    {
+        float px = x1 + (x2 - x1) * tNorm;
+        float py = y1 + (y2 - y1) * tNorm;
+        float env = Math.Sinf(tNorm * 3.14159f);
+        if (env < 0.05f) { return; }
+        dc.PushOpacity(env * 0.45f);
+        dc.FillEllipse(px, py, r * 2.2f, r * 2.2f, col);
+        dc.PopOpacity();
+        dc.PushOpacity(Math.Clampf(env * 1.1f, 0.0f, 1.0f));
+        dc.FillEllipse(px, py, r, r, ParseUtil.ParseColor("#FFFFFFFF"));
+        dc.PopOpacity();
     }
 
     private void DragMirrorFromLocalX(float localX)
@@ -100,8 +128,7 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
         float w = this.ActualWidth > 200.0f ? this.ActualWidth : 820.0f;
         float h = this.ActualHeight > 160.0f ? this.ActualHeight : 440.0f;
 
-        BenchSurface.Draw(dc, w, h);
-        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, PhysicsThemeTokens.GridLine(), 1.0f);
+        BenchSurface.DrawBlueprint(dc, w, h);
 
         if (SubMode == 0)
         {
@@ -157,8 +184,11 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
         dc.DrawLine(rulerX - 5.0f, floorY, rulerX + 5.0f, floorY, rulerCol, rulerW);
         dc.DrawText("标尺 160cm", rulerX + 6.0f, floorY - personH * 0.55f, 76.0f, 16.0f, "Droid Sans Fallback", 10.5f, rulerCol);
 
-        // Equal distance ticks u = v
+        // Equal distance ticks u = v + animated light reflection pulse at eye height
+        float eyeLevelY = floorY - personH - 10.0f;
         dc.DrawLine(objX, floorY - 12.0f, imgX, floorY - 12.0f, PhysicsThemeTokens.SlateMuted(), 1.2f);
+        DrawLightPulse(dc, objX, eyeLevelY, mirrorX, eyeLevelY, Frac01(AnimTime * 0.85f), PhysicsThemeTokens.CobaltPrimary(), 3.2f);
+        DrawLightPulse(dc, mirrorX, eyeLevelY, objX, eyeLevelY, Frac01(AnimTime * 0.85f + 0.50f), PhysicsThemeTokens.TealSecondary(), 3.0f);
 
         // Divider
         dc.DrawLine(20.0f, midY + 12.0f, w - 20.0f, midY + 12.0f, PhysicsThemeTokens.GridLine(), 1.0f);
@@ -174,6 +204,8 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
         float coneW = (ActiveHighlightId == "eye_visual_angle_cone") ? 3.0f : 1.8f;
         dc.DrawLine(eyeX, eyeY, farImgX, eyeY - halfH, coneCol, coneW);
         dc.DrawLine(eyeX, eyeY, farImgX, eyeY + halfH, coneCol, coneW);
+        DrawLightPulse(dc, farImgX, eyeY - halfH, eyeX, eyeY, Frac01(AnimTime * 0.72f), coneCol, 2.8f);
+        DrawLightPulse(dc, farImgX, eyeY + halfH, eyeX, eyeY, Frac01(AnimTime * 0.72f + 0.50f), coneCol, 2.8f);
         dc.DrawLine(farImgX, eyeY - halfH, farImgX, eyeY + halfH, _colVirtual, 3.0f);
         dc.FillEllipse(eyeX, eyeY, 10.0f, 10.0f, PhysicsThemeTokens.CobaltPrimary());
         dc.DrawText("人眼视角锥（距像总距离 u + v 越大，进入眼球张角越小）", 16.0f, midY + 20.0f, w - 32.0f, 18.0f, "Droid Sans Fallback", 11.5f, PhysicsThemeTokens.AxisInk());
@@ -273,6 +305,7 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
         dc.DrawLine(ix, iy, cx, cy, ParseUtil.ParseColor("#16FF5645"), 13.0f);
         dc.DrawLine(ix, iy, cx, cy, ParseUtil.ParseColor("#90FF6455"), 4.4f);
         dc.DrawLine(ix, iy, cx, cy, ParseUtil.ParseColor("#FFFFDDD4"), 1.25f);
+        DrawLightPulse(dc, ix, iy, cx, cy, Frac01(AnimTime * 1.15f), ParseUtil.ParseColor("#FFFF6455"), 3.2f);
         dc.DrawText("入射光线", ix - 24.0f + dy * 34.0f, iy - 7.0f - dx * 34.0f, 72.0f, 16.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FFFF9889"));
 
         // Reflected ray: rotated by +2*MirrorRotDeg from symmetric baseline
@@ -290,6 +323,8 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
             dc.DrawPath("M 0 0 L 64 43 L 64 100 L 0 100 Z", 4.0f, wingY - cy, wingW, cy - wingY,
                 ParseUtil.ParseColor("#B946596A"), ParseUtil.ParseColor("#BDACC4CE"), 1.4f);
             dc.PopTransform();
+            // Faint dashed reflected ray still exists in air off the folded paperboard
+            dc.DrawLine(cx, cy, rx, ry, ParseUtil.ParseColor("#44FFA34F"), 1.6f);
             dc.DrawText("右纸板折离 · 板上无光迹", cx + 15.0f, wingY - 23.0f, 167.0f, 20.0f, "Droid Sans Fallback", 11.5f, PhysicsThemeTokens.AxisInk());
         }
         else
@@ -317,17 +352,29 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
         _materials.Wood(dc, candleX - 8.0f, axisY - candleH + 16.0f, 16.0f, candleH - 16.0f);
         dc.FillRoundedRect(candleX - 6.0f, axisY - candleH + 17.0f, 12.0f, candleH - 19.0f, 2.0f, 2.0f, ParseUtil.ParseColor("#B8FFF1C8"));
         dc.DrawLine(candleX, axisY - candleH + 9.0f, candleX, axisY - candleH + 19.0f, ParseUtil.ParseColor("#FF453127"), 1.8f);
-        _materials.Flame(dc, candleX, axisY - candleH + 8.0f, 1.0f);
+        float flScale = 1.0f + Math.Sinf(AnimTime * 10.5f) * 0.08f;
+        _materials.Flame(dc, candleX, axisY - candleH + 8.0f, flScale);
         dc.DrawText("发光烛焰", candleX - 24.0f, axisY + 14.0f, 68.0f, 16.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.CobaltPrimary());
 
         if (ShadowCompare)
         {
-            // Opaque disc blocking light -> dark shadow on screen
-            dc.FillEllipse(boardX, axisY - 12.0f, 24.0f, 34.0f, _colDarkShadow);
-            dc.DrawLine(candleX, axisY - candleH + 8.0f, screenX, axisY - 68.0f, _colCone, 1.5f);
-            dc.DrawLine(candleX, axisY - candleH + 8.0f, screenX, axisY + 52.0f, _colCone, 1.5f);
+            // Opaque disc blocking light -> tangent rays from flame tip (candleX, tipY) graze disc edges to screen!
+            float tipY = axisY - candleH + 8.0f;
+            float discTopY = axisY - 46.0f;
+            float discBotY = axisY + 22.0f;
+            float kRatio = (screenX - candleX) / (boardX - candleX);
+            float shadowTopY = tipY + (discTopY - tipY) * kRatio;
+            float shadowBotY = tipY + (discBotY - tipY) * kRatio;
+            dc.FillEllipse(boardX, axisY - 12.0f, 15.5f, 35.5f, ParseUtil.ParseColor("#AA64748B"));
+            dc.FillEllipse(boardX, axisY - 12.0f, 14.0f, 34.0f, ParseUtil.ParseColor("#EB060B14"));
+            dc.DrawText("不透明挡板", boardX - 30.0f, axisY + 30.0f, 76.0f, 16.0f, "Droid Sans Fallback", 10.5f, PhysicsThemeTokens.AxisInk());
+            dc.DrawLine(candleX, tipY, screenX, shadowTopY, _colCone, 1.6f);
+            dc.DrawLine(candleX, tipY, screenX, shadowBotY, _colCone, 1.6f);
+            DrawLightPulse(dc, candleX, tipY, boardX, discTopY, Frac01(AnimTime * 0.90f), PhysicsThemeTokens.AmberAccent(), 2.8f);
+            DrawLightPulse(dc, candleX, tipY, boardX, discBotY, Frac01(AnimTime * 0.90f + 0.4f), PhysicsThemeTokens.AmberAccent(), 2.8f);
             _materials.Screen(dc, screenX - 5.0f, axisY - 96.0f, 21.0f, 192.0f);
-            dc.FillEllipse(screenX + 46.0f, axisY - 6.0f, 36.0f, 52.0f, _colDarkShadow);
+            dc.FillEllipse(screenX + 46.0f, axisY - 6.0f, 37.5f, 53.5f, ParseUtil.ParseColor("#66475569"));
+            dc.FillEllipse(screenX + 46.0f, axisY - 6.0f, 36.0f, 52.0f, ParseUtil.ParseColor("#F004070D"));
             dc.DrawText("影子 = 光线被挡住的暗区", screenX - 54.0f, axisY + 106.0f, 160.0f, 16.0f, "Droid Sans Fallback", 11.0f, PhysicsThemeTokens.AmberAccent());
             return;
         }
@@ -364,9 +411,22 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
         }
         dc.DrawText("孔板正视（放大）", insetX - 47.0f, insetY - 46.0f, 104.0f, 16.0f, "Droid Sans Fallback", 10.0f, PhysicsThemeTokens.AxisInk());
 
-        // Crossing straight rays
-        dc.DrawLine(candleX, axisY - candleH + 8.0f, screenX, axisY + 64.0f, PhysicsThemeTokens.AmberAccent(), 1.8f);
-        dc.DrawLine(candleX, axisY, screenX, axisY - 56.0f, PhysicsThemeTokens.CobaltPrimary(), 1.8f);
+        // Crossing straight rays passing EXACTLY through pinhole center (boardX, axisY)
+        float tipY0 = axisY - candleH + 8.0f;
+        float baseY0 = axisY + 34.0f;
+        float kPin = (screenX - boardX) / (boardX - candleX);
+        float imgTipScrY = axisY + (axisY - tipY0) * kPin;
+        float imgBaseScrY = axisY + (axisY - baseY0) * kPin;
+        dc.DrawLine(candleX, tipY0, screenX, imgTipScrY, PhysicsThemeTokens.AmberAccent(), 1.8f);
+        dc.DrawLine(candleX, baseY0, screenX, imgBaseScrY, PhysicsThemeTokens.CobaltPrimary(), 1.8f);
+        int pr = 0;
+        while (pr < 3)
+        {
+            float pt = Frac01(AnimTime * 0.72f + (float)pr * 0.333f);
+            DrawLightPulse(dc, candleX, tipY0, screenX, imgTipScrY, pt, PhysicsThemeTokens.AmberAccent(), 3.0f);
+            DrawLightPulse(dc, candleX, baseY0, screenX, imgBaseScrY, Frac01(pt + 0.16f), PhysicsThemeTokens.CobaltPrimary(), 3.0f);
+            pr = pr + 1;
+        }
 
         // Screen + resulting image / spot
         _materials.Screen(dc, screenX - 5.0f, axisY - 104.0f, 21.0f, 208.0f);
@@ -383,22 +443,24 @@ public class StudioLightPhenomenaCanvas : CustomDrawElement
         }
         else
         {
-            // Large aperture merges into aperture-shaped bright spot
+            // Spot scales monotonically with aperture diameter; 8..25 mm transitions into blurred patch
+            float spotR = Math.Clampf(12.0f + (PinholeApertureMm - 8.0f) * 0.72f, 12.0f, 34.0f);
+            uint spotFill = PinholeApertureMm < 25.0f ? ParseUtil.ParseColor("#55EA580C") : _colCone;
             if (PinholeShape == 0)
             {
-                dc.FillEllipse(px, axisY, 34.0f, 34.0f, _colCone);
+                dc.FillEllipse(px, axisY, spotR, spotR, spotFill);
             }
             else if (PinholeShape == 2)
             {
-                dc.FillRoundedRect(px - 32.0f, axisY - 32.0f, 64.0f, 64.0f, 3.0f, 3.0f, _colCone);
+                dc.FillRoundedRect(px - spotR * 0.92f, axisY - spotR * 0.92f, spotR * 1.84f, spotR * 1.84f, 3.0f, 3.0f, spotFill);
             }
             else
             {
-                dc.DrawLine(px, axisY - 36.0f, px - 34.0f, axisY + 30.0f, PhysicsThemeTokens.AmberAccent(), 4.0f);
-                dc.DrawLine(px - 34.0f, axisY + 30.0f, px + 34.0f, axisY + 30.0f, PhysicsThemeTokens.AmberAccent(), 4.0f);
-                dc.DrawLine(px + 34.0f, axisY + 30.0f, px, axisY - 36.0f, PhysicsThemeTokens.AmberAccent(), 4.0f);
+                dc.DrawPath("M 50 0 L 100 100 L 0 100 Z", px - spotR, axisY - spotR, spotR * 2.0f, spotR * 2.0f,
+                    spotFill, PhysicsThemeTokens.AmberAccent(), 1.8f);
             }
-            dc.DrawText("孔太大: 糊成孔形亮斑", px - 56.0f, axisY + 42.0f, 124.0f, 16.0f, "Droid Sans Fallback", 10.5f, PhysicsThemeTokens.AmberAccent());
+            string apMsg = PinholeApertureMm < 25.0f ? "孔变大: 模糊过渡光斑" : "孔太大: 糊成孔形亮斑";
+            dc.DrawText(apMsg, px - 56.0f, axisY + 42.0f, 124.0f, 16.0f, "Droid Sans Fallback", 10.5f, PhysicsThemeTokens.AmberAccent());
         }
     }
 }

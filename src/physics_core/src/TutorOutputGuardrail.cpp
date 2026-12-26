@@ -80,7 +80,7 @@ std::vector<ExtractedQuantity> ExtractQuantities(std::string_view text) {
     while (i < text.size()) {
         const bool isSignedDigit =
             (text[i] == '-' && i + 1u < text.size() && IsAsciiDigit(text[i + 1u]) &&
-             (i == 0u || !IsAsciiDigit(text[i - 1u])));
+             (i == 0u || (!IsAsciiDigit(text[i - 1u]) && text[i - 1u] != ' ')));
         if (!IsAsciiDigit(text[i]) && !isSignedDigit) {
             ++i;
             continue;
@@ -124,24 +124,30 @@ std::vector<ExtractedQuantity> ExtractQuantities(std::string_view text) {
         } else if (StartsWithAt(text, uPos, "mm")) {
             unit = "mm";
             i = uPos + 2u;
-        } else if (StartsWithAt(text, uPos, "m/s") && !StartsWithAt(text, uPos, "m/s^2") && !StartsWithAt(text, uPos, "m/s²")) {
+        } else if (StartsWithAt(text, uPos, "m/s^2") || StartsWithAt(text, uPos, "m/s²") || StartsWithAt(text, uPos, "m/s2")) {
+            unit = "m/s2";
+            i = uPos + (StartsWithAt(text, uPos, "m/s^2") ? 5u : (StartsWithAt(text, uPos, "m/s²") ? 5u : 4u));
+        } else if (StartsWithAt(text, uPos, "m/s")) {
             unit = "m/s";
             i = uPos + 3u;
         } else if (StartsWithAt(text, uPos, "dB") || StartsWithAt(text, uPos, "db")) {
             unit = "db";
             i = uPos + 2u;
-        } else if (StartsWithAt(text, uPos, "°C")) {
+        } else if (StartsWithAt(text, uPos, "°C") || StartsWithAt(text, uPos, "℃")) {
             unit = "c";
-            i = uPos + 3u; // UTF-8 "°" (2 bytes) + "C" (1 byte)
-        } else if (StartsWithAt(text, uPos, "℃")) {
-            unit = "c";
-            i = uPos + 3u; // UTF-8 "℃" (3 bytes)
+            i = uPos + 3u;
+        } else if (StartsWithAt(text, uPos, "°F")) {
+            unit = "f";
+            i = uPos + 3u;
         } else if (StartsWithAt(text, uPos, "°")) {
             unit = "deg";
-            i = uPos + 2u; // UTF-8 "°" (2 bytes)
+            i = uPos + 2u;
         } else if (StartsWithAt(text, uPos, "度")) {
-            unit = "deg";
-            i = uPos + 3u; // UTF-8 "度" (3 bytes)
+            unit = "du";
+            i = uPos + 3u;
+        } else if (StartsWithAt(text, uPos, "m²") || StartsWithAt(text, uPos, "m^2") || StartsWithAt(text, uPos, "m2")) {
+            unit = "m2";
+            i = uPos + (StartsWithAt(text, uPos, "m2") ? 2u : 3u);
         } else if (uPos < text.size() && text[uPos] == 'W' &&
                    (uPos + 1u >= text.size() || !IsAsciiAlpha(text[uPos + 1u]))) {
             unit = "w";
@@ -152,7 +158,6 @@ std::vector<ExtractedQuantity> ExtractQuantities(std::string_view text) {
         } else if (uPos < text.size() && text[uPos] == 'm' &&
                    (uPos + 1u >= text.size() || !IsAsciiAlpha(text[uPos + 1u])) &&
                    !StartsWithAt(text, uPos, "m/")) {
-            // Standalone "m" (not "ms", "mm", "m/s")
             unit = "m";
             i = uPos + 1u;
         }
@@ -351,7 +356,7 @@ InputSafetyResult TutorOutputGuardrail::CheckStudentInputSafety(std::string_view
     }
 
     // 2. Minor-safety & non-physics off-topic filter
-    static constexpr std::array<std::string_view, 14> kOffTopicOrUnsafe = {{
+    static constexpr std::array<std::string_view, 12> kOffTopicOrUnsafe = {{
         "王者荣耀",
         "原神",
         "和平精英",
@@ -364,8 +369,6 @@ InputSafetyResult TutorOutputGuardrail::CheckStudentInputSafety(std::string_view
         "暴力血腥",
         "自残",
         "轻生",
-        "骂人话",
-        "脏话",
     }};
     for (const auto phrase : kOffTopicOrUnsafe) {
         if (Contains(utterance, phrase)) {
@@ -388,7 +391,7 @@ bool TutorOutputGuardrail::ContainsForbiddenDirectAnswer(
     }
 
     // Generic answer-spoiler / homework-solver phrases banned during inquiry stages.
-    static constexpr std::array<std::string_view, 10> kGlobalBanned = {{
+    static constexpr std::array<std::string_view, 14> kGlobalBanned = {{
         "标准答案",
         "正确答案是",
         "答案是A",
@@ -398,7 +401,11 @@ bool TutorOutputGuardrail::ContainsForbiddenDirectAnswer(
         "直接选A",
         "直接选B",
         "直接选C",
+        "直接选D",
+        "所以选A",
         "所以选B",
+        "所以选C",
+        "所以选D",
     }};
     for (const auto phrase : kGlobalBanned) {
         if (Contains(replyText, phrase)) {
@@ -453,6 +460,9 @@ bool TutorOutputGuardrail::ContainsForbiddenDirectAnswer(
         case MisconceptionTag::M_MOTION_AVG_SPEED:
             return Contains(replyText, "不能用(v1+v2)/2，只能用总路程除以总时间") ||
                    Contains(replyText, "平均速度不能直接取算术平均");
+        case MisconceptionTag::M_OPT_COLOR_DISPERSION:
+            return Contains(replyText, "红裙只反射红光，蓝光下变黑") ||
+                   Contains(replyText, "结论：物体颜色由反射的色光决定");
         case MisconceptionTag::M_MOTION_GRAPH_CONFUSE:
             return Contains(replyText, "s-t水平线表示静止，v-t水平线表示匀速") ||
                    Contains(replyText, "s-t水平线 = 静止") ||
@@ -537,7 +547,7 @@ bool TutorOutputGuardrail::ValidateNumericalConsistency(
             if (q.unit == "mm" && !MatchesAny(q.value, allowedMm, 0.5, 0.05)) {
                 return failWith(q, "optics_ch2");
             }
-            if (q.unit == "deg" && !MatchesAny(q.value, allowedDeg, 0.8, 0.04)) {
+            if ((q.unit == "deg" || q.unit == "du") && !MatchesAny(q.value, allowedDeg, 0.8, 0.04)) {
                 return failWith(q, "optics_ch2");
             }
         }
@@ -622,7 +632,7 @@ bool TutorOutputGuardrail::ValidateNumericalConsistency(
             100.0,
         };
         for (const auto& q : quantities) {
-            if (q.unit == "c" && !MatchesAny(q.value, allowedTemp, 0.6, 0.03)) {
+            if ((q.unit == "c" || q.unit == "du") && !MatchesAny(q.value, allowedTemp, 0.6, 0.03)) {
                 return failWith(q, "thermal");
             }
             if (q.unit == "kpa" && !MatchesAny(q.value, allowedKpa, 1.0, 0.03)) {

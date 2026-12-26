@@ -2,6 +2,7 @@ module Aero.Physics.Kit;
 
 import Aero.Native;
 import Aero.UI;
+import Aero.UI.Motion;
 import RealScript.Math;
 
 // Axis values are integer multiples of 0.001 in the displayed unit. The
@@ -97,7 +98,7 @@ public class FreeBench : CustomDrawElement
             B = new BenchAxis("信号幅度", "%", 0, 100000, 1000, 60000);
             modes = "低频档|音频档|高频档|声呐测距".Split("|");
             Goal = "保持幅度不变，跨过 20 Hz 和 20 kHz。再把幅度降到零，观察波形。";
-            Assumptions = "虚拟示波器不播放声音。可听范围按 20 Hz 至 20 kHz 分类，频段判断不代表一定能听见。";
+            Assumptions = "可点击试听按钮体验扫频输出（受扬声器硬件限制，20 Hz/20 kHz 边界以波形与分类读数为准）。";
         }
         if (Id == 104)
         {
@@ -212,9 +213,11 @@ public class FreeBench : CustomDrawElement
             Assumptions = "同向直线运动，甲起初领先 50 m。参照物改变时，两车同一时刻的间距不变。";
         }
         Parts.Source = UsesOwnCanvas() ? "" : "lab" + Id + ".amob";
+        Parts.Visibility = UsesOwnCanvas() ? Visibility.Hidden : Visibility.Visible;
         UpdateBench();
     }
 
+    public bool NeedsBackdrop() { return !UsesOwnCanvas(); }
     private bool UsesOwnCanvas()
     {
         return Id == 106 || Id == 114 || Id == 115 || (Id == 103 && Mode == 3) || (Id == 104 && Mode >= 2)
@@ -236,7 +239,7 @@ public class FreeBench : CustomDrawElement
             B = Mode == 3 ? new BenchAxis("水中声速", "m/s", 1400000, 1600000, 10000, 1500000) : new BenchAxis("信号幅度", "%", 0, 100000, 1000, 60000);
             if (Mode == 3) { A = new BenchAxis("目标单程距离", "m", 10000, 3000000, 10000, 750000); }
             Goal = Mode == 3 ? "固定水中声速，改变目标距离。用测得的往返时间除以二，再乘声速求单程距离。" : "保持幅度不变，跨过 20 Hz 和 20 kHz。再把幅度降到零，观察波形。";
-            Assumptions = Mode == 3 ? "静止点目标，声速均匀，忽略设备延时与多次反射。" : "虚拟示波器不播放声音。可听范围按 20 Hz 至 20 kHz 分类，频段判断不代表一定能听见。";
+            Assumptions = Mode == 3 ? "静止点目标，声速均匀，忽略设备延时与多次反射。" : "可点击试听按钮体验扫频输出（受扬声器硬件限制，20 Hz/20 kHz 边界以波形与分类读数为准）。";
         }
         if (Id == 104)
         {
@@ -284,7 +287,11 @@ public class FreeBench : CustomDrawElement
                 B = new BenchAxis("起止反应差", "s", -300, 300, 10, 100);
             }
         }
-        if (ownCanvas != UsesOwnCanvas()) { Parts.Source = UsesOwnCanvas() ? "" : "lab" + Id + ".amob"; }
+        if (ownCanvas != UsesOwnCanvas())
+        {
+            Parts.Source = UsesOwnCanvas() ? "" : "lab" + Id + ".amob";
+        }
+        Parts.Visibility = UsesOwnCanvas() ? Visibility.Hidden : Visibility.Visible;
         UpdateBench();
     }
     public void Nudge(int axis, int direction)
@@ -502,7 +509,7 @@ public class FreeBench : CustomDrawElement
         if (Id == 115)
         {
             float t = a * b / 100.0f;
-            output = Mode == 1 ? 20.0f - 0.43f * t : (t < 30.0f ? 20.0f - t / 1.5f : (t <= 80.0f ? 0.0f : -(t - 80.0f) * 0.45f));
+            output = Mode == 1 ? 20.0f - 0.31f * t : (t < 30.0f ? 20.0f - t / 1.5f : (t <= 80.0f ? 0.0f : -(t - 80.0f) * 0.45f));
             Result = "温度 " + Round2(output) + " °C";
             Evidence = Mode == 1 ? "冷却模型未出现固定凝固平台。" : (t < 30.0f ? "液体降温。" : (t <= 80.0f ? "固液共存；凝固持续放热，温度不变。" : "完全凝固后，固体继续降温。"));
         }
@@ -674,13 +681,18 @@ public class FreeBench : CustomDrawElement
         {
             dc.DrawLine(125.0f, 205.0f, 665.0f, 205.0f, dim, 1.0f);
             dc.DrawLine(125.0f, 59.0f, 125.0f, 278.0f, dim, 1.0f);
+            dc.DrawLine(120.0f, 125.0f, 125.0f, 125.0f, dim, 1.0f);
+            dc.DrawLine(120.0f, 265.0f, 125.0f, 265.0f, dim, 1.0f);
+            dc.DrawText("+20", 88.0f, 117.0f, 32.0f, 16.0f, "Droid Sans Fallback", 11.0f, dim);
+            dc.DrawText("0 °C", 86.0f, 196.0f, 34.0f, 16.0f, "Droid Sans Fallback", 11.0f, white);
+            dc.DrawText("-15", 88.0f, 257.0f, 32.0f, 16.0f, "Droid Sans Fallback", 11.0f, dim);
             float x = 125.0f;
             float y = 125.0f;
             int i = 1;
             while (i <= 120)
             {
                 float t = (float)i * b / 100.0f;
-                float v = Mode == 1 ? 20.0f - 0.43f * t : (t < 30.0f ? 20.0f - t / 1.5f : (t <= 80.0f ? 0.0f : -(t - 80.0f) * 0.45f));
+                float v = Mode == 1 ? 20.0f - 0.31f * t : (t < 30.0f ? 20.0f - t / 1.5f : (t <= 80.0f ? 0.0f : -(t - 80.0f) * 0.45f));
                 float x2 = 125.0f + 4.5f * (float)i;
                 float y2 = 205.0f - 4.0f * v;
                 dc.DrawLine(x, y, x2, y2, blue, 2.0f);
@@ -722,26 +734,44 @@ public class FreeBench : CustomDrawElement
             }
             else
             {
+                dc.DrawPath("M 0 100 L 49 0 L 100 100 Z", 260.0f, 83.0f, 112.0f, 123.0f,
+                    ParseUtil.ParseColor("#265CCCEE"), 0u, 0.0f);
                 dc.DrawLine(260.0f, 206.0f, 315.0f, 83.0f, white, 2.0f);
                 dc.DrawLine(315.0f, 83.0f, 372.0f, 206.0f, white, 2.0f);
                 dc.DrawLine(372.0f, 206.0f, 260.0f, 206.0f, white, 2.0f);
                 if (a > 0.0f)
                 {
-                    Ray(dc, 105.0f, 155.0f, 350.0f, 155.0f, white);
+                    Ray(dc, 105.0f, 155.0f, 283.0f, 155.0f, white);
+                    dc.DrawLine(283.0f, 155.0f, 348.0f, 155.0f, ParseUtil.ParseColor("#BBFFFFFF"), 2.0f);
+                    if (Mode == 3)
+                    {
+                        // Draw inverted second prism (base up at y=144, apex down at y=236)
+                        dc.DrawPath("M 0 0 L 100 0 L 50 100 Z", 574.0f, 144.0f, 88.0f, 92.0f,
+                            ParseUtil.ParseColor("#335CCCEE"), ParseUtil.ParseColor("#AA9AE8FF"), 1.6f);
+                    }
                     int i = 0;
                     while (i < 5)
                     {
                         string col = i == 0 ? "#FFFF655F" : (i == 1 ? "#FFFFC162" : (i == 2 ? "#FF62DF91" : (i == 3 ? "#FF56ADFF" : "#FFB988FF")));
                         float endpoint = 163.0f + 14.0f * (float)i;
-                        dc.DrawLine(350.0f, 155.0f, 600.0f, endpoint, ParseUtil.ParseColor(col), 3.0f);
-                        if (Mode == 3) { dc.DrawLine(600.0f, endpoint, 653.0f, 191.0f, ParseUtil.ParseColor(col), 2.0f); }
+                        dc.DrawLine(348.0f, 155.0f, 600.0f, endpoint, ParseUtil.ParseColor(col), 3.0f);
+                        if (Mode == 3)
+                        {
+                            // Inverted prism bends ALL rays upward (violet more than red) to re-emerge parallel
+                            float exitY = 158.0f + 2.5f * (float)i;
+                            dc.DrawLine(600.0f, endpoint, 646.0f, exitY, ParseUtil.ParseColor(col), 2.2f);
+                        }
                         i = i + 1;
                     }
                     float probeY = 163.0f + (700.0f - b) * 56.0f / 300.0f;
-                    dc.DrawLine(350.0f, 155.0f, 600.0f, probeY, white, 1.4f);
+                    dc.DrawLine(348.0f, 155.0f, 600.0f, probeY, white, 1.4f);
                     dc.FillEllipse(600.0f, probeY, 4.5f, 4.5f, yellow);
-                    Label(dc, F(b) + " nm   偏折 " + Round2(output) + "°", 480.0f, 92.0f, yellow);
-                    if (Mode == 3) { Ray(dc, 653.0f, 191.0f, 740.0f, 191.0f, white); }
+                    Label(dc, F(b) + " nm   偏折 " + Round2(output) + "°", 468.0f, 92.0f, yellow);
+                    if (Mode == 3)
+                    {
+                        Ray(dc, 646.0f, 163.0f, 742.0f, 163.0f, white);
+                        Label(dc, "复合成平行白光", 648.0f, 134.0f, white);
+                    }
                 }
             }
         }
@@ -930,7 +960,16 @@ public class FreeBench : CustomDrawElement
             }
             else
             {
-                dc.FillEllipse(310.0f, 137.0f, 5.0f + Math.Absf(b), 70.0f, ParseUtil.ParseColor("#905CCCEE"));
+                if (b < 0.0f)
+                {
+                    // Concave (diverging) corrective lens for myopia
+                    dc.DrawPath("M 0 0 L 100 0 C 66 36 66 64 100 100 L 0 100 C 34 64 34 36 0 0 Z",
+                        298.0f, 67.0f, 24.0f, 140.0f, ParseUtil.ParseColor("#905CCCEE"), blue, 1.6f);
+                }
+                else
+                {
+                    dc.FillEllipse(310.0f, 137.0f, 5.0f + Math.Absf(b), 70.0f, ParseUtil.ParseColor("#905CCCEE"));
+                }
                 Label(dc, "视网膜", 580.0f, 81.0f, white);
                 Label(dc, "矫正镜片 " + F(b) + " D", 247.0f, 34.0f, white);
             }

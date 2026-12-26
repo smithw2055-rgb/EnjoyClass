@@ -1,3 +1,4 @@
+// @aero-asset guid=43ae26fe-2a5d-5e41-b1bf-205ce0db0a05
 module EnjoyClass.Studio;
 
 import Aero.UI;
@@ -92,7 +93,11 @@ public class BookAndMapCoordinator
             return;
         }
         _win.SwitchRoute(entry.ChapterId);
-        if (entry.ChapterId == 2)
+        if (entry.ChapterId == 1)
+        {
+            _win.Ch1.SetSubMode(entry.SubMode);
+        }
+        else if (entry.ChapterId == 2)
         {
             _win.Ch2.SetSubMode(entry.SubMode);
         }
@@ -107,6 +112,31 @@ public class BookAndMapCoordinator
         }
     }
 
+    private string StatusCn(string status)
+    {
+        if (status == "RESOLVED") { return "已掌握"; }
+        if (status == "VERIFYING") { return "待验收"; }
+        if (status == "ACTIVE") { return "待攻克"; }
+        if (status == "RELAPSED") { return "待复盘"; }
+        return "待预测";
+    }
+
+    private string ShortTagCn(string tag)
+    {
+        if (tag == "M_SOUND_PITCH_LOUDNESS") { return "音调与响度"; }
+        if (tag == "M_SOUND_STOP_VIBRATION") { return "停振与传声"; }
+        if (tag == "M_OPT_MIRROR_SIZE") { return "像高与视角"; }
+        if (tag == "M_OPT_REFLECT_ANGLE") { return "入射与反射角"; }
+        if (tag == "M_OPT_SHADOW_IMAGE") { return "小孔与影子"; }
+        if (tag == "M_LENS_HALF_BLOCK") { return "遮挡与亮度"; }
+        if (tag == "M_LENS_VIRTUAL_UNSEEN") { return "虚像成因"; }
+        if (tag == "M_PHASE_TEMP_RISE") { return "熔化恒温"; }
+        if (tag == "M_PHASE_BOIL_AT_100") { return "沸腾温差"; }
+        if (tag == "M_PHASE_WHITE_GAS") { return "白气液化"; }
+        if (tag == "M_MOTION_GRAPH_CONFUSE") { return "s-t 与 v-t"; }
+        return "探究主题";
+    }
+
     public void RefreshCourseMapSummary()
     {
         int resolved = 0;
@@ -115,12 +145,12 @@ public class BookAndMapCoordinator
         if (_win.StateCh3.MisconceptionStatus == "RESOLVED") { resolved = resolved + 1; }
         if (_win.StateCh4.MisconceptionStatus == "RESOLVED") { resolved = resolved + 1; }
         if (_win.StateCh5.MisconceptionStatus == "RESOLVED") { resolved = resolved + 1; }
-        _win.OverallMasteryText = "已消解迷思：" + ("" + resolved) + " / 5 章节实验";
-        _win.MapStatusCh1 = "当前状态：" + _win.StateCh1.MisconceptionStatus + " | 探究阶数：第 " + ("" + (_win.StateCh1.StageIndex + 1)) + " 阶";
-        _win.MapStatusCh2 = "当前状态：" + _win.StateCh2.MisconceptionStatus + " | 探究阶数：第 " + ("" + (_win.StateCh2.StageIndex + 1)) + " 阶";
-        _win.MapStatusCh3 = "当前状态：" + _win.StateCh3.MisconceptionStatus + " | 探究阶数：第 " + ("" + (_win.StateCh3.StageIndex + 1)) + " 阶";
-        _win.MapStatusCh4 = "当前状态：" + _win.StateCh4.MisconceptionStatus + " | 探究阶数：第 " + ("" + (_win.StateCh4.StageIndex + 1)) + " 阶";
-        _win.MapStatusCh5 = "当前状态：" + _win.StateCh5.MisconceptionStatus + " | 探究阶数：第 " + ("" + (_win.StateCh5.StageIndex + 1)) + " 阶";
+        _win.OverallMasteryText = "已掌握：" + ("" + resolved) + " / 5 章";
+        _win.MapStatusCh1 = StatusCn(_win.StateCh1.MisconceptionStatus) + " · 第 " + ("" + (_win.StateCh1.StageIndex + 1)) + "/4 步";
+        _win.MapStatusCh2 = StatusCn(_win.StateCh2.MisconceptionStatus) + " · 第 " + ("" + (_win.StateCh2.StageIndex + 1)) + "/4 步";
+        _win.MapStatusCh3 = StatusCn(_win.StateCh3.MisconceptionStatus) + " · 第 " + ("" + (_win.StateCh3.StageIndex + 1)) + "/4 步";
+        _win.MapStatusCh4 = StatusCn(_win.StateCh4.MisconceptionStatus) + " · 第 " + ("" + (_win.StateCh4.StageIndex + 1)) + "/4 步";
+        _win.MapStatusCh5 = StatusCn(_win.StateCh5.MisconceptionStatus) + " · 第 " + ("" + (_win.StateCh5.StageIndex + 1)) + "/4 步";
     }
 
     private void SyncLabStateIntoBook(DynamicMisconceptionBook book, InquiryLabState st)
@@ -143,13 +173,30 @@ public class BookAndMapCoordinator
         SyncLabStateIntoBook(book, _win.StateCh4);
         SyncLabStateIntoBook(book, _win.StateCh5);
 
+        // Merge per-tag transfer outcomes (so secondary/book quizzes persist accurately).
+        if (_win.Tutor != null && _win.Tutor.PerTagBook != null)
+        {
+            MisconceptionBookEntry[] perTag = _win.Tutor.PerTagBook.SortedEntries();
+            int ti = 0;
+            while (ti < perTag.Length)
+            {
+                MisconceptionBookEntry srcE = perTag[ti];
+                if (srcE != null && srcE.State != "UNSEEN")
+                {
+                    book.UpdateStatus(srcE.TagId, srcE.State, srcE.TriggerCount, srcE.RelapseCount);
+                }
+                ti = ti + 1;
+            }
+        }
+
         // Reflect PhysicsCoreClient action-window anomalies and sub-mode observation gates across all 15 tags.
         if (_win.Tutor != null && _win.Tutor.CoreClient != null)
         {
             PhysicsCoreClient core = _win.Tutor.CoreClient;
             if (core.VirtualUnseenTriggered)
             {
-                book.UpdateStatus("M_LENS_VIRTUAL_UNSEEN", "ACTIVE", 1, 0);
+                MisconceptionBookEntry vu = book.Find("M_LENS_VIRTUAL_UNSEEN");
+                if (vu != null && vu.State == "UNSEEN") { book.UpdateStatus("M_LENS_VIRTUAL_UNSEEN", "ACTIVE", 1, 0); }
             }
             if (core.Ch2ReflectChecked)
             {
@@ -176,11 +223,11 @@ public class BookAndMapCoordinator
         _win.BookCountsSummary = book.CountsSummaryText();
         if (_win.Tutor.MathGapMisses > 0)
         {
-            _win.BookMathGapSummary = "跨学科数学薄弱项雷达：最近错题命中 " + _win.Tutor.LastMathGapId + "（累计 " + ("" + _win.Tutor.MathGapMisses) + " 次），建议点击优先卡片重做反证实验。";
+            _win.BookMathGapSummary = "薄弱前置：" + _win.Tutor.LastMathGapId + "（" + ("" + _win.Tutor.MathGapMisses) + " 次）· 点击卡片重做实验";
         }
         else
         {
-            _win.BookMathGapSummary = "跨学科数学关联雷达：已纳入八上全 5 章 15 项高频迷思及其数学前置技能（波形坐标、轴对称视角、光束比例、分段平台与函数斜率）。";
+            _win.BookMathGapSummary = "涵盖八上 5 章 15 项高频迷思，点击卡片即可定向反证。";
         }
 
         if (_win.BookListCanvas != null)
@@ -193,18 +240,26 @@ public class BookAndMapCoordinator
     public void SyncSidebarFromActiveState()
     {
         InquiryLabState st = _win.ActiveState();
-        _win.MisconceptionBadge = "标签：" + st.ActiveMisconceptionTag + " | 状态：" + st.MisconceptionStatus + " (第 " + ("" + st.SocraticTier) + " 阶)";
+        _win.MisconceptionBadge = ShortTagCn(st.ActiveMisconceptionTag) + " · " + StatusCn(st.MisconceptionStatus);
         _win.RouteBadgeText = st.RouteBadge;
         _win.TutorMessage = st.TutorMessage;
         _win.QuickChip0Label = st.QuickChip0;
         _win.QuickChip1Label = st.QuickChip1;
         _win.QuickChip2Label = st.QuickChip2;
-        _win.PresetActionLabel = (st.PresetAction != null && st.PresetAction.Enabled) ? st.PresetAction.ButtonLabel : "一键反例实验";
+        _win.PresetActionLabel = (st.PresetAction != null && st.PresetAction.Enabled) ? st.PresetAction.ButtonLabel : "反例实验";
         _win.SnapshotPreview = st.SnapshotJson;
+        if (_win.PredictionPanel != null)
+        {
+            _win.PredictionPanel.Visibility = st.PredictionLocked ? Visibility.Collapsed : Visibility.Visible;
+        }
 
         if (_win.StageStepper != null)
         {
             _win.StageStepper.SetProgress(st.StageIndex, st.MisconceptionStatus, st.LabCode);
+        }
+        if (_win.LeftInquiryFlow != null)
+        {
+            _win.LeftInquiryFlow.SetStage(st.StageIndex, st.MisconceptionStatus);
         }
         ApplyHighlightToCanvases();
         BindingEngine.Flush();
@@ -216,6 +271,19 @@ public class BookAndMapCoordinator
         string hiId = st.ActiveHighlight != null ? st.ActiveHighlight.TargetElementId : "";
         float alpha = st.GetHighlightPulseAlpha(hiId);
         int route = _win.ActiveRoute;
+
+        if (_win.StageOverlay != null)
+        {
+            _win.StageOverlay.ActiveHighlightId = hiId;
+            _win.StageOverlay.HighlightAlpha = alpha;
+            _win.StageOverlay.InvalidateDraw();
+        }
+        if (_win.RightChartCard != null)
+        {
+            _win.RightChartCard.ActiveHighlightId = hiId;
+            _win.RightChartCard.HighlightAlpha = alpha;
+            _win.RightChartCard.InvalidateDraw();
+        }
 
         if (route == 5)
         {

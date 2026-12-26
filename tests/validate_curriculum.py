@@ -17,6 +17,23 @@ def main() -> None:
     for edge in graph["edges"]:
         assert edge["from"] in concepts and edge["to"] in concepts, f"Broken graph edge: {edge}"
 
+    # Verify core_graph_g8a.json is an acyclic DAG
+    adj = {cid: [] for cid in concepts}
+    indeg = {cid: 0 for cid in concepts}
+    for edge in graph["edges"]:
+        adj[edge["from"]].append(edge["to"])
+        indeg[edge["to"]] += 1
+    queue = [cid for cid, d in indeg.items() if d == 0]
+    visited = 0
+    while queue:
+        u = queue.pop()
+        visited += 1
+        for v in adj[u]:
+            indeg[v] -= 1
+            if indeg[v] == 0:
+                queue.append(v)
+    assert visited == len(concepts), "Cycle detected in core_graph_g8a.json edges"
+
     hpp = (root / "src/physics_core/include/enjoyclass/MisconceptionEngine.hpp").read_text(encoding="utf-8")
     cpp_tags = set(re.findall(r"\b(M_[A-Z0-9_]+)\s*=", hpp))
     assert len(cpp_tags) >= 15, f"Expected >= 15 C++ misconception tags, found {len(cpp_tags)}"
@@ -47,6 +64,9 @@ def main() -> None:
             assert section_count == 22, f"Expected 22 sections in suke_2024_g8a.json, found {section_count}"
         else:
             assert section_count >= 20, f"Expected >= 20 sections in {ef.name}, found {section_count}"
+            if ef.name == "renjiao_2024_g8a.json":
+                sec55 = [s for ch in edition["chapters"] for s in ch.get("sections", []) if s["code"] == "5.5"]
+                assert sec55 and sec55[0]["conceptId"] == "phy_lens_application", f"RenJiao 5.5 telescope mis-mapped: {sec55}"
 
     # Validate externalized L1 tutor rules & guardrail JSON
     rules = json.loads((curr / "tutor_rules_g8a.json").read_text(encoding="utf-8-sig"))
@@ -58,6 +78,7 @@ def main() -> None:
     transfer_files = sorted(transfer_dir.glob("*.json"))
     assert len(transfer_files) == 5, f"Expected 5 chapter transfer files, found {len(transfer_files)}"
     total_items = 0
+    tag_item_counts = {t: 0 for t in cpp_tags}
     for tf in transfer_files:
         bank = json.loads(tf.read_text(encoding="utf-8-sig"))
         items = bank["items"]
@@ -65,8 +86,16 @@ def main() -> None:
         total_items += len(items)
         for item in items:
             assert item["targetTag"] in cpp_tags, f"Unknown targetTag {item['targetTag']} in {tf.name}"
+            tag_item_counts[item["targetTag"]] += 1
             pass_opts = [o for o in item["options"] if o.get("outcome") == "pass"]
             assert len(pass_opts) == 1, f"Item {item['id']} must have exactly 1 pass option"
+    under_covered = {t: c for t, c in tag_item_counts.items() if c < 2}
+    assert not under_covered, f"Tags with < 2 isomorphic transfer items: {under_covered}"
+
+    # Verify UI LabPresetsCatalog.NextTransferItem covers all 15 C++ tags
+    presets_rs = (kit / "src/LabPresetsCatalog.rs").read_text(encoding="utf-8-sig")
+    ui_transfer_tags = set(re.findall(r'tag == "(M_[A-Z0-9_]+)"', presets_rs)) | {"M_MOTION_GRAPH_CONFUSE"}
+    assert ui_transfer_tags == cpp_tags, f"LabPresetsCatalog.NextTransferItem tag gap: {cpp_tags - ui_transfer_tags}"
 
     lesson_src = (kit / "src/FallLesson.rs").read_text(encoding="utf-8-sig")
     records = re.findall(r"if \(index == (\d+)\) \{ return new FallLesson\((.*?)\); \}", lesson_src, re.S)

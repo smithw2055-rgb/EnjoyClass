@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "PhysicsCoreBridge.hpp"
+#include "StudioAudioHost.hpp"
 #include "enjoyclass/EnjoyClassCApi.h"
 
 namespace {
@@ -28,7 +29,7 @@ int main() {
         cfg.enableEnvCloudLlm = false; // Deterministic L1 test in CI
 
         PhysicsCoreBridge bridge(cfg);
-        Require(bridge.LoadedTransferCount() == 29u, "bridge loaded all 29 curriculum transfer items");
+        Require(bridge.LoadedTransferCount() == 32u, "bridge loaded all 32 curriculum transfer items");
         Require(!bridge.IsCloudLlmEnabled(), "env cloud LLM disabled cleanly");
 
         // Switch across Ch2 -> Ch4 -> Ch5 via single source of truth
@@ -92,8 +93,8 @@ int main() {
     {
         EcSessionHandle h = ec_session_create("c_api_bridge_01");
         Require(h != nullptr, "ec_session_create succeeds");
-        Require(ec_session_load_curriculum_dir(h, ENJOYCLASS_CURRICULUM_ROOT) == 29,
-                "C ABI loads 29 curriculum transfer items");
+        Require(ec_session_load_curriculum_dir(h, ENJOYCLASS_CURRICULUM_ROOT) == 32,
+                "C ABI loads 32 curriculum transfer items");
 
         char buf[4096];
         Require(ec_get_next_transfer_item_json(h, "M_LENS_HALF_BLOCK", "", buf, sizeof(buf)) > 0,
@@ -125,6 +126,25 @@ int main() {
         ec_session_destroy(h);
     }
 
-    std::cout << "enjoyclass_studio_bridge_tests passed (PhysicsCoreBridge, async polling, 29-item transfer rotation & unified sync storage verified).\n";
+    // 3. StudioAudioHost headless deterministic audio/mic/voice-slot comparison verification
+    {
+        StudioAudioHost audio(true);
+        audio.ProcessCommand("ec-audio:mic|action=start", 1.0f);
+        Require(audio.IsMicLive() && !audio.IsRealMicHardwareOpen(), "headless mic enters deterministic demo mode");
+        audio.ProcessCommand("ec-audio:demo_voice|slot=A|preset=soft_high", 1.0f);
+        audio.ProcessCommand("ec-audio:demo_voice|slot=B|preset=loud_low", 1.0f);
+        Require(audio.HasSlotA() && audio.HasSlotB(), "both voice comparison slots A and B populated");
+        const std::string payload = audio.BuildTelemetryPayload();
+        Require(payload.find("sim|1|1|1|") == 0u, "telemetry header reports sim mic + slots A/B");
+        Require(payload.find("A音调更高") != std::string::npos, "A/B voice comparison identifies A higher pitch");
+        Require(payload.find("B响度更大") != std::string::npos, "A/B voice comparison identifies B louder");
+        audio.ProcessCommand("ec-audio:play|src=bell_vacuum|freq=440|amp=0.8|pressure=15.0", 0.6f);
+        audio.ProcessCommand("ec-audio:pluck|src=ruler|freq=320|amp=0.85|pressure=101.3", 0.72f);
+        audio.ProcessCommand("ec-audio:update|src=ruler|freq=480|amp=0.65|pressure=101.3", 0.72f);
+        audio.ProcessCommand("ec-audio:stop", 0.0f);
+        audio.Shutdown();
+    }
+
+    std::cout << "enjoyclass_studio_bridge_tests passed (PhysicsCoreBridge, StudioAudioHost, async polling, 32-item transfer rotation & unified sync storage verified).\n";
     return 0;
 }

@@ -1,4 +1,5 @@
 #pragma once
+#include "StudioAudioHost.hpp"
 #include "aero/app/AeroAppHost.hpp"
 #include <filesystem>
 #include <fstream>
@@ -10,6 +11,7 @@ namespace enjoyclass {
 class StudyPersistence final {
     static constexpr DWORD MaxBytes = 256u * 1024u;
     aero::AeroAppHost& host_;
+    StudioAudioHost audioHost_;
     std::filesystem::path path_;
     std::string loaded_;
 
@@ -73,7 +75,33 @@ class StudyPersistence final {
         return {};
     }
 public:
-    StudyPersistence(aero::AeroAppHost& host, bool headless) : host_(host), path_(Resolve(headless)) {
+    StudyPersistence(aero::AeroAppHost& host, bool headless)
+        : host_(host), audioHost_(headless), path_(Resolve(headless)) {
+        host_.SetSimTickCallback([this](float dt, aero::AeroAppHost& h) {
+            const auto& played = h.PlayedSounds();
+            if (!played.empty()) {
+                std::vector<std::pair<std::string, float>> cmds;
+                cmds.reserve(played.size());
+                for (const auto& rec : played) {
+                    if (rec.uri.rfind("ec-audio:", 0u) == 0u) {
+                        cmds.emplace_back(rec.uri, rec.volume);
+                    }
+                }
+                if (!cmds.empty()) {
+                    h.ClearPlayedSounds();
+                    for (const auto& kv : cmds) {
+                        audioHost_.ProcessCommand(kv.first, kv.second);
+                    }
+                }
+            }
+            std::string telemetry;
+            if (audioHost_.AdvanceFrame(dt, telemetry)) {
+                (void)h.InvokeScriptMethod(
+                    h.RootScriptObject(),
+                    "OnNativeAudioTelemetry",
+                    {aero::UnifiedValue{aero::rs_rt::StringValue{std::string_view(telemetry)}}});
+            }
+        });
         if (path_.empty()) return;
         std::error_code ec;
         const bool existing = std::filesystem::exists(path_, ec);
@@ -90,6 +118,8 @@ public:
         }
     }
     ~StudyPersistence() noexcept {
+        audioHost_.Shutdown();
+        host_.SetSimTickCallback({});
         try {
             if (path_.empty()) return;
             const auto data = Export();

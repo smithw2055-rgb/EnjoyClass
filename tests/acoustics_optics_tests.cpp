@@ -43,13 +43,39 @@ int main() {
         const auto samplesB = ac.SampleChannelSeries(true, 0.010, 101u);
         Require(samplesA.size() == 101u && samplesB.size() == 101u, "sample series count should be 101");
 
-        // Same freq & amp across Sine vs Flute vs Violin must yield distinct harmonic shapes.
+        // Same freq & amp across Sine vs Flute vs Violin vs Ruler vs Voice must yield distinct harmonic shapes.
         const double tProbe = 0.0004;
         const double vSine = AcousticsEngine::EvaluateWaveform(tProbe, 440.0, 0.8, WaveformType::Sine);
         const double vFlute = AcousticsEngine::EvaluateWaveform(tProbe, 440.0, 0.8, WaveformType::Flute);
         const double vViolin = AcousticsEngine::EvaluateWaveform(tProbe, 440.0, 0.8, WaveformType::Violin);
+        const double vRuler = AcousticsEngine::EvaluateWaveform(tProbe, 440.0, 0.8, WaveformType::Ruler);
+        const double vVoice = AcousticsEngine::EvaluateWaveform(tProbe, 440.0, 0.8, WaveformType::VoiceVowel);
         Require(!NearlyEqual(vSine, vFlute, 1e-3), "sine and flute harmonics must differ");
         Require(!NearlyEqual(vSine, vViolin, 1e-3), "sine and violin harmonics must differ");
+        Require(!NearlyEqual(vSine, vRuler, 1e-3), "sine and ruler harmonics must differ");
+        Require(!NearlyEqual(vSine, vVoice, 1e-3), "sine and human voice formant harmonics must differ");
+
+        // Real-time PCM capture analysis & human voice A/B waveform comparison (16 kHz, 640 samples = 40 ms)
+        std::vector<float> softHighVoice(640u, 0.0f);
+        std::vector<float> loudLowVoice(640u, 0.0f);
+        std::vector<float> pureRef440(640u, 0.0f);
+        for (std::size_t i = 0u; i < 640u; ++i) {
+            const double tSec = static_cast<double>(i) / 16000.0;
+            softHighVoice[i] = static_cast<float>(AcousticsEngine::EvaluateVoiceFormant(tSec, 440.0, 0.35, 1));
+            loudLowVoice[i] = static_cast<float>(AcousticsEngine::EvaluateVoiceFormant(tSec, 180.0, 0.85, 2));
+            pureRef440[i] = static_cast<float>(AcousticsEngine::EvaluateWaveform(tSec, 440.0, 0.35, WaveformType::Sine));
+        }
+        const auto anHigh = AcousticsEngine::AnalyzePcmFrame(softHighVoice.data(), softHighVoice.size(), 16000.0);
+        const auto anLow = AcousticsEngine::AnalyzePcmFrame(loudLowVoice.data(), loudLowVoice.size(), 16000.0);
+        const auto anSine = AcousticsEngine::AnalyzePcmFrame(pureRef440.data(), pureRef440.size(), 16000.0);
+        Require(anHigh.voiced && NearlyEqual(anHigh.pitchHz, 440.0, 8.0), "autocorrelation detects 440Hz human voice pitch");
+        Require(anLow.voiced && NearlyEqual(anLow.pitchHz, 180.0, 6.0), "autocorrelation detects 180Hz deep voice pitch");
+        Require(anLow.rmsAmp > anHigh.rmsAmp * 1.8 && anLow.approxDb > anHigh.approxDb, "loud low voice has larger RMS & dB");
+        const auto cmpAB = AcousticsEngine::CompareCaptures(anHigh, anLow);
+        Require(cmpAB.higherPitchIndex == 1 && cmpAB.louderIndex == 2, "A is higher pitch while B is louder");
+        const auto cmpTimbre = AcousticsEngine::CompareCaptures(anHigh, anSine);
+        Require(cmpTimbre.higherPitchIndex == 0 && cmpTimbre.waveformCorrelation < 0.95,
+                "same-pitch voice vs sine fork shows distinct timbre waveform");
 
         // Speed of sound across media & air temperature: v = 331 + 0.6 * t
         Require(NearlyEqual(AcousticsEngine::ComputeSoundSpeedMs(AcousticMedium::Air, 0.0), 331.0, 1e-3), "air 0C = 331 m/s");
@@ -93,10 +119,17 @@ int main() {
         Require(ac.DispatchAction(ActionEvent{1500u, "set_channel_b_freq", "drag_end", 880.0, ""}, &misconceptions).accepted, "freq dispatch");
         Require(ac.DispatchAction(ActionEvent{2000u, "set_channel_a_amp", "drag_end", 0.90, ""}, &misconceptions).accepted, "amp dispatch");
         Require(ac.DispatchAction(ActionEvent{2500u, "set_timbre", "toggle", 0.0, "violin"}, &misconceptions).accepted, "timbre dispatch");
+        Require(ac.DispatchAction(ActionEvent{2600u, "toggle_mic", "toggle", 1.0, "on"}, &misconceptions).accepted, "mic toggle dispatch");
+        Require(ac.DispatchAction(ActionEvent{2700u, "capture_voice_slot", "toggle", 0.0, "slot_a"}, &misconceptions).accepted, "voice slot A capture");
+        Require(ac.DispatchAction(ActionEvent{2800u, "capture_voice_slot", "toggle", 0.0, "slot_b"}, &misconceptions).accepted, "voice slot B capture");
+        Require(ac.DispatchAction(ActionEvent{2900u, "play_audio_source", "toggle", 1.0, "flute"}, &misconceptions).accepted, "audio playback dispatch");
 
         const PhysicsSnapshot snap = ac.Snapshot(&misconceptions);
         Require(snap.IsVisualCheckAchieved("dual_channel_pitch_loudness_compared"), "pitch/loudness visual check achieved");
         Require(snap.IsVisualCheckAchieved("timbre_harmonic_toggled"), "timbre visual check achieved");
+        Require(snap.IsVisualCheckAchieved("mic_voice_captured"), "mic voice capture check achieved");
+        Require(snap.IsVisualCheckAchieved("voice_waveform_compared"), "voice waveform compare check achieved");
+        Require(snap.IsVisualCheckAchieved("audio_playback_verified"), "audio playback check achieved");
         const std::string json = snap.ToJson();
         Require(json.find("\"kind\":\"acoustics\"") != std::string::npos, "acoustics domain_state kind");
         Require(json.find("\"waveform_type\":\"violin\"") != std::string::npos, "acoustics waveform_type");

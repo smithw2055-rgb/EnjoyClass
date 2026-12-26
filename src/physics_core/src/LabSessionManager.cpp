@@ -521,7 +521,9 @@ TutorTurnOutput LabSessionManager::RespondTutor(
     input.reverseErrorMode = reverseErrorMode;
 
     TutorTurnOutput out = tutorRouter_.RespondSync(input);
-    SyncDetectedTags(out.detectedTags, input.snapshot.tickMs);
+    if (!out.rubricPassed) {
+        SyncDetectedTags(out.detectedTags, input.snapshot.tickMs);
+    }
     return out;
 }
 
@@ -555,7 +557,7 @@ void LabSessionManager::RespondTutorAsync(
             // Defer SyncDetectedTags() to PollTutorEventJson() on the main/UI thread
             // so background HTTP workers never mutate misconceptions_ or store_ concurrently.
             std::lock_guard<std::mutex> lock(asyncMutex_);
-            asyncEvents_.push(QueuedTutorEvent{std::move(ev), out.detectedTags, tickMs});
+            asyncEvents_.push(QueuedTutorEvent{std::move(ev), out.rubricPassed ? std::vector<std::string>{} : out.detectedTags, tickMs});
         });
 }
 

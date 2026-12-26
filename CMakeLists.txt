@@ -37,6 +37,7 @@ if(ENJOYCLASS_LINK_AEROGUI2)
             AeroGUI::aerogui_foundation
             AeroGUI::aerogui_app
             AeroGUI::aerogui_app_runtime
+            AeroGUI::aerogui_motion
             AeroGUI::aerogui_stdlib
             AeroGUI::aero-compiler
         )
@@ -52,6 +53,9 @@ if(ENJOYCLASS_LINK_AEROGUI2)
         endif()
         if(NOT TARGET AeroGUI::AppRuntime AND TARGET AeroGUI::aerogui_app_runtime)
             add_library(AeroGUI::AppRuntime ALIAS AeroGUI::aerogui_app_runtime)
+        endif()
+        if(NOT TARGET AeroGUI::Motion AND TARGET AeroGUI::aerogui_motion)
+            add_library(AeroGUI::Motion ALIAS AeroGUI::aerogui_motion)
         endif()
         if(NOT TARGET AeroGUI::Stdlib AND TARGET AeroGUI::aerogui_stdlib)
             add_library(AeroGUI::Stdlib ALIAS AeroGUI::aerogui_stdlib)
@@ -130,12 +134,16 @@ endif()
 # Studio native Single-Source-of-Truth bridge (links directly to enjoyclass_physics_core)
 add_library(enjoyclass_studio_bridge STATIC
     src/studio/PhysicsCoreBridge.cpp
+    src/studio/StudioAudioHost.cpp
 )
 target_include_directories(enjoyclass_studio_bridge
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src/studio>
 )
 target_link_libraries(enjoyclass_studio_bridge PUBLIC enjoyclass_physics_core)
+if(WIN32)
+    target_link_libraries(enjoyclass_studio_bridge PUBLIC winmm)
+endif()
 enjoyclass_apply_no_rtti(enjoyclass_studio_bridge)
 
 # Interactive AeroGUI2 App: Unified Studio Shell
@@ -147,15 +155,33 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
         set(_aero_stdlib_dir "${CMAKE_CURRENT_SOURCE_DIR}/../AeroGUI2/stdlib")
     endif()
 
+    set(_aero_packages_dir "")
+    if(EXISTS "${AeroGUI2_DIR}/packages")
+        set(_aero_packages_dir "${AeroGUI2_DIR}/packages")
+    elseif(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../AeroGUI2/build/packages")
+        set(_aero_packages_dir "${CMAKE_CURRENT_SOURCE_DIR}/../AeroGUI2/build/packages")
+    endif()
+
     set(_enjoyclass_pkg_dirs "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Physics.Kit")
     set(_enjoyclass_pkg_targets)
     if(COMMAND aero_add_package)
+        set(_kit_extra_pkg_args)
+        if(_aero_packages_dir)
+            list(APPEND _kit_extra_pkg_args PACKAGE_DIRS "${_aero_packages_dir}")
+            if(EXISTS "${_aero_packages_dir}/Aero.UI.Motion.aeropkg")
+                list(APPEND _kit_extra_pkg_args REFERENCES "${_aero_packages_dir}/Aero.UI.Motion.aeropkg")
+            endif()
+        endif()
         aero_add_package(aero_physics_kit
             PACKAGE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Physics.Kit"
             ASSEMBLY_NAME "Aero.Physics.Kit"
             STDLIB_DIR "${_aero_stdlib_dir}"
+            ${_kit_extra_pkg_args}
         )
         set(_enjoyclass_pkg_dirs "${CMAKE_BINARY_DIR}/packages")
+        if(_aero_packages_dir)
+            list(APPEND _enjoyclass_pkg_dirs "${_aero_packages_dir}")
+        endif()
         set(_enjoyclass_pkg_targets aero_physics_kit)
     endif()
 
@@ -187,6 +213,23 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
                 COMMENT "Staging CJK fallback font (${_font_name}) for ${target_name}"
             )
         endif()
+        foreach(_mono_candidate IN ITEMS
+            "$ENV{WINDIR}/Fonts/consola.ttf"
+            "C:/Windows/Fonts/consola.ttf"
+            "$ENV{WINDIR}/Fonts/CascadiaMono.ttf"
+            "C:/Windows/Fonts/CascadiaMono.ttf"
+        )
+            if(EXISTS "${_mono_candidate}")
+                get_filename_component(_mono_name "${_mono_candidate}" NAME)
+                add_custom_command(TARGET ${target_name} POST_BUILD
+                    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                        "${_mono_candidate}"
+                        "$<TARGET_FILE_DIR:${target_name}>/Data/${_mono_name}"
+                    COMMENT "Staging monospace telemetry font (${_mono_name}) for ${target_name}"
+                )
+                break()
+            endif()
+        endforeach()
     endfunction()
 
     aero_add_sample_app(enjoyclass_studio
@@ -199,6 +242,16 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
     )
     # Link Studio directly against enjoyclass_physics_core via enjoyclass_studio_bridge (Single Source of Truth).
     target_link_libraries(enjoyclass_studio PRIVATE enjoyclass_studio_bridge)
+
+    if(_aero_packages_dir AND EXISTS "${_aero_packages_dir}/Aero.UI.Motion.aeropkg")
+        add_custom_command(TARGET enjoyclass_studio POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:enjoyclass_studio>/packages"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${_aero_packages_dir}/Aero.UI.Motion.aeropkg"
+                "$<TARGET_FILE_DIR:enjoyclass_studio>/packages/Aero.UI.Motion.aeropkg"
+            COMMENT "Staging Aero.UI.Motion.aeropkg for enjoyclass_studio"
+        )
+    endif()
 
     # Stage runtime curriculum JSON assets (transfer/*.json, tutor_rules_g8a.json, editions/*.json) alongside Studio.
     add_custom_command(TARGET enjoyclass_studio POST_BUILD
@@ -231,6 +284,9 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
     enjoyclass_stage_cjk_font(enjoyclass_studio)
     add_executable(enjoyclass_instruments tools/build_instruments.cpp)
     target_link_libraries(enjoyclass_instruments PRIVATE AeroGUI::aerogui_compiler)
+    if(TARGET AeroGUI::Motion)
+        target_link_libraries(enjoyclass_instruments PRIVATE AeroGUI::Motion)
+    endif()
     target_compile_features(enjoyclass_instruments PRIVATE cxx_std_20)
     add_custom_target(enjoyclass_stage_instruments
         COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:enjoyclass_studio>/Data"
@@ -238,6 +294,39 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
         DEPENDS enjoyclass_instruments
         VERBATIM)
     add_dependencies(enjoyclass_studio enjoyclass_stage_instruments)
+
+    # Compile AeroStudio rigged SVG stage assets (stage_ch1..5.svg -> .amob) when AeroStudio CLI is available,
+    # otherwise copy pre-compiled .amob files into Studio runtime Data directory.
+    find_program(AEROSTUDIO_CLI_EXE
+        NAMES aero_studio aero_studio.exe
+        HINTS "${CMAKE_CURRENT_SOURCE_DIR}/../AeroStudio/build/Release"
+              "${CMAKE_CURRENT_SOURCE_DIR}/../AeroStudio/build"
+    )
+    set(_enjoyclass_stage_svgs
+        stage_ch1 stage_ch2 stage_ch3 stage_ch4 stage_ch5
+    )
+    foreach(_stage_stem IN LISTS _enjoyclass_stage_svgs)
+        set(_svg_in "${CMAKE_CURRENT_SOURCE_DIR}/apps/EnjoyClass_Studio/Data/Motion/${_stage_stem}.svg")
+        set(_amob_src "${CMAKE_CURRENT_SOURCE_DIR}/apps/EnjoyClass_Studio/Data/Motion/${_stage_stem}.amob")
+        if(AEROSTUDIO_CLI_EXE AND EXISTS "${_svg_in}")
+            add_custom_command(TARGET enjoyclass_studio POST_BUILD
+                COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:enjoyclass_studio>/Data"
+                COMMAND "${AEROSTUDIO_CLI_EXE}" --compile-svg "${_svg_in}" "$<TARGET_FILE_DIR:enjoyclass_studio>/Data/${_stage_stem}.amob"
+                COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                    "$<TARGET_FILE_DIR:enjoyclass_studio>/Data/${_stage_stem}.amob"
+                    "${_amob_src}"
+                COMMENT "AeroStudio compiling ${_stage_stem}.svg -> ${_stage_stem}.amob"
+                VERBATIM
+            )
+        elseif(EXISTS "${_amob_src}")
+            add_custom_command(TARGET enjoyclass_studio POST_BUILD
+                COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                    "${_amob_src}"
+                    "$<TARGET_FILE_DIR:enjoyclass_studio>/Data/${_stage_stem}.amob"
+                COMMENT "Staging precompiled ${_stage_stem}.amob"
+            )
+        endif()
+    endforeach()
 endif()
 
 if(ENJOYCLASS_ENABLE_TESTS)

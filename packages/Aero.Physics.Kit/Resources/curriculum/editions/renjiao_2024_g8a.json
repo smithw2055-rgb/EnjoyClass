@@ -1,6 +1,6 @@
 {
   "edition": "renjiao_2024_g8a",
-  "title": "人教版初中物理八年级上册（2024修订 · 多教材映射验证）",
+  "title": "人教版初中物理八年级上册（2024修订 · 与苏科版共有的 5 章子集映射，不含第 6 章质量与密度）",
   "chapters": [
     {
       "chapterId": 1,
@@ -8,8 +8,8 @@
       "sections": [
         { "code": "1.1", "title": "长度和时间的测量", "conceptId": "phy_motion_measure", "labId": "bench_118", "targetTags": [] },
         { "code": "1.2", "title": "运动的描述", "conceptId": "phy_motion_relative", "labId": "bench_121", "targetTags": [] },
-        { "code": "1.3", "title": "运动的快慢", "conceptId": "phy_motion_st_vt_graph", "labId": "ch05_dual_graph", "targetTags": ["M_MOTION_GRAPH_CONFUSE"] },
-        { "code": "1.4", "title": "速度的测量", "conceptId": "phy_motion_avg_speed", "labId": "ch05_avg_speed_race", "targetTags": ["M_MOTION_AVG_SPEED"] }
+        { "code": "1.3", "title": "运动的快慢", "conceptId": "phy_motion_avg_speed", "labId": "ch05_avg_speed_race", "targetTags": ["M_MOTION_AVG_SPEED"] },
+        { "code": "1.4", "title": "速度的测量", "conceptId": "phy_motion_st_vt_graph", "labId": "ch05_dual_graph", "targetTags": ["M_MOTION_GRAPH_CONFUSE"] }
       ],
       "experiments": [
         {
@@ -35,7 +35,8 @@
         { "code": "2.1", "title": "声音的产生与传播", "conceptId": "phy_sound_propagation", "labId": "ch01_echo_vacuum", "targetTags": ["M_SOUND_SPEED_LOUDNESS", "M_SOUND_STOP_VIBRATION"] },
         { "code": "2.2", "title": "声音的特性", "conceptId": "phy_sound_pitch_loudness", "labId": "ch01_oscilloscope", "targetTags": ["M_SOUND_PITCH_LOUDNESS"] },
         { "code": "2.3", "title": "声的利用", "conceptId": "phy_sound_spectrum", "labId": "bench_103", "targetTags": [] },
-        { "code": "2.4", "title": "噪声的危害和控制", "conceptId": "phy_sound_noise", "labId": "bench_102", "targetTags": [] }
+        { "code": "2.4", "title": "噪声的危害和控制", "conceptId": "phy_sound_noise", "labId": "bench_102", "targetTags": [] },
+        { "code": "2.5", "title": "跨学科实践：制作隔音房间模型", "conceptId": "phy_sound_noise", "labId": "bench_102", "targetTags": [] }
       ],
       "experiments": [
         {
@@ -61,7 +62,8 @@
         { "code": "3.1", "title": "温度", "conceptId": "phy_phase_temperature", "labId": "bench_113", "targetTags": [] },
         { "code": "3.2", "title": "熔化和凝固", "conceptId": "phy_phase_melting", "labId": "ch04_crystal_melt", "targetTags": ["M_PHASE_TEMP_RISE"] },
         { "code": "3.3", "title": "汽化和液化", "conceptId": "phy_phase_vapor_condense", "labId": "ch04_double_cup", "targetTags": ["M_PHASE_WHITE_GAS", "M_PHASE_BOIL_AT_100"] },
-        { "code": "3.4", "title": "升华和凝华", "conceptId": "phy_phase_sublimation", "labId": "bench_116", "targetTags": [] }
+        { "code": "3.4", "title": "升华和凝华", "conceptId": "phy_phase_sublimation", "labId": "bench_116", "targetTags": [] },
+        { "code": "3.5", "title": "跨学科实践：探索厨房中的物态变化问题", "conceptId": "phy_phase_boiling", "labId": "ch04_white_gas", "targetTags": ["M_PHASE_WHITE_GAS", "M_PHASE_BOIL_AT_100"] }
       ],
       "experiments": [
         {
@@ -114,9 +116,16 @@
         },
         {
           "experimentId": 4,
+          "code": "Ch3_Optics_Refraction",
+          "name": "空气-水可逆折射光路",
+          "conceptIds": ["phy_opt_refraction"],
+          "targetTags": ["M_OPT_REFRACT_ALWAYS_NORMAL"]
+        },
+        {
+          "experimentId": 5,
           "code": "Ch2_Optics_Dispersion",
-          "name": "光的色散与物体颜色滤光片沙箱",
-          "conceptIds": ["phy_opt_dispersion"],
+          "name": "光的色散、物体颜色与看不见的光",
+          "conceptIds": ["phy_opt_dispersion", "phy_opt_invisible"],
           "targetTags": ["M_OPT_COLOR_DISPERSION"]
         }
       ]
@@ -129,7 +138,7 @@
         { "code": "5.2", "title": "生活中的透镜", "conceptId": "phy_lens_application", "labId": "bench_111", "targetTags": [] },
         { "code": "5.3", "title": "凸透镜成像的规律", "conceptId": "phy_lens_imaging", "labId": "ch03_convex_lens", "targetTags": ["M_LENS_HALF_BLOCK", "M_LENS_VIRTUAL_UNSEEN"] },
         { "code": "5.4", "title": "眼睛和眼镜", "conceptId": "phy_lens_application", "labId": "bench_111", "targetTags": [] },
-        { "code": "5.5", "title": "跨学科实践：制作望远镜", "conceptId": "phy_opt_invisible", "labId": "bench_112", "targetTags": [] }
+        { "code": "5.5", "title": "跨学科实践：制作望远镜", "conceptId": "phy_lens_application", "labId": "bench_111", "targetTags": [] }
       ],
       "experiments": [
         {

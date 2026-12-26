@@ -1,7 +1,9 @@
+// @aero-asset guid=e11064af-63a2-5b2b-bc16-b60c75101ec5
 module EnjoyClass.Studio;
 
 import Aero.Native;
 import Aero.UI;
+import Aero.UI.Motion;
 import Aero.Physics.Kit;
 
 // ============================================================================
@@ -10,13 +12,13 @@ import Aero.Physics.Kit;
 [Observable]
 public partial class MainWindow : Window
 {
-    public string TelemetryReadout { get; set; } = "八年级上册 | 全 5 章课程总览";
-    public string OverallMasteryText { get; set; } = "已消解迷思：0 / 5 章节实验";
-    public string MapStatusCh1 { get; set; } = "当前状态：UNSEEN | 待盲猜诊断";
-    public string MapStatusCh2 { get; set; } = "当前状态：UNSEEN | 待盲猜诊断";
-    public string MapStatusCh3 { get; set; } = "当前状态：UNSEEN | 待盲猜诊断";
-    public string MapStatusCh4 { get; set; } = "当前状态：UNSEEN | 待盲猜诊断";
-    public string MapStatusCh5 { get; set; } = "当前状态：UNSEEN | 待盲猜诊断";
+    public string TelemetryReadout { get; set; } = "苏科版八上 · 5 章总览";
+    public string OverallMasteryText { get; set; } = "已掌握：0 / 5 章";
+    public string MapStatusCh1 { get; set; } = "待预测 · 1/4";
+    public string MapStatusCh2 { get; set; } = "待预测 · 1/4";
+    public string MapStatusCh3 { get; set; } = "待预测 · 1/4";
+    public string MapStatusCh4 { get; set; } = "待预测 · 1/4";
+    public string MapStatusCh5 { get; set; } = "待预测 · 1/4";
 
     // Personal Misconception Book (5 priority slots covering Ch1-Ch5)
     public string BookCountsSummary { get; set; } = "复发 0 | 待攻克 0 | 待验收 0 | 已消解 0";
@@ -43,8 +45,8 @@ public partial class MainWindow : Window
     public string BookSlot4Action { get; set; } = "直达反证实验台";
 
     // Right AI Socratic Sidebar bindings
-    public string MisconceptionBadge { get; set; } = "标签：M_MOTION_GRAPH_CONFUSE | 状态：UNSEEN";
-    public string RouteBadgeText { get; set; } = "L1 本地快轨";
+    public string MisconceptionBadge { get; set; } = "s-t 与 v-t · 待预测";
+    public string RouteBadgeText { get; set; } = "本地快轨";
     public string PredictionPromptText { get; set; } = "";
     public string PredOptionALabel { get; set; } = "选项 A";
     public string PredOptionBLabel { get; set; } = "选项 B";
@@ -65,7 +67,10 @@ public partial class MainWindow : Window
     public string TransferFeedbackText { get; set; } = "选择一个选项提交验收：答对通过双门禁转为 RESOLVED；答错自动重挂标签并给出跨学科数学提示。";
 
     // Lab-specific labels
-    public string Ch1PlayLabel { get; set; } = "暂停振动";
+    public string Ch1PlayLabel { get; set; } = "捏住停振";
+    public string Ch1AudioLabel { get; set; } = "发声试听";
+    public string Ch1MicLabel { get; set; } = "采集人声";
+    public string Ch1CompareLabel { get; set; } = "仿真双轨";
     public string Ch1WaveFeatureText { get; set; } = "";
     public string Ch2ActionALabel { get; set; } = "拉远至 240 cm";
     public string Ch2ActionBLabel { get; set; } = "拉近至 80 cm";
@@ -80,7 +85,31 @@ public partial class MainWindow : Window
     public string Ch4ActionALabel { get; set; } = "冰 (0 C 晶体)";
     public string Ch4ActionBLabel { get; set; } = "石蜡 (非晶体)";
     public string Ch4ActionCLabel { get; set; } = "到 BC 平台";
+    public string Ch4PlayLabel { get; set; } = "自动加热";
     public string Ch5PlayLabel { get; set; } = "播放";
+    public string Ch5AccelLabel { get; set; } = "● 加速";
+    public string Ch5UniformLabel { get; set; } = "匀速";
+    public string Ch5StationaryLabel { get; set; } = "静止";
+    public string Ch5StopLabel { get; set; } = "走停";
+    public string Ch5DragLabel { get; set; } = "拖拽";
+    public string DockPrimaryLabel { get; set; } = "抽气/泄压";
+    public string DockSecondaryLabel { get; set; } = "切换模式";
+
+    // Optional legacy canvas references (null in unified rig layout; kept for controller compatibility)
+    public StudioSoundSourceCanvas SourceCanvas = null;
+    public MotionView SourceDevice = null;
+    public StudioOpticalBenchCanvas BenchCanvas = null;
+    public StudioScreenPreviewCanvas ScreenPreview = null;
+    public MotionView BenchDevice = null;
+    public MotionView ThermalDevice = null;
+    public InteractiveChartElement ChartTT = null;
+    public StudioMotionTrackCanvas TrackCanvas = null;
+    public MotionView TrackDevice = null;
+    public InteractiveChartElement ChartST = null;
+    public InteractiveChartElement ChartVT = null;
+    public InquiryStageStepperElement StageStepper = null;
+    public StudioLightPhenomenaCanvas AltLightCanvas { get { return LightCanvas; } }
+    public StudioThermalPhaseCanvas AltThermalCanvas { get { return ThermalCanvas; } }
 
     // Synchronized lesson & extra bench labels
     public string SolutionLabel { get; set; } = "";
@@ -111,6 +140,7 @@ public partial class MainWindow : Window
     public LessonFlowController Lessons { get; private set; }
     public CapstoneBenchController Capstones { get; private set; }
     public InstrumentDockController Instruments { get; private set; }
+    public WorkbenchStageController Stage { get; private set; }
     public Ch1SoundController Ch1 { get; private set; }
     public Ch2LightController Ch2 { get; private set; }
     public Ch3OpticsController Ch3 { get; private set; }
@@ -134,6 +164,7 @@ public partial class MainWindow : Window
         Lessons = new LessonFlowController(this, Study);
         Capstones = new CapstoneBenchController(this, Study);
         Instruments = new InstrumentDockController(this);
+        Stage = new WorkbenchStageController(this);
         Ch1 = new Ch1SoundController(this);
         Ch2 = new Ch2LightController(this);
         Ch3 = new Ch3OpticsController(this);
@@ -143,7 +174,8 @@ public partial class MainWindow : Window
         BookMap = new BookAndMapCoordinator(this, Study);
 
         Instruments.Wire();
-        BindingEngine.AddFrameTickHook((float dt) => { Instruments.PositionDevice(); });
+        Stage.Wire();
+        BindingEngine.AddFrameTickHook((float dt) => { Instruments.PositionDevice(); Stage.StepFrame(dt); });
         Ch5.ConfigureCharts();
         Ch4.ConfigureChart();
         Lessons.Wire();
@@ -186,6 +218,11 @@ public partial class MainWindow : Window
 
     public void StudySummary() { Lessons.StudySummary(); }
 
+    public void OnNativeAudioTelemetry(string payload)
+    {
+        if (Ch1 != null) { Ch1.OnNativeAudioTelemetry(payload); }
+    }
+
     public void OpenReferenceLab()
     {
         int lab = Study.CurrentLesson.Lab;
@@ -208,12 +245,17 @@ public partial class MainWindow : Window
             if (lab == 1) { Ch1.Timbre = 0; Ch1.FreqHz = 220.0f; }
             if (lab == 3) { Ch3.FCm = 10.0f; Ch3.UCm = 30.0f; Ch3.ScreenCm = 15.0f; Ch3.BlockUpper = false; }
             SwitchRoute(lab);
+            if (lab == 1) { Ch1.SetSubMode(2); }
             if (lab == 5) { Ch5.ApplyMode(4); }
         }
     }
 
     public void SwitchRoute(int route)
     {
+        if (route != 1 && Ch1 != null)
+        {
+            Ch1.StopAudioAndMicSilent();
+        }
         ActiveRoute = route;
         PanelExtra.Visibility = route == 7 ? Visibility.Visible : Visibility.Collapsed;
         PanelLessons.Visibility = route == 8 ? Visibility.Visible : Visibility.Collapsed;
@@ -236,12 +278,6 @@ public partial class MainWindow : Window
         if (this.ToolbarCh4 != null) { this.ToolbarCh4.Visibility = (route == 4) ? Visibility.Visible : Visibility.Collapsed; }
         if (this.ToolbarCh5 != null) { this.ToolbarCh5.Visibility = (route == 5) ? Visibility.Visible : Visibility.Collapsed; }
 
-        if (this.LabViewCh1 != null) { this.LabViewCh1.Visibility = (route == 1) ? Visibility.Visible : Visibility.Collapsed; }
-        if (this.LabViewCh2 != null) { this.LabViewCh2.Visibility = (route == 2) ? Visibility.Visible : Visibility.Collapsed; }
-        if (this.LabViewCh3 != null) { this.LabViewCh3.Visibility = (route == 3) ? Visibility.Visible : Visibility.Collapsed; }
-        if (this.LabViewCh4 != null) { this.LabViewCh4.Visibility = (route == 4) ? Visibility.Visible : Visibility.Collapsed; }
-        if (this.LabViewCh5 != null) { this.LabViewCh5.Visibility = (route == 5) ? Visibility.Visible : Visibility.Collapsed; }
-
         if (route == 7) { TelemetryReadout = "自由实验"; return; }
         if (route == 10) { TelemetryReadout = "八上 · 探究任务"; BindingEngine.Flush(); return; }
         if (route == 8) { TelemetryReadout = "八上   ·   同步课程"; return; }
@@ -263,41 +299,57 @@ public partial class MainWindow : Window
 
         if (route == 1)
         {
-            PredictionPromptText = "用力敲击同一把音叉使声音变响，示波器波形会发生什么变化？";
-            PredOptionALabel = "波峰变密 (频率变高)";
-            PredOptionBLabel = "波峰变高 (振幅变大)";
-            Ch1.Sync();
+            PredictionPromptText = "用力敲音叉变响，波形会怎样？";
+            PredOptionALabel = "波峰变密";
+            PredOptionBLabel = "波峰变高";
+            Ch1.OnRouteEntered();
         }
         else if (route == 2)
         {
-            PredictionPromptText = "同学从距平面镜 0.8 m 后退到 2.4 m 处，镜中像的实际高度会变小吗？";
-            PredOptionALabel = "会变小 (离远像小)";
-            PredOptionBLabel = "高度不变 (仅视角小)";
+            if (Ch2.SubMode == 1)
+            {
+                PredictionPromptText = "平面镜转 10°，反射光线偏转多少？";
+                PredOptionALabel = "偏转 10°";
+                PredOptionBLabel = "偏转 20°";
+            }
+            else if (Ch2.SubMode == 2)
+            {
+                PredictionPromptText = "圆孔改三角孔，倒立像会变三角吗？";
+                PredOptionALabel = "变三角形";
+                PredOptionBLabel = "仍是烛焰像";
+            }
+            else
+            {
+                PredictionPromptText = "人从镜前 0.8m 退到 2.4m，像高变吗？";
+                PredOptionALabel = "会变小";
+                PredOptionBLabel = "高度不变";
+            }
             Ch2.Sync();
         }
         else if (route == 3)
         {
-            PredictionPromptText = "用黑纸遮住凸透镜上半部分后，光屏上的烛焰像会怎么变？";
-            PredOptionALabel = "只剩半截像";
-            PredOptionBLabel = "像仍完整但变暗";
+            PredictionPromptText = "挡住凸透镜上半部，屏上像会怎样？";
+            PredOptionALabel = "只剩半截";
+            PredOptionBLabel = "完整但变暗";
             Ch3.Sync(false);
         }
         else if (route == 4)
         {
-            PredictionPromptText = "酒精灯持续加热 0 C 冰水混合物，在冰全部熔化前温度计示数怎么变？";
-            PredOptionALabel = "持续上升 (吸热必升温)";
-            PredOptionBLabel = "锁在 0 C 不变 (水平平台)";
+            PredictionPromptText = "冰水混合物加热熔化前，示数怎么变？";
+            PredOptionALabel = "持续上升";
+            PredOptionBLabel = "保持 0°C";
             Ch4.Sync();
         }
         else if (route == 5)
         {
-            PredictionPromptText = "当 s-t 图像是一条平行于时间轴的水平线时，小车正在做什么运动？";
-            PredOptionALabel = "匀速直线运动";
+            PredictionPromptText = "s-t 图是水平线时，小车在做什么？";
+            PredOptionALabel = "匀速运动";
             PredOptionBLabel = "静止不动";
             Ch5.SyncAtTime(Ch5.TSec);
         }
 
         BookMap.SyncSidebarFromActiveState();
+        Stage.OnRouteChanged(route);
     }
 
     public void RefreshAllSnapshots()

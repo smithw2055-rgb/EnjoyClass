@@ -1,3 +1,4 @@
+// @aero-asset guid=8ca66ace-fdee-58fd-878b-49c7df2221ed
 module EnjoyClass.Studio;
 
 import Aero.UI;
@@ -17,24 +18,27 @@ public class InstrumentDockController
 
     public void Wire()
     {
-        _win.SourceCanvas.Device = _win.SourceDevice;
-        _win.BenchCanvas.Device = _win.BenchDevice;
-        _win.TrackCanvas.Device = _win.TrackDevice;
-        _win.LabRuler.Changed = (float v) => { AdjustInstrument(v); };
-        _win.BtnLess.Click += (object s, RoutedEventArgs e) => { _win.LabRuler.Nudge(-1.0f); };
-        _win.BtnMore.Click += (object s, RoutedEventArgs e) => { _win.LabRuler.Nudge(1.0f); };
-        _win.BtnTicks.Click += (object s, RoutedEventArgs e) => { _win.LabRuler.ToggleTicks(); };
-        _win.BtnChannel.Click += (object s, RoutedEventArgs e) => {
-            if (_win.ActiveRoute == 1) { Channel = 1 - Channel; }
-            if (_win.ActiveRoute == 3) { Channel = (Channel + 1) % 3; }
-            ReadInstrument();
-        };
+        if (_win.SourceCanvas != null) { _win.SourceCanvas.Device = _win.SourceDevice; }
+        if (_win.BenchCanvas != null) { _win.BenchCanvas.Device = _win.BenchDevice; }
+        if (_win.TrackCanvas != null) { _win.TrackCanvas.Device = _win.TrackDevice; }
+        if (_win.LabRuler != null) { _win.LabRuler.Changed = (float v) => { AdjustInstrument(v); }; }
+        if (_win.BtnLess != null) { _win.BtnLess.Click += (object s, RoutedEventArgs e) => { if (_win.LabRuler != null) { _win.LabRuler.Nudge(-1.0f); } }; }
+        if (_win.BtnMore != null) { _win.BtnMore.Click += (object s, RoutedEventArgs e) => { if (_win.LabRuler != null) { _win.LabRuler.Nudge(1.0f); } }; }
+        if (_win.BtnTicks != null) { _win.BtnTicks.Click += (object s, RoutedEventArgs e) => { if (_win.LabRuler != null) { _win.LabRuler.ToggleTicks(); } }; }
+        if (_win.BtnChannel != null)
+        {
+            _win.BtnChannel.Click += (object s, RoutedEventArgs e) => {
+                if (_win.ActiveRoute == 1) { Channel = 1 - Channel; }
+                if (_win.ActiveRoute == 3) { Channel = (Channel + 1) % 3; }
+                ReadInstrument();
+            };
+        }
     }
 
     public void PositionDevice()
     {
         int route = _win.ActiveRoute;
-        if (route == 1)
+        if (route == 1 && _win.SourceDevice != null && _win.SourceCanvas != null)
         {
             _win.SourceDevice.SetMargin4(42.0f, _win.SourceCanvas.ActualHeight * 0.57f - 67.0f, 0.0f, 0.0f);
             float vib = Math.Sinf(_win.Ch1.PhaseRad) * _win.Ch1.AmpNorm * 2.5f;
@@ -43,13 +47,13 @@ public class InstrumentDockController
             _win.SourceDevice.SetNodeTarget("LeftEdge", 25.0f - vib, 58.0f);
             _win.SourceDevice.SetNodeTarget("RightEdge", 53.0f + vib, 58.0f);
         }
-        if (route == 3)
+        if (route == 3 && _win.BenchDevice != null && _win.BenchCanvas != null)
         {
             float w = _win.BenchCanvas.ActualWidth;
             float h = _win.BenchCanvas.ActualHeight;
             _win.BenchDevice.SetMargin4(w * 0.5f - _win.Ch3.UCm * (w - 64.0f) / 84.0f - 40.0f, h * 0.54f - Math.Clampf(h * 0.16f, 34.0f, 56.0f) - 75.0f, 0.0f, 0.0f);
         }
-        if (route == 5)
+        if (route == 5 && _win.TrackDevice != null && _win.TrackCanvas != null)
         {
             _win.TrackDevice.SetMargin4(4.0f + (_win.TrackCanvas.ActualWidth - 88.0f) * _win.TrackCanvas.PositionM / 25.0f, _win.TrackCanvas.ActualHeight - 126.0f, 0.0f, 0.0f);
         }
@@ -61,8 +65,25 @@ public class InstrumentDockController
         PhysicsCoreClient core = (_win.Tutor != null) ? _win.Tutor.CoreClient : null;
         if (route == 1)
         {
-            if (Channel == 0) { _win.Ch1.FreqHz = v; if (core != null) { core.DispatchAction("ch01_oscilloscope", "set_channel_a_freq", "drag_end", v, ""); } }
-            else { _win.Ch1.AmpNorm = v / 100.0f; if (core != null) { core.DispatchAction("ch01_oscilloscope", "set_channel_a_amp", "drag_end", _win.Ch1.AmpNorm, ""); } }
+            if (_win.Ch1.SubMode == 1 && Channel == 0 && _win.Stage != null)
+            {
+                _win.Stage.Ch1PressureKpa = Math.Clampf(v, 0.0f, 101.3f);
+                _win.Stage.Ch1Pumping = false;
+                _win.Ch1.DispatchPressureCore(_win.Stage.Ch1PressureKpa);
+            }
+            else if (Channel == 0)
+            {
+                _win.Ch1.FreqHz = v;
+                string ch1Lab = _win.Ch1.SubMode == 1 ? "ch01_echo_vacuum" : "ch01_oscilloscope";
+                if (core != null) { core.DispatchAction(ch1Lab, "set_channel_a_freq", "drag_end", v, ""); }
+            }
+            else
+            {
+                _win.Ch1.AmpNorm = v / 100.0f;
+                string ch1Lab = _win.Ch1.SubMode == 1 ? "ch01_echo_vacuum" : "ch01_oscilloscope";
+                if (core != null) { core.DispatchAction(ch1Lab, "set_channel_a_amp", "drag_end", _win.Ch1.AmpNorm, ""); }
+            }
+            _win.Ch1.PushLiveAudioParams();
             _win.Ch1.Sync();
         }
         else if (route == 2)
@@ -82,7 +103,7 @@ public class InstrumentDockController
         }
         else if (route == 4)
         {
-            if (_win.Ch4.SubMode == 0) { _win.Ch4.TimeSec = v; if (core != null) { core.DispatchAction("ch04_crystal_melt", "advance_time_s", "drag_end", v, ""); } }
+            if (_win.Ch4.SubMode == 0) { _win.Ch4.TimeSec = v; if (core != null) { core.DispatchAction("ch04_crystal_melt", "set_time_s", "drag_end", v, ""); } }
             else if (_win.Ch4.SubMode == 1) { _win.Ch4.PressureKpa = v < 1.0f ? 58.0f : (v < 2.0f ? 101.3f : 150.0f); if (core != null) { core.DispatchAction("ch04_double_cup", "set_pressure_kpa", "drag_end", _win.Ch4.PressureKpa, ""); } }
             else { _win.Ch4.MagZone = (int)v; if (core != null) { core.DispatchAction("ch04_white_gas", "magnifier_zone", "toggle", (float)_win.Ch4.MagZone, _win.Ch4.MagZone == 0 ? "zone_a_gap" : "zone_b_cloud"); } }
             _win.Ch4.VisualDone = true;
@@ -113,7 +134,11 @@ public class InstrumentDockController
         _win.BtnChannel.Visibility = (route == 1 || route == 3) ? Visibility.Visible : Visibility.Collapsed;
         if (route == 1)
         {
-            if (Channel == 0) { Meter("信号源 · 频率", "Hz", 150.0f, 1000.0f, 1.0f, _win.Ch1.FreqHz); }
+            if (_win.Ch1.SubMode == 1 && Channel == 0 && _win.Stage != null)
+            {
+                Meter("真空罩 · 气压", "kPa", 0.0f, 101.3f, 1.0f, _win.Stage.Ch1PressureKpa);
+            }
+            else if (Channel == 0) { Meter("信号源 · 频率", "Hz", 150.0f, 1000.0f, 1.0f, _win.Ch1.FreqHz); }
             else { Meter("信号源 · 振幅", "%", 15.0f, 100.0f, 1.0f, _win.Ch1.AmpNorm * 100.0f); }
         }
         else if (route == 2)
@@ -135,11 +160,14 @@ public class InstrumentDockController
                 Meter("加热曲线 · 时刻", "s", 0.0f, 120.0f, 1.0f, _win.Ch4.TimeSec);
                 float temp = _win.Ch4.EvalTempAt(_win.Ch4.TimeSec);
                 LabScale.Temperature(_win.LabPart, 116.0f, 80.0f, temp);
-                LabScale.Temperature(_win.ThermalDevice, 158.0f, 80.0f, temp);
-                float flameX = _win.Ch4.HeaterOn ? 158.0f : -500.0f;
-                _win.ThermalDevice.SetNodeTarget("HeatHalo", flameX, 313.0f);
-                _win.ThermalDevice.SetNodeTarget("Flame", flameX, 312.0f);
-                _win.ThermalDevice.SetNodeTarget("WickGlow", flameX, 317.0f);
+                if (_win.ThermalDevice != null)
+                {
+                    LabScale.Temperature(_win.ThermalDevice, 158.0f, 80.0f, temp);
+                    float flameX = _win.Ch4.HeaterOn ? 158.0f : -500.0f;
+                    _win.ThermalDevice.SetNodeTarget("HeatHalo", flameX, 313.0f);
+                    _win.ThermalDevice.SetNodeTarget("Flame", flameX, 312.0f);
+                    _win.ThermalDevice.SetNodeTarget("WickGlow", flameX, 317.0f);
+                }
                 _win.MeterTitle.Text = "温度计   " + LabPresetsCatalog.Fmt1(temp) + " °C";
             }
             else if (_win.Ch4.SubMode == 1)

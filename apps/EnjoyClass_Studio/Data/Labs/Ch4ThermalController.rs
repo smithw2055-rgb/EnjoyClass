@@ -1,3 +1,4 @@
+// @aero-asset guid=3b554813-3842-5f31-9fff-0555d34833e1
 module EnjoyClass.Studio;
 
 import Aero.UI;
@@ -12,13 +13,16 @@ public class Ch4ThermalController
     public int Substance { get; set; } = 0; // 0=Ice, 1=Hypo, 2=Paraffin
     public float TimeSec { get; set; } = 60.0f;
     public bool HeaterOn { get; set; } = true;
+    public float HeaterWatt { get; set; } = 150.0f;
     public float PressureKpa { get; set; } = 101.3f;
     public int WgScene { get; set; } = 0;
     public int MagZone { get; set; } = 0;
+    public bool AutoPlaying { get; set; } = false;
     public bool VisualDone { get; set; } = false;
 
     // Records the time instant at which the spirit lamp was turned off so melting & warming stall.
     private float _heaterOffSec = -1.0f;
+    public float HeaterOffSec { get { return _heaterOffSec; } }
     private float[] _ts;
     private float[] _temps;
     private float[] _pressures;
@@ -85,7 +89,7 @@ public class Ch4ThermalController
                 else
                 {
                     TimeSec = Math.Clampf(scrubbedX, 0.0f, 120.0f);
-                    DispatchCore("advance_time_s", "drag_end", TimeSec, "");
+                    DispatchCore("set_time_s", "drag_end", TimeSec, "");
                 }
                 Sync();
             };
@@ -98,11 +102,12 @@ public class Ch4ThermalController
         if (_win.BtnCh4ModeCup != null) { _win.BtnCh4ModeCup.Click += (object s, RoutedEventArgs e) => { SetSubMode(1); }; }
         if (_win.BtnCh4ModeWhiteGas != null) { _win.BtnCh4ModeWhiteGas.Click += (object s, RoutedEventArgs e) => { SetSubMode(2); }; }
         if (_win.BtnCh4Hypo != null) { _win.BtnCh4Hypo.Click += (object sender, RoutedEventArgs e) => ShowHypoPlateau(); }
+        if (_win.BtnCh4PlayPause != null) { _win.BtnCh4PlayPause.Click += (object s, RoutedEventArgs e) => ToggleAutoPlay(); }
         if (_win.BtnCh4ActionA != null)
         {
             _win.BtnCh4ActionA.Click += (object s, RoutedEventArgs e) => {
                 VisualDone = true;
-                if (SubMode == 0) { Substance = 0; HeaterOn = true; _heaterOffSec = -1.0f; DispatchCore("set_substance", "toggle", 0.0f, "ice"); }
+                if (SubMode == 0) { Substance = 0; TimeSec = 0.0f; HeaterOn = true; _heaterOffSec = -1.0f; DispatchCore("set_substance", "toggle", 0.0f, "ice"); }
                 else if (SubMode == 1) { PressureKpa = 101.3f; DispatchCore("set_pressure_kpa", "drag_end", PressureKpa, ""); }
                 else { WgScene = 0; DispatchCore("set_white_gas_scene", "toggle", 0.0f, "kettle"); }
                 Sync();
@@ -112,7 +117,7 @@ public class Ch4ThermalController
         {
             _win.BtnCh4ActionB.Click += (object s, RoutedEventArgs e) => {
                 VisualDone = true;
-                if (SubMode == 0) { Substance = 2; HeaterOn = true; _heaterOffSec = -1.0f; DispatchCore("set_substance", "toggle", 2.0f, "paraffin"); }
+                if (SubMode == 0) { Substance = 2; TimeSec = 0.0f; HeaterOn = true; _heaterOffSec = -1.0f; DispatchCore("set_substance", "toggle", 2.0f, "paraffin"); }
                 else if (SubMode == 1) { PressureKpa = 58.0f; DispatchCore("set_pressure_kpa", "drag_end", PressureKpa, ""); }
                 else { WgScene = 1; DispatchCore("set_white_gas_scene", "toggle", 1.0f, "popsicle"); }
                 Sync();
@@ -148,13 +153,67 @@ public class Ch4ThermalController
         _heaterOffSec = -1.0f;
         VisualDone = true;
         DispatchCore("set_substance", "toggle", 1.0f, "hypo");
-        DispatchCore("advance_time_s", "drag_end", TimeSec, "");
+        DispatchCore("set_time_s", "drag_end", TimeSec, "");
+        Sync();
+    }
+
+    public void ToggleAutoPlay()
+    {
+        if (SubMode != 0) { return; }
+        AutoPlaying = !AutoPlaying;
+        if (AutoPlaying)
+        {
+            VisualDone = true;
+            if (TimeSec >= 119.5f) { TimeSec = 0.0f; }
+            if (!HeaterOn)
+            {
+                HeaterOn = true;
+                _heaterOffSec = -1.0f;
+                DispatchCore("toggle_heater", "toggle", 1.0f, "on");
+            }
+        }
+        _win.Ch4PlayLabel = AutoPlaying ? "暂停加热" : "自动加热";
+        Sync();
+    }
+
+    public void Step(float dt)
+    {
+        if (!AutoPlaying || SubMode != 0) { return; }
+        if (!HeaterOn)
+        {
+            AutoPlaying = false;
+            _win.Ch4PlayLabel = "自动加热";
+            BindingEngine.Flush();
+            return;
+        }
+        float prevT = TimeSec;
+        float nextT = TimeSec + dt * 5.0f;
+        if (nextT >= 120.0f)
+        {
+            TimeSec = 120.0f;
+            AutoPlaying = false;
+            _win.Ch4PlayLabel = "自动加热";
+            DispatchCore("set_time_s", "drag_end", TimeSec, "");
+        }
+        else
+        {
+            TimeSec = nextT;
+            if (prevT < 60.0f && nextT >= 60.0f)
+            {
+                DispatchCore("set_time_s", "drag_end", TimeSec, "");
+            }
+        }
         Sync();
     }
 
     public void SetSubMode(int mode)
     {
         SubMode = mode;
+        if (mode != 0 && AutoPlaying)
+        {
+            AutoPlaying = false;
+            _win.Ch4PlayLabel = "自动加热";
+        }
         if (mode == 0)
         {
             _win.Ch4ActionALabel = "冰 (0 C 晶体)";
@@ -182,13 +241,29 @@ public class Ch4ThermalController
         Sync();
     }
 
-    private float EffectiveHeatingTime(float tSec)
+    public void DispatchControl(string controlId, string eventType, float numVal, string strVal)
     {
-        if (!HeaterOn && _heaterOffSec >= 0.0f && tSec > _heaterOffSec)
+        DispatchCore(controlId, eventType, numVal, strVal);
+    }
+
+    public float EffectiveHeatingTime(float tSec)
+    {
+        float rawT = (!HeaterOn && _heaterOffSec >= 0.0f && tSec > _heaterOffSec) ? _heaterOffSec : tSec;
+        float powerScale = Math.Clampf(HeaterWatt / 150.0f, 0.25f, 2.0f);
+        return rawT * powerScale;
+    }
+
+    public float CurrentLatticeRatio()
+    {
+        float effT = EffectiveHeatingTime(TimeSec);
+        float curT = EvalTempAt(TimeSec);
+        if (Substance == 2)
         {
-            return _heaterOffSec;
+            return Math.Clampf((curT - 45.0f) / 25.0f, 0.0f, 1.0f);
         }
-        return tSec;
+        if (effT <= 40.0f) { return 0.0f; }
+        if (effT >= 80.0f) { return 1.0f; }
+        return (effT - 40.0f) / 40.0f;
     }
 
     public float EvalTempAt(float tSec)
@@ -211,16 +286,21 @@ public class Ch4ThermalController
         if (HeaterOn) { _heaterOffSec = -1.0f; }
         else if (_heaterOffSec < 0.0f) { _heaterOffSec = TimeSec; }
 
-        _win.ThermalDevice.Visibility = SubMode == 0 ? Visibility.Visible : Visibility.Collapsed;
-        _win.BtnCh4Hypo.Visibility = SubMode == 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (_win.ThermalDevice != null) { _win.ThermalDevice.Visibility = SubMode == 0 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.BtnCh4Hypo != null) { _win.BtnCh4Hypo.Visibility = SubMode == 0 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.BtnCh4PlayPause != null) { _win.BtnCh4PlayPause.Visibility = SubMode == 0 ? Visibility.Visible : Visibility.Collapsed; }
+        _win.Ch4PlayLabel = AutoPlaying ? "暂停加热" : "自动加热";
         if (_win.ActiveRoute == 4)
         {
             if (SubMode == 0)
             {
                 _win.PredictionPromptText = Substance == 1
                     ? "水浴持续加热 48°C 海波，固体尚未完全熔化时，温度计示数怎么变？"
-                    : "对 0°C 冰水混合物持续加热，冰全部熔化前温度计示数怎么变？";
-                _win.PredOptionBLabel = Substance == 1 ? "保持 48°C（熔化平台）" : "保持 0°C（熔化平台）";
+                    : (Substance == 2
+                        ? "酒精灯持续加热石蜡（非晶体），石蜡软化熔化过程中温度计示数怎么变？"
+                        : "对 0°C 冰水混合物持续加热，冰全部熔化前温度计示数怎么变？");
+                _win.PredOptionALabel = "持续上升(吸热升温)";
+                _win.PredOptionBLabel = Substance == 1 ? "保持48°C(平台)" : (Substance == 2 ? "保持不变(有熔点)" : "保持0°C(平台)");
             }
             _win.Instruments.ReadInstrument();
         }
@@ -245,7 +325,7 @@ public class Ch4ThermalController
             else { latRatio = (effT - 40.0f) / 40.0f; }
         }
 
-        if (_win.ActiveRoute == 4 && SubMode == 0)
+        if (_win.ActiveRoute == 4 && SubMode == 0 && _win.ThermalDevice != null)
         {
             int piece = 0;
             while (piece < 6)
@@ -305,7 +385,8 @@ public class Ch4ThermalController
         {
             if (SubMode == 0)
             {
-                _win.TelemetryReadout = "Ch4 物态变化 | t = " + LabPresetsCatalog.Fmt1(TimeSec) + " s | T = " + LabPresetsCatalog.Fmt1(curT) + " C | 晶格拆解 " + ("" + (int)(latRatio * 100.0f)) + "%" + (HeaterOn ? "" : " (熄火停滞)");
+                string fracLbl = Substance == 2 ? "软化程度 " : "晶格拆解 ";
+                _win.TelemetryReadout = "Ch4 物态变化 | t = " + LabPresetsCatalog.Fmt1(TimeSec) + " s | T = " + LabPresetsCatalog.Fmt1(curT) + " C | " + fracLbl + ("" + (int)(latRatio * 100.0f)) + "%" + (HeaterOn ? "" : " (熄火停滞)");
             }
             else if (SubMode == 1)
             {
@@ -319,6 +400,7 @@ public class Ch4ThermalController
 
         RefreshSnapshot();
         if (_win.ActiveRoute == 4 && st != null) { _win.SnapshotPreview = st.SnapshotJson; }
+        if (_win.ActiveRoute == 4 && _win.Stage != null) { _win.Stage.SyncAll(); }
         BindingEngine.Flush();
     }
 

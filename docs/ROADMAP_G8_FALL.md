@@ -15,10 +15,10 @@
 
 ## 2. 八年级上册全 5 章交付矩阵（100% 闭环）
 
-| 章节 | 核心确定性引擎 (`ILabEngine`) | 支持实验路由 (`lab_id`) | 靶向核心迷思标签（14 项全覆盖） | 迁移题库 (`transfer/*.json`) | `EnjoyClass_Studio` 前端画布 | 单元测试套件 (`ctest`) |
+| 章节 | 核心确定性引擎 (`ILabEngine`) | 支持实验路由 (`lab_id`) | 靶向核心迷思标签（15 项全覆盖） | 迁移题库 (`transfer/*.json`) | `EnjoyClass_Studio` 前端画布 | 单元测试套件 (`ctest`) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **第 1 章《声现象》** | `AcousticsEngine` | `ch01_oscilloscope`<br>`ch01_echo_vacuum` | `M_SOUND_PITCH_LOUDNESS`<br>`M_SOUND_SPEED_LOUDNESS`<br>`M_SOUND_STOP_VIBRATION` | `ch1_sound.json`（6 题） | `StudioSoundSourceCanvas` + `StudioOscilloscopeCanvas` | `enjoyclass_acoustics_optics_tests` |
-| **第 2 章《光现象》** | `OpticsEngine`（Ch2 子模式） | `ch02_plane_mirror`<br>`ch02_reflection_protractor`<br>`ch02_pinhole_shadow`<br>`ch02_dispersion_color` | `M_OPT_MIRROR_SIZE`<br>`M_OPT_REFLECT_ANGLE`<br>`M_OPT_SHADOW_IMAGE` | `ch2_light.json`（5 题） | `StudioLightPhenomenaCanvas`（平面镜/量角器/小孔） | `enjoyclass_ch02_light_tests` |
+| **第 1 章《声现象》** | `AcousticsEngine` + `StudioAudioHost`（`winmm` 实声合成/麦克风采集） | `ch01_oscilloscope`<br>`ch01_echo_vacuum` | `M_SOUND_PITCH_LOUDNESS`<br>`M_SOUND_SPEED_LOUDNESS`<br>`M_SOUND_STOP_VIBRATION` | `ch1_sound.json`（6 题） | 2.5D 声学台 + 三态波形对比卡（仿真双轨 / 人声 vs 同频音叉 / 人声 A vs B）+ 24 频段 FFT | `enjoyclass_acoustics_optics_tests`<br>`enjoyclass_studio_bridge_tests` |
+| **第 2 章《光现象》** | `OpticsEngine`（Ch2 子模式） | `ch02_plane_mirror`<br>`ch02_reflection_protractor`<br>`ch02_pinhole_shadow`<br>`ch02_dispersion_color` | `M_OPT_MIRROR_SIZE`<br>`M_OPT_REFLECT_ANGLE`<br>`M_OPT_SHADOW_IMAGE`<br>`M_OPT_COLOR_DISPERSION` | `ch2_light.json`（8 题） | `StudioLightPhenomenaCanvas`（平面镜/量角器/小孔/色散） | `enjoyclass_ch02_light_tests` |
 | **第 3 章《光的折射 透镜》** | `OpticsEngine`（Ch3 凸透镜） | `ch03_convex_lens` | `M_LENS_HALF_BLOCK`<br>`M_LENS_VIRTUAL_UNSEEN`<br>`M_OPT_REFRACT_ALWAYS_NORMAL` | `ch3_optics.json`（6 题） | `StudioOpticalBenchCanvas` + `StudioScreenPreviewCanvas` | `enjoyclass_acoustics_optics_tests` |
 | **第 4 章《物态变化》** | `ThermalPhaseEngine` | `ch04_crystal_melt`<br>`ch04_double_cup`<br>`ch04_white_gas` | `M_PHASE_WHITE_GAS`<br>`M_PHASE_TEMP_RISE`<br>`M_PHASE_BOIL_AT_100` | `ch4_phase.json`（6 题） | `StudioThermalPhaseCanvas` + `InteractiveChartElement` ($T\text{–}t$) | `enjoyclass_thermal_phase_tests` |
 | **第 5 章《物体的运动》** | `KinematicsEngine` | `ch05_dual_graph`<br>`ch05_avg_speed_race` | `M_MOTION_AVG_SPEED`<br>`M_MOTION_GRAPH_CONFUSE` | `ch5_motion.json`（已上线） | `StudioMotionTrackCanvas` + 双 `InteractiveChartElement` | `enjoyclass_kinematics_tests` |

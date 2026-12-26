@@ -1,3 +1,4 @@
+// @aero-asset guid=5abc7521-ee7f-5f17-a20c-700832a11df6
 module EnjoyClass.Studio;
 
 import Aero.UI;
@@ -12,6 +13,7 @@ public class Ch5MotionController
     public float TSec { get; set; } = 0.0f;
     public float TMax { get; set; } = 10.0f;
     public bool Playing { get; set; } = false;
+    public float InclineDeg { get; set; } = 3.5f;
     private float[] _ts;
     private float[] _ss;
     private float[] _vs;
@@ -75,7 +77,7 @@ public class Ch5MotionController
             _win.ChartVT.MinX = 0.0f;
             _win.ChartVT.MaxX = TMax;
             _win.ChartVT.MinY = 0.0f;
-            _win.ChartVT.MaxY = 6.0f;
+            _win.ChartVT.MaxY = 10.0f;
             _win.ChartVT.SeriesColorRgba = PhysicsThemeTokens.AmberAccent();
             _win.ChartVT.OnCursorScrubbed = (float scrubbedT) => {
                 Playing = false;
@@ -134,44 +136,126 @@ public class Ch5MotionController
         }
     }
 
+    public void DispatchControl(string controlId, string eventType, float numVal, string strVal)
+    {
+        DispatchCore(controlId, eventType, numVal, strVal);
+    }
+
+    public float AccelMs2()
+    {
+        float sinRef = Math.Sinf(3.5f * 0.01745329f);
+        float sinCur = Math.Sinf(Math.Clampf(InclineDeg, 1.5f, 12.0f) * 0.01745329f);
+        return 0.50f * (sinCur / sinRef);
+    }
+
+    public float[] SampleSArray() { return _ss; }
+    public float[] SampleVArray() { return _vs; }
+
+    public void RecordFreeDragPos(float newPosM)
+    {
+        float clampedS = Math.Clampf(newPosM, 0.0f, 25.0f);
+        int idx = (int)(TSec * 10.0f + 0.5f);
+        if (idx < 0) { idx = 0; }
+        if (idx > 100) { idx = 100; }
+        float prevS = idx > 0 ? _ss[idx - 1] : clampedS;
+        float instV = Math.Clampf(Math.Absf(clampedS - prevS) / 0.1f, 0.0f, 6.0f);
+        int k = idx;
+        while (k < 101)
+        {
+            _ss[k] = clampedS;
+            _vs[k] = (k == idx) ? instV : 0.0f;
+            k = k + 1;
+        }
+        if (_win.ChartST != null) { _win.ChartST.SetSamples(_ts, _ss, 101); }
+        if (_win.ChartVT != null) { _win.ChartVT.SetSamples(_ts, _vs, 101); }
+        DispatchCore("cart_free_drag_m", "drag_end", clampedS, "");
+        SyncAtTime(TSec);
+    }
+
+    public float TimeAtDistance(float targetS)
+    {
+        if (Mode == 0) { return -1.0f; }
+        if (Mode == 1) { return targetS / 2.0f; }
+        if (Mode == 2)
+        {
+            float a = AccelMs2();
+            return a > 0.01f ? Math.Sqrtf((2.0f * targetS) / a) : -1.0f;
+        }
+        if (Mode == 4)
+        {
+            if (targetS <= 5.0f) { return targetS / 2.5f; }
+            return 5.0f + (targetS - 5.0f) / 4.0f;
+        }
+        int i = 0;
+        while (i < 101)
+        {
+            if (_ss[i] >= targetS) { return _ts[i]; }
+            i = i + 1;
+        }
+        return -1.0f;
+    }
+
     public float EvalS(float t)
     {
         if (Mode == 0) { return 5.0f; }
-        if (Mode == 1) { return 2.0f * t; }
-        if (Mode == 2) { return 0.25f * t * t; }
+        if (Mode == 1) { return Math.Clampf(2.0f * t, 0.0f, 25.0f); }
+        if (Mode == 2)
+        {
+            float a = AccelMs2();
+            float s = 0.5f * a * t * t;
+            return s >= 25.0f ? 25.0f : s;
+        }
         if (Mode == 4)
         {
             if (t <= 2.0f) { return 2.5f * t; }
             if (t <= 5.0f) { return 5.0f; }
-            return 5.0f + 4.0f * (t - 5.0f);
+            return Math.Clampf(5.0f + 4.0f * (t - 5.0f), 0.0f, 25.0f);
         }
-        if (_win.ChartST != null) { return _win.ChartST.SampleYAtX(t); }
-        return 5.0f;
+        int idx = (int)(Math.Clampf(t, 0.0f, TMax) * 10.0f + 0.5f);
+        if (idx < 0) { idx = 0; }
+        if (idx > 100) { idx = 100; }
+        return _ss[idx];
     }
 
     public float EvalV(float t)
     {
         if (Mode == 0) { return 0.0f; }
-        if (Mode == 1) { return 2.0f; }
-        if (Mode == 2) { return 0.5f * t; }
+        if (Mode == 1) { return (2.0f * t >= 25.0f) ? 0.0f : 2.0f; }
+        if (Mode == 2)
+        {
+            float a = AccelMs2();
+            return (0.5f * a * t * t >= 25.0f) ? 0.0f : (a * t);
+        }
         if (Mode == 4)
         {
             if (t <= 2.0f) { return 2.5f; }
             if (t <= 5.0f) { return 0.0f; }
-            return 4.0f;
+            return (5.0f + 4.0f * (t - 5.0f) >= 25.0f) ? 0.0f : 4.0f;
         }
-        if (_win.ChartVT != null) { return _win.ChartVT.SampleYAtX(t); }
-        return 0.0f;
+        int idx = (int)(Math.Clampf(t, 0.0f, TMax) * 10.0f + 0.5f);
+        if (idx < 0) { idx = 0; }
+        if (idx > 100) { idx = 100; }
+        return _vs[idx];
     }
 
     public void ApplyMode(int mode)
     {
+        float prevS = EvalS(TSec);
         Mode = mode;
         string modeStr = mode == 0 ? "stationary" : (mode == 1 ? "uniform_linear" : (mode == 2 ? "uniform_accel" : (mode == 3 ? "free_drag" : "stop_segment")));
         DispatchCore("mode_switch", "toggle", (float)mode, modeStr);
-        if (mode != 3)
+        int i = 0;
+        if (mode == 3)
         {
-            int i = 0;
+            while (i < 101)
+            {
+                _ss[i] = prevS;
+                _vs[i] = 0.0f;
+                i = i + 1;
+            }
+        }
+        else
+        {
             while (i < 101)
             {
                 float t = _ts[i];
@@ -179,9 +263,9 @@ public class Ch5MotionController
                 _vs[i] = EvalV(t);
                 i = i + 1;
             }
-            if (_win.ChartST != null) { _win.ChartST.SetSamples(_ts, _ss, 101); }
-            if (_win.ChartVT != null) { _win.ChartVT.SetSamples(_ts, _vs, 101); }
         }
+        if (_win.ChartST != null) { _win.ChartST.SetSamples(_ts, _ss, 101); }
+        if (_win.ChartVT != null) { _win.ChartVT.SetSamples(_ts, _vs, 101); }
         if (_win.StateCh5 != null && _win.StateCh5.StageIndex < 2 && mode != 0) { _win.StateCh5.StageIndex = 2; }
         SyncAtTime(TSec);
         if (_win.ActiveRoute == 5) { _win.BookMap.SyncSidebarFromActiveState(); }
@@ -209,10 +293,11 @@ public class Ch5MotionController
 
         if (_win.ActiveRoute == 5)
         {
-            _win.TelemetryReadout = "Ch5 运动学 | t = " + LabPresetsCatalog.Fmt1(TSec) + " s | s = " + LabPresetsCatalog.Fmt1(sVal) + " m | v = " + LabPresetsCatalog.Fmt1(vVal) + " m/s";
+            _win.TelemetryReadout = "t=" + LabPresetsCatalog.Fmt1(TSec) + "s · s=" + LabPresetsCatalog.Fmt1(sVal) + "m · v=" + LabPresetsCatalog.Fmt1(vVal) + "m/s";
         }
         RefreshSnapshot();
         if (_win.ActiveRoute == 5 && _win.StateCh5 != null) { _win.SnapshotPreview = _win.StateCh5.SnapshotJson; }
+        if (_win.ActiveRoute == 5 && _win.Stage != null) { _win.Stage.SyncAll(); }
         BindingEngine.Flush();
     }
 

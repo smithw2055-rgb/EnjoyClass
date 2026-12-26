@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
+  <defs>
+    <linearGradient id="benchRail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dbe9f2"/>
+      <stop offset="22%" stop-color="#8ca5b8"/>
+      <stop offset="58%" stop-color="#3c5264"/>
+      <stop offset="100%" stop-color="#1a2a38"/>
+    </linearGradient>
+    <linearGradient id="steelH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#334657"/>
+      <stop offset="25%" stop-color="#98b2c4"/>
+      <stop offset="48%" stop-color="#f2f9fd"/>
+      <stop offset="72%" stop-color="#7690a3"/>
+      <stop offset="100%" stop-color="#314454"/>
+    </linearGradient>
+    <linearGradient id="waxBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8f633e"/>
+      <stop offset="26%" stop-color="#ebd0a4"/>
+      <stop offset="52%" stop-color="#fff6dc"/>
+      <stop offset="80%" stop-color="#dfb884"/>
+      <stop offset="100%" stop-color="#7c5231"/>
+    </linearGradient>
+    <radialGradient id="flameHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffca70" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#ff8533" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ff6a00" stop-opacity="0.0"/>
+    </radialGradient>
+    <linearGradient id="flameOuter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffef9e"/>
+      <stop offset="45%" stop-color="#ff9933"/>
+      <stop offset="85%" stop-color="#f05a1f"/>
+      <stop offset="100%" stop-color="#5ec8f2"/>
+    </linearGradient>
+    <radialGradient id="flameCore" cx="50%" cy="60%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#fff4b8"/>
+      <stop offset="100%" stop-color="#ffaa3b" stop-opacity="0.0"/>
+    </radialGradient>
+    <linearGradient id="convexGlass" x1="0" y1="0" x2="1" y2="0.15">
+      <stop offset="0%" stop-color="#d4f6ff" stop-opacity="0.78"/>
+      <stop offset="25%" stop-color="#5db9e0" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#2c7ca8" stop-opacity="0.24"/>
+      <stop offset="82%" stop-color="#87daf5" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#e3faff" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="glassGlint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.0"/>
+      <stop offset="28%" stop-color="#ffffff" stop-opacity="0.78"/>
+      <stop offset="76%" stop-color="#c4f4ff" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#c4f4ff" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="occluderMatte" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b3642"/>
+      <stop offset="50%" stop-color="#182029"/>
+      <stop offset="100%" stop-color="#0e141b"/>
+    </linearGradient>
+    <linearGradient id="frostedPlate" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#cbe2ee" stop-opacity="0.28"/>
+      <stop offset="48%" stop-color="#6b93ab" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#a2cadc" stop-opacity="0.32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Floor shadow under optical bench rail -->
+  <ellipse cx="420" cy="364" rx="386" ry="14" fill="#030810" fill-opacity="0.75"/>
+  <!-- Brushed-aluminum optical bench rail (0 - 80 cm) -->
+  <rect x="34" y="340" width="772" height="22" rx="4" fill="url(#benchRail)" stroke="#9ab5c7" stroke-opacity="0.42" stroke-width="1"/>
+  <line x1="40" y1="342" x2="800" y2="342" stroke="#eef7fc" stroke-opacity="0.65" stroke-width="1.4"/>
+  <rect x="44" y="352" width="752" height="3" fill="#0d1a26" fill-opacity="0.75"/>
+  <!-- End Caps -->
+  <rect x="28" y="336" width="14" height="30" rx="3" fill="url(#steelH)"/>
+  <rect x="798" y="336" width="14" height="30" rx="3" fill="url(#steelH)"/>
+
+  <!-- Movable Candle Carriage Rig (default x = 180 = u=25cm; driven via SetNodeTarget) -->
+  <g id="CandleRig" data-pivot="180,210">
+    <!-- Rail sliding carriage & knurled thumbscrew -->
+    <rect x="154" y="328" width="52" height="22" rx="4" fill="url(#benchRail)" stroke="#a3bece" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="180" cy="340" r="6.5" fill="url(#steelH)" stroke="#162430" stroke-width="1.2"/>
+    <rect x="175" y="274" width="10" height="56" rx="2" fill="url(#steelH)"/>
+    <!-- Candle brass/steel saucer base -->
+    <rect x="160" y="268" width="40" height="9" rx="3" fill="url(#steelH)"/>
+    <!-- Wax candle body -->
+    <rect x="169" y="218" width="22" height="52" rx="3" fill="url(#waxBody)"/>
+    <ellipse cx="180" cy="219" rx="11" ry="3.2" fill="#e6c38e"/>
+    <!-- Melted wax drip -->
+    <path d="M172,221 C172,232 175,238 176,243 C178,243 178,232 177,221 Z" fill="#fff2d2" fill-opacity="0.82"/>
+    <!-- Wick -->
+    <line x1="180" y1="219" x2="180" y2="208" stroke="#3b2618" stroke-width="2" stroke-linecap="round"/>
+    <!-- Animated multi-layer glowing candle flame -->
+    <g id="CandleFlame" data-pivot="180,208" mix-blend-mode="plus-lighter">
+      <circle cx="180" cy="192" r="38" fill="url(#flameHalo)"/>
+      <path d="M180,164 C189,180 192,196 187,206 C184,211 176,211 173,206 C168,196 171,180 180,164 Z" fill="url(#flameOuter)"/>
+      <ellipse cx="180" cy="194" rx="5.5" ry="11" fill="url(#flameCore)"/>
+    </g>
+  </g>
+
+  <!-- Central Convex Glass Lens Assembly (optical center at (420, 210)) -->
+  <g id="LensRig" data-pivot="420,210">
+    <!-- Clamp carriage & vertical post -->
+    <rect x="392" y="328" width="56" height="22" rx="4" fill="url(#benchRail)" stroke="#a3bece" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="420" cy="340" r="7" fill="url(#steelH)" stroke="#162430" stroke-width="1.2"/>
+    <rect x="415" y="294" width="10" height="36" rx="2" fill="url(#steelH)"/>
+    <!-- Thick Biconvex Translucent Cyan Glass Lens -->
+    <path d="M420,116 C446,144 446,276 420,304 C394,276 394,144 420,116 Z"
+          fill="url(#convexGlass)" stroke="#b8efff" stroke-opacity="0.88" stroke-width="2"/>
+    <!-- Curved specular glass reflections -->
+    <path d="M412,134 C403,166 403,252 412,284 C408,252 409,166 416,138 Z" fill="url(#glassGlint)"/>
+    <path d="M428,142 C436,170 436,248 428,278 C432,248 431,170 426,144 Z" fill="url(#glassGlint)" fill-opacity="0.55"/>
+    <!-- Metallic Retaining Ring Rim -->
+    <ellipse cx="420" cy="210" rx="22" ry="96" fill="none" stroke="#476073" stroke-width="4"/>
+    <ellipse cx="418" cy="210" rx="21" ry="95" fill="none" stroke="#d5eaf5" stroke-opacity="0.65" stroke-width="1.2"/>
+    <!-- Top & bottom retaining collars -->
+    <rect x="408" y="109" width="24" height="10" rx="3" fill="url(#steelH)"/>
+    <rect x="408" y="298" width="24" height="10" rx="3" fill="url(#steelH)"/>
+  </g>
+
+  <!-- Movable Black Paper Occluder Card (slides/toggles over upper half of lens) -->
+  <g id="OccluderCard" data-pivot="420,162" opacity="0.0">
+    <rect x="380" y="106" width="80" height="104" rx="5" fill="url(#occluderMatte)" stroke="#536b80" stroke-width="1.6"/>
+    <!-- Vertical guide slot -->
+    <rect x="417" y="118" width="6" height="76" rx="3" fill="#090e14" stroke="#364a5c" stroke-width="1"/>
+    <!-- Circular metallic slider thumb -->
+    <circle cx="420" cy="142" r="9.5" fill="url(#steelH)" stroke="#dbeff9" stroke-width="1.2"/>
+    <circle cx="420" cy="142" r="3.5" fill="#182735"/>
+  </g>
+
+  <!-- Movable Frosted Projection Screen Carriage (default x = 580; driven via SetNodeTarget) -->
+  <g id="ScreenRig" data-pivot="580,210">
+    <rect x="554" y="328" width="52" height="22" rx="4" fill="url(#benchRail)" stroke="#a3bece" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="580" cy="340" r="6.5" fill="url(#steelH)" stroke="#162430" stroke-width="1.2"/>
+    <rect x="575" y="290" width="10" height="40" rx="2" fill="url(#steelH)"/>
+    <!-- 2.5D Metallic Screen Frame with Depth Side -->
+    <polygon points="574,124 612,114 612,296 574,306" fill="url(#frostedPlate)" stroke="#9ac8de" stroke-opacity="0.72" stroke-width="2"/>
+    <polygon points="612,114 620,117 620,299 612,296" fill="#3a5266"/>
+    <line x1="574" y1="124" x2="574" y2="306" stroke="#dff5ff" stroke-opacity="0.85" stroke-width="2.2"/>
+    <!-- Inverted screen candle image placeholder (opacity & scale driven by physics) -->
+    <g id="ScreenImage" data-pivot="593,210" mix-blend-mode="plus-lighter">
+      <circle cx="593" cy="226" r="22" fill="url(#flameHalo)"/>
+      <path d="M593,246 C599,235 601,223 598,216 C595,212 591,212 588,216 C585,223 587,235 593,246 Z" fill="url(#flameOuter)"/>
+      <ellipse cx="593" cy="224" rx="3.2" ry="7" fill="url(#flameCore)"/>
+    </g>
+  </g>
+</svg>

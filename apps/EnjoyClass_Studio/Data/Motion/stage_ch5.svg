@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
+  <defs>
+    <linearGradient id="plankWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3b17a"/>
+      <stop offset="32%" stop-color="#b57a45"/>
+      <stop offset="76%" stop-color="#7c4a24"/>
+      <stop offset="100%" stop-color="#4e2c14"/>
+    </linearGradient>
+    <linearGradient id="alumRail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e4f1f8"/>
+      <stop offset="30%" stop-color="#90aab9"/>
+      <stop offset="72%" stop-color="#3d5466"/>
+      <stop offset="100%" stop-color="#223544"/>
+    </linearGradient>
+    <linearGradient id="steelH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#35495a"/>
+      <stop offset="28%" stop-color="#9ab3c4"/>
+      <stop offset="50%" stop-color="#f2f9fd"/>
+      <stop offset="76%" stop-color="#728ca0"/>
+      <stop offset="100%" stop-color="#2b3d4d"/>
+    </linearGradient>
+    <radialGradient id="wheelRim" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#eef7fb"/>
+      <stop offset="45%" stop-color="#8da7b8"/>
+      <stop offset="100%" stop-color="#344959"/>
+    </radialGradient>
+    <radialGradient id="cyanKnob" cx="35%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="38%" stop-color="#38d9f5"/>
+      <stop offset="100%" stop-color="#0b6c88"/>
+    </radialGradient>
+    <linearGradient id="speedTrail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38d9f5" stop-opacity="0.0"/>
+      <stop offset="65%" stop-color="#38d9f5" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#c4f8ff" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Floor reference line & contact shadow -->
+  <line x1="56" y1="362" x2="788" y2="362" stroke="#3c5a73" stroke-opacity="0.6" stroke-width="1.5"/>
+  <ellipse cx="422" cy="366" rx="350" ry="12" fill="#030810" fill-opacity="0.72"/>
+
+  <!-- Left Wooden Elevation Support Block + Cyan Rotary Angle Knob -->
+  <g id="SupportBlock" data-pivot="114,362">
+    <rect x="82" y="294" width="64" height="68" rx="4" fill="url(#plankWood)" stroke="#f0c793" stroke-opacity="0.35" stroke-width="1"/>
+    <line x1="88" y1="312" x2="140" y2="312" stroke="#5e361a" stroke-opacity="0.45" stroke-width="1.2"/>
+    <line x1="88" y1="336" x2="140" y2="336" stroke="#5e361a" stroke-opacity="0.45" stroke-width="1.2"/>
+    <!-- Interactive Glowing Cyan Angle Knob -->
+    <circle cx="114" cy="328" r="18" fill="#38d9f5" fill-opacity="0.22" mix-blend-mode="plus-lighter"/>
+    <circle cx="114" cy="328" r="12" fill="#132433" stroke="#53dfed" stroke-width="2"/>
+    <circle cx="114" cy="328" r="6.5" fill="url(#cyanKnob)"/>
+  </g>
+
+  <!-- Entire Inclined Plane Rig (pivots around bottom-right hinge (740, 344) via SetNodeRotation!) -->
+  <g id="InclineAssembly" data-pivot="740,344">
+    <!-- Wooden Track Plank -->
+    <rect x="84" y="330" width="664" height="22" rx="4" fill="url(#plankWood)" stroke="#ecc08b" stroke-opacity="0.38" stroke-width="1"/>
+    <!-- Brushed-Aluminum 0-25 m Scaled Metric Rail (1:25 schematic; A=0m @156, B=12.5m @380, C=25m @604) -->
+    <rect x="92" y="320" width="648" height="12" rx="2" fill="url(#alumRail)" stroke="#d6ebf5" stroke-opacity="0.5" stroke-width="1"/>
+    <line x1="94" y1="322" x2="738" y2="322" stroke="#ffffff" stroke-opacity="0.6" stroke-width="1"/>
+    <!-- Calibrated Scale Ticks (0..25 m, every 2.5 m = 44.8 px starting at Gate A x=156) -->
+    <line x1="156" y1="320" x2="156" y2="331" stroke="#0d1c29" stroke-width="1.8"/>
+    <line x1="200.8" y1="320" x2="200.8" y2="327" stroke="#0d1c29" stroke-width="1.1"/>
+    <line x1="245.6" y1="320" x2="245.6" y2="330" stroke="#0d1c29" stroke-width="1.4"/>
+    <line x1="290.4" y1="320" x2="290.4" y2="327" stroke="#0d1c29" stroke-width="1.1"/>
+    <line x1="335.2" y1="320" x2="335.2" y2="330" stroke="#0d1c29" stroke-width="1.4"/>
+    <line x1="380" y1="320" x2="380" y2="331" stroke="#0d1c29" stroke-width="1.8"/>
+    <line x1="424.8" y1="320" x2="424.8" y2="327" stroke="#0d1c29" stroke-width="1.1"/>
+    <line x1="469.6" y1="320" x2="469.6" y2="330" stroke="#0d1c29" stroke-width="1.4"/>
+    <line x1="514.4" y1="320" x2="514.4" y2="327" stroke="#0d1c29" stroke-width="1.1"/>
+    <line x1="559.2" y1="320" x2="559.2" y2="330" stroke="#0d1c29" stroke-width="1.4"/>
+    <line x1="604" y1="320" x2="604" y2="331" stroke="#0d1c29" stroke-width="1.8"/>
+    <line x1="648.8" y1="320" x2="648.8" y2="327" stroke="#0d1c29" stroke-width="1.1"/>
+    <line x1="693.6" y1="320" x2="693.6" y2="330" stroke="#0d1c29" stroke-width="1.4"/>
+
+    <!-- Angled Brushed-Metal End Bumper Plate beyond 25 m -->
+    <polygon points="714,320 732,320 742,272 728,272" fill="url(#steelH)" stroke="#dbeff9" stroke-opacity="0.6" stroke-width="1.2"/>
+    <rect x="708" y="314" width="32" height="8" rx="2" fill="url(#alumRail)"/>
+
+    <!-- Photogate A (0 m, x=156) -->
+    <rect x="148" y="256" width="16" height="64" rx="3" fill="url(#steelH)" stroke="#1b2c3b" stroke-width="1"/>
+    <rect x="142" y="248" width="28" height="12" rx="3" fill="#203445" stroke="#7da3ba" stroke-width="1.2"/>
+    <g id="LaserA" data-pivot="156,286" mix-blend-mode="plus-lighter">
+      <line x1="156" y1="260" x2="156" y2="318" stroke="#ff3b30" stroke-width="4.5" stroke-opacity="0.45"/>
+      <line x1="156" y1="260" x2="156" y2="318" stroke="#ffd8d4" stroke-width="1.4" stroke-opacity="0.95"/>
+    </g>
+
+    <!-- Photogate B (12.5 m, x=380) -->
+    <rect x="372" y="256" width="16" height="64" rx="3" fill="url(#steelH)" stroke="#1b2c3b" stroke-width="1"/>
+    <rect x="366" y="248" width="28" height="12" rx="3" fill="#203445" stroke="#7da3ba" stroke-width="1.2"/>
+    <g id="LaserB" data-pivot="380,286" mix-blend-mode="plus-lighter">
+      <line x1="380" y1="260" x2="380" y2="318" stroke="#ff3b30" stroke-width="4.5" stroke-opacity="0.45"/>
+      <line x1="380" y1="260" x2="380" y2="318" stroke="#ffd8d4" stroke-width="1.4" stroke-opacity="0.95"/>
+    </g>
+
+    <!-- Photogate C (25 m, x=604) -->
+    <rect x="596" y="256" width="16" height="64" rx="3" fill="url(#steelH)" stroke="#1b2c3b" stroke-width="1"/>
+    <rect x="590" y="248" width="28" height="12" rx="3" fill="#203445" stroke="#7da3ba" stroke-width="1.2"/>
+    <g id="LaserC" data-pivot="604,286" mix-blend-mode="plus-lighter">
+      <line x1="604" y1="260" x2="604" y2="318" stroke="#ff3b30" stroke-width="4.5" stroke-opacity="0.45"/>
+      <line x1="604" y1="260" x2="604" y2="318" stroke="#ffd8d4" stroke-width="1.4" stroke-opacity="0.95"/>
+    </g>
+
+    <!-- Movable Metallic Lab Cart (translated along local X via SetNodeTarget!) -->
+    <g id="CartRig" data-pivot="156,300">
+      <!-- Speed motion-blur trail streaks behind cart (scaled/faded by velocity!) -->
+      <g id="SpeedTrail" data-pivot="112,294" mix-blend-mode="plus-lighter" opacity="0.6">
+        <rect x="18" y="282" width="94" height="5" rx="2.5" fill="url(#speedTrail)"/>
+        <rect x="34" y="292" width="78" height="3.5" rx="1.8" fill="url(#speedTrail)"/>
+        <rect x="52" y="301" width="60" height="3" rx="1.5" fill="url(#speedTrail)"/>
+      </g>
+      <!-- Cart contact shadow -->
+      <ellipse cx="156" cy="319" rx="48" ry="5" fill="#030810" fill-opacity="0.68"/>
+      <!-- 2.5D Extruded Aluminum Cart Chassis -->
+      <polygon points="114,288 124,278 188,278 198,288" fill="url(#alumRail)" stroke="#e4f3fa" stroke-opacity="0.55" stroke-width="1"/>
+      <rect x="128" y="281" width="56" height="5" rx="2" fill="#243a4d"/>
+      <rect x="112" y="288" width="88" height="18" rx="3" fill="url(#alumRail)" stroke="#b3cddc" stroke-opacity="0.5" stroke-width="1"/>
+      <!-- Photogate Trigger Flag -->
+      <rect x="153" y="260" width="6" height="20" rx="1.5" fill="#182938" stroke="#7da3ba" stroke-width="1"/>
+      <!-- Front & Back Bumpers -->
+      <rect x="107" y="292" width="6" height="10" rx="2" fill="url(#steelH)"/>
+      <rect x="199" y="292" width="6" height="10" rx="2" fill="url(#steelH)"/>
+      <!-- Back Rotatable Wheel -->
+      <g id="WheelBack" data-pivot="132,308">
+        <circle cx="132" cy="308" r="12" fill="#101a24" stroke="#3c5264" stroke-width="1.5"/>
+        <circle cx="132" cy="308" r="8.5" fill="url(#wheelRim)"/>
+        <line x1="125" y1="308" x2="139" y2="308" stroke="#24384a" stroke-width="1.6"/>
+        <line x1="132" y1="301" x2="132" y2="315" stroke="#24384a" stroke-width="1.6"/>
+        <circle cx="132" cy="308" r="3" fill="#152433"/>
+      </g>
+      <!-- Front Rotatable Wheel -->
+      <g id="WheelFront" data-pivot="180,308">
+        <circle cx="180" cy="308" r="12" fill="#101a24" stroke="#3c5264" stroke-width="1.5"/>
+        <circle cx="180" cy="308" r="8.5" fill="url(#wheelRim)"/>
+        <line x1="173" y1="308" x2="187" y2="308" stroke="#24384a" stroke-width="1.6"/>
+        <line x1="180" y1="301" x2="180" y2="315" stroke="#24384a" stroke-width="1.6"/>
+        <circle cx="180" cy="308" r="3" fill="#152433"/>
+      </g>
+    </g>
+
+    <!-- Bottom-Right Hinge Pivot Pin -->
+    <circle cx="740" cy="344" r="8" fill="url(#steelH)" stroke="#142230" stroke-width="1.5"/>
+    <circle cx="740" cy="344" r="3" fill="#142230"/>
+  </g>
+</svg>

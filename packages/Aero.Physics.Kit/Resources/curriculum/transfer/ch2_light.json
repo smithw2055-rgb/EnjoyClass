@@ -6,8 +6,8 @@
       "targetTag": "M_OPT_MIRROR_SIZE",
       "prompt": "身高 1.65 m 的同学站在竖直平面镜前 1 m 处，当他向后退到距离镜面 3 m 处时，他在镜中的像的高度是多少？",
       "options": [
-        { "key": "A", "text": "小于 1.65 m，因为离镜子越远像越小", "outcome": "retrigger_tag", "mathGapId": "math_symmetry_visual_angle" },
-        { "key": "B", "text": "仍然等于 1.65 m，只是人眼视角张角变小", "outcome": "pass" },
+        { "key": "A", "text": "仍然等于 1.65 m，只是人眼视角张角变小", "outcome": "pass" },
+        { "key": "B", "text": "小于 1.65 m，因为离镜子越远像越小", "outcome": "retrigger_tag", "mathGapId": "math_symmetry_visual_angle" },
         { "key": "C", "text": "等于 0.55 m，缩小为原来的三分之一", "outcome": "retrigger_tag", "mathGapId": "math_symmetry_visual_angle" }
       ],
       "explanation": "平面镜成像始终与物体等大（像高 = 物高 = 1.65 m）；人退远时觉得像“看起来变小”，是因为像进入人眼的视角夹角变小。"
@@ -35,15 +35,37 @@
       "explanation": "法线始终垂直于镜面。入射光线与新镜面夹角为 25°，则新入射角为 90° - 25° = 65°，由反射定律可知反射角等于入射角，也为 65°。"
     },
     {
+      "id": "tr_ch2_reflect_angle_02",
+      "targetTag": "M_OPT_REFLECT_ANGLE",
+      "prompt": "入射光线保持方向不变，当平面镜绕入射点逆时针转动 10° 时，法线和反射光线分别转过多少度？",
+      "options": [
+        { "key": "A", "text": "法线转 10°，反射光线转 10°", "outcome": "retrigger_tag", "mathGapId": "math_complementary_angle" },
+        { "key": "B", "text": "法线转 10°，反射光线转 20°", "outcome": "pass" },
+        { "key": "C", "text": "法线不动，反射光线转 10°", "outcome": "retrigger_tag", "mathGapId": "math_complementary_angle" }
+      ],
+      "explanation": "法线与镜面垂直，镜面转 10° 时法线同步转 10°，导致入射角与反射角各变化 10°，两者夹角（入射光线与反射光线夹角）变化 20°，故反射光线转过 20°。"
+    },
+    {
       "id": "tr_ch2_pinhole_01",
       "targetTag": "M_OPT_SHADOW_IMAGE",
       "prompt": "晴朗的夏日，树荫下地面上常常出现许多圆形的亮斑。把树叶间的缝隙换成更小的三角形孔，地面上亮斑的形状及成因是什么？",
       "options": [
-        { "key": "A", "text": "三角形亮斑，是树叶缝隙的影子", "outcome": "retrigger_tag", "mathGapId": "math_similar_triangle" },
-        { "key": "B", "text": "圆形亮斑，是太阳通过小孔成的倒立实像", "outcome": "pass" },
+        { "key": "A", "text": "圆形亮斑，是太阳通过小孔成的倒立实像", "outcome": "pass" },
+        { "key": "B", "text": "三角形亮斑，是树叶缝隙的影子", "outcome": "retrigger_tag", "mathGapId": "math_similar_triangle" },
         { "key": "C", "text": "三角形亮斑，是太阳经过小孔成的虚像", "outcome": "retrigger_tag", "mathGapId": "math_similar_triangle" }
       ],
       "explanation": "只要孔径足够小，小孔成像的形状只与发光物体（太阳）的形状一致，与小孔本身是圆形还是三角形无关，属于光沿直线传播形成的倒立实像。"
+    },
+    {
+      "id": "tr_ch2_pinhole_02",
+      "targetTag": "M_OPT_SHADOW_IMAGE",
+      "prompt": "在小孔成像实验中，保持点燃的蜡烛和光屏位置不变，只把带小孔的挡板向蜡烛方向移动一段距离，光屏上的倒立烛焰像会怎样变化？",
+      "options": [
+        { "key": "A", "text": "保持原来大小不变", "outcome": "retrigger_tag", "mathGapId": "math_similar_triangle" },
+        { "key": "B", "text": "变小且变为正立的像", "outcome": "retrigger_tag", "mathGapId": "math_similar_triangle" },
+        { "key": "C", "text": "变大（像距与物距之比增大）", "outcome": "pass" }
+      ],
+      "explanation": "由光的直线传播与相似三角形关系，像高与物高之比等于像距与物距之比。小孔板移近蜡烛时物距减小、像距增大，因此倒立实像变大。"
     },
     {
       "id": "tr_ch2_dispersion_color_01",
@@ -55,6 +77,17 @@
         { "key": "C", "text": "上衣绿色，长裙黄色", "outcome": "retrigger_tag", "mathGapId": "math_rgb_set_filter" }
       ],
       "explanation": "白色上衣能反射所有色光，故反射绿光呈绿色；红色长裙只反射红光、吸收其他色光，绿光被全部吸收没有光反射进人眼，故呈黑色。"
+    },
+    {
+      "id": "tr_ch2_dispersion_color_02",
+      "targetTag": "M_OPT_COLOR_DISPERSION",
+      "prompt": "将一束白光依次串联通过一块理想红色滤光片和一块只透蓝光的理想蓝色滤光片，最后在白色光屏上会观察到什么现象？",
+      "options": [
+        { "key": "A", "text": "呈现紫色亮斑（红光与蓝光混合）", "outcome": "retrigger_tag", "mathGapId": "math_rgb_set_filter" },
+        { "key": "B", "text": "几乎没有光透过，光屏呈暗黑色", "outcome": "pass" },
+        { "key": "C", "text": "呈现白色亮斑", "outcome": "retrigger_tag", "mathGapId": "math_rgb_set_filter" }
+      ],
+      "explanation": "透明滤光片只允许与其颜色相同的色光透过。白光穿过红滤片后仅剩红光，再遇到只透蓝光的滤片时红光被吸收阻挡，串联滤光取交集为空，不同于色光叠加。"
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "format": "aeroproj-v2",
+  "projectName": "EnjoyClass_Studio",
+  "engineVersion": "0.2.0",
+  "capabilities": ["ui", "motion", "script"],
+  "startupXamlPath": "Data/MainWindow.xaml",
+  "startupScenePath": "",
+  "runtimeExecutable": "",
+  "runtimeArgs": "",
+  "useTextOfpaShards": false,
+  "defaultRenderMode": "UI",
+  "targetWidth": 1520,
+  "targetHeight": 900,
+  "inputActions": [
+    {
+      "actionName": "Confirm",
+      "keys": ["Enter", "Space"],
+      "mouseButtons": ["Left"],
+      "axisName": "",
+      "axisScale": 1.0
+    }
+  ]
+}

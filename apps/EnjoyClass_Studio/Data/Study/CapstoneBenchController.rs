@@ -1,5 +1,7 @@
+// @aero-asset guid=54eedeb7-e0ff-5d6a-afd9-b737727db3f1
 module EnjoyClass.Studio;
 
+import Aero.Native;
 import Aero.UI;
 import Aero.Physics.Kit;
 import RealScript.Math;
@@ -37,13 +39,15 @@ public class CapstoneBenchController
                 _win.CapstoneReference.Text = G8ACapstone.At(_store.CapstoneIndex)[4];
             }
         };
+        if (_win.BtnCapstoneLab != null) { _win.BtnCapstoneLab.Click += (object s, RoutedEventArgs e) => { LaunchCapstoneLab(_store.CapstoneIndex); }; }
 
         _win.Bench.Parts = _win.BenchView;
         _win.Bench.Changed = (int id) => { SyncExtra(); };
         _win.BtnExtraSpeedCheck.Click += (object s, RoutedEventArgs e) => { CheckSpeedReading(); };
-        _win.BtnExtraBack.Click += (object s, RoutedEventArgs e) => { _win.Lessons.OpenLesson(_store.Section); };
+        _win.BtnExtraBack.Click += (object s, RoutedEventArgs e) => { Host_PlaySound("ec-audio:stop", 0.0f); _win.Lessons.OpenLesson(_store.Section); };
         _win.BtnExtraMode.Click += (object s, RoutedEventArgs e) => { _win.Bench.Cycle(); };
-        _win.BtnExtraReset.Click += (object s, RoutedEventArgs e) => { _win.Bench.Start(_win.Bench.Id); };
+        if (_win.BtnExtraListen != null) { _win.BtnExtraListen.Click += (object s, RoutedEventArgs e) => { PlayExtraAcousticDemo(); }; }
+        _win.BtnExtraReset.Click += (object s, RoutedEventArgs e) => { Host_PlaySound("ec-audio:stop", 0.0f); _win.Bench.Start(_win.Bench.Id); };
         _win.BtnExtraPredictA.Click += (object s, RoutedEventArgs e) => { SetBenchPrediction(1); };
         _win.BtnExtraPredictB.Click += (object s, RoutedEventArgs e) => { SetBenchPrediction(2); };
         _win.BtnExtraReference.Click += (object s, RoutedEventArgs e) => { _win.OpenReferenceLab(); };
@@ -67,6 +71,19 @@ public class CapstoneBenchController
         _win.CapstoneStatus.Text = _store.CapstoneEvidence[index] == "" ? "未记录" : "已记录；可查看参考进行自评。";
         _win.BtnCapstoneReference.IsEnabled = _store.CapstoneEvidence[index] != "";
         _win.SwitchRoute(10);
+    }
+
+    public void LaunchCapstoneLab(int idx)
+    {
+        if (idx == 0) { _win.SwitchRoute(5); return; } // INTRO -> Ch5 incline cart timing
+        if (idx == 1) { _win.Lessons.OpenLesson(2); _win.Lessons.GoToLessonLab(); return; } // CAP-01 -> 1.3 noise control bench 102
+        if (idx == 2) { _win.Lessons.OpenLesson(6); _win.Lessons.GoToLessonLab(); return; } // CAP-02 -> 2.3 plane mirror bench 106
+        if (idx == 3) { _win.SwitchRoute(3); _win.Ch3.FCm = 10.0f; _win.Ch3.UCm = 25.0f; _win.Ch3.Sync(true); return; } // CAP-03 -> Ch3 convex lens
+        if (idx == 4) { _win.SwitchRoute(4); _win.Ch4.ShowHypoPlateau(); return; } // CAP-04 -> Ch4 crystal melt
+        if (idx == 5) { _win.Lessons.OpenLesson(19); _win.Lessons.GoToLessonLab(); return; } // CAP-05 -> 5.2 speed bench 119
+        if (idx == 6) { _win.SwitchRoute(1); _win.Ch1.SetSubMode(2); _win.Ch1.TriggerPluckOrTone(3); return; } // PRJ-01 -> Ch1 oscilloscope ruler/mic lab
+        if (idx == 7) { _win.Lessons.OpenLesson(11); _win.Lessons.GoToLessonLab(); return; } // PRJ-03 -> 3.4 telescope/lens app bench 111
+        _win.Lessons.OpenLesson(16); _win.Lessons.GoToLessonLab(); // PRJ-04 -> 4.4 freezer frost/condensation bench 116
     }
 
     public void RecordCapstone()
@@ -158,10 +175,51 @@ public class CapstoneBenchController
         return !_store.RequiresEvidence() || (_store.Predictions[_store.Section] != 0 && bench.EvidenceReady() && bench.ConditionKey() > 0);
     }
 
+    public void PlayExtraAcousticDemo()
+    {
+        FreeBench bench = _win.Bench;
+        if (bench == null) { return; }
+        if (bench.Id == 100)
+        {
+            float amp = Math.Clampf(bench.A.Value() / 100.0f, 0.0f, 1.0f);
+            if (bench.Mode == 1 || amp <= 0.01f)
+            {
+                Host_PlaySound("ec-audio:stop", 0.0f);
+            }
+            else if (bench.Mode == 2)
+            {
+                float pKpa = Math.Clampf(bench.B.Value() * 1.013f, 0.0f, 101.3f);
+                Host_PlaySound("ec-audio:play|src=bell_vacuum|freq=920|amp=" + LabPresetsCatalog.Fmt1(amp) + "|pressure=" + LabPresetsCatalog.Fmt1(pKpa), 0.72f);
+            }
+            else
+            {
+                Host_PlaySound("ec-audio:pluck|src=sine|freq=440|amp=" + LabPresetsCatalog.Fmt1(amp), 0.72f);
+            }
+            return;
+        }
+        if (bench.Id == 102)
+        {
+            float srcAmp = Math.Clampf((bench.A.Value() - 35.0f) / 65.0f, 0.15f, 1.0f);
+            Host_PlaySound("ec-audio:play|src=noise|freq=440|amp=" + LabPresetsCatalog.Fmt1(srcAmp) + "|noise_mode=" + ("" + bench.Mode), 0.65f);
+            return;
+        }
+        if (bench.Id == 103 && bench.Mode < 3)
+        {
+            float freq = bench.A.Value();
+            float amp = Math.Clampf(bench.B.Value() / 100.0f, 0.0f, 1.0f);
+            Host_PlaySound("ec-audio:play|src=sweep|freq=" + LabPresetsCatalog.Fmt1(freq) + "|amp=" + LabPresetsCatalog.Fmt1(amp), 0.55f);
+        }
+    }
+
     public void SyncExtra()
     {
         FreeBench bench = _win.Bench;
         int sec = _store.Section;
+        if (_win.BtnExtraListen != null)
+        {
+            bool showAudio = (bench.Id == 100 || bench.Id == 102 || (bench.Id == 103 && bench.Mode < 3));
+            _win.BtnExtraListen.Visibility = showAudio ? Visibility.Visible : Visibility.Collapsed;
+        }
         _win.ExtraMode.Text = bench.ModeName();
         _win.ExtraA.Text = bench.A.Name + "   " + (bench.Hidden(1) ? "待估读" : bench.A.Reading());
         _win.ExtraB.Text = bench.B.Name + "   " + (bench.Hidden(2) ? "待估读" : bench.B.Reading());
@@ -196,7 +254,7 @@ public class CapstoneBenchController
         _win.BtnExtraReference.Visibility = (sec == 6 || sec == 14 || sec == 15) ? Visibility.Visible : Visibility.Collapsed;
         bool readyToOperate = !_store.RequiresEvidence() || _store.Predictions[sec] != 0;
         bench.Visibility = readyToOperate ? Visibility.Visible : Visibility.Hidden;
-        _win.BenchView.Visibility = bench.Visibility;
+        _win.BenchView.Visibility = (readyToOperate && bench.NeedsBackdrop()) ? Visibility.Visible : Visibility.Hidden;
         _win.BtnExtraMode.IsEnabled = readyToOperate;
         _win.BtnExtraAMinus.IsEnabled = readyToOperate;
         _win.BtnExtraAPlus.IsEnabled = readyToOperate;

@@ -68,6 +68,11 @@ LabDispatchResult KinematicsEngine::DispatchAction(
             observedUniform_ = true;
         } else if (action.stringValue == "uniform_accel") {
             Configure(MotionMode::UniformAccel, 0.0, 0.0, 0.5);
+        } else if (action.stringValue == "stop_segment") {
+            Configure(MotionMode::Stationary, 5.0, 0.0, 0.0);
+            observedStationary_ = true;
+        } else if (action.stringValue == "free_drag") {
+            Configure(MotionMode::UniformLinear, 0.0, 0.0, 0.0);
         } else {
             res.accepted = false;
             res.errorMessage = "unknown motion mode";
@@ -88,6 +93,11 @@ LabDispatchResult KinematicsEngine::DispatchAction(
         currentTSec_ = std::max(0.0, action.numericValue);
         sessionSnapshot_.PushAction(action);
         sessionSnapshot_.stage = InquiryStage::MicroModelView;
+        res.accepted = true;
+    } else if (action.controlId == "cart_free_drag_m") {
+        Configure(MotionMode::Stationary, std::max(0.0, action.numericValue), 0.0, 0.0);
+        sessionSnapshot_.PushAction(action);
+        sessionSnapshot_.stage = InquiryStage::HandsOnInquiry;
         res.accepted = true;
     } else if (action.controlId == "graph_match_st_horizontal" ||
                action.controlId == "graph_match_vt_horizontal") {
@@ -237,6 +247,12 @@ PursuitMeetResult KinematicsEngine::SolvePursuitOrMeet(
     PursuitMeetResult res;
     const double gap = std::max(0.0, initialGapM);
     const double closingSpeed = oppositeDirection ? (vAMs + vBMs) : (vAMs - vBMs);
+    if (gap <= kMinPositive && !oppositeDirection && std::fabs(closingSpeed) <= kMinPositive) {
+        res.willMeet = true;
+        res.meetTimeSec = 0.0;
+        res.meetPositionM = 0.0;
+        return res;
+    }
     if (closingSpeed <= kMinPositive) {
         res.willMeet = false;
         return res;
@@ -277,8 +293,8 @@ KinematicsState KinematicsEngine::BuildKinematicsState(
     state.vMs = sample.velocityMs;
     state.accelMs2 = sample.accelMs2;
     state.stSlope = sample.velocityMs;
-    state.stHorizontal = (mode_ == MotionMode::Stationary);
-    state.vtHorizontal = (mode_ == MotionMode::Stationary || mode_ == MotionMode::UniformLinear);
+    state.stHorizontal = (std::fabs(sample.velocityMs) < 1e-6 && std::fabs(sample.accelMs2) < 1e-6);
+    state.vtHorizontal = (std::fabs(sample.accelMs2) < 1e-6);
     state.segmentLabel = std::string(segmentLabel);
     state.cursorLocked = cursorLocked;
     return state;

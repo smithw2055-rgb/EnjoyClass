@@ -297,12 +297,16 @@ ReflectionResult OpticsEngine::EvaluateReflection(
     ReflectionResult res;
     res.mirrorRotationDeg = Clamp(mirrorRotationDeg, -25.0, 25.0);
     res.normalRotationDeg = res.mirrorRotationDeg;
-    res.reflectedDeflectionDeg = 2.0 * res.mirrorRotationDeg;
     const double baseSurfaceDeg = Clamp(surfaceAngleDeg, 1.0, 89.0);
-    const double effectiveIncident = Clamp((90.0 - baseSurfaceDeg) + res.mirrorRotationDeg, 0.0, 89.0);
-    res.incidentAngleDeg = effectiveIncident;
-    res.reflectedAngleDeg = effectiveIncident; // Law of reflection: r == i
-    res.surfaceAngleDeg = 90.0 - effectiveIncident;
+    const double baseIncident = 90.0 - baseSurfaceDeg;
+    const double rawIncident = baseIncident + res.mirrorRotationDeg;
+    const double signedEffective = (rawIncident >= 0.0)
+        ? std::min(rawIncident, 89.0)
+        : std::max(rawIncident, -89.0);
+    res.incidentAngleDeg = std::fabs(signedEffective);
+    res.reflectedAngleDeg = res.incidentAngleDeg; // Law of reflection: r == i
+    res.reflectedDeflectionDeg = 2.0 * (signedEffective - baseIncident);
+    res.surfaceAngleDeg = 90.0 - res.incidentAngleDeg;
     res.screenFolded = screenFolded;
     res.coplanarVisible = !screenFolded;
     res.diffuseSurface = diffuseSurface;
@@ -343,8 +347,14 @@ DispersionColorResult OpticsEngine::EvaluateDispersionColor(
     DispersionColorResult res;
     res.prismActive = prismActive;
     res.secondPrismRecombine = secondPrismRecombine;
-    res.redDeviationDeg = 37.2;
-    res.violetDeviationDeg = 41.8;
+    if (!prismActive || secondPrismRecombine) {
+        res.redDeviationDeg = 0.0;
+        res.violetDeviationDeg = 0.0;
+    } else {
+        // Dense flint 60° prism nominal dispersion angles (red bends less than violet)
+        res.redDeviationDeg = 37.2;
+        res.violetDeviationDeg = 41.8;
+    }
     res.illuminationR = illuminationR;
     res.illuminationG = illuminationG;
     res.illuminationB = illuminationB;
@@ -574,8 +584,8 @@ LabDispatchResult OpticsEngine::DispatchAction(
             res.accepted = true;
         } else if (action.controlId == "incident_angle_deg") {
             const double inc = Clamp(action.numericValue, 0.0, 89.0);
-            reflectSurfaceAngleDeg_ = Clamp(90.0 - inc, 1.0, 89.0);
-            reflectMirrorRotDeg_ = 0.0;
+            const double baseInc = inc - reflectMirrorRotDeg_;
+            reflectSurfaceAngleDeg_ = Clamp(90.0 - baseInc, 1.0, 89.0);
             sessionSnapshot_.PushAction(action);
             sessionSnapshot_.SetVisualCheck("normal_reference_protractor_checked", true, action.timestampMs);
             res.accepted = true;

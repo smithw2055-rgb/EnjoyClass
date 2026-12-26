@@ -23,11 +23,11 @@ int main() {
     const std::string root = std::string(ENJOYCLASS_CURRICULUM_ROOT);
     const std::size_t loadedCount = loader.LoadCurriculumRoot(root);
 
-    // 1. All 29 transfer items across 5 chapters loaded from real Resources/curriculum/transfer/*.json
-    Require(loadedCount == 29u, "expected 29 Grade-8 Fall transfer items across 5 chapters");
-    Require(loader.TransferItems().size() == 29u, "stored transfer item count == 29");
+    // 1. All 32 transfer items across 5 chapters loaded from real Resources/curriculum/transfer/*.json
+    Require(loadedCount == 32u, "expected 32 Grade-8 Fall transfer items across 5 chapters");
+    Require(loader.TransferItems().size() == 32u, "stored transfer item count == 32");
     Require(loader.QuestionsForChapter(1).size() == 6u, "Ch1 has 6 transfer items");
-    Require(loader.QuestionsForChapter(2).size() == 5u, "Ch2 has 5 transfer items");
+    Require(loader.QuestionsForChapter(2).size() == 8u, "Ch2 has 8 transfer items");
     Require(loader.QuestionsForChapter(3).size() == 6u, "Ch3 has 6 transfer items");
     Require(loader.QuestionsForChapter(4).size() == 6u, "Ch4 has 6 transfer items");
     Require(loader.QuestionsForChapter(5).size() == 6u, "Ch5 has 6 transfer items");
@@ -41,6 +41,9 @@ int main() {
     const auto qColor = loader.SelectQuestionForTag("M_OPT_COLOR_DISPERSION");
     Require(qColor.has_value() && qColor->itemId == "tr_ch2_dispersion_color_01",
             "M_OPT_COLOR_DISPERSION maps cleanly to transfer question");
+    const auto qColor2 = loader.SelectQuestionForTag("M_OPT_COLOR_DISPERSION", qColor->itemId);
+    Require(qColor2.has_value() && qColor2->itemId == "tr_ch2_dispersion_color_02",
+            "M_OPT_COLOR_DISPERSION rotates to second isomorphic question");
     const std::string qJson = CurriculumAssetLoader::SerializeTransferItemJson(*qColor);
     Require(qJson.find("\"target_tag\":\"M_OPT_COLOR_DISPERSION\"") != std::string::npos, "serialized JSON has target_tag");
     Require(qJson.find("\"math_gap_id\":\"math_rgb_set_filter\"") != std::string::npos, "serialized JSON preserves math_gap_id");
@@ -71,6 +74,6 @@ int main() {
     Require(rendered.find("160 cm") != std::string::npos, "rendered template interpolates {image_height_cm}");
     Require(rendered.find('{') == std::string::npos, "no unresolved placeholders remain");
 
-    std::cout << "enjoyclass_curriculum_loader_tests passed (29 transfer items, 15 data-driven tag rules, template rendering verified).\n";
+    std::cout << "enjoyclass_curriculum_loader_tests passed (32 transfer items, 15 data-driven tag rules, template rendering verified).\n";
     return 0;
 }

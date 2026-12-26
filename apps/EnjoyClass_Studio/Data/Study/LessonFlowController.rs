@@ -1,3 +1,4 @@
+// @aero-asset guid=0bf41fe2-3b2c-5adf-952a-19992c6241ea
 module EnjoyClass.Studio;
 
 import Aero.UI;
@@ -87,6 +88,7 @@ public class LessonFlowController
         _win.SectionTab4.Visibility = _win.SectionLabel4 == "" ? Visibility.Collapsed : Visibility.Visible;
         _win.StudyTitle.Text = _store.CurrentLesson.Title;
         _win.StudyGoal.Text = _store.CurrentLesson.Goal;
+        if (_win.StudyLinkBanner != null) { _win.StudyLinkBanner.Text = FallLesson.KnowledgeLinkText(index); }
         _win.StudyPractice.Text = _store.CurrentLesson.Practice[0];
         ShowSolution = false;
         DisplaySolution();
@@ -186,7 +188,7 @@ public class LessonFlowController
         {
             _store.Misses[sec] = _store.Misses[sec] + 1;
             _store.MarkDirty();
-            _win.StudyFeedback.Text = "再想一想。 " + (phase == 0 ? q[5] : lesson.Practice[2]);
+            _win.StudyFeedback.Text = "再想一想。" + (phase == 0 ? (" " + q[5]) : " 请核对题干条件与物理公式，回看上方「观察要点」后重试。");
             return;
         }
         _store.Phase[sec] = phase + 1;

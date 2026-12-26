@@ -82,7 +82,7 @@ public class DynamicMisconceptionBook
     {
         DynamicMisconceptionBook b = new DynamicMisconceptionBook();
         // Chapter 1: Sound
-        b.Upsert(MakeEntry("M_SOUND_PITCH_LOUDNESS", "音调与响度混淆", 1, "ch01_oscilloscope", 0, -1,
+        b.Upsert(MakeEntry("M_SOUND_PITCH_LOUDNESS", "音调与响度混淆", 1, "ch01_oscilloscope", 2, -1,
             "math_wave_axes", "横轴看周期疏密(频率→音调)，纵轴看最大振幅(响度)。"));
         b.Upsert(MakeEntry("M_SOUND_SPEED_LOUDNESS", "误以为响度越大声速越快", 1, "ch01_echo_vacuum", 0, 0,
             "math_ratio_svt", "用 v = s/t 检查：两列波走过相同距离用时相等，声速只取决于介质与温度。"));
@@ -94,7 +94,7 @@ public class DynamicMisconceptionBook
         b.Upsert(MakeEntry("M_OPT_REFLECT_ANGLE", "把光线与镜面夹角当入射角", 2, "ch02_reflection_protractor", 1, -1,
             "math_complementary_angle", "法线垂直镜面，入射角与光线-镜面夹角互余(之和 90°)。"));
         b.Upsert(MakeEntry("M_OPT_SHADOW_IMAGE", "混淆小孔成像与影子成因", 2, "ch02_pinhole_shadow", 2, -1,
-            "math_similar_triangle", "小孔成像是直线汇聚的倒立实像(与孔形无关)，影子是挡光暗区。"));
+            "math_similar_triangle", "小孔成像是直线选束形成的倒立实像(与孔形无关)，影子是挡光暗区。"));
         b.Upsert(MakeEntry("M_OPT_COLOR_DISPERSION", "单色光下物体颜色判断错", 2, "ch02_dispersion_color", 0, 4,
             "math_rgb_set_filter", "不透明物体只反射匹配色光；红裙在纯蓝光下反射交集为空呈黑色。"));
         // Chapter 3: Refraction & Lenses

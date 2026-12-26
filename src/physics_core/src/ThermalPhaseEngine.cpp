@@ -10,7 +10,7 @@ namespace {
 constexpr double kMinHeatPowerW = 0.0;
 constexpr double kMaxHeatPowerW = 150.0;
 constexpr double kSolidHeatCapacityJPerC = 200.0;
-constexpr double kLiquidHeatCapacityJPerC = 200.0;
+constexpr double kLiquidHeatCapacityJPerC = 400.0; // c_water ≈ 2 * c_ice (AB slope ~2x CD slope)
 constexpr double kCrystalLatentHeatJ = 2000.0;
 constexpr double kParaffinHeatCapacityJPerC = 140.0;
 constexpr double kThermalConductanceWPerC = 4.5;
@@ -157,9 +157,10 @@ void ThermalPhaseEngine::AdvanceTime(double dtSec) noexcept {
     }
 
     double energyJ = heatInputW_ * dt;
+    const double bathBpC = ComputeBoilingPointC(pressureKpa_);
     if (!IsCrystalline(substance_)) {
         // Amorphous paraffin: continuous softening and monotonic temperature rise, no plateau.
-        tempC_ = std::min(100.0, tempC_ + energyJ / kParaffinHeatCapacityJPerC);
+        tempC_ = std::min(bathBpC, tempC_ + energyJ / kParaffinHeatCapacityJPerC);
         latticePotentialRatio_ = Clamp((tempC_ - 45.0) / 25.0, 0.0, 1.0);
         return;
     }
@@ -191,9 +192,9 @@ void ThermalPhaseEngine::AdvanceTime(double dtSec) noexcept {
         energyJ -= neededToMelt;
     }
 
-    // Segment 3 (CD): Liquid warming after full lattice breakdown.
+    // Segment 3 (CD): Liquid warming capped at boiling point for current pressure.
     if (energyJ > 0.0) {
-        tempC_ = std::min(100.0, tempC_ + energyJ / kLiquidHeatCapacityJPerC);
+        tempC_ = std::min(bathBpC, tempC_ + energyJ / kLiquidHeatCapacityJPerC);
     }
 }
 
@@ -252,7 +253,7 @@ DoubleCupResult ThermalPhaseEngine::EvaluateDoubleCup(
     res.deltaTC = res.outerTempC - res.innerTempC;
     res.heatFluxW = (res.deltaTC > 0.0) ? (res.deltaTC * kThermalConductanceWPerC) : 0.0;
     // Boiling requires BOTH reaching boiling point AND continuous net heat absorption (deltaT > 0).
-    res.innerBoiling = (res.innerTempC >= res.innerBoilingPointC - 0.15) && (res.heatFluxW > 0.1);
+    res.innerBoiling = (res.innerTempC >= res.innerBoilingPointC - 0.02) && (res.heatFluxW > 0.1);
     return res;
 }
 
@@ -428,6 +429,16 @@ LabDispatchResult ThermalPhaseEngine::DispatchAction(
             res.accepted = true;
         } else if (action.controlId == "advance_time_s") {
             AdvanceTime(action.numericValue);
+            sessionSnapshot_.PushAction(action);
+            if (observedPlateau_) {
+                sessionSnapshot_.SetVisualCheck("bc_plateau_energy_inspected", true, action.timestampMs);
+                sessionSnapshot_.stage = InquiryStage::MicroModelView;
+            }
+            res.accepted = true;
+        } else if (action.controlId == "set_time_s") {
+            const double targetSec = std::max(0.0, action.numericValue);
+            ResetMeltingStateForSubstance();
+            AdvanceTime(targetSec);
             sessionSnapshot_.PushAction(action);
             if (observedPlateau_) {
                 sessionSnapshot_.SetVisualCheck("bc_plateau_energy_inspected", true, action.timestampMs);

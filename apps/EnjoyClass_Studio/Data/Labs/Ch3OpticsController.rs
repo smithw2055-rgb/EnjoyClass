@@ -1,3 +1,4 @@
+// @aero-asset guid=69b905d7-c33b-5e1c-b341-355f9b2ea18a
 module EnjoyClass.Studio;
 
 import Aero.UI;
@@ -24,6 +25,25 @@ public class Ch3OpticsController
         if (_win.Tutor != null && _win.Tutor.CoreClient != null)
         {
             _win.Tutor.CoreClient.DispatchAction("ch03_convex_lens", controlId, eventType, numVal, strVal);
+        }
+    }
+
+    public void DispatchControl(string controlId, string eventType, float numVal, string strVal)
+    {
+        DispatchCore(controlId, eventType, numVal, strVal);
+    }
+
+    public void NotifyScreenDragEnd()
+    {
+        bool triggeredVirtual = false;
+        if (_win.Tutor != null && _win.Tutor.CoreClient != null)
+        {
+            triggeredVirtual = _win.Tutor.CoreClient.TrackLensScreenDrag(UCm, FCm, ScreenCm);
+        }
+        Sync(false);
+        if (triggeredVirtual && _win.Tutor != null)
+        {
+            _win.Tutor.NotifyVirtualImageScreenTrap();
         }
     }
 
@@ -83,8 +103,8 @@ public class Ch3OpticsController
     public void Sync(bool autoFocus)
     {
         float denom = UCm - FCm;
-        bool isAtFocus = Math.Absf(denom) < 0.05f;
-        bool isReal = denom >= 0.05f;
+        bool isAtFocus = Math.Absf(denom) <= 0.25f;
+        bool isReal = denom > 0.25f;
         float vCm = isAtFocus ? 999.0f : (UCm * FCm) / denom;
         float mag = isAtFocus ? 0.0f : (-vCm / UCm);
 
@@ -107,12 +127,12 @@ public class Ch3OpticsController
         }
         else if (isReal)
         {
-            if (UCm > FCm * 2.0f + 0.05f)
+            if (UCm > FCm * 2.0f + 0.40f)
             {
                 _win.Ch3RegimeText = "成像性质：倒立、缩小、实像（照相机原理）";
                 _win.Ch3DetailText = "u > 2f，像距在 f 与 2f 之间。到达像点光线：" + (BlockUpper ? "10/20 条（亮度 50%）" : "20/20 条（亮度 100%）") + "。";
             }
-            else if (Math.Absf(UCm - FCm * 2.0f) <= 0.05f)
+            else if (Math.Absf(UCm - FCm * 2.0f) <= 0.40f)
             {
                 _win.Ch3RegimeText = "成像性质：倒立、等大、实像（测焦距临界点）";
                 _win.Ch3DetailText = "u = 2f 时 v = 2f，像与物等大，可用于测量凸透镜焦距。";
@@ -120,7 +140,7 @@ public class Ch3OpticsController
             else
             {
                 _win.Ch3RegimeText = "成像性质：倒立、放大、实像（投影仪原理）";
-                _win.Ch3DetailText = "f < u < 2f，像距 v > 2f，放大倍数 |" + LabPresetsCatalog.Fmt1(mag) + "| 倍。";
+                _win.Ch3DetailText = "f < u < 2f，像距 v > 2f，放大倍数 " + LabPresetsCatalog.Fmt1(Math.Absf(mag)) + " 倍。";
             }
         }
         else
@@ -135,6 +155,7 @@ public class Ch3OpticsController
         }
         RefreshSnapshot();
         if (_win.ActiveRoute == 3 && st != null) { _win.SnapshotPreview = st.SnapshotJson; }
+        if (_win.ActiveRoute == 3 && _win.Stage != null) { _win.Stage.SyncAll(); }
         BindingEngine.Flush();
     }
 
@@ -143,10 +164,10 @@ public class Ch3OpticsController
         InquiryLabState st = _win.StateCh3;
         if (st == null) { return; }
         float denom = UCm - FCm;
-        bool isAtFocus = Math.Absf(denom) < 0.05f;
-        bool isReal = denom >= 0.05f;
+        bool isAtFocus = Math.Absf(denom) <= 0.25f;
+        bool isReal = denom > 0.25f;
         float vCm = isAtFocus ? 0.0f : (UCm * FCm) / denom;
-        float blur = isReal ? (Math.Absf(ScreenCm - vCm) * 0.22f) : 0.0f;
+        float blur = isReal ? (Math.Absf(ScreenCm - vCm) * 0.22f) : 1.0f;
         string blkStr = BlockUpper ? "top_half" : "none";
         string raysStr = BlockUpper ? "10" : "20";
         string brightStr = BlockUpper ? "0.50" : "1.00";

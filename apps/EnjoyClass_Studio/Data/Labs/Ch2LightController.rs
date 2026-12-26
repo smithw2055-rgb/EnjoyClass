@@ -1,3 +1,4 @@
+// @aero-asset guid=39b1099f-5c66-55e4-9f4f-25437f3d1318
 module EnjoyClass.Studio;
 
 import Aero.UI;
@@ -36,6 +37,11 @@ public class Ch2LightController
         {
             _win.Tutor.CoreClient.DispatchAction(CurrentLabId(), controlId, eventType, numVal, strVal);
         }
+    }
+
+    public void DispatchControl(string controlId, string eventType, float numVal, string strVal)
+    {
+        DispatchCore(controlId, eventType, numVal, strVal);
     }
 
     public float EffectiveIncidentDeg()
@@ -162,15 +168,17 @@ public class Ch2LightController
         }
         else if (SubMode == 1)
         {
-            float defl = 2.0f * MirrorRotDeg;
+            float defl = 2.0f * (effInc - (90.0f - ReflectSurfDeg));
             _win.Ch2SummaryTitle = "反射定律量角器：入射角 i = 反射角 r = " + LabPresetsCatalog.Fmt1(effInc) + " 度 | 反射光线偏转 " + LabPresetsCatalog.Fmt1(defl) + " 度";
-            _win.Ch2SummaryDetail = "法线始终垂直于镜面（0 度基准）：镜面转过 " + LabPresetsCatalog.Fmt1(MirrorRotDeg) + " 度时，法线同步转 " + LabPresetsCatalog.Fmt1(MirrorRotDeg) + " 度，反射光线转 2 倍角度。";
+            _win.Ch2SummaryDetail = "法线始终垂直于镜面（0 度基准）：镜面转过 " + LabPresetsCatalog.Fmt1(MirrorRotDeg) + " 度时，法线同步转 " + LabPresetsCatalog.Fmt1(MirrorRotDeg) + " 度，反射光线偏转 2 倍角度（受镜面范围限制）。";
             if (_win.ActiveRoute == 2) { _win.TelemetryReadout = "Ch2 光现象 | 反射量角器 i=r=" + LabPresetsCatalog.Fmt1(effInc) + " 度"; }
         }
         else
         {
-            _win.Ch2SummaryTitle = ShadowCompare ? "影子对照模式：不透明障碍物挡光形成的暗区" : ("小孔成像孔径 = " + LabPresetsCatalog.Fmt1(PinholeApMm) + " mm | " + (PinholeApMm <= 8.0f ? "清晰倒立实像（与孔形无关）" : "孔径过大糊成孔形亮斑"));
-            _win.Ch2SummaryDetail = "小孔只允许各物点的一小束光沿直线通过。来自不同物点的光在孔处交叉，在屏上形成倒像；孔足够小时，孔形不决定像形。";
+            _win.Ch2SummaryTitle = ShadowCompare ? "影子对照模式：不透明障碍物挡光形成的暗区" : ("小孔成像孔径 = " + LabPresetsCatalog.Fmt1(PinholeApMm) + " mm | " + (PinholeApMm <= 8.0f ? "清晰倒立实像（与孔形无关）" : (PinholeApMm < 25.0f ? "模糊过渡光斑" : "孔径过大糊成孔形亮斑")));
+            _win.Ch2SummaryDetail = ShadowCompare
+                ? "影子是不透明物体挡住直线传播的光线后在光屏上留下的暗区，不是物体所成的像；切回小孔模式可对比倒立实像。"
+                : "小孔只允许各物点的一小束光沿直线通过。来自不同物点的光在孔处交叉，在屏上形成倒像；孔足够小时，孔形不决定像形。";
             if (_win.ActiveRoute == 2) { _win.TelemetryReadout = "Ch2 光现象 | 小孔孔径 " + LabPresetsCatalog.Fmt1(PinholeApMm) + " mm"; }
         }
 
@@ -181,6 +189,7 @@ public class Ch2LightController
         }
         RefreshSnapshot();
         if (_win.ActiveRoute == 2 && st != null) { _win.SnapshotPreview = st.SnapshotJson; }
+        if (_win.ActiveRoute == 2 && _win.Stage != null) { _win.Stage.SyncAll(); }
         BindingEngine.Flush();
     }
 

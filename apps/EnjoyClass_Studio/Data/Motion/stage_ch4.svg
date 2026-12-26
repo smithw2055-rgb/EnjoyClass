@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
+  <defs>
+    <linearGradient id="castIron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8da5b5"/>
+      <stop offset="28%" stop-color="#4e6475"/>
+      <stop offset="72%" stop-color="#273847"/>
+      <stop offset="100%" stop-color="#13202c"/>
+    </linearGradient>
+    <linearGradient id="chromeH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#35495a"/>
+      <stop offset="24%" stop-color="#98b2c4"/>
+      <stop offset="46%" stop-color="#f2f9fd"/>
+      <stop offset="72%" stop-color="#758fa1"/>
+      <stop offset="100%" stop-color="#324657"/>
+    </linearGradient>
+    <linearGradient id="chromeV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dfeef6"/>
+      <stop offset="32%" stop-color="#87a1b3"/>
+      <stop offset="68%" stop-color="#3c5264"/>
+      <stop offset="100%" stop-color="#7690a3"/>
+    </linearGradient>
+    <linearGradient id="beakerGlass" x1="0" y1="0" x2="1" y2="0.1">
+      <stop offset="0%" stop-color="#bceeff" stop-opacity="0.38"/>
+      <stop offset="20%" stop-color="#48a8cf" stop-opacity="0.12"/>
+      <stop offset="52%" stop-color="#174c6b" stop-opacity="0.06"/>
+      <stop offset="82%" stop-color="#53b4da" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#d4f6ff" stop-opacity="0.42"/>
+    </linearGradient>
+    <linearGradient id="waterFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#47c7ed" stop-opacity="0.44"/>
+      <stop offset="55%" stop-color="#1e80ad" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#104f75" stop-opacity="0.48"/>
+    </linearGradient>
+    <linearGradient id="glassGlint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.0"/>
+      <stop offset="22%" stop-color="#ffffff" stop-opacity="0.76"/>
+      <stop offset="80%" stop-color="#c2f2ff" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#c2f2ff" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="lampFuel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#78d5ea" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#2c7596" stop-opacity="0.72"/>
+    </linearGradient>
+    <radialGradient id="lampHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffc966" stop-opacity="0.78"/>
+      <stop offset="48%" stop-color="#ff7a29" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ff5500" stop-opacity="0.0"/>
+    </radialGradient>
+    <linearGradient id="lampFlameGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff4b5"/>
+      <stop offset="42%" stop-color="#ff9933"/>
+      <stop offset="78%" stop-color="#eb541c"/>
+      <stop offset="100%" stop-color="#4ac6f5"/>
+    </linearGradient>
+    <linearGradient id="mercuryGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9e1818"/>
+      <stop offset="45%" stop-color="#ff5e4d"/>
+      <stop offset="100%" stop-color="#b81a1a"/>
+    </linearGradient>
+    <radialGradient id="bulbRed" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ffb5a8"/>
+      <stop offset="40%" stop-color="#f23527"/>
+      <stop offset="100%" stop-color="#7a0e14"/>
+    </radialGradient>
+    <linearGradient id="crystalFacet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e3f9ff" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#87d2e8" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#3c86a8" stop-opacity="0.82"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Floor shadow -->
+  <ellipse cx="222" cy="404" rx="166" ry="16" fill="#030810" fill-opacity="0.78"/>
+
+  <!-- Cast-Iron Retort Stand Base & Vertical Rod -->
+  <rect x="74" y="384" width="278" height="18" rx="5" fill="url(#castIron)" stroke="#7c96a8" stroke-opacity="0.4" stroke-width="1"/>
+  <rect x="82" y="376" width="262" height="11" rx="3" fill="url(#chromeV)"/>
+  <circle cx="96" cy="392" r="3.5" fill="#182735"/>
+  <circle cx="330" cy="392" r="3.5" fill="#182735"/>
+  <!-- Upright Steel Rod -->
+  <rect x="92" y="42" width="12" height="338" rx="3" fill="url(#chromeH)"/>
+  <rect x="84" y="362" width="28" height="18" rx="3" fill="url(#chromeH)"/>
+  <!-- Upper & Lower Bosshead Clamps -->
+  <rect x="98" y="68" width="132" height="8" rx="2" fill="url(#chromeV)"/>
+  <rect x="82" y="60" width="32" height="22" rx="4" fill="url(#chromeV)" stroke="#233748" stroke-width="1.2"/>
+  <circle cx="98" cy="71" r="6" fill="url(#chromeH)" stroke="#1b2c3b" stroke-width="1"/>
+  <rect x="98" y="128" width="128" height="8" rx="2" fill="url(#chromeV)"/>
+  <rect x="82" y="120" width="32" height="22" rx="4" fill="url(#chromeV)" stroke="#233748" stroke-width="1.2"/>
+  <circle cx="98" cy="131" r="6" fill="url(#chromeH)" stroke="#1b2c3b" stroke-width="1"/>
+
+  <!-- Tripod Stand Behind/Under Beaker -->
+  <rect x="225" y="294" width="8" height="90" fill="url(#chromeH)"/>
+  <polygon points="168,292 177,292 156,386 147,386" fill="url(#chromeH)"/>
+  <polygon points="282,292 291,292 312,386 303,386" fill="url(#chromeH)"/>
+  <!-- Tripod Ring & Perspective Wire Gauze Screen -->
+  <ellipse cx="229" cy="291" rx="84" ry="12" fill="#2c4152" stroke="#9ab5c7" stroke-width="1.8"/>
+  <polygon points="154,280 304,280 324,296 134,296" fill="#465b6b" fill-opacity="0.88" stroke="#c3d8e3" stroke-width="1.4"/>
+  <!-- Wire Gauze Crosshatch -->
+  <line x1="168" y1="280" x2="152" y2="296" stroke="#c6dbe6" stroke-opacity="0.55" stroke-width="0.9"/>
+  <line x1="188" y1="280" x2="176" y2="296" stroke="#c6dbe6" stroke-opacity="0.55" stroke-width="0.9"/>
+  <line x1="208" y1="280" x2="200" y2="296" stroke="#c6dbe6" stroke-opacity="0.55" stroke-width="0.9"/>
+  <line x1="229" y1="280" x2="229" y2="296" stroke="#c6dbe6" stroke-opacity="0.55" stroke-width="0.9"/>
+  <line x1="250" y1="280" x2="258" y2="296" stroke="#c6dbe6" stroke-opacity="0.55" stroke-width="0.9"/>
+  <line x1="270" y1="280" x2="282" y2="296" stroke="#c6dbe6" stroke-opacity="0.55" stroke-width="0.9"/>
+  <line x1="290" y1="280" x2="306" y2="296" stroke="#c6dbe6" stroke-opacity="0.55" stroke-width="0.9"/>
+  <line x1="148" y1="285" x2="310" y2="285" stroke="#c6dbe6" stroke-opacity="0.55" stroke-width="0.9"/>
+  <line x1="140" y1="291" x2="318" y2="291" stroke="#c6dbe6" stroke-opacity="0.55" stroke-width="0.9"/>
+
+  <!-- Glass Alcohol Lamp -->
+  <ellipse cx="229" cy="382" rx="54" ry="8" fill="#06101a" fill-opacity="0.65"/>
+  <!-- Lamp Glass Body & Blue Fuel -->
+  <path d="M188,376 C182,356 196,338 214,334 L244,334 C262,338 276,356 270,376 C264,384 194,384 188,376 Z"
+        fill="url(#beakerGlass)" stroke="#a8e4f8" stroke-opacity="0.72" stroke-width="1.6"/>
+  <path d="M192,374 C190,364 196,356 204,354 L254,354 C262,356 268,364 266,374 C260,381 198,381 192,374 Z"
+        fill="url(#lampFuel)"/>
+  <ellipse cx="229" cy="355" rx="34" ry="5" fill="#9de8fa" fill-opacity="0.55"/>
+  <!-- Lamp Ceramic/Metal Wick Collar -->
+  <rect x="217" y="324" width="24" height="12" rx="3" fill="url(#chromeH)"/>
+  <rect x="225" y="317" width="8" height="9" rx="2" fill="#e6dcc6"/>
+  <!-- Animated Multi-Layer Spirit Lamp Flame (scaled/hidden when HeaterOn=false) -->
+  <g id="LampFlame" data-pivot="229,318" mix-blend-mode="plus-lighter">
+    <ellipse cx="229" cy="296" rx="46" ry="26" fill="url(#lampHalo)"/>
+    <path d="M229,282 C240,295 243,310 237,318 C233,322 225,322 221,318 C215,310 218,295 229,282 Z" fill="url(#lampFlameGrad)"/>
+    <ellipse cx="229" cy="306" rx="5.5" ry="10" fill="#ffffff" fill-opacity="0.92"/>
+  </g>
+
+  <!-- Water-Bath Beaker (Back Water Fill + Front Glass Highlights) -->
+  <!-- Water body -->
+  <path d="M168,176 L290,176 L290,276 C290,284 264,288 229,288 C194,288 168,284 168,276 Z" fill="url(#waterFill)"/>
+  <ellipse cx="229" cy="176" rx="61" ry="9" fill="#6ee0ff" fill-opacity="0.38" stroke="#c7f5ff" stroke-opacity="0.72" stroke-width="1.2"/>
+
+  <!-- Submerged Glass Test Tube with Hypo Crystal / Melted Liquid -->
+  <path d="M210,104 L248,104 L248,252 C248,266 239,274 229,274 C219,274 210,266 210,252 Z"
+        fill="url(#beakerGlass)" stroke="#bdeeff" stroke-opacity="0.82" stroke-width="1.6"/>
+  <!-- Liquid Melt Level inside test tube -->
+  <g id="LiquidMelt" data-pivot="229,270">
+    <path d="M213,222 L245,222 L245,252 C245,263 238,271 229,271 C220,271 213,263 213,252 Z" fill="#52c5ea" fill-opacity="0.48"/>
+    <ellipse cx="229" cy="222" rx="16" ry="3.5" fill="#a8efff" fill-opacity="0.72"/>
+  </g>
+  <!-- Faceted Crystalline Sample Chunks (shrinks as LatticeRatio increases) -->
+  <g id="SolidCrystal" data-pivot="229,254">
+    <polygon points="216,246 226,236 238,242 234,258 219,259" fill="url(#crystalFacet)" stroke="#ffffff" stroke-opacity="0.6" stroke-width="1"/>
+    <polygon points="227,252 241,245 244,260 232,267 222,262" fill="url(#crystalFacet)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>
+  </g>
+
+  <!-- Laboratory Thermometer (Immersed in test tube sample) -->
+  <rect x="221" y="54" width="16" height="198" rx="6" fill="url(#chromeH)" fill-opacity="0.55" stroke="#c8efff" stroke-opacity="0.75" stroke-width="1.2"/>
+  <!-- White graduated backing strip -->
+  <rect x="225" y="64" width="8" height="156" rx="2" fill="#f3ebd8"/>
+  <!-- Thermometer Graduated Ticks -->
+  <line x1="234" y1="74" x2="244" y2="74" stroke="#e2f2fa" stroke-width="1.4"/>
+  <line x1="234" y1="90" x2="240" y2="90" stroke="#9eb8c7" stroke-width="1"/>
+  <line x1="234" y1="106" x2="244" y2="106" stroke="#e2f2fa" stroke-width="1.4"/>
+  <line x1="234" y1="122" x2="240" y2="122" stroke="#9eb8c7" stroke-width="1"/>
+  <line x1="234" y1="138" x2="244" y2="138" stroke="#53dfed" stroke-width="1.6"/>
+  <line x1="234" y1="154" x2="240" y2="154" stroke="#9eb8c7" stroke-width="1"/>
+  <line x1="234" y1="170" x2="244" y2="170" stroke="#e2f2fa" stroke-width="1.4"/>
+  <line x1="234" y1="186" x2="240" y2="186" stroke="#9eb8c7" stroke-width="1"/>
+  <line x1="234" y1="202" x2="244" y2="202" stroke="#e2f2fa" stroke-width="1.4"/>
+  <!-- Dynamic Mercury Column (pivot at bottom y=248; scaleY driven cleanly by temperature!) -->
+  <g id="MercuryColumn" data-pivot="229,248">
+    <rect x="227" y="72" width="4" height="176" rx="1.5" fill="url(#mercuryGrad)"/>
+  </g>
+  <!-- Red Glass Temperature Bulb at bottom of test tube -->
+  <ellipse cx="229" cy="252" rx="6.5" ry="9" fill="url(#bulbRed)" stroke="#ffc4ba" stroke-opacity="0.65" stroke-width="1"/>
+  <ellipse cx="227" cy="249" rx="1.8" ry="2.6" fill="#ffffff" fill-opacity="0.78"/>
+
+  <!-- Outer Beaker Glass Front Silhouette, Spout, Print Ticks & Specular Highlights -->
+  <path d="M162,140 L166,144 L166,276 C166,285 194,290 229,290 C264,290 292,285 292,276 L292,144 L296,140"
+        fill="url(#beakerGlass)" stroke="#b8ecff" stroke-opacity="0.82" stroke-width="2"/>
+  <ellipse cx="229" cy="142" rx="64" ry="9.5" fill="#9ee5ff" fill-opacity="0.16" stroke="#d4f6ff" stroke-opacity="0.88" stroke-width="2"/>
+  <!-- Left & right vertical glass glints -->
+  <rect x="174" y="154" width="9" height="122" rx="4" fill="url(#glassGlint)"/>
+  <rect x="186" y="156" width="2.2" height="118" rx="1" fill="#ffffff" fill-opacity="0.68"/>
+  <rect x="279" y="156" width="6" height="116" rx="3" fill="url(#glassGlint)" fill-opacity="0.52"/>
+  <!-- Beaker White Printed Graduation Marks -->
+  <line x1="258" y1="176" x2="282" y2="176" stroke="#dff6ff" stroke-opacity="0.8" stroke-width="1.3"/>
+  <line x1="266" y1="196" x2="282" y2="196" stroke="#dff6ff" stroke-opacity="0.65" stroke-width="1"/>
+  <line x1="258" y1="216" x2="282" y2="216" stroke="#dff6ff" stroke-opacity="0.8" stroke-width="1.3"/>
+  <line x1="266" y1="236" x2="282" y2="236" stroke="#dff6ff" stroke-opacity="0.65" stroke-width="1"/>
+  <line x1="258" y1="256" x2="282" y2="256" stroke="#dff6ff" stroke-opacity="0.8" stroke-width="1.3"/>
+</svg>

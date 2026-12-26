@@ -144,28 +144,51 @@ bool LocalRuleTutorProvider::EvaluateOralRubric(
         case MisconceptionTag::M_SOUND_PITCH_LOUDNESS: {
             const bool mentionsPitch = Contains(utterance, "频率") || Contains(utterance, "波峰密") || Contains(utterance, "疏密");
             const bool mentionsLoudness = Contains(utterance, "振幅") || Contains(utterance, "高度") || Contains(utterance, "高低");
-            const bool confused = Contains(utterance, "越尖") && Contains(utterance, "越大");
+            const bool swapped = Contains(utterance, "频率决定响度") || Contains(utterance, "振幅决定音调");
+            const bool confused = (Contains(utterance, "越尖") && Contains(utterance, "越大")) || swapped;
             return mentionsPitch && mentionsLoudness && !confused;
+        }
+        case MisconceptionTag::M_SOUND_SPEED_LOUDNESS: {
+            const bool mentionsMedium = Contains(utterance, "介质") || Contains(utterance, "温度");
+            const bool mentionsIndep = Contains(utterance, "无关") || Contains(utterance, "同时到达") || Contains(utterance, "相同");
+            return mentionsMedium && mentionsIndep;
+        }
+        case MisconceptionTag::M_SOUND_STOP_VIBRATION: {
+            const bool mentionsStop = Contains(utterance, "停止") || Contains(utterance, "不发声");
+            const bool mentionsContinue = Contains(utterance, "继续传播") || Contains(utterance, "回声") || Contains(utterance, "真空不能传声");
+            return mentionsStop && mentionsContinue;
         }
         case MisconceptionTag::M_OPT_MIRROR_SIZE: {
             const bool mentionsEqual = Contains(utterance, "等大") || Contains(utterance, "高度不变") || Contains(utterance, "没变小");
-            const bool mentionsAngle = Contains(utterance, "视角") || Contains(utterance, "夹角");
+            const bool mentionsAngle = Contains(utterance, "视角变小") || Contains(utterance, "视角减小") ||
+                                       (Contains(utterance, "视角") && !Contains(utterance, "视角也不变") && !Contains(utterance, "视角不变"));
             return mentionsEqual && mentionsAngle;
         }
         case MisconceptionTag::M_OPT_REFLECT_ANGLE: {
-            const bool mentionsNormal = Contains(utterance, "法线");
-            const bool mentionsCause = Contains(utterance, "反射角等于入射角") || Contains(utterance, "夹角") || Contains(utterance, "垂直");
+            const bool mentionsNormal = Contains(utterance, "法线") && !Contains(utterance, "没关系") && !Contains(utterance, "无关");
+            const bool mentionsCause = Contains(utterance, "反射角等于入射角") || Contains(utterance, "垂直");
             return mentionsNormal && mentionsCause;
         }
         case MisconceptionTag::M_OPT_SHADOW_IMAGE: {
-            const bool mentionsShape = Contains(utterance, "形状无关") || Contains(utterance, "光源") || Contains(utterance, "烛焰");
-            const bool mentionsShadow = Contains(utterance, "暗区") || Contains(utterance, "倒立实像") || Contains(utterance, "直线传播");
+            const bool mentionsShape = Contains(utterance, "形状无关") || Contains(utterance, "与光源") || Contains(utterance, "跟烛焰一致");
+            const bool mentionsShadow = Contains(utterance, "暗区") || Contains(utterance, "倒立实像");
             return mentionsShape && mentionsShadow;
+        }
+        case MisconceptionTag::M_OPT_COLOR_DISPERSION: {
+            const bool mentionsReflect = Contains(utterance, "反射") && (Contains(utterance, "吸收") || Contains(utterance, "只"));
+            const bool mentionsDark = Contains(utterance, "变黑") || Contains(utterance, "黑色") || Contains(utterance, "紫光偏折");
+            return mentionsReflect || mentionsDark;
+        }
+        case MisconceptionTag::M_OPT_REFRACT_ALWAYS_NORMAL: {
+            const bool mentionsAir = Contains(utterance, "空气") && Contains(utterance, "更大");
+            const bool mentionsAway = Contains(utterance, "远离法线") || Contains(utterance, "可逆");
+            return mentionsAir || mentionsAway;
         }
         case MisconceptionTag::M_LENS_HALF_BLOCK: {
             const bool mentionsComplete = Contains(utterance, "完整") || Contains(utterance, "不缺");
             const bool mentionsDim = Contains(utterance, "变暗") || Contains(utterance, "亮度") || Contains(utterance, "光线少") || Contains(utterance, "一半");
-            const bool confused = Contains(utterance, "缺一半") || Contains(utterance, "少了一半");
+            const bool negatedHalf = Contains(utterance, "不会缺一半") || Contains(utterance, "不缺一半") || Contains(utterance, "没少一半");
+            const bool confused = !negatedHalf && (Contains(utterance, "缺一半") || Contains(utterance, "少了一半"));
             return mentionsComplete && mentionsDim && !confused;
         }
         case MisconceptionTag::M_LENS_VIRTUAL_UNSEEN: {
@@ -179,7 +202,7 @@ bool LocalRuleTutorProvider::EvaluateOralRubric(
             return mentionsConst && mentionsLattice;
         }
         case MisconceptionTag::M_PHASE_BOIL_AT_100: {
-            const bool mentionsDeltaT = Contains(utterance, "温差") || Contains(utterance, "继续吸热") || Contains(utterance, "吸热");
+            const bool mentionsDeltaT = Contains(utterance, "温差") || Contains(utterance, "继续吸热") || Contains(utterance, "无热流");
             const bool mentionsNoBoil = Contains(utterance, "不能沸腾") || Contains(utterance, "不会沸腾") || Contains(utterance, "降压");
             return mentionsDeltaT && mentionsNoBoil;
         }
@@ -196,8 +219,8 @@ bool LocalRuleTutorProvider::EvaluateOralRubric(
         }
         case MisconceptionTag::M_MOTION_AVG_SPEED: {
             const bool mentionsTotalRatio = Contains(utterance, "总路程") && Contains(utterance, "总时间");
-            const bool mentionsEqualTime = Contains(utterance, "等时间");
-            return mentionsTotalRatio || mentionsEqualTime;
+            const bool mentionsEqualTimeCond = Contains(utterance, "只有等时间") || (Contains(utterance, "时间相等") && !Contains(utterance, "不知道"));
+            return mentionsTotalRatio || mentionsEqualTimeCond;
         }
         default:
             return false;
@@ -314,8 +337,8 @@ TutorTurnOutput LocalRuleTutorProvider::RespondSync(const TutorTurnInput& input)
             const double aB = (ac != nullptr) ? ac->channelBAmpNorm : 0.25;
 
             if (isStuck) {
-                out.replyText = "盯住闪烁的蓝色波峰和橙色高度：通道 B 频率 " + Fmt(fB, 0) +
-                                " Hz 比通道 A（" + Fmt(fA, 0) + " Hz）更密，决定声音更尖的是波峰更密还是更高？";
+                const std::string denser = (fB >= fA) ? ("通道 B（" + Fmt(fB, 0) + " Hz）") : ("通道 A（" + Fmt(fA, 0) + " Hz）");
+                out.replyText = "盯住闪烁的蓝色波峰和橙色高度：当前 " + denser + " 频率更高、波峰更密，决定声音更尖的是波峰更密还是更高？";
                 out.highlights.push_back(UiHighlightDirective{"channelB_blue_peaks", "pulse_blue", hiDuration});
                 out.highlights.push_back(UiHighlightDirective{"channelA_amp_arrow", "pulse_orange", hiDuration});
                 out.quickChips = {"蓝色波峰更密（频率高）", "橙色上下更高（振幅大）"};
@@ -401,7 +424,8 @@ TutorTurnOutput LocalRuleTutorProvider::RespondSync(const TutorTurnInput& input)
 
             if (isStuck) {
                 out.replyText = "盯住量角器闪烁的 0° 法线：激光与镜面夹角 " + Fmt(surfDeg, 0) +
-                                "° 时，它与法线的夹角（入射角）是 " + Fmt(incDeg, 0) + "° 还是 " + Fmt(surfDeg, 0) + "°？";
+                                "° 时，它与法线的夹角（入射角）是 " + Fmt(incDeg, 0) + "°" +
+                                (std::fabs(surfDeg - 45.0) > 1.0 ? (" 还是 " + Fmt(surfDeg, 0) + "°？") : "（与镜面互余，此时恰好相等）？");
                 out.highlights.push_back(UiHighlightDirective{"normal_zero_axis", "pulse_blue", hiDuration});
                 out.highlights.push_back(UiHighlightDirective{"incident_angle_arc", "pulse_orange", hiDuration});
                 out.quickChips = {"与法线夹角（互余角）", "与镜面夹角"};
@@ -677,7 +701,7 @@ TutorTurnOutput LocalRuleTutorProvider::RespondSync(const TutorTurnInput& input)
                 out.highlights.push_back(UiHighlightDirective{"vt_y_axis", "pulse_orange", hiDuration});
                 out.quickChips = {"s-t 图（路程不变）", "v-t 图（速度不变）"};
             } else if (target.tier == 1u) {
-                out.replyText = "看当前读数：小车停在 s = " + Fmt(sM, 1) + " m 不动、速度 v = " + Fmt(vMs, 1) +
+                out.replyText = "看当前读数：小车位置 s = " + Fmt(sM, 1) + " m、速度 v = " + Fmt(vMs, 1) +
                                 " m/s 时，上方 s-t 图和下方 v-t 图分别画出了什么样的线？";
                 out.highlights.push_back(UiHighlightDirective{"stop_segment_highlight", "pulse_orange", hiDuration});
                 out.quickChips = {"s-t 是水平线，v-t 贴着 0", "两张图都是水平线", "切到匀速对比看看"};

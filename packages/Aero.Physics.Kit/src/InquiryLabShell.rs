@@ -77,12 +77,12 @@ public class InquiryLabState
     public string LastTriggerSource { get; set; } = "prediction_lock";
     public string MathLinkId { get; set; } = "";
     public string MathProbeCue { get; set; } = "";
-    public string RouteBadge { get; set; } = "L1 本地快轨 (<20ms)";
+    public string RouteBadge { get; set; } = "本地快轨";
 
-    public string TutorMessage { get; set; } = "请先观察现象并完成你的初始预测。";
-    public string QuickChip0 { get; set; } = "我观察到现象变化了";
-    public string QuickChip1 { get; set; } = "再给我一点提示";
-    public string QuickChip2 { get; set; } = "我想试一次反例";
+    public string TutorMessage { get; set; } = "先做猜想，再操作实验验证。";
+    public string QuickChip0 { get; set; } = "看到变化";
+    public string QuickChip1 { get; set; } = "给点提示";
+    public string QuickChip2 { get; set; } = "试个反例";
     public string SnapshotJson { get; set; } = "{}";
 
     public SuggestedPresetAction PresetAction { get; set; }

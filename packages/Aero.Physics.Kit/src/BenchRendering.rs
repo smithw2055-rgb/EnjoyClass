@@ -2,6 +2,7 @@ module Aero.Physics.Kit;
 
 import Aero.Native;
 import Aero.UI;
+import Aero.UI.Motion;
 import RealScript.Math;
 
 // Material palette for apparatus drawn at live experiment coordinates.
@@ -183,6 +184,38 @@ public class BenchSurface
             dc.DrawLine(4.0f, y, w - 4.0f, y, grid, 1.0f);
             y = y + 36.0f;
         }
+    }
+
+    public static void DrawBlueprint(DrawingContext dc, float w, float h)
+    {
+        dc.FillRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF0A111A"));
+        uint majorCol = ParseUtil.ParseColor("#2234526E");
+        uint dotCol = ParseUtil.ParseColor("#384B6E8F");
+        float step = 40.0f;
+        float x = step;
+        while (x < w - 4.0f)
+        {
+            dc.DrawLine(x, 4.0f, x, h - 4.0f, majorCol, 1.0f);
+            x = x + step;
+        }
+        float y = step;
+        while (y < h - 4.0f)
+        {
+            dc.DrawLine(4.0f, y, w - 4.0f, y, majorCol, 1.0f);
+            y = y + step;
+        }
+        float gx = step;
+        while (gx < w - 4.0f)
+        {
+            float gy = step;
+            while (gy < h - 4.0f)
+            {
+                dc.FillRect(gx - 1.0f, gy - 1.0f, 2.0f, 2.0f, dotCol);
+                gy = gy + step;
+            }
+            gx = gx + step;
+        }
+        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF22364C"), 1.2f);
     }
 }
 

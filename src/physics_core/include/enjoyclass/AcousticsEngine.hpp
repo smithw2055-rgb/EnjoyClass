@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <string>
@@ -16,10 +17,12 @@ enum class AcousticsLabMode : std::uint8_t {
 };
 
 enum class WaveformType : std::uint8_t {
-    Sine = 0,   // Tuning fork (pure fundamental)
-    Flute = 1,  // Fundamental + 2nd/3rd harmonics
-    Violin = 2, // Rich odd/even harmonics
-    Noise = 3,  // Non-periodic irregular waveform
+    Sine = 0,       // Tuning fork (pure fundamental)
+    Flute = 1,      // Fundamental + 2nd/3rd harmonics
+    Violin = 2,     // Rich odd/even harmonics
+    Noise = 3,      // Non-periodic irregular waveform
+    Ruler = 4,      // Plucked elastic ruler / bar harmonics
+    VoiceVowel = 5, // Human vocal formant-rich periodic waveform
 };
 
 enum class AcousticMedium : std::uint8_t {
@@ -44,6 +47,24 @@ struct AcousticChannelConfig {
 struct WaveformSample {
     double tMs = 0.0;
     double value = 0.0;
+};
+
+struct CapturedAudioAnalysis {
+    double pitchHz = 0.0;
+    double rmsAmp = 0.0;
+    double peakAmp = 0.0;
+    double approxDb = 0.0;
+    bool voiced = false;
+    std::array<float, 64> lockedWave{};
+    std::array<float, 24> spectrum24{};
+};
+
+struct VoiceComparisonMetrics {
+    double freqRatio = 1.0;
+    double ampRatio = 1.0;
+    double waveformCorrelation = 0.0;
+    int higherPitchIndex = 0; // 0=similar, 1=A higher, 2=B higher
+    int louderIndex = 0;      // 0=similar, 1=A louder, 2=B louder
 };
 
 struct DualTubeRaceResult {
@@ -100,6 +121,22 @@ public:
         WaveformType timbre,
         double phaseRad = 0.0) noexcept;
 
+    [[nodiscard]] static double EvaluateVoiceFormant(
+        double timeSec,
+        double freqHz,
+        double ampNorm,
+        int vowelKind = 0,
+        double phaseRad = 0.0) noexcept;
+
+    [[nodiscard]] static CapturedAudioAnalysis AnalyzePcmFrame(
+        const float* samples,
+        std::size_t count,
+        double sampleRateHz) noexcept;
+
+    [[nodiscard]] static VoiceComparisonMetrics CompareCaptures(
+        const CapturedAudioAnalysis& a,
+        const CapturedAudioAnalysis& b) noexcept;
+
     [[nodiscard]] static double PeriodMs(double freqHz) noexcept;
     [[nodiscard]] static double CyclesInWindow(double freqHz, double windowSec) noexcept;
     [[nodiscard]] static HearingBand ClassifyHearingBand(double freqHz) noexcept;
@@ -153,6 +190,8 @@ private:
 
     bool freqChanged_ = false;
     bool ampChanged_ = false;
+    bool voiceSlotACaptured_ = false;
+    bool voiceSlotBCaptured_ = false;
     PhysicsSnapshot sessionSnapshot_{};
 };
 

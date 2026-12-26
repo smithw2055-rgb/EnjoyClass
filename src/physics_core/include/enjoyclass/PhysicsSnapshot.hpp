@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
@@ -279,7 +280,8 @@ public:
 
     PhysicsSnapshotBuilder& AddNumber(std::string_view key, double value, int precision = 3) {
         char buf[64];
-        std::snprintf(buf, sizeof(buf), "%.*f", precision, value);
+        const double safe = std::isfinite(value) ? value : 0.0;
+        std::snprintf(buf, sizeof(buf), "%.*f", precision, safe);
         fields_.push_back(MetricField{std::string(key), std::string(buf)});
         return *this;
     }
@@ -294,22 +296,33 @@ public:
         return *this;
     }
 
-    PhysicsSnapshotBuilder& AddString(std::string_view key, std::string_view value) {
+    static std::string EscapeJsonString(std::string_view value) {
         std::string escaped;
         escaped.reserve(value.size() + 2u);
-        escaped.push_back('"');
-        for (char c : value) {
+        for (unsigned char uc : value) {
+            const char c = static_cast<char>(uc);
             switch (c) {
                 case '"': escaped += "\\\""; break;
                 case '\\': escaped += "\\\\"; break;
                 case '\n': escaped += "\\n"; break;
                 case '\r': escaped += "\\r"; break;
                 case '\t': escaped += "\\t"; break;
-                default: escaped.push_back(c); break;
+                default:
+                    if (uc < 0x20u) {
+                        char hex[8];
+                        std::snprintf(hex, sizeof(hex), "\\u%04x", static_cast<unsigned int>(uc));
+                        escaped += hex;
+                    } else {
+                        escaped.push_back(c);
+                    }
+                    break;
             }
         }
-        escaped.push_back('"');
-        fields_.push_back(MetricField{std::string(key), std::move(escaped)});
+        return escaped;
+    }
+
+    PhysicsSnapshotBuilder& AddString(std::string_view key, std::string_view value) {
+        fields_.push_back(MetricField{std::string(key), "\"" + EscapeJsonString(value) + "\""});
         return *this;
     }
 
@@ -324,7 +337,7 @@ public:
         out += std::to_string(static_cast<int>(stage_));
         if (!activeTag_.empty()) {
             out += ",\"tag\":\"";
-            out += activeTag_;
+            out += EscapeJsonString(activeTag_);
             out += "\"";
         }
         out += ",\"metrics\":{";

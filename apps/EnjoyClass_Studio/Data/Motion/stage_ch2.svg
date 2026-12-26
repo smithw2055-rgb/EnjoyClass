@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
+  <defs>
+    <linearGradient id="metalBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c9dde8"/>
+      <stop offset="30%" stop-color="#7c96a8"/>
+      <stop offset="72%" stop-color="#324658"/>
+      <stop offset="100%" stop-color="#192836"/>
+    </linearGradient>
+    <linearGradient id="mirrorGlass" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#6fa6c7"/>
+      <stop offset="28%" stop-color="#e3f7ff"/>
+      <stop offset="52%" stop-color="#8ec7e4"/>
+      <stop offset="78%" stop-color="#c9effc"/>
+      <stop offset="100%" stop-color="#4e7c99"/>
+    </linearGradient>
+    <linearGradient id="protractorGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a7fa1" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#1c3b54" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#102538" stop-opacity="0.38"/>
+    </linearGradient>
+    <linearGradient id="laserBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8f3f8"/>
+      <stop offset="30%" stop-color="#96b0c0"/>
+      <stop offset="68%" stop-color="#3b4f61"/>
+      <stop offset="100%" stop-color="#7690a3"/>
+    </linearGradient>
+    <radialGradient id="redFlare" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="24%" stop-color="#ff6b60" stop-opacity="0.88"/>
+      <stop offset="60%" stop-color="#ff2e22" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#ff2e22" stop-opacity="0.0"/>
+    </radialGradient>
+    <radialGradient id="cyanHandle" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#53dfed"/>
+      <stop offset="100%" stop-color="#0b6e8a"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Floor shadow under optical reflection assembly -->
+  <ellipse cx="420" cy="376" rx="268" ry="18" fill="#030810" fill-opacity="0.75"/>
+
+  <!-- Curved Slotted Laser Rail Track -->
+  <path d="M174,330 A246,246 0 0,1 666,330" fill="none" stroke="#1b2d3f" stroke-width="18" stroke-linecap="round"/>
+  <path d="M174,330 A246,246 0 0,1 666,330" fill="none" stroke="#45627a" stroke-width="12" stroke-linecap="round"/>
+  <path d="M174,330 A246,246 0 0,1 666,330" fill="none" stroke="#0c1722" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Rotatable Protractor + Mirror Assembly (rotates with MirrorRotDeg) -->
+  <g id="MirrorAssembly" data-pivot="420,330">
+    <!-- Semi-circular translucent frosted glass protractor -->
+    <path d="M214,330 A206,206 0 0,1 626,330 Z" fill="url(#protractorGlass)" stroke="#88cce8" stroke-opacity="0.72" stroke-width="2"/>
+    <path d="M242,330 A178,178 0 0,1 598,330" fill="none" stroke="#53dfed" stroke-opacity="0.28" stroke-width="1"/>
+    <!-- Protractor radial major ticks every 15 deg from -90 to +90 -->
+    <line x1="420" y1="124" x2="420" y2="144" stroke="#53dfed" stroke-width="2.2"/>
+    <line x1="366.7" y1="131.0" x2="371.1" y2="147.4" stroke="#cde7f5" stroke-width="1.6"/>
+    <line x1="317.0" y1="151.6" x2="325.5" y2="166.3" stroke="#cde7f5" stroke-width="1.8"/>
+    <line x1="274.3" y1="184.3" x2="286.4" y2="196.4" stroke="#cde7f5" stroke-width="1.6"/>
+    <line x1="241.6" y1="227.0" x2="256.3" y2="235.5" stroke="#cde7f5" stroke-width="1.8"/>
+    <line x1="221.0" y1="276.7" x2="237.4" y2="281.1" stroke="#cde7f5" stroke-width="1.6"/>
+    <line x1="473.3" y1="131.0" x2="468.9" y2="147.4" stroke="#cde7f5" stroke-width="1.6"/>
+    <line x1="523.0" y1="151.6" x2="514.5" y2="166.3" stroke="#cde7f5" stroke-width="1.8"/>
+    <line x1="565.7" y1="184.3" x2="553.6" y2="196.4" stroke="#cde7f5" stroke-width="1.6"/>
+    <line x1="598.4" y1="227.0" x2="583.7" y2="235.5" stroke="#cde7f5" stroke-width="1.8"/>
+    <line x1="619.0" y1="276.7" x2="602.6" y2="281.1" stroke="#cde7f5" stroke-width="1.6"/>
+    <!-- 2.5D Horizontal Plane Mirror Slab & Beveled Base -->
+    <polygon points="184,330 656,330 676,346 164,346" fill="url(#mirrorGlass)" stroke="#d8f6ff" stroke-opacity="0.75" stroke-width="1.2"/>
+    <rect x="164" y="346" width="512" height="16" rx="3" fill="url(#metalBase)" stroke="#7c9eb5" stroke-opacity="0.45" stroke-width="1"/>
+    <!-- Center Metallic Hinge Pin -->
+    <circle cx="420" cy="330" r="8" fill="url(#metalBase)" stroke="#c7e4f2" stroke-width="1.2"/>
+  </g>
+
+  <!-- Rail-Mounted Brushed-Metal Laser Pointer (rotates around incidence pivot (420,330); 0 deg = vertical top) -->
+  <g id="LaserRig" data-pivot="420,330">
+    <!-- Rail clamp collar -->
+    <rect x="404" y="70" width="32" height="22" rx="5" fill="#1e3142" stroke="#7da3ba" stroke-width="1.2"/>
+    <!-- Cylindrical metallic laser barrel pointing downward toward (420,330) -->
+    <rect x="410" y="54" width="20" height="72" rx="4" fill="url(#laserBody)" stroke="#1b2c3b" stroke-width="1.2"/>
+    <!-- Knurled grip bands -->
+    <line x1="411" y1="68" x2="429" y2="68" stroke="#24384a" stroke-width="1.4"/>
+    <line x1="411" y1="73" x2="429" y2="73" stroke="#24384a" stroke-width="1.4"/>
+    <line x1="411" y1="78" x2="429" y2="78" stroke="#24384a" stroke-width="1.4"/>
+    <!-- Brass/steel emission nozzle -->
+    <rect x="413" y="124" width="14" height="10" rx="2" fill="#2c4154"/>
+    <ellipse cx="420" cy="134" rx="5.5" ry="2.6" fill="#ff3b30"/>
+    <!-- Additive glowing emission aperture -->
+    <circle cx="420" cy="134" r="14" fill="url(#redFlare)" mix-blend-mode="plus-lighter"/>
+    <!-- Interactive Glowing Cyan Drag Handle on barrel -->
+    <circle cx="420" cy="84" r="11" fill="#38d9f5" fill-opacity="0.28" mix-blend-mode="plus-lighter"/>
+    <circle cx="420" cy="84" r="6.8" fill="url(#cyanHandle)" stroke="#e6fcff" stroke-width="1.4"/>
+  </g>
+
+  <!-- Additive Hot-Spot Incidence Flare on Mirror Surface -->
+  <g id="IncidenceFlare" data-pivot="420,330" mix-blend-mode="plus-lighter">
+    <ellipse cx="420" cy="330" rx="26" ry="12" fill="url(#redFlare)"/>
+    <circle cx="420" cy="330" r="5" fill="#ffffff" fill-opacity="0.95"/>
+  </g>
+</svg>

@@ -7,7 +7,7 @@
       "id": "phy_sound_pitch_loudness",
       "name": "音调、响度与音色",
       "domain": "声与光",
-      "stdCodes": ["MOE2022:2.3.1"],
+      "stdCodes": ["MOE2022:2.3.2"],
       "misconceptionTags": ["M_SOUND_PITCH_LOUDNESS"],
       "mathLinks": [
         {
@@ -35,7 +35,7 @@
       "id": "phy_opt_rectilinear",
       "name": "光的直线传播与小孔成像",
       "domain": "声与光",
-      "stdCodes": ["MOE2022:2.3.2"],
+      "stdCodes": ["MOE2022:2.3.3"],
       "misconceptionTags": ["M_OPT_SHADOW_IMAGE"],
       "mathLinks": [
         {
@@ -63,7 +63,7 @@
       "id": "phy_opt_plane_mirror",
       "name": "平面镜成像特点",
       "domain": "声与光",
-      "stdCodes": ["MOE2022:2.3.3"],
+      "stdCodes": ["MOE2022:2.3.4"],
       "misconceptionTags": ["M_OPT_MIRROR_SIZE"],
       "mathLinks": [
         {
@@ -91,7 +91,7 @@
       "id": "phy_opt_refraction",
       "name": "光的折射规律",
       "domain": "声与光",
-      "stdCodes": ["MOE2022:2.3.4"],
+      "stdCodes": ["MOE2022:2.3.3"],
       "misconceptionTags": ["M_OPT_REFRACT_ALWAYS_NORMAL"],
       "mathLinks": [
         {
@@ -110,7 +110,7 @@
       "mathLinks": [
         {
           "id": "math_ray_bundle",
-          "skill": "光束发散汇聚与光通量比例",
+          "skill": "光束发散会聚与光通量比例",
           "probeCue": "物体上每一点发出的无数条光线构成光束，遮挡上半镜片仅减少到达像点的光线占比(亮度减半)，交点完整不变。"
         },
         {
@@ -124,15 +124,21 @@
       "id": "phy_phase_vapor_condense",
       "name": "汽化与液化",
       "domain": "物质的形态和变化",
-      "stdCodes": ["MOE2022:1.1.2"],
+      "stdCodes": ["MOE2022:1.1.3"],
       "misconceptionTags": ["M_PHASE_WHITE_GAS"],
-      "mathLinks": []
+      "mathLinks": [
+        {
+          "id": "math_control_variable_rate",
+          "skill": "控制单一变量与单位时间质量变化率比较",
+          "probeCue": "固定初始水量、观察时间及其他因素，仅改变表面积、风速或温度之一，比较两盘同一时刻的剩余质量差。"
+        }
+      ]
     },
     {
       "id": "phy_phase_melting",
       "name": "晶体熔化与凝固图像",
       "domain": "物质的形态和变化",
-      "stdCodes": ["MOE2022:1.1.2"],
+      "stdCodes": ["MOE2022:1.1.3"],
       "misconceptionTags": ["M_PHASE_TEMP_RISE"],
       "mathLinks": [
         {
@@ -146,7 +152,7 @@
       "id": "phy_phase_boiling",
       "name": "液体沸腾条件",
       "domain": "物质的形态和变化",
-      "stdCodes": ["MOE2022:1.1.2"],
+      "stdCodes": ["MOE2022:1.1.3"],
       "misconceptionTags": ["M_PHASE_BOIL_AT_100"],
       "mathLinks": [
         {
@@ -160,7 +166,7 @@
       "id": "phy_motion_avg_speed",
       "name": "速度与平均速度",
       "domain": "机械运动",
-      "stdCodes": ["MOE2022:2.2.3"],
+      "stdCodes": ["MOE2022:2.2.2"],
       "misconceptionTags": ["M_MOTION_AVG_SPEED"],
       "mathLinks": [
         {
@@ -174,7 +180,7 @@
       "id": "phy_motion_st_vt_graph",
       "name": "s-t 与 v-t 运动图像",
       "domain": "机械运动",
-      "stdCodes": ["MOE2022:2.2.3"],
+      "stdCodes": ["MOE2022:2.2.2"],
       "misconceptionTags": ["M_MOTION_GRAPH_CONFUSE"],
       "mathLinks": [
         {
@@ -188,7 +194,7 @@
       "id": "phy_sound_noise",
       "name": "噪声及其控制",
       "domain": "声与光",
-      "stdCodes": ["MOE2022:2.3.1"],
+      "stdCodes": ["MOE2022:2.3.2"],
       "misconceptionTags": [],
       "mathLinks": [
         {
@@ -202,7 +208,7 @@
       "id": "phy_sound_spectrum",
       "name": "人耳听不到的声音",
       "domain": "声与光",
-      "stdCodes": ["MOE2022:2.3.1"],
+      "stdCodes": ["MOE2022:2.3.2"],
       "misconceptionTags": [],
       "mathLinks": [
         {
@@ -222,7 +228,7 @@
         {
           "id": "math_focal_ray_geometry",
           "skill": "主光轴对称与平行光会聚/反向延长交点",
-          "probeCue": "凸透镜平行光汇聚于实焦点，凹透镜发散光线的反向延长线交于入射侧虚焦点。"
+          "probeCue": "凸透镜平行光会聚于实焦点，凹透镜发散光线的反向延长线交于入射侧虚焦点。"
         }
       ]
     },
@@ -258,7 +264,7 @@
       "id": "phy_phase_temperature",
       "name": "物质的三态与温度测量",
       "domain": "物质的形态和变化",
-      "stdCodes": ["MOE2022:1.1.1"],
+      "stdCodes": ["MOE2022:1.1.1", "MOE2022:1.1.2"],
       "misconceptionTags": [],
       "mathLinks": [
         {
@@ -272,7 +278,7 @@
       "id": "phy_phase_sublimation",
       "name": "升华和凝华",
       "domain": "物质的形态和变化",
-      "stdCodes": ["MOE2022:1.1.2"],
+      "stdCodes": ["MOE2022:1.1.3"],
       "misconceptionTags": [],
       "mathLinks": [
         {
@@ -286,7 +292,7 @@
       "id": "phy_phase_cycle",
       "name": "水循环",
       "domain": "物质的形态和变化",
-      "stdCodes": ["MOE2022:1.1.3"],
+      "stdCodes": ["MOE2022:1.1.4"],
       "misconceptionTags": [],
       "mathLinks": [
         {
@@ -327,7 +333,9 @@
   ],
   "edges": [
     { "from": "phy_sound_propagation", "to": "phy_sound_noise", "strength": "soft" },
+    { "from": "phy_sound_pitch_loudness", "to": "phy_sound_noise", "strength": "soft" },
     { "from": "phy_sound_pitch_loudness", "to": "phy_sound_spectrum", "strength": "soft" },
+    { "from": "phy_opt_rectilinear", "to": "phy_opt_refraction", "strength": "soft" },
     { "from": "phy_opt_refraction", "to": "phy_lens_types", "strength": "soft" },
     { "from": "phy_lens_types", "to": "phy_lens_imaging", "strength": "hard" },
     { "from": "phy_lens_imaging", "to": "phy_lens_application", "strength": "hard" },
@@ -337,10 +345,14 @@
     { "from": "phy_phase_temperature", "to": "phy_phase_melting", "strength": "soft" },
     { "from": "phy_phase_temperature", "to": "phy_phase_sublimation", "strength": "soft" },
     { "from": "phy_phase_vapor_condense", "to": "phy_phase_cycle", "strength": "soft" },
+    { "from": "phy_phase_boiling", "to": "phy_phase_cycle", "strength": "soft" },
     { "from": "phy_phase_melting", "to": "phy_phase_cycle", "strength": "soft" },
     { "from": "phy_phase_sublimation", "to": "phy_phase_cycle", "strength": "soft" },
     { "from": "phy_motion_measure", "to": "phy_motion_avg_speed", "strength": "soft" },
     { "from": "phy_motion_measure", "to": "phy_phase_temperature", "strength": "soft" },
+    { "from": "phy_motion_measure", "to": "phy_sound_propagation", "strength": "soft" },
+    { "from": "phy_motion_measure", "to": "phy_opt_plane_mirror", "strength": "soft" },
+    { "from": "phy_motion_measure", "to": "phy_lens_imaging", "strength": "soft" },
     { "from": "phy_motion_avg_speed", "to": "phy_motion_relative", "strength": "soft" },
     { "from": "phy_motion_avg_speed", "to": "phy_sound_propagation", "strength": "soft" },
     { "from": "phy_sound_spectrum", "to": "phy_opt_invisible", "strength": "soft" },
