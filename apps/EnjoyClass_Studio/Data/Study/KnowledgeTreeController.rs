@@ -30,6 +30,9 @@ public class KnowledgeTreeController
     {
         if (_win.BtnNavHome != null) { _win.BtnNavHome.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(0); }; }
         if (_win.BtnNavTree != null) { _win.BtnNavTree.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(11); }; }
+        if (_win.BtnHomeTabBook != null) { _win.BtnHomeTabBook.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(9); }; }
+        if (_win.BtnHomeTabTree != null) { _win.BtnHomeTabTree.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(11); }; }
+        if (_win.BtnHomeGradePill != null) { _win.BtnHomeGradePill.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(11); }; }
         if (_win.BtnTreeBackHome != null) { _win.BtnTreeBackHome.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(0); }; }
         if (_win.BtnTreeOpenBook != null) { _win.BtnTreeOpenBook.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(9); }; }
 
@@ -180,7 +183,7 @@ public class KnowledgeTreeController
         int pct = (int)((float)(g8a + g8b) * 100.0f / 43.0f + 0.5f);
         if (_win.TreeMasteryText != null)
         {
-            _win.TreeMasteryText.Text = "物理掌握度 " + pct + "% (" + (g8a + g8b) + "/43 节)";
+            _win.TreeMasteryText.Text = "物理掌握度 " + pct + "%";
         }
         _win.TelemetryReadout = "苏科版初中物理 · 全四册知识树 (" + (g8a + g8b) + "/43 节)";
         BindingEngine.Flush();
@@ -328,19 +331,19 @@ public class KnowledgeTreeController
 
     private string StatePrefix(int state)
     {
-        if (state == 2) { return "✓ "; }
-        if (state == 1) { return "◐ "; }
-        if (state == 0) { return "○ "; }
-        return "锁 ";
+        if (state == 2) { return "[✓] "; }
+        if (state == 1) { return "[•] "; }
+        if (state == 0) { return "[ ] "; }
+        return "";
     }
 
     private string FormatChapterRow(int chIdx)
     {
         int[] m = new int[3];
         ComputeChapterMetrics(chIdx, m);
-        string sel = (chIdx == SelectedChapter) ? "> " : "";
+        string nm = chIdx == 5 ? "物质的物理属性" : (chIdx == 9 ? "从粒子到宇宙" : PhysicsKnowledgeTreeCanvas.ChapterShortName(chIdx));
         string tail = m[0] == 3 ? "" : (" (" + m[1] + "/" + m[2] + ")");
-        return sel + StatePrefix(m[0]) + (chIdx + 1) + ". " + PhysicsKnowledgeTreeCanvas.ChapterShortName(chIdx) + tail;
+        return (chIdx + 1) + ". " + nm + tail;
     }
 
     private void SyncOutlinerLabels()
@@ -371,10 +374,10 @@ public class KnowledgeTreeController
         if (_win.TreeListG8B != null) { _win.TreeListG8B.Visibility = _expG8B ? Visibility.Visible : Visibility.Collapsed; }
         if (_win.TreeListG9A != null) { _win.TreeListG9A.Visibility = _expG9A ? Visibility.Visible : Visibility.Collapsed; }
         if (_win.TreeListG9B != null) { _win.TreeListG9B.Visibility = _expG9B ? Visibility.Visible : Visibility.Collapsed; }
-        _win.TreeGroupG8ALabel = (_expG8A ? "▾ " : "▸ ") + "八年级上册 (1-5章)";
-        _win.TreeGroupG8BLabel = (_expG8B ? "▾ " : "▸ ") + "八年级下册 (6-10章)";
-        _win.TreeGroupG9ALabel = (_expG9A ? "▾ " : "▸ ") + "九年级上册 (11-14章)";
-        _win.TreeGroupG9BLabel = (_expG9B ? "▾ " : "▸ ") + "九年级下册 (15-18章)";
+        _win.TreeGroupG8ALabel = "八年级上册 (1-5章)";
+        _win.TreeGroupG8BLabel = "八年级下册 (6-10章)";
+        _win.TreeGroupG9ALabel = "九年级上册 (11-14章)";
+        _win.TreeGroupG9BLabel = "九年级下册 (15-18章)";
         BindingEngine.Flush();
     }
 
@@ -444,6 +447,19 @@ public class KnowledgeTreeController
         return "18.1 能源利用与社会发展 · 18.2 核能 · 18.3 太阳能 · 18.4 能量转化的基本规律";
     }
 
+    private void SyncSectionPills(int chIdx)
+    {
+        string raw = ChapterSectionsList(chIdx);
+        string[] parts = raw.Split(" · ");
+        if (_win.TreeSecPill0 != null) { _win.TreeSecPill0.Text = parts.Length > 0 ? parts[0] : ""; }
+        if (_win.TreeSecPill1 != null) { _win.TreeSecPill1.Text = parts.Length > 1 ? parts[1] : ""; }
+        if (_win.TreeSecPill2 != null) { _win.TreeSecPill2.Text = parts.Length > 2 ? parts[2] : ""; }
+        if (_win.TreeSecPill3 != null) { _win.TreeSecPill3.Text = parts.Length > 3 ? parts[3] : ""; }
+        if (_win.TreeSecPill4 != null) { _win.TreeSecPill4.Text = parts.Length > 4 ? parts[4] : ""; }
+        if (_win.TreeSecChip3 != null) { _win.TreeSecChip3.Visibility = parts.Length > 3 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.TreeSecChip4 != null) { _win.TreeSecChip4.Visibility = parts.Length > 4 ? Visibility.Visible : Visibility.Collapsed; }
+    }
+
     public void SelectChapter(int chIdx)
     {
         if (chIdx < 0 || chIdx >= 18) { return; }
@@ -461,21 +477,34 @@ public class KnowledgeTreeController
 
         if (_win.TreeNodeTitle != null)
         {
-            _win.TreeNodeTitle.Text = "第 " + (chIdx + 1) + " 章 · " + PhysicsKnowledgeTreeCanvas.ChapterShortName(chIdx);
+            string cnNum = chIdx == 0 ? "一" : (chIdx == 1 ? "二" : (chIdx == 2 ? "三" : (chIdx == 3 ? "四" : (chIdx == 4 ? "五" : (chIdx == 5 ? "六" : (chIdx == 6 ? "七" : (chIdx == 7 ? "八" : (chIdx == 8 ? "九" : (chIdx == 9 ? "十" : (chIdx == 10 ? "十一" : (chIdx == 11 ? "十二" : (chIdx == 12 ? "十三" : (chIdx == 13 ? "十四" : (chIdx == 14 ? "十五" : (chIdx == 15 ? "十六" : (chIdx == 16 ? "十七" : "十八"))))))))))))))));
+            _win.TreeNodeTitle.Text = "第" + cnNum + "章 · " + PhysicsKnowledgeTreeCanvas.ChapterShortName(chIdx);
         }
         if (_win.TreeNodeSemester != null)
         {
-            _win.TreeNodeSemester.Text = ChapterSemesterText(chIdx);
+            _win.TreeNodeSemester.Text = chIdx < 5 ? "苏科版八年级上册"
+                : (chIdx < 10 ? "苏科版八年级下册"
+                : (chIdx < 14 ? "苏科版九年级上册" : "苏科版九年级下册"));
+        }
+        if (_win.TreeMasteryGauge != null)
+        {
+            int accentKind = chIdx < 5 ? 1 : (chIdx < 10 ? 2 : (chIdx < 14 ? 3 : 4));
+            _win.TreeMasteryGauge.SetValue(pct, accentKind);
+        }
+        if (_win.TreeInspectorBarFill != null)
+        {
+            float barW = 264.0f * (total > 0 ? ((float)passed / (float)total) : 0.0f);
+            _win.TreeInspectorBarFill.Width = barW < 6.0f ? 6.0f : barW;
         }
         if (_win.TreeNodeStatusBadge != null)
         {
-            _win.TreeNodeStatusBadge.Text = st == 2 ? "状态：已掌握 ✓"
-                : (st == 1 ? "状态：学习中 ◐"
-                : (st == 0 ? "状态：未学习 ○" : "状态：待开放 (九年级)"));
+            _win.TreeNodeStatusBadge.Text = st == 2 ? "已掌握"
+                : (st == 1 ? "迷思消解"
+                : (st == 0 ? "待开启" : "待开放 (九年级)"));
         }
         if (_win.TreeNodeProgress != null)
         {
-            _win.TreeNodeProgress.Text = st == 3 ? "预计 " + total + " 节 · 规划排期中" : ("章节掌握度 " + pct + "%  ·  已通过 " + passed + " / " + total + " 节");
+            _win.TreeNodeProgress.Text = st == 3 ? "预计 " + total + " 节" : (passed + " / " + total + " 节");
         }
         if (_win.TreeNodeMathCue != null)
         {
@@ -485,6 +514,7 @@ public class KnowledgeTreeController
         {
             _win.TreeNodeSections.Text = ChapterSectionsList(chIdx);
         }
+        SyncSectionPills(chIdx);
         if (_win.TreeNodeDesc != null)
         {
             _win.TreeNodeDesc.Text = st == 3

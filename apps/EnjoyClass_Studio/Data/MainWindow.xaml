@@ -12,12 +12,12 @@
 
   <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
     <Grid.RowDefinitions>
-      <RowDefinition Height="54"/>
+      <RowDefinition Height="Auto"/>
       <RowDefinition Height="*"/>
     </Grid.RowDefinitions>
 
-    <!-- Unified Top Dark Slate Navigation & Telemetry Bar (#0D1622) -->
-    <Border Grid.Row="0" Background="#0D1622" BorderBrush="#1F3145" BorderThickness="0,0,0,1" Padding="14,0">
+    <!-- Unified Top Dark Slate Navigation & Telemetry Bar (#0D1622) - hidden on Home (0) and Knowledge Tree (11) for clean mockup chrome -->
+    <Border x:Name="LegacyTopBar" Grid.Row="0" Height="54" Background="#0D1622" BorderBrush="#1F3145" BorderThickness="0,0,0,1" Padding="14,0" Visibility="Collapsed">
       <Grid VerticalAlignment="Center">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto"/>
@@ -65,18 +65,80 @@
       <!-- VIEW 0 (APP HOME): Jiangsu Multi-Subject Portal with Live Hover Progress Popover -->
       <Grid x:Name="PanelSubjectHome" Visibility="Visible">
         <kit:SubjectPortalCanvas x:Name="HomePortal" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+
+        <!-- Floating Glass Pill Navbar matching App Home Mockup (SVG Icons) -->
+        <Border Height="54" Margin="40,18,40,0" VerticalAlignment="Top"
+                Background="#D80D1D2C" BorderBrush="#2B4B66" BorderThickness="1.2"
+                CornerRadius="16" Padding="20,0">
+          <Grid VerticalAlignment="Center">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Brand SVG Atom logo -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+              <Grid Width="28" Height="28" Margin="0,0,10,0">
+                <Ellipse Width="26" Height="10" Stroke="#38E2FF" StrokeThickness="1.4" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <Path Data="M 14,3 C 19,3 23,8 23,14 C 23,20 19,25 14,25 C 9,25 5,20 5,14 C 5,8 9,3 14,3 Z" Width="22" Height="22" Stroke="#38E2FF" StrokeThickness="1.2" Stretch="Uniform" Opacity="0.7" HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <Path.RenderTransform>
+                    <RotateTransform Angle="60" CenterX="11" CenterY="11"/>
+                  </Path.RenderTransform>
+                </Path>
+                <Path Data="M 14,3 C 19,3 23,8 23,14 C 23,20 19,25 14,25 C 9,25 5,20 5,14 C 5,8 9,3 14,3 Z" Width="22" Height="22" Stroke="#38E2FF" StrokeThickness="1.2" Stretch="Uniform" Opacity="0.7" HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <Path.RenderTransform>
+                    <RotateTransform Angle="-60" CenterX="11" CenterY="11"/>
+                  </Path.RenderTransform>
+                </Path>
+                <Ellipse Width="6" Height="6" Fill="#A8F4FF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Grid>
+              <TextBlock Text="EnjoyClass · 江苏初中研学" Foreground="#EAF6FF" FontSize="15.5" FontWeight="Bold" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Center nav links + grade pill -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <StackPanel Orientation="Vertical" Margin="14,0" VerticalAlignment="Center">
+                <TextBlock Text="首页" Foreground="#38E2FF" FontSize="13.5" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,4,0,3"/>
+                <Border Height="2.5" Width="30" Background="#38E2FF" CornerRadius="1.5"/>
+              </StackPanel>
+              <Button x:Name="BtnHomeTabBook" Content="我的迷思本" Background="Transparent" BorderThickness="0" Foreground="#A9C0D6" FontSize="13.5" Padding="12,6" Margin="4,0"/>
+              <Button x:Name="BtnHomeTabTree" Content="物理知识树" Background="Transparent" BorderThickness="0" Foreground="#A9C0D6" FontSize="13.5" Padding="12,6" Margin="4,0"/>
+              <Button x:Name="BtnHomeGradePill" Background="#162D42" BorderBrush="#325573" Padding="13,5" Margin="12,0,0,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <TextBlock Text="苏科版 · 八年级" Foreground="#DCEBF7" FontSize="12.5" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                  <Path Data="M 1,3 L 6,8 L 11,3" Width="10" Height="6" Stroke="#A9C0D6" StrokeThickness="1.8" Stretch="Uniform" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+            </StackPanel>
+
+            <!-- Right search box + bell + avatar (SVG) -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+              <Border Width="196" Height="32" Background="#0F2132" BorderBrush="#26425C" BorderThickness="1" CornerRadius="16" Padding="12,0" Margin="0,0,12,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <Path Data="M 10,2 A 8,8 0 1,0 10,18 A 8,8 0 1,0 10,2 M 16,16 L 21,21" Width="13" Height="13" Stroke="#7D98B2" StrokeThickness="1.8" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                  <TextBlock Text="搜索知识点..." Foreground="#7D98B2" FontSize="12" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Border>
+              <Path Data="M 12,3 C 8.5,3 6,5.8 6,9.5 L 6,14.5 L 4,17 L 20,17 L 18,14.5 L 18,9.5 C 18,5.8 15.5,3 12,3 Z M 10,19.5 C 10.5,20.8 13.5,20.8 14,19.5" Width="16" Height="17" Stroke="#A9C0D6" StrokeThickness="1.6" Stretch="Uniform" Margin="0,0,12,0" VerticalAlignment="Center"/>
+              <Border Width="30" Height="30" CornerRadius="15" Background="#16354C" BorderBrush="#38E2FF" BorderThickness="1.3">
+                <Path Data="M 12,4 A 4,4 0 1,0 12,12 A 4,4 0 1,0 12,4 M 5,20 C 5,15.8 8.2,14 12,14 C 15.8,14 19,15.8 19,20" Width="16" Height="16" Stroke="#DDF6FF" Fill="#6638E2FF" StrokeThickness="1.5" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+            </StackPanel>
+          </Grid>
+        </Border>
       </Grid>
 
       <!-- VIEW 11 (SINGLE-SUBJECT KNOWLEDGE TREE): Jiangsu SuKe Physics 18 Chapters (4 Semesters, 4 Node States) -->
-      <Grid x:Name="PanelKnowledgeTree" Margin="12" Visibility="Collapsed">
+      <Grid x:Name="PanelKnowledgeTree" Background="#07131E" Visibility="Collapsed">
         <Grid.RowDefinitions>
-          <RowDefinition Height="46"/>
+          <RowDefinition Height="54"/>
           <RowDefinition Height="*"/>
-          <RowDefinition Height="44"/>
+          <RowDefinition Height="52"/>
         </Grid.RowDefinitions>
 
-        <!-- Tree Breadcrumb & Semester Filter Bar -->
-        <Border Grid.Row="0" Background="#141E2B" BorderBrush="#243447" BorderThickness="1" CornerRadius="9" Padding="12,4" Margin="0,0,0,8">
+        <!-- Clean Top Tree Header matching Mockup 2 -->
+        <Border Grid.Row="0" Background="#0A1826" BorderBrush="#1C3247" BorderThickness="0,0,0,1" Padding="16,0">
           <Grid VerticalAlignment="Center">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="Auto"/>
@@ -84,71 +146,130 @@
               <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-              <Button x:Name="BtnTreeBackHome" Content="← 返回全学科首页" Padding="9,4" Margin="0,0,10,0"/>
-              <TextBlock Text="江苏初中教材 > 物理（苏科版全四册 · 18章）" Foreground="#CBDCE8" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+              <Button x:Name="BtnTreeBackHome" Background="#132537" BorderBrush="#2A4863" Padding="11,5" Margin="0,0,12,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <Path Data="M 17,12 L 5,12 M 10,7 L 5,12 L 10,17" Width="13" Height="12" Stroke="#DCECF8" StrokeThickness="1.9" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                  <TextBlock Text="首页" Foreground="#DCECF8" FontSize="12.5" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <TextBlock Text="全学科首页" Foreground="#7E98B0" FontSize="13" VerticalAlignment="Center"/>
+              <Path Data="M 4,2 L 10,8 L 4,14" Width="8" Height="11" Stroke="#7E98B0" StrokeThickness="1.8" Stretch="Uniform" Margin="9,0,9,0" VerticalAlignment="Center"/>
+              <TextBlock Text="物理（苏科版）" Foreground="#EAF6FF" FontSize="13.5" FontWeight="Bold" VerticalAlignment="Center"/>
             </StackPanel>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-              <Button x:Name="BtnTreeFilterAll" Content="全四册 (18章)" Background="#17384F" BorderBrush="#38D9F5" Foreground="#EFFFFF" Padding="9,4" Margin="2,0"/>
-              <Button x:Name="BtnTreeFilterG8A" Content="八上 (1-5章)" Padding="8,4" Margin="2,0"/>
-              <Button x:Name="BtnTreeFilterG8B" Content="八下 (6-10章)" Padding="8,4" Margin="2,0"/>
-              <Button x:Name="BtnTreeFilterG9A" Content="九上 (11-14章)" Padding="8,4" Margin="2,0"/>
-              <Button x:Name="BtnTreeFilterG9B" Content="九下 (15-18章)" Padding="8,4" Margin="2,0"/>
-            </StackPanel>
+            <Border Grid.Column="1" HorizontalAlignment="Center" Background="#0E2030" BorderBrush="#233E57" BorderThickness="1" CornerRadius="10" Padding="4,3">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <StackPanel Orientation="Vertical" Margin="4,0" VerticalAlignment="Center">
+                  <Button x:Name="BtnTreeFilterAll" Content="全四册 (18章)" Background="Transparent" BorderThickness="0" Foreground="#53E4FF" FontSize="12.5" FontWeight="Bold" Padding="10,3"/>
+                  <Border Height="2.2" Width="64" Background="#38E2FF" CornerRadius="1.1" HorizontalAlignment="Center"/>
+                </StackPanel>
+                <Button x:Name="BtnTreeFilterG8A" Content="八上" Background="Transparent" BorderThickness="0" Foreground="#A5BDD3" FontSize="12.5" Padding="11,4" Margin="2,0"/>
+                <Button x:Name="BtnTreeFilterG8B" Content="八下" Background="Transparent" BorderThickness="0" Foreground="#A5BDD3" FontSize="12.5" Padding="11,4" Margin="2,0"/>
+                <Button x:Name="BtnTreeFilterG9A" Content="九上" Background="Transparent" BorderThickness="0" Foreground="#A5BDD3" FontSize="12.5" Padding="11,4" Margin="2,0"/>
+                <Button x:Name="BtnTreeFilterG9B" Content="九下" Background="Transparent" BorderThickness="0" Foreground="#A5BDD3" FontSize="12.5" Padding="11,4" Margin="2,0"/>
+              </StackPanel>
+            </Border>
             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-              <Border Background="#102537" BorderBrush="#254C68" BorderThickness="1" CornerRadius="7" Padding="10,4" Margin="0,0,8,0">
-                <TextBlock x:Name="TreeMasteryText" Text="物理掌握度 0% (0/43 节)" Foreground="#53DFED" FontSize="12" FontWeight="Bold"/>
+              <Border Background="#10263A" BorderBrush="#295270" BorderThickness="1" CornerRadius="14" Padding="10,5" Margin="0,0,10,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <Grid Width="15" Height="15" Margin="0,0,7,0">
+                    <Ellipse Width="14" Height="14" Stroke="#20405A" StrokeThickness="2.2"/>
+                    <Path Data="M 8,1 A 7,7 0 1,1 2,11" Width="14" Height="14" Stroke="#38E2FF" StrokeThickness="2.2" Stretch="Uniform"/>
+                  </Grid>
+                  <TextBlock x:Name="TreeMasteryText" Text="物理掌握度 0%" Foreground="#53E4FF" FontSize="12.5" FontWeight="Bold" VerticalAlignment="Center"/>
+                </StackPanel>
               </Border>
-              <Button x:Name="BtnTreeOpenBook" Content="迷思本" Padding="9,4"/>
+              <Grid Margin="0,0,10,0">
+                <Button x:Name="BtnTreeOpenBook" Background="#132537" BorderBrush="#2A4863" Padding="11,5">
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Data="M 4,3 L 18,3 L 18,21 L 4,21 Z M 8,3 L 8,21 M 11,8 L 15,8 M 11,12 L 15,12" Width="13" Height="14" Stroke="#DCECF8" StrokeThickness="1.7" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="迷思本" Foreground="#DCECF8" FontSize="12.5" VerticalAlignment="Center"/>
+                  </StackPanel>
+                </Button>
+                <Ellipse Width="7" Height="7" Fill="#FFB84D" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-2,-2,0" IsHitTestVisible="False"/>
+              </Grid>
+              <Path Data="M 10,2 A 8,8 0 1,0 10,18 A 8,8 0 1,0 10,2 M 16,16 L 21,21" Width="15" Height="15" Stroke="#A9C0D6" StrokeThickness="1.8" Stretch="Uniform" Margin="0,0,10,0" VerticalAlignment="Center"/>
+              <Border Width="28" Height="28" CornerRadius="14" Background="#16354C" BorderBrush="#38E2FF" BorderThickness="1.2">
+                <Path Data="M 12,4 A 4,4 0 1,0 12,12 A 4,4 0 1,0 12,4 M 5,20 C 5,15.8 8.2,14 12,14 C 15.8,14 19,15.8 19,20" Width="15" Height="15" Stroke="#DDF6FF" Fill="#6638E2FF" StrokeThickness="1.5" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
             </StackPanel>
           </Grid>
         </Border>
 
-        <!-- Main 3-Column Tree Workspace: Collapsible Outliner | Luminous Knowledge Tree | Node Inspector -->
-        <Grid Grid.Row="1" Margin="0,0,0,8">
+        <!-- Main 3-Column Tree Workspace: Collapsible Outliner | Luminous Knowledge Tree | Glass Node Inspector -->
+        <Grid Grid.Row="1" Margin="14,12,14,6">
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="244"/>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="316"/>
+            <ColumnDefinition Width="304"/>
           </Grid.ColumnDefinitions>
 
-          <!-- Left Godot-Style Hierarchical Chapter Outliner -->
-          <Border Grid.Column="0" Background="#141E2B" BorderBrush="#243447" BorderThickness="1" CornerRadius="10" Padding="10" Margin="0,0,10,0">
+          <!-- Left Glass Hierarchical Chapter Outliner -->
+          <Border Grid.Column="0" Background="#0F1F2E" BorderBrush="#233C54" BorderThickness="1.1" CornerRadius="14" Padding="12" Margin="0,0,12,0">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
               <StackPanel Orientation="Vertical">
-                <TextBlock Text="苏科版物理目录树" Foreground="#E8F4FC" FontSize="14" FontWeight="Bold" Margin="4,2,0,8"/>
+                <Border Background="#0B1824" BorderBrush="#243D56" BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="0,0,0,12">
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Data="M 10,2 A 8,8 0 1,0 10,18 A 8,8 0 1,0 10,2 M 16,16 L 21,21" Width="13" Height="13" Stroke="#7D98B2" StrokeThickness="1.8" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="搜索物理章节..." Foreground="#7D98B2" FontSize="12" VerticalAlignment="Center"/>
+                  </StackPanel>
+                </Border>
 
-                <Button x:Name="BtnTreeToggleG8A" Content="{Binding TreeGroupG8ALabel}" Foreground="#38D9F5" Padding="6,5" Margin="0,0,0,4" HorizontalAlignment="Stretch"/>
-                <StackPanel x:Name="TreeListG8A" Orientation="Vertical" Margin="8,0,0,6">
-                  <Button x:Name="BtnTreeCh0" Content="{Binding TreeChLabel0}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
-                  <Button x:Name="BtnTreeCh1" Content="{Binding TreeChLabel1}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
-                  <Button x:Name="BtnTreeCh2" Content="{Binding TreeChLabel2}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
-                  <Button x:Name="BtnTreeCh3" Content="{Binding TreeChLabel3}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
-                  <Button x:Name="BtnTreeCh4" Content="{Binding TreeChLabel4}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                <Button x:Name="BtnTreeToggleG8A" Background="Transparent" BorderThickness="0" Padding="4,6" Margin="0,0,0,4" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Data="M 1,3 L 6,8 L 11,3" Width="9" Height="6" Stroke="#38D9F5" StrokeThickness="1.7" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                    <Ellipse Width="9" Height="9" Fill="#38D9F5" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding TreeGroupG8ALabel}" Foreground="#38D9F5" FontSize="12.6" FontWeight="Bold" VerticalAlignment="Center"/>
+                  </StackPanel>
+                </Button>
+                <StackPanel x:Name="TreeListG8A" Orientation="Vertical" Margin="8,0,0,8">
+                  <Button x:Name="BtnTreeCh0" Content="{Binding TreeChLabel0}" Background="Transparent" BorderThickness="0" Foreground="#CBDCE8" FontSize="12.2" Padding="8,5" Margin="0,0,0,2" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh1" Content="{Binding TreeChLabel1}" Background="Transparent" BorderThickness="0" Foreground="#CBDCE8" FontSize="12.2" Padding="8,5" Margin="0,0,0,2" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh2" Content="{Binding TreeChLabel2}" Background="Transparent" BorderThickness="0" Foreground="#CBDCE8" FontSize="12.2" Padding="8,5" Margin="0,0,0,2" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh3" Content="{Binding TreeChLabel3}" Background="Transparent" BorderThickness="0" Foreground="#CBDCE8" FontSize="12.2" Padding="8,5" Margin="0,0,0,2" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh4" Content="{Binding TreeChLabel4}" Background="Transparent" BorderThickness="0" Foreground="#CBDCE8" FontSize="12.2" Padding="8,5" Margin="0,0,0,2" HorizontalAlignment="Stretch"/>
                 </StackPanel>
 
-                <Button x:Name="BtnTreeToggleG8B" Content="{Binding TreeGroupG8BLabel}" Foreground="#FFB65E" Padding="6,5" Margin="0,0,0,4" HorizontalAlignment="Stretch"/>
-                <StackPanel x:Name="TreeListG8B" Orientation="Vertical" Margin="8,0,0,6">
-                  <Button x:Name="BtnTreeCh5" Content="{Binding TreeChLabel5}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
-                  <Button x:Name="BtnTreeCh6" Content="{Binding TreeChLabel6}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
-                  <Button x:Name="BtnTreeCh7" Content="{Binding TreeChLabel7}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
-                  <Button x:Name="BtnTreeCh8" Content="{Binding TreeChLabel8}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
-                  <Button x:Name="BtnTreeCh9" Content="{Binding TreeChLabel9}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                <Button x:Name="BtnTreeToggleG8B" Background="Transparent" BorderThickness="0" Padding="4,6" Margin="0,0,0,4" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Data="M 1,3 L 6,8 L 11,3" Width="9" Height="6" Stroke="#FFB84D" StrokeThickness="1.7" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                    <Ellipse Width="9" Height="9" Fill="#FFB84D" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding TreeGroupG8BLabel}" Foreground="#FFB84D" FontSize="12.6" FontWeight="Bold" VerticalAlignment="Center"/>
+                  </StackPanel>
+                </Button>
+                <StackPanel x:Name="TreeListG8B" Orientation="Vertical" Margin="8,0,0,8">
+                  <Button x:Name="BtnTreeCh5" Content="{Binding TreeChLabel5}" Background="Transparent" BorderThickness="0" Foreground="#CBDCE8" FontSize="12.2" Padding="8,5" Margin="0,0,0,2" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh6" Content="{Binding TreeChLabel6}" Background="Transparent" BorderThickness="0" Foreground="#CBDCE8" FontSize="12.2" Padding="8,5" Margin="0,0,0,2" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh7" Content="{Binding TreeChLabel7}" Background="Transparent" BorderThickness="0" Foreground="#CBDCE8" FontSize="12.2" Padding="8,5" Margin="0,0,0,2" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh8" Content="{Binding TreeChLabel8}" Background="#183A52" BorderBrush="#2E6F90" Foreground="#EAF8FF" FontSize="12.2" FontWeight="Bold" Padding="8,5" Margin="0,0,0,2" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh9" Content="{Binding TreeChLabel9}" Background="Transparent" BorderThickness="0" Foreground="#CBDCE8" FontSize="12.2" Padding="8,5" Margin="0,0,0,2" HorizontalAlignment="Stretch"/>
                 </StackPanel>
 
-                <Button x:Name="BtnTreeToggleG9A" Content="{Binding TreeGroupG9ALabel}" Foreground="#2DD4BF" Padding="6,5" Margin="0,0,0,4" HorizontalAlignment="Stretch"/>
-                <StackPanel x:Name="TreeListG9A" Orientation="Vertical" Margin="8,0,0,6" Visibility="Collapsed">
-                  <Button x:Name="BtnTreeCh10" Content="{Binding TreeChLabel10}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
-                  <Button x:Name="BtnTreeCh11" Content="{Binding TreeChLabel11}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
-                  <Button x:Name="BtnTreeCh12" Content="{Binding TreeChLabel12}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
-                  <Button x:Name="BtnTreeCh13" Content="{Binding TreeChLabel13}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                <Button x:Name="BtnTreeToggleG9A" Background="Transparent" BorderThickness="0" Padding="4,6" Margin="0,0,0,4" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Data="M 3,1 L 8,6 L 3,11" Width="6" Height="9" Stroke="#2BE0B8" StrokeThickness="1.7" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                    <Ellipse Width="9" Height="9" Fill="#2BE0B8" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding TreeGroupG9ALabel}" Foreground="#2BE0B8" FontSize="12.6" FontWeight="Bold" VerticalAlignment="Center"/>
+                  </StackPanel>
+                </Button>
+                <StackPanel x:Name="TreeListG9A" Orientation="Vertical" Margin="8,0,0,8" Visibility="Collapsed">
+                  <Button x:Name="BtnTreeCh10" Content="{Binding TreeChLabel10}" Background="Transparent" BorderThickness="0" Foreground="#A5BDD3" FontSize="12.2" Padding="8,5" Margin="0,0,0,2" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh11" Content="{Binding TreeChLabel11}" Background="Transparent" BorderThickness="0" Foreground="#A5BDD3" FontSize="12.2" Padding="8,5" Margin="0,0,0,2" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh12" Content="{Binding TreeChLabel12}" Background="Transparent" BorderThickness="0" Foreground="#A5BDD3" FontSize="12.2" Padding="8,5" Margin="0,0,0,2" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh13" Content="{Binding TreeChLabel13}" Background="Transparent" BorderThickness="0" Foreground="#A5BDD3" FontSize="12.2" Padding="8,5" Margin="0,0,0,2" HorizontalAlignment="Stretch"/>
                 </StackPanel>
 
-                <Button x:Name="BtnTreeToggleG9B" Content="{Binding TreeGroupG9BLabel}" Foreground="#A855F7" Padding="6,5" Margin="0,0,0,4" HorizontalAlignment="Stretch"/>
+                <Button x:Name="BtnTreeToggleG9B" Background="Transparent" BorderThickness="0" Padding="4,6" Margin="0,0,0,4" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Data="M 3,1 L 8,6 L 3,11" Width="6" Height="9" Stroke="#A876FF" StrokeThickness="1.7" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                    <Ellipse Width="9" Height="9" Fill="#A876FF" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding TreeGroupG9BLabel}" Foreground="#A876FF" FontSize="12.6" FontWeight="Bold" VerticalAlignment="Center"/>
+                  </StackPanel>
+                </Button>
                 <StackPanel x:Name="TreeListG9B" Orientation="Vertical" Margin="8,0,0,4" Visibility="Collapsed">
-                  <Button x:Name="BtnTreeCh14" Content="{Binding TreeChLabel14}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
-                  <Button x:Name="BtnTreeCh15" Content="{Binding TreeChLabel15}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
-                  <Button x:Name="BtnTreeCh16" Content="{Binding TreeChLabel16}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
-                  <Button x:Name="BtnTreeCh17" Content="{Binding TreeChLabel17}" Padding="6,4" Margin="0,0,0,3" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh14" Content="{Binding TreeChLabel14}" Background="Transparent" BorderThickness="0" Foreground="#A5BDD3" FontSize="12.2" Padding="8,5" Margin="0,0,0,2" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh15" Content="{Binding TreeChLabel15}" Background="Transparent" BorderThickness="0" Foreground="#A5BDD3" FontSize="12.2" Padding="8,5" Margin="0,0,0,2" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh16" Content="{Binding TreeChLabel16}" Background="Transparent" BorderThickness="0" Foreground="#A5BDD3" FontSize="12.2" Padding="8,5" Margin="0,0,0,2" HorizontalAlignment="Stretch"/>
+                  <Button x:Name="BtnTreeCh17" Content="{Binding TreeChLabel17}" Background="Transparent" BorderThickness="0" Foreground="#A5BDD3" FontSize="12.2" Padding="8,5" Margin="0,0,0,2" HorizontalAlignment="Stretch"/>
                 </StackPanel>
               </StackPanel>
             </ScrollViewer>
@@ -156,61 +277,134 @@
 
           <!-- Center Luminous Single-Subject Physics Knowledge Tree Canvas -->
           <kit:PhysicsKnowledgeTreeCanvas x:Name="KnowledgeTreeCanvas" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+          <Border Grid.Column="0" Width="14" Height="44" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-2,0" Background="#132638" BorderBrush="#294863" BorderThickness="1" CornerRadius="0,6,6,0">
+            <Path Data="M 9,3 L 3,8 L 9,13" Width="6" Height="10" Stroke="#8AA8C4" StrokeThickness="1.6" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
 
-          <!-- Right Floating Node Inspector Card -->
-          <Border Grid.Column="2" Background="#141E2B" BorderBrush="#2C4E69" BorderThickness="1.2" CornerRadius="10" Padding="16" Margin="10,0,0,0">
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
-              <StackPanel Orientation="Vertical">
-                <TextBlock x:Name="TreeNodeTitle" Text="第 9 章 · 压强和浮力" Foreground="#EDF5FF" FontSize="19" FontWeight="Bold" TextWrapping="Wrap"/>
-                <TextBlock x:Name="TreeNodeSemester" Text="苏科版八年级下册 · 已上线" Foreground="#8FA6BC" FontSize="12.5" Margin="0,4,0,12"/>
+          <!-- Right Floating Glass Node Inspector Card (matching Mockup 2) -->
+          <Border Grid.Column="2" Background="#102132" BorderBrush="#336285" BorderThickness="1.3" CornerRadius="16" Padding="18" Margin="0,18,0,18" VerticalAlignment="Center">
+            <StackPanel Orientation="Vertical">
+              <TextBlock x:Name="TreeNodeTitle" Text="第九章 · 压强和浮力" Foreground="#EAF6FF" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" TextWrapping="Wrap"/>
+              <TextBlock x:Name="TreeNodeSemester" Text="苏科版八年级下册" Foreground="#8FA9C2" FontSize="12.8" HorizontalAlignment="Center" Margin="0,4,0,10"/>
 
-                <Border Background="#102537" BorderBrush="#264C69" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,12">
-                  <StackPanel Orientation="Vertical">
-                    <TextBlock x:Name="TreeNodeStatusBadge" Text="状态：未学习 ○" Foreground="#53DFED" FontSize="14" FontWeight="Bold"/>
-                    <TextBlock x:Name="TreeNodeProgress" Text="章节掌握度 0%  ·  已通过 0 / 5 节" Foreground="#DBE7F3" FontSize="12.5" Margin="0,6,0,0"/>
-                  </StackPanel>
-                </Border>
+              <!-- Large Glowing Circular Mastery Gauge -->
+              <kit:ChapterMasteryGauge x:Name="TreeMasteryGauge" Width="156" Height="156" HorizontalAlignment="Center" Margin="0,2,0,8"/>
 
-                <Border Background="#13293B" BorderBrush="#26435A" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,12">
-                  <TextBlock x:Name="TreeNodeMathCue" Text="前置数学：面积换算、p=ρgh 线性关系与 F浮-h 分段图" Foreground="#8AD9FF" FontSize="12" TextWrapping="Wrap"/>
-                </Border>
+              <Border Background="#152B40" BorderBrush="#284A66" BorderThickness="1" CornerRadius="10" Padding="10,6" HorizontalAlignment="Stretch" Margin="0,0,0,14">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                  </Grid.ColumnDefinitions>
+                  <Path Grid.Column="0" Data="M 2,12 L 8,12 M 12,4 L 18,4 M 15,2 L 15,20 M 4,7 L 10,17" Width="13" Height="12" Stroke="#78D4FF" StrokeThickness="1.6" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="TreeNodeMathCue" Grid.Column="1" Text="前置数学：比例与反比例函数" Foreground="#9AD8FF" FontSize="11.5" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                </Grid>
+              </Border>
 
-                <TextBlock Text="教材小节目录" Foreground="#FFB65E" FontSize="13" FontWeight="Bold" Margin="0,0,0,6"/>
-                <Border Background="#0F1C2A" BorderBrush="#22364B" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,12">
-                  <TextBlock x:Name="TreeNodeSections" Text="9.1 压强 · 9.2 液体的压强 · 9.3 气体的压强 · 9.4 浮力 · 9.5 物体的浮与沉" Foreground="#CBDCE8" FontSize="12.5" TextWrapping="Wrap"/>
-                </Border>
+              <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                  <Grid Width="15" Height="15" Margin="0,0,6,0">
+                    <Ellipse Width="14" Height="14" Fill="#2238E2FF" Stroke="#38E2FF" StrokeThickness="1.3"/>
+                    <Path Data="M 2,6 L 5,9 L 10,3" Width="9" Height="8" Stroke="#38E2FF" StrokeThickness="1.8" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Grid>
+                  <TextBlock x:Name="TreeNodeStatusBadge" Text="迷思消解" Foreground="#DCECF8" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock x:Name="TreeNodeProgress" Grid.Column="1" Text="0 / 5 节" Foreground="#53E4FF" FontSize="12.5" FontWeight="Bold"/>
+              </Grid>
+              <Border Height="6" Background="#193147" CornerRadius="3" Margin="0,0,0,14">
+                <Border x:Name="TreeInspectorBarFill" Width="20" HorizontalAlignment="Left" Background="#38E2FF" CornerRadius="3"/>
+              </Border>
 
-                <TextBlock x:Name="TreeNodeDesc" Text="点击下方按钮进入配套实验台或逐节同步学习，完成后将点亮知识树对应节点。" Foreground="#9DB1C6" FontSize="12.5" TextWrapping="Wrap" Margin="0,0,0,16"/>
-
-                <Button x:Name="BtnTreeLaunchLab" Content="{Binding TreeLaunchLabLabel}" Background="#175269" BorderBrush="#38D9F5" Foreground="#EFFFFF" FontWeight="Bold" Padding="12,9" Margin="0,0,0,8" HorizontalAlignment="Stretch"/>
-                <Button x:Name="BtnTreeLaunchLesson" Content="{Binding TreeLaunchLessonLabel}" Padding="12,8" HorizontalAlignment="Stretch"/>
+              <TextBlock x:Name="TreeNodeSections" Text="" Visibility="Collapsed"/>
+              <StackPanel Orientation="Vertical" Margin="0,0,0,16">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                  <Border Background="#132638" BorderBrush="#284660" BorderThickness="1" CornerRadius="8" Padding="9,4" Margin="0,0,6,0">
+                    <TextBlock x:Name="TreeSecPill0" Text="9.1 压强" Foreground="#C8DFEF" FontSize="11"/>
+                  </Border>
+                  <Border Background="#132638" BorderBrush="#284660" BorderThickness="1" CornerRadius="8" Padding="9,4" Margin="0,0,6,0">
+                    <TextBlock x:Name="TreeSecPill1" Text="9.2 液体的压强" Foreground="#C8DFEF" FontSize="11"/>
+                  </Border>
+                  <Border Background="#132638" BorderBrush="#284660" BorderThickness="1" CornerRadius="8" Padding="9,4">
+                    <TextBlock x:Name="TreeSecPill2" Text="9.3 气体的压强" Foreground="#C8DFEF" FontSize="11"/>
+                  </Border>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <Border x:Name="TreeSecChip3" Background="#132638" BorderBrush="#284660" BorderThickness="1" CornerRadius="8" Padding="9,4" Margin="0,0,6,0">
+                    <TextBlock x:Name="TreeSecPill3" Text="9.4 浮力" Foreground="#C8DFEF" FontSize="11"/>
+                  </Border>
+                  <Border x:Name="TreeSecChip4" Background="#132638" BorderBrush="#284660" BorderThickness="1" CornerRadius="8" Padding="9,4">
+                    <TextBlock x:Name="TreeSecPill4" Text="9.5 物体的浮与沉" Foreground="#C8DFEF" FontSize="11"/>
+                  </Border>
+                </StackPanel>
               </StackPanel>
-            </ScrollViewer>
+
+              <TextBlock x:Name="TreeNodeDesc" Text="" Visibility="Collapsed"/>
+
+              <Button x:Name="BtnTreeLaunchLab" Background="#32D4F2" BorderBrush="#A6F6FF" Padding="12,10" Margin="0,0,0,10" HorizontalAlignment="Stretch">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <Path Data="M 9,3 L 15,3 M 10,3 L 10,9 L 4,19 Q 3.5,21 6,21 L 18,21 Q 20.5,21 20,19 L 14,9 L 14,3" Width="15" Height="15" Stroke="#061B29" Fill="#44061B29" StrokeThickness="1.9" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                  <TextBlock Text="{Binding TreeLaunchLabLabel}" Foreground="#061B29" FontSize="14" FontWeight="Bold" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <Button x:Name="BtnTreeLaunchLesson" Background="#14283B" BorderBrush="#2F5370" Padding="12,9" HorizontalAlignment="Stretch">
+                <TextBlock Text="{Binding TreeLaunchLessonLabel}" Foreground="#DCECF8" FontSize="13.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Button>
+            </StackPanel>
           </Border>
         </Grid>
 
-        <!-- Bottom Growth Animation & Zoom Bar -->
-        <Border Grid.Row="2" Background="#141E2B" BorderBrush="#243447" BorderThickness="1" CornerRadius="9" Padding="12,4">
-          <Grid VerticalAlignment="Center">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="Auto"/>
-              <ColumnDefinition Width="*"/>
-              <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-              <Button x:Name="BtnTreePlay" Content="{Binding TreePlayLabel}" Padding="9,4" Margin="0,0,6,0"/>
-              <Button x:Name="BtnTreeReplay" Content="重播生长动画" Padding="9,4" Margin="0,0,6,0"/>
-              <Button x:Name="BtnTreeSpeed" Content="{Binding TreeSpeedLabel}" Padding="8,4"/>
+        <!-- Bottom Playback & Zoom Capsules matching Mockup 2 -->
+        <Grid Grid.Row="2" Margin="14,0,14,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <Border Grid.Column="0" Background="#0F1F2E" BorderBrush="#233C54" BorderThickness="1" CornerRadius="10" Padding="10,4" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Button x:Name="BtnTreePlay" Background="Transparent" BorderThickness="0" Padding="8,4" Margin="0,0,6,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <Path Data="M 5,3 L 19,12 L 5,21 Z" Width="11" Height="12" Fill="#DCECF8" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                  <TextBlock Text="{Binding TreePlayLabel}" Foreground="#DCECF8" FontSize="12.5" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <Grid Width="58" Height="14" Margin="2,0,8,0" VerticalAlignment="Center">
+                <Border Height="3" Background="#243E57" CornerRadius="1.5" VerticalAlignment="Center"/>
+                <Border Width="28" Height="3" HorizontalAlignment="Left" Background="#38E2FF" CornerRadius="1.5" VerticalAlignment="Center"/>
+                <Ellipse Width="10" Height="10" Fill="#A8F4FF" Stroke="#38E2FF" StrokeThickness="1.2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Grid>
+              <Button x:Name="BtnTreeSpeed" Content="{Binding TreeSpeedLabel}" Background="Transparent" BorderThickness="0" Foreground="#53E4FF" FontSize="12.5" FontWeight="Bold" Padding="6,4" Margin="0,0,4,0"/>
+              <Button x:Name="BtnTreeReplay" Background="#162E42" BorderBrush="#2A4E6C" Padding="8,4">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <Path Data="M 4,12 A 8,8 0 1,1 7,18.5 M 4,6 L 4,12 L 10,12" Width="11" Height="11" Stroke="#8AD9FF" StrokeThickness="1.8" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center"/>
+                  <TextBlock Text="重播" Foreground="#8AD9FF" FontSize="11.5" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
             </StackPanel>
-            <TextBlock Grid.Column="1" Text="点击树上任意节点查看章节状态与前置依赖 · 虚线暗态 = 未学习，发光进度环 = 学习中，翠绿 ✓ = 已掌握" Foreground="#8FA6BC" FontSize="11.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-              <Button x:Name="BtnTreeZoomOut" Content="-" Width="30" Padding="4,4" Margin="0,0,4,0"/>
-              <TextBlock x:Name="TreeZoomText" Text="100%" Foreground="#DBE7F3" FontSize="12" VerticalAlignment="Center" Margin="4,0"/>
-              <Button x:Name="BtnTreeZoomIn" Content="+" Width="30" Padding="4,4" Margin="4,0,6,0"/>
-              <Button x:Name="BtnTreeZoomFit" Content="自适应" Padding="8,4"/>
+          </Border>
+          <TextBlock Grid.Column="1" Text="" Visibility="Collapsed"/>
+          <Border Grid.Column="2" Background="#0F1F2E" BorderBrush="#233C54" BorderThickness="1" CornerRadius="10" Padding="8,4" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Button x:Name="BtnTreeZoomOut" Background="Transparent" BorderThickness="0" Width="28" Padding="6,6">
+                <Path Data="M 3,8 L 13,8" Width="11" Height="11" Stroke="#DCECF8" StrokeThickness="2" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Button>
+              <TextBlock x:Name="TreeZoomText" Text="100%" Foreground="#EAF6FF" FontSize="12" VerticalAlignment="Center" Margin="6,0"/>
+              <Button x:Name="BtnTreeZoomIn" Background="Transparent" BorderThickness="0" Width="28" Padding="6,6" Margin="0,0,6,0">
+                <Path Data="M 8,3 L 8,13 M 3,8 L 13,8" Width="11" Height="11" Stroke="#DCECF8" StrokeThickness="2" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Button>
+              <Border Width="1" Height="16" Background="#25405A" Margin="4,0,8,0"/>
+              <Button x:Name="BtnTreeZoomFit" Background="#162E42" BorderBrush="#2A4E6C" Padding="9,4" Margin="0,0,6,0">
+                <TextBlock Text="自适应" Foreground="#DCECF8" FontSize="12" VerticalAlignment="Center"/>
+              </Button>
+              <Border Width="1" Height="16" Background="#25405A" Margin="0,0,6,0"/>
+              <Path Data="M 3,8 L 3,3 L 8,3 M 16,3 L 21,3 L 21,8 M 21,16 L 21,21 L 16,21 M 8,21 L 3,21 L 3,16" Width="13" Height="13" Stroke="#A9C0D6" StrokeThickness="1.8" Stretch="Uniform" Margin="2,0,4,0" VerticalAlignment="Center"/>
             </StackPanel>
-          </Grid>
-        </Border>
+          </Border>
+        </Grid>
       </Grid>
 
       <!-- VIEW 1 (LEGACY G8A CARD MAP): Retained for backward compatibility -->

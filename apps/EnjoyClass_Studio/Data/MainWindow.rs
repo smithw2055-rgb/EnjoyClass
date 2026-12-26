@@ -97,28 +97,28 @@ public partial class MainWindow : Window
     public string DockSecondaryLabel { get; set; } = "切换模式";
 
     // Knowledge Tree Outliner & Controls bindings
-    public string TreeGroupG8ALabel { get; set; } = "▾ 八年级上册 (1-5章)";
-    public string TreeGroupG8BLabel { get; set; } = "▾ 八年级下册 (6-10章)";
-    public string TreeGroupG9ALabel { get; set; } = "▸ 九年级上册 (11-14章)";
-    public string TreeGroupG9BLabel { get; set; } = "▸ 九年级下册 (15-18章)";
-    public string TreeChLabel0 { get; set; } = "○ 1. 声现象";
-    public string TreeChLabel1 { get; set; } = "○ 2. 光现象";
-    public string TreeChLabel2 { get; set; } = "○ 3. 折射与透镜";
-    public string TreeChLabel3 { get; set; } = "○ 4. 物态变化";
-    public string TreeChLabel4 { get; set; } = "○ 5. 物体的运动";
-    public string TreeChLabel5 { get; set; } = "○ 6. 物质属性";
-    public string TreeChLabel6 { get; set; } = "○ 7. 力";
-    public string TreeChLabel7 { get; set; } = "○ 8. 力与运动";
-    public string TreeChLabel8 { get; set; } = "○ 9. 压强和浮力";
-    public string TreeChLabel9 { get; set; } = "○ 10. 粒子到宇宙";
-    public string TreeChLabel10 { get; set; } = "锁 11. 简单机械和功";
-    public string TreeChLabel11 { get; set; } = "锁 12. 机械能和内能";
-    public string TreeChLabel12 { get; set; } = "锁 13. 简单电路";
-    public string TreeChLabel13 { get; set; } = "锁 14. 欧姆定律";
-    public string TreeChLabel14 { get; set; } = "锁 15. 电功和电热";
-    public string TreeChLabel15 { get; set; } = "锁 16. 电和磁";
-    public string TreeChLabel16 { get; set; } = "锁 17. 电磁波";
-    public string TreeChLabel17 { get; set; } = "锁 18. 能源与可持续";
+    public string TreeGroupG8ALabel { get; set; } = "八年级上册 (1-5章)";
+    public string TreeGroupG8BLabel { get; set; } = "八年级下册 (6-10章)";
+    public string TreeGroupG9ALabel { get; set; } = "九年级上册 (11-14章)";
+    public string TreeGroupG9BLabel { get; set; } = "九年级下册 (15-18章)";
+    public string TreeChLabel0 { get; set; } = "1. 声现象";
+    public string TreeChLabel1 { get; set; } = "2. 光现象";
+    public string TreeChLabel2 { get; set; } = "3. 折射与透镜";
+    public string TreeChLabel3 { get; set; } = "4. 物态变化";
+    public string TreeChLabel4 { get; set; } = "5. 物体的运动";
+    public string TreeChLabel5 { get; set; } = "6. 物质属性";
+    public string TreeChLabel6 { get; set; } = "7. 力";
+    public string TreeChLabel7 { get; set; } = "8. 力与运动";
+    public string TreeChLabel8 { get; set; } = "9. 压强和浮力";
+    public string TreeChLabel9 { get; set; } = "10. 粒子到宇宙";
+    public string TreeChLabel10 { get; set; } = "11. 简单机械和功";
+    public string TreeChLabel11 { get; set; } = "12. 机械能和内能";
+    public string TreeChLabel12 { get; set; } = "13. 简单电路";
+    public string TreeChLabel13 { get; set; } = "14. 欧姆定律";
+    public string TreeChLabel14 { get; set; } = "15. 电功和电热";
+    public string TreeChLabel15 { get; set; } = "16. 电和磁";
+    public string TreeChLabel16 { get; set; } = "17. 电磁波";
+    public string TreeChLabel17 { get; set; } = "18. 能源与可持续";
     public string TreePlayLabel { get; set; } = "暂停演化";
     public string TreeSpeedLabel { get; set; } = "1.0x";
     public string TreeLaunchLabLabel { get; set; } = "进入互动实验";
@@ -378,6 +378,7 @@ public partial class MainWindow : Window
 
         if (PanelSubjectHome != null) { PanelSubjectHome.Visibility = route == 0 ? Visibility.Visible : Visibility.Collapsed; }
         if (PanelKnowledgeTree != null) { PanelKnowledgeTree.Visibility = route == 11 ? Visibility.Visible : Visibility.Collapsed; }
+        if (LegacyTopBar != null) { LegacyTopBar.Visibility = (route == 0 || route == 11) ? Visibility.Collapsed : Visibility.Visible; }
         if (PanelCourseMap != null) { PanelCourseMap.Visibility = route == 12 ? Visibility.Visible : Visibility.Collapsed; }
         if (PanelExtra != null) { PanelExtra.Visibility = route == 7 ? Visibility.Visible : Visibility.Collapsed; }
         if (PanelLessons != null) { PanelLessons.Visibility = route == 8 ? Visibility.Visible : Visibility.Collapsed; }
