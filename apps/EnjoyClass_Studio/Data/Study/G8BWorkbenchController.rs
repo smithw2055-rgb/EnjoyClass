@@ -5,11 +5,12 @@ import Aero.UI;
 import Aero.Physics.Kit;
 import RealScript.Math;
 
-// Unified controller for Grade-8 Spring (2025 SuKe Ch6-Ch10):
+// Unified controller for Grade-8 Spring (2025 SuKe Ch6-Ch10, v2.1 sealed):
 // - Course map (Ch6-10 mastery)
 // - 21-section synchronized lesson reader with 4 mandatory evidence gates (6.3, 7.3, 8.2, 9.4)
 // - 9-item Capstone & interdisciplinary practice view (INTRO-B, CAP-06..10, PRJ-06/08/09)
 // - 3-column workbench driving modular SpringLabCanvas + lab11..15.amob MotionView + g=10/9.8 switch
+// - Exact C++ physics_core controlId wiring + semantic control hint bar for all 21 sub-modes
 // - Bidirectional F_buoy-h curve scrubbing in Ch9 SubMode 3
 // - 18-tag Misconception Book integration & dual-gate transfer modal routing
 public class G8BWorkbenchController
@@ -112,7 +113,7 @@ public class G8BWorkbenchController
         {
             _win.G8BCanvas.OnDepthScrubbed = (float depthCm) => {
                 ParamA = Math.Clampf(depthCm, 0.0f, 30.0f);
-                DispatchCore("param_a", ParamA, "");
+                DispatchCore("set_winch_depth_cm", ParamA, "");
                 RecordGateEvidenceIfApplicable();
                 SyncCanvas();
             };
@@ -121,6 +122,7 @@ public class G8BWorkbenchController
         if (_win.BtnG8BSubNext != null) { _win.BtnG8BSubNext.Click += (object s, RoutedEventArgs e) => { CycleSubMode(1); }; }
         if (_win.BtnG8BToggleG != null) { _win.BtnG8BToggleG.Click += (object s, RoutedEventArgs e) => {
             Gravity = Math.Absf(Gravity - 10.0f) < 0.05f ? 9.8f : 10.0f;
+            DispatchCore("set_gravity", Gravity, "");
             SyncCanvas();
         }; }
         if (_win.BtnG8BParamAMinus != null) { _win.BtnG8BParamAMinus.Click += (object s, RoutedEventArgs e) => { StepParamA(-1.0f); }; }
@@ -129,18 +131,19 @@ public class G8BWorkbenchController
         if (_win.BtnG8BParamBPlus != null) { _win.BtnG8BParamBPlus.Click += (object s, RoutedEventArgs e) => { StepParamB(1.0f); }; }
         if (_win.BtnG8BToggleA != null) { _win.BtnG8BToggleA.Click += (object s, RoutedEventArgs e) => {
             ToggleA = !ToggleA;
-            DispatchCore("toggle_a", ToggleA ? 1.0f : 0.0f, ToggleA ? "true" : "false");
+            DispatchToggleACore();
             RecordGateEvidenceIfApplicable();
             SyncCanvas();
         }; }
         if (_win.BtnG8BToggleB != null) { _win.BtnG8BToggleB.Click += (object s, RoutedEventArgs e) => {
             ToggleB = !ToggleB;
-            DispatchCore("toggle_b", ToggleB ? 1.0f : 0.0f, ToggleB ? "true" : "false");
+            DispatchToggleBCore();
+            RecordGateEvidenceIfApplicable();
             SyncCanvas();
         }; }
         if (_win.BtnG8BModeCycle != null) { _win.BtnG8BModeCycle.Click += (object s, RoutedEventArgs e) => {
             ModeTag = (ModeTag + 1) % 4;
-            DispatchCore("mode_cycle", (float)ModeTag, "");
+            DispatchModeCycleCore();
             RecordGateEvidenceIfApplicable();
             SyncCanvas();
         }; }
@@ -368,6 +371,7 @@ public class G8BWorkbenchController
         _win.HideAllPanels();
         if (_win.PanelG8BWorkbench != null) { _win.PanelG8BWorkbench.Visibility = Visibility.Visible; }
         if (_win.G8BInstrumentView != null) { _win.G8BInstrumentView.Source = "lab" + (chapter + 5) + ".amob"; }
+        if (_win.G8BTutorMsg != null) { _win.G8BTutorMsg.Text = "已进入 " + CurrentLabTitle() + "。" + BuildControlHint(); }
         SyncCanvas();
     }
 
@@ -380,31 +384,141 @@ public class G8BWorkbenchController
 
     private void StepParamA(float dir)
     {
-        if (Chapter == 6 && SubMode == 0) { ParamA = Math.Clampf(ParamA + dir * 0.5f, 0.0f, 5.0f); }
-        else if (Chapter == 6 && SubMode == 2) { ParamA = Math.Clampf(ParamA + dir * 0.5f, 0.0f, 5.0f); }
-        else if (Chapter == 7 && SubMode == 1) { ParamA = Math.Clampf(ParamA + dir * 5.0f, 0.0f, 45.0f); }
-        else if (Chapter == 7) { ParamA = Math.Clampf(ParamA + dir * 1.0f, 0.0f, 15.0f); }
-        else if (Chapter == 8 && SubMode == 2) { ParamA = Math.Clampf(ParamA + dir * 0.5f, 0.5f, 5.0f); }
-        else if (Chapter == 8) { ParamA = Math.Clampf(ParamA + dir * 1.0f, 1.0f, 10.0f); }
-        else if (Chapter == 9 && SubMode == 1) { ParamA = Math.Clampf(ParamA + dir * 5.0f, 0.0f, 50.0f); }
-        else if (Chapter == 9 && SubMode == 2) { ParamA = Math.Clampf(ParamA + dir * 10.0f, 20.0f, 101.3f); }
-        else if (Chapter == 9 && SubMode == 3) { ParamA = Math.Clampf(ParamA + dir * 5.0f, 0.0f, 30.0f); }
-        else if (Chapter == 10 && SubMode == 1) { ParamA = Math.Clampf(ParamA + dir * 2.0f, 0.0f, 20.0f); }
-        else if (Chapter == 10) { ParamA = Math.Clampf(ParamA + dir * 2.0f, -15.0f, 26.0f); }
-        DispatchCore("param_a", ParamA, "");
+        if (Chapter == 6 && SubMode == 0) { ParamA = Math.Clampf(ParamA + dir * 0.5f, 0.0f, 5.0f); DispatchCore("set_rider_g", ParamA, ""); }
+        else if (Chapter == 6 && SubMode == 2) { ParamA = Math.Clampf(ParamA + dir * 0.5f, 0.0f, 5.0f); DispatchCore("set_water_film_g", ParamA, ""); }
+        else if (Chapter == 7 && SubMode == 0) { ParamA = Math.Clampf(ParamA + dir * 1.0f, 0.0f, 15.0f); DispatchCore("set_spring_pull_n", ParamA, ""); }
+        else if (Chapter == 7 && SubMode == 1) { ParamA = Math.Clampf(ParamA + dir * 5.0f, 0.0f, 45.0f); DispatchCore("set_slope_deg", ParamA, ""); }
+        else if (Chapter == 7) { ParamA = Math.Clampf(ParamA + dir * 1.0f, 0.0f, 15.0f); DispatchCore("set_pull_n", ParamA, ""); }
+        else if (Chapter == 8 && SubMode == 2) { ParamA = Math.Clampf(ParamA + dir * 0.5f, 0.5f, 5.0f); DispatchCore("set_mass_kg", ParamA, ""); }
+        else if (Chapter == 8) { ParamA = Math.Clampf(ParamA + dir * 1.0f, 1.0f, 10.0f); DispatchCore("set_v0_ms", ParamA, ""); }
+        else if (Chapter == 9 && SubMode == 0) { ParamA = Math.Clampf(ParamA + dir * 5.0f, 0.0f, 30.0f); DispatchCore("set_hand_force_n", ParamA, ""); }
+        else if (Chapter == 9 && SubMode == 1) { ParamA = Math.Clampf(ParamA + dir * 5.0f, 0.0f, 50.0f); DispatchCore("set_depth_cm", ParamA, ""); }
+        else if (Chapter == 9 && SubMode == 2) { ParamA = Math.Clampf(ParamA + dir * 10.0f, 20.0f, 101.3f); DispatchCore("set_p_in_kpa", ParamA, ""); }
+        else if (Chapter == 9 && SubMode == 3) { ParamA = Math.Clampf(ParamA + dir * 5.0f, 0.0f, 30.0f); DispatchCore("set_winch_depth_cm", ParamA, ""); }
+        else if (Chapter == 10 && SubMode == 1) { ParamA = Math.Clampf(ParamA + dir * 2.0f, 0.0f, 20.0f); DispatchCore("set_rub_count", ParamA, ""); }
+        else if (Chapter == 10) { ParamA = Math.Clampf(ParamA + dir * 2.0f, -15.0f, 26.0f); DispatchCore("set_log_scale", ParamA, ""); }
         RecordGateEvidenceIfApplicable();
         SyncCanvas();
     }
 
     private void StepParamB(float dir)
     {
-        if (Chapter == 6 && SubMode == 2) { ParamB = Math.Clampf(ParamB + dir * 0.5f, 0.0f, 5.0f); }
-        else if (Chapter == 7 && SubMode == 2) { ParamB = Math.Clampf(ParamB + dir * 0.05f, 0.0f, 0.8f); }
-        else if (Chapter == 8 && SubMode == 2) { ParamB = Math.Clampf(ParamB + dir * 1.0f, 2.0f, 10.0f); }
-        else if (Chapter == 9 && (SubMode == 1 || SubMode == 3)) { ParamB = Math.Clampf(ParamB + dir * 100.0f, 800.0f, 1400.0f); }
-        else if (Chapter == 9 && SubMode == 0) { ParamB = Math.Clampf(ParamB + dir * 5.0f, 0.0f, 45.0f); }
-        else if (Chapter == 10 && SubMode == 1) { ParamB = Math.Clampf(ParamB + dir * 1.0f, 1.0f, 20.0f); }
+        if (Chapter == 6 && SubMode == 2)
+        {
+            ParamB = Math.Clampf(ParamB + dir * 0.5f, 0.0f, 5.0f);
+            DispatchCore(ToggleB ? "set_liquid_residue_ml" : "set_bubble_vol_cm3", ParamB, "");
+        }
+        else if (Chapter == 7 && SubMode == 2) { ParamB = Math.Clampf(ParamB + dir * 0.05f, 0.0f, 0.8f); DispatchCore("set_mu", ParamB, ""); }
+        else if (Chapter == 8 && SubMode == 2) { ParamB = Math.Clampf(ParamB + dir * 1.0f, 2.0f, 10.0f); DispatchCore("set_v0_ms", ParamB, ""); }
+        else if (Chapter == 9 && (SubMode == 1 || SubMode == 3 || SubMode == 4)) { ParamB = Math.Clampf(ParamB + dir * 100.0f, 800.0f, 1400.0f); DispatchCore("set_liquid_density", ParamB, ""); }
+        else if (Chapter == 9 && SubMode == 0) { ParamB = Math.Clampf(ParamB + dir * 5.0f, 0.0f, 45.0f); DispatchCore("set_slope_deg", ParamB, ""); }
+        else if (Chapter == 10 && SubMode == 1) { ParamB = Math.Clampf(ParamB + dir * 1.0f, 1.0f, 20.0f); DispatchCore("set_rod_dist_cm", ParamB, ""); }
+        RecordGateEvidenceIfApplicable();
         SyncCanvas();
+    }
+
+    private void DispatchToggleACore()
+    {
+        string bStr = ToggleA ? "true" : "false";
+        float bNum = ToggleA ? 1.0f : 0.0f;
+        if (Chapter == 6 && SubMode == 0) { DispatchCore("set_planet", bNum, ToggleA ? "moon" : "earth"); return; }
+        if (Chapter == 6 && SubMode == 2) { DispatchCore("set_measure_order", bNum, ToggleA ? "dip_first" : "standard"); return; }
+        if (Chapter == 7 && SubMode == 0) { DispatchCore("set_both_ends_pull", bNum, bStr); return; }
+        if (Chapter == 7 && SubMode == 2) { DispatchCore("set_walk_push", bNum, bStr); return; }
+        if (Chapter == 8 && SubMode == 0) { DispatchCore(ToggleB ? "set_cardboard_cut" : "set_table_present", ToggleB ? bNum : (1.0f - bNum), ToggleB ? bStr : (ToggleA ? "false" : "true")); return; }
+        if (Chapter == 9 && SubMode == 1) { DispatchCore("set_utube_leak", bNum, bStr); return; }
+        if (Chapter == 9 && SubMode == 2) { DispatchCore("set_cup_sealed", bNum, bStr); return; }
+        if (Chapter == 9 && SubMode == 3) { DispatchCore("set_overflow_full", 1.0f - bNum, ToggleA ? "false" : "true"); return; }
+        if (Chapter == 9 && SubMode == 4) { DispatchCore("set_stone_dropped", bNum, bStr); return; }
+        if (Chapter == 10 && SubMode == 0) { DispatchCore("set_airflow", 1.0f - bNum, ToggleA ? "false" : "true"); return; }
+        DispatchCore("toggle_a", bNum, bStr);
+    }
+
+    private void DispatchToggleBCore()
+    {
+        string bStr = ToggleB ? "true" : "false";
+        float bNum = ToggleB ? 1.0f : 0.0f;
+        if (Chapter == 6 && SubMode == 0) { DispatchCore("set_state_form", bNum, ToggleB ? "clay_boat" : "clay_ball"); return; }
+        if (Chapter == 6 && SubMode == 2) { DispatchCore("set_liquid_residue_ml", ToggleB ? (ParamB > 0.1f ? ParamB : 2.5f) : 0.0f, ""); return; }
+        if (Chapter == 7 && SubMode == 2) { DispatchCore("set_pull_board_mode", bNum, bStr); return; }
+        if (Chapter == 9 && SubMode == 3) { DispatchCore("set_reverse_bucket_order", bNum, bStr); return; }
+        DispatchCore("toggle_b", bNum, bStr);
+    }
+
+    private void DispatchModeCycleCore()
+    {
+        if (Chapter == 6 && SubMode == 0) { DispatchCore("set_pan_swapped", (ModeTag % 2) == 1 ? 1.0f : 0.0f, (ModeTag % 2) == 1 ? "true" : "false"); return; }
+        if (Chapter == 6 && SubMode == 1)
+        {
+            int denom = ModeTag == 0 ? 1 : (ModeTag == 1 ? 2 : (ModeTag == 2 ? 4 : 8));
+            DispatchCore("set_cut_denom", (float)denom, "");
+            return;
+        }
+        if (Chapter == 6 && SubMode == 3)
+        {
+            string k = ModeTag == 0 ? "conductivity" : (ModeTag == 1 ? "elasticity" : (ModeTag == 2 ? "hardness" : "magnetism"));
+            DispatchCore("set_attribute", (float)ModeTag, k);
+            return;
+        }
+        if (Chapter == 8 && SubMode == 1)
+        {
+            float mu = ModeTag == 0 ? 0.4f : (ModeTag == 1 ? 0.1f : (ModeTag == 2 ? 0.02f : 0.0f));
+            DispatchCore("set_mu", mu, "");
+            return;
+        }
+        if (Chapter == 9 && SubMode == 0)
+        {
+            string pm = ModeTag == 0 ? "horizontal" : (ModeTag == 1 ? "inclined" : (ModeTag == 2 ? "pressed_down" : "wall_press"));
+            DispatchCore("set_placement_mode", (float)ModeTag, pm);
+            return;
+        }
+        if (Chapter == 9 && SubMode == 1)
+        {
+            string vs = (ModeTag % 3) == 0 ? "wide_top" : ((ModeTag % 3) == 1 ? "cylinder" : "narrow_tube");
+            DispatchCore("set_vessel_shape", (float)ModeTag, vs);
+            return;
+        }
+        if (Chapter == 10 && SubMode == 0)
+        {
+            float wt = ModeTag == 0 ? 20.0f : (ModeTag == 1 ? 50.0f : 80.0f);
+            DispatchCore("set_water_temp_c", wt, "");
+            return;
+        }
+        DispatchCore("mode_cycle", (float)ModeTag, "");
+    }
+
+    private string BuildControlHint()
+    {
+        if (Chapter == 6)
+        {
+            if (SubMode == 0) { return "对照: 地/月切换 | 辅助: 捏扁化水 | 模式: 左物右码/左码右物"; }
+            if (SubMode == 1) { return "对照: 叠加空心铜球 | 模式: 切半 1/1→1/2→1/4→1/8"; }
+            if (SubMode == 2) { return "对照: 标准/颠倒顺序 | 辅助: 石块水膜 / 盐水挂壁残液"; }
+            return "模式: 高亮切换五类工程物理属性";
+        }
+        if (Chapter == 7)
+        {
+            if (SubMode == 0) { return "对照: 单端挂墙 / 双向等力拉等效张力 | 参数A: 拉力 N"; }
+            if (SubMode == 1) { return "参数A: 调斜面倾角 0-45° 观察竖直铅垂线 | 顶部可切 g=9.8/10"; }
+            if (SubMode == 2) { return "对照: 木块/蹬地起步 | 辅助: 固定测力计拉下方木板改进台"; }
+            return "参数A: 同步增减双测力计对拉外力 (N)";
+        }
+        if (Chapter == 8)
+        {
+            if (SubMode == 0) { return "对照: 撤除桌面/剪断纸片 | 辅助: 书本分离器 / 轻质硬纸片台"; }
+            if (SubMode == 1) { return "模式: 毛巾(0.4) → 棉布(0.1) → 光滑(0.02) → 无摩擦(0.0)"; }
+            return "参数A: 调测试车质量 | 参数B: 调初速度 (验证惯性只看质量)";
+        }
+        if (Chapter == 9)
+        {
+            if (SubMode == 0) { return "模式: 水平 / 斜面 / 手按 / 压竖直墙 | 参数A: 按力 | 参数B: 倾角"; }
+            if (SubMode == 1) { return "对照: U形管软管漏气自检 | 参数A: 深度 | 参数B: 液体密度"; }
+            if (SubMode == 2) { return "对照: 密封杯口阻断大气压 | 辅助: 机翼伯努利流速-压强升力"; }
+            if (SubMode == 3) { return "对照: 溢水杯未满误差 | 辅助: 湿桶倒序误差 | 可直接拖右侧曲线"; }
+            return "对照: 扔石/融冰动作 | 模式: 船石抛水 / 冰块融化 / 密度计刻度";
+        }
+        if (SubMode == 1) { return "参数A: 摩擦次数 (电子守恒+验电器) | 参数B: 棒屑距离 (≤5cm感应)"; }
+        return "对照: 开关空气流动 | 辅助: 分子引力/斥力双曲线 | 模式: 冷热水扩散";
     }
 
     private string CurrentTagForLab()
@@ -502,6 +616,7 @@ public class G8BWorkbenchController
             _win.G8BCanvas.ToggleA = ToggleA;
             _win.G8BCanvas.ToggleB = ToggleB;
             _win.G8BCanvas.ModeTag = ModeTag;
+            _win.G8BCanvas.ControlHint = BuildControlHint();
             _win.G8BCanvas.InvalidateDraw();
         }
         _win.G8BToggleGLabel = "g = " + LabPresetsCatalog.Fmt1(Gravity) + " N/kg";
@@ -528,7 +643,7 @@ public class G8BWorkbenchController
         if (_win.G8BParamBLabel != null)
         {
             string lblB = "参数 B：";
-            if (Chapter == 6 && SubMode == 2) { lblB = "粘附气泡 (cm^3)："; }
+            if (Chapter == 6 && SubMode == 2) { lblB = ToggleB ? "杯壁残液 (mL)：" : "粘附气泡 (cm^3)："; }
             else if (Chapter == 7 && SubMode == 2) { lblB = "摩擦因数 μ："; }
             else if (Chapter == 8 && SubMode == 2) { lblB = "初速度 (m/s)："; }
             else if (Chapter == 9 && SubMode == 0) { lblB = "斜面倾角 (°)："; }

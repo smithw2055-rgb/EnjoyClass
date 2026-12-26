@@ -73,7 +73,7 @@ public class PhysicsCoreClient
     }
 
     // Records a standardized ActionEvent into the 10-event sliding window and evaluates
-    // deterministic visual observation gates aligned with C++ OpticsEngine / ThermalPhaseEngine.
+    // deterministic visual observation gates aligned with C++ physics_core engines (G8A + G8B).
     public string DispatchAction(string labId, string controlId, string eventType, float numericValue, string stringValue)
     {
         ActiveLabId = labId;
@@ -115,7 +115,7 @@ public class PhysicsCoreClient
         }
 
         // Ch4 observation gates (mirrors ThermalPhaseEngine.cpp)
-        if (controlId == "advance_time_s" && numericValue >= 40.0f && numericValue <= 80.0f)
+        if ((controlId == "advance_time_s" || controlId == "set_time_s") && numericValue >= 40.0f && numericValue <= 80.0f)
         {
             Ch4PlateauObserved = true;
         }
@@ -128,15 +128,16 @@ public class PhysicsCoreClient
             if (stringValue == "zone_a_gap") { Ch4WhiteGasZoneA = true; }
             if (stringValue == "zone_b_cloud") { Ch4WhiteGasZoneB = true; }
         }
-        // G8B gates
-        if (labId == "ch06_balance_measure" && controlId == "toggle_a") { G8BMassInvariantSeen = true; }
-        if (labId == "ch06_density_cut" && controlId == "mode_cycle") { G8BDensityCutSeen = true; }
-        if (labId == "ch06_density_error" && controlId == "toggle_a") { G8BDensityErrorSeen = true; }
-        if (labId == "ch07_friction_bench" && (controlId == "param_a" || controlId == "toggle_a")) { G8BFrictionSeen = true; }
-        if (labId == "ch08_galileo_track" && controlId == "mode_cycle" && numericValue >= 3.0f) { G8BGalileoZeroSeen = true; }
-        if (labId == "ch09_buoyancy_depth" && controlId == "param_a" && numericValue >= 10.0f) { G8BBuoyPlateauSeen = true; }
-        if (labId == "ch09_float_boat" && controlId == "toggle_a") { G8BStoneBoatSeen = true; }
-        if (labId == "ch10_electrostatic" && controlId == "param_a" && numericValue >= 1.0f) { G8BChargeLedgerSeen = true; }
+
+        // G8B gates (accept both exact C++ physics_core controlIds and legacy generic aliases)
+        if (labId == "ch06_balance_measure" && (controlId == "set_planet" || controlId == "set_state_form" || controlId == "toggle_a")) { G8BMassInvariantSeen = true; }
+        if (labId == "ch06_density_cut" && (controlId == "set_cut_denom" || controlId == "mode_cycle")) { G8BDensityCutSeen = true; }
+        if (labId == "ch06_density_error" && (controlId == "set_measure_order" || controlId == "set_liquid_residue_ml" || controlId == "toggle_a")) { G8BDensityErrorSeen = true; }
+        if (labId == "ch07_friction_bench" && (controlId == "set_pull_n" || controlId == "set_walk_push" || controlId == "set_pull_board_mode" || controlId == "param_a" || controlId == "toggle_a")) { G8BFrictionSeen = true; }
+        if (labId == "ch08_galileo_track" && ((controlId == "set_mu" && numericValue <= 0.001f) || (controlId == "mode_cycle" && numericValue >= 3.0f))) { G8BGalileoZeroSeen = true; }
+        if (labId == "ch09_buoyancy_depth" && (controlId == "set_winch_depth_cm" || controlId == "param_a") && numericValue >= 10.0f) { G8BBuoyPlateauSeen = true; }
+        if (labId == "ch09_float_boat" && (controlId == "set_stone_dropped" || controlId == "toggle_a")) { G8BStoneBoatSeen = true; }
+        if (labId == "ch10_electrostatic" && (controlId == "set_rub_count" || controlId == "param_a") && numericValue >= 1.0f) { G8BChargeLedgerSeen = true; }
 
         return json;
     }

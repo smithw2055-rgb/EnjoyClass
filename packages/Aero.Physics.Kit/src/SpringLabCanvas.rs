@@ -6,7 +6,8 @@ import RealScript.Math;
 
 // Thin interactive dispatcher for Grade-8 Spring (Ch6-Ch10) modular renderers:
 // Ch6DensityRenderer, Ch7ForceRenderer, Ch8DynamicsRenderer, Ch9FluidRenderer, Ch10CosmicRenderer.
-// Supports bidirectional mouse scrubbing on Ch9 F_buoy-h plot via OnDepthScrubbed.
+// Supports bidirectional mouse scrubbing on Ch9 F_buoy-h plot via OnDepthScrubbed and renders
+// a semantic bottom control legend for ToggleA / ToggleB / ModeTag.
 public class SpringLabCanvas : CustomDrawElement
 {
     public int Chapter { get; set; } = 6;     // 6..10
@@ -18,6 +19,7 @@ public class SpringLabCanvas : CustomDrawElement
     public bool ToggleA { get; set; } = false;
     public bool ToggleB { get; set; } = false;
     public int ModeTag { get; set; } = 0;
+    public string ControlHint { get; set; } = "";
     public Action<float> OnDepthScrubbed;
 
     private bool _scrubbingDepth = false;
@@ -57,14 +59,21 @@ public class SpringLabCanvas : CustomDrawElement
             dc.DrawLine(0.0f, gy, w, gy, grid, 0.7f);
             gy = gy + 40.0f;
         }
-        dc.FillRoundedRect(14.0f, 12.0f, 360.0f, 26.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF14273A"));
-        dc.StrokeRoundedRect(14.0f, 12.0f, 360.0f, 26.0f, 6.0f, 6.0f, border, 1.0f);
-        dc.DrawText(badge, 24.0f, 17.0f, 340.0f, 18.0f, "Droid Sans Fallback", 12.5f, cyan);
+        dc.FillRoundedRect(14.0f, 12.0f, 380.0f, 26.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF14273A"));
+        dc.StrokeRoundedRect(14.0f, 12.0f, 380.0f, 26.0f, 6.0f, 6.0f, border, 1.0f);
+        dc.DrawText(badge, 24.0f, 17.0f, 360.0f, 18.0f, "Droid Sans Fallback", 12.5f, cyan);
 
         string gTag = "g = " + LabPresetsCatalog.Fmt1(Gravity) + " N/kg";
         dc.FillRoundedRect(w - 134.0f, 12.0f, 120.0f, 26.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF2B241A"));
         dc.StrokeRoundedRect(w - 134.0f, 12.0f, 120.0f, 26.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF805D32"), 1.0f);
         dc.DrawText(gTag, w - 122.0f, 17.0f, 100.0f, 18.0f, "Droid Sans Fallback", 12.0f, ParseUtil.ParseColor("#FFFFB65E"));
+
+        if (ControlHint != null && ControlHint != "" && h > 220.0f)
+        {
+            dc.FillRoundedRect(14.0f, h - 34.0f, w - 28.0f, 24.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF112131"));
+            dc.StrokeRoundedRect(14.0f, h - 34.0f, w - 28.0f, 24.0f, 6.0f, 6.0f, border, 0.9f);
+            dc.DrawText(ControlHint, 24.0f, h - 29.0f, w - 48.0f, 17.0f, "Droid Sans Fallback", 11.2f, ParseUtil.ParseColor("#FF9DB1C6"));
+        }
     }
 
     private void TryScrubCh9Plot(float localX, float localY)
