@@ -7,12 +7,13 @@ import Aero.UI.Motion;
 import Aero.Physics.Kit;
 
 // ============================================================================
-// Unified Studio MainWindow Shell (thin host wiring Kit & Studio controllers)
+// Unified Studio MainWindow (Jiangsu Junior High Home + Single-Subject Physics Tree
+// + Grade 8 Fall & Spring Synchronized Lessons, Workbenches & Misconception Book)
 // ============================================================================
 [Observable]
 public partial class MainWindow : Window
 {
-    public string TelemetryReadout { get; set; } = "苏科版八上 · 5 章总览";
+    public string TelemetryReadout { get; set; } = "江苏初中研学首页 · 苏科版物理";
     public string OverallMasteryText { get; set; } = "已掌握：0 / 5 章";
     public string MapStatusCh1 { get; set; } = "待预测 · 1/4";
     public string MapStatusCh2 { get; set; } = "待预测 · 1/4";
@@ -20,9 +21,9 @@ public partial class MainWindow : Window
     public string MapStatusCh4 { get; set; } = "待预测 · 1/4";
     public string MapStatusCh5 { get; set; } = "待预测 · 1/4";
 
-    // Personal Misconception Book (5 priority slots covering Ch1-Ch5)
+    // Personal Misconception Book bindings
     public string BookCountsSummary { get; set; } = "复发 0 | 待攻克 0 | 待验收 0 | 已消解 0";
-    public string BookMathGapSummary { get; set; } = "跨学科数学关联雷达：暂无错题薄弱项，先进入任意章节完成探究与变式验收。";
+    public string BookMathGapSummary { get; set; } = "涵盖八上 5 章 15 项高频迷思，点击卡片即可定向反证。";
     public string BookSlot0Header { get; set; } = "";
     public string BookSlot0Status { get; set; } = "";
     public string BookSlot0MathCue { get; set; } = "";
@@ -95,6 +96,34 @@ public partial class MainWindow : Window
     public string DockPrimaryLabel { get; set; } = "抽气/泄压";
     public string DockSecondaryLabel { get; set; } = "切换模式";
 
+    // Knowledge Tree Outliner & Controls bindings
+    public string TreeGroupG8ALabel { get; set; } = "▾ 八年级上册 (1-5章)";
+    public string TreeGroupG8BLabel { get; set; } = "▾ 八年级下册 (6-10章)";
+    public string TreeGroupG9ALabel { get; set; } = "▸ 九年级上册 (11-14章)";
+    public string TreeGroupG9BLabel { get; set; } = "▸ 九年级下册 (15-18章)";
+    public string TreeChLabel0 { get; set; } = "○ 1. 声现象";
+    public string TreeChLabel1 { get; set; } = "○ 2. 光现象";
+    public string TreeChLabel2 { get; set; } = "○ 3. 折射与透镜";
+    public string TreeChLabel3 { get; set; } = "○ 4. 物态变化";
+    public string TreeChLabel4 { get; set; } = "○ 5. 物体的运动";
+    public string TreeChLabel5 { get; set; } = "○ 6. 物质属性";
+    public string TreeChLabel6 { get; set; } = "○ 7. 力";
+    public string TreeChLabel7 { get; set; } = "○ 8. 力与运动";
+    public string TreeChLabel8 { get; set; } = "○ 9. 压强和浮力";
+    public string TreeChLabel9 { get; set; } = "○ 10. 粒子到宇宙";
+    public string TreeChLabel10 { get; set; } = "锁 11. 简单机械和功";
+    public string TreeChLabel11 { get; set; } = "锁 12. 机械能和内能";
+    public string TreeChLabel12 { get; set; } = "锁 13. 简单电路";
+    public string TreeChLabel13 { get; set; } = "锁 14. 欧姆定律";
+    public string TreeChLabel14 { get; set; } = "锁 15. 电功和电热";
+    public string TreeChLabel15 { get; set; } = "锁 16. 电和磁";
+    public string TreeChLabel16 { get; set; } = "锁 17. 电磁波";
+    public string TreeChLabel17 { get; set; } = "锁 18. 能源与可持续";
+    public string TreePlayLabel { get; set; } = "暂停演化";
+    public string TreeSpeedLabel { get; set; } = "1.0x";
+    public string TreeLaunchLabLabel { get; set; } = "进入互动实验";
+    public string TreeLaunchLessonLabel { get; set; } = "同步课程学习";
+
     // Optional legacy canvas references (null in unified rig layout; kept for controller compatibility)
     public StudioSoundSourceCanvas SourceCanvas = null;
     public MotionView SourceDevice = null;
@@ -113,8 +142,6 @@ public partial class MainWindow : Window
 
     // Synchronized lesson & extra bench labels
     public string SolutionLabel { get; set; } = "";
-    public string ExtraPredA { get; set; } = "";
-    public string ExtraPredB { get; set; } = "";
     public string SectionLabel0 { get; set; } = "";
     public string SectionLabel1 { get; set; } = "";
     public string SectionLabel2 { get; set; } = "";
@@ -143,11 +170,13 @@ public partial class MainWindow : Window
     public string ChoiceLabel0 { get; set; } = "";
     public string ChoiceLabel1 { get; set; } = "";
     public string ChoiceLabel2 { get; set; } = "";
+    public string ExtraPredA { get; set; } = "";
+    public string ExtraPredB { get; set; } = "";
     public string StudyLabLabel { get; set; } = "";
     public string StudyAdvanceLabel { get; set; } = "";
 
-    public int TermMode { get; private set; } = 0; // 0=G8A (Ch1-5), 1=G8B (Ch6-10)
-    public int ActiveRoute { get; private set; } = 0; // 0=Map, 1..5=Ch1..5, 7=Extra, 8=Lessons, 9=Book, 10=Capstone
+    public int TermMode { get; private set; } = 0;    // 0=G8A (Ch1-5), 1=G8B (Ch6-10)
+    public int ActiveRoute { get; private set; } = 0; // 0=SubjectHome, 1..5=Ch1..5, 7=Extra, 8=Lessons, 9=Book, 10=Capstone, 11=PhysicsTree, 12=LegacyG8AMap
     public InquiryLabState StateCh1 { get; private set; }
     public InquiryLabState StateCh2 { get; private set; }
     public InquiryLabState StateCh3 { get; private set; }
@@ -167,6 +196,7 @@ public partial class MainWindow : Window
     public SocraticTutorController Tutor { get; private set; }
     public BookAndMapCoordinator BookMap { get; private set; }
     public G8BWorkbenchController G8B { get; private set; }
+    public KnowledgeTreeController Tree { get; private set; }
 
     public MainWindow()
     {
@@ -192,10 +222,15 @@ public partial class MainWindow : Window
         Tutor = new SocraticTutorController(this);
         BookMap = new BookAndMapCoordinator(this, Study);
         G8B = new G8BWorkbenchController(this);
+        Tree = new KnowledgeTreeController(this);
 
         Instruments.Wire();
         Stage.Wire();
-        BindingEngine.AddFrameTickHook((float dt) => { Instruments.PositionDevice(); Stage.StepFrame(dt); });
+        BindingEngine.AddFrameTickHook((float dt) => {
+            Instruments.PositionDevice();
+            Stage.StepFrame(dt);
+            Tree.StepAnim(dt);
+        });
         Ch5.ConfigureCharts();
         Ch4.ConfigureChart();
         Lessons.Wire();
@@ -209,12 +244,14 @@ public partial class MainWindow : Window
         Ch5.Wire();
         Tutor.Wire();
         G8B.Wire();
+        Tree.Wire();
 
         Ch5.ApplyMode(0);
         Ch4.Sync();
         Ch3.Sync(true);
         Ch2.Sync();
         Ch1.Sync();
+        StudySummary();
         SwitchRoute(0);
     }
 
@@ -234,6 +271,9 @@ public partial class MainWindow : Window
         if (Study.ImportState(state))
         {
             StudySummary();
+            if (ActiveRoute == 8) { Lessons.OpenLesson(Study.Section); }
+            else if (ActiveRoute == 0 && Tree != null) { Tree.RefreshHome(); }
+            else if (ActiveRoute == 11 && Tree != null) { Tree.RefreshTree(); }
         }
     }
 
@@ -247,11 +287,15 @@ public partial class MainWindow : Window
             {
                 G8B.OpenMap();
             }
+            else if (ActiveRoute == 0 && Tree != null) { Tree.RefreshHome(); }
+            else if (ActiveRoute == 11 && Tree != null) { Tree.RefreshTree(); }
         }
     }
 
     public void HideAllPanels()
     {
+        if (PanelSubjectHome != null) { PanelSubjectHome.Visibility = Visibility.Collapsed; }
+        if (PanelKnowledgeTree != null) { PanelKnowledgeTree.Visibility = Visibility.Collapsed; }
         if (PanelCourseMap != null) { PanelCourseMap.Visibility = Visibility.Collapsed; }
         if (PanelExtra != null) { PanelExtra.Visibility = Visibility.Collapsed; }
         if (PanelLessons != null) { PanelLessons.Visibility = Visibility.Collapsed; }
@@ -264,23 +308,28 @@ public partial class MainWindow : Window
         if (PanelG8BWorkbench != null) { PanelG8BWorkbench.Visibility = Visibility.Collapsed; }
     }
 
-    public void ToggleSemester()
+    public void SetSemesterSilent(int term)
     {
-        TermMode = 1 - TermMode;
+        TermMode = term == 1 ? 1 : 0;
         if (NavStripG8A != null) { NavStripG8A.Visibility = TermMode == 0 ? Visibility.Visible : Visibility.Collapsed; }
         if (NavStripG8B != null) { NavStripG8B.Visibility = TermMode == 1 ? Visibility.Visible : Visibility.Collapsed; }
         if (BtnBookFilterAll != null) { BookFilterAllLabel = TermMode == 1 ? "全部 18 项" : "全部 15 项"; }
         BookHeadingText = TermMode == 1 ? "物理迷思本 · 八下 18 项" : "物理迷思本 · 八上 15 项";
         TermSwitchLabel = TermMode == 1 ? "八下 | 切八上" : "八上 | 切八下";
+        if (TermMode == 1 && Ch1 != null) { Ch1.StopAudioAndMicSilent(); }
+        if (TermMode == 0 && G8B != null) { G8B.CloseTransferModal(); }
+    }
+
+    public void ToggleSemester()
+    {
+        SetSemesterSilent(1 - TermMode);
         if (TermMode == 1)
         {
-            if (Ch1 != null) { Ch1.StopAudioAndMicSilent(); }
             if (G8B != null) { G8B.OpenMap(); }
         }
         else
         {
-            if (G8B != null) { G8B.CloseTransferModal(); }
-            this.SwitchRoute(0);
+            this.SwitchRoute(11);
         }
     }
 
@@ -294,21 +343,19 @@ public partial class MainWindow : Window
     public void OpenReferenceLab()
     {
         int lab = Study.CurrentLesson.Lab;
-        if (lab == 0 || lab >= 100) { return; }
-        if (lab >= 40)
+        if (lab == 2)
         {
-            if (lab == 40) { Ch4.Substance = 0; Ch4.TimeSec = 60.0f; Ch4.HeaterOn = true; }
-            SwitchRoute(4);
-            Ch4.SetSubMode(lab - 40);
-        }
-        else if (lab >= 20)
-        {
-            if (lab == 21) { Ch2.MirrorRotDeg = 0.0f; Ch2.ReflectSurfDeg = 70.0f; Ch2.PaperFolded = false; }
-            if (lab == 22) { Ch2.ShadowCompare = false; Ch2.PinholeApMm = 2.0f; Ch2.PinholeShape = 0; }
+            Ch2.SetSubMode(Study.Section == 5 ? 2 : (Study.Section == 7 ? 1 : 0));
+            if (Study.Section == 7) { Ch2.PaperFolded = false; }
             SwitchRoute(2);
-            Ch2.SetSubMode(lab - 20);
         }
-        else
+        else if (lab == 4)
+        {
+            Ch4.SetSubMode(Study.Section == 14 ? 1 : 0);
+            if (Study.Section == 15) { Ch4.ShowHypoPlateau(); }
+            SwitchRoute(4);
+        }
+        else if (lab > 0 && lab < 100)
         {
             if (lab == 1) { Ch1.Timbre = 0; Ch1.FreqHz = 220.0f; }
             if (lab == 3) { Ch3.FCm = 10.0f; Ch3.UCm = 30.0f; Ch3.ScreenCm = 15.0f; Ch3.BlockUpper = false; }
@@ -325,21 +372,18 @@ public partial class MainWindow : Window
             Ch1.StopAudioAndMicSilent();
         }
         ActiveRoute = route;
-        HideAllPanels();
-        PanelExtra.Visibility = route == 7 ? Visibility.Visible : Visibility.Collapsed;
-        PanelLessons.Visibility = route == 8 ? Visibility.Visible : Visibility.Collapsed;
-        PanelCapstone.Visibility = route == 10 ? Visibility.Visible : Visibility.Collapsed;
-        Instruments.Channel = 0;
-        if (route >= 1 && route <= 5) { LabPart.Source = "lab" + route + ".amob"; }
         Tutor.ReverseErrorMode = false;
         Tutor.CloseTransferModal();
+        HideAllPanels();
 
-        if (this.PanelCourseMap != null) { this.PanelCourseMap.Visibility = (route == 0) ? Visibility.Visible : Visibility.Collapsed; }
-        if (this.PanelMisconceptionBook != null) { this.PanelMisconceptionBook.Visibility = (route == 9) ? Visibility.Visible : Visibility.Collapsed; }
-        if (this.PanelWorkbench != null)
-        {
-            this.PanelWorkbench.Visibility = (route >= 1 && route <= 5) ? Visibility.Visible : Visibility.Collapsed;
-        }
+        if (PanelSubjectHome != null) { PanelSubjectHome.Visibility = route == 0 ? Visibility.Visible : Visibility.Collapsed; }
+        if (PanelKnowledgeTree != null) { PanelKnowledgeTree.Visibility = route == 11 ? Visibility.Visible : Visibility.Collapsed; }
+        if (PanelCourseMap != null) { PanelCourseMap.Visibility = route == 12 ? Visibility.Visible : Visibility.Collapsed; }
+        if (PanelExtra != null) { PanelExtra.Visibility = route == 7 ? Visibility.Visible : Visibility.Collapsed; }
+        if (PanelLessons != null) { PanelLessons.Visibility = route == 8 ? Visibility.Visible : Visibility.Collapsed; }
+        if (PanelCapstone != null) { PanelCapstone.Visibility = route == 10 ? Visibility.Visible : Visibility.Collapsed; }
+        if (PanelMisconceptionBook != null) { PanelMisconceptionBook.Visibility = route == 9 ? Visibility.Visible : Visibility.Collapsed; }
+        if (PanelWorkbench != null) { PanelWorkbench.Visibility = (route >= 1 && route <= 5) ? Visibility.Visible : Visibility.Collapsed; }
 
         if (this.ToolbarCh1 != null) { this.ToolbarCh1.Visibility = (route == 1) ? Visibility.Visible : Visibility.Collapsed; }
         if (this.ToolbarCh2 != null) { this.ToolbarCh2.Visibility = (route == 2) ? Visibility.Visible : Visibility.Collapsed; }
@@ -347,17 +391,26 @@ public partial class MainWindow : Window
         if (this.ToolbarCh4 != null) { this.ToolbarCh4.Visibility = (route == 4) ? Visibility.Visible : Visibility.Collapsed; }
         if (this.ToolbarCh5 != null) { this.ToolbarCh5.Visibility = (route == 5) ? Visibility.Visible : Visibility.Collapsed; }
 
-        if (route == 7) { TelemetryReadout = "自由实验"; return; }
-        if (route == 10) { TelemetryReadout = "八上 · 探究任务"; BindingEngine.Flush(); return; }
-        if (route == 8) { TelemetryReadout = "八上   ·   同步课程"; return; }
         if (route == 0)
         {
-            Lessons.StudySummary();
+            if (Tree != null) { Tree.RefreshHome(); }
+            return;
+        }
+        if (route == 11)
+        {
+            if (Tree != null) { Tree.RefreshTree(); }
+            return;
+        }
+        if (route == 12)
+        {
             BookMap.RefreshCourseMapSummary();
-            TelemetryReadout = "八年级上册 | 全 5 章课程总览";
+            TelemetryReadout = "苏科版八上 · 5 章总览";
             BindingEngine.Flush();
             return;
         }
+        if (route == 7) { TelemetryReadout = "自由实验"; return; }
+        if (route == 10) { TelemetryReadout = "八上 · 探究任务"; BindingEngine.Flush(); return; }
+        if (route == 8) { TelemetryReadout = "八上   ·   同步课程"; return; }
         if (route == 9)
         {
             BookMap.RefreshMisconceptionBookView();
@@ -423,30 +476,33 @@ public partial class MainWindow : Window
 
     public void RefreshAllSnapshots()
     {
-        Ch5.RefreshSnapshot();
-        Ch4.RefreshSnapshot();
-        Ch3.RefreshSnapshot();
-        Ch2.RefreshSnapshot();
         Ch1.RefreshSnapshot();
+        Ch2.RefreshSnapshot();
+        Ch3.RefreshSnapshot();
+        Ch4.RefreshSnapshot();
+        Ch5.RefreshSnapshot();
     }
 
     public void StepGame(float dt)
     {
-        if (ActiveRoute == 0 || ActiveRoute == 7 || ActiveRoute == 8 || ActiveRoute == 9 || ActiveRoute == 10) { return; }
+        if (ActiveRoute == 0 || ActiveRoute == 11)
+        {
+            return;
+        }
+        if (ActiveRoute < 1 || ActiveRoute > 5) { return; }
 
         InquiryLabState st = ActiveState();
-        if (st.StepStream(dt))
+        if (st != null && st.StepStream(dt))
         {
             TutorMessage = st.TutorMessage;
             BindingEngine.Flush();
         }
-        if (st.StepHighlight(dt))
+        if (st != null && st.StepHighlight(dt))
         {
             BookMap.ApplyHighlightToCanvases();
         }
-
         if (ActiveRoute == 5) { Ch5.Step(dt); }
-        else if (ActiveRoute == 1) { Ch1.Step(dt, st); }
+        else if (ActiveRoute == 1 && st != null) { Ch1.Step(dt, st); }
     }
 }
 

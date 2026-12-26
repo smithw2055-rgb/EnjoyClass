@@ -6,7 +6,7 @@ import Aero.Physics.Kit;
 import RealScript.Math;
 
 // Coordinates top navigation, Course Map mastery summary, Dynamic Scrollable MisconceptionBook view
-// (all 15 Grade-8 Fall tags), and active sidebar/canvas highlight synchronization.
+// (all 15 Grade-8 Fall + 18 Grade-8 Spring tags), and active sidebar/canvas highlight synchronization.
 public class BookAndMapCoordinator
 {
     private MainWindow _win;
@@ -21,7 +21,7 @@ public class BookAndMapCoordinator
 
     public void WireNavigationEvents()
     {
-        if (_win.BtnNavMap != null) { _win.BtnNavMap.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(0); }; }
+        if (_win.BtnNavMap != null) { _win.BtnNavMap.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(12); }; }
         if (_win.BtnNavBook != null) { _win.BtnNavBook.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(9); }; }
         if (_win.BtnOpenBookFromMap != null) { _win.BtnOpenBookFromMap.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(9); }; }
         if (_win.BtnNavCh1 != null) { _win.BtnNavCh1.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(1); }; }
@@ -175,7 +175,6 @@ public class BookAndMapCoordinator
         SyncLabStateIntoBook(book, _win.StateCh4);
         SyncLabStateIntoBook(book, _win.StateCh5);
 
-        // Merge per-tag transfer outcomes (so secondary/book quizzes persist accurately).
         if (_win.Tutor != null && _win.Tutor.PerTagBook != null)
         {
             MisconceptionBookEntry[] perTag = _win.Tutor.PerTagBook.SortedEntries();
@@ -191,7 +190,6 @@ public class BookAndMapCoordinator
             }
         }
 
-        // Reflect PhysicsCoreClient action-window anomalies and sub-mode observation gates across all 15 tags.
         if (_win.Tutor != null && _win.Tutor.CoreClient != null)
         {
             PhysicsCoreClient core = _win.Tutor.CoreClient;
@@ -304,13 +302,11 @@ public class BookAndMapCoordinator
             {
                 float u = _win.Ch3.UCm;
                 float f = _win.Ch3.FCm;
-                float denom = u - f;
-                bool isAtFocus = Math.Absf(denom) < 0.05f;
-                bool isReal = denom >= 0.05f;
-                float vCm = isAtFocus ? 999.0f : (u * f) / denom;
-                float mag = isAtFocus ? 0.0f : (-vCm / u);
+                bool isReal = (u - f) > 0.0001f;
+                float vCm = Math.Absf(u - f) < 0.0001f ? 999.0f : (u * f) / (u - f);
+                float mag = -vCm / u;
                 float blur = isReal ? Math.Absf(_win.Ch3.ScreenCm - vCm) * 2.2f : 0.0f;
-                _win.ScreenPreview.SetPreview(isReal, mag, blur, _win.Ch3.BlockUpper, hiId == "screen_preview_brightness", isAtFocus);
+                _win.ScreenPreview.SetPreview(isReal, mag, blur, _win.Ch3.BlockUpper, hiId == "screen_preview_brightness", Math.Absf(u - f) < 0.0001f);
             }
         }
         else if (route == 2)
