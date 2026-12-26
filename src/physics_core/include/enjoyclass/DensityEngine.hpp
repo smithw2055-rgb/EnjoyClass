@@ -41,10 +41,19 @@ public:
     void SetGravityConstant(double g) noexcept;
     void SetCutDenominator(int denom) noexcept;
     void SetRiderG(double riderG) noexcept;
+    void SetPanSwapped(bool swapped) noexcept;
     void SetMeasureOrder(std::string_view order) noexcept;
     void SetWaterFilmG(double filmG) noexcept;
     void SetBubbleVolCm3(double bubbleCm3) noexcept;
+    void SetLiquidResidueMl(double residueMl) noexcept;
     void SetAttributeKey(std::string_view key) noexcept;
+
+    [[nodiscard]] bool IsPanSwapped() const noexcept { return panSwapped_; }
+    [[nodiscard]] double LiquidResidueMl() const noexcept { return liquidResidueMl_; }
+    // Left-weight / right-object balance error correction: m_true = m_weights - m_rider.
+    [[nodiscard]] static double EvalSwappedPanTrueMassG(double weightsG, double riderG) noexcept;
+    // Hollow sphere check: V_hollow = max(0, V_total - m / rho_material).
+    [[nodiscard]] static double EvalHollowVolumeCm3(double massG, double totalVolCm3, double materialRhoGCm3) noexcept;
 
     [[nodiscard]] DensityState BuildState() const;
 
@@ -60,10 +69,12 @@ private:
     double baseMassG_ = 178.0;
     double baseDensityGCm3_ = 8.9;
     double riderG_ = 0.0;
+    bool panSwapped_ = false;
     int cutDenominator_ = 1;
     std::string measureOrder_ = "standard";
     double waterFilmG_ = 0.0;
     double bubbleVolCm3_ = 0.0;
+    double liquidResidueMl_ = 0.0;
     std::string attributeKey_ = "conductivity";
 
     bool visitedMoon_ = false;

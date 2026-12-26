@@ -75,10 +75,12 @@ void DensityEngine::Reset() {
     planet_ = "earth";
     earthG_ = kDefaultEarthG;
     riderG_ = 0.0;
+    panSwapped_ = false;
     cutDenominator_ = 1;
     measureOrder_ = "standard";
     waterFilmG_ = 0.0;
     bubbleVolCm3_ = 0.0;
+    liquidResidueMl_ = 0.0;
     attributeKey_ = "conductivity";
     visitedMoon_ = false;
     visitedStateOrShape_ = false;
@@ -140,6 +142,10 @@ void DensityEngine::SetRiderG(double riderG) noexcept {
     riderG_ = Clamp(riderG, 0.0, 5.0);
 }
 
+void DensityEngine::SetPanSwapped(bool swapped) noexcept {
+    panSwapped_ = swapped;
+}
+
 void DensityEngine::SetMeasureOrder(std::string_view order) noexcept {
     if (order == "standard") {
         measureOrder_ = "standard";
@@ -162,8 +168,24 @@ void DensityEngine::SetBubbleVolCm3(double bubbleCm3) noexcept {
     bubbleVolCm3_ = Clamp(bubbleCm3, 0.0, 5.0);
 }
 
+void DensityEngine::SetLiquidResidueMl(double residueMl) noexcept {
+    liquidResidueMl_ = Clamp(residueMl, 0.0, 10.0);
+}
+
 void DensityEngine::SetAttributeKey(std::string_view key) noexcept {
     attributeKey_ = std::string(key);
+}
+
+double DensityEngine::EvalSwappedPanTrueMassG(double weightsG, double riderG) noexcept {
+    return std::max(0.0, weightsG - std::max(0.0, riderG));
+}
+
+double DensityEngine::EvalHollowVolumeCm3(double massG, double totalVolCm3, double materialRhoGCm3) noexcept {
+    if (materialRhoGCm3 <= 1e-6) {
+        return 0.0;
+    }
+    const double solidVol = massG / materialRhoGCm3;
+    return std::max(0.0, totalVolCm3 - solidVol);
 }
 
 void DensityEngine::CheckVisualGates(std::string_view /*controlId*/, MisconceptionEngine* misconceptions) {
@@ -200,13 +222,19 @@ DensityState DensityEngine::BuildState() const {
     st.volCm3 = st.massG / st.densityGCm3;
     st.weightN = (st.massG / 1000.0) * st.gravityNPerKg;
     st.riderG = riderG_;
-    st.beamAngleDeg = Clamp((st.massG - (std::floor(st.massG / 5.0) * 5.0 + riderG_)) * 2.0, -10.0, 10.0);
+    const double weightsG = std::floor(st.massG / 5.0) * 5.0;
+    const double balanceDiff = panSwapped_
+        ? (weightsG - (st.massG + riderG_))
+        : (st.massG - (weightsG + riderG_));
+    st.beamAngleDeg = Clamp(balanceDiff * 2.0, -10.0, 10.0);
 
     st.measureOrder = measureOrder_;
     st.waterFilmG = (measureOrder_ == "dip_first") ? waterFilmG_ : 0.0;
     st.bubbleVolCm3 = bubbleVolCm3_;
-    st.measuredMassG = st.massG + st.waterFilmG;
-    st.measuredVolCm3 = st.volCm3 + st.bubbleVolCm3;
+    // When pan is swapped, naively reading weights + rider inflates measured mass by +2 * riderG if balanced.
+    st.measuredMassG = st.massG + st.waterFilmG + (panSwapped_ ? (2.0 * riderG_) : 0.0);
+    // Beaker wall residue reduces measured poured volume V_meas, biasing measured density upward.
+    st.measuredVolCm3 = std::max(1.0, st.volCm3 + st.bubbleVolCm3 - liquidResidueMl_);
     st.measuredDensityGCm3 = (st.measuredVolCm3 > 1e-6) ? (st.measuredMassG / st.measuredVolCm3) : st.densityGCm3;
     st.errorPercent = (st.densityGCm3 > 1e-6)
         ? ((st.measuredDensityGCm3 - st.densityGCm3) / st.densityGCm3 * 100.0)
@@ -264,6 +292,9 @@ LabDispatchResult DensityEngine::DispatchAction(
     } else if (action.controlId == "set_rider_g") {
         SetRiderG(action.numericValue);
         res.accepted = true;
+    } else if (action.controlId == "set_pan_swapped") {
+        SetPanSwapped(action.numericValue >= 0.5 || action.stringValue == "true");
+        res.accepted = true;
     } else if (action.controlId == "set_measure_order") {
         SetMeasureOrder(action.stringValue);
         res.accepted = true;
@@ -272,6 +303,9 @@ LabDispatchResult DensityEngine::DispatchAction(
         res.accepted = true;
     } else if (action.controlId == "set_bubble_vol_cm3") {
         SetBubbleVolCm3(action.numericValue);
+        res.accepted = true;
+    } else if (action.controlId == "set_liquid_residue_ml") {
+        SetLiquidResidueMl(action.numericValue);
         res.accepted = true;
     } else if (action.controlId == "set_attribute") {
         SetAttributeKey(action.stringValue);

@@ -1,4 +1,5 @@
 #include "enjoyclass/FluidBuoyancyEngine.hpp"
+#include "enjoyclass/Ch9FluidSolvers.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -6,8 +7,6 @@
 namespace enjoyclass {
 
 namespace {
-
-constexpr double kPi = 3.14159265358979323846;
 
 double Clamp(double value, double lo, double hi) noexcept {
     return std::max(lo, std::min(hi, value));
@@ -47,15 +46,19 @@ void FluidBuoyancyEngine::Reset() {
     vesselShape_ = "cylinder";
     liquidDensityKgM3_ = kWaterDensityKgM3;
     depthCm_ = 20.0;
+    utubeAirLeak_ = false;
 
     pOutKpa_ = kStdAtmKpa;
     pInKpa_ = kStdAtmKpa;
+    tubeAirBubbleKpa_ = 0.0;
     cupSealed_ = false;
 
     blockHeightCm_ = 10.0;
     blockAreaCm2_ = 100.0;
     blockMassKg_ = 2.0;
     winchDepthCm_ = 0.0;
+    overflowCupFull_ = true;
+    reverseBucketOrder_ = false;
 
     stoneDropped_ = false;
     stoneMassKg_ = 2.0;
@@ -123,6 +126,10 @@ void FluidBuoyancyEngine::SetDepthCm(double depthCm) noexcept {
     depthCm_ = Clamp(depthCm, 0.0, 50.0);
 }
 
+void FluidBuoyancyEngine::SetUTubeAirLeak(bool leak) noexcept {
+    utubeAirLeak_ = leak;
+}
+
 void FluidBuoyancyEngine::SetInnerPressureKpa(double pInKpa) noexcept {
     pInKpa_ = Clamp(pInKpa, 0.0, 120.0);
     if (std::fabs(pOutKpa_ - pInKpa_) >= 5.0) {
@@ -135,6 +142,10 @@ void FluidBuoyancyEngine::SetOuterPressureKpa(double pOutKpa) noexcept {
     if (std::fabs(pOutKpa_ - pInKpa_) >= 5.0) {
         sawPressureDiff_ = true;
     }
+}
+
+void FluidBuoyancyEngine::SetTubeAirBubbleKpa(double airKpa) noexcept {
+    tubeAirBubbleKpa_ = Clamp(airKpa, 0.0, 60.0);
 }
 
 void FluidBuoyancyEngine::SetCupSealed(bool sealed) noexcept {
@@ -153,11 +164,31 @@ void FluidBuoyancyEngine::SetWinchDepthCm(double depthCm) noexcept {
     }
 }
 
+void FluidBuoyancyEngine::SetOverflowCupFull(bool full) noexcept {
+    overflowCupFull_ = full;
+}
+
+void FluidBuoyancyEngine::SetReverseBucketOrder(bool reversed) noexcept {
+    reverseBucketOrder_ = reversed;
+}
+
 void FluidBuoyancyEngine::SetStoneDropped(bool dropped) noexcept {
     stoneDropped_ = dropped;
     if (dropped) {
         sawStoneDropped_ = true;
     }
+}
+
+double FluidBuoyancyEngine::EvalIceMeltDeltaMm(double iceMassKg) const noexcept {
+    return Ch9BuoyancySolver::EvalFloatingIceMeltDeltaMm(iceMassKg, liquidDensityKgM3_, poolAreaM2_);
+}
+
+double FluidBuoyancyEngine::EvalHydrometerDepthCm(double massG, double areaCm2) const noexcept {
+    return Ch9BuoyancySolver::EvalHydrometerDepthCm(massG, areaCm2, liquidDensityKgM3_ / 1000.0);
+}
+
+double FluidBuoyancyEngine::EvalBernoulliLiftPa(double vBottomMs, double vTopMs) const noexcept {
+    return Ch9PressureSolver::EvalBernoulliLiftPa(1.29, vBottomMs, vTopMs);
 }
 
 void FluidBuoyancyEngine::CheckVisualGates(MisconceptionEngine* misconceptions) {
@@ -194,67 +225,52 @@ FluidBuoyancyState FluidBuoyancyEngine::BuildState() const {
     }
     st.gravityNPerKg = g_;
 
-    // 9.1 Solid pressure
+    // 9.1 Solid pressure (delegated to Ch9PressureSolver)
     st.placementMode = placementMode_;
     st.massKg = massKg_;
     st.weightN = massKg_ * g_;
     st.slopeDeg = slopeDeg_;
     st.handForceN = handForceN_;
-    if (placementMode_ == "inclined") {
-        st.pressN = st.weightN * std::cos(slopeDeg_ * kPi / 180.0);
-    } else if (placementMode_ == "pressed_down") {
-        st.pressN = st.weightN + handForceN_;
-    } else if (placementMode_ == "wall_press") {
-        st.pressN = handForceN_;
-    } else {
-        st.pressN = st.weightN;
-    }
+    st.pressN = Ch9PressureSolver::EvalSolidPressN(placementMode_, st.weightN, slopeDeg_, handForceN_);
     st.contactAreaM2 = contactAreaM2_;
     st.solidPressurePa = st.pressN / contactAreaM2_;
     st.spongeDepthMm = st.solidPressurePa * 0.001;
 
-    // 9.2 Liquid pressure (strictly independent of vessel shape)
+    // 9.2 Liquid pressure (strictly independent of vessel shape; supports U-tube leak self-check)
     st.vesselShape = vesselShape_;
     st.liquidDensityKgM3 = liquidDensityKgM3_;
     st.depthCm = depthCm_;
-    const double hM = depthCm_ / 100.0;
-    st.pressurePa = liquidDensityKgM3_ * g_ * hM;
-    st.utubeDeltaHCm = (st.pressurePa / (kWaterDensityKgM3 * g_)) * 100.0;
+    st.pressurePa = Ch9PressureSolver::EvalLiquidPressurePa(liquidDensityKgM3_, g_, depthCm_);
+    st.utubeDeltaHCm = Ch9PressureSolver::EvalUTubeDeltaHCm(st.pressurePa, g_, utubeAirLeak_);
 
     // 9.3 Atmospheric pressure & Torricelli column
     st.pOutKpa = pOutKpa_;
     st.pInKpa = pInKpa_;
     st.cupSealed = cupSealed_;
     st.deltaPKpa = cupSealed_ ? 0.0 : (pOutKpa_ - pInKpa_);
-    const double pOutPa = pOutKpa_ * 1000.0;
-    st.torricelliMmHg = (pOutPa / (kMercuryDensityKgM3 * g_)) * 1000.0;
+    st.torricelliMmHg = Ch9PressureSolver::EvalTorricelliMmHg(pOutKpa_, g_, tubeAirBubbleKpa_);
 
-    // 9.4 Buoyancy depth piecewise F_buoy(h)
+    // 9.4 Buoyancy depth piecewise F_buoy(h) & Archimedes 4-step order check (delegated to Ch9BuoyancySolver)
     st.blockHeightCm = blockHeightCm_;
     st.blockAreaCm2 = blockAreaCm2_;
     const double blockVolM3 = (blockAreaCm2_ * 1e-4) * (blockHeightCm_ * 1e-2);
     st.blockVolumeL = blockVolM3 * 1000.0;
     st.winchDepthCm = winchDepthCm_;
-    const double immersedH = Clamp(winchDepthCm_, 0.0, blockHeightCm_);
-    const double vDispM3 = (blockAreaCm2_ * 1e-4) * (immersedH * 1e-2);
-    st.vDispL = vDispM3 * 1000.0;
-    st.fBuoyN = liquidDensityKgM3_ * g_ * vDispM3;
-    st.gDispN = st.fBuoyN;
+    Ch9BuoyancySolver::EvalWinchImmersed(
+        winchDepthCm_, blockHeightCm_, blockAreaCm2_, liquidDensityKgM3_, g_,
+        st.vDispL, st.fBuoyN, st.submerged);
+    st.gDispN = Ch9BuoyancySolver::EvalArchimedesMeasuredGDispN(
+        st.fBuoyN, overflowCupFull_, reverseBucketOrder_);
     st.springScaleN = std::max(0.0, (blockMassKg_ * g_) - st.fBuoyN);
-    st.submerged = (winchDepthCm_ >= blockHeightCm_ - 1e-6);
 
     // 9.5 Float/sink & stone-in-boat
     st.stoneDropped = stoneDropped_;
     st.stoneMassKg = stoneMassKg_;
     st.stoneDensityKgM3 = stoneDensityKgM3_;
-    const double boatVDispM3 = stoneMassKg_ / liquidDensityKgM3_;
-    const double stoneVDispM3 = stoneMassKg_ / stoneDensityKgM3_;
-    st.boatVDispL = boatVDispM3 * 1000.0;
-    st.stoneVDispL = stoneVDispM3 * 1000.0;
     st.poolAreaM2 = poolAreaM2_;
-    st.waterLevelDeltaMm = stoneDropped_
-        ? ((stoneVDispM3 - boatVDispM3) / poolAreaM2_) * 1000.0
-        : 0.0;
+    st.waterLevelDeltaMm = Ch9BuoyancySolver::EvalStoneBoatDeltaMm(
+        stoneMassKg_, stoneDensityKgM3_, liquidDensityKgM3_, poolAreaM2_, stoneDropped_,
+        st.boatVDispL, st.stoneVDispL);
     st.ironVDispL = 1.2;
     st.corkVDispL = 0.01;
     return st;
@@ -311,17 +327,29 @@ LabDispatchResult FluidBuoyancyEngine::DispatchAction(
     } else if (action.controlId == "set_depth_cm") {
         SetDepthCm(action.numericValue);
         res.accepted = true;
+    } else if (action.controlId == "set_utube_leak") {
+        SetUTubeAirLeak(action.numericValue >= 0.5 || action.stringValue == "true");
+        res.accepted = true;
     } else if (action.controlId == "set_p_in_kpa") {
         SetInnerPressureKpa(action.numericValue);
         res.accepted = true;
     } else if (action.controlId == "set_p_out_kpa") {
         SetOuterPressureKpa(action.numericValue);
         res.accepted = true;
+    } else if (action.controlId == "set_tube_air_kpa") {
+        SetTubeAirBubbleKpa(action.numericValue);
+        res.accepted = true;
     } else if (action.controlId == "set_cup_sealed") {
         SetCupSealed(action.numericValue >= 0.5 || action.stringValue == "true");
         res.accepted = true;
     } else if (action.controlId == "set_winch_depth_cm") {
         SetWinchDepthCm(action.numericValue);
+        res.accepted = true;
+    } else if (action.controlId == "set_overflow_full") {
+        SetOverflowCupFull(action.numericValue >= 0.5 && action.stringValue != "false");
+        res.accepted = true;
+    } else if (action.controlId == "set_reverse_bucket_order") {
+        SetReverseBucketOrder(action.numericValue >= 0.5 || action.stringValue == "true");
         res.accepted = true;
     } else if (action.controlId == "set_stone_dropped") {
         SetStoneDropped(action.numericValue >= 0.5 || action.stringValue == "true");

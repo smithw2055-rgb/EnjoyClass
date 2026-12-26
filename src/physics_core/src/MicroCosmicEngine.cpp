@@ -56,9 +56,11 @@ void MicroCosmicEngine::SetLabMode(MicroCosmicLabMode mode) noexcept {
 void MicroCosmicEngine::Reset() {
     logScale_ = -5.0;
     airflowOn_ = true;
+    waterTempC_ = 20.0;
     rubPair_ = "glass_silk";
     rubCount_ = 0;
     rodDistCm_ = 10.0;
+    electroscopeInitCharge_ = 0;
     sawMolecularScale_ = false;
     sawAirflowOff_ = false;
     sawRubLedger_ = false;
@@ -84,6 +86,10 @@ void MicroCosmicEngine::SetAirflowOn(bool on) noexcept {
     }
 }
 
+void MicroCosmicEngine::SetWaterTempC(double tempC) noexcept {
+    waterTempC_ = Clamp(tempC, 0.0, 100.0);
+}
+
 void MicroCosmicEngine::SetRubPair(std::string_view pair) noexcept {
     if (pair == "glass_silk" || pair == "rubber_fur") {
         rubPair_ = std::string(pair);
@@ -102,6 +108,30 @@ void MicroCosmicEngine::SetRodDistCm(double distCm) noexcept {
     if (rodDistCm_ <= 4.0 && rubCount_ >= 1) {
         sawNearInduction_ = true;
     }
+}
+
+void MicroCosmicEngine::SetElectroscopeInitCharge(int chargeUnits) noexcept {
+    electroscopeInitCharge_ = std::max(-1000, std::min(1000, chargeUnits));
+}
+
+double MicroCosmicEngine::EvalDiffusionRateFactor() const noexcept {
+    // Monotonic thermal diffusion speed scaling relative to 20 C baseline.
+    return 0.4 + (waterTempC_ / 20.0) * 0.6;
+}
+
+void MicroCosmicEngine::EvalMolecularForcePair(double rOverR0, double& outAttraction, double& outRepulsion) noexcept {
+    const double r = Clamp(rOverR0, 0.5, 4.0);
+    // Lennard-Jones-inspired dimensionless attraction (1/r^7) and repulsion (1/r^13):
+    // Both strictly coexist (> 0), balance at r = 1.0, repulsion dominates for r < 1, attraction for r > 1.
+    outAttraction = 1.0 / std::pow(r, 7.0);
+    outRepulsion = 1.0 / std::pow(r, 13.0);
+}
+
+double MicroCosmicEngine::EvalElectroscopeLeafDeg(bool rodContacted) const noexcept {
+    const int xfer = rubCount_ * kElectronsPerRub;
+    const int rodCharge = (rubPair_ == "glass_silk") ? +xfer : -xfer;
+    const int netScopeCharge = rodContacted ? (electroscopeInitCharge_ + rodCharge) : electroscopeInitCharge_;
+    return Clamp(std::fabs(static_cast<double>(netScopeCharge)) * 0.06, 0.0, 65.0);
 }
 
 void MicroCosmicEngine::CheckVisualGates(MisconceptionEngine* misconceptions) {
@@ -194,6 +224,9 @@ LabDispatchResult MicroCosmicEngine::DispatchAction(
     } else if (action.controlId == "set_airflow") {
         SetAirflowOn(action.numericValue >= 0.5 && action.stringValue != "false");
         res.accepted = true;
+    } else if (action.controlId == "set_water_temp_c") {
+        SetWaterTempC(action.numericValue);
+        res.accepted = true;
     } else if (action.controlId == "set_rub_pair") {
         SetRubPair(action.stringValue);
         res.accepted = true;
@@ -202,6 +235,9 @@ LabDispatchResult MicroCosmicEngine::DispatchAction(
         res.accepted = true;
     } else if (action.controlId == "set_rod_dist_cm") {
         SetRodDistCm(action.numericValue);
+        res.accepted = true;
+    } else if (action.controlId == "set_electroscope_charge") {
+        SetElectroscopeInitCharge(static_cast<int>(std::lround(action.numericValue)));
         res.accepted = true;
     } else {
         res.errorMessage = "unknown MicroCosmicEngine control_id: " + action.controlId;

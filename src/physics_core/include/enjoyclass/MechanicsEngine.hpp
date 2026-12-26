@@ -20,7 +20,8 @@ enum class MechanicsLabMode : std::uint8_t {
 
 // Deterministic Chapters 7-8 Force & Dynamics Engine (C++17, zero-dependency, /GR- safe).
 // Supports g = 10.0 N/kg default with 9.8 / 10 toggle, exact static/kinetic friction switch,
-// inclined-plane normal force G cos(theta), balance vs interaction body isolation,
+// pulling-board improved friction rig, contact-area invariance, inclined-plane normal force G cos(theta),
+// cardboard two-force equilibrium (twist/cut), balance vs interaction body isolation,
 // Galileo zero-mu extrapolation, and equal-braking-force inertia comparison.
 class MechanicsEngine final : public ILabEngine {
 public:
@@ -46,12 +47,24 @@ public:
     void SetMu(double mu) noexcept;
     void SetPullForceN(double pullN) noexcept;
     void SetWalkPushMode(bool enabled) noexcept;
+    void SetPullBoardMode(bool enabled) noexcept;
+    void SetContactAreaSideways(bool sideways) noexcept;
     void SetTablePresent(bool present) noexcept;
     void SetSameBodyHighlight(bool sameBody) noexcept;
+    void SetCardboardTwistDeg(double deg) noexcept;
+    void SetCardboardCut(bool cut) noexcept;
     void SetV0Ms(double v0Ms) noexcept;
     void SetBrakeForceN(double brakeN) noexcept;
     void SetSpringPullN(double pullN) noexcept;
+    void SetBothEndsPullMode(bool enabled) noexcept;
     void SetRefCar(double refMassKg, double refV0Ms) noexcept;
+
+    [[nodiscard]] bool IsBothEndsPullMode() const noexcept { return bothEndsPullMode_; }
+    [[nodiscard]] bool IsPullBoardMode() const noexcept { return pullBoardMode_; }
+    [[nodiscard]] bool IsContactAreaSideways() const noexcept { return contactAreaSideways_; }
+    [[nodiscard]] bool IsCardboardEquilibrium() const noexcept;
+    // Dual-end equal pull on spring dynamometer still reads single-side tension F (not 2F or 0).
+    [[nodiscard]] double SpringDynamometerReadingN() const noexcept;
 
     [[nodiscard]] MechanicsState BuildState() const;
 
@@ -63,12 +76,17 @@ private:
     double massKg_ = 2.0;
     double springK_ = 100.0;
     double springPullN_ = 0.0;
+    bool bothEndsPullMode_ = false;
     double slopeDeg_ = 30.0;
     double mu_ = 0.25;
     double pullN_ = 0.0;
     bool walkPushMode_ = false;
+    bool pullBoardMode_ = false;
+    bool contactAreaSideways_ = false;
     bool tablePresent_ = true;
     bool sameBodyHighlight_ = true;
+    double cardboardTwistDeg_ = 0.0;
+    bool cardboardCut_ = false;
     double v0Ms_ = 4.0;
     double brakeForceN_ = 10.0;
     double refMassKg_ = 1.0;
