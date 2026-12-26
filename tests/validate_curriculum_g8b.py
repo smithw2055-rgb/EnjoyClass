@@ -1,4 +1,4 @@
-"""Validate Grade 8 Spring (Ch6-Ch10) curriculum JSONs, editions, tutor rules, transfer banks, and C++ tags."""
+"""Validate Grade 8 Spring (Ch6-Ch10) curriculum JSONs, editions, tutor rules, transfer banks, docs, and C++ tags."""
 import json
 import re
 from pathlib import Path
@@ -44,6 +44,7 @@ def main() -> None:
     # Validate G8B editions (SuKe 21 sections + RenJiao subset)
     edition_files = sorted((curr / "editions").glob("*_g8b.json"))
     assert len(edition_files) == 2, f"Expected 2 G8B edition files, found {len(edition_files)}"
+    suke_lab_ids: set[str] = set()
     for ef in edition_files:
         ed = json.loads(ef.read_text(encoding="utf-8-sig"))
         sec_count = 0
@@ -51,6 +52,8 @@ def main() -> None:
             for sec in ch.get("sections", []):
                 sec_count += 1
                 assert sec["conceptId"] in concepts, f"Unknown conceptId in {ef.name}: {sec['conceptId']}"
+                if ef.name == "suke_2024_g8b.json":
+                    suke_lab_ids.add(sec["labId"])
                 for tag in sec.get("targetTags", []):
                     assert tag in g8b_tags, f"Unknown targetTag in {ef.name}: {tag}"
             for exp in ch.get("experiments", []):
@@ -68,6 +71,14 @@ def main() -> None:
     rule_tags = {r["tagId"] for r in rules["tagRules"]}
     assert rule_tags == g8b_tags, f"tutor_rules_g8b.json mismatch: {rule_tags ^ g8b_tags}"
     assert len(rules["labHighlights"]) == 15, f"Expected 15 G8B lab highlights, found {len(rules['labHighlights'])}"
+
+    # Verify every labId in SuKe G8B and tutor_rules_g8b.json is routed in LabSessionManager.cpp
+    session_cpp = (root / "src/physics_core/src/LabSessionManager.cpp").read_text(encoding="utf-8")
+    for lid in suke_lab_ids:
+        assert f'"{lid}"' in session_cpp, f"SuKe G8B labId not routed in LabSessionManager.cpp: {lid}"
+    for lh in rules["labHighlights"]:
+        lid = lh["labId"]
+        assert f'"{lid}"' in session_cpp, f"tutor_rules_g8b labId not routed in LabSessionManager.cpp: {lid}"
 
     # Validate Ch6-Ch10 transfer banks (>= 54 items, >= 3 per tag, valid mathGapId)
     transfer_files = sorted((curr / "transfer").glob("ch[6-9]_*.json")) + sorted((curr / "transfer").glob("ch10_*.json"))
@@ -95,6 +106,8 @@ def main() -> None:
     spring_src = (kit / "SpringLesson.rs").read_text(encoding="utf-8-sig")
     records = re.findall(r"if \(index == (\d+)\) \{ return new SpringLesson\(", spring_src)
     assert len(records) == 21, f"Expected 21 SpringLesson records, got {len(records)}"
+    for lid in suke_lab_ids:
+        assert f'"{lid}"' in spring_src, f"SuKe G8B labId missing in SpringLesson.rs: {lid}"
 
     book_src = (kit / "DynamicMisconceptionBook.rs").read_text(encoding="utf-8-sig")
     spring_part = book_src.split("CreateGrade8SpringCatalog", 1)[1]
@@ -105,10 +118,23 @@ def main() -> None:
     ui_xfer_tags = set(re.findall(r'tag == "(M_[A-Z0-9_]+)"', xfer_src)) | {"M_ATOM_ATTRACT_OPPOSITE"}
     assert ui_xfer_tags == g8b_tags, f"SpringTransferCatalog tag mismatch: {ui_xfer_tags ^ g8b_tags}"
 
+    # G8B v2 documentation completeness check (6 canonical docs mirroring G8A)
+    docs_dir = root / "docs"
+    for doc_name in (
+        "G8B_SYSTEM.md",
+        "G8B_INSTRUMENTS.md",
+        "G8B_CAPSTONE_CONTENT.md",
+        "G8B_TEACHING_GUIDE.md",
+        "G8B_LESSON_BENCH_PROTOCOLS.md",
+        "ROADMAP_G8_SPRING.md",
+    ):
+        dp = docs_dir / doc_name
+        assert dp.exists() and dp.stat().st_size > 1000, f"Missing or incomplete G8B doc: {doc_name}"
+
     print(
         f"OK G8B: {len(concepts)} concepts (DAG), {len(g8b_tags)} tags (33 total), "
         f"{len(edition_files)} editions, {len(rule_tags)} tutor rule sets, {total_items} transfer items, "
-        f"21 SpringLessons, and 18 UI book/transfer mappings validated."
+        f"21 SpringLessons, {len(suke_lab_ids)} routed labs, 6 docs, and 18 UI book/transfer mappings validated."
     )
 
 
