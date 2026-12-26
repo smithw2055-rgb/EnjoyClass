@@ -34,7 +34,31 @@ enum class MisconceptionTag : std::uint8_t {
     M_MOTION_GRAPH_CONFUSE = 13,
     // Chapter 2 Exp 4: Color & Dispersion (migrated from legacy CH02_COLOR_DISPERSION)
     M_OPT_COLOR_DISPERSION = 14,
-    Count = 15,
+    // Grade 8 Spring (SuKe 2025 Chapters 6-10)
+    // Chapter 6: Physical Properties of Matter
+    M_PROP_MASS_INVARIANT = 15,
+    M_PROP_DENSITY_FORMULA = 16,
+    M_PROP_DENSITY_ERROR = 17,
+    // Chapter 7: Force
+    M_FORCE_GRAVITY_PERP = 18,
+    M_FORCE_FRIC_RESIST = 19,
+    M_FORCE_FRIC_SPEED = 20,
+    // Chapter 8: Force & Motion
+    M_MOTION_FORCE_KEEP = 21,
+    M_MOTION_INERTIA_FORCE = 22,
+    M_FORCE_BALANCE_PAIR = 23,
+    // Chapter 9: Pressure & Buoyancy
+    M_PRES_FORCE_EQUALS_G = 24,
+    M_PRES_SHAPE_WEIGHT = 25,
+    M_PRES_ATMOS_SUCK = 26,
+    M_BUOY_DEPTH_INCREASE = 27,
+    M_BUOY_FLOAT_BIGGER = 28,
+    M_BUOY_STONE_BOAT = 29,
+    // Chapter 10: Particles to the Universe
+    M_ATOM_FRIC_CREATE = 30,
+    M_ATOM_DUST_MOLECULE = 31,
+    M_ATOM_ATTRACT_OPPOSITE = 32,
+    Count = 33,
 };
 
 struct MisconceptionRecord {
@@ -71,7 +95,13 @@ struct ActionWindowContext {
 
 class MisconceptionEngine final {
 public:
+    static constexpr std::size_t kG8ATagCount = 15u;
+    static constexpr std::size_t kG8BTagCount = 18u;
     static constexpr std::size_t kTagCount = static_cast<std::size_t>(MisconceptionTag::Count);
+    [[nodiscard]] static constexpr bool IsG8BTag(MisconceptionTag tag) noexcept {
+        return static_cast<std::size_t>(tag) >= kG8ATagCount &&
+               static_cast<std::size_t>(tag) < kTagCount;
+    }
     static constexpr std::uint64_t kVirtualScreenDragWindowMs = 8000u;
     static constexpr std::size_t kVirtualScreenDragThreshold = 3u;
 

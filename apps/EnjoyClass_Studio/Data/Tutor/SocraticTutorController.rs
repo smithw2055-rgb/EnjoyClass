@@ -137,6 +137,11 @@ public class SocraticTutorController
 
     public void CloseTransferModal()
     {
+        if (_win.G8B != null && _win.G8B.TransferActive)
+        {
+            _win.G8B.CloseTransferModal();
+            return;
+        }
         if (_win.PanelTransferModal != null) { _win.PanelTransferModal.Visibility = Visibility.Collapsed; }
         BindingEngine.Flush();
     }
@@ -161,6 +166,11 @@ public class SocraticTutorController
 
     public void SubmitTransferChoice(int selectedIdx)
     {
+        if (_win.G8B != null && _win.G8B.TransferActive)
+        {
+            _win.G8B.SubmitTransferChoice(selectedIdx);
+            return;
+        }
         InquiryLabState st = _win.ActiveState();
         TransferQuizItem q = st.TransferItem;
         bool isPrimaryTag = (q.TargetTag == st.ActiveMisconceptionTag);

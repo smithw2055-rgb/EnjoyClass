@@ -35,16 +35,18 @@ def main() -> None:
     assert visited == len(concepts), "Cycle detected in core_graph_g8a.json edges"
 
     hpp = (root / "src/physics_core/include/enjoyclass/MisconceptionEngine.hpp").read_text(encoding="utf-8")
-    cpp_tags = set(re.findall(r"\b(M_[A-Z0-9_]+)\s*=", hpp))
-    assert len(cpp_tags) >= 15, f"Expected >= 15 C++ misconception tags, found {len(cpp_tags)}"
+    all_cpp_tags = set(re.findall(r"\b(M_[A-Z0-9_]+)\s*=", hpp))
+    cpp_tags = {t for c in graph["concepts"] for t in c.get("misconceptionTags", [])}
+    assert len(cpp_tags) == 15 and cpp_tags.issubset(all_cpp_tags), f"G8A tags missing from C++ enum: {cpp_tags - all_cpp_tags}"
 
     # Validate Studio DynamicMisconceptionBook covers 100% of C++ Grade-8 Fall misconception tags
     book_rs = (kit / "src/DynamicMisconceptionBook.rs").read_text(encoding="utf-8-sig")
-    ui_book_tags = set(re.findall(r'MakeEntry\("(M_[A-Z0-9_]+)"', book_rs))
+    fall_book_part = book_rs.split("CreateGrade8SpringCatalog", 1)[0]
+    ui_book_tags = set(re.findall(r'MakeEntry\("(M_[A-Z0-9_]+)"', fall_book_part))
     assert ui_book_tags == cpp_tags, f"DynamicMisconceptionBook tag mismatch: {ui_book_tags ^ cpp_tags}"
 
-    # Validate all textbook editions (SuKe + RenJiao)
-    edition_files = sorted((curr / "editions").glob("*.json"))
+    # Validate all Grade 8 Fall textbook editions (SuKe + RenJiao)
+    edition_files = sorted((curr / "editions").glob("*_g8a.json"))
     assert len(edition_files) >= 2, f"Expected >= 2 textbook editions, found {len(edition_files)}"
     for ef in edition_files:
         edition = json.loads(ef.read_text(encoding="utf-8-sig"))
@@ -75,8 +77,8 @@ def main() -> None:
     assert len(rules["labHighlights"]) >= 12, "Expected >= 12 lab highlight whitelists"
 
     transfer_dir = curr / "transfer"
-    transfer_files = sorted(transfer_dir.glob("*.json"))
-    assert len(transfer_files) == 5, f"Expected 5 chapter transfer files, found {len(transfer_files)}"
+    transfer_files = sorted(transfer_dir.glob("ch[1-5]_*.json"))
+    assert len(transfer_files) == 5, f"Expected 5 G8A chapter transfer files, found {len(transfer_files)}"
     total_items = 0
     tag_item_counts = {t: 0 for t in cpp_tags}
     for tf in transfer_files:

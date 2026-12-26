@@ -484,13 +484,38 @@ std::size_t CurriculumAssetLoader::LoadCurriculumRoot(const std::string& curricu
         return 0u;
     }
 
-    // 1. Load externalized tutor rules if present.
-    const fs::path rulesPath = root / "tutor_rules_g8a.json";
-    if (fs::is_regular_file(rulesPath, ec)) {
-        const std::string rulesText = ReadFileUtf8(rulesPath);
-        if (!rulesText.empty()) {
-            LoadTutorRulesJson(rulesText);
+    // 1. Load externalized tutor rules for Grade 8 Fall & Spring (merged cleanly).
+    TutorRuleSet merged;
+    auto mergeRuleFile = [&](const fs::path& rulesPath) {
+        if (!fs::is_regular_file(rulesPath, ec)) {
+            return;
         }
+        const std::string rulesText = ReadFileUtf8(rulesPath);
+        if (rulesText.empty()) {
+            return;
+        }
+        TutorRuleSet saved = std::move(rules_);
+        rules_ = TutorRuleSet{};
+        if (LoadTutorRulesJson(rulesText)) {
+            for (auto& phrase : rules_.globalBannedPhrases) {
+                if (std::find(merged.globalBannedPhrases.begin(), merged.globalBannedPhrases.end(), phrase) ==
+                    merged.globalBannedPhrases.end()) {
+                    merged.globalBannedPhrases.push_back(std::move(phrase));
+                }
+            }
+            for (auto& lh : rules_.labHighlights) {
+                merged.labHighlights.push_back(std::move(lh));
+            }
+            for (auto& tr : rules_.tagRules) {
+                merged.tagRules.push_back(std::move(tr));
+            }
+        }
+        rules_ = std::move(saved);
+    };
+    mergeRuleFile(root / "tutor_rules_g8a.json");
+    mergeRuleFile(root / "tutor_rules_g8b.json");
+    if (!merged.tagRules.empty() || !merged.labHighlights.empty()) {
+        rules_ = std::move(merged);
     }
 
     // 2. Load all transfer/ch*.json files in deterministic sorted order.
@@ -577,6 +602,39 @@ std::string CurriculumAssetLoader::RenderTemplate(
         ReplaceAll(out, "{s_m}", Fmt(kin->sM, 1));
         ReplaceAll(out, "{v_ms}", Fmt(kin->vMs, 1));
         ReplaceAll(out, "{t_s}", Fmt(kin->tSec, 1));
+    } else if (const auto* ds = std::get_if<DensityState>(&snapshot.domainState)) {
+        ReplaceAll(out, "{mass_g}", Fmt(ds->massG, 1));
+        ReplaceAll(out, "{vol_cm3}", Fmt(ds->volCm3, 1));
+        ReplaceAll(out, "{density_gcm3}", Fmt(ds->densityGCm3, 2));
+        ReplaceAll(out, "{weight_n}", Fmt(ds->weightN, 2));
+        ReplaceAll(out, "{measured_mass_g}", Fmt(ds->measuredMassG, 1));
+        ReplaceAll(out, "{measured_vol_cm3}", Fmt(ds->measuredVolCm3, 1));
+        ReplaceAll(out, "{measured_density_gcm3}", Fmt(ds->measuredDensityGCm3, 2));
+    } else if (const auto* mc = std::get_if<MechanicsState>(&snapshot.domainState)) {
+        ReplaceAll(out, "{slope_deg}", Fmt(mc->slopeDeg, 0));
+        ReplaceAll(out, "{mu}", Fmt(mc->mu, 2));
+        ReplaceAll(out, "{pull_n}", Fmt(mc->pullN, 1));
+        ReplaceAll(out, "{friction_n}", Fmt(mc->frictionN, 1));
+        ReplaceAll(out, "{normal_n}", Fmt(mc->normalN, 1));
+        ReplaceAll(out, "{v_ms}", Fmt(mc->vMs, 1));
+        ReplaceAll(out, "{mass_kg}", Fmt(mc->massKg, 1));
+        ReplaceAll(out, "{accel_mag}", Fmt(mc->accelMag, 2));
+    } else if (const auto* fb = std::get_if<FluidBuoyancyState>(&snapshot.domainState)) {
+        ReplaceAll(out, "{weight_n}", Fmt(fb->weightN, 1));
+        ReplaceAll(out, "{press_n}", Fmt(fb->pressN, 1));
+        ReplaceAll(out, "{depth_cm}", Fmt(fb->subMode == "buoyancy_depth" ? fb->winchDepthCm : fb->depthCm, 1));
+        ReplaceAll(out, "{pressure_pa}", Fmt(fb->pressurePa, 0));
+        ReplaceAll(out, "{p_out_kpa}", Fmt(fb->pOutKpa, 1));
+        ReplaceAll(out, "{p_in_kpa}", Fmt(fb->pInKpa, 1));
+        ReplaceAll(out, "{f_buoy_n}", Fmt(fb->fBuoyN, 2));
+        ReplaceAll(out, "{v_disp_l}", Fmt(fb->vDispL, 2));
+        ReplaceAll(out, "{boat_vdisp_l}", Fmt(fb->boatVDispL, 2));
+        ReplaceAll(out, "{stone_vdisp_l}", Fmt(fb->stoneVDispL, 2));
+    } else if (const auto* mu = std::get_if<MicroCosmicState>(&snapshot.domainState)) {
+        ReplaceAll(out, "{log_scale}", Fmt(mu->logScale, 0));
+        ReplaceAll(out, "{rub_count}", std::to_string(mu->rubCount));
+        ReplaceAll(out, "{total_electrons}", std::to_string(mu->totalElectrons));
+        ReplaceAll(out, "{rod_dist_cm}", Fmt(mu->rodDistCm, 1));
     }
     return out;
 }

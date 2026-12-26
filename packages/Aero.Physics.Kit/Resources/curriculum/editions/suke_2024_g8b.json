@@ -1,0 +1,172 @@
+{
+  "edition": "suke_2024_g8b",
+  "title": "苏科版初中物理八年级下册（2025春修订）",
+  "chapters": [
+    {
+      "chapterId": 6,
+      "name": "物质的物理属性",
+      "sections": [
+        { "code": "6.1", "title": "质量及其测量", "conceptId": "phy_prop_mass", "labId": "ch06_balance_measure", "targetTags": ["M_PROP_MASS_INVARIANT"] },
+        { "code": "6.2", "title": "密度", "conceptId": "phy_prop_density", "labId": "ch06_density_cut", "targetTags": ["M_PROP_DENSITY_FORMULA"] },
+        { "code": "6.3", "title": "密度知识的应用", "conceptId": "phy_prop_density_app", "labId": "ch06_density_error", "targetTags": ["M_PROP_DENSITY_ERROR"] },
+        { "code": "6.4", "title": "物质的物理属性", "conceptId": "phy_prop_attributes", "labId": "bench_204", "targetTags": [] }
+      ],
+      "experiments": [
+        {
+          "experimentId": 1,
+          "code": "Ch6_Prop_Balance",
+          "name": "托盘天平与地月质量不变性对照台",
+          "conceptIds": ["phy_prop_mass"],
+          "targetTags": ["M_PROP_MASS_INVARIANT"]
+        },
+        {
+          "experimentId": 2,
+          "code": "Ch6_Prop_DensityCut",
+          "name": "激光切割与 m-V 斜率点阵台",
+          "conceptIds": ["phy_prop_density"],
+          "targetTags": ["M_PROP_DENSITY_FORMULA"]
+        },
+        {
+          "experimentId": 3,
+          "code": "Ch6_Prop_DensityError",
+          "name": "测密度顺序颠倒水膜误差显微台",
+          "conceptIds": ["phy_prop_density_app"],
+          "targetTags": ["M_PROP_DENSITY_ERROR"]
+        }
+      ]
+    },
+    {
+      "chapterId": 7,
+      "name": "力",
+      "sections": [
+        { "code": "7.1", "title": "力 弹力", "conceptId": "phy_force_elastic", "labId": "bench_205", "targetTags": [] },
+        { "code": "7.2", "title": "重力 力的示意图", "conceptId": "phy_force_gravity", "labId": "ch07_gravity_slope", "targetTags": ["M_FORCE_GRAVITY_PERP"] },
+        { "code": "7.3", "title": "摩擦力", "conceptId": "phy_force_friction", "labId": "ch07_friction_bench", "targetTags": ["M_FORCE_FRIC_RESIST", "M_FORCE_FRIC_SPEED"] },
+        { "code": "7.4", "title": "力的作用是相互的", "conceptId": "phy_force_interaction", "labId": "bench_208", "targetTags": [] }
+      ],
+      "experiments": [
+        {
+          "experimentId": 1,
+          "code": "Ch7_Force_GravitySlope",
+          "name": "斜面倾角与铅垂线重力方向对照台",
+          "conceptIds": ["phy_force_gravity"],
+          "targetTags": ["M_FORCE_GRAVITY_PERP"]
+        },
+        {
+          "experimentId": 2,
+          "code": "Ch7_Force_FrictionBench",
+          "name": "双表盘摩擦拉动与鞋底蹬地静摩擦台",
+          "conceptIds": ["phy_force_friction"],
+          "targetTags": ["M_FORCE_FRIC_RESIST", "M_FORCE_FRIC_SPEED"]
+        }
+      ]
+    },
+    {
+      "chapterId": 8,
+      "name": "力与运动",
+      "sections": [
+        { "code": "8.1", "title": "二力平衡", "conceptId": "phy_dyn_balance", "labId": "ch08_balance_pair", "targetTags": ["M_FORCE_BALANCE_PAIR"] },
+        { "code": "8.2", "title": "牛顿第一定律", "conceptId": "phy_dyn_newton1", "labId": "ch08_galileo_track", "targetTags": ["M_MOTION_FORCE_KEEP"] },
+        { "code": "8.3", "title": "力与运动的关系", "conceptId": "phy_dyn_inertia", "labId": "ch08_inertia_brake", "targetTags": ["M_MOTION_INERTIA_FORCE"] }
+      ],
+      "experiments": [
+        {
+          "experimentId": 1,
+          "code": "Ch8_Dyn_BalancePair",
+          "name": "平衡力与相互作用力受力对象分离器",
+          "conceptIds": ["phy_dyn_balance"],
+          "targetTags": ["M_FORCE_BALANCE_PAIR"]
+        },
+        {
+          "experimentId": 2,
+          "code": "Ch8_Dyn_GalileoTrack",
+          "name": "伽利略无摩擦轨道外推台",
+          "conceptIds": ["phy_dyn_newton1"],
+          "targetTags": ["M_MOTION_FORCE_KEEP"]
+        },
+        {
+          "experimentId": 3,
+          "code": "Ch8_Dyn_InertiaBrake",
+          "name": "同制动力惯性双控对比台",
+          "conceptIds": ["phy_dyn_inertia"],
+          "targetTags": ["M_MOTION_INERTIA_FORCE"]
+        }
+      ]
+    },
+    {
+      "chapterId": 9,
+      "name": "压强和浮力",
+      "sections": [
+        { "code": "9.1", "title": "压强", "conceptId": "phy_pres_solid", "labId": "ch09_solid_pressure", "targetTags": ["M_PRES_FORCE_EQUALS_G"] },
+        { "code": "9.2", "title": "液体的压强", "conceptId": "phy_pres_liquid", "labId": "ch09_liquid_vessels", "targetTags": ["M_PRES_SHAPE_WEIGHT"] },
+        { "code": "9.3", "title": "气体的压强", "conceptId": "phy_pres_gas", "labId": "ch09_atmos_pressure", "targetTags": ["M_PRES_ATMOS_SUCK"] },
+        { "code": "9.4", "title": "浮力", "conceptId": "phy_buoy_archimedes", "labId": "ch09_buoyancy_depth", "targetTags": ["M_BUOY_DEPTH_INCREASE"] },
+        { "code": "9.5", "title": "物体的浮与沉", "conceptId": "phy_buoy_sink_float", "labId": "ch09_float_boat", "targetTags": ["M_BUOY_FLOAT_BIGGER", "M_BUOY_STONE_BOAT"] }
+      ],
+      "experiments": [
+        {
+          "experimentId": 1,
+          "code": "Ch9_Pres_Solid",
+          "name": "海绵凹陷与压力-重力分离台",
+          "conceptIds": ["phy_pres_solid"],
+          "targetTags": ["M_PRES_FORCE_EQUALS_G"]
+        },
+        {
+          "experimentId": 2,
+          "code": "Ch9_Pres_Liquid",
+          "name": "异形连通器与 U 形管微压计阵列",
+          "conceptIds": ["phy_pres_liquid"],
+          "targetTags": ["M_PRES_SHAPE_WEIGHT"]
+        },
+        {
+          "experimentId": 3,
+          "code": "Ch9_Pres_Atmos",
+          "name": "托里拆利管与吸盘内外气压差台",
+          "conceptIds": ["phy_pres_gas"],
+          "targetTags": ["M_PRES_ATMOS_SUCK"]
+        },
+        {
+          "experimentId": 4,
+          "code": "Ch9_Buoy_Depth",
+          "name": "绞车 F浮-h 曲线与溢水杯核对台",
+          "conceptIds": ["phy_buoy_archimedes"],
+          "targetTags": ["M_BUOY_DEPTH_INCREASE"]
+        },
+        {
+          "experimentId": 5,
+          "code": "Ch9_Buoy_FloatBoat",
+          "name": "沉浮排液比较与船载石块液面槽",
+          "conceptIds": ["phy_buoy_sink_float"],
+          "targetTags": ["M_BUOY_FLOAT_BIGGER", "M_BUOY_STONE_BOAT"]
+        }
+      ]
+    },
+    {
+      "chapterId": 10,
+      "name": "从粒子到宇宙",
+      "sections": [
+        { "code": "10.1", "title": "走进分子世界", "conceptId": "phy_atom_molecule", "labId": "ch10_molecule_zoom", "targetTags": ["M_ATOM_DUST_MOLECULE"] },
+        { "code": "10.2", "title": "静电现象", "conceptId": "phy_atom_electrostatic", "labId": "ch10_electrostatic", "targetTags": ["M_ATOM_FRIC_CREATE", "M_ATOM_ATTRACT_OPPOSITE"] },
+        { "code": "10.3", "title": "探索更小的微粒", "conceptId": "phy_atom_structure", "labId": "bench_219", "targetTags": [] },
+        { "code": "10.4", "title": "日心说与太阳系", "conceptId": "phy_cosmic_solar", "labId": "bench_220", "targetTags": [] },
+        { "code": "10.5", "title": "宇宙探秘", "conceptId": "phy_cosmic_universe", "labId": "bench_221", "targetTags": [] }
+      ],
+      "experiments": [
+        {
+          "experimentId": 1,
+          "code": "Ch10_Atom_Zoom",
+          "name": "灰尘到分子六级尺规缩放台",
+          "conceptIds": ["phy_atom_molecule"],
+          "targetTags": ["M_ATOM_DUST_MOLECULE"]
+        },
+        {
+          "experimentId": 2,
+          "code": "Ch10_Atom_Electrostatic",
+          "name": "电子转移守恒账本与静电感应台",
+          "conceptIds": ["phy_atom_electrostatic"],
+          "targetTags": ["M_ATOM_FRIC_CREATE", "M_ATOM_ATTRACT_OPPOSITE"]
+        }
+      ]
+    }
+  ]
+}

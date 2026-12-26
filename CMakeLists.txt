@@ -88,6 +88,10 @@ set(ENJOYCLASS_CORE_SOURCES
     src/physics_core/src/AcousticsEngine.cpp
     src/physics_core/src/OpticsEngine.cpp
     src/physics_core/src/ThermalPhaseEngine.cpp
+    src/physics_core/src/DensityEngine.cpp
+    src/physics_core/src/MechanicsEngine.cpp
+    src/physics_core/src/FluidBuoyancyEngine.cpp
+    src/physics_core/src/MicroCosmicEngine.cpp
     src/physics_core/src/TutorOutputGuardrail.cpp
     src/physics_core/src/LocalRuleTutorProvider.cpp
     src/physics_core/src/CloudLlmTutorProvider.cpp
@@ -304,6 +308,7 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
     )
     set(_enjoyclass_stage_svgs
         stage_ch1 stage_ch2 stage_ch3 stage_ch4 stage_ch5
+        stage_ch6 stage_ch7 stage_ch8 stage_ch9 stage_ch10
     )
     foreach(_stage_stem IN LISTS _enjoyclass_stage_svgs)
         set(_svg_in "${CMAKE_CURRENT_SOURCE_DIR}/apps/EnjoyClass_Studio/Data/Motion/${_stage_stem}.svg")
@@ -366,6 +371,34 @@ if(ENJOYCLASS_ENABLE_TESTS)
     target_link_libraries(enjoyclass_thermal_phase_tests PRIVATE enjoyclass_physics_core)
     enjoyclass_apply_no_rtti(enjoyclass_thermal_phase_tests)
     add_test(NAME enjoyclass_thermal_phase_tests COMMAND enjoyclass_thermal_phase_tests)
+
+    add_executable(enjoyclass_density_tests
+        tests/density_engine_tests.cpp
+    )
+    target_link_libraries(enjoyclass_density_tests PRIVATE enjoyclass_physics_core)
+    enjoyclass_apply_no_rtti(enjoyclass_density_tests)
+    add_test(NAME enjoyclass_density_tests COMMAND enjoyclass_density_tests)
+
+    add_executable(enjoyclass_mechanics_tests
+        tests/mechanics_engine_tests.cpp
+    )
+    target_link_libraries(enjoyclass_mechanics_tests PRIVATE enjoyclass_physics_core)
+    enjoyclass_apply_no_rtti(enjoyclass_mechanics_tests)
+    add_test(NAME enjoyclass_mechanics_tests COMMAND enjoyclass_mechanics_tests)
+
+    add_executable(enjoyclass_fluid_buoyancy_tests
+        tests/fluid_buoyancy_engine_tests.cpp
+    )
+    target_link_libraries(enjoyclass_fluid_buoyancy_tests PRIVATE enjoyclass_physics_core)
+    enjoyclass_apply_no_rtti(enjoyclass_fluid_buoyancy_tests)
+    add_test(NAME enjoyclass_fluid_buoyancy_tests COMMAND enjoyclass_fluid_buoyancy_tests)
+
+    add_executable(enjoyclass_micro_cosmic_tests
+        tests/micro_cosmic_engine_tests.cpp
+    )
+    target_link_libraries(enjoyclass_micro_cosmic_tests PRIVATE enjoyclass_physics_core)
+    enjoyclass_apply_no_rtti(enjoyclass_micro_cosmic_tests)
+    add_test(NAME enjoyclass_micro_cosmic_tests COMMAND enjoyclass_micro_cosmic_tests)
 
     add_executable(enjoyclass_hybrid_tutor_tests
         tests/hybrid_tutor_tests.cpp

@@ -86,6 +86,7 @@ public class BookAndMapCoordinator
     public void NavigateToBookEntry(MisconceptionBookEntry entry)
     {
         if (entry == null) { return; }
+        if (_win.TermMode == 1 && _win.G8B != null) { _win.G8B.NavigateToBookEntry(entry); return; }
         if (entry.FreeBenchLessonIndex >= 0)
         {
             _win.Lessons.OpenLesson(entry.FreeBenchLessonIndex);
@@ -161,6 +162,7 @@ public class BookAndMapCoordinator
 
     public void RefreshMisconceptionBookView()
     {
+        if (_win.TermMode == 1 && _win.G8B != null) { _win.G8B.RefreshMisconceptionBookView(_filterMode); return; }
         if (_win.BookCourseEvidence != null)
         {
             _win.BookCourseEvidence.Text = _store.CourseEvidenceSummary();

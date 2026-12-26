@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
+  <defs>
+    <linearGradient id="fluidBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#0b5579" stop-opacity="0.90"/>
+    </linearGradient>
+  </defs>
+  <line x1="60" y1="364" x2="780" y2="364" stroke="#3c5a73" stroke-width="1.5"/>
+  <rect x="110" y="138" width="150" height="224" rx="6" fill="none" stroke="#8da7b8" stroke-width="3"/>
+  <rect x="114" y="218" width="142" height="140" fill="url(#fluidBlue)"/>
+  <rect x="360" y="138" width="96" height="224" rx="6" fill="none" stroke="#8da7b8" stroke-width="3"/>
+  <rect x="364" y="218" width="88" height="140" fill="url(#fluidBlue)"/>
+  <rect x="570" y="138" width="44" height="224" rx="6" fill="none" stroke="#8da7b8" stroke-width="3"/>
+  <rect x="574" y="218" width="36" height="140" fill="url(#fluidBlue)"/>
+  <line x1="110" y1="218" x2="614" y2="218" stroke="#38d9f5" stroke-width="2" stroke-opacity="0.75"/>
+</svg>

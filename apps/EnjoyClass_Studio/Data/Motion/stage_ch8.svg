@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
+  <defs>
+    <linearGradient id="railGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d7eefb"/>
+      <stop offset="50%" stop-color="#69889e"/>
+      <stop offset="100%" stop-color="#223544"/>
+    </linearGradient>
+  </defs>
+  <line x1="56" y1="342" x2="784" y2="342" stroke="#3c5a73" stroke-width="2"/>
+  <rect x="82" y="286" width="676" height="22" rx="4" fill="url(#railGrad)"/>
+  <rect x="260" y="232" width="128" height="44" rx="8" fill="#38d9f5" fill-opacity="0.88"/>
+  <circle cx="290" cy="280" r="14" fill="#182535" stroke="#e4f1f8" stroke-width="3"/>
+  <circle cx="358" cy="280" r="14" fill="#182535" stroke="#e4f1f8" stroke-width="3"/>
+  <line x1="400" y1="254" x2="438" y2="254" stroke="#4cdcc9" stroke-width="4"/>
+  <line x1="452" y1="254" x2="490" y2="254" stroke="#4cdcc9" stroke-width="4"/>
+  <line x1="504" y1="254" x2="540" y2="254" stroke="#4cdcc9" stroke-width="4"/>
+  <polygon points="552,254 532,244 532,264" fill="#4cdcc9"/>
+</svg>

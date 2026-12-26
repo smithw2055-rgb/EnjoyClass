@@ -506,7 +506,7 @@ struct Instrument {
         }
     }
     void build(int chapter) {
-        if(chapter>5) {
+        if(chapter>5 && chapter<=10) {
             bench(chapter-5);
             if(chapter==9) finish(280,420);
             else finish(80,160);
@@ -551,6 +551,49 @@ struct Instrument {
             for(int i=0;i<15;++i) shape(82+5*i,179,1,i%5?4:8,ink);
             cart(117,171,false);
         }
+        // Grade 8 Spring instruments (lab11..lab15)
+        if(chapter==11) {
+            // Ch6: Equal-arm balance
+            chrome(117,196,80,10,true);
+            chrome(117,156,8,74);
+            chrome(117,122,82,6,true);
+            for(int s:{-1,1}) {
+                shape(117+s*34,148,1,46,light);
+                chrome(117+s*34,170,26,6,true);
+            }
+            disc(117,122,12,gold);
+        }
+        if(chapter==12) {
+            // Ch7: Spring dynamometer
+            chrome(117,146,28,118);
+            for(int i=0;i<10;++i) shape(109,102+i*9,8,1.5f,i%2?light:cyan);
+            shape(122,146,16,3,gold);
+            shape(117,212,6,18,steel);
+        }
+        if(chapter==13) {
+            // Ch8: Galileo frictionless track & cart
+            chrome(117,178,84,10,true);
+            for(int i=0;i<12;++i) shape(80+i*6.5f,174,1,i%3?4:8,cyan);
+            cart(112,169,false);
+        }
+        if(chapter==14) {
+            // Ch9: U-tube manometer
+            shape(103,146,12,96,steel);
+            shape(131,146,12,96,steel);
+            shape(117,190,40,12,steel);
+            shape(103,164,6,54,cyan);
+            shape(131,142,6,94,cyan);
+            shape(117,190,32,6,cyan);
+        }
+        if(chapter==15) {
+            // Ch10: Electroscope
+            chrome(117,96,26,26);
+            disc(117,96,26,gold);
+            chrome(117,146,6,80);
+            shape(107,192,3,36,gold,"",false,-0.35f);
+            shape(127,192,3,36,gold,"",false,0.35f);
+            disc(117,168,52,0x3349dfec);
+        }
         chrome(34,150,18,14,true,"Carriage");
         shape(43,150,36,2,gold,"Index");
         finish(160,300);
@@ -574,7 +617,7 @@ struct Instrument {
 
 int main(int argc,char** argv) {
     if(argc!=2) return 1;
-    for(int i:{1,2,3,4,5,6,7,8,9,10,100,102,103,104,108,109,111,112,113,116,117,118,119,121}) {
+    for(int i:{1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,100,102,103,104,108,109,111,112,113,116,117,118,119,121}) {
         ExperimentBoard part;
         if(i<100) part.build(i);
         else part.make(i);

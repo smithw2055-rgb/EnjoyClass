@@ -1,0 +1,329 @@
+{
+  "schemaVersion": "1.0",
+  "grade": 8,
+  "semester": "Spring",
+  "concepts": [
+    {
+      "id": "phy_prop_mass",
+      "name": "质量及其测量",
+      "domain": "物质",
+      "stdCodes": ["MOE2022:1.2.1", "MOE2022:4.1.2"],
+      "misconceptionTags": ["M_PROP_MASS_INVARIANT"],
+      "mathLinks": [
+        {
+          "id": "math_mass_unit_scale",
+          "skill": "千克/克换算与标尺游码左端读数",
+          "probeCue": "1 kg = 1000 g；天平游码以左侧边缘对准的刻度线为准。"
+        }
+      ]
+    },
+    {
+      "id": "phy_prop_density",
+      "name": "密度",
+      "domain": "物质",
+      "stdCodes": ["MOE2022:1.2.3"],
+      "misconceptionTags": ["M_PROP_DENSITY_FORMULA"],
+      "mathLinks": [
+        {
+          "id": "math_linear_slope_density",
+          "skill": "m-V 正比例图像斜率 (ρ = m/V)",
+          "probeCue": "同一物质质量与体积成正比，m-V 图上过原点的直线斜率恒等于密度。"
+        }
+      ]
+    },
+    {
+      "id": "phy_prop_density_app",
+      "name": "密度知识的应用",
+      "domain": "物质",
+      "stdCodes": ["MOE2022:1.2.3", "MOE2022:4.1.3"],
+      "misconceptionTags": ["M_PROP_DENSITY_ERROR"],
+      "mathLinks": [
+        {
+          "id": "math_fraction_error_dir",
+          "skill": "分式分子/分母偏差对商的影响方向",
+          "probeCue": "在 ρ = m/V 中，分子 m 偏大导致商偏大，分母 V 偏大导致商偏小。"
+        }
+      ]
+    },
+    {
+      "id": "phy_prop_attributes",
+      "name": "物质的物理属性",
+      "domain": "物质",
+      "stdCodes": ["MOE2022:1.2.2"],
+      "misconceptionTags": [],
+      "mathLinks": [
+        {
+          "id": "math_attribute_classification",
+          "skill": "多属性分类矩阵比较",
+          "probeCue": "依据导电、导热、弹性、硬度、磁性、透光等指标完成材料筛选。"
+        }
+      ]
+    },
+    {
+      "id": "phy_force_elastic",
+      "name": "力与弹力",
+      "domain": "运动和相互作用",
+      "stdCodes": ["MOE2022:2.2.3", "MOE2022:4.1.4"],
+      "misconceptionTags": [],
+      "mathLinks": [
+        {
+          "id": "math_hooke_linear",
+          "skill": "正比例线性区间 (F = k·Δx)",
+          "probeCue": "弹性限度内弹簧伸长量 Δx = L - L₀ 与拉力 F 成正比。"
+        }
+      ]
+    },
+    {
+      "id": "phy_force_gravity",
+      "name": "重力与力的示意图",
+      "domain": "运动和相互作用",
+      "stdCodes": ["MOE2022:2.2.3"],
+      "misconceptionTags": ["M_FORCE_GRAVITY_PERP"],
+      "mathLinks": [
+        {
+          "id": "math_vector_angle_decomp",
+          "skill": "竖直方向与斜面法向夹角 θ",
+          "probeCue": "重力始终竖直向下（与水平面垂直），与斜面法向之间的夹角等于斜面倾角 θ。"
+        }
+      ]
+    },
+    {
+      "id": "phy_force_friction",
+      "name": "摩擦力",
+      "domain": "运动和相互作用",
+      "stdCodes": ["MOE2022:2.2.3", "MOE2022:4.2.1"],
+      "misconceptionTags": ["M_FORCE_FRIC_RESIST", "M_FORCE_FRIC_SPEED"],
+      "mathLinks": [
+        {
+          "id": "math_piecewise_friction",
+          "skill": "分段函数：静摩擦 f = F 与滑动摩擦平台 f = μN",
+          "probeCue": "未滑动时 f 随拉力线性增大；滑动后 f 锁定为常量 μN，不再随拉力或速度改变。"
+        }
+      ]
+    },
+    {
+      "id": "phy_force_interaction",
+      "name": "力的作用是相互的",
+      "domain": "运动和相互作用",
+      "stdCodes": ["MOE2022:2.2.3"],
+      "misconceptionTags": [],
+      "mathLinks": [
+        {
+          "id": "math_equal_opposite_vectors",
+          "skill": "等大反向共线矢量对",
+          "probeCue": "相互作用力大小相等、方向相反、同一直线，且作用在两个不同物体上。"
+        }
+      ]
+    },
+    {
+      "id": "phy_dyn_balance",
+      "name": "二力平衡",
+      "domain": "运动和相互作用",
+      "stdCodes": ["MOE2022:2.2.5"],
+      "misconceptionTags": ["M_FORCE_BALANCE_PAIR"],
+      "mathLinks": [
+        {
+          "id": "math_net_force_zero",
+          "skill": "同一直线二力合成 F合 = 0 判据",
+          "probeCue": "同一物体所受二力等大反向共线时合力为 0；需先确认受力对象是否相同。"
+        }
+      ]
+    },
+    {
+      "id": "phy_dyn_newton1",
+      "name": "牛顿第一定律",
+      "domain": "运动和相互作用",
+      "stdCodes": ["MOE2022:2.2.4"],
+      "misconceptionTags": ["M_MOTION_FORCE_KEEP"],
+      "mathLinks": [
+        {
+          "id": "math_limit_extrapolation",
+          "skill": "阻力趋近于 0 的单调极限外推",
+          "probeCue": "随着 μ 减小，减速斜率 |a| 趋于 0、滑行距离趋于无穷，外推得合力为 0 时速度恒定。"
+        }
+      ]
+    },
+    {
+      "id": "phy_dyn_inertia",
+      "name": "力与运动的关系及惯性",
+      "domain": "运动和相互作用",
+      "stdCodes": ["MOE2022:2.2.4", "MOE2022:2.2.5"],
+      "misconceptionTags": ["M_MOTION_INERTIA_FORCE"],
+      "mathLinks": [
+        {
+          "id": "math_accel_inverse_mass",
+          "skill": "相同制动力下速度变化率与质量反比",
+          "probeCue": "F 相同时，Δv/Δt = F/m 与质量成反比而与初速度无关。"
+        }
+      ]
+    },
+    {
+      "id": "phy_pres_solid",
+      "name": "固体压强",
+      "domain": "运动和相互作用",
+      "stdCodes": ["MOE2022:2.2.7"],
+      "misconceptionTags": ["M_PRES_FORCE_EQUALS_G"],
+      "mathLinks": [
+        {
+          "id": "math_pressure_ratio",
+          "skill": "压强比值 p = F/S 与面积单位换算",
+          "probeCue": "注意 1 cm² = 10⁻⁴ m²；斜面压力 F = G cosθ，手按压力 F = G ± F外。"
+        }
+      ]
+    },
+    {
+      "id": "phy_pres_liquid",
+      "name": "液体的压强",
+      "domain": "运动和相互作用",
+      "stdCodes": ["MOE2022:2.2.8", "MOE2022:4.2.2"],
+      "misconceptionTags": ["M_PRES_SHAPE_WEIGHT"],
+      "mathLinks": [
+        {
+          "id": "math_hydrostatic_linear",
+          "skill": "液体压强 p = ρgh 线性关系",
+          "probeCue": "公式只含 ρ、g、h，与容器形状、底面积和液体总重无关。"
+        }
+      ]
+    },
+    {
+      "id": "phy_pres_gas",
+      "name": "气体的压强",
+      "domain": "运动和相互作用",
+      "stdCodes": ["MOE2022:2.2.8"],
+      "misconceptionTags": ["M_PRES_ATMOS_SUCK"],
+      "mathLinks": [
+        {
+          "id": "math_pressure_diff_balance",
+          "skill": "内外压强差 Δp = p外 - p内",
+          "probeCue": "只有存在 p外 > p内 的压强差时，净压力才会把水或吸盘压紧/压入。"
+        }
+      ]
+    },
+    {
+      "id": "phy_buoy_archimedes",
+      "name": "浮力与阿基米德原理",
+      "domain": "运动和相互作用",
+      "stdCodes": ["MOE2022:2.2.9", "MOE2022:4.2.3"],
+      "misconceptionTags": ["M_BUOY_DEPTH_INCREASE"],
+      "mathLinks": [
+        {
+          "id": "math_buoyancy_piecewise",
+          "skill": "F浮-h 分段递增与浸没平台区间",
+          "probeCue": "h < H 时 V排 = A·h 线性递增；h ≥ H 后 V排 = V物 保持恒定，曲线进入水平平台。"
+        }
+      ]
+    },
+    {
+      "id": "phy_buoy_sink_float",
+      "name": "物体的浮与沉",
+      "domain": "运动和相互作用",
+      "stdCodes": ["MOE2022:2.2.9"],
+      "misconceptionTags": ["M_BUOY_FLOAT_BIGGER", "M_BUOY_STONE_BOAT"],
+      "mathLinks": [
+        {
+          "id": "math_equivalent_volume",
+          "skill": "等效排开体积比较 (m/ρ液 vs m/ρ石)",
+          "probeCue": "由于 ρ石 > ρ液，船载等重排开体积 m/ρ液 大于沉底排开体积 m/ρ石，液面下降。"
+        }
+      ]
+    },
+    {
+      "id": "phy_atom_molecule",
+      "name": "走进分子世界",
+      "domain": "物质",
+      "stdCodes": ["MOE2022:1.3.1"],
+      "misconceptionTags": ["M_ATOM_DUST_MOLECULE"],
+      "mathLinks": [
+        {
+          "id": "math_scientific_notation",
+          "skill": "科学记数法与数量级对比 (10⁻¹⁰ m vs 10⁻⁵ m)",
+          "probeCue": "分子尺度约 10⁻¹⁰ m，灰尘约 10⁻⁵ m，相差 4–5 个数量级。"
+        }
+      ]
+    },
+    {
+      "id": "phy_atom_electrostatic",
+      "name": "静电现象",
+      "domain": "物质",
+      "stdCodes": ["MOE2022:2.4.1"],
+      "misconceptionTags": ["M_ATOM_FRIC_CREATE", "M_ATOM_ATTRACT_OPPOSITE"],
+      "mathLinks": [
+        {
+          "id": "math_charge_conservation",
+          "skill": "正负整数代数和守恒 (∑q = 0)",
+          "probeCue": "摩擦仅改变电子分配，总质子数与总电子数不变；净电荷为质子数减电子数。"
+        }
+      ]
+    },
+    {
+      "id": "phy_atom_structure",
+      "name": "探索更小的微粒",
+      "domain": "物质",
+      "stdCodes": ["MOE2022:1.3.2"],
+      "misconceptionTags": [],
+      "mathLinks": [
+        {
+          "id": "math_scientific_notation",
+          "skill": "微观层级尺度阶梯 (10⁻¹⁰→10⁻¹⁵ m)",
+          "probeCue": "原子核直径仅约为原子直径的万分之一至十万分之一。"
+        }
+      ]
+    },
+    {
+      "id": "phy_cosmic_solar",
+      "name": "日心说与太阳系",
+      "domain": "物质",
+      "stdCodes": ["MOE2022:1.3.3"],
+      "misconceptionTags": [],
+      "mathLinks": [
+        {
+          "id": "math_scientific_notation",
+          "skill": "天文距离数量级 (AU 与 10¹¹ m)",
+          "probeCue": "日地距离约 1.5×10¹¹ m，行星围绕太阳公转。"
+        }
+      ]
+    },
+    {
+      "id": "phy_cosmic_universe",
+      "name": "宇宙探秘",
+      "domain": "物质",
+      "stdCodes": ["MOE2022:1.3.3"],
+      "misconceptionTags": [],
+      "mathLinks": [
+        {
+          "id": "math_scientific_notation",
+          "skill": "光年单位与宏观尺规 (1 ly ≈ 9.46×10¹⁵ m)",
+          "probeCue": "光年是长度单位，表示光在真空中一年走过的距离。"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    { "from": "phy_prop_mass", "to": "phy_prop_density", "strength": "hard" },
+    { "from": "phy_prop_density", "to": "phy_prop_density_app", "strength": "hard" },
+    { "from": "phy_prop_density", "to": "phy_prop_attributes", "strength": "soft" },
+    { "from": "phy_prop_mass", "to": "phy_force_gravity", "strength": "hard" },
+    { "from": "phy_force_elastic", "to": "phy_force_gravity", "strength": "soft" },
+    { "from": "phy_force_elastic", "to": "phy_force_friction", "strength": "soft" },
+    { "from": "phy_force_gravity", "to": "phy_force_friction", "strength": "hard" },
+    { "from": "phy_force_elastic", "to": "phy_force_interaction", "strength": "soft" },
+    { "from": "phy_force_interaction", "to": "phy_dyn_balance", "strength": "soft" },
+    { "from": "phy_force_gravity", "to": "phy_dyn_balance", "strength": "hard" },
+    { "from": "phy_force_friction", "to": "phy_dyn_newton1", "strength": "hard" },
+    { "from": "phy_dyn_balance", "to": "phy_dyn_newton1", "strength": "soft" },
+    { "from": "phy_dyn_newton1", "to": "phy_dyn_inertia", "strength": "hard" },
+    { "from": "phy_prop_mass", "to": "phy_dyn_inertia", "strength": "soft" },
+    { "from": "phy_force_gravity", "to": "phy_pres_solid", "strength": "hard" },
+    { "from": "phy_pres_solid", "to": "phy_pres_liquid", "strength": "hard" },
+    { "from": "phy_prop_density", "to": "phy_pres_liquid", "strength": "hard" },
+    { "from": "phy_pres_liquid", "to": "phy_pres_gas", "strength": "soft" },
+    { "from": "phy_pres_liquid", "to": "phy_buoy_archimedes", "strength": "hard" },
+    { "from": "phy_dyn_balance", "to": "phy_buoy_archimedes", "strength": "soft" },
+    { "from": "phy_buoy_archimedes", "to": "phy_buoy_sink_float", "strength": "hard" },
+    { "from": "phy_prop_density", "to": "phy_buoy_sink_float", "strength": "soft" },
+    { "from": "phy_atom_molecule", "to": "phy_atom_structure", "strength": "soft" },
+    { "from": "phy_atom_electrostatic", "to": "phy_atom_structure", "strength": "soft" },
+    { "from": "phy_atom_structure", "to": "phy_cosmic_solar", "strength": "soft" },
+    { "from": "phy_cosmic_solar", "to": "phy_cosmic_universe", "strength": "hard" }
+  ]
+}

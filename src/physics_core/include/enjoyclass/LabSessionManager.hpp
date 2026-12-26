@@ -10,12 +10,16 @@
 #include "enjoyclass/AcousticsEngine.hpp"
 #include "enjoyclass/CloudLlmTutorProvider.hpp"
 #include "enjoyclass/CurriculumAssetLoader.hpp"
+#include "enjoyclass/DensityEngine.hpp"
+#include "enjoyclass/FluidBuoyancyEngine.hpp"
 #include "enjoyclass/HybridTutorRouter.hpp"
 #include "enjoyclass/IHttpStreamClient.hpp"
 #include "enjoyclass/ILabEngine.hpp"
 #include "enjoyclass/IStudentProfileStore.hpp"
 #include "enjoyclass/InMemoryStudentProfileStore.hpp"
 #include "enjoyclass/KinematicsEngine.hpp"
+#include "enjoyclass/MechanicsEngine.hpp"
+#include "enjoyclass/MicroCosmicEngine.hpp"
 #include "enjoyclass/MisconceptionEngine.hpp"
 #include "enjoyclass/OpticsEngine.hpp"
 #include "enjoyclass/ThermalPhaseEngine.hpp"
@@ -130,6 +134,10 @@ private:
     OpticsEngine ch3Engine_{OpticsLabMode::ConvexLens};
     ThermalPhaseEngine ch4Engine_{ThermalLabMode::CrystalMelt};
     KinematicsEngine ch5Engine_{};
+    DensityEngine ch6Engine_{DensityLabMode::BalanceMeasure};
+    MechanicsEngine ch78Engine_{MechanicsLabMode::GravitySlope};
+    FluidBuoyancyEngine ch9Engine_{FluidLabMode::LiquidVessels};
+    MicroCosmicEngine ch10Engine_{MicroCosmicLabMode::MoleculeZoom};
     MisconceptionEngine misconceptions_{};
     CurriculumAssetLoader assets_{};
     HybridTutorRouter tutorRouter_;

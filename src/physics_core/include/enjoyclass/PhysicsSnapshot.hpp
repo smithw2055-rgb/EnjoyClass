@@ -210,13 +210,152 @@ struct ThermalState {
     std::string flowDirection = "upward"; // "upward" | "downward"
 };
 
+// Chapter 6 Physical Properties of Matter deterministic payload (G8 Spring).
+struct DensityState {
+    std::string subMode = "balance_measure"; // "balance_measure" | "density_cut" | "density_error" | "attributes"
+    std::string material = "copper";         // "copper" | "iron" | "stone" | "wood" | "ice"
+    std::string stateForm = "solid";         // "solid" | "liquid" | "clay_ball" | "clay_boat"
+    std::string planet = "earth";            // "earth" | "moon"
+    double gravityNPerKg = 10.0;
+    double massG = 178.0;
+    double volCm3 = 20.0;
+    double densityGCm3 = 8.9;
+    double weightN = 1.78;
+    double beamAngleDeg = 0.0;
+    double riderG = 0.0;
+    int cutDenominator = 1; // 1 | 2 | 4 | 8
+    std::string measureOrder = "standard"; // "standard" | "dip_first"
+    double waterFilmG = 0.0;
+    double bubbleVolCm3 = 0.0;
+    double measuredMassG = 178.0;
+    double measuredVolCm3 = 20.0;
+    double measuredDensityGCm3 = 8.9;
+    double errorPercent = 0.0;
+    std::string attributeKey = "conductivity";
+    std::string attributeSummary;
+};
+
+// Chapters 7-8 Force & Dynamics deterministic payload (G8 Spring).
+struct MechanicsState {
+    std::string subMode = "gravity_slope"; // "elastic_spring" | "gravity_slope" | "friction_bench" | "interaction_pair" | "balance_pair" | "galileo_track" | "inertia_brake"
+    double gravityNPerKg = 10.0;
+    double massKg = 2.0;
+    double weightN = 20.0;
+    // Spring (7.1)
+    double springK = 100.0; // N/m
+    double springExtensionCm = 0.0;
+    bool elasticLimitExceeded = false;
+    // Gravity & slope (7.2)
+    double slopeDeg = 30.0;
+    double plumbAngleDeg = 0.0;
+    double normalN = 17.32;
+    // Friction (7.3)
+    double mu = 0.25;
+    double pullN = 0.0;
+    double maxStaticFrictionN = 5.0;
+    double frictionN = 0.0;
+    double pullSpeedMs = 0.0;
+    bool sliding = false;
+    bool walkPushMode = false;
+    std::string frictionDirection = "none"; // "none" | "backward" | "forward"
+    // Balance vs interaction (7.4 / 8.1)
+    bool tablePresent = true;
+    bool supportForceActive = true;
+    bool reactionForceActive = true;
+    bool sameBodyHighlight = true;
+    // Galileo track & inertia brake (8.2 / 8.3)
+    double v0Ms = 4.0;
+    double vMs = 4.0;
+    double accelMs2 = 0.0;
+    double brakeForceN = 10.0;
+    double accelMag = 5.0;
+    double stopDistM = 0.0;
+    bool infiniteGlide = false;
+    double refMassKg = 1.0;
+    double refV0Ms = 4.0;
+    double refAccelMag = 10.0;
+};
+
+// Chapter 9 Pressure & Buoyancy deterministic payload (G8 Spring).
+struct FluidBuoyancyState {
+    std::string subMode = "liquid_vessels"; // "solid_pressure" | "liquid_vessels" | "atmos_pressure" | "buoyancy_depth" | "float_boat"
+    double gravityNPerKg = 10.0;
+    // Solid pressure (9.1)
+    std::string placementMode = "horizontal"; // "horizontal" | "inclined" | "pressed_down" | "wall_press"
+    double massKg = 2.0;
+    double weightN = 20.0;
+    double slopeDeg = 0.0;
+    double handForceN = 0.0;
+    double pressN = 20.0;
+    double contactAreaM2 = 0.01;
+    double solidPressurePa = 2000.0;
+    double spongeDepthMm = 2.0;
+    // Liquid pressure (9.2)
+    std::string vesselShape = "cylinder"; // "wide_top" | "cylinder" | "narrow_tube"
+    double liquidDensityKgM3 = 1000.0;
+    double depthCm = 20.0;
+    double pressurePa = 2000.0;
+    double utubeDeltaHCm = 20.0;
+    // Atmospheric pressure (9.3)
+    double pOutKpa = 101.325;
+    double pInKpa = 101.325;
+    double deltaPKpa = 0.0;
+    double torricelliMmHg = 759.9;
+    bool cupSealed = false;
+    // Buoyancy depth & Archimedes (9.4)
+    double blockHeightCm = 10.0;
+    double blockAreaCm2 = 100.0;
+    double blockVolumeL = 1.0;
+    double winchDepthCm = 0.0;
+    double vDispL = 0.0;
+    double fBuoyN = 0.0;
+    double gDispN = 0.0;
+    double springScaleN = 20.0;
+    bool submerged = false;
+    // Float/sink & stone-in-boat (9.5)
+    bool stoneDropped = false;
+    double stoneMassKg = 2.0;
+    double stoneDensityKgM3 = 2500.0;
+    double boatVDispL = 2.0;
+    double stoneVDispL = 0.8;
+    double poolAreaM2 = 0.20;
+    double waterLevelDeltaMm = 0.0;
+    double ironVDispL = 1.2;
+    double corkVDispL = 0.01;
+};
+
+// Chapter 10 Particles to the Universe deterministic payload (G8 Spring).
+struct MicroCosmicState {
+    std::string subMode = "molecule_zoom"; // "molecule_zoom" | "electrostatic" | "atom_structure" | "solar_system" | "universe_scale"
+    double logScale = -5.0; // [-10, 26]
+    std::string scaleLabel = "dust_particle";
+    bool airflowOn = true;
+    bool dustSettling = false;
+    bool brownianVisible = false;
+    // Electrostatics (10.2)
+    std::string rubPair = "glass_silk"; // "glass_silk" | "rubber_fur"
+    int rubCount = 0;
+    int totalProtons = 10000;
+    int totalElectrons = 10000;
+    int transferredElectrons = 0;
+    int rodNetCharge = 0;
+    int clothNetCharge = 0;
+    double rodDistCm = 10.0;
+    std::string paperNearCharge = "neutral"; // "neutral" | "negative" | "positive"
+    bool paperAttracted = false;
+};
+
 using DomainStateVariant = std::variant<
     std::monostate,
     KinematicsState,
     AcousticsState,
     OpticsState,
     OpticsPhenomenaState,
-    ThermalState>;
+    ThermalState,
+    DensityState,
+    MechanicsState,
+    FluidBuoyancyState,
+    MicroCosmicState>;
 
 // Cross-chapter PhysicsSnapshot v2.0 envelope (Single Source of Truth for UI, storage, and AI Tutor).
 struct PhysicsSnapshot {

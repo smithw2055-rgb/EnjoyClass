@@ -1,0 +1,104 @@
+{
+  "chapterId": 10,
+  "items": [
+    {
+      "id": "tr_ch10_dust_mol_01",
+      "targetTag": "M_ATOM_DUST_MOLECULE",
+      "prompt": "阳光斜射进房间时看到无数灰尘在空中飞舞。这一现象属于？",
+      "options": [
+        { "key": "A", "text": "分子的无规则热运动", "outcome": "retrigger_tag", "mathGapId": "math_scientific_notation" },
+        { "key": "B", "text": "空气流动推动的宏观微粒机械运动", "outcome": "pass" },
+        { "key": "C", "text": "电子绕核高速运动", "outcome": "retrigger_tag", "mathGapId": "math_scientific_notation" }
+      ],
+      "explanation": "肉眼可见的灰尘比单个分子大 4–5 个数量级，飞舞是由气流引起的机械运动。"
+    },
+    {
+      "id": "tr_ch10_dust_mol_02",
+      "targetTag": "M_ATOM_DUST_MOLECULE",
+      "prompt": "下列哪一种现象真正能够说明分子在永不停息地做无规则运动？",
+      "options": [
+        { "key": "A", "text": "桂花盛开时远处能闻到花香", "outcome": "pass" },
+        { "key": "B", "text": "大风吹起路边树叶与尘土", "outcome": "retrigger_tag", "mathGapId": "math_scientific_notation" },
+        { "key": "C", "text": "扫地时阳光下尘埃翻滚", "outcome": "retrigger_tag", "mathGapId": "math_scientific_notation" }
+      ],
+      "explanation": "花香传播是芳香分子在空气中的扩散现象，直接反映了分子的无规则热运动。"
+    },
+    {
+      "id": "tr_ch10_dust_mol_03",
+      "targetTag": "M_ATOM_DUST_MOLECULE",
+      "prompt": "典型灰尘直径约为 10⁻⁵ m，水分子直径约为 10⁻¹⁰ m。两者尺寸相差大约多少倍？",
+      "options": [
+        { "key": "A", "text": "约 10 倍", "outcome": "retrigger_tag", "mathGapId": "math_scientific_notation" },
+        { "key": "B", "text": "约 100 倍", "outcome": "retrigger_tag", "mathGapId": "math_scientific_notation" },
+        { "key": "C", "text": "约 10⁵ 倍（十万倍）", "outcome": "pass" }
+      ],
+      "explanation": "10⁻⁵ / 10⁻¹⁰ = 10⁵，肉眼无法直接看到单个分子。"
+    },
+    {
+      "id": "tr_ch10_fric_create_01",
+      "targetTag": "M_ATOM_FRIC_CREATE",
+      "prompt": "用丝绸摩擦玻璃棒后，玻璃棒带正电、丝绸带负电。这是因为？",
+      "options": [
+        { "key": "A", "text": "摩擦创造了新的正负电荷", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" },
+        { "key": "B", "text": "玻璃棒上的部分电子转移到了丝绸上", "outcome": "pass" },
+        { "key": "C", "text": "丝绸上的质子跳到了玻璃棒上", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" }
+      ],
+      "explanation": "摩擦起电的本质是电子转移：失去电子的玻璃棒带正电，得到电子的丝绸带等量负电。"
+    },
+    {
+      "id": "tr_ch10_fric_create_02",
+      "targetTag": "M_ATOM_FRIC_CREATE",
+      "prompt": "若摩擦过程中玻璃棒丢失了 1000 个电子，丝绸得到电子数以及系统总电荷变化分别是？",
+      "options": [
+        { "key": "A", "text": "丝绸得 1000 个电子，总电荷仍为 0", "outcome": "pass" },
+        { "key": "B", "text": "丝绸得 500 个电子，总电荷增加", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" },
+        { "key": "C", "text": "丝绸得 1000 个质子，总电荷变为正", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" }
+      ],
+      "explanation": "电荷守恒：总质子数与总电子数不变，一失一得代数和恒为 0。"
+    },
+    {
+      "id": "tr_ch10_fric_create_03",
+      "targetTag": "M_ATOM_FRIC_CREATE",
+      "prompt": "带负电的橡胶棒与金属验电器金属球接触后，金属箔片张开，原因是什么？",
+      "options": [
+        { "key": "A", "text": "验电器凭空生出新电荷", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" },
+        { "key": "B", "text": "正电荷从箔片跑到了橡胶棒上", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" },
+        { "key": "C", "text": "橡胶棒上多余电子转移至两片箔片，同种负电荷互相排斥", "outcome": "pass" }
+      ],
+      "explanation": "导体内可自由移动的是电子；多余电子沿金属杆传到两片箔片后，同种电荷相斥张开。"
+    },
+    {
+      "id": "tr_ch10_attract_opp_01",
+      "targetTag": "M_ATOM_ATTRACT_OPPOSITE",
+      "prompt": "甲、乙两个轻小物体相互吸引，关于它们的带电情况，下列说法正确的是？",
+      "options": [
+        { "key": "A", "text": "一定都带电且为异种电荷", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" },
+        { "key": "B", "text": "可能带异种电荷，也可能一个带电、另一个不带电", "outcome": "pass" },
+        { "key": "C", "text": "一定都不带电", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" }
+      ],
+      "explanation": "带电体能吸引轻小的电中性物体（静电感应），因此仅凭“相吸”不能断定两者都带电。"
+    },
+    {
+      "id": "tr_ch10_attract_opp_02",
+      "targetTag": "M_ATOM_ATTRACT_OPPOSITE",
+      "prompt": "用丝绸摩擦过的正电玻璃棒靠近不带电的细小纸屑，纸屑被吸过去时近端聚集了什么电荷？",
+      "options": [
+        { "key": "A", "text": "负电荷（被正电棒吸引到近端）", "outcome": "pass" },
+        { "key": "B", "text": "正电荷", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" },
+        { "key": "C", "text": "纸屑整体变成纯正电", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" }
+      ],
+      "explanation": "静电感应使纸屑近端聚负电荷、远端留正电荷；近端引力大于远端斥力而相吸。"
+    },
+    {
+      "id": "tr_ch10_attract_opp_03",
+      "targetTag": "M_ATOM_ATTRACT_OPPOSITE",
+      "prompt": "甲、乙、丙三个轻小小球，已知甲带正电。若甲吸引乙、乙排斥丙，则丙带什么电？",
+      "options": [
+        { "key": "A", "text": "一定不带电", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" },
+        { "key": "B", "text": "一定带正电", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" },
+        { "key": "C", "text": "一定带负电（先由排斥确定乙丙带同种电，再由甲吸引乙得乙带负电）", "outcome": "pass" }
+      ],
+      "explanation": "相互排斥的一定带同种电荷，所以乙和丙必带电且同号；乙又被带正电的甲吸引，故乙和丙均带负电。"
+    }
+  ]
+}

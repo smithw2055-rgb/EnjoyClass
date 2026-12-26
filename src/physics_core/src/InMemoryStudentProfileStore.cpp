@@ -50,6 +50,39 @@ std::string_view RecommendedLabForTag(MisconceptionTag tag) noexcept {
             return "ch05_avg_speed_race";
         case MisconceptionTag::M_MOTION_GRAPH_CONFUSE:
             return "ch05_dual_graph";
+        case MisconceptionTag::M_PROP_MASS_INVARIANT:
+            return "ch06_balance_measure";
+        case MisconceptionTag::M_PROP_DENSITY_FORMULA:
+            return "ch06_density_cut";
+        case MisconceptionTag::M_PROP_DENSITY_ERROR:
+            return "ch06_density_error";
+        case MisconceptionTag::M_FORCE_GRAVITY_PERP:
+            return "ch07_gravity_slope";
+        case MisconceptionTag::M_FORCE_FRIC_RESIST:
+        case MisconceptionTag::M_FORCE_FRIC_SPEED:
+            return "ch07_friction_bench";
+        case MisconceptionTag::M_FORCE_BALANCE_PAIR:
+            return "ch08_balance_pair";
+        case MisconceptionTag::M_MOTION_FORCE_KEEP:
+            return "ch08_galileo_track";
+        case MisconceptionTag::M_MOTION_INERTIA_FORCE:
+            return "ch08_inertia_brake";
+        case MisconceptionTag::M_PRES_FORCE_EQUALS_G:
+            return "ch09_solid_pressure";
+        case MisconceptionTag::M_PRES_SHAPE_WEIGHT:
+            return "ch09_liquid_vessels";
+        case MisconceptionTag::M_PRES_ATMOS_SUCK:
+            return "ch09_atmos_pressure";
+        case MisconceptionTag::M_BUOY_DEPTH_INCREASE:
+            return "ch09_buoyancy_depth";
+        case MisconceptionTag::M_BUOY_FLOAT_BIGGER:
+        case MisconceptionTag::M_BUOY_STONE_BOAT:
+            return "ch09_float_boat";
+        case MisconceptionTag::M_ATOM_DUST_MOLECULE:
+            return "ch10_molecule_zoom";
+        case MisconceptionTag::M_ATOM_FRIC_CREATE:
+        case MisconceptionTag::M_ATOM_ATTRACT_OPPOSITE:
+            return "ch10_electrostatic";
         default:
             return "ch05_dual_graph";
     }

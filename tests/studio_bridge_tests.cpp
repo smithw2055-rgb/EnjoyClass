@@ -29,7 +29,7 @@ int main() {
         cfg.enableEnvCloudLlm = false; // Deterministic L1 test in CI
 
         PhysicsCoreBridge bridge(cfg);
-        Require(bridge.LoadedTransferCount() == 32u, "bridge loaded all 32 curriculum transfer items");
+        Require(bridge.LoadedTransferCount() == 86u, "bridge loaded all 86 curriculum transfer items (32 G8A + 54 G8B)");
         Require(!bridge.IsCloudLlmEnabled(), "env cloud LLM disabled cleanly");
 
         // Switch across Ch2 -> Ch4 -> Ch5 via single source of truth
@@ -93,8 +93,14 @@ int main() {
     {
         EcSessionHandle h = ec_session_create("c_api_bridge_01");
         Require(h != nullptr, "ec_session_create succeeds");
-        Require(ec_session_load_curriculum_dir(h, ENJOYCLASS_CURRICULUM_ROOT) == 32,
-                "C ABI loads 32 curriculum transfer items");
+        Require(ec_session_load_curriculum_dir(h, ENJOYCLASS_CURRICULUM_ROOT) == 86,
+                "C ABI loads 86 curriculum transfer items (32 G8A + 54 G8B)");
+        Require(ec_session_switch_lab(h, "ch09_buoyancy_depth") == 1,
+                "C ABI switches to G8B ch09_buoyancy_depth lab");
+        char g8bBuf[4096];
+        Require(ec_get_next_transfer_item_json(h, "M_BUOY_STONE_BOAT", "", g8bBuf, sizeof(g8bBuf)) > 0 &&
+                std::string(g8bBuf).find("tr_ch9_buoy_boat_01") != std::string::npos,
+                "C ABI fetches G8B M_BUOY_STONE_BOAT transfer item");
 
         char buf[4096];
         Require(ec_get_next_transfer_item_json(h, "M_LENS_HALF_BLOCK", "", buf, sizeof(buf)) > 0,
@@ -145,6 +151,6 @@ int main() {
         audio.Shutdown();
     }
 
-    std::cout << "enjoyclass_studio_bridge_tests passed (PhysicsCoreBridge, StudioAudioHost, async polling, 32-item transfer rotation & unified sync storage verified).\n";
+    std::cout << "enjoyclass_studio_bridge_tests passed (PhysicsCoreBridge, StudioAudioHost, async polling, 86-item G8A+G8B transfer rotation & unified sync storage verified).\n";
     return 0;
 }

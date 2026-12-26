@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
+  <defs>
+    <radialGradient id="nucleusGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff1cc"/>
+      <stop offset="45%" stop-color="#ffb65e"/>
+      <stop offset="100%" stop-color="#ffb65e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="420" cy="220" rx="220" ry="74" fill="none" stroke="#38d9f5" stroke-opacity="0.7" stroke-width="2.2"/>
+  <ellipse cx="420" cy="220" rx="220" ry="74" fill="none" stroke="#4cdcc9" stroke-opacity="0.7" stroke-width="2.2" transform="rotate(60 420 220)"/>
+  <ellipse cx="420" cy="220" rx="220" ry="74" fill="none" stroke="#38d9f5" stroke-opacity="0.6" stroke-width="2.2" transform="rotate(-60 420 220)"/>
+  <circle cx="420" cy="220" r="54" fill="url(#nucleusGlow)"/>
+  <circle cx="420" cy="220" r="18" fill="#ffb65e"/>
+  <circle cx="640" cy="220" r="9" fill="#38d9f5"/>
+  <circle cx="310" cy="28" r="9" fill="#4cdcc9"/>
+</svg>

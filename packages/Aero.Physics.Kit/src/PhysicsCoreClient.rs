@@ -25,6 +25,15 @@ public class PhysicsCoreClient
     public bool Ch4DoubleCupObserved { get; private set; } = false;
     public bool Ch4WhiteGasZoneA { get; private set; } = false;
     public bool Ch4WhiteGasZoneB { get; private set; } = false;
+    // Grade 8 Spring observation gates mirrored from Density/Mechanics/FluidBuoyancy/MicroCosmic engines
+    public bool G8BMassInvariantSeen { get; private set; } = false;
+    public bool G8BDensityCutSeen { get; private set; } = false;
+    public bool G8BDensityErrorSeen { get; private set; } = false;
+    public bool G8BFrictionSeen { get; private set; } = false;
+    public bool G8BGalileoZeroSeen { get; private set; } = false;
+    public bool G8BBuoyPlateauSeen { get; private set; } = false;
+    public bool G8BStoneBoatSeen { get; private set; } = false;
+    public bool G8BChargeLedgerSeen { get; private set; } = false;
 
     private float _ch2MinU = 80.0f;
     private float _ch2MaxU = 80.0f;
@@ -119,6 +128,15 @@ public class PhysicsCoreClient
             if (stringValue == "zone_a_gap") { Ch4WhiteGasZoneA = true; }
             if (stringValue == "zone_b_cloud") { Ch4WhiteGasZoneB = true; }
         }
+        // G8B gates
+        if (labId == "ch06_balance_measure" && controlId == "toggle_a") { G8BMassInvariantSeen = true; }
+        if (labId == "ch06_density_cut" && controlId == "mode_cycle") { G8BDensityCutSeen = true; }
+        if (labId == "ch06_density_error" && controlId == "toggle_a") { G8BDensityErrorSeen = true; }
+        if (labId == "ch07_friction_bench" && (controlId == "param_a" || controlId == "toggle_a")) { G8BFrictionSeen = true; }
+        if (labId == "ch08_galileo_track" && controlId == "mode_cycle" && numericValue >= 3.0f) { G8BGalileoZeroSeen = true; }
+        if (labId == "ch09_buoyancy_depth" && controlId == "param_a" && numericValue >= 10.0f) { G8BBuoyPlateauSeen = true; }
+        if (labId == "ch09_float_boat" && controlId == "toggle_a") { G8BStoneBoatSeen = true; }
+        if (labId == "ch10_electrostatic" && controlId == "param_a" && numericValue >= 1.0f) { G8BChargeLedgerSeen = true; }
 
         return json;
     }

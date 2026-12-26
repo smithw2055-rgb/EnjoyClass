@@ -1,0 +1,104 @@
+{
+  "chapterId": 6,
+  "items": [
+    {
+      "id": "tr_ch6_mass_inv_01",
+      "targetTag": "M_PROP_MASS_INVARIANT",
+      "prompt": "一块质量为 200 g 的橡皮泥被捏成小船形状，又带到太空站失重环境中。此时它的质量是多少？",
+      "options": [
+        { "key": "A", "text": "200 g（质量不随形状和位置改变）", "outcome": "pass" },
+        { "key": "B", "text": "0 g（失重后没有质量）", "outcome": "retrigger_tag", "mathGapId": "math_mass_unit_scale" },
+        { "key": "C", "text": "约 100 g（形状变薄质量减小）", "outcome": "retrigger_tag", "mathGapId": "math_mass_unit_scale" }
+      ],
+      "explanation": "质量是物体所含物质的多少，不随形状、物态或空间位置改变，在太空站仍为 200 g。"
+    },
+    {
+      "id": "tr_ch6_mass_inv_02",
+      "targetTag": "M_PROP_MASS_INVARIANT",
+      "prompt": "将 1 kg 的冰块完全熔化成水（无蒸发损耗），它的质量与体积如何变化？",
+      "options": [
+        { "key": "A", "text": "质量变小，体积变大", "outcome": "retrigger_tag", "mathGapId": "math_mass_unit_scale" },
+        { "key": "B", "text": "质量不变（仍为 1 kg），体积变小", "outcome": "pass" },
+        { "key": "C", "text": "质量和体积都变小", "outcome": "retrigger_tag", "mathGapId": "math_mass_unit_scale" }
+      ],
+      "explanation": "物态变化不改变物质多少，因此质量仍为 1 kg；水的密度大于冰，所以体积变小。"
+    },
+    {
+      "id": "tr_ch6_mass_inv_03",
+      "targetTag": "M_PROP_MASS_INVARIANT",
+      "prompt": "宇航员把一块 6 kg 的岩石从地球带到月球（月球重力约为地球的 1/6，g 取 10 N/kg）。关于岩石的说法正确的是？",
+      "options": [
+        { "key": "A", "text": "质量变成 1 kg，重力变成 10 N", "outcome": "retrigger_tag", "mathGapId": "math_mass_unit_scale" },
+        { "key": "B", "text": "质量和重力都不变", "outcome": "retrigger_tag", "mathGapId": "math_mass_unit_scale" },
+        { "key": "C", "text": "质量仍为 6 kg，重力减小到约 10 N", "outcome": "pass" }
+      ],
+      "explanation": "质量是固有属性，在月球仍为 6 kg；月球引力约为地球的 1/6，故重力由 60 N 减至约 10 N。"
+    },
+    {
+      "id": "tr_ch6_density_cut_01",
+      "targetTag": "M_PROP_DENSITY_FORMULA",
+      "prompt": "一根均匀铁棒密度为 7.9 g/cm³，用锯子将其均分为两段后，每小段铁棒的密度是多少？",
+      "options": [
+        { "key": "A", "text": "3.95 g/cm³", "outcome": "retrigger_tag", "mathGapId": "math_linear_slope_density" },
+        { "key": "B", "text": "7.9 g/cm³", "outcome": "pass" },
+        { "key": "C", "text": "15.8 g/cm³", "outcome": "retrigger_tag", "mathGapId": "math_linear_slope_density" }
+      ],
+      "explanation": "均分后质量减半、体积同时减半，比值 m/V 保持不变，仍为 7.9 g/cm³。"
+    },
+    {
+      "id": "tr_ch6_density_cut_02",
+      "targetTag": "M_PROP_DENSITY_FORMULA",
+      "prompt": "在 m-V 图像中，甲物质图线斜率大于乙物质。下列说法正确的是？",
+      "options": [
+        { "key": "A", "text": "甲的密度大于乙的密度", "outcome": "pass" },
+        { "key": "B", "text": "乙的密度一定大于甲", "outcome": "retrigger_tag", "mathGapId": "math_linear_slope_density" },
+        { "key": "C", "text": "质量越大密度就一定越大", "outcome": "retrigger_tag", "mathGapId": "math_linear_slope_density" }
+      ],
+      "explanation": "同物质 m-V 图线过原点，斜率 k = m/V = ρ，故斜率越大的甲物质密度越大。"
+    },
+    {
+      "id": "tr_ch6_density_cut_03",
+      "targetTag": "M_PROP_DENSITY_FORMULA",
+      "prompt": "一瓶氧气用去一半后，瓶内剩余氧气的密度如何变化？",
+      "options": [
+        { "key": "A", "text": "不变，因为密度永不改变", "outcome": "retrigger_tag", "mathGapId": "math_linear_slope_density" },
+        { "key": "B", "text": "变为原来的 2 倍", "outcome": "retrigger_tag", "mathGapId": "math_linear_slope_density" },
+        { "key": "C", "text": "变为原来的一半（气体仍充满整个钢瓶，体积不变）", "outcome": "pass" }
+      ],
+      "explanation": "固液体切半时 m 与 V 同比例减小；但瓶内气体用去一半后质量减半而体积仍等于钢瓶容积，因此 ρ 减半。"
+    },
+    {
+      "id": "tr_ch6_density_err_01",
+      "targetTag": "M_PROP_DENSITY_ERROR",
+      "prompt": "小明测小石块密度时先用排水法测出体积 V，再捞出带水膜的石块直接放到天平上称出质量 m。算出的密度会怎样？",
+      "options": [
+        { "key": "A", "text": "偏小，因为石块变湿", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" },
+        { "key": "B", "text": "偏大，因为水膜使测得质量 m 偏大", "outcome": "pass" },
+        { "key": "C", "text": "完全准确，没有影响", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" }
+      ],
+      "explanation": "先排水再称重时表面附着水使分子 m_测 偏大，而体积 V_测 准确，故 ρ_测 = m_测 / V_测 偏大。"
+    },
+    {
+      "id": "tr_ch6_density_err_02",
+      "targetTag": "M_PROP_DENSITY_ERROR",
+      "prompt": "如果石块质量准确测出为 54 g，但在排水法测体积时有气泡粘在石块表面，量筒测得体积偏大。算出的密度会？",
+      "options": [
+        { "key": "A", "text": "偏大", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" },
+        { "key": "B", "text": "不受影响", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" },
+        { "key": "C", "text": "偏小（分母 V 偏大导致商变小）", "outcome": "pass" }
+      ],
+      "explanation": "气泡占据额外空间使读数 V_测 偏大，分子 m 不变时，ρ_测 = m / V_测 偏小。"
+    },
+    {
+      "id": "tr_ch6_density_err_03",
+      "targetTag": "M_PROP_DENSITY_ERROR",
+      "prompt": "测量盐水密度时，先测出空烧杯质量，倒盐水测总质量，再把盐水全部倒入量筒读体积。杯壁残留了少量盐水，则结果如何？",
+      "options": [
+        { "key": "A", "text": "偏大（倒出的体积 V 偏小）", "outcome": "pass" },
+        { "key": "B", "text": "偏小（残留盐水导致质量偏小）", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" },
+        { "key": "C", "text": "刚好准确", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" }
+      ],
+      "explanation": "倒入量筒的盐水少了一部分，分母 V_测 偏小而分子仍为总盐水质量，因此算出的密度偏大。"
+    }
+  ]
+}

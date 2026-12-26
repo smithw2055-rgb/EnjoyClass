@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
+  <defs>
+    <linearGradient id="metalBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e4f1f8"/>
+      <stop offset="45%" stop-color="#7c96aa"/>
+      <stop offset="100%" stop-color="#2c4152"/>
+    </linearGradient>
+    <linearGradient id="copperBlock" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2b880"/>
+      <stop offset="100%" stop-color="#8b4f21"/>
+    </linearGradient>
+  </defs>
+  <line x1="60" y1="362" x2="780" y2="362" stroke="#3c5a73" stroke-opacity="0.6" stroke-width="1.5"/>
+  <rect x="310" y="336" width="220" height="24" rx="5" fill="url(#metalBar)"/>
+  <rect x="406" y="182" width="28" height="156" rx="4" fill="url(#metalBar)"/>
+  <line x1="210" y1="184" x2="630" y2="184" stroke="#e4f1f8" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="420" cy="184" r="14" fill="#ffb65e"/>
+  <line x1="230" y1="184" x2="190" y2="262" stroke="#9db1c6" stroke-width="2"/>
+  <line x1="230" y1="184" x2="270" y2="262" stroke="#9db1c6" stroke-width="2"/>
+  <rect x="176" y="262" width="108" height="10" rx="3" fill="#38d9f5"/>
+  <rect x="200" y="218" width="60" height="44" rx="6" fill="url(#copperBlock)"/>
+  <line x1="610" y1="184" x2="570" y2="262" stroke="#9db1c6" stroke-width="2"/>
+  <line x1="610" y1="184" x2="650" y2="262" stroke="#9db1c6" stroke-width="2"/>
+  <rect x="556" y="262" width="108" height="10" rx="3" fill="#38d9f5"/>
+  <rect x="588" y="226" width="44" height="36" rx="4" fill="url(#metalBar)"/>
+</svg>

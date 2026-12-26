@@ -119,6 +119,49 @@ public class DynamicMisconceptionBook
         return b;
     }
 
+    // Complete 18-tag Grade-8 Spring catalog (SuKe 2025 Chapters 6-10) aligned 1:1 with C++ MisconceptionEngine.
+    public static DynamicMisconceptionBook CreateGrade8SpringCatalog()
+    {
+        DynamicMisconceptionBook b = new DynamicMisconceptionBook();
+        b.Upsert(MakeEntry("M_PROP_MASS_INVARIANT", "误以为质量随形状状态位置改变", 6, "ch06_balance_measure", 0, -1,
+            "math_mass_unit_scale", "1 kg = 1000 g；捏扁、化水或移到月球不改变质量，重力会变。"));
+        b.Upsert(MakeEntry("M_PROP_DENSITY_FORMULA", "误以为切半后密度跟着减半", 6, "ch06_density_cut", 1, -1,
+            "math_linear_slope_density", "同一物质 m-V 图过原点，切半时 m 与 V 同减半，斜率 ρ 不变。"));
+        b.Upsert(MakeEntry("M_PROP_DENSITY_ERROR", "颠倒顺序测密度判错误差方向", 6, "ch06_density_error", 2, -1,
+            "math_fraction_error_dir", "先排后称挂水膜使分子 m 偏大 → ρ 偏大；粘气泡使分母 V 偏大 → ρ 偏小。"));
+        b.Upsert(MakeEntry("M_FORCE_GRAVITY_PERP", "把重力方向画成垂直斜面向下", 7, "ch07_gravity_slope", 1, -1,
+            "math_vector_angle_decomp", "重力始终竖直向下（铅垂线方向），与斜面法向夹角等于斜面倾角 θ。"));
+        b.Upsert(MakeEntry("M_FORCE_FRIC_RESIST", "误以为摩擦力总是阻力", 7, "ch07_friction_bench", 2, -1,
+            "math_piecewise_friction", "人蹬地起步时鞋底向后趋势，静摩擦力向前充当动力。"));
+        b.Upsert(MakeEntry("M_FORCE_FRIC_SPEED", "误以为拉得越快滑动摩擦力越大", 7, "ch07_friction_bench", 2, -1,
+            "math_piecewise_friction", "滑动摩擦锁定 f = μN，加速时多余拉力用于产生加速度。"));
+        b.Upsert(MakeEntry("M_FORCE_BALANCE_PAIR", "混淆平衡力与相互作用力", 8, "ch08_balance_pair", 0, -1,
+            "math_net_force_zero", "平衡力作用在同一物体；相互作用力异体且撤桌时同步消失。"));
+        b.Upsert(MakeEntry("M_MOTION_FORCE_KEEP", "亚里士多德迷思：有力才运动", 8, "ch08_galileo_track", 1, -1,
+            "math_limit_extrapolation", "μ→0 减速度趋于 0，无外力时保持匀速直线运动。"));
+        b.Upsert(MakeEntry("M_MOTION_INERTIA_FORCE", "把惯性当力或认为速度大惯性大", 8, "ch08_inertia_brake", 2, -1,
+            "math_accel_inverse_mass", "惯性是属性非力，同制动力下 |a|=F/m 只看质量不看初速度。"));
+        b.Upsert(MakeEntry("M_PRES_FORCE_EQUALS_G", "误以为压力大小恒等于重力", 9, "ch09_solid_pressure", 0, -1,
+            "math_pressure_ratio", "斜面压力 F = G cosθ，手按压力 F = G + F外，压墙与重力无关。"));
+        b.Upsert(MakeEntry("M_PRES_SHAPE_WEIGHT", "误以为容器装水越多底部压强越大", 9, "ch09_liquid_vessels", 1, -1,
+            "math_hydrostatic_linear", "p = ρgh 只取决于密度和竖直深度，与容器形状及总水重无关。"));
+        b.Upsert(MakeEntry("M_PRES_ATMOS_SUCK", "误以为吸管/吸盘靠“吸力”拉住", 9, "ch09_atmos_pressure", 2, -1,
+            "math_pressure_diff_balance", "只有 p外 > p内 时外界大气压才把液柱或吸盘压上去/压紧。"));
+        b.Upsert(MakeEntry("M_BUOY_DEPTH_INCREASE", "误以为浸没越深浮力越大", 9, "ch09_buoyancy_depth", 3, -1,
+            "math_buoyancy_piecewise", "完全浸没后 V排 不变，上下表面压强差恒定，F浮-h 曲线走平。"));
+        b.Upsert(MakeEntry("M_BUOY_FLOAT_BIGGER", "误以为漂浮物体浮力一定大于沉底", 9, "ch09_float_boat", 4, -1,
+            "math_equivalent_volume", "比较浮力大小看 ρ液 与 V排，不看浮沉状态。"));
+        b.Upsert(MakeEntry("M_BUOY_STONE_BOAT", "误以为船上石头扔入水池水面不变", 9, "ch09_float_boat", 4, -1,
+            "math_equivalent_volume", "船载按等重排液 m/ρ液，沉底按体积排液 m/ρ石，水面下降。"));
+        b.Upsert(MakeEntry("M_ATOM_DUST_MOLECULE", "把阳光下灰尘飞舞当分子运动", 10, "ch10_molecule_zoom", 0, -1,
+            "math_scientific_notation", "灰尘(~10^-5 m)比水分子(~10^-10 m)大十万倍，关气流即沉降。"));
+        b.Upsert(MakeEntry("M_ATOM_FRIC_CREATE", "误以为摩擦起电创造了新电荷", 10, "ch10_electrostatic", 1, -1,
+            "math_charge_conservation", "摩擦只发生电子转移，总质子与总电子数严格守恒。"));
+        b.Upsert(MakeEntry("M_ATOM_ATTRACT_OPPOSITE", "误以为两物体相吸一定带异种电荷", 10, "ch10_electrostatic", 1, -1,
+            "math_charge_conservation", "带电体能吸引中性轻小物体（静电感应近端聚异种电荷）。"));
+        return b;
+    }
+
     public void Upsert(MisconceptionBookEntry entry)
     {
         if (entry == null || entry.TagId == "") { return; }
@@ -523,9 +566,28 @@ public class MisconceptionBookCanvas : CustomDrawElement
                 string meta = item.TagId + " | 触发 " + ("" + item.TriggerCount) + " · 复发 " + ("" + item.RelapseCount);
                 dc.DrawText(meta, cx + 12.0f, cy + 34.0f, cardW - 24.0f, 17.0f, "Droid Sans Fallback", 10.5f, _colInk);
 
-                // Math / physics probe cue (2 lines)
-                string cuePrefix = item.MathLinkId != "" ? ("数学前置(" + item.MathLinkId + ")：") : "探究要点：";
-                dc.DrawText(cuePrefix + item.MathProbeCue, cx + 12.0f, cy + 56.0f, cardW - 24.0f, 44.0f, "Droid Sans Fallback", 11.0f, _colMuted);
+                // Math / physics probe cue (split safely on Chinese punctuation so UTF-8 never breaks and cards never clip)
+                string cuePrefix = item.MathLinkId != "" ? "前置：" : "要点：";
+                string fullCue = cuePrefix + item.MathProbeCue;
+                string[] parts = fullCue.Split("；");
+                if (parts.Length >= 2)
+                {
+                    dc.DrawText(parts[0] + "；", cx + 12.0f, cy + 56.0f, cardW - 24.0f, 19.0f, "Droid Sans Fallback", 11.0f, _colMuted);
+                    dc.DrawText(parts[1], cx + 12.0f, cy + 75.0f, cardW - 24.0f, 19.0f, "Droid Sans Fallback", 11.0f, _colMuted);
+                }
+                else
+                {
+                    string[] sub = fullCue.Split("，");
+                    if (sub.Length >= 2)
+                    {
+                        dc.DrawText(sub[0] + "，", cx + 12.0f, cy + 56.0f, cardW - 24.0f, 19.0f, "Droid Sans Fallback", 11.0f, _colMuted);
+                        dc.DrawText(sub[1], cx + 12.0f, cy + 75.0f, cardW - 24.0f, 19.0f, "Droid Sans Fallback", 11.0f, _colMuted);
+                    }
+                    else
+                    {
+                        dc.DrawText(fullCue, cx + 12.0f, cy + 56.0f, cardW - 24.0f, 40.0f, "Droid Sans Fallback", 11.0f, _colMuted);
+                    }
+                }
 
                 // Action button strip at card bottom
                 float btnY = cy + cardH - 34.0f;

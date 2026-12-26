@@ -118,6 +118,39 @@ std::vector<ExtractedQuantity> ExtractQuantities(std::string_view text) {
         } else if (StartsWithAt(text, uPos, "kPa") || StartsWithAt(text, uPos, "kpa")) {
             unit = "kpa";
             i = uPos + 3u;
+        } else if (StartsWithAt(text, uPos, "Pa") || StartsWithAt(text, uPos, "pa")) {
+            unit = "pa";
+            i = uPos + 2u;
+        } else if (StartsWithAt(text, uPos, "g/cm³") || StartsWithAt(text, uPos, "g/cm^3") || StartsWithAt(text, uPos, "g/cm3")) {
+            unit = "g/cm3";
+            i = uPos + (StartsWithAt(text, uPos, "g/cm^3") ? 6u : (StartsWithAt(text, uPos, "g/cm3") ? 5u : 6u));
+        } else if (StartsWithAt(text, uPos, "kg/m³") || StartsWithAt(text, uPos, "kg/m^3") || StartsWithAt(text, uPos, "kg/m3")) {
+            unit = "kg/m3";
+            i = uPos + (StartsWithAt(text, uPos, "kg/m^3") ? 6u : (StartsWithAt(text, uPos, "kg/m3") ? 5u : 6u));
+        } else if (StartsWithAt(text, uPos, "cm³") || StartsWithAt(text, uPos, "cm^3") || StartsWithAt(text, uPos, "cm3")) {
+            unit = "cm3";
+            i = uPos + (StartsWithAt(text, uPos, "cm3") ? 3u : 4u);
+        } else if (StartsWithAt(text, uPos, "mmHg")) {
+            unit = "mmhg";
+            i = uPos + 4u;
+        } else if (StartsWithAt(text, uPos, "mL") || StartsWithAt(text, uPos, "ml")) {
+            unit = "ml";
+            i = uPos + 2u;
+        } else if (StartsWithAt(text, uPos, "kg")) {
+            unit = "kg";
+            i = uPos + 2u;
+        } else if (uPos < text.size() && text[uPos] == 'g' &&
+                   (uPos + 1u >= text.size() || !IsAsciiAlpha(text[uPos + 1u]))) {
+            unit = "g";
+            i = uPos + 1u;
+        } else if (uPos < text.size() && text[uPos] == 'N' &&
+                   (uPos + 1u >= text.size() || (!IsAsciiAlpha(text[uPos + 1u]) && text[uPos + 1u] != '/'))) {
+            unit = "n";
+            i = uPos + 1u;
+        } else if (uPos < text.size() && text[uPos] == 'L' &&
+                   (uPos + 1u >= text.size() || !IsAsciiAlpha(text[uPos + 1u]))) {
+            unit = "l";
+            i = uPos + 1u;
         } else if (StartsWithAt(text, uPos, "cm")) {
             unit = "cm";
             i = uPos + 2u;
@@ -297,6 +330,51 @@ std::vector<std::string_view> TutorOutputGuardrail::AllowedHighlightIds(std::str
             "slider_v2",
         };
     }
+    if (labId == "ch06_balance_measure") {
+        return {"balance_beam", "balance_rider", "planet_toggle", "state_clay_toggle"};
+    }
+    if (labId == "ch06_density_cut") {
+        return {"laser_cut_btn", "mv_scatter_plot", "density_slope_line", "material_selector"};
+    }
+    if (labId == "ch06_density_error") {
+        return {"order_toggle", "water_film_lens", "density_error_bar", "bubble_toggle"};
+    }
+    if (labId == "ch07_gravity_slope") {
+        return {"slope_angle_slider", "plumb_line_overlay", "normal_axis_overlay", "gravity_arrow"};
+    }
+    if (labId == "ch07_friction_bench") {
+        return {"pull_force_slider", "normal_load_slider", "mu_selector", "dual_friction_gauges", "walk_shoe_toggle"};
+    }
+    if (labId == "ch08_balance_pair") {
+        return {"body_highlight_toggle", "remove_table_btn", "balance_force_arrows", "pair_force_arrows"};
+    }
+    if (labId == "ch08_galileo_track") {
+        return {"surface_mu_selector", "release_cart_btn", "vt_slope_chart", "distance_ruler"};
+    }
+    if (labId == "ch08_inertia_brake") {
+        return {"car_mass_slider", "car_v0_slider", "brake_force_btn", "decel_compare_bars"};
+    }
+    if (labId == "ch09_solid_pressure") {
+        return {"placement_mode_toggle", "hand_force_slider", "sponge_depth_gauge", "pressure_vs_weight_bars"};
+    }
+    if (labId == "ch09_liquid_vessels") {
+        return {"vessel_shape_selector", "probe_depth_slider", "utube_delta_h", "liquid_density_slider"};
+    }
+    if (labId == "ch09_atmos_pressure") {
+        return {"inner_pressure_slider", "torricelli_column", "pressure_diff_arrows", "cup_seal_toggle"};
+    }
+    if (labId == "ch09_buoyancy_depth") {
+        return {"winch_depth_slider", "overflow_cup_scale", "fbuoy_h_chart", "submerge_markers"};
+    }
+    if (labId == "ch09_float_boat") {
+        return {"float_sink_compare", "drop_stone_btn", "vdisp_bar_chart", "water_level_marker"};
+    }
+    if (labId == "ch10_molecule_zoom") {
+        return {"log_scale_slider", "airflow_toggle", "scale_ruler_readout", "particle_view"};
+    }
+    if (labId == "ch10_electrostatic") {
+        return {"rub_count_slider", "charge_ledger_bar", "rod_distance_slider", "paper_polar_view"};
+    }
     return {};
 }
 
@@ -467,6 +545,42 @@ bool TutorOutputGuardrail::ContainsForbiddenDirectAnswer(
             return Contains(replyText, "s-t水平线表示静止，v-t水平线表示匀速") ||
                    Contains(replyText, "s-t水平线 = 静止") ||
                    Contains(replyText, "s-t图水平线就是静止");
+        case MisconceptionTag::M_PROP_MASS_INVARIANT:
+            return Contains(replyText, "质量是物体固有属性，不随形状状态位置改变");
+        case MisconceptionTag::M_PROP_DENSITY_FORMULA:
+            return Contains(replyText, "密度是物质特性，切半后密度不变");
+        case MisconceptionTag::M_PROP_DENSITY_ERROR:
+            return Contains(replyText, "先排水后称重会导致测得密度偏大");
+        case MisconceptionTag::M_FORCE_GRAVITY_PERP:
+            return Contains(replyText, "重力方向总是竖直向下，不是垂直斜面");
+        case MisconceptionTag::M_FORCE_FRIC_RESIST:
+            return Contains(replyText, "摩擦力可以是动力，不一定与运动方向相反");
+        case MisconceptionTag::M_FORCE_FRIC_SPEED:
+            return Contains(replyText, "滑动摩擦力只与压力和粗糙度有关，与速度无关");
+        case MisconceptionTag::M_MOTION_FORCE_KEEP:
+            return Contains(replyText, "力不是维持运动的原因，是改变运动状态的原因");
+        case MisconceptionTag::M_MOTION_INERTIA_FORCE:
+            return Contains(replyText, "惯性是物体的属性不是力，只与质量有关");
+        case MisconceptionTag::M_FORCE_BALANCE_PAIR:
+            return Contains(replyText, "平衡力作用在同一物体上，相互作用力作用在两个物体上");
+        case MisconceptionTag::M_PRES_FORCE_EQUALS_G:
+            return Contains(replyText, "压力不一定等于重力，斜面上压力等于 G cosθ");
+        case MisconceptionTag::M_PRES_SHAPE_WEIGHT:
+            return Contains(replyText, "液体压强只与液体密度和深度有关，与容器形状无关");
+        case MisconceptionTag::M_PRES_ATMOS_SUCK:
+            return Contains(replyText, "吸管和吸盘是靠外部大气压压进去压住的");
+        case MisconceptionTag::M_BUOY_DEPTH_INCREASE:
+            return Contains(replyText, "完全浸没后浮力与深度无关，只看 V排 与液体密度");
+        case MisconceptionTag::M_BUOY_FLOAT_BIGGER:
+            return Contains(replyText, "浮力大小看 V排 和液体密度，不看浮沉状态");
+        case MisconceptionTag::M_BUOY_STONE_BOAT:
+            return Contains(replyText, "船载石块扔进水中沉底后水面下降");
+        case MisconceptionTag::M_ATOM_FRIC_CREATE:
+            return Contains(replyText, "摩擦起电不是创造了电荷，是电子发生了转移");
+        case MisconceptionTag::M_ATOM_DUST_MOLECULE:
+            return Contains(replyText, "灰尘飞舞不是分子热运动，是机械运动");
+        case MisconceptionTag::M_ATOM_ATTRACT_OPPOSITE:
+            return Contains(replyText, "相吸不一定是异种电荷，带电体能吸引轻小物体");
         default:
             return false;
     }
@@ -643,6 +757,91 @@ bool TutorOutputGuardrail::ValidateNumericalConsistency(
             }
             if (q.unit == "%" && !MatchesAny(q.value, allowedPct, 2.0, 0.05)) {
                 return failWith(q, "thermal");
+            }
+        }
+    } else if (const auto* ds = std::get_if<DensityState>(&snapshot.domainState)) {
+        const std::vector<double> allowedG = {ds->massG, ds->measuredMassG, ds->waterFilmG, ds->riderG};
+        const std::vector<double> allowedVol = {ds->volCm3, ds->measuredVolCm3, ds->bubbleVolCm3};
+        const std::vector<double> allowedRho = {ds->densityGCm3, ds->measuredDensityGCm3};
+        const std::vector<double> allowedN = {ds->weightN};
+        for (const auto& q : quantities) {
+            if (q.unit == "g" && !MatchesAny(q.value, allowedG, 0.5, 0.03)) {
+                return failWith(q, "density");
+            }
+            if ((q.unit == "cm3" || q.unit == "ml") && !MatchesAny(q.value, allowedVol, 0.5, 0.03)) {
+                return failWith(q, "density");
+            }
+            if (q.unit == "g/cm3" && !MatchesAny(q.value, allowedRho, 0.05, 0.03)) {
+                return failWith(q, "density");
+            }
+            if (q.unit == "n" && !MatchesAny(q.value, allowedN, 0.1, 0.03)) {
+                return failWith(q, "density");
+            }
+        }
+    } else if (const auto* mc = std::get_if<MechanicsState>(&snapshot.domainState)) {
+        const std::vector<double> allowedN = {
+            mc->weightN, mc->normalN, mc->pullN, mc->maxStaticFrictionN,
+            mc->frictionN, mc->brakeForceN, 0.0,
+        };
+        const std::vector<double> allowedKg = {mc->massKg, mc->refMassKg};
+        const std::vector<double> allowedV = {mc->v0Ms, mc->vMs, mc->refV0Ms, mc->pullSpeedMs, 0.0};
+        const std::vector<double> allowedDeg = {mc->slopeDeg, mc->plumbAngleDeg, 0.0, 90.0};
+        const std::vector<double> allowedA = {mc->accelMs2, mc->accelMag, mc->refAccelMag, 0.0};
+        for (const auto& q : quantities) {
+            if (q.unit == "n" && !MatchesAny(q.value, allowedN, 0.3, 0.04)) {
+                return failWith(q, "mechanics");
+            }
+            if (q.unit == "kg" && !MatchesAny(q.value, allowedKg, 0.1, 0.03)) {
+                return failWith(q, "mechanics");
+            }
+            if (q.unit == "m/s" && !MatchesAny(q.value, allowedV, 0.2, 0.04)) {
+                return failWith(q, "mechanics");
+            }
+            if ((q.unit == "deg" || q.unit == "du") && !MatchesAny(q.value, allowedDeg, 0.8, 0.04)) {
+                return failWith(q, "mechanics");
+            }
+            if (q.unit == "m/s2" && !MatchesAny(q.value, allowedA, 0.2, 0.04)) {
+                return failWith(q, "mechanics");
+            }
+        }
+    } else if (const auto* fb = std::get_if<FluidBuoyancyState>(&snapshot.domainState)) {
+        const std::vector<double> allowedN = {
+            fb->weightN, fb->handForceN, fb->pressN, fb->fBuoyN, fb->gDispN, fb->springScaleN, 0.0,
+        };
+        const std::vector<double> allowedPa = {fb->solidPressurePa, fb->pressurePa, 0.0};
+        const std::vector<double> allowedKpa = {fb->pOutKpa, fb->pInKpa, fb->deltaPKpa, 101.3, 101.325, 0.0};
+        const std::vector<double> allowedL = {
+            fb->blockVolumeL, fb->vDispL, fb->boatVDispL, fb->stoneVDispL, fb->ironVDispL, fb->corkVDispL,
+        };
+        const std::vector<double> allowedCm = {
+            fb->depthCm, fb->utubeDeltaHCm, fb->blockHeightCm, fb->winchDepthCm, 0.0,
+        };
+        const std::vector<double> allowedMmHg = {fb->torricelliMmHg, 760.0};
+        for (const auto& q : quantities) {
+            if (q.unit == "n" && !MatchesAny(q.value, allowedN, 0.3, 0.04)) {
+                return failWith(q, "fluid");
+            }
+            if (q.unit == "pa" && !MatchesAny(q.value, allowedPa, 5.0, 0.04)) {
+                return failWith(q, "fluid");
+            }
+            if (q.unit == "kpa" && !MatchesAny(q.value, allowedKpa, 1.0, 0.03)) {
+                return failWith(q, "fluid");
+            }
+            if (q.unit == "l" && !MatchesAny(q.value, allowedL, 0.05, 0.04)) {
+                return failWith(q, "fluid");
+            }
+            if (q.unit == "cm" && !MatchesAny(q.value, allowedCm, 0.5, 0.04)) {
+                return failWith(q, "fluid");
+            }
+            if (q.unit == "mmhg" && !MatchesAny(q.value, allowedMmHg, 2.0, 0.02)) {
+                return failWith(q, "fluid");
+            }
+        }
+    } else if (const auto* mu = std::get_if<MicroCosmicState>(&snapshot.domainState)) {
+        const std::vector<double> allowedCm = {mu->rodDistCm};
+        for (const auto& q : quantities) {
+            if (q.unit == "cm" && !MatchesAny(q.value, allowedCm, 0.5, 0.04)) {
+                return failWith(q, "micro_cosmic");
             }
         }
     }

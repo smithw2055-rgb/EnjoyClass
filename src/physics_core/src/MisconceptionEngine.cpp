@@ -142,6 +142,168 @@ constexpr std::array<MisconceptionDescriptor, MisconceptionEngine::kTagCount> kD
         "对比白纸和红裙在纯绿光下的明暗差异：不透明物体的颜色是由它本身发光还是由反射的色光决定的？",
         "白光先后穿过红色和蓝色两片理想滤光片，末端还有光透过吗？对比串联滤光和三原色光叠加的区别。",
     },
+    {
+        MisconceptionTag::M_PROP_MASS_INVARIANT,
+        6u,
+        "M_PROP_MASS_INVARIANT",
+        "mass_invariant_state_and_moon",
+        "把泥团捏扁、把冰化成水，天平上的读数变化了吗？",
+        "切换到月球环境后，天平读数和弹簧测力计读数哪一个变了？",
+        "用一句话区分“物体所含物质的多少”和“地球对物体的吸引”。",
+    },
+    {
+        MisconceptionTag::M_PROP_DENSITY_FORMULA,
+        6u,
+        "M_PROP_DENSITY_FORMULA",
+        "density_cut_slope_constant",
+        "质量减半时体积同时怎么变了？所有点在 m-V 图上的斜率变了吗？",
+        "再切一次变成 1/4 块，新点是否仍落在同一条过原点的直线上？",
+        "对比固液体切半与钢瓶内气体用去一半，体积各自有没有跟着变？",
+    },
+    {
+        MisconceptionTag::M_PROP_DENSITY_ERROR,
+        6u,
+        "M_PROP_DENSITY_ERROR",
+        "density_water_film_compared",
+        "捞出石块表面挂着水膜会让质量偏大还是偏小？分子变大，算出的密度呢？",
+        "对比标准顺序（先称后排）与颠倒顺序（先排后称），哪一个读数发生了偏移？",
+        "如果石块上有气泡导致测得体积偏大，分式 m/V 会向哪边偏？",
+    },
+    {
+        MisconceptionTag::M_FORCE_GRAVITY_PERP,
+        7u,
+        "M_FORCE_GRAVITY_PERP",
+        "slope_gravity_plumbline_check",
+        "斜面翘起来了，铅垂线的方向跟着歪了吗？",
+        "对比竖直铅垂线与垂直于斜面的法向虚线，它们之间的夹角等于多少度？",
+        "为什么建筑工人用重锤线砌墙，而不是垂直于坡面挂线？",
+    },
+    {
+        MisconceptionTag::M_FORCE_FRIC_RESIST,
+        7u,
+        "M_FORCE_FRIC_RESIST",
+        "walk_push_static_friction_seen",
+        "关掉摩擦变成绝对光滑的冰面，人还能往前走吗？推人前进的力是谁给的？",
+        "慢放正常走路蹬地瞬间，鞋底相对地面向哪边滑？地面给鞋底的静摩擦力指向哪边？",
+        "摩擦力方向到底与“运动方向”相反，还是与“相对运动或趋势方向”相反？",
+    },
+    {
+        MisconceptionTag::M_FORCE_FRIC_SPEED,
+        7u,
+        "M_FORCE_FRIC_SPEED",
+        "friction_accel_sensor_constant",
+        "加速拉动木块时测力计示数飙升了，下方接触面真实摩擦力传感器跟着变大了吗？",
+        "对比加速前后压力与粗糙度有没有变？多出来的那部分拉力用来干什么了？",
+        "比较静止未拉动时的静摩擦与滑动后的动摩擦，什么情况下 f 等于拉力？",
+    },
+    {
+        MisconceptionTag::M_MOTION_FORCE_KEEP,
+        8u,
+        "M_MOTION_FORCE_KEEP",
+        "galileo_zero_mu_glide_observed",
+        "把摩擦因数调成 0 后撤掉推力，小车速度掉了吗？",
+        "对比毛巾、棉布和光滑轨道，阻力越小时滑行距离和减速快慢怎么变？",
+        "现实中小车最终停下来，是因为“没有力了”还是受到了什么力？",
+    },
+    {
+        MisconceptionTag::M_MOTION_INERTIA_FORCE,
+        8u,
+        "M_MOTION_INERTIA_FORCE",
+        "inertia_same_brake_mass_compared",
+        "如果急刹车时存在“惯性力”，能找出它的施力物体是谁吗？",
+        "相同制动力下，把初速度翻倍和把质量翻倍，哪一个改变了减速度大小？",
+        "用“物体保持原有运动状态的性质”解释急刹车前倾和追尾后仰。",
+    },
+    {
+        MisconceptionTag::M_FORCE_BALANCE_PAIR,
+        8u,
+        "M_FORCE_BALANCE_PAIR",
+        "balance_vs_pair_table_removed",
+        "重力和支持力这两个力作用在同一个物体还是两个物体上？",
+        "撤掉桌子后，书的重力会跟着支持力一起消失吗？",
+        "用作用对象个数和是否同步消失区分二力平衡与相互作用力。",
+    },
+    {
+        MisconceptionTag::M_PRES_FORCE_EQUALS_G,
+        9u,
+        "M_PRES_FORCE_EQUALS_G",
+        "solid_pressure_normal_vs_weight",
+        "木块斜靠在斜面上或用手往下按时，支持面受到的压力还正好等于重力吗？",
+        "把图钉水平按在墙上，墙面压力是由重力还是手指推力决定的？",
+        "只有满足什么条件，水平面上的压力大小才等于物体重力？",
+    },
+    {
+        MisconceptionTag::M_PRES_SHAPE_WEIGHT,
+        9u,
+        "M_PRES_SHAPE_WEIGHT",
+        "liquid_vessels_equal_depth_checked",
+        "三个异形容器水重差好几倍，相同深度处底部微压计读数为什么一模一样？",
+        "只改探头深度或液体密度，U 形管液面差怎么变？",
+        "液体压强公式 p = ρgh 中包含“液体总重量”吗？",
+    },
+    {
+        MisconceptionTag::M_PRES_ATMOS_SUCK,
+        9u,
+        "M_PRES_ATMOS_SUCK",
+        "atmos_suction_pressure_diff",
+        "如果把杯口完全密封不让空气进去，再用力吸吸管，水还容易上来吗？",
+        "降低吸盘内气压后，外部气压箭头与内部气压箭头哪一个更长？",
+        "用内外压强差 Δp 描述吸管喝水和吸盘挂墙的受力过程。",
+    },
+    {
+        MisconceptionTag::M_BUOY_DEPTH_INCREASE,
+        9u,
+        "M_BUOY_DEPTH_INCREASE",
+        "buoyancy_submerged_plateau_checked",
+        "浸没后再继续下沉，下表面水压增大时上表面水压变不变？压力差变了吗？",
+        "对比 F浮-h 曲线浸没前后的斜率，哪一段排开体积 V排 不再增大？",
+        "核对溢水杯读数：浮力大小与液体密度和什么体积有关？",
+    },
+    {
+        MisconceptionTag::M_BUOY_FLOAT_BIGGER,
+        9u,
+        "M_BUOY_FLOAT_BIGGER",
+        "float_vs_sink_vdisp_compared",
+        "铁块沉底、木塞漂着，看右侧排开水量柱状图，浮力大小看状态还是看 V排？",
+        "铁块沉底是因为浮力极小，还是因为它的重力大于浮力？",
+        "轮船从河水驶入海水时始终漂浮，浮力和吃水深度分别怎么变？",
+    },
+    {
+        MisconceptionTag::M_BUOY_STONE_BOAT,
+        9u,
+        "M_BUOY_STONE_BOAT",
+        "stone_boat_water_level_dropped",
+        "石头在船上排开的水重等于石头重，沉底只排开自身体积，哪一次体积大？",
+        "对比船载排液 2.0 L 与沉底排液 0.8 L，水池液面应该上升还是下降？",
+        "如果把船上的石头换成漂浮木块扔进水里，水面会怎么变？",
+    },
+    {
+        MisconceptionTag::M_ATOM_FRIC_CREATE,
+        10u,
+        "M_ATOM_FRIC_CREATE",
+        "electron_transfer_ledger_checked",
+        "看计数器：总电子数变了吗？玻璃棒带正电是多出了质子还是丢了电子？",
+        "摩擦 10 次后丝绸多出的电子数和玻璃棒丢失的电子数相等吗？",
+        "解释摩擦起电过程中电荷守恒的本质。",
+    },
+    {
+        MisconceptionTag::M_ATOM_DUST_MOLECULE,
+        10u,
+        "M_ATOM_DUST_MOLECULE",
+        "dust_molecule_scale_and_still_air",
+        "灰尘和单个分子大小差多少个零？关掉气流让空气静止，灰尘会掉下来吗？",
+        "在六级尺规滑块上对比灰尘 (10⁻⁵ m) 与水分子 (10⁻¹⁰ m)。",
+        "举出一个真正反映分子无规则热运动的例子。",
+    },
+    {
+        MisconceptionTag::M_ATOM_ATTRACT_OPPOSITE,
+        10u,
+        "M_ATOM_ATTRACT_OPPOSITE",
+        "induction_paper_polarization_seen",
+        "纸屑原本电中性，为什么正电棒一靠近仍被吸过来？近端聚集了什么电荷？",
+        "近端异种电荷距离更近、远端同种电荷更远，合作用力是吸引还是排斥？",
+        "两个轻小物体相斥与相吸，哪一种能确定它们都带电？",
+    },
 }};
 
 struct PredictionRule {
@@ -149,7 +311,7 @@ struct PredictionRule {
     MisconceptionTag tag;
 };
 
-constexpr std::array<PredictionRule, 16> kPredictionRules = {{
+constexpr std::array<PredictionRule, 34> kPredictionRules = {{
     {"pred_sound_a_higher_pitch", MisconceptionTag::M_SOUND_PITCH_LOUDNESS},
     {"pred_sound_loud_faster", MisconceptionTag::M_SOUND_SPEED_LOUDNESS},
     {"pred_sound_stop_vanish", MisconceptionTag::M_SOUND_STOP_VIBRATION},
@@ -166,6 +328,24 @@ constexpr std::array<PredictionRule, 16> kPredictionRules = {{
     {"pred_phase_inner_cup_boils", MisconceptionTag::M_PHASE_BOIL_AT_100},
     {"pred_motion_avg_arithmetic", MisconceptionTag::M_MOTION_AVG_SPEED},
     {"pred_motion_st_horizontal_uniform", MisconceptionTag::M_MOTION_GRAPH_CONFUSE},
+    {"pred_mass_changes_moon_shape", MisconceptionTag::M_PROP_MASS_INVARIANT},
+    {"pred_density_cut_halved", MisconceptionTag::M_PROP_DENSITY_FORMULA},
+    {"pred_density_dip_first_smaller", MisconceptionTag::M_PROP_DENSITY_ERROR},
+    {"pred_gravity_perp_slope", MisconceptionTag::M_FORCE_GRAVITY_PERP},
+    {"pred_friction_always_resist", MisconceptionTag::M_FORCE_FRIC_RESIST},
+    {"pred_friction_faster_bigger", MisconceptionTag::M_FORCE_FRIC_SPEED},
+    {"pred_motion_needs_force", MisconceptionTag::M_MOTION_FORCE_KEEP},
+    {"pred_inertia_is_force", MisconceptionTag::M_MOTION_INERTIA_FORCE},
+    {"pred_balance_is_interaction", MisconceptionTag::M_FORCE_BALANCE_PAIR},
+    {"pred_pressure_always_equals_g", MisconceptionTag::M_PRES_FORCE_EQUALS_G},
+    {"pred_liquid_more_water_higher_p", MisconceptionTag::M_PRES_SHAPE_WEIGHT},
+    {"pred_atmos_straw_suck_force", MisconceptionTag::M_PRES_ATMOS_SUCK},
+    {"pred_buoy_deeper_bigger", MisconceptionTag::M_BUOY_DEPTH_INCREASE},
+    {"pred_buoy_float_always_bigger", MisconceptionTag::M_BUOY_FLOAT_BIGGER},
+    {"pred_stone_boat_level_up", MisconceptionTag::M_BUOY_STONE_BOAT},
+    {"pred_friction_creates_charge", MisconceptionTag::M_ATOM_FRIC_CREATE},
+    {"pred_dust_is_molecule", MisconceptionTag::M_ATOM_DUST_MOLECULE},
+    {"pred_attract_must_both_charged", MisconceptionTag::M_ATOM_ATTRACT_OPPOSITE},
 }};
 
 bool Contains(std::string_view haystack, std::string_view needle) noexcept {
@@ -433,6 +613,72 @@ std::vector<MisconceptionTag> MisconceptionEngine::OnDialogueClassified(
         if (!negated && Contains(utterance, "s-t") && Contains(utterance, "水平线") &&
             Contains(utterance, "匀速")) {
             emit(MisconceptionTag::M_MOTION_GRAPH_CONFUSE);
+        }
+        // Grade 8 Spring (Ch6-Ch10) dialogue triggers
+        if (!negated && Contains(utterance, "质量") &&
+            (Contains(utterance, "月球") || Contains(utterance, "捏扁") || Contains(utterance, "化水")) &&
+            (Contains(utterance, "变小") || Contains(utterance, "变大") || Contains(utterance, "变轻"))) {
+            emit(MisconceptionTag::M_PROP_MASS_INVARIANT);
+        }
+        if (!negated && Contains(utterance, "密度") && Contains(utterance, "切") &&
+            (Contains(utterance, "减半") || Contains(utterance, "变小"))) {
+            emit(MisconceptionTag::M_PROP_DENSITY_FORMULA);
+        }
+        if (!negated && (Contains(utterance, "先排水") || Contains(utterance, "先测体积")) &&
+            Contains(utterance, "偏小")) {
+            emit(MisconceptionTag::M_PROP_DENSITY_ERROR);
+        }
+        if (!negated && Contains(utterance, "重力") && Contains(utterance, "垂直") && Contains(utterance, "斜面")) {
+            emit(MisconceptionTag::M_FORCE_GRAVITY_PERP);
+        }
+        if (!negated && Contains(utterance, "摩擦力") &&
+            (Contains(utterance, "一定是阻力") || Contains(utterance, "总是阻碍"))) {
+            emit(MisconceptionTag::M_FORCE_FRIC_RESIST);
+        }
+        if (!negated && Contains(utterance, "摩擦力") &&
+            (Contains(utterance, "拉得越快") || Contains(utterance, "速度越大"))) {
+            emit(MisconceptionTag::M_FORCE_FRIC_SPEED);
+        }
+        if (!negated && (Contains(utterance, "有力才运动") || Contains(utterance, "撤力就停"))) {
+            emit(MisconceptionTag::M_MOTION_FORCE_KEEP);
+        }
+        if (!negated && (Contains(utterance, "惯性力") ||
+                         (Contains(utterance, "速度越大") && Contains(utterance, "惯性")))) {
+            emit(MisconceptionTag::M_MOTION_INERTIA_FORCE);
+        }
+        if (!negated && Contains(utterance, "平衡力") && Contains(utterance, "相互作用力") &&
+            Contains(utterance, "一样")) {
+            emit(MisconceptionTag::M_FORCE_BALANCE_PAIR);
+        }
+        if (!negated && Contains(utterance, "压力") &&
+            (Contains(utterance, "就是重力") || Contains(utterance, "一定等于重力"))) {
+            emit(MisconceptionTag::M_PRES_FORCE_EQUALS_G);
+        }
+        if (!negated && Contains(utterance, "水越多") && Contains(utterance, "压强越大")) {
+            emit(MisconceptionTag::M_PRES_SHAPE_WEIGHT);
+        }
+        if (!negated && (Contains(utterance, "吸管") || Contains(utterance, "吸盘")) &&
+            Contains(utterance, "吸力")) {
+            emit(MisconceptionTag::M_PRES_ATMOS_SUCK);
+        }
+        if (!negated && Contains(utterance, "越深") && Contains(utterance, "浮力越大")) {
+            emit(MisconceptionTag::M_BUOY_DEPTH_INCREASE);
+        }
+        if (!negated && Contains(utterance, "漂浮") && Contains(utterance, "浮力一定大")) {
+            emit(MisconceptionTag::M_BUOY_FLOAT_BIGGER);
+        }
+        if (!negated && Contains(utterance, "石头扔进水") &&
+            (Contains(utterance, "水面上升") || Contains(utterance, "水面不变"))) {
+            emit(MisconceptionTag::M_BUOY_STONE_BOAT);
+        }
+        if (!negated && Contains(utterance, "摩擦起电") && Contains(utterance, "创造")) {
+            emit(MisconceptionTag::M_ATOM_FRIC_CREATE);
+        }
+        if (!negated && Contains(utterance, "灰尘") && Contains(utterance, "分子")) {
+            emit(MisconceptionTag::M_ATOM_DUST_MOLECULE);
+        }
+        if (!negated && Contains(utterance, "相吸") && Contains(utterance, "一定带异种")) {
+            emit(MisconceptionTag::M_ATOM_ATTRACT_OPPOSITE);
         }
     }
 

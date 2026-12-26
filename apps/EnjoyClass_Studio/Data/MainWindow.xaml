@@ -26,17 +26,27 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-          <Border Background="#182A3D" BorderBrush="#2A4660" BorderThickness="1" CornerRadius="6" Padding="9,4" Margin="0,0,10,0">
-            <TextBlock Text="EnjoyClass · 八上" Foreground="#E8F4FC" FontSize="13.5" FontWeight="Bold" VerticalAlignment="Center"/>
-          </Border>
-          <Button x:Name="BtnNavMap" Content="课程地图" Padding="8,5" Margin="2,0"/>
-          <Button x:Name="BtnStudy" Content="同步课程" Padding="8,5" Margin="2,0"/>
-          <Button x:Name="BtnNavBook" Content="迷思本" Padding="8,5" Margin="2,0,8,0"/>
-          <Button x:Name="BtnNavCh1" Content="1. 声现象" Padding="8,5" Margin="2,0"/>
-          <Button x:Name="BtnNavCh2" Content="2. 光现象" Padding="8,5" Margin="2,0"/>
-          <Button x:Name="BtnNavCh3" Content="3. 折射与透镜" Padding="8,5" Margin="2,0"/>
-          <Button x:Name="BtnNavCh4" Content="4. 物态变化" Padding="8,5" Margin="2,0"/>
-          <Button x:Name="BtnNavCh5" Content="5. 物体的运动" Padding="8,5" Margin="2,0"/>
+          <Button x:Name="BtnTermSwitch" Content="{Binding TermSwitchLabel}" Background="#182A3D" BorderBrush="#38D9F5" Foreground="#E8F4FC" FontSize="12.5" FontWeight="Bold" Padding="9,5" Margin="0,0,8,0"/>
+          <StackPanel x:Name="NavStripG8A" Orientation="Horizontal" VerticalAlignment="Center">
+            <Button x:Name="BtnNavMap" Content="课程地图" Padding="8,5" Margin="2,0"/>
+            <Button x:Name="BtnStudy" Content="同步课程" Padding="8,5" Margin="2,0"/>
+            <Button x:Name="BtnNavBook" Content="迷思本" Padding="8,5" Margin="2,0,8,0"/>
+            <Button x:Name="BtnNavCh1" Content="1. 声现象" Padding="8,5" Margin="2,0"/>
+            <Button x:Name="BtnNavCh2" Content="2. 光现象" Padding="8,5" Margin="2,0"/>
+            <Button x:Name="BtnNavCh3" Content="3. 折射与透镜" Padding="8,5" Margin="2,0"/>
+            <Button x:Name="BtnNavCh4" Content="4. 物态变化" Padding="8,5" Margin="2,0"/>
+            <Button x:Name="BtnNavCh5" Content="5. 物体的运动" Padding="8,5" Margin="2,0"/>
+          </StackPanel>
+          <StackPanel x:Name="NavStripG8B" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
+            <Button x:Name="BtnG8BNavMap" Content="课程地图" Padding="8,5" Margin="2,0"/>
+            <Button x:Name="BtnG8BNavLessons" Content="同步课程" Padding="8,5" Margin="2,0"/>
+            <Button x:Name="BtnG8BNavBook" Content="迷思本" Padding="8,5" Margin="2,0,8,0"/>
+            <Button x:Name="BtnG8BNavCh6" Content="6. 物理属性" Padding="8,5" Margin="2,0"/>
+            <Button x:Name="BtnG8BNavCh7" Content="7. 力" Padding="8,5" Margin="2,0"/>
+            <Button x:Name="BtnG8BNavCh8" Content="8. 力与运动" Padding="8,5" Margin="2,0"/>
+            <Button x:Name="BtnG8BNavCh9" Content="9. 压强浮力" Padding="8,5" Margin="2,0"/>
+            <Button x:Name="BtnG8BNavCh10" Content="10. 粒子宇宙" Padding="8,5" Margin="2,0"/>
+          </StackPanel>
         </StackPanel>
 
         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
@@ -358,7 +368,7 @@
               <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0" Orientation="Vertical">
-              <TextBlock Text="物理迷思本 · 八上 15 项" Foreground="#EDF5FF" FontSize="17.5" FontWeight="Bold" Margin="0,0,0,4"/>
+              <TextBlock Text="{Binding BookHeadingText}" Foreground="#EDF5FF" FontSize="17.5" FontWeight="Bold" Margin="0,0,0,4"/>
               <TextBlock Text="按复发与待攻克优先排序，拖动浏览，点击直达实验台。" Foreground="#B7C7D9" FontSize="12" TextWrapping="Wrap"/>
             </StackPanel>
             <Border Grid.Column="1" Background="#342A24" BorderBrush="#755834" BorderThickness="1" CornerRadius="8" Padding="12,8" VerticalAlignment="Center">
@@ -382,7 +392,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
               <TextBlock Text="筛选视图：" Foreground="#B7C7D9" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0"/>
-              <Button x:Name="BtnBookFilterAll" Content="全部 15 项" Padding="10,5" Margin="0,0,6,0"/>
+              <Button x:Name="BtnBookFilterAll" Content="{Binding BookFilterAllLabel}" Padding="10,5" Margin="0,0,6,0"/>
               <Button x:Name="BtnBookFilterOpen" Content="复发 / 待攻克 / 待验收" Padding="10,5" Margin="0,0,6,0"/>
               <Button x:Name="BtnBookFilterResolved" Content="已消解归档" Padding="10,5"/>
             </StackPanel>
@@ -657,6 +667,230 @@
             </ScrollViewer>
           </Border>
         </Grid>
+      </Grid>
+
+      <!-- GRADE 8 SPRING (2025 SuKe Ch6-Ch10) VIEWS -->
+      <Grid x:Name="PanelG8BMap" Margin="20" Visibility="Collapsed">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#182535" BorderBrush="#34485C" BorderThickness="1" CornerRadius="10" Padding="18" Margin="0,0,0,14">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Orientation="Vertical">
+              <TextBlock Text="苏科版八下（2025 春新版） · 5 章 21 节" Foreground="#EDF5FF" FontSize="18" FontWeight="Bold" Margin="0,0,0,4"/>
+              <TextBlock Text="力学核心攻坚与粒子宇宙：默认 g = 10 N/kg，实验台支持 9.8 / 10 N/kg 切换。" Foreground="#B7C7D9" FontSize="13"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+              <Border Background="#142E41" BorderBrush="#27536B" BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,0,8,0">
+                <TextBlock x:Name="G8BOverallMastery" Text="累计通过：0 / 21 节" Foreground="#53DFED" FontSize="13" FontWeight="Bold"/>
+              </Border>
+              <Button x:Name="BtnG8BMapBook" Content="八下迷思本 (18 项)" Padding="12,8"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Grid Grid.Row="1">
+          <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <Border Grid.Row="0" Grid.Column="0" Background="#182535" BorderBrush="#34485C" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,12,12">
+            <StackPanel>
+              <TextBlock Text="第六章 - 物质的物理属性" Foreground="#53DFED" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock Text="质量测量 / 密度切割 / 水膜误差 / 材料属性" Foreground="#B7C7D9" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <TextBlock x:Name="G8BMapStat6" Text="已通过 0 / 4 节" Foreground="#4CDCC9" FontSize="12" Margin="0,0,0,10"/>
+              <StackPanel Orientation="Horizontal"><Button x:Name="BtnG8BStart0" Content="同步学习 · 4 节" Padding="12,7" Margin="0,0,8,0"/><Button x:Name="BtnG8BLaunch6" Content="实验台" Padding="12,6"/></StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Grid.Row="0" Grid.Column="1" Background="#182535" BorderBrush="#34485C" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,12,12">
+            <StackPanel>
+              <TextBlock Text="第七章 - 力" Foreground="#FFB65E" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock Text="弹力 / 重力与铅垂线 / 摩擦力 / 相互作用力" Foreground="#B7C7D9" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <TextBlock x:Name="G8BMapStat7" Text="已通过 0 / 4 节" Foreground="#4CDCC9" FontSize="12" Margin="0,0,0,10"/>
+              <StackPanel Orientation="Horizontal"><Button x:Name="BtnG8BStart1" Content="同步学习 · 4 节" Padding="12,7" Margin="0,0,8,0"/><Button x:Name="BtnG8BLaunch7" Content="实验台" Padding="12,6"/></StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Grid.Row="0" Grid.Column="2" Background="#182535" BorderBrush="#34485C" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,0,12">
+            <StackPanel>
+              <TextBlock Text="第八章 - 力与运动" Foreground="#53DFED" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock Text="二力平衡 / 牛顿第一定律 / 惯性" Foreground="#B7C7D9" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <TextBlock x:Name="G8BMapStat8" Text="已通过 0 / 3 节" Foreground="#4CDCC9" FontSize="12" Margin="0,0,0,10"/>
+              <StackPanel Orientation="Horizontal"><Button x:Name="BtnG8BStart2" Content="同步学习 · 3 节" Padding="12,7" Margin="0,0,8,0"/><Button x:Name="BtnG8BLaunch8" Content="实验台" Padding="12,6"/></StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Grid.Row="1" Grid.Column="0" Background="#182535" BorderBrush="#FFB65E" BorderThickness="1.2" CornerRadius="10" Padding="16" Margin="0,0,12,0">
+            <StackPanel>
+              <TextBlock Text="第九章 - 压强和浮力" Foreground="#FFB65E" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock Text="固体压强 / 异形连通器 / 大气压 / 阿基米德 / 沉浮与船石" Foreground="#B7C7D9" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <TextBlock x:Name="G8BMapStat9" Text="已通过 0 / 5 节" Foreground="#4CDCC9" FontSize="12" Margin="0,0,0,10"/>
+              <StackPanel Orientation="Horizontal"><Button x:Name="BtnG8BStart3" Content="同步学习 · 5 节" Padding="12,7" Margin="0,0,8,0"/><Button x:Name="BtnG8BLaunch9" Content="实验台" Padding="12,6"/></StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Grid.Row="1" Grid.Column="1" Background="#182535" BorderBrush="#34485C" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,12,0">
+            <StackPanel>
+              <TextBlock Text="第十章 - 从粒子到宇宙" Foreground="#53DFED" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock Text="分子世界 / 静电守恒 / 微粒结构 / 太阳系 / 宇宙探秘" Foreground="#B7C7D9" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <TextBlock x:Name="G8BMapStat10" Text="已通过 0 / 5 节" Foreground="#4CDCC9" FontSize="12" Margin="0,0,0,10"/>
+              <StackPanel Orientation="Horizontal"><Button x:Name="BtnG8BStart4" Content="同步学习 · 5 节" Padding="12,7" Margin="0,0,8,0"/><Button x:Name="BtnG8BLaunch10" Content="实验台" Padding="12,6"/></StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Grid.Row="1" Grid.Column="2" Background="#143044" CornerRadius="10" Padding="18">
+            <StackPanel>
+              <TextBlock Text="八下继续学习" Foreground="#EDF5FF" FontSize="16" FontWeight="Bold"/>
+              <TextBlock x:Name="G8BCourseCount" Foreground="#53DFED" FontSize="18" Margin="0,10,0,12"/>
+              <Button x:Name="BtnG8BCapstone" Content="引言、进阶与跨学科实践 (9 项)" Padding="8,6" Margin="0,0,0,8"/>
+              <TextBlock Text="6.3、7.3、8.2、9.4 启用实验取证硬门禁。进度独立保存至 enjoyclass-g8b-v1。" Foreground="#B7C7D9" FontSize="12.5" TextWrapping="Wrap" Margin="0,0,0,14"/>
+              <Button x:Name="BtnG8BResume" Content="打开八下同步课程" Padding="12,7"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Grid>
+
+      <Grid x:Name="PanelG8BLessons" Margin="18" Visibility="Collapsed">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="245"/><ColumnDefinition Width="*"/><ColumnDefinition Width="380"/></Grid.ColumnDefinitions>
+        <Border Background="#182535" CornerRadius="12" Padding="16">
+          <StackPanel>
+            <TextBlock Text="八下 · 课程目录" FontSize="18" Foreground="#EDF5FF" FontWeight="Bold"/>
+            <TextBlock x:Name="G8BStudyProgress" Foreground="#53DFED" FontSize="13" Margin="0,8,0,14"/>
+            <Button x:Name="G8BChTab0" Content="06    物质的物理属性" Padding="8,6" Margin="0,0,0,5"/>
+            <Button x:Name="G8BChTab1" Content="07    力" Padding="8,6" Margin="0,0,0,5"/>
+            <Button x:Name="G8BChTab2" Content="08    力与运动" Padding="8,6" Margin="0,0,0,5"/>
+            <Button x:Name="G8BChTab3" Content="09    压强和浮力" Padding="8,6" Margin="0,0,0,5"/>
+            <Button x:Name="G8BChTab4" Content="10    从粒子到宇宙" Padding="8,6" Margin="0,0,0,14"/>
+            <Button x:Name="G8BSecTab0" Content="{Binding G8BSecLabel0}" Padding="4,7" Margin="0,0,0,5"/>
+            <Button x:Name="G8BSecTab1" Content="{Binding G8BSecLabel1}" Padding="4,7" Margin="0,0,0,5"/>
+            <Button x:Name="G8BSecTab2" Content="{Binding G8BSecLabel2}" Padding="4,7" Margin="0,0,0,5"/>
+            <Button x:Name="G8BSecTab3" Content="{Binding G8BSecLabel3}" Padding="4,7" Margin="0,0,0,5"/>
+            <Button x:Name="G8BSecTab4" Content="{Binding G8BSecLabel4}" Padding="4,7" Margin="0,0,0,5"/>
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Background="#112131" CornerRadius="12" Padding="20" Margin="12,0">
+          <StackPanel>
+            <TextBlock x:Name="G8BStudyTitle" FontSize="21" FontWeight="Bold" Foreground="#EDF5FF"/>
+            <TextBlock x:Name="G8BStudyGoal" FontSize="15" TextWrapping="Wrap" Margin="0,8,0,8" Foreground="#BBCCDD"/>
+            <Border Background="#142B3E" BorderBrush="#2A4C66" BorderThickness="1" CornerRadius="6" Padding="9,6" Margin="0,0,0,10">
+              <TextBlock x:Name="G8BStudyLink" FontSize="12" TextWrapping="Wrap" Foreground="#8AD9FF"/>
+            </Border>
+            <StackPanel Orientation="Horizontal">
+              <Button x:Name="G8BCase0" Content="{Binding G8BCaseLabel0}" Padding="9,7" Margin="0,0,6,0"/>
+              <Button x:Name="G8BCase1" Content="{Binding G8BCaseLabel1}" Padding="9,7" Margin="0,0,6,0"/>
+              <Button x:Name="G8BCase2" Content="{Binding G8BCaseLabel2}" Padding="9,7" Margin="0,0,6,0"/>
+            </StackPanel>
+            <kit:SpringLessonDiagram x:Name="G8BDiagram" Height="150" Margin="0,12,0,0" HorizontalAlignment="Stretch"/>
+            <TextBlock x:Name="G8BStudyEvidence" Foreground="#E0EBF7" FontSize="14.5" TextWrapping="Wrap" Margin="0,10,0,12"/>
+            <Border Background="#1A3042" CornerRadius="8" Padding="12">
+              <StackPanel><TextBlock Text="归纳规律" FontSize="13.5" FontWeight="Bold" Foreground="#53DFED"/><TextBlock x:Name="G8BStudyRule" Foreground="#E0EBF7" FontSize="13.5" TextWrapping="Wrap" Margin="0,6,0,0"/></StackPanel>
+            </Border>
+            <TextBlock x:Name="G8BStudyPractice" FontSize="13.5" TextWrapping="Wrap" Foreground="#DBE7F3" Margin="0,12,0,8"/>
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,6">
+              <Button x:Name="BtnG8BSolution" Content="{Binding G8BSolutionLabel}" Padding="10,6" Margin="0,0,8,0"/>
+              <Button x:Name="BtnG8BLessonLab" Content="进入配套实验台" Background="#175269" BorderBrush="#38D9F5" Foreground="#EFFFFF" Padding="10,6"/>
+            </StackPanel>
+            <TextBlock x:Name="G8BStudySolution" Foreground="#79E4DD" TextWrapping="Wrap" FontSize="13"/>
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="2" Background="#182535" CornerRadius="12" Padding="18">
+          <StackPanel>
+            <TextBlock x:Name="G8BStudyPhase" FontSize="17" Foreground="#FFB65E" FontWeight="Bold"/>
+            <TextBlock x:Name="G8BStudyQuestion" FontSize="15.5" TextWrapping="Wrap" Foreground="#EDF5FF" Margin="0,14,0,14"/>
+            <Button x:Name="G8BChoice0" Content="{Binding G8BChoiceLabel0}" Padding="6,9" Margin="0,0,0,8"/>
+            <Button x:Name="G8BChoice1" Content="{Binding G8BChoiceLabel1}" Padding="6,9" Margin="0,0,0,8"/>
+            <Button x:Name="G8BChoice2" Content="{Binding G8BChoiceLabel2}" Padding="6,9" Margin="0,0,0,8"/>
+            <TextBlock x:Name="G8BStudyFeedback" Foreground="#79E4DD" TextWrapping="Wrap" FontSize="14" Margin="0,10,0,12"/>
+            <StackPanel x:Name="G8BReasonPanel" Visibility="Collapsed" Margin="0,0,0,8">
+              <TextBlock x:Name="G8BReasonPrompt" Foreground="#EDF5FF" TextWrapping="Wrap"/>
+              <TextBox x:Name="G8BReasonInput" MaxLength="280" MinHeight="42" TextWrapping="Wrap" Margin="0,5,0,5"/>
+              <Button x:Name="BtnG8BReason" Content="提交我的解释" Padding="6,4"/>
+            </StackPanel>
+            <Button x:Name="BtnG8BAdvance" Content="{Binding G8BAdvanceLabel}" Padding="8,8" Margin="0,0,0,10"/>
+            <Button x:Name="BtnG8BRetry" Content="重新探究本节" Padding="8,6"/>
+            <TextBlock x:Name="G8BEvidenceStatus" Foreground="#FFB65E" TextWrapping="Wrap" FontSize="12.5" Margin="0,10,0,0"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <Grid x:Name="PanelG8BCapstone" Margin="18" Visibility="Collapsed">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="245"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Border Background="#182535" CornerRadius="12" Padding="16">
+          <StackPanel>
+            <TextBlock Text="八下 · 进阶与实践" Foreground="#53DFED" FontSize="18" Margin="0,0,0,12"/>
+            <Button x:Name="BtnG8BCap0" Content="INTRO-B · 引言测量" Padding="8,7" Margin="0,0,0,5"/>
+            <Button x:Name="BtnG8BCap1" Content="CAP-06 · 密度误差" Padding="8,7" Margin="0,0,0,5"/>
+            <Button x:Name="BtnG8BCap2" Content="CAP-07 · 冰面与摩擦" Padding="8,7" Margin="0,0,0,5"/>
+            <Button x:Name="BtnG8BCap3" Content="CAP-08 · 撤力之后" Padding="8,7" Margin="0,0,0,5"/>
+            <Button x:Name="BtnG8BCap4" Content="CAP-09 · 船石入水" Padding="8,7" Margin="0,0,0,5"/>
+            <Button x:Name="BtnG8BCap5" Content="CAP-10 · 缩放与电荷" Padding="8,7" Margin="0,0,0,5"/>
+            <Button x:Name="BtnG8BCap6" Content="PRJ-06 · 简易密度计" Padding="8,7" Margin="0,0,0,5"/>
+            <Button x:Name="BtnG8BCap7" Content="PRJ-08 · 刹车与安全带" Padding="8,7" Margin="0,0,0,5"/>
+            <Button x:Name="BtnG8BCap8" Content="PRJ-09 · 浮沉子/潜艇" Padding="8,7" Margin="0,0,0,5"/>
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Margin="12,0,0,0" Background="#182535" CornerRadius="12" Padding="22">
+          <StackPanel>
+            <TextBlock x:Name="G8BCapTitle" Foreground="#EDF5FF" FontSize="22" TextWrapping="Wrap"/>
+            <TextBlock x:Name="G8BCapTask" Foreground="#EDF5FF" FontSize="16" TextWrapping="Wrap" Margin="0,14,0,10"/>
+            <TextBlock x:Name="G8BCapSubmit" Foreground="#53DFED" FontSize="14.5" TextWrapping="Wrap" Margin="0,0,0,12"/>
+            <TextBox x:Name="G8BCapInput" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="105" MaxLength="800" FontSize="15"/>
+            <StackPanel Orientation="Horizontal" Margin="0,12,0,8">
+              <Button x:Name="BtnG8BCapSave" Content="记录探究证据" Padding="10,6" Margin="0,0,8,0"/>
+              <Button x:Name="BtnG8BCapRef" Content="参考与自评" Padding="10,6"/>
+            </StackPanel>
+            <TextBlock x:Name="G8BCapStatus" Foreground="#53DFED" TextWrapping="Wrap"/>
+            <TextBlock x:Name="G8BCapRef" Foreground="#FFB65E" TextWrapping="Wrap" FontSize="15" Margin="0,12,0,0"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <Grid x:Name="PanelG8BWorkbench" Margin="12" Visibility="Collapsed">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition Width="*"/><ColumnDefinition Width="290"/></Grid.ColumnDefinitions>
+        <Border Background="#141E2B" BorderBrush="#243447" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,10,0">
+          <StackPanel>
+            <TextBlock x:Name="G8BLabHeader" Text="第 6 章 · 实验台" Foreground="#53DFED" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+            <motion:MotionView x:Name="G8BInstrumentView" Source="lab11.amob" Width="160" Height="220" Stretch="Uniform" HorizontalAlignment="Center" IsHitTestVisible="False"/>
+            <Button x:Name="BtnG8BToggleG" Content="{Binding G8BToggleGLabel}" Background="#2B241A" BorderBrush="#FFB65E" Foreground="#FFD29B" Padding="8,6" Margin="0,8,0,8"/>
+            <TextBlock x:Name="G8BParamALabel" Text="参数 A" Foreground="#38D9F5" FontSize="12.5" Margin="0,4,0,4"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+              <Button x:Name="BtnG8BParamAMinus" Content="- A" Padding="12,5" Margin="0,0,6,0"/>
+              <Button x:Name="BtnG8BParamAPlus" Content="+ A" Padding="12,5"/>
+            </StackPanel>
+            <TextBlock x:Name="G8BParamBLabel" Text="参数 B" Foreground="#FFB65E" FontSize="12.5" Margin="0,4,0,4"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+              <Button x:Name="BtnG8BParamBMinus" Content="- B" Padding="12,5" Margin="0,0,6,0"/>
+              <Button x:Name="BtnG8BParamBPlus" Content="+ B" Padding="12,5"/>
+            </StackPanel>
+            <Button x:Name="BtnG8BToggleA" Content="切换对照条件" Padding="8,6" Margin="0,0,0,6"/>
+            <Button x:Name="BtnG8BToggleB" Content="辅助切换" Padding="8,6" Margin="0,0,0,6"/>
+            <Button x:Name="BtnG8BModeCycle" Content="切换档位/模式" Padding="8,6" Margin="0,0,0,6"/>
+            <Button x:Name="BtnG8BRecordEvidence" Content="记录本组证据" Background="#175269" BorderBrush="#38D9F5" Foreground="#EFFFFF" Padding="8,6"/>
+          </StackPanel>
+        </Border>
+        <Grid Grid.Column="1" Margin="0,0,10,0">
+          <Grid.RowDefinitions><RowDefinition Height="44"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+          <Border Grid.Row="0" Background="#141E2B" BorderBrush="#243447" BorderThickness="1" CornerRadius="9" Padding="8,4" Margin="0,0,0,8">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Button x:Name="BtnG8BSubPrev" Content="← 上一模式" Padding="9,4" Margin="0,0,8,0"/>
+              <Button x:Name="BtnG8BSubNext" Content="下一模式 →" Padding="9,4" Margin="0,0,12,0"/>
+              <TextBlock x:Name="G8BTagBadge" Text="M_PROP_MASS_INVARIANT" Foreground="#4CDCC9" FontSize="12.5" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+          <kit:SpringLabCanvas x:Name="G8BCanvas" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+        </Grid>
+        <Border Grid.Column="2" Background="#141E2B" BorderBrush="#243447" BorderThickness="1" CornerRadius="10" Padding="14">
+          <StackPanel>
+            <TextBlock Text="八下 AI 探究导学" Foreground="#E8F4FC" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+            <TextBlock Text="先锁预测，再调节左侧参数验证证据：" Foreground="#B7C7D9" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+              <Button x:Name="BtnG8BPredA" Content="预测 A" Padding="10,5" Margin="0,0,6,0"/>
+              <Button x:Name="BtnG8BPredB" Content="预测 B" Padding="10,5"/>
+            </StackPanel>
+            <Border Background="#1B2838" BorderBrush="#35526E" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,12">
+              <TextBlock x:Name="G8BTutorMsg" Text="调节参数观察读数与图像，完成取证后点击“迁移验收”。" Foreground="#E8F4FC" FontSize="12.5" TextWrapping="Wrap"/>
+            </Border>
+            <Button x:Name="BtnG8BTransfer" Content="打开变式迁移验收" Background="#175269" BorderBrush="#38D9F5" Foreground="#EFFFFF" Padding="10,8"/>
+          </StackPanel>
+        </Border>
       </Grid>
 
       <!-- OVERLAY: Transfer Quiz Verification Modal (PanelTransferModal) -->

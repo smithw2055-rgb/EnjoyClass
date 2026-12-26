@@ -56,6 +56,21 @@ std::optional<MisconceptionTag> DefaultTagForLab(std::string_view labId) noexcep
     if (labId == "ch05_avg_speed_race") {
         return MisconceptionTag::M_MOTION_AVG_SPEED;
     }
+    if (labId == "ch06_balance_measure") { return MisconceptionTag::M_PROP_MASS_INVARIANT; }
+    if (labId == "ch06_density_cut") { return MisconceptionTag::M_PROP_DENSITY_FORMULA; }
+    if (labId == "ch06_density_error") { return MisconceptionTag::M_PROP_DENSITY_ERROR; }
+    if (labId == "ch07_gravity_slope") { return MisconceptionTag::M_FORCE_GRAVITY_PERP; }
+    if (labId == "ch07_friction_bench") { return MisconceptionTag::M_FORCE_FRIC_SPEED; }
+    if (labId == "ch08_balance_pair") { return MisconceptionTag::M_FORCE_BALANCE_PAIR; }
+    if (labId == "ch08_galileo_track") { return MisconceptionTag::M_MOTION_FORCE_KEEP; }
+    if (labId == "ch08_inertia_brake") { return MisconceptionTag::M_MOTION_INERTIA_FORCE; }
+    if (labId == "ch09_solid_pressure") { return MisconceptionTag::M_PRES_FORCE_EQUALS_G; }
+    if (labId == "ch09_liquid_vessels") { return MisconceptionTag::M_PRES_SHAPE_WEIGHT; }
+    if (labId == "ch09_atmos_pressure") { return MisconceptionTag::M_PRES_ATMOS_SUCK; }
+    if (labId == "ch09_buoyancy_depth") { return MisconceptionTag::M_BUOY_DEPTH_INCREASE; }
+    if (labId == "ch09_float_boat") { return MisconceptionTag::M_BUOY_STONE_BOAT; }
+    if (labId == "ch10_molecule_zoom") { return MisconceptionTag::M_ATOM_DUST_MOLECULE; }
+    if (labId == "ch10_electrostatic") { return MisconceptionTag::M_ATOM_FRIC_CREATE; }
     return std::nullopt;
 }
 
@@ -222,6 +237,55 @@ bool LocalRuleTutorProvider::EvaluateOralRubric(
             const bool mentionsEqualTimeCond = Contains(utterance, "只有等时间") || (Contains(utterance, "时间相等") && !Contains(utterance, "不知道"));
             return mentionsTotalRatio || mentionsEqualTimeCond;
         }
+        case MisconceptionTag::M_PROP_MASS_INVARIANT:
+            return (Contains(utterance, "质量不变") || Contains(utterance, "固有属性")) &&
+                   (Contains(utterance, "重力") || Contains(utterance, "位置") || Contains(utterance, "形状") || Contains(utterance, "物态"));
+        case MisconceptionTag::M_PROP_DENSITY_FORMULA:
+            return (Contains(utterance, "密度不变") || Contains(utterance, "斜率不变")) &&
+                   (Contains(utterance, "体积") || Contains(utterance, "物质") || Contains(utterance, "比值"));
+        case MisconceptionTag::M_PROP_DENSITY_ERROR:
+            return (Contains(utterance, "水膜") || Contains(utterance, "质量偏大")) &&
+                   (Contains(utterance, "偏大") || Contains(utterance, "气泡"));
+        case MisconceptionTag::M_FORCE_GRAVITY_PERP:
+            return Contains(utterance, "竖直向下") && !Contains(utterance, "垂直于斜面");
+        case MisconceptionTag::M_FORCE_FRIC_RESIST:
+            return Contains(utterance, "动力") || Contains(utterance, "相对运动");
+        case MisconceptionTag::M_FORCE_FRIC_SPEED:
+            return (Contains(utterance, "压力") && Contains(utterance, "粗糙")) &&
+                   (Contains(utterance, "不变") || Contains(utterance, "无关"));
+        case MisconceptionTag::M_MOTION_FORCE_KEEP:
+            return (Contains(utterance, "阻力") || Contains(utterance, "摩擦")) &&
+                   (Contains(utterance, "改变运动状态") || Contains(utterance, "匀速直线"));
+        case MisconceptionTag::M_MOTION_INERTIA_FORCE:
+            return Contains(utterance, "不是力") && Contains(utterance, "质量");
+        case MisconceptionTag::M_FORCE_BALANCE_PAIR:
+            return (Contains(utterance, "同一物体") || Contains(utterance, "一个物体")) &&
+                   (Contains(utterance, "两个物体") || Contains(utterance, "同时消失"));
+        case MisconceptionTag::M_PRES_FORCE_EQUALS_G:
+            return Contains(utterance, "不等于重力") || Contains(utterance, "不一定等于重力") ||
+                   Contains(utterance, "垂直于接触面") || Contains(utterance, "cos");
+        case MisconceptionTag::M_PRES_SHAPE_WEIGHT:
+            return Contains(utterance, "密度") && Contains(utterance, "深度") &&
+                   (Contains(utterance, "无关") || Contains(utterance, "相等"));
+        case MisconceptionTag::M_PRES_ATMOS_SUCK:
+            return (Contains(utterance, "大气压") || Contains(utterance, "压强差")) &&
+                   (Contains(utterance, "压") || Contains(utterance, "推"));
+        case MisconceptionTag::M_BUOY_DEPTH_INCREASE:
+            return (Contains(utterance, "不变") || Contains(utterance, "无关")) &&
+                   (Contains(utterance, "排开") || Contains(utterance, "压强差"));
+        case MisconceptionTag::M_BUOY_FLOAT_BIGGER:
+            return (Contains(utterance, "排开") || Contains(utterance, "V排")) &&
+                   (Contains(utterance, "浮沉") || Contains(utterance, "重力"));
+        case MisconceptionTag::M_BUOY_STONE_BOAT:
+            return Contains(utterance, "下降") &&
+                   (Contains(utterance, "排开") || Contains(utterance, "体积"));
+        case MisconceptionTag::M_ATOM_DUST_MOLECULE:
+            return (Contains(utterance, "气流") || Contains(utterance, "机械运动")) &&
+                   (Contains(utterance, "不是分子") || Contains(utterance, "大得多"));
+        case MisconceptionTag::M_ATOM_FRIC_CREATE:
+            return Contains(utterance, "电子转移") || (Contains(utterance, "电子") && Contains(utterance, "守恒"));
+        case MisconceptionTag::M_ATOM_ATTRACT_OPPOSITE:
+            return Contains(utterance, "静电感应") || (Contains(utterance, "轻小物体") && Contains(utterance, "不一定"));
         default:
             return false;
     }
@@ -317,6 +381,31 @@ TutorTurnOutput LocalRuleTutorProvider::RespondSync(const TutorTurnInput& input)
                 out.replyText = "前半程 1 m/s、后半程 100 m/s，平均一下肯定是 50.5 m/s 呀！你能用总时间占比反驳我吗？";
                 out.highlights.push_back(UiHighlightDirective{"time_share_bar", "pulse_orange", hiDuration});
                 out.quickChips = {"慢速段占了 99% 时间", "要拿总路程除以总时间", "只有等时间才能取均值"};
+                break;
+            case MisconceptionTag::M_PROP_DENSITY_FORMULA:
+                out.replyText = "把均匀铜块切掉一半，质量少了一半，那密度肯定也跟着减半呀！你能用 m-V 图反驳我吗？";
+                out.highlights.push_back(UiHighlightDirective{"mv_scatter_plot", "pulse_blue", hiDuration});
+                out.quickChips = {"质量减半时体积也减半", "所有点都在同一斜线上"};
+                break;
+            case MisconceptionTag::M_FORCE_FRIC_SPEED:
+                out.replyText = "木块拉得越快、测力计读数飙越高，说明滑动摩擦力肯定跟着变大了！你能看下方传感器反驳我吗？";
+                out.highlights.push_back(UiHighlightDirective{"dual_friction_gauges", "pulse_orange", hiDuration});
+                out.quickChips = {"压力和粗糙度没变", "多余拉力用来加速"};
+                break;
+            case MisconceptionTag::M_MOTION_FORCE_KEEP:
+                out.replyText = "小车滑一段就停了，肯定是因为撤掉推力后没力维持运动！你能把 μ 调到 0 反驳我吗？";
+                out.highlights.push_back(UiHighlightDirective{"surface_mu_selector", "pulse_blue", hiDuration});
+                out.quickChips = {"μ=0 时速度不掉", "现实停下是阻力导致"};
+                break;
+            case MisconceptionTag::M_BUOY_DEPTH_INCREASE:
+                out.replyText = "铁块沉得越深水压越大，所以浮力一定越来越大！你能用 F浮-h 曲线反驳我吗？";
+                out.highlights.push_back(UiHighlightDirective{"fbuoy_h_chart", "pulse_orange", hiDuration});
+                out.quickChips = {"浸没后曲线变成水平线", "上下表面压强差不变"};
+                break;
+            case MisconceptionTag::M_BUOY_STONE_BOAT:
+                out.replyText = "船上石头扔进水池，石块还在水里占空间，所以水面一定不变或上升！你能对比两次 V排 反驳我吗？";
+                out.highlights.push_back(UiHighlightDirective{"vdisp_bar_chart", "pulse_blue", hiDuration});
+                out.quickChips = {"船载按等重排液更大", "沉底只排自身体积"};
                 break;
             default:
                 out.replyText = "如果按直觉猜，这个现象应该刚好相反——你能用左侧实验数据做一个反例来说服我吗？";

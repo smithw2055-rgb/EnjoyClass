@@ -1,0 +1,104 @@
+{
+  "chapterId": 8,
+  "items": [
+    {
+      "id": "tr_ch8_balance_pair_01",
+      "targetTag": "M_FORCE_BALANCE_PAIR",
+      "prompt": "一本书静止放在水平桌面上。下列哪一对力属于平衡力？",
+      "options": [
+        { "key": "A", "text": "书对桌面的压力和桌面对书的支持力", "outcome": "retrigger_tag", "mathGapId": "math_net_force_zero" },
+        { "key": "B", "text": "书受到的重力和桌面对书的支持力", "outcome": "pass" },
+        { "key": "C", "text": "书受到的重力和书对桌面的压力", "outcome": "retrigger_tag", "mathGapId": "math_net_force_zero" }
+      ],
+      "explanation": "平衡力必须作用在同一物体上：书受到的重力与支持力都作用在书上，等大反向共线。"
+    },
+    {
+      "id": "tr_ch8_balance_pair_02",
+      "targetTag": "M_FORCE_BALANCE_PAIR",
+      "prompt": "判断一对等大反向共线的力是平衡力还是相互作用力，最直接的判据是什么？",
+      "options": [
+        { "key": "A", "text": "看两个力是不是作用在同一个物体上", "outcome": "pass" },
+        { "key": "B", "text": "看两个力是不是在水平方向", "outcome": "retrigger_tag", "mathGapId": "math_net_force_zero" },
+        { "key": "C", "text": "看哪个力数值更大", "outcome": "retrigger_tag", "mathGapId": "math_net_force_zero" }
+      ],
+      "explanation": "平衡力同体，相互作用力异体且同时产生、同时消失。"
+    },
+    {
+      "id": "tr_ch8_balance_pair_03",
+      "targetTag": "M_FORCE_BALANCE_PAIR",
+      "prompt": "把水平桌面瞬间抽走，静止书本原本的“重力和桌面对书的支持力”会怎样变化？",
+      "options": [
+        { "key": "A", "text": "两个力同时消失", "outcome": "retrigger_tag", "mathGapId": "math_net_force_zero" },
+        { "key": "B", "text": "重力消失，支持力保留", "outcome": "retrigger_tag", "mathGapId": "math_net_force_zero" },
+        { "key": "C", "text": "支持力立刻消失，重力依然存在", "outcome": "pass" }
+      ],
+      "explanation": "重力施力物体是地球，不受桌子影响；支持力与对桌压力才是同时消失的相互作用力。"
+    },
+    {
+      "id": "tr_ch8_force_keep_01",
+      "targetTag": "M_MOTION_FORCE_KEEP",
+      "prompt": "光滑冰面上滑行的冰壶脱离手后继续向前滑行很远，假如所受一切外力突然全部消失，冰壶将？",
+      "options": [
+        { "key": "A", "text": "立刻停止不动", "outcome": "retrigger_tag", "mathGapId": "math_limit_extrapolation" },
+        { "key": "B", "text": "保持脱离那一刻的速度做匀速直线运动", "outcome": "pass" },
+        { "key": "C", "text": "慢慢减速最终停下", "outcome": "retrigger_tag", "mathGapId": "math_limit_extrapolation" }
+      ],
+      "explanation": "由牛顿第一定律，不受外力时原本运动的物体将保持原有速度做匀速直线运动。"
+    },
+    {
+      "id": "tr_ch8_force_keep_02",
+      "targetTag": "M_MOTION_FORCE_KEEP",
+      "prompt": "骑自行车停止蹬踏板后，车子最终会慢慢停下来。真正让自行车停下来的原因是什么？",
+      "options": [
+        { "key": "A", "text": "没有动力维持运动了", "outcome": "retrigger_tag", "mathGapId": "math_limit_extrapolation" },
+        { "key": "B", "text": "惯性慢慢用完了", "outcome": "retrigger_tag", "mathGapId": "math_limit_extrapolation" },
+        { "key": "C", "text": "受到地面摩擦力和空气阻力的作用", "outcome": "pass" }
+      ],
+      "explanation": "力不是维持运动的原因，而是改变运动状态的原因；阻力使车减速停止。"
+    },
+    {
+      "id": "tr_ch8_force_keep_03",
+      "targetTag": "M_MOTION_FORCE_KEEP",
+      "prompt": "在伽利略斜面外推实验中，依次把水平轨道换成毛巾、棉布和光滑木板，小车减速越来越慢。外推到阻力为零时？",
+      "options": [
+        { "key": "A", "text": "滑行距离趋于无穷，速度保持不变", "outcome": "pass" },
+        { "key": "B", "text": "小车会越来越快", "outcome": "retrigger_tag", "mathGapId": "math_limit_extrapolation" },
+        { "key": "C", "text": "滑行一段固定距离后自然停下", "outcome": "retrigger_tag", "mathGapId": "math_limit_extrapolation" }
+      ],
+      "explanation": "阻力越趋近 0，v-t 曲线越趋近水平直线，外推极限为恒速直线运动。"
+    },
+    {
+      "id": "tr_ch8_inertia_01",
+      "targetTag": "M_MOTION_INERTIA_FORCE",
+      "prompt": "关于汽车急刹车时乘客向前倾倒的说法，下列哪一项在物理学上是严谨的？",
+      "options": [
+        { "key": "A", "text": "乘客受到了一个向前的惯性力", "outcome": "retrigger_tag", "mathGapId": "math_accel_inverse_mass" },
+        { "key": "B", "text": "车速越快，汽车的惯性就越大", "outcome": "retrigger_tag", "mathGapId": "math_accel_inverse_mass" },
+        { "key": "C", "text": "乘客由于具有惯性，上半身仍保持原来的前进运动状态", "outcome": "pass" }
+      ],
+      "explanation": "惯性是物体属性而不是力，不能说“受到惯性力”，且惯性大小仅由质量决定。"
+    },
+    {
+      "id": "tr_ch8_inertia_02",
+      "targetTag": "M_MOTION_INERTIA_FORCE",
+      "prompt": "用相同的制动力刹车：甲车质量 1000 kg、车速 10 m/s；乙车质量 2000 kg、车速 10 m/s。哪辆车惯性更大、更难减速？",
+      "options": [
+        { "key": "A", "text": "两车车速一样，所以惯性相同", "outcome": "retrigger_tag", "mathGapId": "math_accel_inverse_mass" },
+        { "key": "B", "text": "乙车惯性更大（质量是甲车的 2 倍）", "outcome": "pass" },
+        { "key": "C", "text": "甲车惯性更大（更轻更容易冲）", "outcome": "retrigger_tag", "mathGapId": "math_accel_inverse_mass" }
+      ],
+      "explanation": "质量是惯性大小的唯一量度；相同制动力下乙车质量更大，速度变化率更小。"
+    },
+    {
+      "id": "tr_ch8_inertia_03",
+      "targetTag": "M_MOTION_INERTIA_FORCE",
+      "prompt": "同一辆卡车先后以 30 km/h 和 60 km/h 在平直公路行驶（载重不变），比较它的惯性大小：",
+      "options": [
+        { "key": "A", "text": "60 km/h 时惯性变为 2 倍", "outcome": "retrigger_tag", "mathGapId": "math_accel_inverse_mass" },
+        { "key": "B", "text": "60 km/h 时惯性变为 4 倍", "outcome": "retrigger_tag", "mathGapId": "math_accel_inverse_mass" },
+        { "key": "C", "text": "两种车速下惯性相等（质量未变）", "outcome": "pass" }
+      ],
+      "explanation": "车速翻倍增大的是刹车距离与动能，而非惯性；载重不变时质量不变，惯性不变。"
+    }
+  ]
+}

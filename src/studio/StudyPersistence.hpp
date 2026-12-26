@@ -14,6 +14,8 @@ class StudyPersistence final {
     StudioAudioHost audioHost_;
     std::filesystem::path path_;
     std::string loaded_;
+    std::filesystem::path pathG8B_;
+    std::string loadedG8B_;
 
     static std::wstring Env(const wchar_t* name) {
         const DWORD n = GetEnvironmentVariableW(name, nullptr, 0);
@@ -34,6 +36,56 @@ class StudyPersistence final {
         const std::filesystem::path base(Env(L"LOCALAPPDATA"));
         if (!base.is_absolute()) return {};
         return base / L"EnjoyClass" / L"g8a-study-v1.txt";
+    }
+    static std::filesystem::path ResolveG8B(bool headless) {
+        const auto overridePath = Env(L"ENJOYCLASS_STUDY_FILE_G8B");
+        if (!overridePath.empty()) {
+            const std::filesystem::path path(overridePath);
+            return path.is_absolute() ? path : std::filesystem::path{};
+        }
+        if (headless) return {};
+        const std::filesystem::path base(Env(L"LOCALAPPDATA"));
+        if (!base.is_absolute()) return {};
+        return base / L"EnjoyClass" / L"g8b-study-v1.txt";
+    }
+    std::string ReadPath(const std::filesystem::path& p) const {
+        std::ifstream in(p, std::ios::binary | std::ios::ate);
+        if (!in) return {};
+        const auto size = static_cast<std::streamoff>(in.tellg());
+        if (size <= 0 || size > MaxBytes) return {};
+        std::string data(static_cast<std::size_t>(size), '\0');
+        in.seekg(0);
+        if (!in.read(data.data(), static_cast<std::streamsize>(size))) return {};
+        return data;
+    }
+    bool WritePath(const std::filesystem::path& p, const std::string& data) const {
+        std::error_code ec;
+        std::filesystem::create_directories(p.parent_path(), ec);
+        if (ec) return false;
+        auto temp = p;
+        temp += L"." + std::to_wstring(GetCurrentProcessId()) + L".tmp";
+        HANDLE file = CreateFileW(temp.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS,
+                                  FILE_ATTRIBUTE_NORMAL, nullptr);
+        if (file == INVALID_HANDLE_VALUE) return false;
+        const DWORD size = static_cast<DWORD>(data.size());
+        DWORD written = 0;
+        const bool flushed = WriteFile(file, data.data(), size, &written, nullptr) &&
+                             written == size && FlushFileBuffers(file);
+        const bool closed = CloseHandle(file) != 0;
+        if (flushed && closed && MoveFileExW(temp.c_str(), p.c_str(),
+                               MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) return true;
+        DeleteFileW(temp.c_str());
+        return false;
+    }
+    std::string ExportMethod(const char* name) const {
+        aero::UnifiedValue result{};
+        if (!host_.InvokeScriptMethod(host_.RootScriptObject(), name, {}, &result)) return {};
+        if (const auto* str = std::get_if<aero::rs_rt::StringValue>(&result)) return str->str();
+        if (const auto* ref = std::get_if<aero::rs_rt::ObjectRef>(&result);
+            ref && ref->valid() && ref->kind == aero::rs_rt::ObjectKind::String) {
+            if (const auto str = host_.Domains().stringViewAcrossDomains(*ref)) return std::string(*str);
+        }
+        return {};
     }
     std::string Read() const {
         std::ifstream in(path_, std::ios::binary | std::ios::ate);
@@ -76,7 +128,7 @@ class StudyPersistence final {
     }
 public:
     StudyPersistence(aero::AeroAppHost& host, bool headless)
-        : host_(host), audioHost_(headless), path_(Resolve(headless)) {
+        : host_(host), audioHost_(headless), path_(Resolve(headless)), pathG8B_(ResolveG8B(headless)) {
         host_.SetSimTickCallback([this](float dt, aero::AeroAppHost& h) {
             const auto& played = h.PlayedSounds();
             if (!played.empty()) {
@@ -102,30 +154,45 @@ public:
                     {aero::UnifiedValue{aero::rs_rt::StringValue{std::string_view(telemetry)}}});
             }
         });
-        if (path_.empty()) return;
-        std::error_code ec;
-        const bool existing = std::filesystem::exists(path_, ec);
-        loaded_ = Read();
-        if (ec || (existing && loaded_.empty())) {
-            std::cerr << "[EnjoyClass] Study progress file is unreadable; original file retained.\n";
-            path_.clear();
-            return;
+        if (!path_.empty()) {
+            std::error_code ec;
+            const bool existing = std::filesystem::exists(path_, ec);
+            loaded_ = Read();
+            if (ec || (existing && loaded_.empty())) {
+                std::cerr << "[EnjoyClass] Study progress file is unreadable; original file retained.\n";
+                path_.clear();
+            } else if (!loaded_.empty() && !host_.InvokeScriptMethod(host_.RootScriptObject(), "ImportStudyState",
+                    {aero::UnifiedValue{aero::rs_rt::StringValue{std::string_view(loaded_)}}})) {
+                std::cerr << "[EnjoyClass] Could not restore study progress; original file retained.\n";
+                path_.clear();
+            }
         }
-        if (!loaded_.empty() && !host_.InvokeScriptMethod(host_.RootScriptObject(), "ImportStudyState",
-                {aero::UnifiedValue{aero::rs_rt::StringValue{std::string_view(loaded_)}}})) {
-            std::cerr << "[EnjoyClass] Could not restore study progress; original file retained.\n";
-            path_.clear();
+        if (!pathG8B_.empty()) {
+            std::error_code ecB;
+            const bool existingB = std::filesystem::exists(pathG8B_, ecB);
+            loadedG8B_ = ReadPath(pathG8B_);
+            if (ecB || (existingB && loadedG8B_.empty())) {
+                pathG8B_.clear();
+            } else if (!loadedG8B_.empty() && !host_.InvokeScriptMethod(host_.RootScriptObject(), "ImportStudyStateG8B",
+                    {aero::UnifiedValue{aero::rs_rt::StringValue{std::string_view(loadedG8B_)}}})) {
+                pathG8B_.clear();
+            }
         }
     }
     ~StudyPersistence() noexcept {
         audioHost_.Shutdown();
         host_.SetSimTickCallback({});
         try {
-            if (path_.empty()) return;
-            const auto data = Export();
-            if (data.empty() || data == loaded_) return;
-            if (data.size() > MaxBytes || !Write(data))
-                std::cerr << "[EnjoyClass] Could not save study progress.\n";
+            if (!path_.empty()) {
+                const auto data = Export();
+                if (!data.empty() && data != loaded_ && (data.size() > MaxBytes || !Write(data)))
+                    std::cerr << "[EnjoyClass] Could not save study progress.\n";
+            }
+            if (!pathG8B_.empty()) {
+                const auto dataB = ExportMethod("ExportStudyStateG8B");
+                if (!dataB.empty() && dataB != loadedG8B_ && (dataB.size() > MaxBytes || !WritePath(pathG8B_, dataB)))
+                    std::cerr << "[EnjoyClass] Could not save G8B study progress.\n";
+            }
         } catch (...) {
             std::cerr << "[EnjoyClass] Could not save study progress.\n";
         }

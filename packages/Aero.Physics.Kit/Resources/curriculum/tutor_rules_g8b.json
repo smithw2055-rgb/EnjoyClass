@@ -1,0 +1,229 @@
+{
+  "schemaVersion": "1.0",
+  "grade": 8,
+  "semester": "Spring",
+  "globalBannedPhrases": [
+    "标准答案",
+    "正确答案是",
+    "答案是A",
+    "答案是B",
+    "答案是C",
+    "答案是D",
+    "直接选A",
+    "直接选B",
+    "直接选C",
+    "直接选D",
+    "所以选A",
+    "所以选B",
+    "所以选C",
+    "所以选D"
+  ],
+  "labHighlights": [
+    {
+      "labId": "ch06_balance_measure",
+      "allowed": ["balance_beam", "balance_rider", "planet_toggle", "state_clay_toggle"]
+    },
+    {
+      "labId": "ch06_density_cut",
+      "allowed": ["laser_cut_btn", "mv_scatter_plot", "density_slope_line", "material_selector"]
+    },
+    {
+      "labId": "ch06_density_error",
+      "allowed": ["order_toggle", "water_film_lens", "density_error_bar", "bubble_toggle"]
+    },
+    {
+      "labId": "ch07_gravity_slope",
+      "allowed": ["slope_angle_slider", "plumb_line_overlay", "normal_axis_overlay", "gravity_arrow"]
+    },
+    {
+      "labId": "ch07_friction_bench",
+      "allowed": ["pull_force_slider", "normal_load_slider", "mu_selector", "dual_friction_gauges", "walk_shoe_toggle"]
+    },
+    {
+      "labId": "ch08_balance_pair",
+      "allowed": ["body_highlight_toggle", "remove_table_btn", "balance_force_arrows", "pair_force_arrows"]
+    },
+    {
+      "labId": "ch08_galileo_track",
+      "allowed": ["surface_mu_selector", "release_cart_btn", "vt_slope_chart", "distance_ruler"]
+    },
+    {
+      "labId": "ch08_inertia_brake",
+      "allowed": ["car_mass_slider", "car_v0_slider", "brake_force_btn", "decel_compare_bars"]
+    },
+    {
+      "labId": "ch09_solid_pressure",
+      "allowed": ["placement_mode_toggle", "hand_force_slider", "sponge_depth_gauge", "pressure_vs_weight_bars"]
+    },
+    {
+      "labId": "ch09_liquid_vessels",
+      "allowed": ["vessel_shape_selector", "probe_depth_slider", "utube_delta_h", "liquid_density_slider"]
+    },
+    {
+      "labId": "ch09_atmos_pressure",
+      "allowed": ["inner_pressure_slider", "torricelli_column", "pressure_diff_arrows", "cup_seal_toggle"]
+    },
+    {
+      "labId": "ch09_buoyancy_depth",
+      "allowed": ["winch_depth_slider", "overflow_cup_scale", "fbuoy_h_chart", "submerge_markers"]
+    },
+    {
+      "labId": "ch09_float_boat",
+      "allowed": ["float_sink_compare", "drop_stone_btn", "vdisp_bar_chart", "water_level_marker"]
+    },
+    {
+      "labId": "ch10_molecule_zoom",
+      "allowed": ["log_scale_slider", "airflow_toggle", "scale_ruler_readout", "particle_view"]
+    },
+    {
+      "labId": "ch10_electrostatic",
+      "allowed": ["rub_count_slider", "charge_ledger_bar", "rod_distance_slider", "paper_polar_view"]
+    }
+  ],
+  "tagRules": [
+    {
+      "tagId": "M_PROP_MASS_INVARIANT",
+      "bannedPhrases": ["质量是物体固有属性，不随形状状态位置改变"],
+      "fallbackChips": ["对比地球和月球天平", "把冰化成水看质量", "看看弹簧秤变了吗"],
+      "tier1Template": "当前质量读数为 {mass_g} g，切换到月球或改变形状/物态后，天平读数变了吗？",
+      "tier2Template": "比较同一块物体在地球与月球的测力计示数（{weight_n} N），重力变了时质量跟着变吗？",
+      "tier3Template": "用一句话区分“物体所含物质的多少”和“地球对物体的吸引”。"
+    },
+    {
+      "tagId": "M_PROP_DENSITY_FORMULA",
+      "bannedPhrases": ["密度是物质特性，切半后密度不变"],
+      "fallbackChips": ["再切一半称量看看", "看 m-V 图上的点", "比较斜率变化"],
+      "tier1Template": "切半后当前质量 {mass_g} g、体积 {vol_cm3} cm³，算出比值 {density_gcm3} g/cm³ 变小了吗？",
+      "tier2Template": "盯着 m-V 散点图：每次切半后新点是否仍落在同一条过原点的直线上？",
+      "tier3Template": "质量减半的同时体积怎么变了？怎样解释 m/V 与物质种类的关系？"
+    },
+    {
+      "tagId": "M_PROP_DENSITY_ERROR",
+      "bannedPhrases": ["先排水后称重会导致测得密度偏大"],
+      "fallbackChips": ["打开水膜放大镜", "对比标准与颠倒顺序", "检查分子 m 变化"],
+      "tier1Template": "先排水再捞出称重时，表面水膜让质量读数变成 {measured_mass_g} g（真值 {mass_g} g），分子偏大还是偏小？",
+      "tier2Template": "体积读数 {measured_vol_cm3} cm³ 近似准确，而分子变大时，算出的密度 {measured_density_gcm3} g/cm³ 怎么偏？",
+      "tier3Template": "如果反过来石块上粘了气泡没排尽，分母 V 和算出的密度又会向哪边偏？"
+    },
+    {
+      "tagId": "M_FORCE_GRAVITY_PERP",
+      "bannedPhrases": ["重力方向总是竖直向下，不是垂直斜面"],
+      "fallbackChips": ["拉动斜面倾角", "对比铅垂线方向", "看重力与法向夹角"],
+      "tier1Template": "当前斜面倾角为 {slope_deg}°，看铅垂线和黄色重力箭头，它跟着斜面一起歪了吗？",
+      "tier2Template": "观察垂直于斜面的白色法向虚线，它与竖直铅垂线之间的夹角是多少度？",
+      "tier3Template": "为什么建筑工人用重锤线砌墙，而不是垂直于墙面/坡面挂线？"
+    },
+    {
+      "tagId": "M_FORCE_FRIC_RESIST",
+      "bannedPhrases": ["摩擦力可以是动力，不一定与运动方向相反"],
+      "fallbackChips": ["切换光滑冰面看看", "慢放鞋底蹬地瞬间", "找推动人前进的力"],
+      "tier1Template": "切到绝对光滑冰面（μ = {mu}）原地打滑时，脚底与地面之间还存在推力吗？",
+      "tier2Template": "慢放正常走路蹬地瞬间，鞋底有向后滑动的趋势，地面给鞋底的静摩擦力指向哪边？",
+      "tier3Template": "摩擦力方向到底与“运动方向”相反，还是与“相对运动/趋势方向”相反？"
+    },
+    {
+      "tagId": "M_FORCE_FRIC_SPEED",
+      "bannedPhrases": ["滑动摩擦力只与压力和粗糙度有关，与速度无关"],
+      "fallbackChips": ["看接触面真实摩擦力", "比较压力和粗糙度", "多出来的拉力去哪了"],
+      "tier1Template": "拉力拉到 {pull_n} N 加速时，看下方接触面传感器：真实摩擦力读数 {friction_n} N 跟着飙升了吗？",
+      "tier2Template": "对比加速拉动前后，木块对桌面的压力（{normal_n} N）和粗糙度变了吗？",
+      "tier3Template": "既然滑动摩擦力没变，多出来的那部分拉力让木块发生了什么变化？"
+    },
+    {
+      "tagId": "M_FORCE_BALANCE_PAIR",
+      "bannedPhrases": ["平衡力作用在同一物体上，相互作用力作用在两个物体上"],
+      "fallbackChips": ["高亮受力物体", "试试一键撤掉桌子", "比较消失是否同步"],
+      "tier1Template": "打开受力对象高亮：桌面对书的支持力和书的重力，箭头尾端扎在几个物体上？",
+      "tier2Template": "点击“撤掉桌子”，观察书受到的支持力和重力哪一个立刻消失、哪一个仍在？",
+      "tier3Template": "用“作用对象数量”和“是否同时消失”两条判据区分平衡力与相互作用力。"
+    },
+    {
+      "tagId": "M_MOTION_FORCE_KEEP",
+      "bannedPhrases": ["力不是维持运动的原因，是改变运动状态的原因"],
+      "fallbackChips": ["对比毛巾与光滑轨道", "把摩擦因数调成 0", "看撤推力后的速度"],
+      "tier1Template": "当前轨道摩擦因数 μ = {mu}、小车速度 {v_ms} m/s，撤掉推力后阻力越小滑行距离怎么变？",
+      "tier2Template": "把 μ 调到 0 后撤掉推力，观察 v-t 曲线是往下掉还是保持水平？",
+      "tier3Template": "现实中的小车最终停下，是因为“没有力了”，还是受到了某个力的作用？"
+    },
+    {
+      "tagId": "M_MOTION_INERTIA_FORCE",
+      "bannedPhrases": ["惯性是物体的属性不是力，只与质量有关"],
+      "fallbackChips": ["对比同质量快慢车", "对比不同质量同速车", "找得到施力物体吗"],
+      "tier1Template": "相同制动力下，当前小车质量 {mass_kg} kg、减速度大小 {accel_mag} m/s²；把初速度翻倍后减速度变了吗？",
+      "tier2Template": "保持初速度相同，把质量加倍再踩刹车，谁更难停下来？",
+      "tier3Template": "急刹车时人往前倾，如果硬说这是“惯性力”，你能找出它的施力物体是谁吗？"
+    },
+    {
+      "tagId": "M_PRES_FORCE_EQUALS_G",
+      "bannedPhrases": ["压力不一定等于重力，斜面上压力等于 G cosθ"],
+      "fallbackChips": ["切换斜面或手按模式", "对比压力与重力柱条", "观察海绵凹陷深度"],
+      "tier1Template": "当前木块重力 {weight_n} N、接触面实际压力 {press_n} N，两者还相等吗？",
+      "tier2Template": "把木块斜放在倾角更大的斜面上，或用手向下按压，海绵凹陷深度跟着哪个力变化？",
+      "tier3Template": "什么条件下水平面上的压力大小才刚好等于重力？"
+    },
+    {
+      "tagId": "M_PRES_SHAPE_WEIGHT",
+      "bannedPhrases": ["液体压强只与液体密度和深度有关，与容器形状无关"],
+      "fallbackChips": ["切换三种容器比较", "锁定相同探头深度", "看底部微压计读数"],
+      "tier1Template": "三种异形容器水量差别很大，但在相同深度 {depth_cm} cm 处，微压计读数（{pressure_pa} Pa）相同吗？",
+      "tier2Template": "保持容器不变只改液体密度或加深探头，U 形管液面差怎么变？",
+      "tier3Template": "影响液体内部压强大小的因素到底包含“液体总重量”吗？"
+    },
+    {
+      "tagId": "M_PRES_ATMOS_SUCK",
+      "bannedPhrases": ["吸管和吸盘是靠外部大气压压进去压住的"],
+      "fallbackChips": ["降低内部气压看箭头", "封住杯口再试一次", "比较内外压强差"],
+      "tier1Template": "当前外部气压 {p_out_kpa} kPa、腔内气压 {p_in_kpa} kPa，净压力箭头指向哪一侧？",
+      "tier2Template": "如果把外部气压也抽到等于腔内气压，吸管里的水柱还能升起来吗？",
+      "tier3Template": "把“靠嘴把水吸上来”改写成用内外压强差描述的准确物理过程。"
+    },
+    {
+      "tagId": "M_BUOY_DEPTH_INCREASE",
+      "bannedPhrases": ["完全浸没后浮力与深度无关，只看 V排 与液体密度"],
+      "fallbackChips": ["把物块继续往下放", "观察 F浮-h 曲线拐点", "核对溢水杯 G排"],
+      "tier1Template": "物体已进入深度 {depth_cm} cm，看 F浮-h 曲线和测力计读数，刚浸没后再下沉浮力 {f_buoy_n} N 变了吗？",
+      "tier2Template": "下表面水压增大时，上表面水压也在同步增大吗？它们的压强差变了吗？",
+      "tier3Template": "对比刚接触水面到刚浸没、以及刚浸没到更深处两段，排开液体体积 V排 各怎么变？"
+    },
+    {
+      "tagId": "M_BUOY_FLOAT_BIGGER",
+      "bannedPhrases": ["浮力大小看 V排 和液体密度，不看浮沉状态"],
+      "fallbackChips": ["比较右侧 V排 柱状图", "对比铁块与木塞浮力", "看浮沉与重力关系"],
+      "tier1Template": "铁块沉底而木塞漂浮，看排开水量柱图：铁块 V排 = {v_disp_l} L，谁受到的浮力更大？",
+      "tier2Template": "沉底是因为浮力“很小”，还是因为它的重力比浮力更大？",
+      "tier3Template": "比较浮力大小时，应该先看“浮着还是沉着”，还是先看 ρ液 与 V排？"
+    },
+    {
+      "tagId": "M_BUOY_STONE_BOAT",
+      "bannedPhrases": ["船载石块扔进水中沉底后水面下降"],
+      "fallbackChips": ["点击扔石入水对比", "比较两次 V排 数值", "对比等重与等体积"],
+      "tier1Template": "石块在船上排开水 {boat_vdisp_l} L，沉底后只排开 {stone_vdisp_l} L，哪个体积更大？",
+      "tier2Template": "石块密度比水大时，等于它重量的水的体积和它自身几何体积谁更大？",
+      "tier3Template": "把石头换成漂浮在水面的木块从船上丢入水池，水面又会怎么变？"
+    },
+    {
+      "tagId": "M_ATOM_DUST_MOLECULE",
+      "bannedPhrases": ["灰尘飞舞不是分子热运动，是机械运动"],
+      "fallbackChips": ["滑动尺度缩放到分子", "关掉空气流动开关", "比较数量级差距"],
+      "tier1Template": "当前尺规尺度为 10^{log_scale} m：肉眼可见的灰尘和单个水分子尺寸差多少个数量级？",
+      "tier2Template": "关掉空气流动开关后，灰尘是继续乱飞还是在重力下慢慢沉落？",
+      "tier3Template": "列举一个真正能体现分子无规则热运动的扩散现象例子。"
+    },
+    {
+      "tagId": "M_ATOM_FRIC_CREATE",
+      "bannedPhrases": ["摩擦起电不是创造了电荷，是电子发生了转移"],
+      "fallbackChips": ["看质子电子总数账本", "再摩擦几次观察计数", "比较棒与丝绸带电"],
+      "tier1Template": "摩擦 {rub_count} 次后，账本显示总电子数仍为 {total_electrons} 个——电子总数增加了吗？",
+      "tier2Template": "玻璃棒带上正电，是凭空多出了质子，还是丢失了一部分电子？",
+      "tier3Template": "为什么丝绸和玻璃棒摩擦后总是带等量异种电荷？"
+    },
+    {
+      "tagId": "M_ATOM_ATTRACT_OPPOSITE",
+      "bannedPhrases": ["相吸不一定是异种电荷，带电体能吸引轻小物体"],
+      "fallbackChips": ["移近带电棒看纸屑", "观察纸屑近端电荷", "比较近端与远端受力"],
+      "tier1Template": "纸屑原本总电荷为 0（电中性），正电棒靠近到 {rod_dist_cm} cm 时，纸屑近端聚集了什么电荷？",
+      "tier2Template": "正电棒吸引近端负电荷、排斥远端正电荷，近端距离更近，哪一边受力更大？",
+      "tier3Template": "两个轻小物体相互排斥和相互吸引，哪一种情况能肯定它们都带电？"
+    }
+  ]
+}

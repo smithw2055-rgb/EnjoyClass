@@ -279,6 +279,39 @@ bool IsCh4Lab(std::string_view labId) noexcept {
            labId == "ch04_white_gas";
 }
 
+bool IsCh6Lab(std::string_view labId) noexcept {
+    return labId == "ch06_balance_measure" ||
+           labId == "ch06_density_cut" ||
+           labId == "ch06_density_error" ||
+           labId == "bench_204";
+}
+
+bool IsCh78Lab(std::string_view labId) noexcept {
+    return labId == "bench_205" ||
+           labId == "ch07_gravity_slope" ||
+           labId == "ch07_friction_bench" ||
+           labId == "bench_208" ||
+           labId == "ch08_balance_pair" ||
+           labId == "ch08_galileo_track" ||
+           labId == "ch08_inertia_brake";
+}
+
+bool IsCh9Lab(std::string_view labId) noexcept {
+    return labId == "ch09_solid_pressure" ||
+           labId == "ch09_liquid_vessels" ||
+           labId == "ch09_atmos_pressure" ||
+           labId == "ch09_buoyancy_depth" ||
+           labId == "ch09_float_boat";
+}
+
+bool IsCh10Lab(std::string_view labId) noexcept {
+    return labId == "ch10_molecule_zoom" ||
+           labId == "ch10_electrostatic" ||
+           labId == "bench_219" ||
+           labId == "bench_220" ||
+           labId == "bench_221";
+}
+
 } // namespace
 
 LabSessionManager::LabSessionManager(
@@ -339,6 +372,18 @@ ILabEngine* LabSessionManager::ActiveEngine() noexcept {
     if (IsCh4Lab(activeLabId_)) {
         return &ch4Engine_;
     }
+    if (IsCh6Lab(activeLabId_)) {
+        return &ch6Engine_;
+    }
+    if (IsCh78Lab(activeLabId_)) {
+        return &ch78Engine_;
+    }
+    if (IsCh9Lab(activeLabId_)) {
+        return &ch9Engine_;
+    }
+    if (IsCh10Lab(activeLabId_)) {
+        return &ch10Engine_;
+    }
     return &ch5Engine_;
 }
 
@@ -354,6 +399,18 @@ const ILabEngine* LabSessionManager::ActiveEngine() const noexcept {
     }
     if (IsCh4Lab(activeLabId_)) {
         return &ch4Engine_;
+    }
+    if (IsCh6Lab(activeLabId_)) {
+        return &ch6Engine_;
+    }
+    if (IsCh78Lab(activeLabId_)) {
+        return &ch78Engine_;
+    }
+    if (IsCh9Lab(activeLabId_)) {
+        return &ch9Engine_;
+    }
+    if (IsCh10Lab(activeLabId_)) {
+        return &ch10Engine_;
     }
     return &ch5Engine_;
 }
@@ -390,6 +447,69 @@ bool LabSessionManager::SwitchLab(std::string_view labId) {
         activeLabId_ = "ch04_white_gas";
     } else if (labId == "ch05_dual_graph") {
         activeLabId_ = "ch05_dual_graph";
+    } else if (labId == "ch06_balance_measure") {
+        ch6Engine_.SetLabMode(DensityLabMode::BalanceMeasure);
+        activeLabId_ = "ch06_balance_measure";
+    } else if (labId == "ch06_density_cut") {
+        ch6Engine_.SetLabMode(DensityLabMode::DensityCut);
+        activeLabId_ = "ch06_density_cut";
+    } else if (labId == "ch06_density_error") {
+        ch6Engine_.SetLabMode(DensityLabMode::DensityError);
+        activeLabId_ = "ch06_density_error";
+    } else if (labId == "bench_204") {
+        ch6Engine_.SetLabMode(DensityLabMode::Attributes);
+        activeLabId_ = "bench_204";
+    } else if (labId == "bench_205") {
+        ch78Engine_.SetLabMode(MechanicsLabMode::ElasticSpring);
+        activeLabId_ = "bench_205";
+    } else if (labId == "ch07_gravity_slope") {
+        ch78Engine_.SetLabMode(MechanicsLabMode::GravitySlope);
+        activeLabId_ = "ch07_gravity_slope";
+    } else if (labId == "ch07_friction_bench") {
+        ch78Engine_.SetLabMode(MechanicsLabMode::FrictionBench);
+        activeLabId_ = "ch07_friction_bench";
+    } else if (labId == "bench_208") {
+        ch78Engine_.SetLabMode(MechanicsLabMode::InteractionPair);
+        activeLabId_ = "bench_208";
+    } else if (labId == "ch08_balance_pair") {
+        ch78Engine_.SetLabMode(MechanicsLabMode::BalancePair);
+        activeLabId_ = "ch08_balance_pair";
+    } else if (labId == "ch08_galileo_track") {
+        ch78Engine_.SetLabMode(MechanicsLabMode::GalileoTrack);
+        activeLabId_ = "ch08_galileo_track";
+    } else if (labId == "ch08_inertia_brake") {
+        ch78Engine_.SetLabMode(MechanicsLabMode::InertiaBrake);
+        activeLabId_ = "ch08_inertia_brake";
+    } else if (labId == "ch09_solid_pressure") {
+        ch9Engine_.SetLabMode(FluidLabMode::SolidPressure);
+        activeLabId_ = "ch09_solid_pressure";
+    } else if (labId == "ch09_liquid_vessels") {
+        ch9Engine_.SetLabMode(FluidLabMode::LiquidVessels);
+        activeLabId_ = "ch09_liquid_vessels";
+    } else if (labId == "ch09_atmos_pressure") {
+        ch9Engine_.SetLabMode(FluidLabMode::AtmosPressure);
+        activeLabId_ = "ch09_atmos_pressure";
+    } else if (labId == "ch09_buoyancy_depth") {
+        ch9Engine_.SetLabMode(FluidLabMode::BuoyancyDepth);
+        activeLabId_ = "ch09_buoyancy_depth";
+    } else if (labId == "ch09_float_boat") {
+        ch9Engine_.SetLabMode(FluidLabMode::FloatBoat);
+        activeLabId_ = "ch09_float_boat";
+    } else if (labId == "ch10_molecule_zoom") {
+        ch10Engine_.SetLabMode(MicroCosmicLabMode::MoleculeZoom);
+        activeLabId_ = "ch10_molecule_zoom";
+    } else if (labId == "ch10_electrostatic") {
+        ch10Engine_.SetLabMode(MicroCosmicLabMode::Electrostatic);
+        activeLabId_ = "ch10_electrostatic";
+    } else if (labId == "bench_219") {
+        ch10Engine_.SetLabMode(MicroCosmicLabMode::AtomStructure);
+        activeLabId_ = "bench_219";
+    } else if (labId == "bench_220") {
+        ch10Engine_.SetLabMode(MicroCosmicLabMode::SolarSystem);
+        activeLabId_ = "bench_220";
+    } else if (labId == "bench_221") {
+        ch10Engine_.SetLabMode(MicroCosmicLabMode::UniverseScale);
+        activeLabId_ = "bench_221";
     } else {
         return false;
     }

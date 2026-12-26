@@ -120,6 +120,23 @@ public partial class MainWindow : Window
     public string SectionLabel2 { get; set; } = "";
     public string SectionLabel3 { get; set; } = "";
     public string SectionLabel4 { get; set; } = "";
+    public string BookFilterAllLabel { get; set; } = "全部 15 项";
+    public string BookHeadingText { get; set; } = "物理迷思本 · 八上 15 项";
+    public string TermSwitchLabel { get; set; } = "八上 | 切八下";
+    public string G8BSecLabel0 { get; set; } = "";
+    public string G8BSecLabel1 { get; set; } = "";
+    public string G8BSecLabel2 { get; set; } = "";
+    public string G8BSecLabel3 { get; set; } = "";
+    public string G8BSecLabel4 { get; set; } = "";
+    public string G8BCaseLabel0 { get; set; } = "";
+    public string G8BCaseLabel1 { get; set; } = "";
+    public string G8BCaseLabel2 { get; set; } = "";
+    public string G8BChoiceLabel0 { get; set; } = "";
+    public string G8BChoiceLabel1 { get; set; } = "";
+    public string G8BChoiceLabel2 { get; set; } = "";
+    public string G8BSolutionLabel { get; set; } = "查看参考思路";
+    public string G8BAdvanceLabel { get; set; } = "完成观察并作答";
+    public string G8BToggleGLabel { get; set; } = "g = 10.0 N/kg";
     public string CaseLabel0 { get; set; } = "";
     public string CaseLabel1 { get; set; } = "";
     public string CaseLabel2 { get; set; } = "";
@@ -129,6 +146,7 @@ public partial class MainWindow : Window
     public string StudyLabLabel { get; set; } = "";
     public string StudyAdvanceLabel { get; set; } = "";
 
+    public int TermMode { get; private set; } = 0; // 0=G8A (Ch1-5), 1=G8B (Ch6-10)
     public int ActiveRoute { get; private set; } = 0; // 0=Map, 1..5=Ch1..5, 7=Extra, 8=Lessons, 9=Book, 10=Capstone
     public InquiryLabState StateCh1 { get; private set; }
     public InquiryLabState StateCh2 { get; private set; }
@@ -148,6 +166,7 @@ public partial class MainWindow : Window
     public Ch5MotionController Ch5 { get; private set; }
     public SocraticTutorController Tutor { get; private set; }
     public BookAndMapCoordinator BookMap { get; private set; }
+    public G8BWorkbenchController G8B { get; private set; }
 
     public MainWindow()
     {
@@ -172,6 +191,7 @@ public partial class MainWindow : Window
         Ch5 = new Ch5MotionController(this);
         Tutor = new SocraticTutorController(this);
         BookMap = new BookAndMapCoordinator(this, Study);
+        G8B = new G8BWorkbenchController(this);
 
         Instruments.Wire();
         Stage.Wire();
@@ -188,6 +208,7 @@ public partial class MainWindow : Window
         Ch4.Wire();
         Ch5.Wire();
         Tutor.Wire();
+        G8B.Wire();
 
         Ch5.ApplyMode(0);
         Ch4.Sync();
@@ -213,6 +234,53 @@ public partial class MainWindow : Window
         if (Study.ImportState(state))
         {
             StudySummary();
+        }
+    }
+
+    public string ExportStudyStateG8B() { return G8B != null ? G8B.Store.ExportState() : ""; }
+
+    public void ImportStudyStateG8B(string state)
+    {
+        if (G8B != null && G8B.Store.ImportState(state))
+        {
+            if (TermMode == 1 && PanelG8BMap != null && PanelG8BMap.Visibility == Visibility.Visible)
+            {
+                G8B.OpenMap();
+            }
+        }
+    }
+
+    public void HideAllPanels()
+    {
+        if (PanelCourseMap != null) { PanelCourseMap.Visibility = Visibility.Collapsed; }
+        if (PanelExtra != null) { PanelExtra.Visibility = Visibility.Collapsed; }
+        if (PanelLessons != null) { PanelLessons.Visibility = Visibility.Collapsed; }
+        if (PanelCapstone != null) { PanelCapstone.Visibility = Visibility.Collapsed; }
+        if (PanelMisconceptionBook != null) { PanelMisconceptionBook.Visibility = Visibility.Collapsed; }
+        if (PanelWorkbench != null) { PanelWorkbench.Visibility = Visibility.Collapsed; }
+        if (PanelG8BMap != null) { PanelG8BMap.Visibility = Visibility.Collapsed; }
+        if (PanelG8BLessons != null) { PanelG8BLessons.Visibility = Visibility.Collapsed; }
+        if (PanelG8BCapstone != null) { PanelG8BCapstone.Visibility = Visibility.Collapsed; }
+        if (PanelG8BWorkbench != null) { PanelG8BWorkbench.Visibility = Visibility.Collapsed; }
+    }
+
+    public void ToggleSemester()
+    {
+        TermMode = 1 - TermMode;
+        if (NavStripG8A != null) { NavStripG8A.Visibility = TermMode == 0 ? Visibility.Visible : Visibility.Collapsed; }
+        if (NavStripG8B != null) { NavStripG8B.Visibility = TermMode == 1 ? Visibility.Visible : Visibility.Collapsed; }
+        if (BtnBookFilterAll != null) { BookFilterAllLabel = TermMode == 1 ? "全部 18 项" : "全部 15 项"; }
+        BookHeadingText = TermMode == 1 ? "物理迷思本 · 八下 18 项" : "物理迷思本 · 八上 15 项";
+        TermSwitchLabel = TermMode == 1 ? "八下 | 切八上" : "八上 | 切八下";
+        if (TermMode == 1)
+        {
+            if (Ch1 != null) { Ch1.StopAudioAndMicSilent(); }
+            if (G8B != null) { G8B.OpenMap(); }
+        }
+        else
+        {
+            if (G8B != null) { G8B.CloseTransferModal(); }
+            this.SwitchRoute(0);
         }
     }
 
@@ -257,6 +325,7 @@ public partial class MainWindow : Window
             Ch1.StopAudioAndMicSilent();
         }
         ActiveRoute = route;
+        HideAllPanels();
         PanelExtra.Visibility = route == 7 ? Visibility.Visible : Visibility.Collapsed;
         PanelLessons.Visibility = route == 8 ? Visibility.Visible : Visibility.Collapsed;
         PanelCapstone.Visibility = route == 10 ? Visibility.Visible : Visibility.Collapsed;
@@ -292,7 +361,7 @@ public partial class MainWindow : Window
         if (route == 9)
         {
             BookMap.RefreshMisconceptionBookView();
-            TelemetryReadout = "我的物理迷思本 | 全 5 章优先级排序";
+            TelemetryReadout = TermMode == 1 ? "我的物理迷思本 | 八下 18 项优先级排序" : "我的物理迷思本 | 全 5 章优先级排序";
             BindingEngine.Flush();
             return;
         }
