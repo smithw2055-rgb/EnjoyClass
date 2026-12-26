@@ -1,18 +1,68 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
   <defs>
-    <linearGradient id="rampMetal" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#3c556a"/>
-      <stop offset="50%" stop-color="#8da7b8"/>
-      <stop offset="100%" stop-color="#2a3f51"/>
+    <linearGradient id="rampMetal" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#2c4154"/>
+      <stop offset="46%" stop-color="#87a2b6"/>
+      <stop offset="100%" stop-color="#223545"/>
     </linearGradient>
-    <linearGradient id="blockAmber" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffd28a"/>
-      <stop offset="100%" stop-color="#c47a27"/>
+    <linearGradient id="blockWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd591"/>
+      <stop offset="55%" stop-color="#d48938"/>
+      <stop offset="100%" stop-color="#7c4718"/>
+    </linearGradient>
+    <linearGradient id="steelBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#394f62"/>
+      <stop offset="35%" stop-color="#c3dae6"/>
+      <stop offset="70%" stop-color="#6e889b"/>
+      <stop offset="100%" stop-color="#273949"/>
     </linearGradient>
   </defs>
-  <line x1="60" y1="362" x2="780" y2="362" stroke="#3c5a73" stroke-opacity="0.6" stroke-width="1.5"/>
-  <polygon points="140,360 640,360 640,148" fill="url(#rampMetal)" fill-opacity="0.55" stroke="#38d9f5" stroke-width="2"/>
-  <rect x="348" y="206" width="76" height="48" rx="6" fill="url(#blockAmber)" transform="rotate(-23 386 230)"/>
-  <line x1="386" y1="230" x2="386" y2="342" stroke="#ffb65e" stroke-width="4"/>
-  <polygon points="386,352 378,334 394,334" fill="#ffb65e"/>
+
+  <!-- Bench Surface & Shadow -->
+  <line x1="48" y1="368" x2="792" y2="368" stroke="#2c4962" stroke-width="1.8"/>
+  <ellipse cx="384" cy="368" rx="260" ry="14" fill="#030910" fill-opacity="0.72"/>
+
+  <!-- Protractor Angle Arc at Left Hinge -->
+  <path d="M196,366 A66,66 0 0,0 189,336" fill="none" stroke="#38d9f5" stroke-width="2.2" stroke-opacity="0.8"/>
+
+  <!-- Inclined Plane Assembly -->
+  <g id="InclineRamp" data-pivot="130,366">
+    <polygon points="130,366 632,366 632,146" fill="url(#rampMetal)" fill-opacity="0.58" stroke="#53dfed" stroke-opacity="0.75" stroke-width="2.2"/>
+    <line x1="130" y1="364" x2="632" y2="144" stroke="#e4f1f8" stroke-width="5" stroke-linecap="round"/>
+    <rect x="614" y="146" width="24" height="220" rx="4" fill="url(#steelBody)"/>
+    <circle cx="130" cy="366" r="10" fill="#ffb65e" stroke="#182535" stroke-width="2"/>
+  </g>
+
+  <!-- Sliding Block & Normal Axis -->
+  <g id="RampBlock" data-pivot="382,232">
+    <rect x="334" y="200" width="96" height="54" rx="7" fill="url(#blockWood)" stroke="#ffe8c2" stroke-opacity="0.6" stroke-width="1.4" transform="rotate(-23.7 382 227)"/>
+    <circle cx="382" cy="227" r="6" fill="#ffffff" stroke="#182535" stroke-width="2"/>
+  </g>
+
+  <!-- Slope Normal Reference Axis (Cyan Dashed) -->
+  <g id="NormalAxis" data-pivot="382,227">
+    <line x1="382" y1="227" x2="432" y2="340" stroke="#38d9f5" stroke-width="2.4" stroke-dasharray="6,5"/>
+    <polygon points="436,349 422,336 436,330" fill="#38d9f5"/>
+  </g>
+
+  <!-- Strictly Vertical Gravity Plumb Line (Amber) -->
+  <g id="PlumbLine" data-pivot="382,227">
+    <line x1="382" y1="227" x2="382" y2="352" stroke="#ffb65e" stroke-width="4.2" stroke-linecap="round"/>
+    <polygon points="382,364 373,344 391,344" fill="#ffb65e"/>
+    <circle cx="382" cy="356" r="7" fill="#ffd28a" stroke="#7c4718" stroke-width="1.5"/>
+  </g>
+
+  <!-- Right Spring Dynamometer Reference -->
+  <g id="SpringGauge" data-pivot="726,216">
+    <rect x="702" y="96" width="48" height="214" rx="10" fill="url(#steelBody)" stroke="#c7dfec" stroke-opacity="0.45" stroke-width="1.4"/>
+    <rect x="712" y="114" width="28" height="176" rx="4" fill="#0f1e2c"/>
+    <line x1="714" y1="130" x2="726" y2="130" stroke="#53dfed" stroke-width="1.6"/>
+    <line x1="714" y1="160" x2="726" y2="160" stroke="#e8f4fc" stroke-width="1.4"/>
+    <line x1="714" y1="190" x2="726" y2="190" stroke="#53dfed" stroke-width="1.6"/>
+    <line x1="714" y1="220" x2="726" y2="220" stroke="#e8f4fc" stroke-width="1.4"/>
+    <line x1="714" y1="250" x2="726" y2="250" stroke="#53dfed" stroke-width="1.6"/>
+    <rect x="710" y="186" width="32" height="5" rx="2" fill="#ffb65e"/>
+    <circle cx="726" cy="84" r="11" fill="none" stroke="#c3dae6" stroke-width="3.5"/>
+    <path d="M726,310 L726,334 C726,348 742,348 742,336" fill="none" stroke="#c3dae6" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
 </svg>

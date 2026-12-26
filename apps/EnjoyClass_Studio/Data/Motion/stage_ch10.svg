@@ -1,16 +1,64 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
   <defs>
     <radialGradient id="nucleusGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fff1cc"/>
-      <stop offset="45%" stop-color="#ffb65e"/>
+      <stop offset="0%" stop-color="#fff4cf"/>
+      <stop offset="42%" stop-color="#ffb65e" stop-opacity="0.88"/>
       <stop offset="100%" stop-color="#ffb65e" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="glassBell" cx="38%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#d2f6ff" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#3a98bd" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#8ae2ff" stop-opacity="0.36"/>
+    </radialGradient>
+    <linearGradient id="brassRod" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c541f"/>
+      <stop offset="45%" stop-color="#ffe8a6"/>
+      <stop offset="100%" stop-color="#805620"/>
+    </linearGradient>
+    <linearGradient id="steelStand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c3dbe8"/>
+      <stop offset="55%" stop-color="#4e697d"/>
+      <stop offset="100%" stop-color="#1b2b3a"/>
+    </linearGradient>
   </defs>
-  <ellipse cx="420" cy="220" rx="220" ry="74" fill="none" stroke="#38d9f5" stroke-opacity="0.7" stroke-width="2.2"/>
-  <ellipse cx="420" cy="220" rx="220" ry="74" fill="none" stroke="#4cdcc9" stroke-opacity="0.7" stroke-width="2.2" transform="rotate(60 420 220)"/>
-  <ellipse cx="420" cy="220" rx="220" ry="74" fill="none" stroke="#38d9f5" stroke-opacity="0.6" stroke-width="2.2" transform="rotate(-60 420 220)"/>
-  <circle cx="420" cy="220" r="54" fill="url(#nucleusGlow)"/>
-  <circle cx="420" cy="220" r="18" fill="#ffb65e"/>
-  <circle cx="640" cy="220" r="9" fill="#38d9f5"/>
-  <circle cx="310" cy="28" r="9" fill="#4cdcc9"/>
+
+  <!-- Left Half: Rutherford Atomic Orbital Rig -->
+  <g id="AtomNucleus" data-pivot="268,218">
+    <g id="Orbit1" data-pivot="268,218">
+      <ellipse cx="268" cy="218" rx="176" ry="62" fill="none" stroke="#38d9f5" stroke-opacity="0.72" stroke-width="2.2"/>
+      <circle cx="444" cy="218" r="8" fill="#38d9f5" stroke="#ffffff" stroke-width="1.2"/>
+    </g>
+    <g id="Orbit2" data-pivot="268,218">
+      <ellipse cx="268" cy="218" rx="176" ry="62" fill="none" stroke="#4cdcc9" stroke-opacity="0.72" stroke-width="2.2" transform="rotate(60 268 218)"/>
+      <ellipse cx="268" cy="218" rx="176" ry="62" fill="none" stroke="#38d9f5" stroke-opacity="0.62" stroke-width="2.2" transform="rotate(-60 268 218)"/>
+      <circle cx="180" cy="66" r="8" fill="#4cdcc9" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="356" cy="370" r="8" fill="#38d9f5" stroke="#ffffff" stroke-width="1.2"/>
+    </g>
+    <circle cx="268" cy="218" r="56" fill="url(#nucleusGlow)"/>
+    <circle cx="262" cy="212" r="11" fill="#ff7469"/>
+    <circle cx="276" cy="214" r="11" fill="#9db1c6"/>
+    <circle cx="268" cy="226" r="11" fill="#ffb65e"/>
+  </g>
+
+  <!-- Right Half: Gold-Leaf Electroscope Rig -->
+  <g id="ElectroscopeAssembly" data-pivot="642,240">
+    <ellipse cx="642" cy="372" rx="94" ry="12" fill="#030910" fill-opacity="0.7"/>
+    <rect x="574" y="346" width="136" height="22" rx="6" fill="url(#steelStand)"/>
+    <!-- Glass Housing -->
+    <circle cx="642" cy="252" r="94" fill="url(#glassBell)" stroke="#a8e8ff" stroke-opacity="0.75" stroke-width="2.4"/>
+    <path d="M568,220 A78,78 0 0,1 620,174" fill="none" stroke="#e8fbff" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
+    <!-- Insulating Stopper & Metal Rod -->
+    <rect x="626" y="146" width="32" height="22" rx="4" fill="#233748" stroke="#53dfed" stroke-opacity="0.45" stroke-width="1.2"/>
+    <rect x="637" y="114" width="10" height="142" rx="3" fill="url(#brassRod)"/>
+    <g id="ElectroscopeKnob" data-pivot="642,102">
+      <circle cx="642" cy="102" r="22" fill="url(#brassRod)" stroke="#fff4cf" stroke-opacity="0.6" stroke-width="1.4"/>
+    </g>
+    <!-- Gold Foils (Pivot at Rod Tip 642,254) -->
+    <g id="ElectroscopeFoilL" data-pivot="642,254">
+      <line x1="642" y1="254" x2="610" y2="314" stroke="#ffd268" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+    <g id="ElectroscopeFoilR" data-pivot="642,254">
+      <line x1="642" y1="254" x2="674" y2="314" stroke="#ffd268" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+  </g>
 </svg>
