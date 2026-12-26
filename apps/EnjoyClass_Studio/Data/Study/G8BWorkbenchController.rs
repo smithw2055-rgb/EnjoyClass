@@ -9,7 +9,8 @@ import RealScript.Math;
 // - Course map (Ch6-10 mastery)
 // - 21-section synchronized lesson reader with 4 mandatory evidence gates (6.3, 7.3, 8.2, 9.4)
 // - 9-item Capstone & interdisciplinary practice view (INTRO-B, CAP-06..10, PRJ-06/08/09)
-// - 3-column workbench driving SpringLabCanvas + lab11..15.amob MotionView + g=10/9.8 switch
+// - 3-column workbench driving modular SpringLabCanvas + lab11..15.amob MotionView + g=10/9.8 switch
+// - Bidirectional F_buoy-h curve scrubbing in Ch9 SubMode 3
 // - 18-tag Misconception Book integration & dual-gate transfer modal routing
 public class G8BWorkbenchController
 {
@@ -106,7 +107,16 @@ public class G8BWorkbenchController
             if (Store.CapstoneEvidence[_capIdx] != "") { _win.G8BCapRef.Text = G8BCapstone.At(_capIdx)[4]; }
         }; }
 
-        // Workbench controls
+        // Workbench controls + Ch9 F_buoy-h bidirectional curve scrubbing
+        if (_win.G8BCanvas != null)
+        {
+            _win.G8BCanvas.OnDepthScrubbed = (float depthCm) => {
+                ParamA = Math.Clampf(depthCm, 0.0f, 30.0f);
+                DispatchCore("param_a", ParamA, "");
+                RecordGateEvidenceIfApplicable();
+                SyncCanvas();
+            };
+        }
         if (_win.BtnG8BSubPrev != null) { _win.BtnG8BSubPrev.Click += (object s, RoutedEventArgs e) => { CycleSubMode(-1); }; }
         if (_win.BtnG8BSubNext != null) { _win.BtnG8BSubNext.Click += (object s, RoutedEventArgs e) => { CycleSubMode(1); }; }
         if (_win.BtnG8BToggleG != null) { _win.BtnG8BToggleG.Click += (object s, RoutedEventArgs e) => {
