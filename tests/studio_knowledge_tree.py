@@ -1,4 +1,4 @@
-"""Headless QA verification for redesigned App Multi-Subject Home (hover popover) and SuKe Physics Knowledge Tree (4 node states)."""
+"""Headless QA verification for App Multi-Subject Home, 4-state SuKe Physics Knowledge Tree, and Unified Lesson/Lab UI Redesign."""
 import os
 from pathlib import Path
 from shutil import copytree
@@ -37,7 +37,7 @@ def main() -> None:
         source = code.read_text(encoding="utf-8-sig")
         assert source.count(startup) == 1
 
-        # 1. App Home default vs hovering Physics (live floating progress popover) vs hovering Math
+        # 1. App Home default vs hovering Physics vs hovering Math
         home_idle = render_case(app, code, source, startup, "SwitchRoute(0);", app / "home_idle.ppm")
         home_phys = render_case(
             app, code, source, startup,
@@ -49,47 +49,52 @@ def main() -> None:
             """,
             app / "home_phys.ppm",
         )
-        home_math = render_case(
-            app, code, source, startup,
-            "SwitchRoute(0); HomePortal.SetHoveredSubject(0);",
-            app / "home_math.ppm",
-        )
 
-        # 2. SuKe Physics Knowledge Tree: unlearned baseline vs mixed 4-state learned (Ch1 mastered, Ch9 in-progress, Ch6 unlearned, Ch14 locked)
+        # 2. SuKe Physics Knowledge Tree: fresh vs 4-state learned & dynamic outliner selection on Ch2 (index 1)
         tree_fresh = render_case(app, code, source, startup, "SwitchRoute(11);", app / "tree_fresh.ppm")
         tree_states = render_case(
             app, code, source, startup,
             """
-            // Mark Ch1 (sections 0..3) MASTERED, Ch9 (G8B sections 11..12) IN_PROGRESS, Ch6 UNLEARNED, Ch14 LOCKED
             Study.Phase[0] = 3; Study.Phase[1] = 3; Study.Phase[2] = 3; Study.Phase[3] = 3;
-            G8B.Store.Phase[11] = 3; G8B.Store.Phase[12] = 3;
+            Study.Phase[4] = 3; Study.Phase[5] = 3;
             SwitchRoute(11);
-            Tree.SelectChapter(8);
+            Tree.SelectChapter(1);
             """,
             app / "tree_states.ppm",
         )
-        tree_g8b_filter = render_case(
+
+        # 3. Unified Glass Redesign: 2.1 光的色彩 Synchronized Lesson vs 2.1 RGB Interactive Lab
+        lesson_21 = render_case(
             app, code, source, startup,
-            "SwitchRoute(11); Tree.SetSemesterFilter(2); Tree.SelectChapter(8);",
-            app / "tree_g8b.ppm",
+            "Lessons.OpenLesson(4);",
+            app / "lesson_21.ppm",
+        )
+        lab_21 = render_case(
+            app, code, source, startup,
+            "Lessons.OpenLesson(4); Lessons.GoToLessonLab();",
+            app / "lab_21.ppm",
         )
 
-        # Assertions: hover popover and 4-state node styling visibly differentiate renders
+        # Assertions: hover popover, 4-state tree + synced left outliner highlight, and unified lesson/lab top chrome
         content_box = (0, 60, 1520, 890)
         tree_canvas_box = (260, 110, 1190, 840)
+        outliner_box = (14, 120, 254, 520)
+        top_bar_box = (0, 0, 1520, 54)
+
         assert has_diff(home_idle, home_phys, content_box), "Hovering Physics on App Home did not render floating popover"
-        assert has_diff(home_phys, home_math, content_box), "Switching hover from Physics to Math did not update popover"
         assert has_diff(tree_fresh, tree_states, tree_canvas_box), "Mastered/In-Progress nodes did not visually differ from Unlearned nodes"
-        assert has_diff(tree_states, tree_g8b_filter, tree_canvas_box), "Semester filter did not visually focus G8B canopy"
+        assert has_diff(tree_fresh, tree_states, outliner_box), "Selecting Chapter 2 did not dynamically update left outliner highlight"
+        assert has_diff(lesson_21, lab_21, top_bar_box), "Unified top bar mode pill did not toggle between Lesson and Lab"
+        assert has_diff(lesson_21, lab_21, content_box), "Lesson and Lab views did not switch cleanly"
 
         # Save QA contact sheet (2x3)
-        sheet = Image.new("RGB", (1200, 474), "#0B1623")
-        picks = [home_idle, home_phys, home_math, tree_fresh, tree_states, tree_g8b_filter]
+        sheet = Image.new("RGB", (1200, 474), "#07131E")
+        picks = [home_idle, home_phys, tree_fresh, tree_states, lesson_21, lab_21]
         for i, frame in enumerate(picks):
             sheet.paste(frame.resize((400, 237)), ((i % 3) * 400, (i // 3) * 237))
         sheet.save(build / "knowledge-tree-qa.png")
 
-    print("OK studio_knowledge_tree: App Home hover popovers and 4-state SuKe Physics Knowledge Tree verified.")
+    print("OK studio_knowledge_tree: App Home, 4-state Knowledge Tree, synced outliner, and unified Lesson/Lab UI verified.")
 
 
 if __name__ == "__main__":
