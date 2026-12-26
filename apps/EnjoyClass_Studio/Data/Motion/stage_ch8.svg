@@ -1,18 +1,74 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
   <defs>
     <linearGradient id="railGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#d7eefb"/>
-      <stop offset="50%" stop-color="#69889e"/>
-      <stop offset="100%" stop-color="#223544"/>
+      <stop offset="0%" stop-color="#e3f3fc"/>
+      <stop offset="35%" stop-color="#7c99ae"/>
+      <stop offset="72%" stop-color="#304658"/>
+      <stop offset="100%" stop-color="#192836"/>
+    </linearGradient>
+    <linearGradient id="cartBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#69ebff"/>
+      <stop offset="52%" stop-color="#1d9ec4"/>
+      <stop offset="100%" stop-color="#0f5370"/>
+    </linearGradient>
+    <radialGradient id="tireGrad" cx="35%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#8da6b8"/>
+      <stop offset="55%" stop-color="#2c3e4f"/>
+      <stop offset="100%" stop-color="#0d1722"/>
+    </radialGradient>
+    <linearGradient id="trailGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4cdcc9" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#4cdcc9" stop-opacity="0.85"/>
     </linearGradient>
   </defs>
-  <line x1="56" y1="342" x2="784" y2="342" stroke="#3c5a73" stroke-width="2"/>
-  <rect x="82" y="286" width="676" height="22" rx="4" fill="url(#railGrad)"/>
-  <rect x="260" y="232" width="128" height="44" rx="8" fill="#38d9f5" fill-opacity="0.88"/>
-  <circle cx="290" cy="280" r="14" fill="#182535" stroke="#e4f1f8" stroke-width="3"/>
-  <circle cx="358" cy="280" r="14" fill="#182535" stroke="#e4f1f8" stroke-width="3"/>
-  <line x1="400" y1="254" x2="438" y2="254" stroke="#4cdcc9" stroke-width="4"/>
-  <line x1="452" y1="254" x2="490" y2="254" stroke="#4cdcc9" stroke-width="4"/>
-  <line x1="504" y1="254" x2="540" y2="254" stroke="#4cdcc9" stroke-width="4"/>
-  <polygon points="552,254 532,244 532,264" fill="#4cdcc9"/>
+
+  <!-- Floor Line & Rail Shadow -->
+  <line x1="44" y1="354" x2="796" y2="354" stroke="#2c4962" stroke-width="1.8"/>
+  <ellipse cx="420" cy="354" rx="346" ry="13" fill="#030910" fill-opacity="0.72"/>
+
+  <!-- Galileo Frictionless Air-Track Rail -->
+  <g id="AirTrack" data-pivot="420,304">
+    <rect x="78" y="324" width="38" height="28" rx="4" fill="#233748"/>
+    <rect x="724" y="324" width="38" height="28" rx="4" fill="#233748"/>
+    <rect x="64" y="294" width="712" height="32" rx="6" fill="url(#railGrad)" stroke="#cce5f2" stroke-opacity="0.4" stroke-width="1.2"/>
+    <!-- Millimeter Scale Ticks -->
+    <line x1="110" y1="296" x2="110" y2="310" stroke="#0d1a26" stroke-width="1.6"/>
+    <line x1="190" y1="296" x2="190" y2="306" stroke="#0d1a26" stroke-width="1.2"/>
+    <line x1="270" y1="296" x2="270" y2="310" stroke="#0d1a26" stroke-width="1.6"/>
+    <line x1="350" y1="296" x2="350" y2="306" stroke="#0d1a26" stroke-width="1.2"/>
+    <line x1="430" y1="296" x2="430" y2="310" stroke="#0d1a26" stroke-width="1.6"/>
+    <line x1="510" y1="296" x2="510" y2="306" stroke="#0d1a26" stroke-width="1.2"/>
+    <line x1="590" y1="296" x2="590" y2="310" stroke="#0d1a26" stroke-width="1.6"/>
+    <line x1="670" y1="296" x2="670" y2="306" stroke="#0d1a26" stroke-width="1.2"/>
+    <line x1="750" y1="296" x2="750" y2="310" stroke="#0d1a26" stroke-width="1.6"/>
+    <!-- End Bumper -->
+    <rect x="760" y="256" width="16" height="42" rx="3" fill="#ffb65e"/>
+  </g>
+
+  <!-- Motion Speed Trail -->
+  <g id="SpeedTrail" data-pivot="226,258">
+    <rect x="116" y="244" width="124" height="6" rx="3" fill="url(#trailGrad)"/>
+    <rect x="140" y="260" width="100" height="4" rx="2" fill="url(#trailGrad)" fill-opacity="0.7"/>
+  </g>
+
+  <!-- Galileo Lab Cart Rig -->
+  <g id="GalileoCart" data-pivot="316,258">
+    <rect x="242" y="226" width="148" height="48" rx="9" fill="url(#cartBody)" stroke="#d9f7ff" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect x="262" y="216" width="108" height="12" rx="4" fill="#d9eef8" fill-opacity="0.8"/>
+    <rect x="254" y="246" width="124" height="4" rx="2" fill="#0d2233" fill-opacity="0.5"/>
+    <g id="WheelBack" data-pivot="276,280">
+      <circle cx="276" cy="280" r="16" fill="url(#tireGrad)" stroke="#d9eef8" stroke-width="2.5"/>
+      <circle cx="276" cy="280" r="5" fill="#ffb65e"/>
+    </g>
+    <g id="WheelFront" data-pivot="356,280">
+      <circle cx="356" cy="280" r="16" fill="url(#tireGrad)" stroke="#d9eef8" stroke-width="2.5"/>
+      <circle cx="356" cy="280" r="5" fill="#ffb65e"/>
+    </g>
+  </g>
+
+  <!-- Constant Velocity Vector (F_net = 0) -->
+  <g id="VelocityArrow" data-pivot="404,250">
+    <line x1="406" y1="250" x2="544" y2="250" stroke="#4cdcc9" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="560,250 536,238 536,262" fill="#4cdcc9"/>
+  </g>
 </svg>
