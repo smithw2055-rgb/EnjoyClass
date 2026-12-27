@@ -440,12 +440,10 @@
                 </Border>
               </Grid>
 
-              <!-- Driving Inquiry Conflict Strip -->
               <Border Background="#1B212A" BorderBrush="#5C4424" BorderThickness="1" CornerRadius="9" Padding="12,8" Margin="0,0,0,10">
                 <TextBlock x:Name="StudyGoal" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="#FFD08A"/>
               </Border>
 
-              <!-- Animated Blueprint Observation Stage -->
               <Grid Margin="0,0,0,8">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0" Orientation="Horizontal">
@@ -478,13 +476,12 @@
                     <Border Width="3" Background="#FFB84D" CornerRadius="2" HorizontalAlignment="Left" Margin="0,2,0,2"/>
                     <StackPanel Orientation="Vertical" Margin="10,0,0,0">
                       <TextBlock Text="高频迷思避坑" FontSize="13" FontWeight="Bold" Foreground="#FFB84D" Margin="0,0,0,5"/>
-                      <TextBlock x:Name="StudyPitfallText" Text="{Binding StudyPitfallText}" Foreground="#FDE2B8" FontSize="12.5" TextWrapping="Wrap"/>
+                      <TextBlock x:Name="StudyPitfall" Text="{Binding StudyPitfallText}" Foreground="#FDE2B8" FontSize="12.5" TextWrapping="Wrap"/>
                     </StackPanel>
                   </Grid>
                 </Border>
               </Grid>
 
-              <!-- Compact Hands-On & Knowledge Link Footer -->
               <Border Background="#0B1927" BorderBrush="#1C344C" BorderThickness="1" CornerRadius="9" Padding="12,9" Margin="0,0,0,10">
                 <StackPanel Orientation="Vertical">
                   <TextBlock x:Name="StudyPractice" FontSize="12.5" TextWrapping="Wrap" Foreground="#C4DCEF" Margin="0,0,0,5"/>
@@ -523,7 +520,6 @@
                 </Grid>
               </Border>
 
-              <!-- TAB 1: QUIZ & MASTERY GATE -->
               <StackPanel x:Name="PanelLessonQuizTab" Orientation="Vertical">
                 <Grid Margin="0,0,0,10">
                   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -549,7 +545,6 @@
                 <TextBlock x:Name="StudySaveStatus" Foreground="#60819E" TextWrapping="Wrap" FontSize="11" Margin="0,8,0,0"/>
               </StackPanel>
 
-              <!-- TAB 2: CLASSROOM MISCONCEPTION Q&A -->
               <StackPanel x:Name="PanelLessonQaTab" Orientation="Vertical" Visibility="Collapsed">
                 <TextBlock Text="本节高频卡壳点 · 点击即问" Foreground="#FFB84D" FontSize="12.5" FontWeight="Bold" Margin="0,0,0,8"/>
                 <Button x:Name="BtnLessonQaChip0" Content="{Binding StudyQaChip0}" Background="#11263B" BorderBrush="#264C6D" Foreground="#E4F4FF" FontSize="12" Padding="10,7" Margin="0,0,0,6" HorizontalContentAlignment="Left"/>
@@ -987,7 +982,6 @@
           <ColumnDefinition Width="346"/>
         </Grid.ColumnDefinitions>
 
-        <!-- LEFT COMPACT SEMANTIC CONTROL PANEL -->
         <Border Grid.Column="0" Margin="0,0,10,0" Background="#0D1D2C" BorderBrush="#1C344C" BorderThickness="1" CornerRadius="12" Padding="12">
           <ScrollViewer VerticalScrollBarVisibility="Auto">
             <StackPanel Orientation="Vertical">
@@ -1017,7 +1011,6 @@
           </ScrollViewer>
         </Border>
 
-        <!-- CENTER HERO INTERACTIVE ANIMATED STAGE -->
         <Grid Grid.Column="1" Margin="0,0,10,0">
           <Grid.RowDefinitions><RowDefinition Height="42"/><RowDefinition Height="*"/></Grid.RowDefinitions>
           <Border Grid.Row="0" Background="#0D1D2C" BorderBrush="#1C344C" BorderThickness="1" CornerRadius="10" Padding="10,4" Margin="0,0,0,8">
@@ -1035,7 +1028,6 @@
           <kit:SpringLabCanvas x:Name="G8BCanvas" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
         </Grid>
 
-        <!-- RIGHT FLOATING GLASS AI SOCRATIC TUTOR & MISCONCEPTION Q&A PANEL (UI Mockup 2!) -->
         <Border Grid.Column="2" Background="#0D1D2C" BorderBrush="#1C344C" BorderThickness="1" CornerRadius="12" Padding="14">
           <ScrollViewer VerticalScrollBarVisibility="Auto">
             <StackPanel Orientation="Vertical">
@@ -1045,7 +1037,6 @@
                 <Button x:Name="BtnG8BReverseError" Grid.Column="1" Content="扮错挑战" Background="#2B2114" BorderBrush="#6B4D24" Foreground="#FFD08A" FontSize="11.5" Padding="9,4"/>
               </Grid>
 
-              <!-- Collapsible Blind Prediction Card (auto-collapses once locked!) -->
               <Border x:Name="G8BPredictionPanel" Background="#112437" BorderBrush="#264A69" BorderThickness="1" CornerRadius="10" Padding="10,9" Margin="0,0,0,10">
                 <StackPanel Orientation="Vertical">
                   <TextBlock Text="课前盲猜 · 锁存前概念" Foreground="#FFB84D" FontSize="11.5" FontWeight="Bold" Margin="0,0,0,4"/>
@@ -1058,12 +1049,10 @@
                 </StackPanel>
               </Border>
 
-              <!-- Socratic Dialogue Bubble -->
               <Border Background="#132538" BorderBrush="#2E5475" BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,0,0,10">
                 <TextBlock x:Name="G8BTutorMsg" Text="请先完成盲猜预测，再动手调节左侧参数观察物理现象变化。" Foreground="#EBF7FF" FontSize="12.5" TextWrapping="Wrap"/>
               </Border>
 
-              <!-- Single-Row Targeted Quick Chips -->
               <Grid Margin="0,0,0,10">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                 <Button x:Name="BtnG8BChip0" Grid.Column="0" Content="{Binding G8BChip0Label}" Background="#10253A" BorderBrush="#244766" Foreground="#A5D8F3" FontSize="11" Padding="4,5" Margin="0,0,3,0"/>
@@ -1071,14 +1060,12 @@
                 <Button x:Name="BtnG8BChip2" Grid.Column="2" Content="{Binding G8BChip2Label}" Background="#10253A" BorderBrush="#244766" Foreground="#A5D8F3" FontSize="11" Padding="4,5" Margin="3,0,0,0"/>
               </Grid>
 
-              <!-- Student Free-Text Question Input with Guardrail -->
               <Grid Margin="0,0,0,12">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <TextBox x:Name="TxtG8BStudentInput" Grid.Column="0" Text="{Binding G8BStudentInputText}" Padding="7,5" Margin="0,0,6,0"/>
                 <Button x:Name="BtnG8BSendInput" Grid.Column="1" Content="发送" Background="#134C66" BorderBrush="#38E2FF" Foreground="#F0FAFF" Padding="11,5"/>
               </Grid>
 
-              <!-- Bottom Action Row: One-Click Counterexample + Transfer Mastery Verification -->
               <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                 <Button x:Name="BtnG8BPresetAction" Grid.Column="0" Content="一键反例" Background="#11263B" BorderBrush="#264C6D" Foreground="#FFD08A" FontWeight="SemiBold" Padding="12,8" Margin="0,0,8,0"/>
