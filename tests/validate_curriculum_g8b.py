@@ -1,4 +1,4 @@
-"""Validate Grade 8 Spring (Ch6-Ch10) curriculum JSONs, editions, tutor rules, transfer banks, C++ tags, Q&A, and diagrams."""
+"""Validate Grade 8 Spring (Ch6-Ch10) curriculum JSONs, editions, tutor rules, transfer banks, C++ tags, Q&A, diagrams, and interactive labs."""
 import json
 import re
 from pathlib import Path
@@ -136,10 +136,22 @@ def main() -> None:
     lab_src = (kit / "SpringLabCanvas.rs").read_text(encoding="utf-8-sig")
     assert "void StepAnim(float dt)" in lab_src, "SpringLabCanvas.rs missing StepAnim(float dt)"
 
+    # Verify Ch6..Ch10 modular lab canvases P0 fixes & P1 lifelike upgrades
     ch6_src = (kit / "Ch6DensityCanvas.rs").read_text(encoding="utf-8-sig")
-    assert "V总=15cm³" in ch6_src and "weightsG = panSwapped ? 180.0f : 175.0f" in ch6_src, (
-        "Ch6DensityCanvas.rs must keep hollow-sphere and swapped-pan balance math self-consistent"
-    )
+    assert "class Ch6DensityRenderer" in ch6_src and "V总=15cm³" in ch6_src and "weightsG = panSwapped ? 180.0f : 175.0f" in ch6_src
+    assert "residueMl" in ch6_src and "float yMax = gasMode ? 16.0f : 178.0f;" in ch6_src and "modeTag % 5" in ch6_src
+
+    ch7_src = (kit / "Ch7ForceCanvas.rs").read_text(encoding="utf-8-sig")
+    assert "class Ch7ForceRenderer" in ch7_src and "重锤线" in ch7_src and "任意变速抽木板" in ch7_src and "双向等力拉等效张力" in ch7_src
+
+    ch8_src = (kit / "Ch8DynamicsCanvas.rs").read_text(encoding="utf-8-sig")
+    assert "class Ch8DynamicsRenderer" in ch8_src and "同高度释放" in ch8_src and "Math.Sqrtf(dist)" in ch8_src and "float lane2Y" in ch8_src
+
+    ch9_src = (kit / "Ch9FluidCanvas.rs").read_text(encoding="utf-8-sig")
+    assert "class Ch9FluidRenderer" in ch9_src and "wetBucketErr" in ch9_src and "int sub95 = modeTag % 3;" in ch9_src and "PRJ-06 简易密度计" in ch9_src
+
+    ch10_src = (kit / "Ch10CosmicCanvas.rs").read_text(encoding="utf-8-sig")
+    assert "class Ch10CosmicRenderer" in ch10_src and "近端异种感应电荷" in ch10_src and "c.SubMode == 2" in ch10_src and "c.SubMode == 3" in ch10_src and "c.SubMode == 4" in ch10_src
 
     ctrl_src = (root / "apps/EnjoyClass_Studio/Data/Study/G8BWorkbenchController.rs").read_text(encoding="utf-8-sig")
     for token in (
@@ -151,20 +163,16 @@ def main() -> None:
         "LessonQaCatalog.G8BControlLabels",
         "LessonQaCatalog.G8BFreeTextReply",
         "LessonQaCatalog.G8BReverseErrorPrompt",
+        "else { _win.SwitchRoute(11); }",
+        "set_gas_cylinder",
+        "set_rub_pair",
     ):
         assert token in ctrl_src, f"G8BWorkbenchController.rs missing required wiring: {token}"
-
-    # Verify Lesson 20 completion navigates back to G8B knowledge tree (not dead-end)
-    assert "else { OpenMap(); }" in ctrl_src, "G8BWorkbenchController.AdvanceLesson must return to G8B knowledge tree on section 20"
-
-    # Verify Ch6..Ch10 modular lab canvases exist and are referenced
-    for mod in ("Ch6DensityCanvas.rs", "Ch7ForceCanvas.rs", "Ch8DynamicsCanvas.rs", "Ch9FluidCanvas.rs", "Ch10CosmicCanvas.rs"):
-        assert (kit / mod).exists(), f"Missing modular G8B lab canvas: {mod}"
 
     print(
         f"OK G8B: {len(concepts)} concepts (DAG), {len(g8b_tags)} tags (33 total), "
         f"{len(edition_files)} editions, {len(rule_tags)} tutor rule sets, {total_items} transfer items, "
-        f"21 SpringLessons, targeted Q&A/pitfalls, lifelike diagrams, and 18-tag Socratic workbench validated."
+        f"21 SpringLessons, targeted Q&A/pitfalls, lifelike diagrams, and Ch6-Ch10 interactive labs validated."
     )
 
 

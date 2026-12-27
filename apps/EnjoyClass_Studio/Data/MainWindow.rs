@@ -73,10 +73,10 @@ public partial class MainWindow : Window
     public string TransferFeedbackText { get; set; } = "选择一个选项提交验收：答对消解迷思，答错提示关联数学前置。";
 
     // Lab-specific labels (G8A)
-    public string Ch1PlayLabel { get; set; } = "暂停振动";
-    public string Ch1AudioLabel { get; set; } = "声音：开";
-    public string Ch1MicLabel { get; set; } = "采人声";
-    public string Ch1CompareLabel { get; set; } = "对比：仿真";
+    public string Ch1PlayLabel { get; set; } = "捏住停振";
+    public string Ch1AudioLabel { get; set; } = "发声试听";
+    public string Ch1MicLabel { get; set; } = "采集人声";
+    public string Ch1CompareLabel { get; set; } = "仿真双轨";
     public string Ch1WaveFeatureText { get; set; } = "";
     public string Ch2ActionALabel { get; set; } = "拉远 240 cm";
     public string Ch2ActionBLabel { get; set; } = "拉近 80 cm";
@@ -91,7 +91,7 @@ public partial class MainWindow : Window
     public string Ch4ActionALabel { get; set; } = "冰 (0°C)";
     public string Ch4ActionBLabel { get; set; } = "石蜡";
     public string Ch4ActionCLabel { get; set; } = "酒精灯";
-    public string Ch4PlayLabel { get; set; } = "继续加热";
+    public string Ch4PlayLabel { get; set; } = "自动加热";
     public string Ch5PlayLabel { get; set; } = "播放";
     public string Ch5AccelLabel { get; set; } = "● 加速";
     public string Ch5UniformLabel { get; set; } = "匀速";
@@ -548,14 +548,29 @@ public partial class MainWindow : Window
             PredictionPromptText = "用力敲击音叉让声音变响时，示波器波形怎么变？";
             PredOptionALabel = "波峰变密 (频率变高)";
             PredOptionBLabel = "波峰变高 (振幅变大)";
-            Ch1.Sync();
+            Ch1.OnRouteEntered();
         }
         else if (route == 2)
         {
             Tutor.CoreClient.SwitchLab(Ch2.SubMode == 0 ? "ch02_plane_mirror" : (Ch2.SubMode == 1 ? "ch02_reflection_protractor" : "ch02_pinhole_shadow"));
-            PredictionPromptText = "同学从距平面镜 0.8 m 后退到 2.4 m 处，镜中像的实际高度会变小吗？";
-            PredOptionALabel = "会变小 (离远像小)";
-            PredOptionBLabel = "高度不变 (仅视角小)";
+            if (Ch2.SubMode == 1)
+            {
+                PredictionPromptText = "保持入射激光不动，平面镜转过 10°，反射光线会偏转多少度？";
+                PredOptionALabel = "也偏转 10°";
+                PredOptionBLabel = "偏转 20° (法线同步转)";
+            }
+            else if (Ch2.SubMode == 2)
+            {
+                PredictionPromptText = "把小圆孔换成小三角孔，光屏上的倒立烛焰像会变成三角形吗？";
+                PredOptionALabel = "变成三角形";
+                PredOptionBLabel = "仍是倒立烛焰像";
+            }
+            else
+            {
+                PredictionPromptText = "同学从距平面镜 0.8 m 后退到 2.4 m 处，镜中像的实际高度会变小吗？";
+                PredOptionALabel = "会变小 (离远像小)";
+                PredOptionBLabel = "高度不变 (仅视角小)";
+            }
             Ch2.Sync();
         }
         else if (route == 3)
@@ -614,8 +629,8 @@ public partial class MainWindow : Window
             BookMap.ApplyHighlightToCanvases();
         }
         if (ActiveRoute == 5) { Ch5.Step(dt); }
-        if (ActiveRoute == 4) { Ch4.Step(dt); }
         if (ActiveRoute == 1) { Ch1.Step(dt, st); }
+        // Note: Ch4.Step(dt) is driven exclusively inside Stage.StepFrame(dt) to avoid 2x speed double-stepping.
         if (Stage != null) { Stage.StepFrame(dt); }
         if (needFlush) { BindingEngine.Flush(); }
     }

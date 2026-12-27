@@ -1,4 +1,4 @@
-"""Validate Grade 8 Fall curriculum JSONs, editions, tutor rules, C++ tags, DynamicMisconceptionBook, LessonQaCatalog, and FallLesson."""
+"""Validate Grade 8 Fall curriculum JSONs, editions, tutor rules, C++ tags, DynamicMisconceptionBook, LessonQaCatalog, Studio labs, and FallLesson."""
 import json
 import re
 from pathlib import Path
@@ -124,7 +124,8 @@ def main() -> None:
     assert "体温计缩口" in diag_src, "LessonDiagram.rs 4.1 k=2 must illustrate clinical thermometer constriction"
 
     # Verify G8A LessonFlowController reference-lab routing and Q&A wiring
-    flow_src = (root / "apps/EnjoyClass_Studio/Data/Study/LessonFlowController.rs").read_text(encoding="utf-8-sig")
+    studio_data = root / "apps/EnjoyClass_Studio/Data"
+    flow_src = (studio_data / "Study/LessonFlowController.rs").read_text(encoding="utf-8-sig")
     assert "OpenReferenceLabSafe()" in flow_src and "lab >= 40" in flow_src and "lab >= 20" in flow_src, (
         "LessonFlowController.rs missing safe 20..22 / 40..42 reference-lab routing"
     )
@@ -135,9 +136,23 @@ def main() -> None:
         "LessonFlowController.rs must route QA chips through targeted FallQaChipAnswer"
     )
 
+    # Verify G8A workbench fixes: no Ch4 double-step, Ch1 route entry, Ch2 sub-mode prediction, Ch3 focal dead-zone consistency
+    main_rs = (studio_data / "MainWindow.rs").read_text(encoding="utf-8-sig")
+    assert "if (ActiveRoute == 4) { Ch4.Step(dt); }" not in main_rs, (
+        "MainWindow.rs must not double-step Ch4.Step(dt) alongside Stage.StepFrame(dt)"
+    )
+    assert "Ch1.OnRouteEntered();" in main_rs and "if (Ch2.SubMode == 1)" in main_rs, (
+        "MainWindow.rs must trigger Ch1.OnRouteEntered() and Ch2 sub-mode blind prediction"
+    )
+    stage_rs = (studio_data / "Labs/WorkbenchStageController.rs").read_text(encoding="utf-8-sig")
+    assert "bool isReal = denom >= 0.05f;" not in stage_rs and "bool isReal = denom > 0.25f;" in stage_rs, (
+        "WorkbenchStageController.rs Ch3 focal dead-zone must match Ch3OpticsController (denom > 0.25f)"
+    )
+
     print(
         f"OK: {len(concepts)} concepts, {len(cpp_tags)} C++ & UI book tags, {len(edition_files)} editions, "
-        f"{len(rule_tags)} tutor rule sets, {total_items} transfer items, 22 lessons, targeted Q&A/pitfalls, and lifelike diagrams validated."
+        f"{len(rule_tags)} tutor rule sets, {total_items} transfer items, 22 lessons, targeted Q&A/pitfalls, "
+        f"lifelike diagrams, and G8A workbench fixes validated."
     )
 
 

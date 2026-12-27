@@ -5,13 +5,12 @@ import Aero.UI;
 import Aero.Physics.Kit;
 import RealScript.Math;
 
-// Unified controller for Grade-8 Spring (2025 SuKe Ch6-Ch10, v2.3):
+// Unified controller for Grade-8 Spring (2025 SuKe Ch6-Ch10, v2.4):
 // - 21-section synchronized lesson reader with dual focus cards (Core Law + Pitfalls),
 //   left sidebar selection highlights, pill condition tabs & right [随堂检测 | 迷思答疑] tabs
 // - 9-item Capstone & interdisciplinary practice view with direct LaunchCapstoneLab routing
 // - 3-column interactive workbench with semantic control labels, animated SpringLabCanvas,
-//   and full AI Socratic Tutor (auto-collapsing blind prediction, 3 quick chips,
-//   free-text guardrail input, one-click counterexample & reverse-error challenge).
+//   5-row Ch6.4 / 3-mode Ch9.5 / dedicated Ch10.3-10.5 routing, and full AI Socratic Tutor.
 public class G8BWorkbenchController
 {
     private MainWindow _win;
@@ -154,7 +153,8 @@ public class G8BWorkbenchController
             SyncCanvas();
         }; }
         if (_win.BtnG8BModeCycle != null) { _win.BtnG8BModeCycle.Click += (object s, RoutedEventArgs e) => {
-            ModeTag = (ModeTag + 1) % 4;
+            int mod = (Chapter == 6 && SubMode == 3) ? 5 : ((Chapter == 9 && SubMode == 4) ? 3 : 4);
+            ModeTag = (ModeTag + 1) % mod;
             DispatchModeCycleCore();
             RecordGateEvidenceIfApplicable();
             SyncCanvas();
@@ -522,7 +522,7 @@ public class G8BWorkbenchController
         else if (chapter == 7) { ParamA = subMode == 1 ? 30.0f : 4.0f; ParamB = 0.25f; }
         else if (chapter == 8) { ParamA = subMode == 1 ? 4.0f : 2.0f; ParamB = 4.0f; }
         else if (chapter == 9) { ParamA = subMode == 1 ? 20.0f : (subMode == 2 ? 60.0f : 5.0f); ParamB = 1000.0f; }
-        else { ParamA = subMode == 1 ? 10.0f : -5.0f; ParamB = 3.0f; }
+        else { ParamA = subMode == 1 ? 10.0f : (subMode == 2 ? -10.0f : (subMode == 3 ? 11.0f : (subMode == 4 ? 22.0f : -5.0f))); ParamB = 3.0f; }
 
         int sec = LessonSectionForLab(chapter, subMode);
         Store.Section = sec;
@@ -719,11 +719,13 @@ public class G8BWorkbenchController
         if (Chapter == 7 && SubMode == 0) { DispatchCore("set_both_ends_pull", bNum, bStr); return; }
         if (Chapter == 7 && SubMode == 2) { DispatchCore("set_walk_push", bNum, bStr); return; }
         if (Chapter == 8 && SubMode == 0) { DispatchCore(ToggleB ? "set_cardboard_cut" : "set_table_present", ToggleB ? bNum : (1.0f - bNum), ToggleB ? bStr : (ToggleA ? "false" : "true")); return; }
+        if (Chapter == 9 && SubMode == 0) { DispatchCore("set_contact_area", ToggleA ? 0.005f : 0.01f, ToggleA ? "upright" : "flat"); return; }
         if (Chapter == 9 && SubMode == 1) { DispatchCore("set_utube_leak", bNum, bStr); return; }
         if (Chapter == 9 && SubMode == 2) { DispatchCore("set_cup_sealed", bNum, bStr); return; }
         if (Chapter == 9 && SubMode == 3) { DispatchCore("set_overflow_full", 1.0f - bNum, ToggleA ? "false" : "true"); return; }
         if (Chapter == 9 && SubMode == 4) { DispatchCore("set_stone_dropped", bNum, bStr); return; }
         if (Chapter == 10 && SubMode == 0) { DispatchCore("set_airflow", 1.0f - bNum, ToggleA ? "false" : "true"); return; }
+        if (Chapter == 10 && SubMode == 1) { DispatchCore("set_rub_pair", bNum, ToggleA ? "rubber_fur" : "glass_silk"); return; }
         DispatchCore("toggle_a", bNum, bStr);
     }
 
@@ -732,8 +734,10 @@ public class G8BWorkbenchController
         string bStr = ToggleB ? "true" : "false";
         float bNum = ToggleB ? 1.0f : 0.0f;
         if (Chapter == 6 && SubMode == 0) { DispatchCore("set_state_form", bNum, ToggleB ? "clay_boat" : "clay_ball"); return; }
+        if (Chapter == 6 && SubMode == 1) { DispatchCore("set_gas_cylinder", bNum, bStr); return; }
         if (Chapter == 6 && SubMode == 2) { DispatchCore("set_liquid_residue_ml", ToggleB ? (ParamB > 0.1f ? ParamB : 2.5f) : 0.0f, ""); return; }
         if (Chapter == 7 && SubMode == 2) { DispatchCore("set_pull_board_mode", bNum, bStr); return; }
+        if (Chapter == 9 && SubMode == 2) { DispatchCore("set_bernoulli_mode", bNum, bStr); return; }
         if (Chapter == 9 && SubMode == 3) { DispatchCore("set_reverse_bucket_order", bNum, bStr); return; }
         DispatchCore("toggle_b", bNum, bStr);
     }
@@ -749,8 +753,9 @@ public class G8BWorkbenchController
         }
         if (Chapter == 6 && SubMode == 3)
         {
-            string k = ModeTag == 0 ? "conductivity" : (ModeTag == 1 ? "elasticity" : (ModeTag == 2 ? "hardness" : "magnetism"));
-            DispatchCore("set_attribute", (float)ModeTag, k);
+            int idx = ModeTag % 5;
+            string k = idx == 0 ? "conductivity" : (idx == 1 ? "elasticity" : (idx == 2 ? "hardness" : (idx == 3 ? "magnetism" : "transparency")));
+            DispatchCore("set_attribute", (float)idx, k);
             return;
         }
         if (Chapter == 8 && SubMode == 1)
@@ -785,14 +790,14 @@ public class G8BWorkbenchController
         if (Chapter == 6)
         {
             if (SubMode == 0) { return "对照: 地/月切换 | 辅助: 捏扁化水 | 模式: 左物右码/左码右物"; }
-            if (SubMode == 1) { return "对照: 叠加空心铜球 | 模式: 切半 1/1→1/2→1/4→1/8"; }
+            if (SubMode == 1) { return "对照: 叠加空心铜球 | 辅助: 钢瓶氧气(V不变ρ减半) | 模式: 切半 1/1→1/8"; }
             if (SubMode == 2) { return "对照: 标准/颠倒顺序 | 辅助: 石块水膜 / 盐水挂壁残液"; }
-            return "模式: 高亮切换五类工程物理属性";
+            return "模式: 循环高亮五类工程物理属性 (含透光性)";
         }
         if (Chapter == 7)
         {
             if (SubMode == 0) { return "对照: 单端挂墙 / 双向等力拉等效张力 | 参数A: 拉力 N"; }
-            if (SubMode == 1) { return "参数A: 调斜面倾角 0-45° 观察竖直铅垂线 | 顶部可切 g=9.8/10"; }
+            if (SubMode == 1) { return "参数A: 调斜面倾角 0-45° 观察重锤铅垂线 | 顶部可切 g=9.8/10"; }
             if (SubMode == 2) { return "对照: 木块/蹬地起步 | 辅助: 固定测力计拉下方木板改进台"; }
             return "参数A: 同步增减双测力计对拉外力 (N)";
         }
@@ -800,17 +805,20 @@ public class G8BWorkbenchController
         {
             if (SubMode == 0) { return "对照: 撤除桌面/剪断纸片 | 辅助: 书本分离器 / 轻质硬纸片台"; }
             if (SubMode == 1) { return "模式: 毛巾(0.4) → 棉布(0.1) → 光滑(0.02) → 无摩擦(0.0)"; }
-            return "参数A: 调测试车质量 | 参数B: 调初速度 (验证惯性只看质量)";
+            return "参数A: 调测试车质量 | 参数B: 调初速度 (观察双车道刹车与|a|)";
         }
         if (Chapter == 9)
         {
-            if (SubMode == 0) { return "模式: 水平 / 斜面 / 手按 / 压竖直墙 | 参数A: 按力 | 参数B: 倾角"; }
+            if (SubMode == 0) { return "对照: 平放/竖放(改面积 S) | 模式: 水平 / 斜面 / 手按 / 压竖直墙"; }
             if (SubMode == 1) { return "对照: U形管软管漏气自检 | 参数A: 深度 | 参数B: 液体密度"; }
             if (SubMode == 2) { return "对照: 密封杯口阻断大气压 | 辅助: 机翼伯努利流速-压强升力"; }
             if (SubMode == 3) { return "对照: 溢水杯未满误差 | 辅助: 湿桶倒序误差 | 可直接拖右侧曲线"; }
-            return "对照: 扔石/融冰动作 | 模式: 船石抛水 / 冰块融化 / 密度计刻度";
+            return "对照: 扔石/融冰动作 | 模式: 船石抛水 / 冰块融化 / PRJ-06 密度计刻度";
         }
-        if (SubMode == 1) { return "参数A: 摩擦次数 (电子守恒+验电器) | 参数B: 棒屑距离 (≤5cm感应)"; }
+        if (SubMode == 1) { return "对照: 玻璃丝绸/橡胶毛皮 | 参数A: 摩擦次数 | 参数B: 棒屑距离 (≤5cm感应)"; }
+        if (SubMode == 2) { return "模式: 逐级放大微观结构 (原子 → 原子核 → 质子/中子 → 夸克)"; }
+        if (SubMode == 3) { return "对照: 日心说八大行星公转 / 地心说本轮逆行对比"; }
+        if (SubMode == 4) { return "观察 1 光年距离单位、银河系与河外星系谱线红移膨胀"; }
         return "对照: 开关空气流动 | 辅助: 分子引力/斥力双曲线 | 模式: 冷热水扩散";
     }
 

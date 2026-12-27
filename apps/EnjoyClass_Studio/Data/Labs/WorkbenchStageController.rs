@@ -1187,7 +1187,7 @@ public class WorkbenchStageController
             _win.StageRigCh3.SetNodeScale("CandleFlame", flS, flY);
             _win.StageRigCh3.SetNodeOpacity("OccluderCard", _win.Ch3.BlockUpper ? 1.0f : 0.0f);
             float denom = _win.Ch3.UCm - _win.Ch3.FCm;
-            bool isReal = denom >= 0.05f;
+            bool isReal = denom > 0.25f;
             if (isReal)
             {
                 float vCm = (_win.Ch3.UCm * _win.Ch3.FCm) / denom;
