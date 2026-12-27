@@ -4,27 +4,34 @@ import Aero.Native;
 import Aero.UI;
 import RealScript.Math;
 
-// Thin interactive dispatcher for Grade-8 Spring (Ch6-Ch10) modular renderers:
+// Thin interactive animated dispatcher for Grade-8 Spring (Ch6-Ch10) modular renderers:
 // Ch6DensityRenderer, Ch7ForceRenderer, Ch8DynamicsRenderer, Ch9FluidRenderer, Ch10CosmicRenderer.
-// Supports bidirectional mouse scrubbing on Ch9 F_buoy-h plot via OnDepthScrubbed and renders
-// a semantic bottom control legend for ToggleA / ToggleB / ModeTag.
+// Supports live frame animation via StepAnim(dt), bidirectional mouse scrubbing on Ch9 F_buoy-h plot,
+// and renders a semantic bottom control legend for ToggleA / ToggleB / ModeTag.
 public class SpringLabCanvas : CustomDrawElement
 {
     public int Chapter { get; set; } = 6;     // 6..10
-    public int SubMode { get; set; } = 0;     // sub-mode within chapter
+    public int SubMode { get; set; } = 0;
     public float Gravity { get; set; } = 10.0f;
-    public float ParamA { get; set; } = 0.0f; // Primary cyan adjustable parameter
-    public float ParamB { get; set; } = 0.0f; // Secondary parameter
-    public float ParamC { get; set; } = 0.0f; // Tertiary parameter
+    public float ParamA { get; set; } = 0.0f;
+    public float ParamB { get; set; } = 0.0f;
     public bool ToggleA { get; set; } = false;
     public bool ToggleB { get; set; } = false;
     public int ModeTag { get; set; } = 0;
     public string ControlHint { get; set; } = "";
+    public float AnimClock { get; private set; } = 0.0f;
     public Action<float> OnDepthScrubbed;
 
     private bool _scrubbingDepth = false;
 
     public override string GetTypeName() { return "SpringLabCanvas"; }
+
+    public void StepAnim(float dt)
+    {
+        AnimClock = AnimClock + dt;
+        if (AnimClock > 628.3185f) { AnimClock = AnimClock - 628.3185f; }
+        InvalidateDraw();
+    }
 
     public void DrawArrow(DrawingContext dc, float x0, float y0, float x1, float y1, uint col, float thick)
     {
@@ -41,12 +48,12 @@ public class SpringLabCanvas : CustomDrawElement
 
     public void DrawBackdrop(DrawingContext dc, float w, float h, string badge)
     {
-        uint bg = ParseUtil.ParseColor("#FF0C1826");
-        uint grid = ParseUtil.ParseColor("#FF16283B");
-        uint border = ParseUtil.ParseColor("#FF29435C");
+        uint bg = ParseUtil.ParseColor("#FF091522");
+        uint grid = ParseUtil.ParseColor("#FF132538");
+        uint border = ParseUtil.ParseColor("#FF25425C");
         uint cyan = ParseUtil.ParseColor("#FF38D9F5");
         dc.FillRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, bg);
-        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, border, 1.2f);
+        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, border, 1.1f);
         float gx = 40.0f;
         while (gx < w)
         {
