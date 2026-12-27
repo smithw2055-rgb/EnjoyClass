@@ -213,13 +213,13 @@ public partial class MainWindow : Window
     public Ch3OpticsController Ch3 { get; private set; }
     public Ch4ThermalController Ch4 { get; private set; }
     public Ch5MotionController Ch5 { get; private set; }
-    public StageWorkbenchCoordinator Stage { get; private set; }
+    public WorkbenchStageController Stage { get; private set; }
     public BookAndMapCoordinator BookMap { get; private set; }
     public SocraticTutorController Tutor { get; private set; }
     public StudyStateStore Study { get; private set; }
     public LessonFlowController Lessons { get; private set; }
     public CapstoneBenchController Capstone { get; private set; }
-    public InstrumentRulerController Instruments { get; private set; }
+    public InstrumentDockController Instruments { get; private set; }
     public G8BWorkbenchController G8B { get; private set; }
     public KnowledgeTreeController Tree { get; private set; }
 
@@ -237,12 +237,12 @@ public partial class MainWindow : Window
         Ch3 = new Ch3OpticsController(this);
         Ch4 = new Ch4ThermalController(this);
         Ch5 = new Ch5MotionController(this);
-        Stage = new StageWorkbenchCoordinator(this);
+        Stage = new WorkbenchStageController(this);
         BookMap = new BookAndMapCoordinator(this, Study);
         Tutor = new SocraticTutorController(this);
         Lessons = new LessonFlowController(this, Study);
         Capstone = new CapstoneBenchController(this, Study);
-        Instruments = new InstrumentRulerController(this);
+        Instruments = new InstrumentDockController(this);
         G8B = new G8BWorkbenchController(this);
         Tree = new KnowledgeTreeController(this);
 
@@ -272,7 +272,8 @@ public partial class MainWindow : Window
         Ch1.Sync();
         SwitchRoute(0);
 
-        this.AddFrameTickHook((float dt) => {
+        BindingEngine.AddFrameTickHook((float dt) => {
+            Instruments.PositionDevice();
             if (ActiveRoute >= 1 && ActiveRoute <= 5) { StepGame(dt); }
             if (PanelSubjectHome != null && PanelSubjectHome.Visibility == Visibility.Visible) { Tree.StepAnim(dt); }
             if (PanelKnowledgeTree != null && PanelKnowledgeTree.Visibility == Visibility.Visible) { Tree.StepAnim(dt); }
@@ -465,11 +466,11 @@ public partial class MainWindow : Window
 
     private void InitStates()
     {
-        StateCh1 = LabPresetsCatalog.CreateChapterState(1);
-        StateCh2 = LabPresetsCatalog.CreateChapterState(2);
-        StateCh3 = LabPresetsCatalog.CreateChapterState(3);
-        StateCh4 = LabPresetsCatalog.CreateChapterState(4);
-        StateCh5 = LabPresetsCatalog.CreateChapterState(5);
+        StateCh1 = LabPresetsCatalog.CreateCh1State();
+        StateCh2 = LabPresetsCatalog.CreateCh2State();
+        StateCh3 = LabPresetsCatalog.CreateCh3State();
+        StateCh4 = LabPresetsCatalog.CreateCh4State();
+        StateCh5 = LabPresetsCatalog.CreateCh5State();
     }
 
     public InquiryLabState ActiveState()
@@ -582,8 +583,8 @@ public partial class MainWindow : Window
             Ch5.SyncAtTime(Ch5.TSec);
         }
 
-        if (Stage != null) { Stage.OnRouteActivated(route); }
-        Instruments.ConfigureForRoute(route);
+        if (Stage != null) { Stage.OnRouteChanged(route); }
+        if (Instruments != null) { Instruments.PositionDevice(); }
         BookMap.SyncSidebarFromActiveState();
         SyncUnifiedChrome();
     }

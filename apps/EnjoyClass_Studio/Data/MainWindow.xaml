@@ -250,7 +250,7 @@
                   <StackPanel Orientation="Vertical">
                     <Grid>
                       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                      <kit:CircularMasteryGauge x:Name="TreeMasteryGauge" Grid.Column="0" Width="64" Height="64" Margin="0,0,12,0"/>
+                      <kit:ChapterMasteryGauge x:Name="TreeMasteryGauge" Grid.Column="0" Width="64" Height="64" Margin="0,0,12,0"/>
                       <StackPanel Grid.Column="1" Orientation="Vertical" VerticalAlignment="Center">
                         <TextBlock x:Name="TreeNodeStatusBadge" Text="未学习 · 待开启" Foreground="#FFB84D" FontSize="12.5" FontWeight="Bold"/>
                         <TextBlock x:Name="TreeNodeProgress" Text="0 / 5 节" Foreground="#E4F4FF" FontSize="16" FontWeight="Bold" Margin="0,3,0,2"/>
