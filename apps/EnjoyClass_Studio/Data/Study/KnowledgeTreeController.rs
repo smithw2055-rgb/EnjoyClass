@@ -545,7 +545,7 @@ public class KnowledgeTreeController
 
         if (_win.TreeNodeTitle != null)
         {
-            string cnNum = chIdx == 0 ? "一" : (chIdx == 1 ? "二" : (chIdx == 2 ? "三" : (chIdx == 3 ? "四" : (chIdx == 4 ? "五" : (chIdx == 5 ? "六" : (chIdx == 6 ? "七" : (chIdx == 7 ? "八" : (chIdx == 8 ? "九" : (chIdx == 9 ? "十" : (chIdx == 10 ? "十一" : (chIdx == 11 ? "十二" : (chIdx == 12 ? "十三" : (chIdx == 13 ? "十四" : (chIdx == 14 ? "十五" : (chIdx == 15 ? "十六" : (chIdx == 16 ? "十七" : "十八")))))))))))))))));
+            string cnNum = chIdx == 0 ? "一" : (chIdx == 1 ? "二" : (chIdx == 2 ? "三" : (chIdx == 3 ? "四" : (chIdx == 4 ? "五" : (chIdx == 5 ? "六" : (chIdx == 6 ? "七" : (chIdx == 7 ? "八" : (chIdx == 8 ? "九" : (chIdx == 9 ? "十" : (chIdx == 10 ? "十一" : (chIdx == 11 ? "十二" : (chIdx == 12 ? "十三" : (chIdx == 13 ? "十四" : (chIdx == 14 ? "十五" : (chIdx == 15 ? "十六" : (chIdx == 16 ? "十七" : "十八"))))))))))))))));
             _win.TreeNodeTitle.Text = "第" + cnNum + "章 · " + PhysicsKnowledgeTreeCanvas.ChapterShortName(chIdx);
         }
         if (_win.TreeNodeSemester != null)
