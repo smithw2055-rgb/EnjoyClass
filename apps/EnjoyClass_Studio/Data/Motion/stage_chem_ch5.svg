@@ -1,14 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
-  <line x1="48" y1="376" x2="792" y2="376" stroke="#2c4962" stroke-width="1.6"/>
+  <defs>
+    <linearGradient id="flaskG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c4f3ff" stop-opacity="0.38"/>
+      <stop offset="50%" stop-color="#38e2ff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#d8f7ff" stop-opacity="0.38"/>
+    </linearGradient>
+  </defs>
+  <line x1="48" y1="376" x2="792" y2="376" stroke="#2c4962" stroke-width="1.8"/>
   <g id="kipp_generator" data-pivot="260,240">
-    <rect x="210" y="130" width="100" height="234" rx="14" fill="#102234" stroke="#38e2ff" stroke-width="2"/>
-    <line x1="260" y1="86" x2="260" y2="334" stroke="#3fe0c0" stroke-width="4"/>
-    <line x1="214" y1="274" x2="306" y2="274" stroke="#ffb65e" stroke-dasharray="6,4" stroke-width="2.4"/>
+    <path d="M 224 148 L 276 148 L 272 204 L 326 356 Q 328 374 310 374 L 190 374 Q 172 374 174 356 L 228 204 Z" fill="url(#flaskG)" stroke="#38e2ff" stroke-width="2"/>
+    <polygon points="200,294 300,294 322,366 178,366" fill="#38e2ff" fill-opacity="0.42"/>
+    <line x1="196" y1="310" x2="304" y2="310" stroke="#95afc6" stroke-dasharray="6,4" stroke-width="2.6"/>
+    <rect x="218" y="294" width="22" height="14" rx="4" fill="#9fb4c8"/>
+    <rect x="256" y="292" width="24" height="16" rx="4" fill="#9fb4c8"/>
+    <line x1="242" y1="78" x2="242" y2="358" stroke="#9fd6ea" stroke-width="4.5"/>
+    <ellipse cx="242" cy="70" rx="22" ry="16" fill="url(#flaskG)" stroke="#38e2ff" stroke-width="1.8"/>
+    <path d="M 260 144 L 260 116 L 404 116 L 404 352" fill="none" stroke="#9fd6ea" stroke-width="4.2"/>
+    <rect x="372" y="216" width="68" height="158" rx="8" fill="url(#flaskG)" stroke="#38e2ff" stroke-width="1.8"/>
   </g>
-  <g id="litmus_flowers" data-pivot="580,230">
-    <circle cx="480" cy="220" r="24" fill="#ef6d6d"/>
-    <circle cx="550" cy="220" r="24" fill="#b26bff"/>
-    <circle cx="620" cy="220" r="24" fill="#b26bff"/>
-    <circle cx="690" cy="220" r="24" fill="#ef6d6d"/>
+  <g id="litmus_flowers" data-pivot="610,230">
+    <circle cx="610" cy="212" r="88" fill="#141226" stroke="#b26bff" stroke-width="2.2"/>
+    <polygon points="576,178 632,168 656,214 634,254 584,258 564,216" fill="#687a8c" stroke="#ffffff" stroke-width="5"/>
   </g>
 </svg>
