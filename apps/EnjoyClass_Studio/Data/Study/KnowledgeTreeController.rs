@@ -208,16 +208,30 @@ public class KnowledgeTreeController
 
     private int CountOpenMisconceptions()
     {
-        int open = 0;
-        if (_win.StateCh1 != null && (_win.StateCh1.MisconceptionStatus == "ACTIVE" || _win.StateCh1.MisconceptionStatus == "RELAPSED")) { open = open + 1; }
-        if (_win.StateCh2 != null && (_win.StateCh2.MisconceptionStatus == "ACTIVE" || _win.StateCh2.MisconceptionStatus == "RELAPSED")) { open = open + 1; }
-        if (_win.StateCh3 != null && (_win.StateCh3.MisconceptionStatus == "ACTIVE" || _win.StateCh3.MisconceptionStatus == "RELAPSED")) { open = open + 1; }
-        if (_win.StateCh4 != null && (_win.StateCh4.MisconceptionStatus == "ACTIVE" || _win.StateCh4.MisconceptionStatus == "RELAPSED")) { open = open + 1; }
-        if (_win.StateCh5 != null && (_win.StateCh5.MisconceptionStatus == "ACTIVE" || _win.StateCh5.MisconceptionStatus == "RELAPSED")) { open = open + 1; }
+        // Aggregate all 15 G8A tags (deduplicated via DynamicMisconceptionBook) + all 18 G8B tags.
+        DynamicMisconceptionBook g8aBook = DynamicMisconceptionBook.CreateGrade8FallCatalog();
+        if (_win.StateCh1 != null && _win.StateCh1.ActiveMisconceptionTag != "") { g8aBook.UpdateStatus(_win.StateCh1.ActiveMisconceptionTag, _win.StateCh1.MisconceptionStatus, _win.StateCh1.TriggerCount, _win.StateCh1.RelapseCount); }
+        if (_win.StateCh2 != null && _win.StateCh2.ActiveMisconceptionTag != "") { g8aBook.UpdateStatus(_win.StateCh2.ActiveMisconceptionTag, _win.StateCh2.MisconceptionStatus, _win.StateCh2.TriggerCount, _win.StateCh2.RelapseCount); }
+        if (_win.StateCh3 != null && _win.StateCh3.ActiveMisconceptionTag != "") { g8aBook.UpdateStatus(_win.StateCh3.ActiveMisconceptionTag, _win.StateCh3.MisconceptionStatus, _win.StateCh3.TriggerCount, _win.StateCh3.RelapseCount); }
+        if (_win.StateCh4 != null && _win.StateCh4.ActiveMisconceptionTag != "") { g8aBook.UpdateStatus(_win.StateCh4.ActiveMisconceptionTag, _win.StateCh4.MisconceptionStatus, _win.StateCh4.TriggerCount, _win.StateCh4.RelapseCount); }
+        if (_win.StateCh5 != null && _win.StateCh5.ActiveMisconceptionTag != "") { g8aBook.UpdateStatus(_win.StateCh5.ActiveMisconceptionTag, _win.StateCh5.MisconceptionStatus, _win.StateCh5.TriggerCount, _win.StateCh5.RelapseCount); }
+        if (_win.Tutor != null && _win.Tutor.PerTagBook != null)
+        {
+            MisconceptionBookEntry[] perTag = _win.Tutor.PerTagBook.SortedEntries();
+            int i = 0;
+            while (i < perTag.Length)
+            {
+                if (perTag[i] != null && perTag[i].State != "UNSEEN")
+                {
+                    g8aBook.UpdateStatus(perTag[i].TagId, perTag[i].State, perTag[i].TriggerCount, perTag[i].RelapseCount);
+                }
+                i = i + 1;
+            }
+        }
+        int open = g8aBook.FilteredSortedEntries(1).Length;
         if (_win.G8B != null && _win.G8B.Book != null)
         {
-            MisconceptionBookEntry[] entries = _win.G8B.Book.FilteredSortedEntries(1);
-            open = open + entries.Length;
+            open = open + _win.G8B.Book.FilteredSortedEntries(1).Length;
         }
         return open;
     }
@@ -531,7 +545,7 @@ public class KnowledgeTreeController
 
         if (_win.TreeNodeTitle != null)
         {
-            string cnNum = chIdx == 0 ? "一" : (chIdx == 1 ? "二" : (chIdx == 2 ? "三" : (chIdx == 3 ? "四" : (chIdx == 4 ? "五" : (chIdx == 5 ? "六" : (chIdx == 6 ? "七" : (chIdx == 7 ? "八" : (chIdx == 8 ? "九" : (chIdx == 9 ? "十" : (chIdx == 10 ? "十一" : (chIdx == 11 ? "十二" : (chIdx == 12 ? "十三" : (chIdx == 13 ? "十四" : (chIdx == 14 ? "十五" : (chIdx == 15 ? "十六" : (chIdx == 16 ? "十七" : "十八"))))))))))))))));
+            string cnNum = chIdx == 0 ? "一" : (chIdx == 1 ? "二" : (chIdx == 2 ? "三" : (chIdx == 3 ? "四" : (chIdx == 4 ? "五" : (chIdx == 5 ? "六" : (chIdx == 6 ? "七" : (chIdx == 7 ? "八" : (chIdx == 8 ? "九" : (chIdx == 9 ? "十" : (chIdx == 10 ? "十一" : (chIdx == 11 ? "十二" : (chIdx == 12 ? "十三" : (chIdx == 13 ? "十四" : (chIdx == 14 ? "十五" : (chIdx == 15 ? "十六" : (chIdx == 16 ? "十七" : "十八")))))))))))))))));
             _win.TreeNodeTitle.Text = "第" + cnNum + "章 · " + PhysicsKnowledgeTreeCanvas.ChapterShortName(chIdx);
         }
         if (_win.TreeNodeSemester != null)

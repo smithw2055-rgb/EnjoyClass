@@ -4,7 +4,8 @@ module EnjoyClass.Studio;
 import Aero.UI;
 import Aero.Physics.Kit;
 
-// Controller for the 22-section Grade-8 Fall synchronized lesson reader & mastery gate.
+// Controller for the 22-section Grade-8 Fall synchronized lesson reader,
+// reference lab deep-linking, anti-spoiler Socratic Q&A & mastery gate.
 public class LessonFlowController
 {
     private MainWindow _win;
@@ -65,8 +66,11 @@ public class LessonFlowController
 
     public void DisplaySolution()
     {
-        _win.StudySolution.Text = ShowSolution ? _store.CurrentLesson.Practice[1] : "";
-        _win.SolutionLabel = ShowSolution ? "收起参考思路" : "查看参考思路";
+        string qa = LessonQaCatalog.FallLessonQa(_store.Section);
+        string body = _store.CurrentLesson.Practice[1];
+        if (qa != "") { body = body + "\n" + qa; }
+        _win.StudySolution.Text = ShowSolution ? body : "";
+        _win.SolutionLabel = ShowSolution ? "收起思路与答疑" : "思路与随堂答疑";
         BindingEngine.Flush();
     }
 
@@ -183,7 +187,7 @@ public class LessonFlowController
         _win.StudyChoice1.IsEnabled = phase == 0 || phase == 2;
         _win.ChoiceLabel2 = "C    " + q[3];
         _win.StudyChoice2.IsEnabled = phase == 0 || phase == 2;
-        _win.StudyFeedback.Text = "选择一个答案，再用左侧的观察结果解释。";
+        _win.StudyFeedback.Text = "选择一个答案，再用左侧的观察结果解释；遇卡壳可点左侧「思路与随堂答疑」。";
         _win.StudyEvidenceStatus.Text = _store.RequiresEvidence() ? (_store.HasLessonEvidence() ? "实验对照已记录" : _store.EvidenceInstructions()) : "";
         bool showReason = _store.RequiresEvidence() && _store.HasLessonEvidence() && phase > 0;
         _win.StudyReasonPanel.Visibility = showReason ? Visibility.Visible : Visibility.Collapsed;
@@ -224,13 +228,15 @@ public class LessonFlowController
         {
             _store.Misses[sec] = _store.Misses[sec] + 1;
             _store.MarkDirty();
-            _win.StudyFeedback.Text = "再想一想。" + (phase == 0 ? (" " + q[5]) : " 请核对题干条件与物理公式，回看上方「观察要点」后重试。");
+            _win.StudyFeedback.Text = LessonQaCatalog.FallWrongHint(sec, phase, choice);
+            BindingEngine.Flush();
             return;
         }
         _store.Phase[sec] = phase + 1;
         _store.MarkDirty();
         StudySummary();
         ShowCheck();
+        _win.SyncUnifiedChrome();
     }
 
     public void AdvanceLesson()
@@ -249,16 +255,89 @@ public class LessonFlowController
         }
     }
 
+    // Safe reference workbench router covering all G8A encoded lab IDs:
+    //   1 -> Ch1 oscilloscope, 3 -> Ch3 convex lens, 5 -> Ch5 dual graph,
+    //   20..22 -> Ch2 sub-modes (0=mirror, 1=reflection, 2=pinhole),
+    //   40..41 -> Ch4 sub-modes (0=crystal melt, 1=double cup).
+    public void OpenReferenceLabSafe()
+    {
+        if (_store.CurrentLesson == null) { return; }
+        int lab = _store.CurrentLesson.Lab;
+        if (lab <= 0 || lab >= 100) { return; }
+        _win.SetSemesterSilent(0);
+        if (lab >= 40 && lab < 50)
+        {
+            if (lab == 40)
+            {
+                _win.Ch4.Substance = 0;
+                _win.Ch4.TimeSec = 60.0f;
+                _win.Ch4.HeaterOn = true;
+            }
+            _win.SwitchRoute(4);
+            _win.Ch4.SetSubMode(lab - 40);
+            _win.SyncUnifiedChrome();
+            return;
+        }
+        if (lab >= 20 && lab < 30)
+        {
+            if (lab == 21)
+            {
+                _win.Ch2.MirrorRotDeg = 0.0f;
+                _win.Ch2.ReflectSurfDeg = 70.0f;
+                _win.Ch2.PaperFolded = false;
+            }
+            else if (lab == 22)
+            {
+                _win.Ch2.ShadowCompare = false;
+                _win.Ch2.PinholeApMm = 2.0f;
+                _win.Ch2.PinholeShape = 0;
+            }
+            _win.SwitchRoute(2);
+            _win.Ch2.SetSubMode(lab - 20);
+            _win.SyncUnifiedChrome();
+            return;
+        }
+        if (lab == 1)
+        {
+            _win.Ch1.Timbre = 0;
+            _win.Ch1.FreqHz = 220.0f;
+            _win.SwitchRoute(1);
+            _win.Ch1.SetSubMode(2);
+            _win.SyncUnifiedChrome();
+            return;
+        }
+        if (lab == 3)
+        {
+            _win.Ch3.FCm = 10.0f;
+            _win.Ch3.UCm = 30.0f;
+            _win.Ch3.ScreenCm = 15.0f;
+            _win.Ch3.BlockUpper = false;
+            _win.SwitchRoute(3);
+            _win.SyncUnifiedChrome();
+            return;
+        }
+        if (lab == 5)
+        {
+            _win.SwitchRoute(5);
+            _win.Ch5.ApplyMode(4);
+            _win.SyncUnifiedChrome();
+            return;
+        }
+        _win.OpenReferenceLab();
+    }
+
     public void GoToLessonLab()
     {
         int lab = _store.LessonLabId();
         if (lab >= 100)
         {
+            _win.SetSemesterSilent(0);
             _win.SwitchRoute(7);
             _win.ExtraTitle.Text = _store.CurrentLesson.Title;
             _win.Bench.Start(lab);
+            _win.SyncUnifiedChrome();
             return;
         }
-        _win.OpenReferenceLab();
+        OpenReferenceLabSafe();
     }
 }

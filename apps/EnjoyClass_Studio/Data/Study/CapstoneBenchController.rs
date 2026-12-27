@@ -57,7 +57,7 @@ public class CapstoneBenchController
         _win.BtnExtraReset.Click += (object s, RoutedEventArgs e) => { Host_PlaySound("ec-audio:stop", 0.0f); _win.Bench.Start(_win.Bench.Id); };
         _win.BtnExtraPredictA.Click += (object s, RoutedEventArgs e) => { SetBenchPrediction(1); };
         _win.BtnExtraPredictB.Click += (object s, RoutedEventArgs e) => { SetBenchPrediction(2); };
-        _win.BtnExtraReference.Click += (object s, RoutedEventArgs e) => { _win.OpenReferenceLab(); };
+        _win.BtnExtraReference.Click += (object s, RoutedEventArgs e) => { Host_PlaySound("ec-audio:stop", 0.0f); _win.Lessons.OpenReferenceLabSafe(); };
         _win.BtnExtraRecord.Click += (object s, RoutedEventArgs e) => { RecordBench(); };
         _win.BtnExtraAMinus.Click += (object s, RoutedEventArgs e) => { _win.Bench.Nudge(1, -1); };
         _win.BtnExtraAPlus.Click += (object s, RoutedEventArgs e) => { _win.Bench.Nudge(1, 1); };

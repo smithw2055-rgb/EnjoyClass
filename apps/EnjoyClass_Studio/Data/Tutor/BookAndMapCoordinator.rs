@@ -87,6 +87,7 @@ public class BookAndMapCoordinator
     {
         if (entry == null) { return; }
         if (_win.TermMode == 1 && _win.G8B != null) { _win.G8B.NavigateToBookEntry(entry); return; }
+        _win.SetSemesterSilent(0);
         if (entry.FreeBenchLessonIndex >= 0)
         {
             _win.Lessons.OpenLesson(entry.FreeBenchLessonIndex);
@@ -104,13 +105,23 @@ public class BookAndMapCoordinator
         }
         else if (entry.ChapterId == 4)
         {
+            if (entry.TagId == "M_PHASE_BOIL_AT_100") { _win.Ch4.PressureKpa = 101.3f; }
             _win.Ch4.SetSubMode(entry.SubMode);
         }
         else if (entry.ChapterId == 3 && entry.TagId == "M_LENS_VIRTUAL_UNSEEN")
         {
             _win.Ch3.UCm = _win.Ch3.FCm * 0.65f;
+            _win.Ch3.RayOverlay = true;
             _win.Ch3.Sync(false);
         }
+        else if (entry.ChapterId == 3 && entry.TagId == "M_LENS_HALF_BLOCK")
+        {
+            _win.Ch3.FCm = 10.0f;
+            _win.Ch3.UCm = 25.0f;
+            _win.Ch3.RayOverlay = true;
+            _win.Ch3.Sync(true);
+        }
+        _win.SyncUnifiedChrome();
     }
 
     private string StatusCn(string status)
@@ -125,16 +136,20 @@ public class BookAndMapCoordinator
     private string ShortTagCn(string tag)
     {
         if (tag == "M_SOUND_PITCH_LOUDNESS") { return "音调与响度"; }
+        if (tag == "M_SOUND_SPEED_LOUDNESS") { return "声速与介质"; }
         if (tag == "M_SOUND_STOP_VIBRATION") { return "停振与传声"; }
         if (tag == "M_OPT_MIRROR_SIZE") { return "像高与视角"; }
         if (tag == "M_OPT_REFLECT_ANGLE") { return "入射与反射角"; }
         if (tag == "M_OPT_SHADOW_IMAGE") { return "小孔与影子"; }
+        if (tag == "M_OPT_COLOR_DISPERSION") { return "色散与滤光"; }
         if (tag == "M_LENS_HALF_BLOCK") { return "遮挡与亮度"; }
         if (tag == "M_LENS_VIRTUAL_UNSEEN") { return "虚像成因"; }
+        if (tag == "M_OPT_REFRACT_ALWAYS_NORMAL") { return "折射空气角大"; }
         if (tag == "M_PHASE_TEMP_RISE") { return "熔化恒温"; }
         if (tag == "M_PHASE_BOIL_AT_100") { return "沸腾温差"; }
         if (tag == "M_PHASE_WHITE_GAS") { return "白气液化"; }
         if (tag == "M_MOTION_GRAPH_CONFUSE") { return "s-t 与 v-t"; }
+        if (tag == "M_MOTION_AVG_SPEED") { return "全程平均速度"; }
         return "探究主题";
     }
 
@@ -302,11 +317,13 @@ public class BookAndMapCoordinator
             {
                 float u = _win.Ch3.UCm;
                 float f = _win.Ch3.FCm;
-                bool isReal = (u - f) > 0.0001f;
-                float vCm = Math.Absf(u - f) < 0.0001f ? 999.0f : (u * f) / (u - f);
-                float mag = -vCm / u;
+                float denom = u - f;
+                bool isAtFocus = Math.Absf(denom) < 0.05f;
+                bool isReal = denom >= 0.05f;
+                float vCm = isAtFocus ? 999.0f : (u * f) / denom;
+                float mag = isAtFocus ? 0.0f : (-vCm / u);
                 float blur = isReal ? Math.Absf(_win.Ch3.ScreenCm - vCm) * 2.2f : 0.0f;
-                _win.ScreenPreview.SetPreview(isReal, mag, blur, _win.Ch3.BlockUpper, hiId == "screen_preview_brightness", Math.Absf(u - f) < 0.0001f);
+                _win.ScreenPreview.SetPreview(isReal, mag, blur, _win.Ch3.BlockUpper, hiId == "screen_preview_brightness", isAtFocus);
             }
         }
         else if (route == 2)
