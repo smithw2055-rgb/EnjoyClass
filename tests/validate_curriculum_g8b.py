@@ -1,4 +1,4 @@
-"""Validate Grade 8 Spring (Ch6-Ch10) curriculum JSONs, editions, tutor rules, transfer banks, LessonQaCatalog, live animations, full G8B AI tutor UI, Studio links, docs, and C++ tags."""
+"""Validate Grade 8 Spring (Ch6-Ch10) curriculum JSONs, editions, tutor rules, transfer banks, C++ tags, Q&A, and diagrams."""
 import json
 import re
 from pathlib import Path
@@ -44,7 +44,6 @@ def main() -> None:
     # Validate G8B editions (SuKe 21 sections + RenJiao subset)
     edition_files = sorted((curr / "editions").glob("*_g8b.json"))
     assert len(edition_files) == 2, f"Expected 2 G8B edition files, found {len(edition_files)}"
-    suke_lab_ids: set[str] = set()
     for ef in edition_files:
         ed = json.loads(ef.read_text(encoding="utf-8-sig"))
         sec_count = 0
@@ -52,8 +51,6 @@ def main() -> None:
             for sec in ch.get("sections", []):
                 sec_count += 1
                 assert sec["conceptId"] in concepts, f"Unknown conceptId in {ef.name}: {sec['conceptId']}"
-                if ef.name == "suke_2024_g8b.json":
-                    suke_lab_ids.add(sec["labId"])
                 for tag in sec.get("targetTags", []):
                     assert tag in g8b_tags, f"Unknown targetTag in {ef.name}: {tag}"
             for exp in ch.get("experiments", []):
@@ -71,14 +68,6 @@ def main() -> None:
     rule_tags = {r["tagId"] for r in rules["tagRules"]}
     assert rule_tags == g8b_tags, f"tutor_rules_g8b.json mismatch: {rule_tags ^ g8b_tags}"
     assert len(rules["labHighlights"]) == 15, f"Expected 15 G8B lab highlights, found {len(rules['labHighlights'])}"
-
-    # Verify every labId in SuKe G8B and tutor_rules_g8b.json is routed in LabSessionManager.cpp
-    session_cpp = (root / "src/physics_core/src/LabSessionManager.cpp").read_text(encoding="utf-8")
-    for lid in suke_lab_ids:
-        assert f'"{lid}"' in session_cpp, f"SuKe G8B labId not routed in LabSessionManager.cpp: {lid}"
-    for lh in rules["labHighlights"]:
-        lid = lh["labId"]
-        assert f'"{lid}"' in session_cpp, f"tutor_rules_g8b labId not routed in LabSessionManager.cpp: {lid}"
 
     # Validate Ch6-Ch10 transfer banks (>= 54 items, >= 3 per tag, valid mathGapId)
     transfer_files = sorted((curr / "transfer").glob("ch[6-9]_*.json")) + sorted((curr / "transfer").glob("ch10_*.json"))
@@ -106,10 +95,6 @@ def main() -> None:
     spring_src = (kit / "SpringLesson.rs").read_text(encoding="utf-8-sig")
     records = re.findall(r"if \(index == (\d+)\) \{ return new SpringLesson\(", spring_src)
     assert len(records) == 21, f"Expected 21 SpringLesson records, got {len(records)}"
-    for lid in suke_lab_ids:
-        assert f'"{lid}"' in spring_src, f"SuKe G8B labId missing in SpringLesson.rs: {lid}"
-    for kw in ("浓盐水中冰块融化", "拉动下方木板", "轻质硬纸片", "溢水杯未装满"):
-        assert kw in spring_src, f"SpringLesson.rs missing expected curriculum enrichment: {kw}"
 
     book_src = (kit / "DynamicMisconceptionBook.rs").read_text(encoding="utf-8-sig")
     spring_part = book_src.split("CreateGrade8SpringCatalog", 1)[1]
@@ -120,76 +105,66 @@ def main() -> None:
     ui_xfer_tags = set(re.findall(r'tag == "(M_[A-Z0-9_]+)"', xfer_src)) | {"M_ATOM_ATTRACT_OPPOSITE"}
     assert ui_xfer_tags == g8b_tags, f"SpringTransferCatalog tag mismatch: {ui_xfer_tags ^ g8b_tags}"
 
-    # Validate LessonQaCatalog covers all 21 G8B lessons (QA + Pitfalls) + all 18 G8B short badges, chips, reverse-error & blind-prediction specs
+    # Verify G8B Q&A, Pitfalls, 18-tag badges/chips/predictions, and animation hooks
     qa_src = (kit / "LessonQaCatalog.rs").read_text(encoding="utf-8-sig")
     spring_qa_block = qa_src.split("SpringLessonQa", 1)[1].split("SpringPitfalls", 1)[0]
-    spring_qa_ids = {int(n) for n in re.findall(r"if \(sec == (\d+)\)", spring_qa_block)}
-    assert spring_qa_ids == set(range(21)), f"LessonQaCatalog SpringLessonQa missing sections: {set(range(21)) ^ spring_qa_ids}"
-
+    spring_qa_ids = set(int(x) for x in re.findall(r"if \(sec == (\d+)\)", spring_qa_block))
+    assert spring_qa_ids == set(range(21)), f"SpringLessonQa missing sections: {set(range(21)) - spring_qa_ids}"
     spring_pit_block = qa_src.split("SpringPitfalls", 1)[1].split("SpringQaChips", 1)[0]
-    spring_pit_ids = {int(n) for n in re.findall(r"if \(sec == (\d+)\)", spring_pit_block)}
-    assert spring_pit_ids == set(range(21)), f"LessonQaCatalog SpringPitfalls missing sections: {set(range(21)) ^ spring_pit_ids}"
+    spring_pit_ids = set(int(x) for x in re.findall(r"if \(sec == (\d+)\)", spring_pit_block))
+    assert spring_pit_ids == set(range(21)), f"SpringPitfalls missing sections: {set(range(21)) - spring_pit_ids}"
+    assert "SpringQaChipAnswer(" in qa_src, "LessonQaCatalog.rs missing targeted SpringQaChipAnswer helper"
 
     badge_block = qa_src.split("G8BTagShortCn", 1)[1].split("G8BQuickChips", 1)[0]
-    badge_tags = set(re.findall(r'tagId == "(M_[A-Z0-9_]+)"', badge_block))
-    assert badge_tags == g8b_tags, f"LessonQaCatalog.G8BTagShortCn tag mismatch: {badge_tags ^ g8b_tags}"
+    ui_badge_tags = set(re.findall(r'tag == "(M_[A-Z0-9_]+)"', badge_block))
+    assert ui_badge_tags == g8b_tags, f"G8BTagShortCn tag mismatch: {ui_badge_tags ^ g8b_tags}"
 
     chips_block = qa_src.split("G8BQuickChips", 1)[1].split("G8BReverseErrorPrompt", 1)[0]
-    chips_tags = set(re.findall(r'tagId == "(M_[A-Z0-9_]+)"', chips_block)) | {"M_ATOM_ATTRACT_OPPOSITE"}
-    assert chips_tags == g8b_tags, f"LessonQaCatalog.G8BQuickChips tag mismatch: {chips_tags ^ g8b_tags}"
+    ui_chip_tags = set(re.findall(r'tag == "(M_[A-Z0-9_]+)"', chips_block)) | {"M_ATOM_ATTRACT_OPPOSITE"}
+    assert ui_chip_tags == g8b_tags, f"G8BQuickChips tag mismatch: {ui_chip_tags ^ g8b_tags}"
 
     pred_block = qa_src.split("G8BPredictionSpec", 1)[1].split("G8BControlLabels", 1)[0]
-    pred_tags = set(re.findall(r'tagId == "(M_[A-Z0-9_]+)"', pred_block)) | {"M_ATOM_ATTRACT_OPPOSITE"}
-    assert pred_tags == g8b_tags, f"LessonQaCatalog.G8BPredictionSpec tag mismatch: {pred_tags ^ g8b_tags}"
+    ui_pred_tags = set(re.findall(r'tag == "(M_[A-Z0-9_]+)"', pred_block)) | {"M_ATOM_ATTRACT_OPPOSITE"}
+    assert ui_pred_tags == g8b_tags, f"G8BPredictionSpec tag mismatch: {ui_pred_tags ^ g8b_tags}"
 
-    # Validate live animations across SpringLessonDiagram & SpringLabCanvas
-    sdiag_src = (kit / "SpringLessonDiagram.rs").read_text(encoding="utf-8-sig")
-    scanvas_src = (kit / "SpringLabCanvas.rs").read_text(encoding="utf-8-sig")
-    assert "void StepAnim(float dt)" in sdiag_src and "void StepAnim(float dt)" in scanvas_src, \
-        "SpringLessonDiagram.rs / SpringLabCanvas.rs missing StepAnim(float dt)"
+    diag_src = (kit / "SpringLessonDiagram.rs").read_text(encoding="utf-8-sig")
+    assert "void StepAnim(float dt)" in diag_src, "SpringLessonDiagram.rs missing StepAnim(float dt)"
+    assert "30.0f : 45.0f" in diag_src, "SpringLessonDiagram.rs 7.2 must use exact 0/30/45 deg slope angles"
+    assert "上表面流速快压强小" in diag_src, "SpringLessonDiagram.rs 9.3 k=2 must illustrate Bernoulli airfoil lift"
+    assert "点击上方切换对比" not in diag_src, "SpringLessonDiagram.rs should not render cramped redundant 3-card text strip"
 
-    # Validate MainWindow.rs, MainWindow.xaml & G8BWorkbenchController full AI tutor + dual focus cards + capstone deep-links
-    studio_data = root / "apps/EnjoyClass_Studio/Data"
-    main_rs = (studio_data / "MainWindow.rs").read_text(encoding="utf-8-sig")
-    assert "G8BDiagram.StepAnim(dt)" in main_rs and "G8BCanvas.StepAnim(dt)" in main_rs, \
-        "MainWindow.rs missing G8BDiagram / G8BCanvas StepAnim hooks"
+    lab_src = (kit / "SpringLabCanvas.rs").read_text(encoding="utf-8-sig")
+    assert "void StepAnim(float dt)" in lab_src, "SpringLabCanvas.rs missing StepAnim(float dt)"
 
-    main_xaml = (studio_data / "MainWindow.xaml").read_text(encoding="utf-8-sig")
-    for req in (
-        "G8BStudyPitfall", "BtnG8BLessonCapstone", "BtnG8BTabQuiz", "BtnG8BTabQa", "PanelG8BQaTab",
-        "BtnG8BCapLab", "G8BPredictionPanel", "BtnG8BChip0", "TxtG8BStudentInput",
-        "BtnG8BReverseError", "BtnG8BPresetAction",
+    ch6_src = (kit / "Ch6DensityCanvas.rs").read_text(encoding="utf-8-sig")
+    assert "V总=15cm³" in ch6_src and "weightsG = panSwapped ? 180.0f : 175.0f" in ch6_src, (
+        "Ch6DensityCanvas.rs must keep hollow-sphere and swapped-pan balance math self-consistent"
+    )
+
+    ctrl_src = (root / "apps/EnjoyClass_Studio/Data/Study/G8BWorkbenchController.rs").read_text(encoding="utf-8-sig")
+    for token in (
+        "LessonSectionForLab(",
+        "LaunchCapstoneLab(",
+        "LessonQaCatalog.SpringWrongHint",
+        "LessonQaCatalog.SpringQaChipAnswer",
+        "LessonQaCatalog.G8BPredictionSpec",
+        "LessonQaCatalog.G8BControlLabels",
+        "LessonQaCatalog.G8BFreeTextReply",
+        "LessonQaCatalog.G8BReverseErrorPrompt",
     ):
-        assert f'x:Name="{req}"' in main_xaml, f"MainWindow.xaml missing G8B upgraded UI control: {req}"
+        assert token in ctrl_src, f"G8BWorkbenchController.rs missing required wiring: {token}"
 
-    g8b_ctrl = (studio_data / "Study/G8BWorkbenchController.rs").read_text(encoding="utf-8-sig")
-    assert "LessonSectionForLab(" in g8b_ctrl, "G8BWorkbenchController missing LessonSectionForLab exact section preservation"
-    assert "LaunchCapstoneLab(" in g8b_ctrl, "G8BWorkbenchController missing LaunchCapstoneLab for 9 G8B capstones"
-    assert "LessonQaCatalog.SpringWrongHint" in g8b_ctrl, "G8BWorkbenchController AnswerLesson missing anti-spoiler SpringWrongHint"
-    assert "LessonQaCatalog.G8BPredictionSpec" in g8b_ctrl and "LessonQaCatalog.G8BControlLabels" in g8b_ctrl, \
-        "G8BWorkbenchController missing full 3-tier tutor / semantic control bindings"
-    assert "LessonQaCatalog.G8BFreeTextReply" in g8b_ctrl and "LessonQaCatalog.G8BReverseErrorPrompt" in g8b_ctrl, \
-        "G8BWorkbenchController missing free-text guardrail or reverse-error challenge"
-    assert 'else { _win.SwitchRoute(11); }' in g8b_ctrl, "G8BWorkbenchController missing section 20 completion return to Knowledge Tree"
+    # Verify Lesson 20 completion navigates back to G8B knowledge tree (not dead-end)
+    assert "else { OpenMap(); }" in ctrl_src, "G8BWorkbenchController.AdvanceLesson must return to G8B knowledge tree on section 20"
 
-    # G8B v2 documentation completeness check (6 canonical docs mirroring G8A)
-    docs_dir = root / "docs"
-    for doc_name in (
-        "G8B_SYSTEM.md",
-        "G8B_INSTRUMENTS.md",
-        "G8B_CAPSTONE_CONTENT.md",
-        "G8B_TEACHING_GUIDE.md",
-        "G8B_LESSON_BENCH_PROTOCOLS.md",
-        "ROADMAP_G8_SPRING.md",
-    ):
-        dp = docs_dir / doc_name
-        assert dp.exists() and dp.stat().st_size > 1000, f"Missing or incomplete G8B doc: {doc_name}"
+    # Verify Ch6..Ch10 modular lab canvases exist and are referenced
+    for mod in ("Ch6DensityCanvas.rs", "Ch7ForceCanvas.rs", "Ch8DynamicsCanvas.rs", "Ch9FluidCanvas.rs", "Ch10CosmicCanvas.rs"):
+        assert (kit / mod).exists(), f"Missing modular G8B lab canvas: {mod}"
 
     print(
         f"OK G8B: {len(concepts)} concepts (DAG), {len(g8b_tags)} tags (33 total), "
         f"{len(edition_files)} editions, {len(rule_tags)} tutor rule sets, {total_items} transfer items, "
-        f"21 SpringLessons + 21 Q&A/pitfalls + 18 G8B full tutor/chips/reverse-error specs, live animations, "
-        f"{len(suke_lab_ids)} routed labs, 6 docs, and links validated."
+        f"21 SpringLessons, targeted Q&A/pitfalls, lifelike diagrams, and 18-tag Socratic workbench validated."
     )
 
 

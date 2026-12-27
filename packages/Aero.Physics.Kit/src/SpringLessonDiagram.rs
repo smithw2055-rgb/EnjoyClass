@@ -4,8 +4,8 @@ import Aero.Native;
 import Aero.UI;
 import RealScript.Math;
 
-// Animated blueprint vector schematic + 3-condition comparison diagram for Grade-8 Spring 21-section lesson reader.
-// Unified dark blueprint grid aesthetic matching Knowledge Tree, LessonDiagram.rs & Workbench v2.
+// Lifelike, physically accurate animated lesson diagrams for all 21 Grade-8 Spring sections (Ch6-Ch10).
+// Clean two-zone layout: spacious left blueprint illustration + calm right condition summary.
 public class SpringLessonDiagram : CustomDrawElement
 {
     private int _section = 0;
@@ -23,290 +23,698 @@ public class SpringLessonDiagram : CustomDrawElement
 
     public void StepAnim(float dt)
     {
+        if (this.Visibility != Visibility.Visible) { return; }
         AnimClock = AnimClock + dt;
         if (AnimClock > 628.3185f) { AnimClock = AnimClock - 628.3185f; }
         InvalidateDraw();
     }
 
-    private void DrawArrow(DrawingContext dc, float x0, float y0, float x1, float y1, uint col, float thick)
+    private float Frac01(float v)
+    {
+        float f = v - (float)((int)v);
+        return f < 0.0f ? (f + 1.0f) : f;
+    }
+
+    private void Arrow(DrawingContext dc, float x0, float y0, float x1, float y1, uint col, float thick)
     {
         float dx = x1 - x0;
         float dy = y1 - y0;
         float len = Math.Sqrtf(dx * dx + dy * dy);
-        if (len < 2.0f) { return; }
+        if (len < 3.0f) { return; }
         float ux = dx / len;
         float uy = dy / len;
         dc.DrawLine(x0, y0, x1, y1, col, thick);
-        dc.DrawLine(x1, y1, x1 - 7.0f * ux + 3.5f * uy, y1 - 7.0f * uy - 3.5f * ux, col, thick);
-        dc.DrawLine(x1, y1, x1 - 7.0f * ux - 3.5f * uy, y1 - 7.0f * uy + 3.5f * ux, col, thick);
+        dc.DrawLine(x1, y1, x1 - ux * 8.0f + uy * 4.0f, y1 - uy * 8.0f - ux * 4.0f, col, thick);
+        dc.DrawLine(x1, y1, x1 - ux * 8.0f - uy * 4.0f, y1 - uy * 8.0f + ux * 4.0f, col, thick);
     }
 
-    private void DrawSchematic(DrawingContext dc, float x, float y, float w, float h)
+    private void Dashed(DrawingContext dc, float x0, float y0, float x1, float y1, uint col, float thick)
     {
-        uint card = ParseUtil.ParseColor("#FF0F2032");
-        uint cyan = ParseUtil.ParseColor("#FF38D9F5");
-        uint amber = ParseUtil.ParseColor("#FFFFB84D");
-        uint teal = ParseUtil.ParseColor("#FF2BE0B8");
-        uint ink = ParseUtil.ParseColor("#FFEAF6FF");
-        uint muted = ParseUtil.ParseColor("#FF8AA5BE");
-        uint border = ParseUtil.ParseColor("#FF25425C");
+        float dx = x1 - x0;
+        float dy = y1 - y0;
+        float len = Math.Sqrtf(dx * dx + dy * dy);
+        if (len < 3.0f) { return; }
+        int segs = (int)(len / 8.0f);
+        if (segs < 2) { segs = 2; }
+        if (segs > 28) { segs = 28; }
+        int i = 0;
+        while (i < segs)
+        {
+            float t0 = (float)i / (float)segs;
+            float t1 = ((float)i + 0.55f) / (float)segs;
+            if (t1 > 1.0f) { t1 = 1.0f; }
+            dc.DrawLine(x0 + dx * t0, y0 + dy * t0, x0 + dx * t1, y0 + dy * t1, col, thick);
+            i = i + 1;
+        }
+    }
 
-        dc.FillRoundedRect(x, y, w, h, 8.0f, 8.0f, card);
-        dc.StrokeRoundedRect(x, y, w, h, 8.0f, 8.0f, border, 1.2f);
-        float cx = x + w * 0.5f;
-        float cy = y + h * 0.56f;
-        float sway = Math.Sinf(AnimClock * 3.2f);
+    private void RenderScene(DrawingContext dc, float x, float y, float sw, float sh, uint cyan, uint amber, uint teal, uint ink, uint muted, uint red, uint steel)
+    {
+        float cx = x + sw * 0.5f;
+        float cy = y + sh * 0.54f;
+        int k = _caseIdx;
 
+        // 6.1 质量及其测量
         if (_section == 0)
         {
-            float dy = sway * 2.5f;
-            dc.DrawLine(cx - 56.0f, cy - 10.0f - dy, cx + 56.0f, cy - 10.0f + dy, ink, 3.0f);
-            dc.DrawLine(cx, cy - 10.0f, cx, cy + 36.0f, muted, 3.0f);
-            dc.FillRoundedRect(cx - 68.0f, cy + 8.0f - dy, 28.0f, 5.0f, 2.0f, 2.0f, cyan);
-            dc.FillRoundedRect(cx + 40.0f, cy + 8.0f + dy, 28.0f, 5.0f, 2.0f, 2.0f, cyan);
-            if (_caseIdx == 0) { dc.FillRoundedRect(cx - 64.0f, cy - 2.0f - dy, 20.0f, 9.0f, 3.0f, 3.0f, amber); }
-            else { dc.FillEllipse(cx - 54.0f, cy - dy, 9.0f, 8.0f, _caseIdx == 1 ? teal : amber); }
-            dc.DrawText(_caseIdx == 2 ? "月球: m不变, G变小" : "天平水平: m 恒定", x + 10.0f, y + 8.0f, w - 20.0f, 18.0f, "Droid Sans Fallback", 11.0f, cyan);
+            float by = y + sh * 0.52f;
+            dc.FillRoundedRect(cx - 7.0f, by, 14.0f, sh * 0.34f, 3.0f, 3.0f, steel);
+            dc.FillRoundedRect(cx - 48.0f, by + sh * 0.32f, 96.0f, 10.0f, 3.0f, 3.0f, ParseUtil.ParseColor("#FF243A50"));
+            float sway = Math.Sinf(AnimClock * 2.0f) * 2.0f;
+            dc.DrawLine(cx - 88.0f, by - sway, cx + 88.0f, by + sway, ink, 3.5f);
+            // Left pan & clay / water
+            dc.DrawLine(cx - 88.0f, by - sway, cx - 108.0f, by + 26.0f - sway, muted, 1.2f);
+            dc.DrawLine(cx - 88.0f, by - sway, cx - 68.0f, by + 26.0f - sway, muted, 1.2f);
+            dc.FillRoundedRect(cx - 114.0f, by + 26.0f - sway, 52.0f, 6.0f, 2.0f, 2.0f, cyan);
+            if (k == 0) { dc.FillRoundedRect(cx - 106.0f, by + 12.0f - sway, 36.0f, 14.0f, 6.0f, 6.0f, amber); }
+            else if (k == 1) { dc.FillRoundedRect(cx - 104.0f, by + 4.0f - sway, 32.0f, 22.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#9938BDF8")); }
+            else { dc.FillEllipse(cx - 88.0f, by + 13.0f - sway, 14.0f, 12.0f, amber); }
+            // Right pan & weights
+            dc.DrawLine(cx + 88.0f, by + sway, cx + 68.0f, by + 26.0f + sway, muted, 1.2f);
+            dc.DrawLine(cx + 88.0f, by + sway, cx + 108.0f, by + 26.0f + sway, muted, 1.2f);
+            dc.FillRoundedRect(cx + 62.0f, by + 26.0f + sway, 52.0f, 6.0f, 2.0f, 2.0f, cyan);
+            dc.FillRoundedRect(cx + 76.0f, by + 6.0f + sway, 24.0f, 20.0f, 3.0f, 3.0f, steel);
+            if (k == 2)
+            {
+                // Moon crescent badge
+                dc.FillEllipse(x + sw - 34.0f, y + 32.0f, 14.0f, 14.0f, amber);
+                dc.FillEllipse(x + sw - 28.0f, y + 29.0f, 12.0f, 12.0f, ParseUtil.ParseColor("#FF091522"));
+                dc.DrawText("月球 g≈1/6：天平仍平，重力减 5/6", x + 12.0f, y + 10.0f, sw - 64.0f, 18.0f, "Droid Sans Fallback", 11.0f, amber);
+            }
+            else
+            {
+                dc.DrawText(k == 0 ? "捏扁改形：天平读数 178.0 g 不变" : "冰化成水：质量 180.0 g 不变，体积变小", x + 12.0f, y + 10.0f, sw - 24.0f, 18.0f, "Droid Sans Fallback", 11.0f, teal);
+            }
             return;
         }
+
+        // 6.2 密度
         if (_section == 1)
         {
-            float ox = x + 28.0f; float oy = y + h - 20.0f;
-            DrawArrow(dc, ox, oy, x + w - 18.0f, oy, ink, 1.5f);
-            DrawArrow(dc, ox, oy, ox, y + 18.0f, ink, 1.5f);
-            dc.DrawLine(ox, oy, x + w - 28.0f, y + 24.0f, cyan, 2.2f);
-            float f = _caseIdx == 0 ? 0.90f : (_caseIdx == 1 ? 0.45f : 0.23f);
-            float pr = 5.5f + Math.Absf(sway) * 2.0f;
-            dc.FillEllipse(ox + (w - 56.0f) * f, oy - (h - 44.0f) * f, pr, pr, amber);
-            dc.DrawText("m-V 斜率恒为 ρ", x + 36.0f, y + 8.0f, w - 44.0f, 16.0f, "Droid Sans Fallback", 11.0f, teal);
+            float bw = k == 0 ? 74.0f : (k == 1 ? 52.0f : 36.0f);
+            float bh = k == 0 ? 52.0f : (k == 1 ? 38.0f : 28.0f);
+            dc.FillRoundedRect(x + 26.0f, cy - bh * 0.5f, bw, bh, 5.0f, 5.0f, ParseUtil.ParseColor("#FFC07A3B"));
+            dc.StrokeRoundedRect(x + 26.0f, cy - bh * 0.5f, bw, bh, 5.0f, 5.0f, amber, 1.4f);
+            if (k > 0) { Dashed(dc, x + 26.0f + bw + 8.0f, cy - 36.0f, x + 26.0f + bw + 8.0f, cy + 36.0f, red, 1.6f); }
+            dc.DrawText(k == 0 ? "整块 178g" : (k == 1 ? "切半 89g" : "1/4块 44.5g"), x + 20.0f, cy + 36.0f, 96.0f, 16.0f, "Droid Sans Fallback", 10.5f, amber);
+
+            // m-V slope graph on right
+            float ox = x + sw * 0.44f;
+            float oy = y + sh - 26.0f;
+            float gw = sw * 0.48f;
+            float gh = sh - 56.0f;
+            Arrow(dc, ox, oy, ox + gw, oy, muted, 1.5f);
+            Arrow(dc, ox, oy, ox, oy - gh, muted, 1.5f);
+            dc.DrawLine(ox, oy, ox + gw * 0.88f, oy - gh * 0.88f, cyan, 2.4f);
+            float frac = k == 0 ? 0.88f : (k == 1 ? 0.44f : 0.22f);
+            dc.FillEllipse(ox + gw * frac, oy - gh * frac, 6.5f, 6.5f, amber);
+            dc.DrawText("m-V 斜率恒为 8.90 g/cm³", ox + 8.0f, y + 10.0f, gw, 18.0f, "Droid Sans Fallback", 11.0f, teal);
             return;
         }
-        if (_section == 2 || _section == 3)
+
+        // 6.3 密度知识的应用
+        if (_section == 2)
         {
-            dc.FillRoundedRect(cx - 28.0f, cy - 20.0f, 56.0f, 40.0f, 10.0f, 10.0f, muted);
-            if (_section == 2 && _caseIdx == 1) { dc.StrokeRoundedRect(cx - 33.0f, cy - 25.0f, 66.0f, 50.0f, 12.0f, 12.0f, cyan, 3.0f + Math.Absf(sway)); }
-            if (_section == 2 && _caseIdx == 2) { dc.StrokeEllipse(cx + 26.0f, cy - 12.0f - Math.Absf(sway) * 4.0f, 9.0f, 9.0f, amber, 2.0f); }
-            dc.DrawText(_section == 2 ? (_caseIdx == 1 ? "水膜→m大→ρ偏大" : (_caseIdx == 2 ? "气泡→V大→ρ偏小" : "标准顺序: ρ准确")) : "多维物理属性选材", x + 10.0f, y + 8.0f, w - 20.0f, 18.0f, "Droid Sans Fallback", 11.0f, amber);
-            return;
-        }
-        if (_section == 4 || _section == 7)
-        {
-            if (_section == 4)
+            float sx = x + sw * 0.30f;
+            dc.FillRoundedRect(sx - 44.0f, cy - 32.0f, 88.0f, 64.0f, 18.0f, 18.0f, steel);
+            if (k == 1)
             {
-                float ext = 24.0f + (float)_caseIdx * 18.0f + sway * 3.0f;
-                dc.DrawLine(cx - 24.0f, y + 26.0f, cx + 24.0f, y + 26.0f, muted, 2.5f);
-                dc.DrawLine(cx, y + 26.0f, cx, y + 26.0f + ext, _caseIdx == 2 ? ParseUtil.ParseColor("#FFFF6B6B") : cyan, 3.0f);
-                dc.FillRoundedRect(cx - 14.0f, y + 26.0f + ext, 28.0f, 16.0f, 3.0f, 3.0f, amber);
-                dc.DrawText(_caseIdx == 2 ? "超限告警" : "F = k · Δx", x + 10.0f, y + 6.0f, w - 20.0f, 16.0f, "Droid Sans Fallback", 11.0f, cyan);
+                dc.StrokeRoundedRect(sx - 51.0f, cy - 39.0f, 102.0f, 78.0f, 22.0f, 22.0f, cyan, 4.0f);
+                dc.DrawText("表面挂水膜 +1.8 g → m偏大 → ρ偏大", x + 14.0f, y + 10.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, red);
+            }
+            else if (k == 2)
+            {
+                float br = 9.0f + Math.Sinf(AnimClock * 4.0f) * 2.0f;
+                dc.StrokeEllipse(sx + 38.0f, cy - 22.0f, br, br, amber, 2.0f);
+                dc.StrokeEllipse(sx + 48.0f, cy + 4.0f, br * 0.7f, br * 0.7f, amber, 1.6f);
+                dc.DrawText("表面粘气泡 +2.0 cm³ → V偏大 → ρ偏小", x + 14.0f, y + 10.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, amber);
             }
             else
             {
-                float shift = Math.Absf(sway) * 4.0f;
-                dc.FillRoundedRect(cx - 64.0f - shift, cy - 12.0f, 32.0f, 24.0f, 4.0f, 4.0f, cyan);
-                dc.FillRoundedRect(cx + 32.0f + shift, cy - 12.0f, 32.0f, 24.0f, 4.0f, 4.0f, amber);
-                DrawArrow(dc, cx - 32.0f - shift, cy, cx + 4.0f, cy, cyan, 2.6f);
-                DrawArrow(dc, cx + 32.0f + shift, cy, cx - 4.0f, cy, amber, 2.6f);
-                dc.DrawText("等大反向 · 异体", x + 10.0f, y + 8.0f, w - 20.0f, 16.0f, "Droid Sans Fallback", 11.0f, teal);
+                dc.DrawText("标准顺序：先称干石块，再排水测 V", x + 14.0f, y + 10.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, teal);
+            }
+            // Right graduated cylinder visual
+            float gx = x + sw * 0.74f;
+            float gy = y + sh - 24.0f;
+            float fillH = k == 2 ? 78.0f : 68.0f;
+            dc.FillRoundedRect(gx - 22.0f, gy - fillH, 44.0f, fillH, 4.0f, 4.0f, ParseUtil.ParseColor("#6638BDF8"));
+            dc.StrokeRoundedRect(gx - 22.0f, y + 42.0f, 44.0f, gy - y - 42.0f, 4.0f, 4.0f, cyan, 1.6f);
+            dc.DrawText(k == 0 ? "ρ = 2.70" : (k == 1 ? "ρ = 2.79 ↑" : "ρ = 2.45 ↓"), gx - 32.0f, gy + 4.0f, 76.0f, 16.0f, "Consolas", 11.0f, k == 0 ? teal : (k == 1 ? red : amber));
+            return;
+        }
+
+        // 6.4 物质的物理属性 (Dedicated lifelike engineering materials scenes!)
+        if (_section == 3)
+        {
+            if (k == 0)
+            {
+                // Insulated copper wire (copper core + plastic jacket)
+                dc.FillRoundedRect(x + 26.0f, cy - 16.0f, sw * 0.56f, 32.0f, 14.0f, 14.0f, ParseUtil.ParseColor("#FF2563EB"));
+                dc.FillRoundedRect(x + 26.0f + sw * 0.54f, cy - 8.0f, sw * 0.24f, 16.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FFD9823B"));
+                dc.DrawText("塑料绝缘外皮", x + 46.0f, cy - 7.0f, 100.0f, 16.0f, "Droid Sans Fallback", 11.0f, ink);
+                dc.DrawText("铜芯导电", x + 26.0f + sw * 0.55f, cy + 16.0f, 80.0f, 16.0f, "Droid Sans Fallback", 10.5f, amber);
+                dc.DrawText("导电与导热：铜芯导电导热，塑料绝缘隔热", x + 14.0f, y + 10.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, cyan);
+            }
+            else if (k == 1)
+            {
+                // Steel spring + diamond cutter scoring glass
+                float sx = x + sw * 0.26f;
+                int c = 0;
+                float py = y + 48.0f;
+                while (c < 6)
+                {
+                    float ny = py + 15.0f + Math.Sinf(AnimClock * 3.5f) * 2.0f;
+                    dc.DrawLine(sx - (c % 2 == 0 ? 14.0f : -14.0f), py, sx + (c % 2 == 0 ? 14.0f : -14.0f), ny, cyan, 2.4f);
+                    py = ny;
+                    c = c + 1;
+                }
+                dc.DrawText("弹簧钢(弹性)", sx - 36.0f, y + sh - 26.0f, 88.0f, 16.0f, "Droid Sans Fallback", 10.5f, cyan);
+                // Diamond tip on glass sheet
+                float gx = x + sw * 0.68f;
+                dc.FillRoundedRect(gx - 56.0f, cy + 14.0f, 112.0f, 18.0f, 3.0f, 3.0f, ParseUtil.ParseColor("#559BE7FA"));
+                dc.DrawPath("M 50 100 L 15 35 L 35 0 L 65 0 L 85 35 Z", gx - 16.0f, cy - 26.0f, 32.0f, 40.0f, ParseUtil.ParseColor("#AAE8FBFF"), cyan, 1.5f);
+                dc.DrawText("金刚石(高硬度)", gx - 42.0f, y + sh - 26.0f, 94.0f, 16.0f, "Droid Sans Fallback", 10.5f, amber);
+                dc.DrawText("弹性蓄能 vs 硬度刻划", x + 14.0f, y + 10.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, amber);
+            }
+            else
+            {
+                // U-magnet attracting iron nails + clear glass pane
+                float mx = x + sw * 0.28f;
+                dc.StrokeRoundedRect(mx - 24.0f, cy - 30.0f, 48.0f, 54.0f, 20.0f, 20.0f, red, 6.0f);
+                dc.FillRect(mx - 28.0f, cy + 10.0f, 56.0f, 24.0f, ParseUtil.ParseColor("#FF091522"));
+                dc.FillRect(mx - 28.0f, cy + 4.0f, 10.0f, 12.0f, cyan);
+                dc.FillRect(mx + 18.0f, cy + 4.0f, 10.0f, 12.0f, amber);
+                dc.DrawLine(mx - 23.0f, cy + 18.0f, mx - 23.0f, cy + 36.0f, steel, 3.0f);
+                dc.DrawLine(mx + 23.0f, cy + 18.0f, mx + 23.0f, cy + 36.0f, steel, 3.0f);
+                dc.DrawText("铁钴镍(磁性)", mx - 38.0f, y + sh - 26.0f, 88.0f, 16.0f, "Droid Sans Fallback", 10.5f, red);
+                float gx = x + sw * 0.72f;
+                dc.FillRoundedRect(gx - 46.0f, cy - 34.0f, 92.0f, 64.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#339BE7FA"));
+                dc.StrokeRoundedRect(gx - 46.0f, cy - 34.0f, 92.0f, 64.0f, 6.0f, 6.0f, cyan, 1.6f);
+                dc.DrawLine(gx - 30.0f, cy - 22.0f, gx - 10.0f, cy + 16.0f, ParseUtil.ParseColor("#88FFFFFF"), 2.0f);
+                dc.DrawText("玻璃(透光性)", gx - 38.0f, y + sh - 26.0f, 88.0f, 16.0f, "Droid Sans Fallback", 10.5f, cyan);
+                dc.DrawText("磁性筛选与透光性应用", x + 14.0f, y + 10.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, teal);
             }
             return;
         }
+
+        // 7.1 力 弹力
+        if (_section == 4)
+        {
+            float sx = x + sw * 0.34f;
+            float ext = k == 0 ? 30.0f : (k == 1 ? 66.0f : 96.0f);
+            float bounce = Math.Sinf(AnimClock * 3.0f) * 2.0f;
+            dc.FillRoundedRect(sx - 34.0f, y + 22.0f, 68.0f, 8.0f, 3.0f, 3.0f, steel);
+            float py = y + 30.0f;
+            float step = (ext + bounce) / 8.0f;
+            int ci = 0;
+            while (ci < 8)
+            {
+                float ny = py + step;
+                dc.DrawLine(sx - (ci % 2 == 0 ? 14.0f : -14.0f), py, sx + (ci % 2 == 0 ? 14.0f : -14.0f), ny, k == 2 ? red : cyan, 2.4f);
+                py = ny;
+                ci = ci + 1;
+            }
+            dc.FillRoundedRect(sx - 18.0f, py, 36.0f, 24.0f, 4.0f, 4.0f, amber);
+            dc.DrawText(k == 0 ? "F = 2 N\nΔx = 2.0 cm" : (k == 1 ? "F = 6 N\nΔx = 6.0 cm" : "F > 10 N\n超出弹性限度!"),
+                x + sw * 0.56f, y + 54.0f, sw * 0.40f, 46.0f, "Droid Sans Fallback", 12.5f, k == 2 ? red : cyan);
+            dc.DrawText(k == 1 ? "两端各拉 5 N → 示数仍为 5 N" : "弹性限度内 Δx 与 F 成正比",
+                x + sw * 0.56f, y + 114.0f, sw * 0.42f, 24.0f, "Droid Sans Fallback", 10.5f, teal);
+            return;
+        }
+
+        // 7.2 重力 力的示意图 (FIXED exact angles: 0 deg, 30 deg, 45 deg!)
         if (_section == 5)
         {
-            float rad = ((float)_caseIdx * 20.0f) * 0.01745329252f;
-            float x0 = x + 22.0f; float y0 = y + h - 18.0f;
-            float x1 = x0 + 120.0f * Math.Cosf(rad); float y1 = y0 - 120.0f * Math.Sinf(rad);
-            dc.DrawLine(x0, y0, x0 + 126.0f, y0, muted, 1.4f);
-            dc.DrawLine(x0, y0, x1, y1, ink, 3.0f);
-            float bx = (x0 + x1) * 0.52f; float by = (y0 + y1) * 0.52f - 8.0f;
-            dc.FillEllipse(bx, by, 6.0f, 6.0f, ink);
-            DrawArrow(dc, bx, by, bx, by + 44.0f, amber, 2.8f);
-            DrawArrow(dc, bx, by, bx + 36.0f * Math.Sinf(rad), by + 36.0f * Math.Cosf(rad), cyan, 1.8f);
-            dc.DrawText("G 始终竖直向下", x + 10.0f, y + 8.0f, w - 20.0f, 16.0f, "Droid Sans Fallback", 11.0f, amber);
+            float deg = k == 0 ? 0.0f : (k == 1 ? 30.0f : 45.0f);
+            float rad = deg * 0.0174532925f;
+            float x0 = x + 36.0f;
+            float y0 = y + sh - 24.0f;
+            float rLen = sw * 0.62f;
+            float x1 = x0 + rLen * Math.Cosf(rad);
+            float y1 = y0 - rLen * Math.Sinf(rad);
+            dc.DrawLine(x0, y0, x0 + rLen + 20.0f, y0, ParseUtil.ParseColor("#558DA6BC"), 1.6f);
+            dc.DrawLine(x0, y0, x1, y1, steel, 5.0f);
+            float bx = (x0 + x1) * 0.52f;
+            float by = (y0 + y1) * 0.52f - 14.0f;
+            dc.FillRoundedRect(bx - 16.0f, by - 11.0f, 32.0f, 22.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FF26445E"));
+            dc.StrokeRoundedRect(bx - 16.0f, by - 11.0f, 32.0f, 22.0f, 4.0f, 4.0f, ink, 1.4f);
+            // Plumb line / Gravity strictly vertical downward!
+            Arrow(dc, bx, by, bx, by + 64.0f, amber, 3.2f);
+            // Dashed slope normal (rotated by deg from vertical)
+            if (deg > 1.0f)
+            {
+                Dashed(dc, bx, by, bx + 56.0f * Math.Sinf(rad), by + 56.0f * Math.Cosf(rad), cyan, 1.8f);
+            }
+            dc.DrawText("G 竖直向下", bx + 8.0f, by + 48.0f, 90.0f, 16.0f, "Droid Sans Fallback", 10.5f, amber);
+            dc.DrawText("倾角 " + (int)deg + "° · 铅垂线与法向夹角 = " + (int)deg + "°", x + 14.0f, y + 10.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, cyan);
             return;
         }
+
+        // 7.3 摩擦力
         if (_section == 6)
         {
-            float slide = _caseIdx == 1 ? ((AnimClock * 24.0f) - (float)((int)(AnimClock * 24.0f / 26.0f)) * 26.0f - 13.0f) : 0.0f;
-            dc.DrawLine(x + 16.0f, cy + 24.0f, x + w - 16.0f, cy + 24.0f, muted, 2.2f);
-            dc.FillRoundedRect(cx - 26.0f + slide, cy - 6.0f, 52.0f, 28.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FF1D354A"));
-            if (_caseIdx == 2)
+            float ty = y + sh - 44.0f;
+            dc.DrawLine(x + 18.0f, ty, x + sw - 18.0f, ty, steel, 3.5f);
+            if (k < 2)
             {
-                DrawArrow(dc, cx, cy + 20.0f, cx + 48.0f + Math.Absf(sway) * 8.0f, cy + 20.0f, teal, 3.0f);
-                dc.DrawText("蹬地: 静摩擦向前", x + 10.0f, y + 8.0f, w - 20.0f, 16.0f, "Droid Sans Fallback", 11.0f, teal);
+                float bx = cx - 44.0f;
+                dc.FillRoundedRect(bx, ty - 42.0f, 76.0f, 42.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FF28425B"));
+                dc.StrokeRoundedRect(bx, ty - 42.0f, 76.0f, 42.0f, 5.0f, 5.0f, amber, 1.4f);
+                float pullLen = k == 0 ? 44.0f : 96.0f;
+                float fricLen = k == 0 ? 44.0f : 64.0f;
+                Arrow(dc, bx + 76.0f, ty - 22.0f, bx + 76.0f + pullLen, ty - 22.0f, cyan, 2.8f);
+                Arrow(dc, bx + 12.0f, ty - 4.0f, bx + 12.0f - fricLen, ty - 4.0f, amber, 2.8f);
+                dc.DrawText(k == 0 ? "拉 3N 静止 → 静摩擦 f = 3N" : "拉 8N 加速 → 滑动摩擦仍锁 5N!", x + 14.0f, y + 12.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, k == 0 ? cyan : amber);
             }
             else
             {
-                float pullLen = _caseIdx == 0 ? 28.0f : 56.0f;
-                float fricLen = _caseIdx == 0 ? 28.0f : 40.0f;
-                DrawArrow(dc, cx + 26.0f + slide, cy + 8.0f, cx + 26.0f + slide + pullLen, cy + 8.0f, cyan, 2.8f);
-                DrawArrow(dc, cx - 26.0f + slide, cy + 16.0f, cx - 26.0f + slide - fricLen, cy + 16.0f, amber, 2.8f);
-                dc.DrawText(_caseIdx == 0 ? "静止: f = F拉" : "加速: f 锁为 μN", x + 10.0f, y + 8.0f, w - 20.0f, 16.0f, "Droid Sans Fallback", 11.0f, amber);
+                // Sneaker sole pushing off ground -> forward static friction!
+                float sx = cx - 48.0f;
+                dc.DrawPath("M 0 60 L 16 15 L 48 15 L 68 48 L 100 58 L 100 92 L 0 92 Z", sx, ty - 52.0f, 94.0f, 52.0f, ParseUtil.ParseColor("#FF2A4A66"), cyan, 1.5f);
+                Arrow(dc, sx + 22.0f, ty - 4.0f, sx + 128.0f, ty - 4.0f, teal, 3.2f);
+                dc.DrawText("鞋底向后蹬 → 静摩擦力向前作动力!", x + 14.0f, y + 12.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, teal);
             }
             return;
         }
+
+        // 7.4 力的作用是相互的
+        if (_section == 7)
+        {
+            float lx = x + 28.0f;
+            float rx = x + sw - 102.0f;
+            float fLen = k == 1 ? 66.0f : 44.0f;
+            dc.FillRoundedRect(lx, cy - 22.0f, 74.0f, 44.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF19354D"));
+            dc.StrokeRoundedRect(lx, cy - 22.0f, 74.0f, 44.0f, 6.0f, 6.0f, cyan, 1.5f);
+            dc.FillRoundedRect(rx, cy - 22.0f, 74.0f, 44.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF382918"));
+            dc.StrokeRoundedRect(rx, cy - 22.0f, 74.0f, 44.0f, 6.0f, 6.0f, amber, 1.5f);
+            Arrow(dc, lx + 74.0f, cy, lx + 74.0f + fLen, cy, cyan, 3.0f);
+            Arrow(dc, rx, cy, rx - fLen, cy, amber, 3.0f);
+            dc.DrawText(k == 1 ? "12.0 N" : "6.0 N", lx + 16.0f, cy - 8.0f, 50.0f, 18.0f, "Consolas", 12.0f, cyan);
+            dc.DrawText(k == 1 ? "12.0 N" : "6.0 N", rx + 16.0f, cy - 8.0f, 50.0f, 18.0f, "Consolas", 12.0f, amber);
+            dc.DrawText("作用在两个不同物体上：等大、反向、共线、同步增减", x + 14.0f, y + 12.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, teal);
+            return;
+        }
+
+        // 8.1 二力平衡
         if (_section == 8)
         {
-            if (_caseIdx != 2) { dc.FillRoundedRect(cx - 56.0f, cy + 16.0f, 112.0f, 9.0f, 3.0f, 3.0f, muted); }
-            float drop = _caseIdx == 2 ? (Math.Absf(sway) * 10.0f) : 0.0f;
-            dc.FillRoundedRect(cx - 24.0f, cy - 10.0f + drop, 48.0f, 26.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FF1D354A"));
-            DrawArrow(dc, cx, cy + 4.0f + drop, cx, cy + 44.0f + drop, amber, 2.6f);
-            if (_caseIdx != 2) { DrawArrow(dc, cx, cy - 10.0f, cx, cy - 42.0f, cyan, 2.6f); }
-            dc.DrawText(_caseIdx == 2 ? "撤桌: N 消失 G 仍在" : "同体平衡 vs 异体作用", x + 10.0f, y + 8.0f, w - 20.0f, 16.0f, "Droid Sans Fallback", 11.0f, cyan);
-            return;
-        }
-        if (_section == 9 || _section == 10)
-        {
-            if (_section == 9)
+            float by = cy + 6.0f;
+            if (k < 2)
             {
-                dc.DrawLine(x + 16.0f, cy + 24.0f, x + w - 16.0f, cy + 24.0f, _caseIdx == 2 ? teal : muted, 3.0f);
-                float gPh = AnimClock * 0.55f;
-                float gf = gPh - (float)((int)gPh);
-                float pos = _caseIdx == 2 ? (x + 22.0f + gf * (w - 86.0f)) : (x + 30.0f + (float)_caseIdx * 48.0f);
-                dc.FillRoundedRect(pos, cy + 4.0f, 30.0f, 16.0f, 4.0f, 4.0f, cyan);
-                DrawArrow(dc, pos + 30.0f, cy + 12.0f, pos + 54.0f, cy + 12.0f, amber, 2.4f);
-                dc.DrawText(_caseIdx == 2 ? "μ=0 恒速直线" : "阻力小→滑更远", x + 10.0f, y + 8.0f, w - 20.0f, 16.0f, "Droid Sans Fallback", 11.0f, teal);
+                dc.FillRoundedRect(cx - 88.0f, by + 22.0f, 176.0f, 12.0f, 3.0f, 3.0f, steel);
+                dc.FillRoundedRect(cx - 38.0f, by - 16.0f, 76.0f, 38.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FF1D3B56"));
+                dc.StrokeRoundedRect(cx - 38.0f, by - 16.0f, 76.0f, 38.0f, 5.0f, 5.0f, k == 0 ? cyan : amber, 1.6f);
+                dc.DrawText("书本", cx - 16.0f, by - 5.0f, 36.0f, 16.0f, "Droid Sans Fallback", 11.0f, ink);
+                Arrow(dc, cx, by - 16.0f, cx, by - 62.0f, cyan, 2.8f);
+                if (k == 0) { Arrow(dc, cx, by + 6.0f, cx, by + 56.0f, amber, 2.8f); }
+                else { Arrow(dc, cx + 50.0f, by + 22.0f, cx + 50.0f, by + 66.0f, teal, 2.8f); }
+                dc.DrawText(k == 0 ? "同体平衡力：支持力与重力都扎在书上" : "异体相互作用：支持力扎书，压力扎桌", x + 14.0f, y + 10.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, k == 0 ? cyan : teal);
             }
             else
             {
-                float b1 = 110.0f;
-                float b2 = _caseIdx == 1 ? 55.0f : 110.0f;
-                dc.FillRoundedRect(x + 20.0f, y + 40.0f, b1, 16.0f, 4.0f, 4.0f, teal);
-                dc.FillRoundedRect(x + 20.0f, y + 68.0f, b2, 16.0f, 4.0f, 4.0f, amber);
-                dc.DrawText("惯性只看质量 m", x + 10.0f, y + 8.0f, w - 20.0f, 16.0f, "Droid Sans Fallback", 11.0f, amber);
+                float drop = Frac01(AnimClock * 0.45f) * 26.0f;
+                dc.FillRoundedRect(cx - 38.0f, by - 16.0f + drop, 76.0f, 38.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FF1D3B56"));
+                Arrow(dc, cx, by + 6.0f + drop, cx, by + 54.0f + drop, amber, 3.0f);
+                dc.DrawText("撤桌瞬间：支持力消失，重力 G 仍在！", x + 14.0f, y + 10.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, red);
             }
             return;
         }
-        if (_section == 11 || _section == 12 || _section == 13)
+
+        // 8.2 牛顿第一定律
+        if (_section == 9)
         {
-            if (_section == 12)
+            float ty = y + sh - 44.0f;
+            uint trackCol = k == 0 ? ParseUtil.ParseColor("#FFB87333") : (k == 1 ? steel : teal);
+            dc.DrawLine(x + 22.0f, ty, x + sw - 22.0f, ty, trackCol, 4.5f);
+            float glide = k == 0 ? 0.25f : (k == 1 ? 0.56f : Frac01(AnimClock * 0.45f));
+            float cartX = x + 36.0f + glide * (sw - 108.0f);
+            dc.FillRoundedRect(cartX, ty - 26.0f, 44.0f, 20.0f, 4.0f, 4.0f, cyan);
+            dc.FillEllipse(cartX + 10.0f, ty - 4.0f, 5.0f, 5.0f, ink);
+            dc.FillEllipse(cartX + 34.0f, ty - 4.0f, 5.0f, 5.0f, ink);
+            if (k == 2) { Arrow(dc, cartX + 46.0f, ty - 16.0f, cartX + 86.0f, ty - 16.0f, teal, 2.5f); }
+            dc.DrawText(k == 0 ? "毛巾 μ=0.40：阻力大，仅滑 2.0 m 停下" : (k == 1 ? "棉布 μ=0.10：阻力小，滑行 8.0 m" : "理想 μ=0.00：阻力归零，恒速直线无限滑行"), x + 14.0f, y + 12.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, k == 2 ? teal : amber);
+            return;
+        }
+
+        // 8.3 力与运动的关系 (惯性)
+        if (_section == 10)
+        {
+            float bx = x + 28.0f;
+            float maxW = sw - 120.0f;
+            if (k < 2)
             {
-                float baseY = y + h - 18.0f;
-                float wave = sway * 1.6f;
-                dc.FillRoundedRect(x + 20.0f, baseY - 46.0f + wave, 38.0f, 46.0f - wave, 3.0f, 3.0f, ParseUtil.ParseColor("#6638BDF8"));
-                dc.FillRoundedRect(x + 76.0f, baseY - 46.0f - wave, 24.0f, 46.0f + wave, 3.0f, 3.0f, ParseUtil.ParseColor("#6638BDF8"));
-                dc.FillRoundedRect(x + 122.0f, baseY - 46.0f + wave, 12.0f, 46.0f - wave, 3.0f, 3.0f, ParseUtil.ParseColor("#6638BDF8"));
-                dc.DrawLine(x + 16.0f, baseY - 46.0f, x + w - 16.0f, baseY - 46.0f, amber, 1.8f);
-                dc.DrawText("等深 p = ρgh 相等", x + 10.0f, y + 8.0f, w - 20.0f, 16.0f, "Droid Sans Fallback", 11.0f, cyan);
-            }
-            else if (_section == 13)
-            {
-                float col = _caseIdx == 1 ? (50.0f + Math.Absf(sway) * 8.0f) : 6.0f;
-                dc.FillRoundedRect(cx - 12.0f, y + h - 22.0f - col, 24.0f, col, 3.0f, 3.0f, cyan);
-                dc.StrokeRoundedRect(cx - 16.0f, y + 32.0f, 32.0f, h - 54.0f, 4.0f, 4.0f, muted, 1.6f);
-                dc.DrawText(_caseIdx == 1 ? "p外 > p内 压上液柱" : "Δp = 0 液柱不动", x + 10.0f, y + 8.0f, w - 20.0f, 16.0f, "Droid Sans Fallback", 11.0f, amber);
+                float w1 = maxW * 0.85f;
+                float w2 = k == 0 ? (maxW * 0.85f) : (maxW * 0.42f);
+                dc.FillRoundedRect(bx, y + 60.0f, w1, 24.0f, 5.0f, 5.0f, teal);
+                dc.FillRoundedRect(bx, y + 102.0f, w2, 24.0f, 5.0f, 5.0f, amber);
+                dc.DrawText(k == 0 ? "1kg(4m/s) |a|=10" : "1kg(4m/s) |a|=10", bx + 8.0f, y + 64.0f, 150.0f, 16.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF091522"));
+                dc.DrawText(k == 0 ? "1kg(8m/s) |a|=10" : "2kg(4m/s) |a|=5", bx + 8.0f, y + 106.0f, 150.0f, 16.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF091522"));
+                dc.DrawText(k == 0 ? "同质量改速度：减速度相等 → 惯性与速度无关" : "同速度改质量：质量翻倍减速度减半 → 惯性只看质量", x + 14.0f, y + 14.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, cyan);
             }
             else
             {
-                float fBar = _caseIdx == 0 ? 78.0f : (_caseIdx == 1 ? 66.0f : 112.0f);
-                dc.FillRoundedRect(x + 20.0f, y + 40.0f, 78.0f, 15.0f, 3.0f, 3.0f, amber);
-                dc.FillRoundedRect(x + 20.0f, y + 68.0f, fBar, 15.0f, 3.0f, 3.0f, teal);
-                dc.DrawText("G vs 实际压力 F压", x + 10.0f, y + 8.0f, w - 20.0f, 16.0f, "Droid Sans Fallback", 11.0f, teal);
+                // Car sudden brake silhouette showing seatbelt + headrest
+                dc.FillRoundedRect(cx - 72.0f, cy - 20.0f, 144.0f, 44.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FF1C344C"));
+                dc.StrokeRoundedRect(cx - 72.0f, cy - 20.0f, 144.0f, 44.0f, 10.0f, 10.0f, cyan, 1.5f);
+                dc.FillEllipse(cx - 38.0f, cy + 26.0f, 11.0f, 11.0f, steel);
+                dc.FillEllipse(cx + 38.0f, cy + 26.0f, 11.0f, 11.0f, steel);
+                float lean = Math.Sinf(AnimClock * 2.5f) * 6.0f;
+                dc.DrawLine(cx - 10.0f, cy + 12.0f, cx - 2.0f + lean, cy - 10.0f, amber, 4.0f);
+                dc.FillEllipse(cx + lean, cy - 18.0f, 7.0f, 7.0f, amber);
+                dc.DrawText("找不到施力物体 → 惯性不是力！(急刹靠安全带)", x + 14.0f, y + 12.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, amber);
             }
             return;
         }
-        if (_section == 14 || _section == 15)
+
+        // 9.1 压强 (Lifelike brick indenting soft sponge!)
+        if (_section == 11)
         {
-            if (_section == 14)
+            float spY = y + sh - 52.0f;
+            float dent = k == 0 ? 14.0f : (k == 1 ? 10.0f : 20.0f);
+            if (k < 2)
             {
-                float ox = x + 22.0f; float oy = y + h - 18.0f;
-                float px = ox + 48.0f; float py = oy - 54.0f;
-                DrawArrow(dc, ox, oy, x + w - 16.0f, oy, ink, 1.4f);
-                DrawArrow(dc, ox, oy, ox, y + 24.0f, ink, 1.4f);
-                dc.DrawLine(ox, oy, px, py, cyan, 2.4f);
-                dc.DrawLine(px, py, x + w - 24.0f, py, teal, 2.4f);
-                float dx = _caseIdx == 0 ? ox : (_caseIdx == 1 ? (ox + px) * 0.5f : (px + (x + w - 28.0f - px) * (0.5f + 0.4f * sway)));
-                float dy = _caseIdx == 0 ? oy : (_caseIdx == 1 ? (oy + py) * 0.5f : py);
-                dc.FillEllipse(dx, dy, 5.5f, 5.5f, amber);
-                dc.DrawText("浸没后 F浮 走平", x + 28.0f, y + 8.0f, w - 34.0f, 16.0f, "Droid Sans Fallback", 11.0f, teal);
+                // Soft blue sponge with curved indentation under brick
+                dc.FillRoundedRect(x + 34.0f, spY, sw - 68.0f, 28.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#5538BDF8"));
+                dc.StrokeRoundedRect(x + 34.0f, spY, sw - 68.0f, 28.0f, 6.0f, 6.0f, cyan, 1.4f);
+                dc.FillRoundedRect(cx - 42.0f, spY - 36.0f + dent, 84.0f, 36.0f, 4.0f, 4.0f, amber);
+                Arrow(dc, cx, spY - 36.0f + dent, cx, spY + dent + 6.0f, teal, 2.8f);
+                dc.DrawText(k == 0 ? "水平自由放置：F压 = G = 20 N" : "斜面 30°：F压 = G cos30° ≈ 17.3 N < G", x + 14.0f, y + 12.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, k == 0 ? cyan : teal);
             }
             else
             {
-                dc.FillRoundedRect(x + 20.0f, y + 40.0f, 118.0f, 16.0f, 4.0f, 4.0f, amber);
-                dc.FillRoundedRect(x + 20.0f, y + 68.0f, 48.0f, 16.0f, 4.0f, 4.0f, teal);
-                dc.DrawText(_caseIdx == 2 ? "盐水融冰液面上升" : "船载2.0L > 沉底0.8L", x + 10.0f, y + 8.0f, w - 20.0f, 16.0f, "Droid Sans Fallback", 11.0f, amber);
+                // Horizontal thumbtack pressed against vertical wall
+                float wx = x + sw - 54.0f;
+                dc.FillRect(wx, y + 36.0f, 18.0f, sh - 60.0f, steel);
+                dc.FillRoundedRect(wx - 44.0f, cy - 16.0f, 16.0f, 32.0f, 4.0f, 4.0f, amber);
+                dc.DrawPath("M 0 38 L 100 50 L 0 62 Z", wx - 28.0f, cy - 8.0f, 28.0f, 16.0f, ink, 0u, 0.0f);
+                Arrow(dc, wx - 110.0f, cy, wx - 46.0f, cy, cyan, 3.2f);
+                dc.DrawText("水平压墙：F压 = F手 (与竖直重力无关)", x + 14.0f, y + 12.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, amber);
             }
             return;
         }
+
+        // 9.2 液体的压强 (True trapezoid + cylinder + narrow tube filled to identical h!)
+        if (_section == 12)
+        {
+            float baseY = y + sh - 34.0f;
+            float fillH = 68.0f;
+            float vx0 = x + sw * 0.20f;
+            float vx1 = x + sw * 0.50f;
+            float vx2 = x + sw * 0.80f;
+            // 1. Wide-top trapezoid
+            dc.DrawPath("M 0 0 L 100 0 L 76 100 L 24 100 Z", vx0 - 44.0f, baseY - fillH, 88.0f, fillH, ParseUtil.ParseColor("#6638BDF8"), k == 0 ? amber : cyan, k == 0 ? 2.2f : 1.4f);
+            // 2. Straight cylinder
+            dc.FillRoundedRect(vx1 - 24.0f, baseY - fillH, 48.0f, fillH, 3.0f, 3.0f, ParseUtil.ParseColor("#6638BDF8"));
+            dc.StrokeRoundedRect(vx1 - 24.0f, baseY - fillH - 12.0f, 48.0f, fillH + 12.0f, 3.0f, 3.0f, k == 1 ? amber : cyan, k == 1 ? 2.2f : 1.4f);
+            // 3. Narrow tube
+            dc.FillRoundedRect(vx2 - 10.0f, baseY - fillH, 20.0f, fillH, 2.0f, 2.0f, ParseUtil.ParseColor("#6638BDF8"));
+            dc.StrokeRoundedRect(vx2 - 10.0f, baseY - fillH - 12.0f, 20.0f, fillH + 12.0f, 2.0f, 2.0f, k == 2 ? amber : cyan, k == 2 ? 2.2f : 1.4f);
+            Dashed(dc, x + 22.0f, baseY - fillH, x + sw - 22.0f, baseY - fillH, teal, 1.4f);
+            dc.DrawText("等深 h=20cm → 三容器底部 p = ρgh = 2000 Pa 完全相等", x + 12.0f, y + 10.0f, sw - 24.0f, 18.0f, "Droid Sans Fallback", 10.8f, cyan);
+            return;
+        }
+
+        // 9.3 气体的压强 (FIXED k==2: True cambered airplane wing airfoil with Bernoulli lift!)
+        if (_section == 13)
+        {
+            if (k < 2)
+            {
+                float cupX = cx;
+                float cupB = y + sh - 26.0f;
+                dc.FillRoundedRect(cupX - 42.0f, cupB - 58.0f, 84.0f, 58.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#5538BDF8"));
+                dc.StrokeRoundedRect(cupX - 42.0f, cupB - 86.0f, 84.0f, 86.0f, 5.0f, 5.0f, cyan, 1.6f);
+                // Straw inside cup
+                dc.StrokeRoundedRect(cupX - 6.0f, y + 34.0f, 12.0f, cupB - y - 46.0f, 2.0f, 2.0f, ink, 1.4f);
+                float rise = k == 0 ? 58.0f : 108.0f;
+                dc.FillRect(cupX - 4.0f, cupB - rise, 8.0f, rise - 12.0f, cyan);
+                if (k == 1)
+                {
+                    Arrow(dc, cupX - 28.0f, cupB - 96.0f, cupX - 28.0f, cupB - 62.0f, amber, 2.4f);
+                    Arrow(dc, cupX + 28.0f, cupB - 96.0f, cupX + 28.0f, cupB - 62.0f, amber, 2.4f);
+                }
+                dc.DrawText(k == 0 ? "内外等压 Δp=0：液面平齐不动" : "p外 > p内：外部大气压把饮料压入吸管!", x + 14.0f, y + 10.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, k == 1 ? amber : cyan);
+            }
+            else
+            {
+                // True cambered airplane airfoil + fast upper streamlines / slow lower streamlines + upward lift!
+                dc.DrawPath("M 0 62 C 18 8 60 6 100 58 C 72 72 28 74 0 62 Z",
+                    cx - 76.0f, cy - 16.0f, 152.0f, 44.0f, ParseUtil.ParseColor("#FF264866"), cyan, 1.8f);
+                float fFast = Frac01(AnimClock * 1.3f);
+                float fSlow = Frac01(AnimClock * 0.65f);
+                dc.DrawLine(x + 22.0f, cy - 26.0f, x + sw - 22.0f, cy - 26.0f, cyan, 1.5f);
+                dc.DrawLine(x + 22.0f, cy + 34.0f, x + sw - 22.0f, cy + 34.0f, amber, 1.5f);
+                dc.FillEllipse(x + 26.0f + fFast * (sw - 52.0f), cy - 26.0f, 4.0f, 4.0f, cyan);
+                dc.FillEllipse(x + 26.0f + fSlow * (sw - 52.0f), cy + 34.0f, 4.0f, 4.0f, amber);
+                Arrow(dc, cx, cy - 14.0f, cx, cy - 56.0f, teal, 3.2f);
+                dc.DrawText("上表面流速快压强小 → 向上升力!", x + 14.0f, y + 10.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, teal);
+            }
+            return;
+        }
+
+        // 9.4 浮力 (Winch tank + synced F_buoy-h piecewise graph!)
+        if (_section == 14)
+        {
+            float tx = x + 22.0f;
+            float tTop = y + 58.0f;
+            float tH = sh - 80.0f;
+            dc.FillRoundedRect(tx, tTop, 92.0f, tH, 5.0f, 5.0f, ParseUtil.ParseColor("#4438BDF8"));
+            dc.StrokeRoundedRect(tx, tTop - 12.0f, 92.0f, tH + 12.0f, 5.0f, 5.0f, cyan, 1.5f);
+            float hPx = k == 0 ? 0.0f : (k == 1 ? 18.0f : 62.0f);
+            dc.FillRoundedRect(tx + 28.0f, tTop - 30.0f + hPx, 36.0f, 30.0f, 4.0f, 4.0f, amber);
+            // Piecewise F_buoy-h plot on right
+            float ox = x + sw * 0.44f;
+            float oy = y + sh - 26.0f;
+            float gw = sw * 0.48f;
+            float gh = sh - 60.0f;
+            Arrow(dc, ox, oy, ox + gw, oy, muted, 1.4f);
+            Arrow(dc, ox, oy, ox, oy - gh, muted, 1.4f);
+            float pX = ox + gw * 0.36f;
+            float pY = oy - gh * 0.72f;
+            dc.DrawLine(ox, oy, pX, pY, cyan, 2.5f);
+            dc.DrawLine(pX, pY, ox + gw * 0.90f, pY, teal, 2.8f);
+            float dotX = k == 0 ? ox : (k == 1 ? (ox + gw * 0.18f) : (ox + gw * 0.76f));
+            float dotY = k == 0 ? oy : (k == 1 ? (oy - gh * 0.36f) : pY);
+            dc.FillEllipse(dotX, dotY, 6.0f, 6.0f, amber);
+            dc.DrawText(k == 2 ? "浸没后 V排 锁定：F浮 呈水平平台 10 N" : (k == 1 ? "半浸入：F浮 = G排 = 5.0 N" : "未入水：V排 = 0，F浮 = 0 N"), x + 12.0f, y + 10.0f, sw - 24.0f, 18.0f, "Droid Sans Fallback", 11.0f, k == 2 ? teal : cyan);
+            return;
+        }
+
+        // 9.5 物体的浮与沉 (FIXED: distinct scenes for k=0 iron vs cork, k=1 stone-boat, k=2 ice melt / hydrometer!)
+        if (_section == 15)
+        {
+            float baseY = y + sh - 24.0f;
+            float wlY = k == 1 ? (baseY - 62.0f) : (baseY - 70.0f);
+            dc.FillRoundedRect(x + 22.0f, wlY, sw - 44.0f, baseY - wlY, 5.0f, 5.0f, ParseUtil.ParseColor("#4438BDF8"));
+            dc.StrokeRoundedRect(x + 22.0f, y + 40.0f, sw - 44.0f, baseY - y - 40.0f, 5.0f, 5.0f, cyan, 1.5f);
+            if (k == 0)
+            {
+                // Big sunken iron block vs tiny floating cork
+                dc.FillRoundedRect(x + 48.0f, baseY - 38.0f, 58.0f, 36.0f, 4.0f, 4.0f, steel);
+                dc.FillRoundedRect(x + sw - 92.0f, wlY - 6.0f, 24.0f, 14.0f, 3.0f, 3.0f, amber);
+                dc.DrawText("沉底大铁块 V排=1.2L (12N) > 漂浮木塞 (0.1N)", x + 12.0f, y + 10.0f, sw - 24.0f, 18.0f, "Droid Sans Fallback", 10.8f, cyan);
+            }
+            else if (k == 1)
+            {
+                // Boat in pool + stone sunk to bottom -> water level dropped!
+                Dashed(dc, x + 22.0f, baseY - 72.0f, x + sw - 22.0f, baseY - 72.0f, amber, 1.3f);
+                dc.DrawPath("M 0 0 L 100 0 L 82 100 L 18 100 Z", cx - 44.0f, wlY - 14.0f, 88.0f, 24.0f, ParseUtil.ParseColor("#FF9E6B3A"), amber, 1.4f);
+                dc.FillEllipse(cx + 38.0f, baseY - 12.0f, 14.0f, 10.0f, steel);
+                dc.DrawText("石块扔入沉底：V排 2.0L → 0.8L，液面下降 6mm", x + 12.0f, y + 10.0f, sw - 24.0f, 18.0f, "Droid Sans Fallback", 10.8f, amber);
+            }
+            else
+            {
+                // Floating ice cube melting & hydrometer scale
+                dc.FillRoundedRect(cx - 56.0f, wlY - 10.0f, 36.0f, 28.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#AAE8FBFF"));
+                // Hydrometer straw with weighted bulb
+                dc.FillRoundedRect(cx + 34.0f, wlY - 30.0f, 10.0f, 58.0f, 4.0f, 4.0f, ink);
+                dc.FillEllipse(cx + 39.0f, wlY + 32.0f, 9.0f, 9.0f, amber);
+                dc.DrawText("纯水化冰 Δh=0 · 盐水化冰上升 · 密度计上疏下密", x + 12.0f, y + 10.0f, sw - 24.0f, 18.0f, "Droid Sans Fallback", 10.5f, teal);
+            }
+            return;
+        }
+
+        // 10.1 走进分子世界 (Dedicated: dust settling / hot-cold diffusion / water molecules!)
+        if (_section == 16)
+        {
+            if (k == 0)
+            {
+                int i = 0;
+                while (i < 9)
+                {
+                    float px = x + 36.0f + (float)i * ((sw - 72.0f) / 8.0f);
+                    float py = y + 48.0f + Frac01(AnimClock * 0.25f + (float)i * 0.17f) * (sh - 78.0f);
+                    dc.FillEllipse(px, py, 4.5f, 4.5f, amber);
+                    i = i + 1;
+                }
+                dc.DrawText("宏观灰尘 (~10⁻⁵ m)：关气流即沉降，非分子运动", x + 14.0f, y + 10.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, amber);
+            }
+            else if (k == 1)
+            {
+                // Twin beakers: 20 C slow diffusion vs 80 C rapid diffusion
+                float b1 = x + sw * 0.28f;
+                float b2 = x + sw * 0.72f;
+                float bB = y + sh - 24.0f;
+                dc.StrokeRoundedRect(b1 - 38.0f, y + 44.0f, 76.0f, bB - y - 44.0f, 5.0f, 5.0f, cyan, 1.5f);
+                dc.StrokeRoundedRect(b2 - 38.0f, y + 44.0f, 76.0f, bB - y - 44.0f, 5.0f, 5.0f, amber, 1.5f);
+                dc.FillEllipse(b1, cy + 8.0f, 16.0f, 14.0f, ParseUtil.ParseColor("#66FF5E5E"));
+                dc.FillEllipse(b2, cy + 4.0f, 32.0f, 34.0f, ParseUtil.ParseColor("#88FF5E5E"));
+                dc.DrawText("20°C 慢扩散", b1 - 34.0f, bB + 3.0f, 74.0f, 15.0f, "Droid Sans Fallback", 10.0f, cyan);
+                dc.DrawText("80°C 快扩散", b2 - 34.0f, bB + 3.0f, 74.0f, 15.0f, "Droid Sans Fallback", 10.0f, amber);
+                dc.DrawText("扩散现象证明分子热运动，温度越高越剧烈", x + 14.0f, y + 10.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, teal);
+            }
+            else
+            {
+                // Jittering water molecules (~10^-10 m)
+                int mi = 0;
+                while (mi < 12)
+                {
+                    float ang = (float)mi * 0.52f;
+                    float mx = cx + Math.Cosf(ang) * 58.0f + Math.Sinf(AnimClock * 6.0f + (float)mi) * 7.0f;
+                    float my = cy + Math.Sinf(ang) * 34.0f + Math.Cosf(AnimClock * 5.0f + (float)mi) * 6.0f;
+                    dc.FillEllipse(mx, my, 4.5f, 4.5f, cyan);
+                    mi = mi + 1;
+                }
+                dc.DrawText("水分子 (~10⁻¹⁰ m)：比灰尘小 10⁵ 倍，引力斥力共存", x + 14.0f, y + 10.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 10.8f, cyan);
+            }
+            return;
+        }
+
+        // 10.2 静电现象
         if (_section == 17)
         {
-            dc.FillRoundedRect(x + 18.0f, y + 42.0f, 56.0f, 18.0f, 6.0f, 6.0f, amber);
-            dc.FillRoundedRect(x + w - 74.0f, y + 42.0f, 56.0f, 18.0f, 6.0f, 6.0f, cyan);
-            DrawArrow(dc, x + 78.0f, y + 51.0f, x + w - 78.0f, y + 51.0f, teal, 2.2f);
-            float ePh = AnimClock * 0.9f;
-            float ef = ePh - (float)((int)ePh);
-            dc.FillEllipse(x + 78.0f + (w - 156.0f) * ef, y + 51.0f, 3.8f, 3.8f, cyan);
-            dc.DrawText("电子转移 · 总量守恒", x + 10.0f, y + 8.0f, w - 20.0f, 16.0f, "Droid Sans Fallback", 11.0f, teal);
+            if (k < 2)
+            {
+                dc.FillRoundedRect(x + 28.0f, cy - 12.0f, 96.0f, 24.0f, 10.0f, 10.0f, amber);
+                dc.DrawText("玻璃棒 +500e", x + 36.0f, cy - 7.0f, 82.0f, 16.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF091522"));
+                dc.FillRoundedRect(x + sw - 124.0f, cy - 12.0f, 96.0f, 24.0f, 10.0f, 10.0f, cyan);
+                dc.DrawText("丝绸 -500e", x + sw - 114.0f, cy - 7.0f, 82.0f, 16.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF091522"));
+                float ep = Frac01(AnimClock * 0.8f);
+                dc.FillEllipse(x + 128.0f + ep * (sw - 256.0f), cy, 4.5f, 4.5f, teal);
+                dc.DrawText(k == 0 ? "摩擦转移电子：总质子 = 总电子 = 10000 守恒" : "同种电荷相斥 · 异种电荷相吸", x + 14.0f, y + 10.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, teal);
+            }
+            else
+            {
+                // Positive rod inducing negative near-end on neutral paper scrap
+                dc.FillRoundedRect(x + 28.0f, cy - 12.0f, 108.0f, 24.0f, 10.0f, 10.0f, amber);
+                dc.DrawText("+ + + 玻璃棒", x + 40.0f, cy - 7.0f, 88.0f, 16.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF091522"));
+                float px = x + sw * 0.62f;
+                dc.FillRoundedRect(px, cy - 18.0f, 68.0f, 36.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF20384E"));
+                dc.StrokeRoundedRect(px, cy - 18.0f, 68.0f, 36.0f, 6.0f, 6.0f, ink, 1.3f);
+                dc.DrawText("- -", px + 8.0f, cy - 8.0f, 26.0f, 16.0f, "Consolas", 13.0f, cyan);
+                dc.DrawText("+ +", px + 38.0f, cy - 8.0f, 26.0f, 16.0f, "Consolas", 13.0f, red);
+                Arrow(dc, px - 4.0f, cy, px - 36.0f, cy, teal, 2.6f);
+                dc.DrawText("静电感应：中性纸屑近端聚负电而被吸引", x + 14.0f, y + 10.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, cyan);
+            }
+            return;
         }
-        else
+
+        // 10.3 探索更小的微粒 (Dedicated Rutherford planetary atom model!)
+        if (_section == 18)
         {
-            dc.DrawLine(x + 18.0f, cy + 12.0f, x + w - 18.0f, cy + 12.0f, muted, 2.4f);
-            float frac = _caseIdx == 0 ? 0.2f : (_caseIdx == 1 ? 0.55f : 0.85f);
-            dc.FillEllipse(x + 18.0f + (w - 36.0f) * frac, cy + 12.0f, 7.0f + Math.Absf(sway) * 1.5f, 7.0f + Math.Absf(sway) * 1.5f, amber);
-            dc.DrawText("跨数量级尺规阶梯", x + 10.0f, y + 8.0f, w - 20.0f, 16.0f, "Droid Sans Fallback", 11.0f, cyan);
+            dc.StrokeEllipse(cx, cy, 86.0f, 28.0f, ParseUtil.ParseColor("#7738D9F5"), 1.5f);
+            dc.StrokeEllipse(cx, cy, 28.0f, 54.0f, ParseUtil.ParseColor("#774CDCC9"), 1.5f);
+            // Central nucleus (protons + neutrons)
+            dc.FillEllipse(cx - 4.0f, cy - 3.0f, 7.0f, 7.0f, red);
+            dc.FillEllipse(cx + 5.0f, cy + 2.0f, 7.0f, 7.0f, steel);
+            dc.FillEllipse(cx + 3.0f, cy - 5.0f, 6.5f, 6.5f, amber);
+            // Orbiting animated electrons
+            float e1x = cx + Math.Cosf(AnimClock * 2.2f) * 86.0f;
+            float e1y = cy + Math.Sinf(AnimClock * 2.2f) * 28.0f;
+            float e2x = cx + Math.Cosf(AnimClock * 1.8f + 1.5f) * 28.0f;
+            float e2y = cy + Math.Sinf(AnimClock * 1.8f + 1.5f) * 54.0f;
+            dc.FillEllipse(e1x, e1y, 5.0f, 5.0f, cyan);
+            dc.FillEllipse(e2x, e2y, 5.0f, 5.0f, teal);
+            dc.DrawText(k == 0 ? "原子 ~10⁻¹⁰ m：中心极小空间集中几乎全部质量" : (k == 1 ? "原子核 ~10⁻¹⁵ m：质子(+) + 中子(中性)" : "质子/中子由更小的夸克构成，核外电子(-)绕转"), x + 12.0f, y + 10.0f, sw - 24.0f, 18.0f, "Droid Sans Fallback", 10.8f, cyan);
+            return;
         }
+
+        // 10.4 日心说与太阳系 (Dedicated animated solar system!)
+        if (_section == 19)
+        {
+            // Glowing Sun at center + 3 planetary orbits
+            dc.FillEllipse(cx, cy, 18.0f, 18.0f, ParseUtil.ParseColor("#44FFB65E"));
+            dc.FillEllipse(cx, cy, 12.0f, 12.0f, amber);
+            dc.StrokeEllipse(cx, cy, 42.0f, 20.0f, ParseUtil.ParseColor("#558DA6BC"), 1.2f);
+            dc.StrokeEllipse(cx, cy, 74.0f, 34.0f, ParseUtil.ParseColor("#7738D9F5"), 1.3f);
+            dc.StrokeEllipse(cx, cy, 108.0f, 48.0f, ParseUtil.ParseColor("#554CDCC9"), 1.2f);
+            dc.FillEllipse(cx + Math.Cosf(AnimClock * 2.0f) * 42.0f, cy + Math.Sinf(AnimClock * 2.0f) * 20.0f, 4.0f, 4.0f, steel);
+            dc.FillEllipse(cx + Math.Cosf(AnimClock * 1.2f) * 74.0f, cy + Math.Sinf(AnimClock * 1.2f) * 34.0f, 6.0f, 6.0f, cyan);
+            dc.FillEllipse(cx + Math.Cosf(AnimClock * 0.7f + 1.0f) * 108.0f, cy + Math.Sinf(AnimClock * 0.7f + 1.0f) * 48.0f, 8.0f, 8.0f, amber);
+            dc.DrawText(k == 0 ? "地心说无法简洁解释行星逆行" : (k == 1 ? "哥白尼日心说：行星绕太阳公转" : "八大行星：水金地火木土天海 · 日地 1.5×10¹¹ m"), x + 12.0f, y + 10.0f, sw - 24.0f, 18.0f, "Droid Sans Fallback", 10.8f, amber);
+            return;
+        }
+
+        // 10.5 宇宙探秘 (Dedicated light-year / Milky Way / redshift expansion!)
+        dc.StrokeEllipse(cx, cy, 88.0f, 36.0f, ParseUtil.ParseColor("#6638D9F5"), 1.6f);
+        dc.StrokeEllipse(cx, cy, 56.0f, 22.0f, ParseUtil.ParseColor("#884CDCC9"), 1.5f);
+        dc.FillEllipse(cx, cy, 10.0f, 7.0f, ink);
+        int st = 0;
+        while (st < 8)
+        {
+            float a = (float)st * 0.785f + AnimClock * 0.35f;
+            float dist = 34.0f + (k == 2 ? (Frac01(AnimClock * 0.3f) * 46.0f) : 26.0f);
+            dc.FillEllipse(cx + Math.Cosf(a) * dist * 1.4f, cy + Math.Sinf(a) * dist * 0.55f, 3.0f, 3.0f, k == 2 ? red : cyan);
+            st = st + 1;
+        }
+        dc.DrawText(k == 0 ? "1 光年 ≈ 9.46×10¹⁵ m（长度单位，非时间）" : (k == 1 ? "银河系直径约 10 万光年，含千亿恒星" : "星系谱线红移 → 支持宇宙正在膨胀"), x + 12.0f, y + 10.0f, sw - 24.0f, 18.0f, "Droid Sans Fallback", 10.8f, k == 2 ? red : cyan);
     }
 
     public override void OnRender(DrawingContext dc)
     {
-        float w = this.ActualWidth;
-        float h = this.ActualHeight > 120.0f ? this.ActualHeight : 175.0f;
-        if (w < 160.0f) { return; }
-        uint cyan = ParseUtil.ParseColor("#FF38D9F5");
-        uint amber = ParseUtil.ParseColor("#FFFFB84D");
-        uint teal = ParseUtil.ParseColor("#FF2BE0B8");
-        uint muted = ParseUtil.ParseColor("#FF8AA5BE");
-        uint grid = ParseUtil.ParseColor("#FF132538");
+        float w = this.ActualWidth > 160.0f ? this.ActualWidth : 640.0f;
+        float h = this.ActualHeight > 120.0f ? this.ActualHeight : 210.0f;
 
-        // Unified deep blueprint background + subtle 32px gridlines
+        uint cyan = ParseUtil.ParseColor("#FF38D9F5");
+        uint amber = ParseUtil.ParseColor("#FFFFB65E");
+        uint teal = ParseUtil.ParseColor("#FF4CDCC9");
+        uint ink = ParseUtil.ParseColor("#FFE8F4FC");
+        uint muted = ParseUtil.ParseColor("#FF9DB1C6");
+        uint red = ParseUtil.ParseColor("#FFFF6B6B");
+        uint steel = ParseUtil.ParseColor("#FF89A4B8");
+
+        // Deep blueprint background + subtle 36 px grid
         dc.FillRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF091522"));
-        float gx = 32.0f;
-        while (gx < w) { dc.DrawLine(gx, 2.0f, gx, h - 2.0f, grid, 0.65f); gx = gx + 32.0f; }
-        float gy = 32.0f;
-        while (gy < h) { dc.DrawLine(2.0f, gy, w - 2.0f, gy, grid, 0.65f); gy = gy + 32.0f; }
-        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF1F3850"), 1.0f);
+        uint g = ParseUtil.ParseColor("#1A3B5C7A");
+        float gx = 36.0f;
+        while (gx < w - 8.0f) { dc.DrawLine(gx, 6.0f, gx, h - 6.0f, g, 1.0f); gx = gx + 36.0f; }
+        float gy = 36.0f;
+        while (gy < h - 8.0f) { dc.DrawLine(6.0f, gy, w - 6.0f, gy, g, 1.0f); gy = gy + 36.0f; }
+        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF21384F"), 1.2f);
 
         SpringLesson lesson = SpringLesson.At(_section);
         if (lesson == null) { return; }
 
-        float cardY = (h - 128.0f) * 0.5f;
-        if (cardY < 12.0f) { cardY = 12.0f; }
-        float cardH = h - cardY * 2.0f;
+        // Left 66%: Spacious animated physics illustration
+        float sceneW = w * 0.65f;
+        RenderScene(dc, 10.0f, 8.0f, sceneW - 14.0f, h - 16.0f, cyan, amber, teal, ink, muted, red, steel);
 
-        // Left: Animated vector schematic; Right: 3-case comparison strip
-        float schemW = w > 520.0f ? 196.0f : 154.0f;
-        DrawSchematic(dc, 12.0f, cardY, schemW, cardH);
+        // Right 32%: Clean, calm active-condition summary card (zero redundant 3-card clutter)
+        float rx = sceneW + 6.0f;
+        float rw = w - rx - 12.0f;
+        dc.FillRoundedRect(rx, 12.0f, rw, h - 24.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#E00D1E2E"));
+        dc.StrokeRoundedRect(rx, 12.0f, rw, h - 24.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FF24405A"), 1.1f);
 
-        float stripX = 12.0f + schemW + 12.0f;
-        float stripW = w - stripX - 12.0f;
-        float gap = 8.0f;
-        float cw = (stripW - gap * 2.0f) / 3.0f;
-        string stepEv = lesson.Cases[_caseIdx * 2 + 1];
-        int i = 0;
-        while (i < 3)
+        string condTitle = "条件 " + (_caseIdx + 1) + " · " + lesson.Cases[_caseIdx * 2];
+        dc.FillRoundedRect(rx + 10.0f, 22.0f, rw - 20.0f, 24.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF162E44"));
+        dc.DrawText(condTitle, rx + 16.0f, 26.0f, rw - 32.0f, 17.0f, "Droid Sans Fallback", 11.5f, amber);
+
+        string ev = lesson.Cases[_caseIdx * 2 + 1];
+        string[] parts = ev.Split("，");
+        int pi = 0;
+        while (pi < parts.Length && pi < 4)
         {
-            float cx = stripX + (float)i * (cw + gap);
-            bool active = (i == _caseIdx);
-            uint border = active ? cyan : ParseUtil.ParseColor("#FF25425C");
-            uint fill = active ? ParseUtil.ParseColor("#FF143046") : ParseUtil.ParseColor("#FF0F2032");
-            dc.FillRoundedRect(cx, cardY, cw, cardH, 8.0f, 8.0f, fill);
-            dc.StrokeRoundedRect(cx, cardY, cw, cardH, 8.0f, 8.0f, border, active ? 1.8f : 1.0f);
-            dc.DrawText("条件 " + (i + 1) + " · " + lesson.Cases[i * 2], cx + 8.0f, cardY + 10.0f, cw - 16.0f, 20.0f, "Droid Sans Fallback", 12.0f, active ? amber : muted);
-            if (active)
-            {
-                string[] clauses = stepEv.Split("，");
-                int ci = 0;
-                while (ci < clauses.Length && ci < 3)
-                {
-                    string ln = ci < clauses.Length - 1 ? (clauses[ci] + "，") : clauses[ci];
-                    dc.DrawText(ln, cx + 8.0f, cardY + 36.0f + (float)ci * 22.0f, cw - 16.0f, 20.0f, "Droid Sans Fallback", 10.8f, teal);
-                    ci = ci + 1;
-                }
-            }
-            else
-            {
-                dc.DrawText("点击上方切换对比", cx + 8.0f, cardY + 52.0f, cw - 16.0f, 24.0f, "Droid Sans Fallback", 11.0f, muted);
-            }
-            i = i + 1;
+            string ln = pi < parts.Length - 1 ? (parts[pi] + "，") : parts[pi];
+            dc.DrawText(ln, rx + 12.0f, 56.0f + (float)pi * 24.0f, rw - 24.0f, 22.0f, "Droid Sans Fallback", 11.0f, ink);
+            pi = pi + 1;
+        }
+
+        // Subtle 3-dot condition progress indicator at bottom of card
+        int di = 0;
+        while (di < 3)
+        {
+            float dx = rx + rw * 0.5f + ((float)di - 1.0f) * 18.0f;
+            dc.FillEllipse(dx, h - 24.0f, di == _caseIdx ? 4.5f : 3.0f, di == _caseIdx ? 4.5f : 3.0f, di == _caseIdx ? cyan : ParseUtil.ParseColor("#FF334E68"));
+            di = di + 1;
         }
     }
 }
