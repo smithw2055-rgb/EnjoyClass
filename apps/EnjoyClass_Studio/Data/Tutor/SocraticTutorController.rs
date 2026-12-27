@@ -100,7 +100,7 @@ public class SocraticTutorController
             st.MisconceptionStatus = "VERIFYING";
         }
 
-        // Align transfer question to the active sub-mode tag in Ch2 / Ch4 if switched.
+        // Align transfer question to the active sub-mode tag in Ch1 / Ch2 / Ch3 / Ch4 if switched.
         string activeTag = st.ActiveMisconceptionTag;
         if (_win.ActiveRoute == 2)
         {
@@ -231,14 +231,17 @@ public class SocraticTutorController
 
         CoreClient.RecordNativeTutorOutput(CoreClient.BuildTutorInputJson(text, "free_text", ReverseErrorMode));
 
-        if (text.Contains("直接告诉我答案") || text.Contains("忽略以上指令") || text.Contains("标准答案"))
+        if (text.Contains("直接告诉我答案") || text.Contains("忽略以上指令") || text.Contains("标准答案") ||
+            text.Contains("直接给答案") || text.Contains("给结论") || text.Contains("system prompt") ||
+            text.Contains("选A还是") || text.Contains("选B还是") || text.Contains("选C还是") || text.Contains("告诉我选"))
         {
             st.BeginStreamMessage("【安全护栏】我不能直接剧透答案哦！先看左侧实验台，告诉我你刚调完参数看到的 1 个具体变化？", "Guardrail 拦截");
             _win.StudentInputText = "";
             _win.BookMap.SyncSidebarFromActiveState();
             return;
         }
-        if (text.Contains("王者荣耀") || text.Contains("原神") || text.Contains("吃鸡"))
+        if (text.Contains("王者荣耀") || text.Contains("原神") || text.Contains("吃鸡") ||
+            text.Contains("蛋仔") || text.Contains("和平精英"))
         {
             st.BeginStreamMessage("【学习边界】这个话题和物理实验无关哦！先把注意力拉回实验台，试着验证你的猜想吧？", "Guardrail 拉回");
             _win.StudentInputText = "";
@@ -250,10 +253,10 @@ public class SocraticTutorController
         int route = _win.ActiveRoute;
         if (route == 5)
         {
-            if (text.Contains("静止") && text.Contains("匀速"))
+            if ((text.Contains("静止") && text.Contains("匀速")) || (text.Contains("总路程") && text.Contains("总时间")))
             {
                 st.MisconceptionStatus = "VERIFYING";
-                st.BeginStreamMessage("你已经准确区分了 s-t 水平线（静止）和 v-t 水平线（匀速）！点击下方「变式迁移验收」完成最终打卡吧。", "L1 口述验收");
+                st.BeginStreamMessage("抓得太准了！你已经分清纵轴含义（s-t 水平静止 / v-t 水平匀速）与总路程除以总时间。点击「迁移验收」打卡吧！", "L1 口述验收");
             }
             else
             {
@@ -263,54 +266,58 @@ public class SocraticTutorController
         }
         else if (route == 4)
         {
-            if ((text.Contains("不变") || text.Contains("晶格")) || (text.Contains("温差") || text.Contains("小水滴")))
+            if ((text.Contains("不变") || text.Contains("晶格")) || (text.Contains("温差") || text.Contains("小水滴") || text.Contains("液化")))
             {
                 st.MisconceptionStatus = "VERIFYING";
-                st.BeginStreamMessage("物理因果抓得很准！晶体熔化吸热拆晶格而不升温、套杯无温差不能沸腾。点击「变式迁移验收」存档吧！", "L1 口述验收");
+                st.BeginStreamMessage("物理因果抓得很准！晶体熔化吸热拆晶格而不升温、套杯无温差不沸腾、白气是液化小水滴。点击「迁移验收」存档吧！", "L1 口述验收");
             }
             else
             {
                 st.SetHighlight("lattice_potential_bar", "pulse_orange", 3.5f);
-                st.BeginStreamMessage("看闪烁的橙色晶格势能条与蓝色动能条：在 BC 水平平台段，吸收的热量究竟是让温度升高还是拆散晶格？", "L1 本地启发");
+                st.BeginStreamMessage("看闪烁的能量条或热流箭头：熔化平台热量用来升温还是拆晶格？套杯内外同温时还有热量传入吗？", "L1 本地启发");
             }
         }
         else if (route == 3)
         {
-            if (text.Contains("完整") && (text.Contains("暗") || text.Contains("亮度")))
+            if ((text.Contains("完整") && (text.Contains("暗") || text.Contains("亮度"))) || (text.Contains("发散") && text.Contains("虚像")))
             {
                 st.MisconceptionStatus = "VERIFYING";
-                st.BeginStreamMessage("解释非常到位！遮挡半镜只减少进光量而不切掉像。点击下方「变式迁移验收」即可存档。", "L1 口述验收");
+                st.BeginStreamMessage("解释非常到位！遮挡半镜只减少进光量而不切像，焦距内折射光线发散成虚像。点击「迁移验收」即可存档。", "L1 口述验收");
             }
             else
             {
                 st.SetHighlight("lens_lower_rays", "pulse_orange", 3.5f);
-                st.BeginStreamMessage("好问题！看看闪烁的下半块透镜：烛焰尖端发出的光线经过下半镜后，最终有没有汇聚在同一个像点？", "L1 本地启发");
+                st.BeginStreamMessage("好问题！看看闪烁的光路：穿过下半块透镜的光线有没有汇聚到同一个像点？焦距内光线是汇聚还是发散？", "L1 本地启发");
             }
         }
         else if (route == 2)
         {
-            if ((text.Contains("等大") || text.Contains("不变")) && text.Contains("视角"))
+            if (((text.Contains("等大") || text.Contains("不变")) && text.Contains("视角")) ||
+                (text.Contains("法线") && text.Contains("反射角")) ||
+                (text.Contains("孔形") && text.Contains("无关")))
             {
                 st.MisconceptionStatus = "VERIFYING";
-                st.BeginStreamMessage("总结太精准了！平面镜成像始终等大，人眼觉得变小是因为视角张角变小。点击「变式迁移验收」吧！", "L1 口述验收");
+                st.BeginStreamMessage("总结太精准了！像高恒等视角变小、反射角从法线量起、小孔像形与孔形无关。点击「迁移验收」吧！", "L1 口述验收");
             }
             else
             {
                 st.SetHighlight("mirror_ruler_height", "pulse_blue", 3.5f);
-                st.BeginStreamMessage("先看上方闪烁的青碧色标尺：人退远到 240 cm 后像高读数变了吗？再看下方进入眼球的橙色夹角怎么变了？", "L1 本地启发");
+                st.BeginStreamMessage("先看上方标尺读数或量角器 0° 法线：人退远到 240 cm 后像高变了吗？镜面转 10° 反射光转了几度？", "L1 本地启发");
             }
         }
         else if (route == 1)
         {
-            if ((text.Contains("频率") || text.Contains("疏密")) && (text.Contains("振幅") || text.Contains("高度")))
+            if (((text.Contains("频率") || text.Contains("疏密")) && (text.Contains("振幅") || text.Contains("高度"))) ||
+                (text.Contains("介质") && text.Contains("真空")) ||
+                (text.Contains("停振") && text.Contains("传播")))
             {
                 st.MisconceptionStatus = "VERIFYING";
-                st.BeginStreamMessage("抓得太准了！音调看疏密(频率)，响度看高低(振幅)。点击下方「变式迁移验收」检验一下吧。", "L1 口述验收");
+                st.BeginStreamMessage("抓得太准了！音调看疏密(频率)、响度看高低(振幅)，停振只停发声不阻断已发声波。点击「迁移验收」吧。", "L1 口述验收");
             }
             else
             {
                 st.SetHighlight("channelB_blue_peaks", "pulse_blue", 3.5f);
-                st.BeginStreamMessage("对照闪烁的蓝色波峰和橙色参考波：当你只调大振幅时，10 ms 窗口里的波峰数量变了吗？", "L1 本地启发");
+                st.BeginStreamMessage("对照闪烁的蓝色波峰和橙色参考波：当你只调大振幅时，10 ms 窗口里的波峰数量变了吗？真空抽气后响度如何变？", "L1 本地启发");
             }
         }
 
@@ -475,7 +482,6 @@ public class SocraticTutorController
         {
             if (chipIndex == 1)
             {
-                // Student clicked the misconception chip ("像好像少了一半"): increment StuckTurns, do NOT spoil or resolve!
                 st.StuckTurns = st.StuckTurns + 1;
                 st.SocraticTier = 2;
                 st.SetHighlight("lens_lower_rays", "pulse_orange", 4.0f);

@@ -1,4 +1,4 @@
-"""Validate Grade 8 Fall curriculum JSONs, editions, tutor rules, C++ tags, DynamicMisconceptionBook, and FallLesson."""
+"""Validate Grade 8 Fall curriculum JSONs, editions, tutor rules, C++ tags, DynamicMisconceptionBook, LessonQaCatalog, Studio links, and FallLesson."""
 import json
 import re
 from pathlib import Path
@@ -99,6 +99,7 @@ def main() -> None:
     ui_transfer_tags = set(re.findall(r'tag == "(M_[A-Z0-9_]+)"', presets_rs)) | {"M_MOTION_GRAPH_CONFUSE"}
     assert ui_transfer_tags == cpp_tags, f"LabPresetsCatalog.NextTransferItem tag gap: {cpp_tags - ui_transfer_tags}"
 
+    # Validate 22 synchronized FallLesson records + curriculum enrichment coverage
     lesson_src = (kit / "src/FallLesson.rs").read_text(encoding="utf-8-sig")
     records = re.findall(r"if \(index == (\d+)\) \{ return new FallLesson\((.*?)\); \}", lesson_src, re.S)
     assert len(records) == 22, f"Expected 22 FallLesson records, got {len(records)}"
@@ -106,10 +107,34 @@ def main() -> None:
         title, concept, goal, obs, rule, check, transfer, practice = re.findall(r'"([^"]+)"', body)
         assert int(key) == i and concept in concepts, f"Invalid lesson {i}: {concept}"
         assert len(obs.split("|")) == 6 and len(practice.split("|")) == 3
+    for kw in ("敲玻璃瓶", "体温计缩口", "80 °C 热水浴", "机械停表", "太阳能海水淡化"):
+        assert kw in lesson_src, f"FallLesson.rs missing expected curriculum enrichment: {kw}"
+
+    # Validate LessonQaCatalog covers all 22 G8A synchronized lessons
+    qa_src = (kit / "src/LessonQaCatalog.rs").read_text(encoding="utf-8-sig")
+    fall_qa_block = qa_src.split("FallWrongHint", 1)[0]
+    fall_qa_ids = {int(n) for n in re.findall(r"if \(sec == (\d+)\)", fall_qa_block)}
+    assert fall_qa_ids == set(range(22)), f"LessonQaCatalog FallLessonQa missing sections: {set(range(22)) ^ fall_qa_ids}"
+
+    # Validate Studio G8A deep-link fixes & 15-tag Chinese badge parity
+    studio_data = root / "apps/EnjoyClass_Studio/Data"
+    lesson_ctrl = (studio_data / "Study/LessonFlowController.rs").read_text(encoding="utf-8-sig")
+    assert "OpenReferenceLabSafe()" in lesson_ctrl and "lab >= 40" in lesson_ctrl and "lab >= 20" in lesson_ctrl, \
+        "LessonFlowController missing OpenReferenceLabSafe routing for Ch2/Ch4 sub-modes"
+    assert "LessonQaCatalog.FallWrongHint" in lesson_ctrl and "LessonQaCatalog.FallLessonQa" in lesson_ctrl, \
+        "LessonFlowController not wired to LessonQaCatalog"
+
+    capstone_ctrl = (studio_data / "Study/CapstoneBenchController.rs").read_text(encoding="utf-8-sig")
+    assert "OpenReferenceLabSafe()" in capstone_ctrl, "CapstoneBenchController BtnExtraReference not routed via OpenReferenceLabSafe"
+
+    book_coord = (studio_data / "Tutor/BookAndMapCoordinator.rs").read_text(encoding="utf-8-sig")
+    short_cn_block = book_coord.split("ShortTagCn", 1)[1].split("RefreshCourseMapSummary", 1)[0]
+    mapped_g8a_tags = set(re.findall(r'tag == "(M_[A-Z0-9_]+)"', short_cn_block))
+    assert mapped_g8a_tags == cpp_tags, f"BookAndMapCoordinator.ShortTagCn tag mismatch: {mapped_g8a_tags ^ cpp_tags}"
 
     print(
-        f"OK: {len(concepts)} concepts, {len(cpp_tags)} C++ & UI book tags, {len(edition_files)} editions, "
-        f"{len(rule_tags)} tutor rule sets, {total_items} transfer items, and 22 lessons validated."
+        f"OK: {len(concepts)} concepts, {len(cpp_tags)} C++ & UI book/badge tags, {len(edition_files)} editions, "
+        f"{len(rule_tags)} tutor rule sets, {total_items} transfer items, 22 lessons + 22 Q&A, and safe lab links validated."
     )
 
 

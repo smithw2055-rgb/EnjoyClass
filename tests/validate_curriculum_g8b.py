@@ -1,4 +1,4 @@
-"""Validate Grade 8 Spring (Ch6-Ch10) curriculum JSONs, editions, tutor rules, transfer banks, docs, and C++ tags."""
+"""Validate Grade 8 Spring (Ch6-Ch10) curriculum JSONs, editions, tutor rules, transfer banks, LessonQaCatalog, Studio links, docs, and C++ tags."""
 import json
 import re
 from pathlib import Path
@@ -108,6 +108,8 @@ def main() -> None:
     assert len(records) == 21, f"Expected 21 SpringLesson records, got {len(records)}"
     for lid in suke_lab_ids:
         assert f'"{lid}"' in spring_src, f"SuKe G8B labId missing in SpringLesson.rs: {lid}"
+    for kw in ("浓盐水中冰块融化", "拉动下方木板", "轻质硬纸片", "溢水杯未装满"):
+        assert kw in spring_src, f"SpringLesson.rs missing expected curriculum enrichment: {kw}"
 
     book_src = (kit / "DynamicMisconceptionBook.rs").read_text(encoding="utf-8-sig")
     spring_part = book_src.split("CreateGrade8SpringCatalog", 1)[1]
@@ -117,6 +119,28 @@ def main() -> None:
     xfer_src = (kit / "SpringTransferCatalog.rs").read_text(encoding="utf-8-sig")
     ui_xfer_tags = set(re.findall(r'tag == "(M_[A-Z0-9_]+)"', xfer_src)) | {"M_ATOM_ATTRACT_OPPOSITE"}
     assert ui_xfer_tags == g8b_tags, f"SpringTransferCatalog tag mismatch: {ui_xfer_tags ^ g8b_tags}"
+
+    # Validate LessonQaCatalog covers all 21 G8B lessons + all 18 G8B short badges & blind-prediction specs
+    qa_src = (kit / "LessonQaCatalog.rs").read_text(encoding="utf-8-sig")
+    spring_qa_block = qa_src.split("SpringLessonQa", 1)[1].split("SpringWrongHint", 1)[0]
+    spring_qa_ids = {int(n) for n in re.findall(r"if \(sec == (\d+)\)", spring_qa_block)}
+    assert spring_qa_ids == set(range(21)), f"LessonQaCatalog SpringLessonQa missing sections: {set(range(21)) ^ spring_qa_ids}"
+
+    badge_block = qa_src.split("G8BTagShortCn", 1)[1].split("G8BPredictionSpec", 1)[0]
+    badge_tags = set(re.findall(r'tagId == "(M_[A-Z0-9_]+)"', badge_block))
+    assert badge_tags == g8b_tags, f"LessonQaCatalog.G8BTagShortCn tag mismatch: {badge_tags ^ g8b_tags}"
+
+    pred_block = qa_src.split("G8BPredictionSpec", 1)[1].split("G8BControlLabels", 1)[0]
+    pred_tags = set(re.findall(r'tagId == "(M_[A-Z0-9_]+)"', pred_block)) | {"M_ATOM_ATTRACT_OPPOSITE"}
+    assert pred_tags == g8b_tags, f"LessonQaCatalog.G8BPredictionSpec tag mismatch: {pred_tags ^ g8b_tags}"
+
+    # Validate G8BWorkbenchController links, anti-spoiler AnswerLesson, capstone routing & 3-tier tutor wiring
+    g8b_ctrl = (root / "apps/EnjoyClass_Studio/Data/Study/G8BWorkbenchController.rs").read_text(encoding="utf-8-sig")
+    assert "LessonSectionForLab(" in g8b_ctrl, "G8BWorkbenchController missing LessonSectionForLab exact section preservation"
+    assert "LaunchCapstoneLab(" in g8b_ctrl, "G8BWorkbenchController missing LaunchCapstoneLab for 9 G8B capstones"
+    assert "LessonQaCatalog.SpringWrongHint" in g8b_ctrl, "G8BWorkbenchController AnswerLesson missing anti-spoiler SpringWrongHint"
+    assert "LessonQaCatalog.G8BPredictionSpec" in g8b_ctrl, "G8BWorkbenchController missing 3-tier G8B blind-prediction tutor"
+    assert 'else { _win.SwitchRoute(11); }' in g8b_ctrl, "G8BWorkbenchController missing section 20 completion return to Knowledge Tree"
 
     # G8B v2 documentation completeness check (6 canonical docs mirroring G8A)
     docs_dir = root / "docs"
@@ -134,7 +158,7 @@ def main() -> None:
     print(
         f"OK G8B: {len(concepts)} concepts (DAG), {len(g8b_tags)} tags (33 total), "
         f"{len(edition_files)} editions, {len(rule_tags)} tutor rule sets, {total_items} transfer items, "
-        f"21 SpringLessons, {len(suke_lab_ids)} routed labs, 6 docs, and 18 UI book/transfer mappings validated."
+        f"21 SpringLessons + 21 Q&A + 18 G8B tutor specs, {len(suke_lab_ids)} routed labs, 6 docs, and links validated."
     )
 
 
