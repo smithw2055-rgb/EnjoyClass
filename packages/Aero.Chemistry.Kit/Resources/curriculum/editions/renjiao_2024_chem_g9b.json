@@ -1,0 +1,39 @@
+{
+  "edition": "renjiao_2024_chem_g9b",
+  "title": "人教版义务教育教科书·化学九年级下册（2025春新课标修订版）",
+  "chapters": [
+    {
+      "chapterId": 8, "name": "金属和金属材料",
+      "sections": [
+        { "code": "8.1", "title": "课题1 金属材料（含课题3炼铁映射）", "conceptId": "chem_metal_smelt", "labId": "chem_ch06_iron_smelt", "targetTags": ["M_CHEM_ALLOY_PURE_HARD"] },
+        { "code": "8.2", "title": "课题2 金属的化学性质", "conceptId": "chem_metal_prop", "labId": "chem_ch06_metal_priority", "targetTags": ["M_CHEM_FE_HCL_FECL3", "M_CHEM_METAL_PRIORITY"] },
+        { "code": "8.3", "title": "课题3 金属资源的利用和保护（防护与回收）", "conceptId": "chem_metal_protect", "labId": "chem_ch06_rust_protect", "targetTags": ["M_CHEM_RUST_WATER_ONLY"] }
+      ]
+    },
+    {
+      "chapterId": 9, "name": "溶液",
+      "sections": [
+        { "code": "9.1", "title": "课题1 溶液及其应用", "conceptId": "chem_sol_formation", "labId": "chem_ch07_solution_mix", "targetTags": ["M_CHEM_SOLUTION_COLORLESS"] },
+        { "code": "9.2", "title": "课题2 溶解度", "conceptId": "chem_sol_solubility", "labId": "chem_ch07_solubility_curve", "targetTags": ["M_CHEM_SATURATED_CONC", "M_CHEM_SOLUBILITY_UNITS", "M_CHEM_EVAP_DRY_STOP"] },
+        { "code": "9.3", "title": "课题3 溶质的质量分数", "conceptId": "chem_sol_fraction", "labId": "chem_ch07_mass_fraction", "targetTags": ["M_CHEM_PREP_SOL_ERR"] }
+      ]
+    },
+    {
+      "chapterId": 10, "name": "常见的酸、碱、盐",
+      "sections": [
+        { "code": "10.1", "title": "课题1 溶液的酸碱性", "conceptId": "chem_acid_ph", "labId": "chem_ch08_ph_indicator", "targetTags": ["M_CHEM_PH_ACID_STRENGTH", "M_CHEM_CONC_H2SO4_DILUTE"] },
+        { "code": "10.2", "title": "课题2 常见的酸和碱", "conceptId": "chem_acid_base_neutral", "labId": "chem_ch08_neutralization", "targetTags": ["M_CHEM_NEUTRAL_NO_SIGN"] },
+        { "code": "10.3", "title": "课题3 常见的盐", "conceptId": "chem_salt_metathesis", "labId": "chem_ch08_metathesis_purify", "targetTags": ["M_CHEM_NA2CO3_ALKALI", "M_CHEM_METATHESIS_COND", "M_CHEM_PURIFY_NEW_IMPURITY"] }
+      ]
+    },
+    {
+      "chapterId": 11, "name": "化学与社会",
+      "sections": [
+        { "code": "11.1", "title": "课题1 化学与人体健康", "conceptId": "chem_soc_health", "labId": "chem_bench_903", "targetTags": [] },
+        { "code": "11.2", "title": "课题2 化学与可持续发展（能源/材料/环保）", "conceptId": "chem_soc_material", "labId": "chem_bench_902", "targetTags": ["M_CHEM_ORGANIC_CO2"] },
+        { "code": "11.3", "title": "能源利用专题映射", "conceptId": "chem_soc_energy", "labId": "chem_bench_901", "targetTags": [] },
+        { "code": "11.4", "title": "环境保护专题映射", "conceptId": "chem_soc_env", "labId": "chem_bench_904", "targetTags": [] }
+      ]
+    }
+  ]
+}

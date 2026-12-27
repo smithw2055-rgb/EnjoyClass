@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
+  <line x1="48" y1="376" x2="792" y2="376" stroke="#2c4962" stroke-width="1.6"/>
+  <g id="mass_balance" data-pivot="320,250">
+    <rect x="220" y="346" width="200" height="24" rx="6" fill="#2c3e4f"/>
+    <rect x="308" y="232" width="24" height="114" rx="4" fill="#6c879b"/>
+    <line x1="186" y1="232" x2="454" y2="232" stroke="#edf6fb" stroke-width="5"/>
+    <rect x="150" y="254" width="76" height="10" rx="3" fill="#38e2ff"/>
+    <rect x="414" y="254" width="76" height="10" rx="3" fill="#ffb65e"/>
+  </g>
+  <g id="balloon_flask" data-pivot="188,210">
+    <ellipse cx="188" cy="176" rx="28" ry="34" fill="#ffb65e" fill-opacity="0.55" stroke="#ffb65e" stroke-width="1.6"/>
+  </g>
+</svg>

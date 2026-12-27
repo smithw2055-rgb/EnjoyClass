@@ -1,0 +1,7 @@
+{
+  "name": "Aero.Chemistry.Kit",
+  "version": "0.1.0",
+  "description": "EnjoyClass Jiangsu Grade-9 Chemistry AI inquiry kit (2024 HuJiao + RenJiao mapping): Macro-Micro-Symbolic lab canvases, MicroLensOverlay, SymbolicBar, and 21-tag Misconception Book",
+  "sources": ["src"],
+  "resources": "Resources"
+}

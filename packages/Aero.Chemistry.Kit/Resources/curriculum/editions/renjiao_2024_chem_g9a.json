@@ -1,0 +1,65 @@
+{
+  "edition": "renjiao_2024_chem_g9a",
+  "title": "人教版义务教育教科书·化学九年级上册（2024新课标修订版）",
+  "regionNote": "江苏南京、徐州、连云港等地市同步映射",
+  "chapters": [
+    {
+      "chapterId": 1,
+      "name": "走进化学世界",
+      "sections": [
+        { "code": "0.1", "title": "绪言 化学使世界变得更加绚丽多彩", "conceptId": "chem_intro_science", "labId": "chem_bench_101", "targetTags": [] },
+        { "code": "1.1", "title": "课题1 物质的变化和性质", "conceptId": "chem_intro_change", "labId": "chem_ch01_change_prop", "targetTags": ["M_CHEM_CHANGE_PHENOM", "M_CHEM_PROP_VS_CHANGE"] },
+        { "code": "1.2", "title": "课题2 化学实验与科学探究", "conceptId": "chem_intro_method", "labId": "chem_ch01_lab_ops", "targetTags": ["M_CHEM_CYLINDER_READ"] }
+      ]
+    },
+    {
+      "chapterId": 2,
+      "name": "空气和氧气",
+      "sections": [
+        { "code": "2.1", "title": "课题1 我们周围的空气", "conceptId": "chem_air_comp", "labId": "chem_ch02_air_o2", "targetTags": ["M_CHEM_AIR_MASS_VOL", "M_CHEM_AIR_O2_ERR"] },
+        { "code": "2.2", "title": "课题2 氧气", "conceptId": "chem_o2_prop", "labId": "chem_ch02_o2_burn", "targetTags": ["M_CHEM_SMOKE_MIST_CONCL", "M_CHEM_O2_FUEL"] },
+        { "code": "2.3", "title": "课题3 制取氧气", "conceptId": "chem_o2_prep", "labId": "chem_ch02_o2_prep", "targetTags": ["M_CHEM_CATALYST_YIELD", "M_CHEM_SUCKBACK_ORDER"] }
+      ]
+    },
+    {
+      "chapterId": 3,
+      "name": "物质构成的奥秘",
+      "sections": [
+        { "code": "3.1", "title": "课题1 分子和原子", "conceptId": "chem_micro_particle", "labId": "chem_ch03_particle_zoom", "targetTags": ["M_CHEM_ATOM_DIVIDE_STATE", "M_CHEM_MACRO_MICRO_MIX"] },
+        { "code": "3.2", "title": "课题2 原子结构与元素", "conceptId": "chem_micro_element", "labId": "chem_ch03_element_table", "targetTags": ["M_CHEM_ELEM_COUNT_ATOM"] }
+      ]
+    },
+    {
+      "chapterId": 4,
+      "name": "自然界的水",
+      "sections": [
+        { "code": "4.1", "title": "课题1-2 水资源保护与水的组成净化", "conceptId": "chem_water_electro", "labId": "chem_ch02_water_elec", "targetTags": ["M_CHEM_WATER_CONTAINS_GAS"] },
+        { "code": "4.2", "title": "课题3 物质组成的表示", "conceptId": "chem_micro_formula", "labId": "chem_ch03_valence_builder", "targetTags": ["M_CHEM_VALENCE_SUBSCRIPT"] }
+      ]
+    },
+    {
+      "chapterId": 5,
+      "name": "化学反应的定量关系",
+      "sections": [
+        { "code": "5.1", "title": "课题1 质量守恒定律", "conceptId": "chem_rxn_conservation", "labId": "chem_ch04_mass_balance", "targetTags": ["M_CHEM_MASS_OPEN_LOST", "M_CHEM_MASS_PHYS_APPLY"] },
+        { "code": "5.2", "title": "课题2 化学方程式", "conceptId": "chem_rxn_equation", "labId": "chem_ch04_eq_balancer", "targetTags": ["M_CHEM_EQ_UNBALANCED_ARROWS"] }
+      ]
+    },
+    {
+      "chapterId": 6,
+      "name": "碳和碳的氧化物",
+      "sections": [
+        { "code": "6.1", "title": "课题1-2 碳单质的多样性与碳的氧化物", "conceptId": "chem_co2_prop", "labId": "chem_ch05_co2_prop", "targetTags": ["M_CHEM_CO2_ACID_DIRECT"] },
+        { "code": "6.2", "title": "课题3 二氧化碳的实验室制取", "conceptId": "chem_co2_prep", "labId": "chem_ch05_co2_prep", "targetTags": ["M_CHEM_CO2_H2SO4_PASSIV", "M_CHEM_CO2_COLLECT_METHOD"] },
+        { "code": "6.3", "title": "跨学科实践 基于碳中和理念设计低碳行动方案", "conceptId": "chem_co2_cycle", "labId": "chem_bench_503", "targetTags": [] }
+      ]
+    },
+    {
+      "chapterId": 7,
+      "name": "能源的合理利用与开发",
+      "sections": [
+        { "code": "7.1", "title": "课题1 燃料的燃烧", "conceptId": "chem_rxn_combustion", "labId": "chem_ch04_burn_cond", "targetTags": ["M_CHEM_IGNITION_POINT_LOWER"] }
+      ]
+    }
+  ]
+}

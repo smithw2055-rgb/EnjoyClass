@@ -15,6 +15,9 @@ public class SubjectPortalCanvas : CustomDrawElement
     public int PhysicsG8APassed { get; set; } = 0;   // 0..22
     public int PhysicsG8BPassed { get; set; } = 0;   // 0..21
     public int PhysicsOpenTags { get; set; } = 0;    // active/relapsed count
+    public int ChemG9APassed { get; set; } = 0;      // 0..16
+    public int ChemG9BPassed { get; set; } = 0;      // 0..13
+    public int ChemOpenTags { get; set; } = 0;       // active/relapsed count
     public string RecentTitle { get; set; } = "八上 第一章 声现象";
     public int HoveredIndex { get; private set; } = -1;
 
@@ -158,6 +161,14 @@ public class SubjectPortalCanvas : CustomDrawElement
         PhysicsG8BPassed = g8bPassed < 0 ? 0 : (g8bPassed > 21 ? 21 : g8bPassed);
         PhysicsOpenTags = openTags < 0 ? 0 : openTags;
         RecentTitle = (recentTitle != null && recentTitle != "") ? recentTitle : "八上 第一章 声现象";
+        InvalidateDraw();
+    }
+
+    public void SetChemProgress(int g9aPassed, int g9bPassed, int openTags)
+    {
+        ChemG9APassed = g9aPassed < 0 ? 0 : (g9aPassed > 16 ? 16 : g9aPassed);
+        ChemG9BPassed = g9bPassed < 0 ? 0 : (g9bPassed > 13 ? 13 : g9bPassed);
+        ChemOpenTags = openTags < 0 ? 0 : openTags;
         InvalidateDraw();
     }
 
@@ -477,7 +488,7 @@ public class SubjectPortalCanvas : CustomDrawElement
     private void DrawHoverPopover(DrawingContext dc, int idx, float w, float h)
     {
         float pw = 280.0f;
-        float ph = idx == 1 ? 260.0f : 186.0f;
+        float ph = (idx == 1 || idx == 2) ? 260.0f : 186.0f;
         float ex = _cx[idx];
         float ey = _cy[idx];
 
@@ -583,6 +594,53 @@ public class SubjectPortalCanvas : CustomDrawElement
             dc.FillRoundedRect(px + 14.0f, btnY, pw - 28.0f, 32.0f, 8.0f, 8.0f, _ctaGrad);
             dc.StrokeRoundedRect(px + 14.0f, btnY, pw - 28.0f, 32.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#AAFFFFFF"), 1.0f);
             DrawTextMid(dc, "点击进入物理知识树", px + 14.0f, btnY, pw - 52.0f, 32.0f, "Droid Sans Fallback", 13.0f, ParseUtil.ParseColor("#FF061B29"), HorizontalAlignment.Center);
+            DrawArrowRightIcon(dc, px + pw - 56.0f, btnY + 9.5f, 13.0f, ParseUtil.ParseColor("#FF061B29"), 2.0f);
+            return;
+        }
+
+        if (idx == 2)
+        {
+            int chemTotal = ChemG9APassed + ChemG9BPassed;
+            int chemPct = (int)((float)chemTotal * 100.0f / 29.0f + 0.5f);
+            DrawMiniBookIcon(dc, px + 16.0f, py + 16.0f, accent);
+            DrawTextMid(dc, "化学 · 沪教版 (2024新课标 · 附人教)", px + 38.0f, py + 12.0f, pw - 52.0f, 22.0f, "Droid Sans Fallback", 12.0f, ink, HorizontalAlignment.Left);
+
+            float rCx = px + pw - 38.0f;
+            float rCy = py + 60.0f;
+            float rRing = 23.0f;
+            float ringW = 4.4f;
+            dc.StrokeEllipse(rCx, rCy, rRing, rRing, trackBg, ringW);
+            if (chemTotal > 0)
+            {
+                DrawSmoothArc(dc, rCx, rCy, rRing - ringW * 0.5f, -90.0f, 360.0f * ((float)chemTotal / 29.0f), accent, ringW);
+            }
+            DrawTextMid(dc, chemPct + "%", rCx - rRing, rCy - 12.0f, rRing * 2.0f, 24.0f, "Consolas", 12.0f, ink, HorizontalAlignment.Center);
+            dc.DrawLine(px + 16.0f, py + 41.0f, px + pw - 74.0f, py + 41.0f, ParseUtil.ParseColor("#33355470"), 1.0f);
+
+            float barW = pw - 32.0f;
+            DrawTextMid(dc, "九上 (第1-5章)", px + 16.0f, py + 84.0f, 110.0f, 18.0f, "Droid Sans Fallback", 12.0f, ink, HorizontalAlignment.Left);
+            DrawTextMid(dc, ChemG9APassed + "/16 节", px + pw - 92.0f, py + 84.0f, 76.0f, 18.0f, "Droid Sans Fallback", 11.4f, ChemG9APassed >= 16 ? teal : accent, HorizontalAlignment.Right);
+            dc.FillRoundedRect(px + 16.0f, py + 106.0f, barW, 5.5f, 2.75f, 2.75f, trackBg);
+            if (ChemG9APassed > 0)
+            {
+                dc.FillRoundedRect(px + 16.0f, py + 106.0f, barW * ((float)ChemG9APassed / 16.0f), 5.5f, 2.75f, 2.75f, accent);
+            }
+
+            DrawTextMid(dc, "九下 (第6-9章)", px + 16.0f, py + 122.0f, 110.0f, 18.0f, "Droid Sans Fallback", 12.0f, ink, HorizontalAlignment.Left);
+            DrawTextMid(dc, ChemG9BPassed + "/13 节", px + pw - 92.0f, py + 122.0f, 76.0f, 18.0f, "Droid Sans Fallback", 11.4f, ChemG9BPassed >= 13 ? teal : amber, HorizontalAlignment.Right);
+            dc.FillRoundedRect(px + 16.0f, py + 144.0f, barW, 5.5f, 2.75f, 2.75f, trackBg);
+            if (ChemG9BPassed > 0)
+            {
+                dc.FillRoundedRect(px + 16.0f, py + 144.0f, barW * ((float)ChemG9BPassed / 13.0f), 5.5f, 2.75f, 2.75f, amber);
+            }
+
+            dc.DrawLine(px + 16.0f, py + 164.0f, px + pw - 16.0f, py + 164.0f, ParseUtil.ParseColor("#33355470"), 1.0f);
+            DrawTextMid(dc, ChemOpenTags > 0 ? ("待攻克化学迷思：" + ChemOpenTags + " 项") : "九上/九下全 9 章 29 节已全部上线！", px + 16.0f, py + 174.0f, pw - 32.0f, 22.0f, "Droid Sans Fallback", 11.4f, ChemOpenTags > 0 ? amber : teal, HorizontalAlignment.Left);
+
+            float btnY = py + ph - 44.0f;
+            dc.FillRoundedRect(px + 14.0f, btnY, pw - 28.0f, 32.0f, 8.0f, 8.0f, _ctaGrad);
+            dc.StrokeRoundedRect(px + 14.0f, btnY, pw - 28.0f, 32.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#AAFFFFFF"), 1.0f);
+            DrawTextMid(dc, "点击进入初中化学研学台", px + 14.0f, btnY, pw - 52.0f, 32.0f, "Droid Sans Fallback", 13.0f, ParseUtil.ParseColor("#FF061B29"), HorizontalAlignment.Center);
             DrawArrowRightIcon(dc, px + pw - 56.0f, btnY + 9.5f, 13.0f, ParseUtil.ParseColor("#FF061B29"), 2.0f);
             return;
         }

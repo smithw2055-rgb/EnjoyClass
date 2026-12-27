@@ -1,0 +1,185 @@
+{
+  "chapterId": 8,
+  "items": [
+    {
+      "id": "tr_chem_ch8_ph_01", "targetTag": "M_CHEM_PH_ACID_STRENGTH",
+      "prompt": "用蒸馏水润湿的 pH 试纸分别测定稀盐酸（pH=2）和氢氧化钠溶液（pH=12）的 pH，测得结果会？",
+      "options": [
+        { "key": "A", "text": "测稀盐酸偏大，测氢氧化钠偏小", "outcome": "pass" },
+        { "key": "B", "text": "两者测得结果都偏小", "outcome": "retrigger_tag", "mathGapId": "math_log_ph_scale" },
+        { "key": "C", "text": "润湿试纸对酸碱测量完全没有影响", "outcome": "retrigger_tag", "mathGapId": "math_log_ph_scale" }
+      ],
+      "explanation": "润湿相当于稀释：酸被稀释酸性减弱 pH 变大趋近 7；碱被稀释碱性减弱 pH 变小趋近 7；测中性溶液不变。"
+    },
+    {
+      "id": "tr_chem_ch8_ph_02", "targetTag": "M_CHEM_PH_ACID_STRENGTH",
+      "prompt": "室温下测得甲溶液 pH = 2，乙溶液 pH = 5，下列说法正确的是？",
+      "options": [
+        { "key": "A", "text": "乙的酸性比甲强", "outcome": "retrigger_tag", "mathGapId": "math_log_ph_scale" },
+        { "key": "B", "text": "甲和乙都显酸性，且甲的酸性比乙强得多", "outcome": "pass" },
+        { "key": "C", "text": "甲显酸性，乙显碱性", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "pH < 7 均显酸性，且数值越小酸性越强。"
+    },
+    {
+      "id": "tr_chem_ch8_ph_03", "targetTag": "M_CHEM_PH_ACID_STRENGTH",
+      "prompt": "测量溶液 pH 的规范操作是？",
+      "options": [
+        { "key": "A", "text": "直接把整张 pH 试纸浸入待测液中", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "用洁净干燥玻璃棒蘸取待测液滴在干燥 pH 试纸上，与标准比色卡读整数", "outcome": "pass" },
+        { "key": "C", "text": "先用水把试纸打湿再读出精确到小数点后两位的值", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "严禁浸入污染试剂，严禁先润湿，广泛 pH 试纸读数为整数。"
+    },
+    {
+      "id": "tr_chem_ch8_dil_01", "targetTag": "M_CHEM_CONC_H2SO4_DILUTE",
+      "prompt": "实验室稀释浓硫酸的绝对安全红线操作是？",
+      "options": [
+        { "key": "A", "text": "把水沿烧杯壁慢慢倒入浓硫酸中", "outcome": "retrigger_tag", "physicsLinkId": "phy_prop_density" },
+        { "key": "B", "text": "把浓硫酸沿烧杯壁慢慢注入水中，并用玻璃棒不断搅拌", "outcome": "pass" },
+        { "key": "C", "text": "在量筒中直接混合浓硫酸和水", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "浓硫酸密度大于水且溶水强放热，水入酸会致水浮于表面沸腾飞溅伤人；量筒不可作稀释反应容器。"
+    },
+    {
+      "id": "tr_chem_ch8_dil_02", "targetTag": "M_CHEM_CONC_H2SO4_DILUTE",
+      "prompt": "浓盐酸与浓硫酸敞口久置于空气中，两者质量与溶质质量分数变化分别是？",
+      "options": [
+        { "key": "A", "text": "浓盐酸挥发溶质减少（质量减小、w 减小）；浓硫酸吸水溶剂增多（质量增大、w 减小）", "outcome": "pass" },
+        { "key": "B", "text": "两者质量都增大", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "浓硫酸吸水使溶质质量分数变大", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "浓盐酸具挥发性，浓硫酸具吸水性，两者敞口久置溶质质量分数都会变小。"
+    },
+    {
+      "id": "tr_chem_ch8_dil_03", "targetTag": "M_CHEM_CONC_H2SO4_DILUTE",
+      "prompt": "稀释浓硫酸时玻璃棒不断搅拌的作用是？",
+      "options": [
+        { "key": "A", "text": "加速热量散发，防止局部过热沸腾飞溅", "outcome": "pass" },
+        { "key": "B", "text": "增加浓硫酸的酸性", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "起催化反应的作用", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "稀释为放热物理过程，搅拌使热量均匀迅速散开。"
+    },
+    {
+      "id": "tr_chem_ch8_neu_01", "targetTag": "M_CHEM_NEUTRAL_NO_SIGN",
+      "prompt": "向滴有酚酞的 NaOH 溶液中逐滴加入稀盐酸，用 pH 与温度传感器实时监测。下列说法正确的是？",
+      "options": [
+        { "key": "A", "text": "没看到气泡和沉淀说明根本没有发生反应", "outcome": "retrigger_tag", "mathGapId": "math_curve_slope_plateau" },
+        { "key": "B", "text": "溶液由红褪为无色、pH 骤降过 7 且温度出现峰值，微观实质是 H+ + OH- == H2O", "outcome": "pass" },
+        { "key": "C", "text": "中和反应是吸热反应，温度持续降低", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "中和反应放热，借助指示剂、pH 与温度曲线可严谨取证反应发生，微观实质为 H+ 与 OH- 结合成水。"
+    },
+    {
+      "id": "tr_chem_ch8_neu_02", "targetTag": "M_CHEM_NEUTRAL_NO_SIGN",
+      "prompt": "“生成盐和水的反应一定是中和反应”，这种说法正确吗？",
+      "options": [
+        { "key": "A", "text": "完全正确", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "不正确，例如 CO2 + 2NaOH == Na2CO3 + H2O 或 Fe2O3 + 6HCl == 2FeCl3 + 3H2O 均非酸与碱反应", "outcome": "pass" },
+        { "key": "C", "text": "不正确，中和反应不生成水", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "中和反应特指“酸与碱作用生成盐和水”，氧化物与酸/碱反应虽生成盐和水但不是中和反应。"
+    },
+    {
+      "id": "tr_chem_ch8_neu_03", "targetTag": "M_CHEM_NEUTRAL_NO_SIGN",
+      "prompt": "在 20 mL 0.1 mol/L NaOH 中滴加 30 mL 0.1 mol/L 稀盐酸（过量）后，溶液中的溶质是？",
+      "options": [
+        { "key": "A", "text": "只有 NaCl", "outcome": "retrigger_tag", "mathGapId": "math_curve_slope_plateau" },
+        { "key": "B", "text": "NaCl 和过量的 HCl（pH < 7）", "outcome": "pass" },
+        { "key": "C", "text": "NaCl 和 NaOH", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "20 mL 处恰好中和为 NaCl，继续滴加至 30 mL 时 HCl 过量，溶质为 NaCl 和 HCl。"
+    },
+    {
+      "id": "tr_chem_ch8_na2co3_01", "targetTag": "M_CHEM_NA2CO3_ALKALI",
+      "prompt": "纯碱（Na2CO3）的水溶液能使无色酚酞变红（pH > 7），按物质组成严格分类，纯碱属于？",
+      "options": [
+        { "key": "A", "text": "碱（因为显碱性且名字带“碱”）", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "盐（由金属离子 Na+ 和酸根离子 CO3²- 构成，显碱性的盐）", "outcome": "pass" },
+        { "key": "C", "text": "氧化物", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "碱必须电离出阴离子全为 OH-；纯碱由 Na+ 与 CO3²- 构成，属盐非碱。"
+    },
+    {
+      "id": "tr_chem_ch8_na2co3_02", "targetTag": "M_CHEM_NA2CO3_ALKALI",
+      "prompt": "小苏打（NaHCO3）常用于焙制糕点发酵粉与治疗胃酸过多，它属于？",
+      "options": [
+        { "key": "A", "text": "盐（碳酸氢钠）", "outcome": "pass" },
+        { "key": "B", "text": "强碱", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "强酸", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "NaHCO3 由 Na+ 和 HCO3- 构成，属于盐类，可与胃酸 HCl 温和反应。"
+    },
+    {
+      "id": "tr_chem_ch8_na2co3_03", "targetTag": "M_CHEM_NA2CO3_ALKALI",
+      "prompt": "下列物质俗名、化学式与物质类别完全匹配的是？",
+      "options": [
+        { "key": "A", "text": "纯碱 — NaOH — 碱", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "熟石灰 — Ca(OH)2 — 碱；纯碱 — Na2CO3 — 盐", "outcome": "pass" },
+        { "key": "C", "text": "烧碱 — Na2CO3 — 碱", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "烧碱/火碱/苛性钠为 NaOH（碱），纯碱/苏打为 Na2CO3（盐），熟石灰为 Ca(OH)2（碱）。"
+    },
+    {
+      "id": "tr_chem_ch8_meta_01", "targetTag": "M_CHEM_METATHESIS_COND",
+      "prompt": "将 NaCl 溶液与 KNO3 溶液混合，能否发生复分解反应？为什么？",
+      "options": [
+        { "key": "A", "text": "能反应，因为可以写成 NaNO3 + KCl", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "不能反应，因为交换离子后没有沉淀、气体或水生成", "outcome": "pass" },
+        { "key": "C", "text": "能反应，生成白色沉淀 KCl", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "复分解反应必须在溶液中生成沉淀 ↓、气体 ↑ 或水 H2O 至少之一，使自由离子数目减少。"
+    },
+    {
+      "id": "tr_chem_ch8_meta_02", "targetTag": "M_CHEM_METATHESIS_COND",
+      "prompt": "下列各组离子在 pH = 1 的强酸性无色溶液中能大量共存的是？",
+      "options": [
+        { "key": "A", "text": "Na+、K+、Cl-、NO3-", "outcome": "pass" },
+        { "key": "B", "text": "Na+、CO3²-、Ca²+、Cl-", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "Ag+、Cl-、OH-、K+", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "B 中 CO3²- 与 H+ 生成 CO2↑ 且与 Ca²+ 生沉淀；C 中 Ag+ 与 Cl- 生沉淀且 OH- 与 H+ 结合为水。"
+    },
+    {
+      "id": "tr_chem_ch8_meta_03", "targetTag": "M_CHEM_METATHESIS_COND",
+      "prompt": "下列复分解反应在溶液中能顺利发生并产生蓝色絮状沉淀的是？",
+      "options": [
+        { "key": "A", "text": "2NaOH + CuSO4 == Cu(OH)2↓ + Na2SO4", "outcome": "pass" },
+        { "key": "B", "text": "Cu(OH)2 + Na2SO4 == CuSO4 + 2NaOH", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "NaCl + CuSO4 == Na2SO4 + CuCl2", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "Cu(OH)2 为不溶于水的蓝色沉淀，A 满足反应物均可溶且生成沉淀。"
+    },
+    {
+      "id": "tr_chem_ch8_pur_01", "targetTag": "M_CHEM_PURIFY_NEW_IMPURITY",
+      "prompt": "除去 NaCl 溶液中混有的少量 Na2CO3，应选用的最佳试剂是？",
+      "options": [
+        { "key": "A", "text": "适量稀硫酸（引入新杂质 Na2SO4）", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "适量稀盐酸（生成 NaCl、H2O 与 CO2↑，不增新杂）", "outcome": "pass" },
+        { "key": "C", "text": "适量硝酸银溶液（消耗主成分 NaCl）", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "除杂严守“不增新杂、不减主料、易分离”三红线，稀盐酸将杂质转化为目标物 NaCl 和气体水。"
+    },
+    {
+      "id": "tr_chem_ch8_pur_02", "targetTag": "M_CHEM_PURIFY_NEW_IMPURITY",
+      "prompt": "除去 CO2 中混有的少量 HCl 气体，下列方案正确的是？",
+      "options": [
+        { "key": "A", "text": "通入 NaOH 溶液（同时吸收了主成分 CO2）", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "通过饱和碳酸氢钠 NaHCO3 溶液（除 HCl 同时生成 CO2）再干燥", "outcome": "pass" },
+        { "key": "C", "text": "直接点燃", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "NaOH 会消耗 CO2 违背“不减”；饱和 NaHCO3 只吸收 HCl 且放出 CO2。"
+    },
+    {
+      "id": "tr_chem_ch8_pur_03", "targetTag": "M_CHEM_PURIFY_NEW_IMPURITY",
+      "prompt": "除去铜粉中混有的少量铁粉，下列操作最简捷且符合除杂原则的是？",
+      "options": [
+        { "key": "A", "text": "加入足量稀盐酸充分反应后过滤、洗涤、干燥", "outcome": "pass" },
+        { "key": "B", "text": "在空气中高温灼烧（铜会氧化变黑成 CuO）", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "加入硝酸银溶液（铁和铜全被反应消耗）", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "Fe 排在氢前溶于稀盐酸，Cu 排在氢后不反应，过滤即得纯净铜粉。"
+    }
+  ]
+}

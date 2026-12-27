@@ -1,0 +1,76 @@
+{
+  "edition": "hujiao_2024_chem_g9a",
+  "title": "沪教版义务教育教科书·化学九年级上册（2024新课标修订版）",
+  "regionNote": "江苏苏锡常通扬泰镇盐淮宿等多数地市主用教材",
+  "chapters": [
+    {
+      "chapterId": 1,
+      "name": "开启化学之门",
+      "sections": [
+        { "code": "1.1", "title": "认识化学科学", "conceptId": "chem_intro_science", "labId": "chem_bench_101", "hardGate": false, "targetTags": [] },
+        { "code": "1.2", "title": "化学研究什么", "conceptId": "chem_intro_change", "labId": "chem_ch01_change_prop", "hardGate": false, "targetTags": ["M_CHEM_CHANGE_PHENOM", "M_CHEM_PROP_VS_CHANGE"] },
+        { "code": "1.3", "title": "怎样学习化学", "conceptId": "chem_intro_method", "labId": "chem_ch01_lab_ops", "hardGate": false, "targetTags": ["M_CHEM_CYLINDER_READ"] }
+      ],
+      "experiments": [
+        { "experimentId": 1, "code": "Chem_Ch1_LabOps", "name": "量筒俯仰视误差与基础操作台", "conceptIds": ["chem_intro_method"], "targetTags": ["M_CHEM_CYLINDER_READ"] }
+      ]
+    },
+    {
+      "chapterId": 2,
+      "name": "空气与水资源",
+      "sections": [
+        { "code": "2.1", "title": "空气的组成", "conceptId": "chem_air_comp", "labId": "chem_ch02_air_o2", "hardGate": true, "targetTags": ["M_CHEM_AIR_MASS_VOL", "M_CHEM_AIR_O2_ERR"] },
+        { "code": "2.2", "title": "性质活泼的氧气", "conceptId": "chem_o2_prop", "labId": "chem_ch02_o2_burn", "hardGate": false, "targetTags": ["M_CHEM_SMOKE_MIST_CONCL", "M_CHEM_O2_FUEL"] },
+        { "code": "2.3", "title": "氧气的制备", "conceptId": "chem_o2_prep", "labId": "chem_ch02_o2_prep", "hardGate": true, "targetTags": ["M_CHEM_CATALYST_YIELD", "M_CHEM_SUCKBACK_ORDER"] },
+        { "code": "2.4", "title": "水的组成和净化", "conceptId": "chem_water_electro", "labId": "chem_ch02_water_elec", "hardGate": true, "targetTags": ["M_CHEM_WATER_CONTAINS_GAS"] }
+      ],
+      "experiments": [
+        { "experimentId": 1, "code": "Chem_Basic1_O2Prep", "name": "基础实验1：氧气的实验室制取与性质", "conceptIds": ["chem_o2_prop", "chem_o2_prep"], "targetTags": ["M_CHEM_CATALYST_YIELD", "M_CHEM_SUCKBACK_ORDER"] },
+        { "experimentId": 2, "code": "Chem_Basic2_WaterElec", "name": "基础实验2：水的组成及变化的探究", "conceptIds": ["chem_water_electro"], "targetTags": ["M_CHEM_WATER_CONTAINS_GAS"] }
+      ],
+      "projects": [
+        { "code": "PRJ-C01", "name": "跨学科实践活动1：制作简易供氧器", "conceptIds": ["chem_o2_prep"] },
+        { "code": "PRJ-C02", "name": "跨学科实践活动2：水质检测及自制净水器", "conceptIds": ["chem_water_electro"] }
+      ]
+    },
+    {
+      "chapterId": 3,
+      "name": "物质构成的奥秘",
+      "sections": [
+        { "code": "3.1", "title": "构成物质的微观粒子", "conceptId": "chem_micro_particle", "labId": "chem_ch03_particle_zoom", "hardGate": false, "targetTags": ["M_CHEM_ATOM_DIVIDE_STATE", "M_CHEM_MACRO_MICRO_MIX"] },
+        { "code": "3.2", "title": "组成物质的化学元素", "conceptId": "chem_micro_element", "labId": "chem_ch03_element_table", "hardGate": false, "targetTags": ["M_CHEM_ELEM_COUNT_ATOM"] },
+        { "code": "3.3", "title": "物质组成的表示和分析", "conceptId": "chem_micro_formula", "labId": "chem_ch03_valence_builder", "hardGate": false, "targetTags": ["M_CHEM_VALENCE_SUBSCRIPT"] }
+      ],
+      "experiments": [
+        { "experimentId": 1, "code": "Chem_Ch3_MicroLens", "name": "分子蒸发与电解微观透视台", "conceptIds": ["chem_micro_particle"], "targetTags": ["M_CHEM_ATOM_DIVIDE_STATE", "M_CHEM_MACRO_MICRO_MIX"] }
+      ]
+    },
+    {
+      "chapterId": 4,
+      "name": "认识化学反应",
+      "sections": [
+        { "code": "4.1", "title": "化学反应发生的条件", "conceptId": "chem_rxn_combustion", "labId": "chem_ch04_burn_cond", "hardGate": false, "targetTags": ["M_CHEM_IGNITION_POINT_LOWER"] },
+        { "code": "4.2", "title": "化学反应中的质量关系", "conceptId": "chem_rxn_conservation", "labId": "chem_ch04_mass_balance", "hardGate": true, "targetTags": ["M_CHEM_MASS_OPEN_LOST", "M_CHEM_MASS_PHYS_APPLY"] },
+        { "code": "4.3", "title": "化学方程式的书写及应用", "conceptId": "chem_rxn_equation", "labId": "chem_ch04_eq_balancer", "hardGate": false, "targetTags": ["M_CHEM_EQ_UNBALANCED_ARROWS"] }
+      ],
+      "experiments": [
+        { "experimentId": 1, "code": "Chem_Basic3_Combustion", "name": "基础实验3：燃烧条件的探究", "conceptIds": ["chem_rxn_combustion"], "targetTags": ["M_CHEM_IGNITION_POINT_LOWER"] }
+      ]
+    },
+    {
+      "chapterId": 5,
+      "name": "奇妙的二氧化碳",
+      "sections": [
+        { "code": "5.1", "title": "二氧化碳的性质与用途", "conceptId": "chem_co2_prop", "labId": "chem_ch05_co2_prop", "hardGate": false, "targetTags": ["M_CHEM_CO2_ACID_DIRECT"] },
+        { "code": "5.2", "title": "二氧化碳的实验室制法", "conceptId": "chem_co2_prep", "labId": "chem_ch05_co2_prep", "hardGate": true, "targetTags": ["M_CHEM_CO2_H2SO4_PASSIV", "M_CHEM_CO2_COLLECT_METHOD"] },
+        { "code": "5.3", "title": "自然界中的碳循环", "conceptId": "chem_co2_cycle", "labId": "chem_bench_503", "hardGate": false, "targetTags": [] }
+      ],
+      "experiments": [
+        { "experimentId": 1, "code": "Chem_Basic4_CO2Prep", "name": "基础实验4：二氧化碳的实验室制取与性质", "conceptIds": ["chem_co2_prop", "chem_co2_prep"], "targetTags": ["M_CHEM_CO2_H2SO4_PASSIV", "M_CHEM_CO2_COLLECT_METHOD"] }
+      ],
+      "projects": [
+        { "code": "PRJ-C03", "name": "跨学科实践活动4：探寻低碳生活的行动方案", "conceptIds": ["chem_co2_cycle"] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
+  <line x1="48" y1="376" x2="792" y2="376" stroke="#2c4962" stroke-width="1.6"/>
+  <g id="kipp_generator" data-pivot="260,240">
+    <rect x="210" y="130" width="100" height="234" rx="14" fill="#102234" stroke="#38e2ff" stroke-width="2"/>
+    <line x1="260" y1="86" x2="260" y2="334" stroke="#3fe0c0" stroke-width="4"/>
+    <line x1="214" y1="274" x2="306" y2="274" stroke="#ffb65e" stroke-dasharray="6,4" stroke-width="2.4"/>
+  </g>
+  <g id="litmus_flowers" data-pivot="580,230">
+    <circle cx="480" cy="220" r="24" fill="#ef6d6d"/>
+    <circle cx="550" cy="220" r="24" fill="#b26bff"/>
+    <circle cx="620" cy="220" r="24" fill="#b26bff"/>
+    <circle cx="690" cy="220" r="24" fill="#ef6d6d"/>
+  </g>
+</svg>

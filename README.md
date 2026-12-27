@@ -2,6 +2,7 @@
 
 - **八上设计归档（第 1–5 章 · 22 节）**：[课程与评价体系](docs/G8A_SYSTEM.md) · [器具库与标定规格](docs/G8A_INSTRUMENTS.md) · [教师使用手册](docs/G8A_TEACHING_GUIDE.md) · [实验台协议](docs/LESSON_BENCH_PROTOCOLS.md) · [进阶与实践](docs/G8A_CAPSTONE_CONTENT.md)
 - **八下设计归档（第 6–10 章 · 21 节 · v2.1 正式封板）**：[课程与评价体系](docs/G8B_SYSTEM.md) · [器具库与标定规格](docs/G8B_INSTRUMENTS.md) · [教师使用手册](docs/G8B_TEACHING_GUIDE.md) · [实验台协议与审查清单](docs/G8B_LESSON_BENCH_PROTOCOLS.md) · [进阶与实践](docs/G8B_CAPSTONE_CONTENT.md) · [研发路线图](docs/ROADMAP_G8_SPRING.md)
+- **九年级初中化学全册归档（2024–2025 沪教版主线 + 人教版映射 · 第 1–9 章 29 节 · Phase 0–3 正式封板）**：[全册与九上规格](docs/chem/CHEM_G9_SYSTEM.md) · [九下规格](docs/chem/CHEM_G9B_SYSTEM.md) · [全 9 章迷思清单（37 项）](docs/chem/CHEM_MISCONCEPTION_CATALOG.md) · [器具与标定](docs/chem/CHEM_G9A_INSTRUMENTS.md) · [实验台协议](docs/chem/CHEM_G9A_LESSON_BENCH_PROTOCOLS.md) · [进阶与跨学科实践](docs/chem/CHEM_G9A_CAPSTONE_CONTENT.md) · [九上教师手册](docs/chem/CHEM_G9A_TEACHING_GUIDE.md) · [研发路线图](docs/chem/ROADMAP_CHEM_G9.md)
 
 **教材基准**：2024–2026 修订版苏科版初中物理（同步附人教版映射；已完成**八年级全两册第 1–10 章、43 节、33 项迷思标签、86 道变式迁移题**）  
 **核心架构**：“确定性仿真引擎算事实，AI 大模型管启发”双核分离架构，基于 [AeroGUI2](https://github.com/smithw2055-rgb/AeroGUI2) 3.0 微内核构建。
@@ -26,7 +27,8 @@
 
 - [x] **M0–M4 八年级上册全 5 章合龙**：22 节同步课、15 项迷思标签、32 道迁移题、统一 Studio 主壳、实机音频/麦克风 FFT 对比与 2.5D 舞台资产
 - [x] **G8B Phase 0–3 八年级下册全 5 章 v2.1 封板**：21 节同步课、18 项迷思标签、54 道迁移题、4 大确定性引擎 + `Ch9FluidSolvers.hpp`、分章画布拆解、`F_浮–h` 图景双向绑定、全 21 节矢量图解与 6 份完整教研/工程文档
-- [ ] **下一阶段（G9A 九年级上册）**：第 11–14 章《简单机械和功》《机械能和内能》《简单电路》《欧姆定律》（电势梯度与动态电路故障侦探）
+- [x] **化学 G9A+G9B Phase 0–3 九年级全两册正式封板**：2024–2025 沪教版（附人教版映射）全 9 章 29 节、9 节硬门禁、37 项迷思标签、111 道迁移题、独立 `enjoyclass_chemistry_core`（7 大引擎 + 四重化学护栏）与 `Aero.Chemistry.Kit.aeropkg`、宏-微-符三重表征、首页双学科入口、「九上 | 切九下」与 `enjoyclass-chem-g9a/g9b-v1` 重启续学
+- [ ] **下一阶段（物理 G9A 九年级上册）**：第 11–14 章《简单机械和功》《机械能和内能》《简单电路》《欧姆定律》（电势梯度与动态电路故障侦探）
 
 ## 快速构建与验收
 

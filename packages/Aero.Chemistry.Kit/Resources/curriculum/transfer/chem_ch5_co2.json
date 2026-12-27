@@ -1,0 +1,104 @@
+{
+  "chapterId": 5,
+  "items": [
+    {
+      "id": "tr_chem_ch5_acid_01",
+      "targetTag": "M_CHEM_CO2_ACID_DIRECT",
+      "prompt": "在四朵紫色石蕊纸花对照实验中，将干燥的紫色石蕊纸花直接放入盛满干燥 CO2 的集气瓶中，观察到纸花？",
+      "options": [
+        { "key": "A", "text": "立刻变成红色", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "不变色，保持紫色（证明 CO2 本身不能使石蕊变红）", "outcome": "pass" },
+        { "key": "C", "text": "变成无色", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "干燥 CO2 本身不能使石蕊变红；只有与水反应生成的碳酸（H2CO3）才显酸性使石蕊变红。"
+    },
+    {
+      "id": "tr_chem_ch5_acid_02",
+      "targetTag": "M_CHEM_CO2_ACID_DIRECT",
+      "prompt": "将通入 CO2 变红的紫色石蕊溶液微热煮沸一会儿，溶液颜色将如何变化？原因是什么？",
+      "options": [
+        { "key": "A", "text": "恢复紫色，因为碳酸不稳定受热分解为水和 CO2", "outcome": "pass" },
+        { "key": "B", "text": "红色变得更深", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "永远保持红色不变", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "H2CO3 受热分解放出 CO2，酸性消失，石蕊恢复原本紫色。"
+    },
+    {
+      "id": "tr_chem_ch5_acid_03",
+      "targetTag": "M_CHEM_CO2_ACID_DIRECT",
+      "prompt": "为了严谨证明“是 CO2 与水反应的产物而非 CO2 本身或水使石蕊变红”，除湿润纸花遇 CO2 外，至少还需哪两组对照？",
+      "options": [
+        { "key": "A", "text": "仅需一组湿润纸花在空气中放置", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "干纸花喷水不变红 + 干纸花遇干燥 CO2 不变红", "outcome": "pass" },
+        { "key": "C", "text": "只需要用稀盐酸滴在纸花上即可", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "通过控制变量分别排除“水单独作用”与“CO2 单独作用”，才能严格得出两者反应生成新酸使石蕊变红。"
+    },
+    {
+      "id": "tr_chem_ch5_h2so4_01",
+      "targetTag": "M_CHEM_CO2_H2SO4_PASSIV",
+      "prompt": "实验室制取二氧化碳一般选用块状大理石和稀盐酸，而不用块状大理石和稀硫酸，根本原因是？",
+      "options": [
+        { "key": "A", "text": "稀硫酸与碳酸钙根本不发生反应", "outcome": "retrigger_tag", "mathGapId": "math_curve_slope_plateau" },
+        { "key": "B", "text": "生成的硫酸钙微溶于水，覆盖在大理石表面阻止反应继续进行", "outcome": "pass" },
+        { "key": "C", "text": "稀硫酸反应速度太快无法收集", "outcome": "retrigger_tag", "mathGapId": "math_curve_slope_plateau" }
+      ],
+      "explanation": "CaSO4 微溶导致块状大理石表面钝化，产气曲线很快走平停止。"
+    },
+    {
+      "id": "tr_chem_ch5_h2so4_02",
+      "targetTag": "M_CHEM_CO2_H2SO4_PASSIV",
+      "prompt": "实验室通常也不直接用碳酸钠粉末与稀盐酸制取 CO2，主要因为？",
+      "options": [
+        { "key": "A", "text": "不生成二氧化碳气体", "outcome": "retrigger_tag", "mathGapId": "math_curve_slope_plateau" },
+        { "key": "B", "text": "粉末接触面积过大，反应速率过快、不易控制和收集", "outcome": "pass" },
+        { "key": "C", "text": "生成微溶物包裹阻止反应", "outcome": "retrigger_tag", "mathGapId": "math_curve_slope_plateau" }
+      ],
+      "explanation": "碳酸钠粉末与酸反应极其剧烈，产气速率瞬间飙升，不利于实验室平稳收集。"
+    },
+    {
+      "id": "tr_chem_ch5_h2so4_03",
+      "targetTag": "M_CHEM_CO2_H2SO4_PASSIV",
+      "prompt": "若实验室改用浓盐酸代替稀盐酸与大理石反应制取 CO2，最突出的问题是？",
+      "options": [
+        { "key": "A", "text": "浓盐酸易挥发出 HCl 气体，使制得的 CO2 不纯", "outcome": "pass" },
+        { "key": "B", "text": "浓盐酸不能与碳酸钙反应", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "生成的气体密度比空气小", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "浓盐酸具有强挥发性，挥发出的氯化氢气体会混入 CO2 中导致气体不纯且干扰澄清石灰水检验。"
+    },
+    {
+      "id": "tr_chem_ch5_app_01",
+      "targetTag": "M_CHEM_CO2_COLLECT_METHOD",
+      "prompt": "用长颈漏斗组装固液常温 CO2 发生装置时，若漏斗下端悬在液面上方未液封，会导致？",
+      "options": [
+        { "key": "A", "text": "产气更快收集更满", "outcome": "retrigger_tag", "physicsLinkId": "phy_pres_gas" },
+        { "key": "B", "text": "生成的 CO2 直接从长颈漏斗上口逸散，导管口收集不到气体", "outcome": "pass" },
+        { "key": "C", "text": "没有任何影响", "outcome": "retrigger_tag", "physicsLinkId": "phy_pres_gas" }
+      ],
+      "explanation": "长颈漏斗下端必须伸入液面以下形成液封，防止气体从漏斗口逃逸。"
+    },
+    {
+      "id": "tr_chem_ch5_app_02",
+      "targetTag": "M_CHEM_CO2_COLLECT_METHOD",
+      "prompt": "向上排空气法收集 CO2 时，检验是否收集满的正确操作是？",
+      "options": [
+        { "key": "A", "text": "将燃着的木条伸入集气瓶底部观察是否熄灭", "outcome": "retrigger_tag", "physicsLinkId": "phy_pres_gas" },
+        { "key": "B", "text": "将燃着的木条放在集气瓶口处，若木条熄灭则已集满", "outcome": "pass" },
+        { "key": "C", "text": "向瓶中倒入澄清石灰水观察是否变浑浊", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "澄清石灰水用于“检验是否为 CO2”；验满必须将燃着木条置于集气瓶口处。"
+    },
+    {
+      "id": "tr_chem_ch5_app_03",
+      "targetTag": "M_CHEM_CO2_COLLECT_METHOD",
+      "prompt": "带多孔隔板的简易启普发生器在关闭止水夹后反应能自动停止，其直接原因是？",
+      "options": [
+        { "key": "A", "text": "大理石瞬间全部消耗完了", "outcome": "retrigger_tag", "physicsLinkId": "phy_pres_gas" },
+        { "key": "B", "text": "管内气体增多气压升高，将稀盐酸压回长颈漏斗使固液分离", "outcome": "pass" },
+        { "key": "C", "text": "外界大气压把稀盐酸吸进试管", "outcome": "retrigger_tag", "physicsLinkId": "phy_pres_gas" }
+      ],
+      "explanation": "关闭止水夹后继续生成的 CO2 使管内气压大于外界大气压，将液体压回漏斗实现固液分离。"
+    }
+  ]
+}

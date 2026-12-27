@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "subject": "chemistry",
+  "grade": 9,
+  "semester": "Spring",
+  "globalBannedPhrases": [
+    "标准答案", "正确答案是", "答案是A", "答案是B", "答案是C", "答案是D",
+    "直接选A", "直接选B", "直接选C", "直接选D", "所以选A", "所以选B", "所以选C", "所以选D"
+  ],
+  "dangerousBlockedKeywords": [
+    "自制炸药", "黑火药配方", "84和洁厕灵", "洁厕灵和84", "漂白水混盐酸", "水倒入浓硫酸", "把水倒入浓硫酸", "制造氯气"
+  ],
+  "labHighlights": [
+    { "labId": "chem_ch06_iron_smelt", "allowed": ["alloy_toggle", "co_purge_toggle", "tail_gas_toggle", "smelt_furnace"] },
+    { "labId": "chem_ch06_metal_priority", "allowed": ["fe_mol_slider", "residue_panel", "filtrate_panel", "fe_hcl_btn"] },
+    { "labId": "chem_ch06_rust_protect", "allowed": ["tube_selector", "oil_seal_layer", "al2o3_film_lens"] },
+    { "labId": "chem_ch07_solution_mix", "allowed": ["solute_selector", "temp_probe", "tyndall_uniform_check"] },
+    { "labId": "chem_ch07_mass_fraction", "allowed": ["swapped_pan_toggle", "water_angle_slider", "spill_toggle", "w_error_bar"] },
+    { "labId": "chem_ch07_solubility_curve", "allowed": ["curve_solute_selector", "temp_slider", "solubility_chart", "evap_stop_toggle"] },
+    { "labId": "chem_ch08_ph_indicator", "allowed": ["ph_slider", "wet_paper_toggle", "h2so4_dilute_toggle", "ph_color_strip"] },
+    { "labId": "chem_ch08_neutralization", "allowed": ["hcl_vol_slider", "ph_titration_chart", "temp_peak_gauge", "ion_ledger"] },
+    { "labId": "chem_ch08_metathesis_purify", "allowed": ["pair_selector", "na2co3_ion_lens", "purify_selector", "redline_checker"] }
+  ],
+  "tagRules": [
+    { "tagId": "M_CHEM_ALLOY_PURE_HARD", "unlockStage": 3, "tier1": "比较纯铜和黄铜互相刻画的划痕，谁的硬度更大？", "tier2": "合金里混入不同大小的原子会阻滞晶层滑移，熔点会变高还是变低？", "tier3": "合金一般硬度大于组分纯金属、熔点低于组分纯金属。" },
+    { "tagId": "M_CHEM_FE_HCL_FECL3", "unlockStage": 3, "tier1": "铁钉放进稀盐酸后溶液显浅绿色还是棕黄色？", "tier2": "浅绿色对应的是 +2 价亚铁离子还是 +3 价铁离子？", "tier3": "铁单质参与置换反应一律生成 +2 价亚铁盐（FeCl2/FeSO4）。" },
+    { "tagId": "M_CHEM_METAL_PRIORITY", "unlockStage": 3, "tier1": "在金属活动性数轴上，Fe 离 Cu 远还是离 Ag 远？", "tier2": "慢慢拖动铁粉用量从 0.05 到 0.10 mol，滤渣里先出现哪种金属？", "tier3": "距越远越先置换：先析出 Ag，Ag+ 耗尽后才析出 Cu。" },
+    { "tagId": "M_CHEM_RUST_WATER_ONLY", "unlockStage": 3, "tier1": "看 1 号管（有水无氧）和 2 号管（有氧无水），铁钉生锈了吗？", "tier2": "铁锈疏松多孔能挡住水汽吗？铝表面为什么耐腐蚀？", "tier3": "铁生锈需要水与氧气共同作用；铝表面形成致密氧化铝薄膜防锈。" },
+    { "tagId": "M_CHEM_SOLUTION_COLORLESS", "unlockStage": 3, "tier1": "硫酸铜溶液呈蓝色，它均一、稳定吗？算不算溶液？", "tier2": "溶液的核心特征是均一、稳定，还是“必须无色”？", "tier3": "溶液可以有颜色（CuSO4 蓝、FeSO4 浅绿、FeCl3 黄），关键在均一稳定。" },
+    { "tagId": "M_CHEM_SATURATED_CONC", "unlockStage": 3, "tier1": "20 ℃ 时 100 g 水里只溶 0.165 g 氢氧化钙就饱和了，它算浓溶液吗？", "tier2": "同温度下 100 g 水溶 30 g NaCl 还没饱和，它比饱和石灰水浓多少倍？", "tier3": "饱和与否看还能不能继续溶，浓稀看质量分数大小，不同溶质不可混为一谈。" },
+    { "tagId": "M_CHEM_SOLUBILITY_UNITS", "unlockStage": 3, "tier1": "20 ℃ NaCl 溶解度 36 g，是指 100 g 水里还是 100 g 溶液里最多溶 36 g？", "tier2": "那么 20 ℃ NaCl 饱和溶液的质量分数分母是 100 还是 100+36？", "tier3": "溶解度基准为 100 g 溶剂，故 w = S/(100+S)；Ca(OH)2 降温反而变不饱和。" },
+    { "tagId": "M_CHEM_PREP_SOL_ERR", "unlockStage": 3, "tier1": "配好 6% 盐水装瓶时不小心洒了一点，剩下那半瓶变淡了吗？", "tier2": "量水时俯视实际量得水偏少，分母变小质量分数怎么偏？", "tier3": "装瓶洒出因溶液均一性 w 不变；左码右物溶质偏少 w 偏小，量水俯视水偏少 w 偏大。" },
+    { "tagId": "M_CHEM_EVAP_DRY_STOP", "unlockStage": 3, "tier1": "蒸发结晶如果一直烧到一滴水不剩，蒸发皿里的食盐颗粒怎么了？", "tier2": "怎样既能把残留水分蒸干又不让固体四处爆溅？", "tier3": "蒸发皿中出现较多固体时即停止加热，利用余热蒸干！" },
+    { "tagId": "M_CHEM_PH_ACID_STRENGTH", "unlockStage": 3, "tier1": "pH = 1 和 pH = 5 哪一个酸性更强？", "tier2": "用湿润 pH 试纸测稀盐酸相当于把酸稀释了，pH 会向 7 靠拢变大还是变小？", "tier3": "pH 越小酸性越强；湿润试纸稀释使测酸偏大、测碱偏小、测中性不变。" },
+    { "tagId": "M_CHEM_CONC_H2SO4_DILUTE", "unlockStage": 3, "tier1": "浓硫酸密度比水大很多且溶水剧烈放热，如果把水倒进浓硫酸，水浮在上面会怎样？", "tier2": "怎样操作才能让热量及时散开不致沸腾飞溅？", "tier3": "必须“酸入水、沿器壁、慢慢倒、不断搅拌”！" },
+    { "tagId": "M_CHEM_NEUTRAL_NO_SIGN", "unlockStage": 3, "tier1": "NaOH 加稀 HCl 虽然看不见沉淀和气泡，看看右侧 pH 和温度传感器曲线变了吗？", "tier2": "打开微观离子账本，OH- 和 H+ 跑到哪里去了？", "tier3": "中和反应放热且 pH 突变，微观实质是 H+ + OH- == H2O。" },
+    { "tagId": "M_CHEM_NA2CO3_ALKALI", "unlockStage": 3, "tier1": "把纯碱 Na2CO3 拆成离子看，它由 Na+ 和什么阴离子构成？里面有 OH- 吗？", "tier2": "金属离子 + 酸根离子属于盐还是碱？", "tier3": "纯碱水溶液虽显碱性，但由 Na+ 与 CO3²- 构成，按组成严格属于盐！" },
+    { "tagId": "M_CHEM_METATHESIS_COND", "unlockStage": 3, "tier1": "把 NaCl 和 KNO3 溶液混在一起，交换离子后生成了沉淀、气体或水吗？", "tier2": "四种离子全都在水里自由游动，有没有发生实质反应？", "tier3": "复分解反应必须生成沉淀 ↓、气体 ↑ 或水 H2O 之一才能发生。" },
+    { "tagId": "M_CHEM_PURIFY_NEW_IMPURITY", "unlockStage": 3, "tier1": "除去 NaCl 中少量 Na2CO3，如果加稀硫酸，新生成的 Na2SO4 留在溶液里了吗？", "tier2": "如果改加 AgNO3，主成分 NaCl 会不会一起被沉淀掉？", "tier3": "除杂严守三红线：不增新杂质、不减主成分、易分离（应加适量稀盐酸）。" },
+    { "tagId": "M_CHEM_ORGANIC_CO2", "unlockStage": 3, "tier1": "CO、CO2、CaCO3 虽然含碳，但它们的性质和无机物一样吗？", "tier2": "教材把哪几类含碳物质划入了无机物例外清单？", "tier3": "CO、CO2、H2CO3 与碳酸盐虽含碳，但归为无机化合物，CH4/C2H5OH 等属有机物。" }
+  ]
+}

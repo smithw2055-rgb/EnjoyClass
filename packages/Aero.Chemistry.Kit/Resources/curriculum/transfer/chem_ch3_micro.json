@@ -1,0 +1,137 @@
+{
+  "chapterId": 3,
+  "items": [
+    {
+      "id": "tr_chem_ch3_div_01",
+      "targetTag": "M_CHEM_ATOM_DIVIDE_STATE",
+      "prompt": "水壶里的水烧开变成水蒸气把壶盖顶起，从微观粒子视角解释，这一过程中？",
+      "options": [
+        { "key": "A", "text": "水分子本身受热体积胀大了很多倍", "outcome": "retrigger_tag", "physicsLinkId": "phy_atom_molecule" },
+        { "key": "B", "text": "水分子分解成了氢原子和氧原子", "outcome": "retrigger_tag", "physicsLinkId": "phy_atom_molecule" },
+        { "key": "C", "text": "单个水分子大小与构成不变，仅分子间间隔显著增大", "outcome": "pass" }
+      ],
+      "explanation": "水沸腾是物理变化，分子种类和单个分子大小均不变，只是分子热运动加剧、间隔拉大。"
+    },
+    {
+      "id": "tr_chem_ch3_div_02",
+      "targetTag": "M_CHEM_ATOM_DIVIDE_STATE",
+      "prompt": "对比“水蒸发”与“水电解”两个过程的微观本质，下列说法正确的是？",
+      "options": [
+        { "key": "A", "text": "前者分子未裂解，后者水分子分裂为 H、O 原子再重组，且原子本身未分裂", "outcome": "pass" },
+        { "key": "B", "text": "水电解时连氢原子和氧原子也一并分裂消失了", "outcome": "retrigger_tag", "physicsLinkId": "phy_atom_molecule" },
+        { "key": "C", "text": "两者分子都没有发生变化", "outcome": "retrigger_tag", "physicsLinkId": "phy_atom_molecule" }
+      ],
+      "explanation": "原子是化学变化中的最小粒子：化学变化中分子可分、原子不可再分，仅重新组合。"
+    },
+    {
+      "id": "tr_chem_ch3_div_03",
+      "targetTag": "M_CHEM_ATOM_DIVIDE_STATE",
+      "prompt": "将 50 mL 酒精与 50 mL 水在量筒中充分混合后，总体积小于 100 mL，这直接证明了？",
+      "options": [
+        { "key": "A", "text": "酒精和水发生了剧烈化学反应", "outcome": "retrigger_tag", "physicsLinkId": "phy_atom_molecule" },
+        { "key": "B", "text": "分子之间存在间隔，小分子穿插进了大分子间隔中", "outcome": "pass" },
+        { "key": "C", "text": "分子遇水后自身缩小了", "outcome": "retrigger_tag", "physicsLinkId": "phy_atom_molecule" }
+      ],
+      "explanation": "混合后总体积缩小是分子间存在间隔的经典宏观证据。"
+    },
+    {
+      "id": "tr_chem_ch3_mix_01",
+      "targetTag": "M_CHEM_MACRO_MICRO_MIX",
+      "prompt": "关于水（H2O）的宏观组成与微观构成，下列表述完全规范无语病的是？",
+      "options": [
+        { "key": "A", "text": "水是由两个氢原子和一个氧原子构成的", "outcome": "retrigger_tag", "physicsLinkId": "phy_atom_molecule" },
+        { "key": "B", "text": "一个水分子是由氢元素和氧元素组成的", "outcome": "retrigger_tag", "physicsLinkId": "phy_atom_molecule" },
+        { "key": "C", "text": "水由氢元素和氧元素组成；一个水分子由 2 个氢原子和 1 个氧原子构成", "outcome": "pass" }
+      ],
+      "explanation": "宏观物质配“元素”（只讲种类），微观分子配“原子”（既讲种类又讲个数）。"
+    },
+    {
+      "id": "tr_chem_ch3_mix_02",
+      "targetTag": "M_CHEM_MACRO_MICRO_MIX",
+      "prompt": "关于二氧化碳（CO2），下列描述正确的是？",
+      "options": [
+        { "key": "A", "text": "二氧化碳由碳元素和氧元素组成，由二氧化碳分子构成", "outcome": "pass" },
+        { "key": "B", "text": "二氧化碳分子由 1 个碳元素和 2 个氧元素构成", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "二氧化碳里含有一个氧分子", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "元素只讲种类不讲个数；纯净物 CO2 中不含 O2 分子。"
+    },
+    {
+      "id": "tr_chem_ch3_mix_03",
+      "targetTag": "M_CHEM_MACRO_MICRO_MIX",
+      "prompt": "下列物质中，直接由离子构成的典型化合物是？",
+      "options": [
+        { "key": "A", "text": "二氧化碳（由分子构成）", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "铁（由原子直接构成）", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "氯化钠（由 Na+ 和 Cl- 构成）", "outcome": "pass" }
+      ],
+      "explanation": "金属如铁由原子直接构成，水/CO2 由分子构成，NaCl 等典型盐由阴阳离子构成。"
+    },
+    {
+      "id": "tr_chem_ch3_elem_01",
+      "targetTag": "M_CHEM_ELEM_COUNT_ATOM",
+      "prompt": "钠原子（Na）失去最外层 1 个电子变为钠离子（Na+），两者之间的关系是？",
+      "options": [
+        { "key": "A", "text": "质子数都是 11，属于同种元素，但化学性质不同", "outcome": "pass" },
+        { "key": "B", "text": "电子数变了，所以它们不再属于同种元素", "outcome": "retrigger_tag", "physicsLinkId": "phy_atom_structure" },
+        { "key": "C", "text": "质子数也一起减 1 变成了氖元素", "outcome": "retrigger_tag", "physicsLinkId": "phy_atom_structure" }
+      ],
+      "explanation": "核电荷数（质子数）决定元素种类，最外层电子数决定化学性质。"
+    },
+    {
+      "id": "tr_chem_ch3_elem_02",
+      "targetTag": "M_CHEM_ELEM_COUNT_ATOM",
+      "prompt": "“质子数相同的两种粒子一定属于同种元素”，这句话正确吗？为什么？",
+      "options": [
+        { "key": "A", "text": "完全正确，没有任何反例", "outcome": "retrigger_tag", "physicsLinkId": "phy_atom_structure" },
+        { "key": "B", "text": "不正确，例如 Ne 原子和 H2O 分子质子数都是 10，但 H2O 是多核分子而非元素", "outcome": "pass" },
+        { "key": "C", "text": "不正确，因为决定元素种类的是中子数", "outcome": "retrigger_tag", "physicsLinkId": "phy_atom_structure" }
+      ],
+      "explanation": "元素定义限定在“一类原子（含单核离子）”范围内，不能把多核分子与单核原子混为一谈。"
+    },
+    {
+      "id": "tr_chem_ch3_elem_03",
+      "targetTag": "M_CHEM_ELEM_COUNT_ATOM",
+      "prompt": "市售加碘食盐、补钙口服液中的“碘”“钙”指的是？",
+      "options": [
+        { "key": "A", "text": "单质", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "元素", "outcome": "pass" },
+        { "key": "C", "text": "单个原子", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "食品、药品标签中强调的是宏观成分种类，均指元素。"
+    },
+    {
+      "id": "tr_chem_ch3_val_01",
+      "targetTag": "M_CHEM_VALENCE_SUBSCRIPT",
+      "prompt": "化学符号 2H2O 中，前面的“2”与右下角的“2”分别表示？",
+      "options": [
+        { "key": "A", "text": "前者表示 2 个水分子，后者表示每个水分子中含 2 个氢原子", "outcome": "pass" },
+        { "key": "B", "text": "两者都表示 2 个氢原子", "outcome": "retrigger_tag", "mathGapId": "math_stoich_proportion" },
+        { "key": "C", "text": "前者表示氢元素化合价，后者表示水分子个数", "outcome": "retrigger_tag", "mathGapId": "math_stoich_proportion" }
+      ],
+      "explanation": "化学式前系数表微粒总数，右下角下标表单个微粒内该原子的个数。"
+    },
+    {
+      "id": "tr_chem_ch3_val_02",
+      "targetTag": "M_CHEM_VALENCE_SUBSCRIPT",
+      "prompt": "已知铝元素显 +3 价、氧元素显 -2 价，则氧化铝的正确化学式及相对分子质量（Al-27, O-16）是？",
+      "options": [
+        { "key": "A", "text": "AlO，43", "outcome": "retrigger_tag", "mathGapId": "math_stoich_proportion" },
+        { "key": "B", "text": "Al2O3，102", "outcome": "pass" },
+        { "key": "C", "text": "Al3O2，113", "outcome": "retrigger_tag", "mathGapId": "math_stoich_proportion" }
+      ],
+      "explanation": "(+3)×2 + (-2)×3 = 0，故为 Al2O3；Mr = 27×2 + 16×3 = 102。"
+    },
+    {
+      "id": "tr_chem_ch3_val_03",
+      "targetTag": "M_CHEM_VALENCE_SUBSCRIPT",
+      "prompt": "在符号 Mg²⁺ 中，右上角“2+”的含义是？",
+      "options": [
+        { "key": "A", "text": "2 个镁离子", "outcome": "retrigger_tag", "mathGapId": "math_stoich_proportion" },
+        { "key": "B", "text": "一个镁离子带 2 个单位正电荷", "outcome": "pass" },
+        { "key": "C", "text": "镁原子里有 2 个质子", "outcome": "retrigger_tag", "mathGapId": "math_stoich_proportion" }
+      ],
+      "explanation": "右上角数字在前、正负号在后表示单个离子所带电荷数（化合价则标在元素符号正上方、符号在前数字在后）。"
+    }
+  ]
+}

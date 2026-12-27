@@ -5,6 +5,7 @@ import Aero.Native;
 import Aero.UI;
 import Aero.UI.Motion;
 import Aero.Physics.Kit;
+import Aero.Chemistry.Kit;
 import RealScript.Math;
 
 // Unified Studio MainWindow shell: coordinates modular Ch1-Ch5 + Ch6-Ch10 lab controllers,
@@ -199,8 +200,47 @@ public partial class MainWindow : Window
     public string G8BChip2Label { get; set; } = "查看误差";
     public string G8BStudentInputText { get; set; } = "";
 
+    // G9A/G9B Chemistry synchronized lesson & workbench bindings
+    public string ChemChTabLabel0 { get; set; } = "01  开启化学之门";
+    public string ChemChTabLabel1 { get; set; } = "02  空气与水资源";
+    public string ChemChTabLabel2 { get; set; } = "03  物质构成的奥秘";
+    public string ChemChTabLabel3 { get; set; } = "04  认识化学反应";
+    public string ChemChTabLabel4 { get; set; } = "05  奇妙的二氧化碳";
+    public string ChemCapstoneBtnLabel { get; set; } = "进阶与跨学科实践 (9项)";
+    public string ChemCapHeadingText { get; set; } = "九上化学 · 进阶与实践";
+    public string ChemCapLabel0 { get; set; } = "INTRO-C · 新物质判据";
+    public string ChemCapLabel1 { get; set; } = "CAP-C01 · 量筒俯仰视误差";
+    public string ChemCapLabel2 { get; set; } = "CAP-C02 · 红磷测氧故障案";
+    public string ChemCapLabel3 { get; set; } = "CAP-C03 · 蒸发vs电解微账本";
+    public string ChemCapLabel4 { get; set; } = "CAP-C04 · 气球守恒与浮力";
+    public string ChemCapLabel5 { get; set; } = "CAP-C05 · 稀硫酸钝化哑火";
+    public string ChemCapLabel6 { get; set; } = "PRJ-C01 · 制作简易供氧器";
+    public string ChemCapLabel7 { get; set; } = "PRJ-C02 · 水质检测与净水器";
+    public string ChemCapLabel8 { get; set; } = "PRJ-C03 · 碳中和低碳方案";
+    public string ChemSecLabel0 { get; set; } = "";
+    public string ChemSecLabel1 { get; set; } = "";
+    public string ChemSecLabel2 { get; set; } = "";
+    public string ChemSecLabel3 { get; set; } = "";
+    public string ChemCaseLabel0 { get; set; } = "";
+    public string ChemCaseLabel1 { get; set; } = "";
+    public string ChemCaseLabel2 { get; set; } = "";
+    public string ChemChoiceLabel0 { get; set; } = "";
+    public string ChemChoiceLabel1 { get; set; } = "";
+    public string ChemChoiceLabel2 { get; set; } = "";
+    public string ChemMicroLensLabel { get; set; } = "微观透视镜";
+    public string ChemTermSwitchLabel { get; set; } = "九上 | 切九下";
+    public string ChemParamALabel { get; set; } = "参数 A";
+    public string ChemParamBLabel { get; set; } = "参数 B";
+    public string ChemToggleALabel { get; set; } = "切换主对照";
+    public string ChemToggleBLabel { get; set; } = "切换可逆故障";
+    public string ChemModeCycleLabel { get; set; } = "切换装置 / 场景";
+    public string ChemPredPromptText { get; set; } = "请先锁存课前直觉预测：";
+    public string ChemPredALabel { get; set; } = "预测 A";
+    public string ChemPredBLabel { get; set; } = "预测 B";
+
     public int ActiveRoute { get; set; } = 0; // 0=SubjectHome, 1..5=G8A Labs, 7=Extra, 8=G8ALesson, 9=Book, 10=Capstone, 11=KnowledgeTree, 12=LegacyMap
     public int TermMode { get; set; } = 0;    // 0=G8A Fall, 1=G8B Spring
+    public int SubjectMode { get; set; } = 0; // 0=Physics, 1=Chemistry G9A
 
     public InquiryLabState StateCh1 { get; private set; }
     public InquiryLabState StateCh2 { get; private set; }
@@ -221,6 +261,7 @@ public partial class MainWindow : Window
     public CapstoneBenchController Capstone { get; private set; }
     public InstrumentDockController Instruments { get; private set; }
     public G8BWorkbenchController G8B { get; private set; }
+    public ChemG9AWorkbenchController ChemG9A { get; private set; }
     public KnowledgeTreeController Tree { get; private set; }
 
     public MainWindow()
@@ -244,6 +285,7 @@ public partial class MainWindow : Window
         Capstone = new CapstoneBenchController(this, Study);
         Instruments = new InstrumentDockController(this);
         G8B = new G8BWorkbenchController(this);
+        ChemG9A = new ChemG9AWorkbenchController(this);
         Tree = new KnowledgeTreeController(this);
 
         Ch5.ConfigureCharts();
@@ -261,6 +303,7 @@ public partial class MainWindow : Window
         Capstone.Wire();
         Instruments.Wire();
         G8B.Wire();
+        ChemG9A.Wire();
         Tree.Wire();
         WireUnifiedTopChrome();
 
@@ -280,6 +323,8 @@ public partial class MainWindow : Window
             if (PanelLessons != null && PanelLessons.Visibility == Visibility.Visible && StudyDiagram != null) { StudyDiagram.StepAnim(dt); }
             if (PanelG8BLessons != null && PanelG8BLessons.Visibility == Visibility.Visible && G8BDiagram != null) { G8BDiagram.StepAnim(dt); }
             if (PanelG8BWorkbench != null && PanelG8BWorkbench.Visibility == Visibility.Visible && G8BCanvas != null) { G8BCanvas.StepAnim(dt); }
+            if (PanelChemG9ALessons != null && PanelChemG9ALessons.Visibility == Visibility.Visible && ChemDiagram != null) { ChemDiagram.StepAnim(dt); }
+            if (PanelChemG9AWorkbench != null && PanelChemG9AWorkbench.Visibility == Visibility.Visible && ChemCanvas != null) { ChemCanvas.StepAnim(dt); }
         });
     }
 
@@ -320,7 +365,11 @@ public partial class MainWindow : Window
         if (BtnModeLesson != null)
         {
             BtnModeLesson.Click += (object s, RoutedEventArgs e) => {
-                if (TermMode == 1 && G8B != null)
+                if (SubjectMode == 1 && ChemG9A != null)
+                {
+                    ChemG9A.OpenCurrentLesson();
+                }
+                else if (TermMode == 1 && G8B != null)
                 {
                     int target = (PanelG8BWorkbench != null && PanelG8BWorkbench.Visibility == Visibility.Visible)
                         ? G8B.LessonSectionForLab(G8B.Chapter, G8B.SubMode)
@@ -336,7 +385,11 @@ public partial class MainWindow : Window
         if (BtnModeLab != null)
         {
             BtnModeLab.Click += (object s, RoutedEventArgs e) => {
-                if (TermMode == 1 && G8B != null)
+                if (SubjectMode == 1 && ChemG9A != null)
+                {
+                    ChemG9A.OpenCurrentLab();
+                }
+                else if (TermMode == 1 && G8B != null)
                 {
                     G8B.OpenLabForLesson(G8B.Store.Section);
                 }
@@ -358,19 +411,59 @@ public partial class MainWindow : Window
             (PanelG8BWorkbench != null && PanelG8BWorkbench.Visibility == Visibility.Visible) ||
             (PanelMisconceptionBook != null && PanelMisconceptionBook.Visibility == Visibility.Visible) ||
             (PanelCapstone != null && PanelCapstone.Visibility == Visibility.Visible) ||
-            (PanelG8BCapstone != null && PanelG8BCapstone.Visibility == Visibility.Visible);
+            (PanelG8BCapstone != null && PanelG8BCapstone.Visibility == Visibility.Visible) ||
+            (PanelChemG9ALessons != null && PanelChemG9ALessons.Visibility == Visibility.Visible) ||
+            (PanelChemG9AWorkbench != null && PanelChemG9AWorkbench.Visibility == Visibility.Visible) ||
+            (PanelChemG9ACapstone != null && PanelChemG9ACapstone.Visibility == Visibility.Visible);
         if (UnifiedTopBar != null) { UnifiedTopBar.Visibility = showUnified ? Visibility.Visible : Visibility.Collapsed; }
         if (!showUnified) { return; }
 
         bool onLesson =
             (PanelLessons != null && PanelLessons.Visibility == Visibility.Visible) ||
-            (PanelG8BLessons != null && PanelG8BLessons.Visibility == Visibility.Visible);
+            (PanelG8BLessons != null && PanelG8BLessons.Visibility == Visibility.Visible) ||
+            (PanelChemG9ALessons != null && PanelChemG9ALessons.Visibility == Visibility.Visible);
         bool onLab =
             (PanelWorkbench != null && PanelWorkbench.Visibility == Visibility.Visible) ||
             (PanelExtra != null && PanelExtra.Visibility == Visibility.Visible) ||
-            (PanelG8BWorkbench != null && PanelG8BWorkbench.Visibility == Visibility.Visible);
+            (PanelG8BWorkbench != null && PanelG8BWorkbench.Visibility == Visibility.Visible) ||
+            (PanelChemG9AWorkbench != null && PanelChemG9AWorkbench.Visibility == Visibility.Visible);
         if (ModeLessonBg != null) { ModeLessonBg.Visibility = onLesson ? Visibility.Visible : Visibility.Collapsed; }
         if (ModeLabBg != null) { ModeLabBg.Visibility = onLab ? Visibility.Visible : Visibility.Collapsed; }
+
+        if (SubjectMode == 1 && ChemG9A != null)
+        {
+            if (ChemG9A.ChemTermMode == 1)
+            {
+                TopProgressPillText = "化学九下 " + ChemG9A.StoreB.PassedCount() + "/13 节";
+                int chB = (PanelChemG9AWorkbench != null && PanelChemG9AWorkbench.Visibility == Visibility.Visible)
+                    ? ChemG9A.Chapter
+                    : (ChemG9A.StoreB.CurrentLesson != null ? ChemG9A.StoreB.CurrentLesson.Chapter : 6);
+                NavBreadcrumbChapter = chB == 6 ? "第六章 金属资源综合利用"
+                    : (chB == 7 ? "第七章 溶液"
+                    : (chB == 8 ? "第八章 常见的酸、碱、盐" : "第九章 化学与社会发展"));
+                if (PanelMisconceptionBook != null && PanelMisconceptionBook.Visibility == Visibility.Visible) { NavBreadcrumbSection = "九下化学迷思本"; }
+                else if (PanelChemG9ACapstone != null && PanelChemG9ACapstone.Visibility == Visibility.Visible) { NavBreadcrumbSection = "进阶与跨学科实践"; }
+                else { NavBreadcrumbSection = ChemG9A.StoreB.CurrentLesson != null ? ChemG9A.StoreB.CurrentLesson.Title : "同步课程"; }
+                if (TopBookAlertDot != null) { TopBookAlertDot.Visibility = ChemG9A.BookB.OpenCount() > 0 ? Visibility.Visible : Visibility.Collapsed; }
+            }
+            else
+            {
+                TopProgressPillText = "化学九上 " + ChemG9A.Store.PassedCount() + "/16 节";
+                int chC = (PanelChemG9AWorkbench != null && PanelChemG9AWorkbench.Visibility == Visibility.Visible)
+                    ? ChemG9A.Chapter
+                    : (ChemG9A.Store.CurrentLesson != null ? ChemG9A.Store.CurrentLesson.Chapter : 1);
+                NavBreadcrumbChapter = chC == 1 ? "第一章 开启化学之门"
+                    : (chC == 2 ? "第二章 空气与水资源"
+                    : (chC == 3 ? "第三章 物质构成的奥秘"
+                    : (chC == 4 ? "第四章 认识化学反应" : "第五章 奇妙的二氧化碳")));
+                if (PanelMisconceptionBook != null && PanelMisconceptionBook.Visibility == Visibility.Visible) { NavBreadcrumbSection = "九上化学迷思本"; }
+                else if (PanelChemG9ACapstone != null && PanelChemG9ACapstone.Visibility == Visibility.Visible) { NavBreadcrumbSection = "进阶与跨学科实践"; }
+                else { NavBreadcrumbSection = ChemG9A.Store.CurrentLesson != null ? ChemG9A.Store.CurrentLesson.Title : "同步课程"; }
+                if (TopBookAlertDot != null) { TopBookAlertDot.Visibility = ChemG9A.Book.OpenCount() > 0 ? Visibility.Visible : Visibility.Collapsed; }
+            }
+            BindingEngine.Flush();
+            return;
+        }
 
         if (TermMode == 1 && G8B != null)
         {
@@ -433,6 +526,9 @@ public partial class MainWindow : Window
         if (PanelG8BLessons != null) { PanelG8BLessons.Visibility = Visibility.Collapsed; }
         if (PanelG8BCapstone != null) { PanelG8BCapstone.Visibility = Visibility.Collapsed; }
         if (PanelG8BWorkbench != null) { PanelG8BWorkbench.Visibility = Visibility.Collapsed; }
+        if (PanelChemG9ALessons != null) { PanelChemG9ALessons.Visibility = Visibility.Collapsed; }
+        if (PanelChemG9ACapstone != null) { PanelChemG9ACapstone.Visibility = Visibility.Collapsed; }
+        if (PanelChemG9AWorkbench != null) { PanelChemG9AWorkbench.Visibility = Visibility.Collapsed; }
     }
 
     public void SetSemesterSilent(int mode)
@@ -457,6 +553,10 @@ public partial class MainWindow : Window
     public void ImportStudyState(string state) { Study.ImportState(state); Lessons.StudySummary(); SyncUnifiedChrome(); }
     public string ExportStudyStateG8B() { return G8B != null ? G8B.Store.ExportState() : ""; }
     public void ImportStudyStateG8B(string state) { if (G8B != null) { G8B.Store.ImportState(state); SyncUnifiedChrome(); } }
+    public string ExportStudyStateChemG9A() { return ChemG9A != null ? ChemG9A.Store.ExportText() : ""; }
+    public void ImportStudyStateChemG9A(string state) { if (ChemG9A != null) { ChemG9A.Store.ImportText(state); SyncUnifiedChrome(); } }
+    public string ExportStudyStateChemG9B() { return ChemG9A != null ? ChemG9A.StoreB.ExportText() : ""; }
+    public void ImportStudyStateChemG9B(string state) { if (ChemG9A != null) { ChemG9A.StoreB.ImportText(state); SyncUnifiedChrome(); } }
     public void OnNativeAudioTelemetry(string payload) { if (Ch1 != null) { Ch1.OnNativeAudioTelemetry(payload); } }
 
     public void OpenReferenceLab()
@@ -485,6 +585,10 @@ public partial class MainWindow : Window
     public void SwitchRoute(int route)
     {
         if (route != 1 && route != 7) { Host_PlaySound("ec-audio:stop", 0.0f); }
+        if (route == 11 || route == 12 || route == 7 || route == 8 || route == 10 || (route >= 1 && route <= 5))
+        {
+            SubjectMode = 0;
+        }
         ActiveRoute = route;
         Tutor.ReverseErrorMode = false;
         Tutor.CloseTransferModal();
@@ -530,7 +634,14 @@ public partial class MainWindow : Window
         if (route == 9)
         {
             BookMap.RefreshMisconceptionBookView();
-            TelemetryReadout = TermMode == 1 ? "我的物理迷思本 | 八下 18 项优先级排序" : "我的物理迷思本 | 八上 15 项优先级排序";
+            if (SubjectMode == 1 && ChemG9A != null)
+            {
+                TelemetryReadout = ChemG9A.ChemTermMode == 1 ? "我的化学迷思本 | 九下 16 项优先级排序" : "我的化学迷思本 | 九上 21 项优先级排序";
+            }
+            else
+            {
+                TelemetryReadout = TermMode == 1 ? "我的物理迷思本 | 八下 18 项优先级排序" : "我的物理迷思本 | 八上 15 项优先级排序";
+            }
             SyncUnifiedChrome();
             BindingEngine.Flush();
             return;

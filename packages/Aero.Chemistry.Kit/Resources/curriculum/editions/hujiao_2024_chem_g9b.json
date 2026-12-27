@@ -1,0 +1,39 @@
+{
+  "edition": "hujiao_2024_chem_g9b",
+  "title": "沪教版义务教育教科书·化学九年级下册（2025春新课标修订版）",
+  "chapters": [
+    {
+      "chapterId": 6, "name": "金属资源综合利用",
+      "sections": [
+        { "code": "6.1", "title": "金属矿物及铁的冶炼", "conceptId": "chem_metal_smelt", "labId": "chem_ch06_iron_smelt", "hardGate": false, "targetTags": ["M_CHEM_ALLOY_PURE_HARD"] },
+        { "code": "6.2", "title": "金属的性质和应用", "conceptId": "chem_metal_prop", "labId": "chem_ch06_metal_priority", "hardGate": true, "targetTags": ["M_CHEM_FE_HCL_FECL3", "M_CHEM_METAL_PRIORITY"] },
+        { "code": "6.3", "title": "金属防护和废金属回收", "conceptId": "chem_metal_protect", "labId": "chem_ch06_rust_protect", "hardGate": false, "targetTags": ["M_CHEM_RUST_WATER_ONLY"] }
+      ]
+    },
+    {
+      "chapterId": 7, "name": "溶液",
+      "sections": [
+        { "code": "7.1", "title": "物质在水中的溶解", "conceptId": "chem_sol_formation", "labId": "chem_ch07_solution_mix", "hardGate": false, "targetTags": ["M_CHEM_SOLUTION_COLORLESS"] },
+        { "code": "7.2", "title": "溶液组成的表示", "conceptId": "chem_sol_fraction", "labId": "chem_ch07_mass_fraction", "hardGate": false, "targetTags": ["M_CHEM_PREP_SOL_ERR"] },
+        { "code": "7.3", "title": "物质的溶解性", "conceptId": "chem_sol_solubility", "labId": "chem_ch07_solubility_curve", "hardGate": true, "targetTags": ["M_CHEM_SATURATED_CONC", "M_CHEM_SOLUBILITY_UNITS", "M_CHEM_EVAP_DRY_STOP"] }
+      ]
+    },
+    {
+      "chapterId": 8, "name": "常见的酸、碱、盐",
+      "sections": [
+        { "code": "8.1", "title": "溶液的酸碱性", "conceptId": "chem_acid_ph", "labId": "chem_ch08_ph_indicator", "hardGate": false, "targetTags": ["M_CHEM_PH_ACID_STRENGTH", "M_CHEM_CONC_H2SO4_DILUTE"] },
+        { "code": "8.2", "title": "常见的酸和碱", "conceptId": "chem_acid_base_neutral", "labId": "chem_ch08_neutralization", "hardGate": true, "targetTags": ["M_CHEM_NEUTRAL_NO_SIGN"] },
+        { "code": "8.3", "title": "几种重要的盐", "conceptId": "chem_salt_metathesis", "labId": "chem_ch08_metathesis_purify", "hardGate": true, "targetTags": ["M_CHEM_NA2CO3_ALKALI", "M_CHEM_METATHESIS_COND", "M_CHEM_PURIFY_NEW_IMPURITY"] }
+      ]
+    },
+    {
+      "chapterId": 9, "name": "化学与社会发展",
+      "sections": [
+        { "code": "9.1", "title": "能源的综合利用", "conceptId": "chem_soc_energy", "labId": "chem_bench_901", "hardGate": false, "targetTags": [] },
+        { "code": "9.2", "title": "化学与材料研制", "conceptId": "chem_soc_material", "labId": "chem_bench_902", "hardGate": false, "targetTags": ["M_CHEM_ORGANIC_CO2"] },
+        { "code": "9.3", "title": "化学与人体健康", "conceptId": "chem_soc_health", "labId": "chem_bench_903", "hardGate": false, "targetTags": [] },
+        { "code": "9.4", "title": "化学与环境保护", "conceptId": "chem_soc_env", "labId": "chem_bench_904", "hardGate": false, "targetTags": [] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "chapterId": 1,
+  "items": [
+    {
+      "id": "tr_chem_ch1_change_01",
+      "targetTag": "M_CHEM_CHANGE_PHENOM",
+      "prompt": "下列日常现象都伴随发光、放热或冒气泡，其中属于化学变化的是？",
+      "options": [
+        { "key": "A", "text": "白炽灯泡通电发光发热", "outcome": "retrigger_tag", "physicsLinkId": "phy_phase_melting" },
+        { "key": "B", "text": "水烧开沸腾冒出大量气泡", "outcome": "retrigger_tag", "physicsLinkId": "phy_phase_boiling" },
+        { "key": "C", "text": "镁条在空气中燃烧发出耀眼白光生成白色固体", "outcome": "pass" }
+      ],
+      "explanation": "判断化学变化的唯一依据是有新物质生成；灯泡发光和水沸腾均无新物质生成，镁条燃烧生成了氧化镁。"
+    },
+    {
+      "id": "tr_chem_ch1_change_02",
+      "targetTag": "M_CHEM_CHANGE_PHENOM",
+      "prompt": "紫黑色碘粒受热变成紫色蒸气，遇冷玻璃片又凝结成紫黑色晶体。该过程属于？",
+      "options": [
+        { "key": "A", "text": "物理变化（仅物态升华与凝华，无新物质生成）", "outcome": "pass" },
+        { "key": "B", "text": "化学变化（因为颜色和状态看起来变了）", "outcome": "retrigger_tag", "physicsLinkId": "phy_phase_melting" },
+        { "key": "C", "text": "一定有新物质生成的分解反应", "outcome": "retrigger_tag", "physicsLinkId": "phy_phase_melting" }
+      ],
+      "explanation": "升华和凝华属于物态变化，物质本身仍是碘，没有新物质生成。"
+    },
+    {
+      "id": "tr_chem_ch1_change_03",
+      "targetTag": "M_CHEM_CHANGE_PHENOM",
+      "prompt": "关于爆炸现象，下列说法科学准确的是？",
+      "options": [
+        { "key": "A", "text": "只要发生爆炸就一定是化学变化", "outcome": "retrigger_tag", "physicsLinkId": "phy_pres_gas" },
+        { "key": "B", "text": "自行车轮胎暴晒爆胎属物理变化，燃气爆炸属化学变化", "outcome": "pass" },
+        { "key": "C", "text": "所有爆炸都属于物理变化", "outcome": "retrigger_tag", "physicsLinkId": "phy_pres_gas" }
+      ],
+      "explanation": "轮胎爆胎仅因气体膨胀压强过大撑破胎壁，无新物质生成；燃气爆炸是剧烈氧化反应生成新物质。"
+    },
+    {
+      "id": "tr_chem_ch1_prop_01",
+      "targetTag": "M_CHEM_PROP_VS_CHANGE",
+      "prompt": "下列对酒精的描述中，属于化学性质的是？",
+      "options": [
+        { "key": "A", "text": "酒精易挥发", "outcome": "retrigger_tag", "physicsLinkId": "phy_phase_vapor_condense" },
+        { "key": "B", "text": "酒精具有可燃性（能燃烧）", "outcome": "pass" },
+        { "key": "C", "text": "酒精灯里的酒精正在燃烧", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "“能燃烧/具有可燃性”是需在化学变化中表现出的本领（化学性质）；“正在燃烧”是化学变化过程；“易挥发”是物理性质。"
+    },
+    {
+      "id": "tr_chem_ch1_prop_02",
+      "targetTag": "M_CHEM_PROP_VS_CHANGE",
+      "prompt": "下列描述中，属于物质“物理性质”而非“变化过程”或“化学性质”的是？",
+      "options": [
+        { "key": "A", "text": "真金不怕火炼（金化学性质稳定）", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "铁杵磨成针（物理变化过程）", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "铜丝具有良好的导电性", "outcome": "pass" }
+      ],
+      "explanation": "导电性无需发生化学变化即可表现，且描述的是固有能力（物理性质）。"
+    },
+    {
+      "id": "tr_chem_ch1_prop_03",
+      "targetTag": "M_CHEM_PROP_VS_CHANGE",
+      "prompt": "实验室发现一块绿色的碱式碳酸铜固体，“受热易分解生成黑色固体”这句话描述的是它的？",
+      "options": [
+        { "key": "A", "text": "物理性质", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "化学性质", "outcome": "pass" },
+        { "key": "C", "text": "化学变化", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "关键词“易分解”表示物质具有在加热条件下发生分解反应的能力，属于化学性质。"
+    },
+    {
+      "id": "tr_chem_ch1_cyl_01",
+      "targetTag": "M_CHEM_CYLINDER_READ",
+      "prompt": "某同学用量筒量取 50 mL 水时，采取了俯视凹液面最低处的方式读数至 50 mL 停止倾倒。他实际量取的水的体积？",
+      "options": [
+        { "key": "A", "text": "小于 50 mL", "outcome": "pass" },
+        { "key": "B", "text": "大于 50 mL", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" },
+        { "key": "C", "text": "恰好等于 50 mL", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" }
+      ],
+      "explanation": "俯视使读数偏大，当视线提前读到 50 mL 时真实凹液面仍在 50 mL 下方，因此实际量取体积偏小。"
+    },
+    {
+      "id": "tr_chem_ch1_cyl_02",
+      "targetTag": "M_CHEM_CYLINDER_READ",
+      "prompt": "量筒中原本装有 40 mL 液体，某同学仰视读数，他读出的数值会？",
+      "options": [
+        { "key": "A", "text": "大于 40 mL", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" },
+        { "key": "B", "text": "小于 40 mL", "outcome": "pass" },
+        { "key": "C", "text": "等于 40 mL", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" }
+      ],
+      "explanation": "读固定液柱时，仰视视线斜向上切过凹液面底部，落在刻度尺下方，故读数偏小。"
+    },
+    {
+      "id": "tr_chem_ch1_cyl_03",
+      "targetTag": "M_CHEM_CYLINDER_READ",
+      "prompt": "小华先俯视量筒内液体读数为 30 mL，倒出一部分后改为仰视读数为 18 mL。他实际倒出的液体体积？",
+      "options": [
+        { "key": "A", "text": "等于 12 mL", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" },
+        { "key": "B", "text": "大于 12 mL", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" },
+        { "key": "C", "text": "小于 12 mL（初液面低于 30 mL 且末液面高于 18 mL）", "outcome": "pass" }
+      ],
+      "explanation": "俯视初读 30 mL 说明真实初体积 < 30 mL；仰视末读 18 mL 说明真实余体积 > 18 mL，两者之差必然小于 12 mL。"
+    }
+  ]
+}

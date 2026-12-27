@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
+  <line x1="48" y1="376" x2="792" y2="376" stroke="#2c4962" stroke-width="1.6"/>
+  <g id="atom_model" data-pivot="310,220">
+    <circle cx="310" cy="220" r="108" fill="none" stroke="#b26bff" stroke-opacity="0.45" stroke-width="1.8"/>
+    <circle cx="310" cy="220" r="68" fill="none" stroke="#38e2ff" stroke-opacity="0.65" stroke-width="1.8"/>
+    <circle cx="310" cy="220" r="24" fill="#ffb65e"/>
+    <circle cx="418" cy="220" r="7" fill="#38e2ff"/>
+  </g>
+  <g id="micro_lens" data-pivot="600,220">
+    <rect x="480" y="120" width="240" height="200" rx="14" fill="#141226" stroke="#b26bff" stroke-width="2"/>
+    <circle cx="560" cy="210" r="14" fill="#ef6d6d"/>
+    <circle cx="546" cy="224" r="8" fill="#38e2ff"/>
+    <circle cx="574" cy="224" r="8" fill="#38e2ff"/>
+  </g>
+</svg>

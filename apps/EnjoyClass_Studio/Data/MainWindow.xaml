@@ -5,8 +5,9 @@
   x:Class="EnjoyClass.Studio.MainWindow"
   xmlns:local="clr-namespace:EnjoyClass.Studio"
   xmlns:kit="clr-namespace:Aero.Physics.Kit"
+  xmlns:ckit="clr-namespace:Aero.Chemistry.Kit"
   xmlns:motion="clr-namespace:Aero.UI.Motion;assembly=Aero.UI.Motion"
-  Title="EnjoyClass - 江苏初中科学AI研学平台 (苏科版物理八上 / 八下)"
+  Title="EnjoyClass - 江苏初中科学AI研学平台 (物理八上/八下 · 化学九上)"
   Background="#07131E"
   FontFamily="./#Droid Sans Fallback">
 
@@ -1071,6 +1072,185 @@
                 <Button x:Name="BtnG8BPresetAction" Grid.Column="0" Content="一键反例" Background="#11263B" BorderBrush="#264C6D" Foreground="#FFD08A" FontWeight="SemiBold" Padding="12,8" Margin="0,0,8,0"/>
                 <Button x:Name="BtnG8BTransfer" Grid.Column="1" Content="迁移验收 →" Background="#13526E" BorderBrush="#38E2FF" Foreground="#F0FAFF" FontWeight="Bold" Padding="12,8"/>
               </Grid>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+
+      <!-- VIEW CHEM-G9A-LESSONS: GRADE-9 FALL CHEMISTRY (2024 HUJIAO CH1-CH5, 16 SECTIONS) -->
+      <Grid x:Name="PanelChemG9ALessons" Margin="14,12" Visibility="Collapsed">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="236"/><ColumnDefinition Width="*"/><ColumnDefinition Width="346"/></Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="#0D1D2C" BorderBrush="#2A2850" BorderThickness="1" CornerRadius="12" Padding="12" Margin="0,0,12,0">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+              <TextBlock Text="初中化学 · 2024 沪教版" Foreground="#D4A8FF" FontSize="14.5" FontWeight="Bold"/>
+              <Button x:Name="BtnChemTermSwitch" Content="{Binding ChemTermSwitchLabel}" Background="#251A47" BorderBrush="#B26BFF" Foreground="#E9D6FF" FontSize="11.5" Padding="8,5" Margin="0,6,0,6"/>
+              <TextBlock x:Name="ChemStudyProgress" Foreground="#38E2FF" FontSize="11.5" Margin="0,2,0,10"/>
+              <Button x:Name="ChemChTab0" Content="{Binding ChemChTabLabel0}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+              <Button x:Name="ChemChTab1" Content="{Binding ChemChTabLabel1}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+              <Button x:Name="ChemChTab2" Content="{Binding ChemChTabLabel2}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+              <Button x:Name="ChemChTab3" Content="{Binding ChemChTabLabel3}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+              <Button x:Name="ChemChTab4" Content="{Binding ChemChTabLabel4}" Padding="8,6" Margin="0,0,0,10" HorizontalContentAlignment="Left"/>
+              <TextBlock Text="本章课节" Foreground="#95AFC6" FontSize="11.5" Margin="0,0,0,6"/>
+              <Button x:Name="ChemSecTab0" Content="{Binding ChemSecLabel0}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+              <Button x:Name="ChemSecTab1" Content="{Binding ChemSecLabel1}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+              <Button x:Name="ChemSecTab2" Content="{Binding ChemSecLabel2}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+              <Button x:Name="ChemSecTab3" Content="{Binding ChemSecLabel3}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+        <Border Grid.Column="1" Background="#0D1D2C" BorderBrush="#2A2850" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,12,0">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+              <TextBlock x:Name="ChemLessonTitle" Foreground="#F0FAFF" FontSize="19" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock x:Name="ChemLessonGoal" Foreground="#C4DCEF" FontSize="13.5" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <ckit:ChemFallLessonDiagram x:Name="ChemDiagram" Height="172" Margin="0,0,0,10"/>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <Button x:Name="ChemCase0" Content="{Binding ChemCaseLabel0}" Padding="10,6" Margin="0,0,6,0"/>
+                <Button x:Name="ChemCase1" Content="{Binding ChemCaseLabel1}" Padding="10,6" Margin="0,0,6,0"/>
+                <Button x:Name="ChemCase2" Content="{Binding ChemCaseLabel2}" Padding="10,6"/>
+              </StackPanel>
+              <Border Background="#0B1927" BorderBrush="#1C344C" BorderThickness="1" CornerRadius="8" Padding="12,9" Margin="0,0,0,10">
+                <TextBlock x:Name="ChemCaseDetail" Foreground="#EAF6FF" FontSize="13" TextWrapping="Wrap"/>
+              </Border>
+              <Border Background="#151430" BorderBrush="#5A3E96" BorderThickness="1" CornerRadius="8" Padding="12,9" Margin="0,0,0,10">
+                <TextBlock x:Name="ChemLessonRule" Foreground="#E9D6FF" FontSize="13" TextWrapping="Wrap"/>
+              </Border>
+              <TextBlock x:Name="ChemLessonPractice" Foreground="#88C8E6" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12"/>
+              <StackPanel Orientation="Horizontal">
+                <Button x:Name="BtnChemLessonLab" Content="进入互动实验台 →" Background="#2E1B59" BorderBrush="#B26BFF" Foreground="#F5EEFF" FontWeight="Bold" Padding="14,8" Margin="0,0,10,0"/>
+                <Button x:Name="BtnChemLessonCapstone" Content="{Binding ChemCapstoneBtnLabel}" Padding="12,8"/>
+              </StackPanel>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+        <Border Grid.Column="2" Background="#0D1D2C" BorderBrush="#2A2850" BorderThickness="1" CornerRadius="12" Padding="14">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+              <TextBlock x:Name="ChemStudyPhase" Foreground="#FFB84D" FontSize="12.5" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock x:Name="ChemStudyQuestion" Foreground="#F0FAFF" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <Button x:Name="ChemChoice0" Content="{Binding ChemChoiceLabel0}" Padding="10,8" Margin="0,0,0,6" HorizontalContentAlignment="Left"/>
+              <Button x:Name="ChemChoice1" Content="{Binding ChemChoiceLabel1}" Padding="10,8" Margin="0,0,0,6" HorizontalContentAlignment="Left"/>
+              <Button x:Name="ChemChoice2" Content="{Binding ChemChoiceLabel2}" Padding="10,8" Margin="0,0,0,10" HorizontalContentAlignment="Left"/>
+              <Border Background="#0B2230" BorderBrush="#1F4D5C" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,10">
+                <TextBlock x:Name="ChemStudyFeedback" Foreground="#79E4DD" TextWrapping="Wrap" FontSize="12.5"/>
+              </Border>
+              <StackPanel x:Name="ChemReasonPanel" Visibility="Collapsed" Margin="0,0,0,10">
+                <TextBlock Text="硬门禁解释：用传感器/守恒证据说明理由" Foreground="#EDF5FF" FontSize="12"/>
+                <TextBox x:Name="ChemReasonInput" MaxLength="260" MinHeight="42" TextWrapping="Wrap" Margin="0,4,0,4"/>
+                <Button x:Name="BtnChemReason" Content="提交实验解释" Padding="8,5"/>
+              </StackPanel>
+              <Button x:Name="BtnChemAdvance" Content="进入下一步 →" Background="#2E1B59" BorderBrush="#B26BFF" Foreground="#F5EEFF" FontWeight="Bold" Padding="10,8" Margin="0,0,0,8"/>
+              <TextBlock x:Name="ChemEvidenceStatus" Foreground="#FFB84D" TextWrapping="Wrap" FontSize="12"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+
+      <!-- VIEW CHEM-G9A-CAPSTONE (9 ITEMS) -->
+      <Grid x:Name="PanelChemG9ACapstone" Margin="16" Visibility="Collapsed">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="244"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Border Background="#0D1D2C" BorderBrush="#2A2850" BorderThickness="1" CornerRadius="12" Padding="12">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+              <TextBlock x:Name="ChemCapHeading" Text="{Binding ChemCapHeadingText}" Foreground="#D4A8FF" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+              <Button x:Name="BtnChemCap0" Content="{Binding ChemCapLabel0}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnChemCap1" Content="{Binding ChemCapLabel1}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnChemCap2" Content="{Binding ChemCapLabel2}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnChemCap3" Content="{Binding ChemCapLabel3}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnChemCap4" Content="{Binding ChemCapLabel4}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnChemCap5" Content="{Binding ChemCapLabel5}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnChemCap6" Content="{Binding ChemCapLabel6}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnChemCap7" Content="{Binding ChemCapLabel7}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnChemCap8" Content="{Binding ChemCapLabel8}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+        <Border Grid.Column="1" Margin="12,0,0,0" Background="#0E1D2C" BorderBrush="#2A2850" BorderThickness="1" CornerRadius="12" Padding="20">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+              <TextBlock x:Name="ChemCapTitle" Foreground="#F0FAFF" FontSize="20" FontWeight="Bold" TextWrapping="Wrap"/>
+              <TextBlock x:Name="ChemCapTask" Foreground="#E4F4FF" FontSize="15" TextWrapping="Wrap" Margin="0,12,0,8"/>
+              <TextBlock x:Name="ChemCapSubmit" Foreground="#38E2FF" FontSize="14" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <TextBox x:Name="ChemCapInput" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="96" MaxLength="800" FontSize="14"/>
+              <StackPanel Orientation="Horizontal" Margin="0,10,0,8">
+                <Button x:Name="BtnChemCapSave" Content="保存实践证据" Padding="10,7" Margin="0,0,8,0"/>
+                <Button x:Name="BtnChemCapLab" Content="进入配套实验台 →" Background="#2E1B59" BorderBrush="#B26BFF" Foreground="#F5EEFF" FontWeight="Bold" Padding="14,7"/>
+              </StackPanel>
+              <TextBlock x:Name="ChemCapStatus" Foreground="#38E2FF" TextWrapping="Wrap"/>
+              <TextBlock x:Name="ChemCapRef" Foreground="#FFB84D" TextWrapping="Wrap" FontSize="14" Margin="0,8,0,0"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+
+      <!-- VIEW CHEM-G9A-WORKBENCH: MACRO-MICRO-SYMBOLIC INTERACTIVE LAB -->
+      <Grid x:Name="PanelChemG9AWorkbench" Margin="12" Visibility="Collapsed">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="238"/><ColumnDefinition Width="*"/><ColumnDefinition Width="320"/></Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Margin="0,0,10,0" Background="#0D1D2C" BorderBrush="#2A2850" BorderThickness="1" CornerRadius="12" Padding="12">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+              <TextBlock x:Name="ChemLabHeader" Text="2.1 空气的组成" Foreground="#F0FAFF" FontSize="14.5" FontWeight="Bold" Margin="0,0,0,8"/>
+              <StackPanel x:Name="ChemParamAPanel" Margin="0,0,0,8">
+                <TextBlock Text="{Binding ChemParamALabel}" Foreground="#95AFC6" FontSize="11" Margin="0,0,0,3"/>
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                  <Button x:Name="BtnChemParamAMinus" Grid.Column="0" Content="− 减小" Padding="6,5" Margin="0,0,4,0"/>
+                  <Button x:Name="BtnChemParamAPlus" Grid.Column="1" Content="+ 增大" Padding="6,5" Margin="4,0,0,0"/>
+                </Grid>
+              </StackPanel>
+              <StackPanel x:Name="ChemParamBPanel" Margin="0,0,0,8">
+                <TextBlock Text="{Binding ChemParamBLabel}" Foreground="#95AFC6" FontSize="11" Margin="0,0,0,3"/>
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                  <Button x:Name="BtnChemParamBMinus" Grid.Column="0" Content="− 减小" Padding="6,5" Margin="0,0,4,0"/>
+                  <Button x:Name="BtnChemParamBPlus" Grid.Column="1" Content="+ 增大" Padding="6,5" Margin="4,0,0,0"/>
+                </Grid>
+              </StackPanel>
+              <Button x:Name="BtnChemToggleA" Content="{Binding ChemToggleALabel}" Padding="8,6" Margin="0,0,0,6"/>
+              <Button x:Name="BtnChemToggleB" Content="{Binding ChemToggleBLabel}" Padding="8,6" Margin="0,0,0,6"/>
+              <Button x:Name="BtnChemModeCycle" Content="{Binding ChemModeCycleLabel}" Padding="8,6" Margin="0,0,0,6"/>
+              <Button x:Name="BtnChemMicroLens" Content="{Binding ChemMicroLensLabel}" Background="#251A47" BorderBrush="#B26BFF" Foreground="#E9D6FF" Padding="8,6" Margin="0,0,0,10"/>
+              <Button x:Name="BtnChemRecordEvidence" Content="记录本组实验证据" Background="#13526E" BorderBrush="#38E2FF" Foreground="#F0FAFF" FontWeight="Bold" Padding="10,8" Margin="0,0,0,6"/>
+              <Button x:Name="BtnChemBackLesson" Content="返回本节课程" Padding="8,6"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+        <Grid Grid.Column="1" Margin="0,0,10,0">
+          <Grid.RowDefinitions><RowDefinition Height="40"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+          <Border Grid.Row="0" Background="#0D1D2C" BorderBrush="#2A2850" BorderThickness="1" CornerRadius="10" Padding="8,4" Margin="0,0,0,8">
+            <Grid VerticalAlignment="Center">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <StackPanel Grid.Column="0" Orientation="Horizontal">
+                <Button x:Name="BtnChemSubPrev" Content="← 上一实验" Padding="8,4" Margin="0,0,6,0"/>
+                <Button x:Name="BtnChemSubNext" Content="下一实验 →" Padding="8,4"/>
+              </StackPanel>
+              <Border Grid.Column="2" Background="#251A47" BorderBrush="#8F5DE0" BorderThickness="1" CornerRadius="8" Padding="10,3">
+                <TextBlock x:Name="ChemTagBadge" Text="测氧误差 · 待诊断" Foreground="#E9D6FF" FontSize="11.5" FontWeight="Bold"/>
+              </Border>
+            </Grid>
+          </Border>
+          <ckit:ChemLabCanvas x:Name="ChemCanvas" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+        </Grid>
+        <Border Grid.Column="2" Background="#0D1D2C" BorderBrush="#2A2850" BorderThickness="1" CornerRadius="12" Padding="14">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+              <TextBlock Text="化学 AI 导学与四重护栏" Foreground="#D4A8FF" FontSize="14.5" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock Text="{Binding ChemPredPromptText}" Foreground="#E9D6FF" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,6"/>
+              <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Button x:Name="BtnChemPredA" Grid.Column="0" Content="{Binding ChemPredALabel}" Padding="6,6" Margin="0,0,4,0"/>
+                <Button x:Name="BtnChemPredB" Grid.Column="1" Content="{Binding ChemPredBLabel}" Padding="6,6" Margin="4,0,0,0"/>
+              </Grid>
+              <Border Background="#132538" BorderBrush="#2E5475" BorderThickness="1" CornerRadius="10" Padding="10,9" Margin="0,0,0,10">
+                <TextBlock x:Name="ChemTutorMsg" Text="先锁存课前直觉预测，再动手调节左侧参数并记录两组传感证据。" Foreground="#EBF7FF" FontSize="12.5" TextWrapping="Wrap"/>
+              </Border>
+              <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBox x:Name="TxtChemStudentInput" Grid.Column="0" Padding="7,5" Margin="0,0,6,0"/>
+                <Button x:Name="BtnChemSendInput" Grid.Column="1" Content="提问" Background="#2E1B59" BorderBrush="#B26BFF" Foreground="#F5EEFF" Padding="10,5"/>
+              </Grid>
+              <Button x:Name="BtnChemCrossPhysics" Content="跨学科回溯 · 打开关联物理实验 →" Background="#134660" BorderBrush="#38E2FF" Foreground="#EAF8FF" FontSize="12" Padding="8,7" Visibility="Collapsed"/>
             </StackPanel>
           </ScrollViewer>
         </Border>

@@ -1,0 +1,236 @@
+{
+  "chapterId": 2,
+  "items": [
+    {
+      "id": "tr_chem_ch2_airvol_01",
+      "targetTag": "M_CHEM_AIR_MASS_VOL",
+      "prompt": "空气中氮气约占 78%、氧气约占 21%，这里的百分比指的是？",
+      "options": [
+        { "key": "A", "text": "质量分数", "outcome": "retrigger_tag", "mathGapId": "math_volume_ratio_pct" },
+        { "key": "B", "text": "体积分数", "outcome": "pass" },
+        { "key": "C", "text": "密度之比", "outcome": "retrigger_tag", "mathGapId": "math_volume_ratio_pct" }
+      ],
+      "explanation": "空气各成分的 78%、21% 均按气体体积分数计算，而非质量分数。"
+    },
+    {
+      "id": "tr_chem_ch2_airvol_02",
+      "targetTag": "M_CHEM_AIR_MASS_VOL",
+      "prompt": "已知同温同压下氧气密度略大于氮气密度。那么 100 g 干燥空气中，氧气的质量大约是？",
+      "options": [
+        { "key": "A", "text": "略大于 21 g（约 23.2 g）", "outcome": "pass" },
+        { "key": "B", "text": "恰好等于 21 g", "outcome": "retrigger_tag", "mathGapId": "math_volume_ratio_pct" },
+        { "key": "C", "text": "小于 15 g", "outcome": "retrigger_tag", "mathGapId": "math_volume_ratio_pct" }
+      ],
+      "explanation": "氧气占空气体积 21%，因氧气密度大于氮气，按质量计其质量分数约为 23.2%（略大于 21%）。"
+    },
+    {
+      "id": "tr_chem_ch2_airvol_03",
+      "targetTag": "M_CHEM_AIR_MASS_VOL",
+      "prompt": "一间密闭教室内空气总体积约 200 m³，其中所含氧气的体积大约是多少？",
+      "options": [
+        { "key": "A", "text": "约 42 m³", "outcome": "pass" },
+        { "key": "B", "text": "约 156 m³", "outcome": "retrigger_tag", "mathGapId": "math_volume_ratio_pct" },
+        { "key": "C", "text": "约 20 m³", "outcome": "retrigger_tag", "mathGapId": "math_volume_ratio_pct" }
+      ],
+      "explanation": "200 m³ × 21% = 42 m³，约占总体积的 1/5。"
+    },
+    {
+      "id": "tr_chem_ch2_airo2_01",
+      "targetTag": "M_CHEM_AIR_O2_ERR",
+      "prompt": "用红磷测定空气中氧气含量实验中，若实验结果明显小于 1/5，下列原因不可能的是？",
+      "options": [
+        { "key": "A", "text": "红磷量不足，未耗尽瓶内氧气", "outcome": "retrigger_tag", "mathGapId": "math_volume_ratio_pct" },
+        { "key": "B", "text": "装置漏气或未冷却至室温就打开止水夹", "outcome": "retrigger_tag", "physicsLinkId": "phy_pres_gas" },
+        { "key": "C", "text": "止水夹未夹紧导致燃烧膨胀时空气逸出瓶外", "outcome": "pass" }
+      ],
+      "explanation": "止水夹未夹紧会使瓶内受热空气外逸，冷却后瓶内压强更低，倒流的水反而大于 1/5。"
+    },
+    {
+      "id": "tr_chem_ch2_airo2_02",
+      "targetTag": "M_CHEM_AIR_O2_ERR",
+      "prompt": "若直接用木炭代替红磷测定空气中氧气含量（烧杯中仅装纯水），气压传感器读数冷却后几乎不变，原因是？",
+      "options": [
+        { "key": "A", "text": "木炭在空气中不能消耗氧气", "outcome": "retrigger_tag", "physicsLinkId": "phy_pres_gas" },
+        { "key": "B", "text": "木炭燃烧消耗氧气的同时生成了等体积的二氧化碳气体，瓶内压强几乎未减小", "outcome": "pass" },
+        { "key": "C", "text": "木炭放热太少", "outcome": "retrigger_tag", "physicsLinkId": "phy_pres_gas" }
+      ],
+      "explanation": "消耗 1 体积 O2 生成 1 体积 CO2，无法形成显著压强差，因此大气压不能将水压入瓶中。"
+    },
+    {
+      "id": "tr_chem_ch2_airo2_03",
+      "targetTag": "M_CHEM_AIR_O2_ERR",
+      "prompt": "红磷测氧实验中，密闭气压曲线在点燃初期先突然上升到峰值，然后才大幅下降至约 80 kPa，初期上升的原因是？",
+      "options": [
+        { "key": "A", "text": "红磷燃烧生成了大量气体", "outcome": "retrigger_tag", "physicsLinkId": "phy_pres_gas" },
+        { "key": "B", "text": "红磷燃烧放出大量热使瓶内气体受热膨胀，升温升压效应暂时大于耗氧降压", "outcome": "pass" },
+        { "key": "C", "text": "外界空气倒灌进了集气瓶", "outcome": "retrigger_tag", "physicsLinkId": "phy_pres_gas" }
+      ],
+      "explanation": "红磷燃烧放热导致密闭容器内气体温度骤升、压强先飙升，冷却至室温后耗氧导致的压降才完全显现。"
+    },
+    {
+      "id": "tr_chem_ch2_smoke_01",
+      "targetTag": "M_CHEM_SMOKE_MIST_CONCL",
+      "prompt": "下列关于物质在氧气中燃烧的“实验现象”描述完全规范准确的是？",
+      "options": [
+        { "key": "A", "text": "红磷燃烧产生大量白雾", "outcome": "retrigger_tag", "physicsLinkId": "phy_phase_vapor_condense" },
+        { "key": "B", "text": "铁丝剧烈燃烧，火星四射，放出热量，生成四氧化三铁", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "铁丝剧烈燃烧，火星四射，放出热量，生成黑色固体", "outcome": "pass" }
+      ],
+      "explanation": "红磷燃烧生成固态 P2O5 小颗粒是“白烟”而非白雾；实验现象只能写感官观察到的“黑色固体”，不能写化学名称“四氧化三铁”。"
+    },
+    {
+      "id": "tr_chem_ch2_smoke_02",
+      "targetTag": "M_CHEM_SMOKE_MIST_CONCL",
+      "prompt": "描述硫在纯氧中燃烧的实验现象，最准确的一项是？",
+      "options": [
+        { "key": "A", "text": "发出明亮蓝紫色火焰，放出热量，产生有刺激性气味的气体", "outcome": "pass" },
+        { "key": "B", "text": "发出淡蓝色火焰，生成二氧化硫气体", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "火星四射，产生大量白烟", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "硫在纯氧中为明亮蓝紫色火焰（空气中才为微弱淡蓝色），且现象不能直接写产物名称“二氧化硫”。"
+    },
+    {
+      "id": "tr_chem_ch2_smoke_03",
+      "targetTag": "M_CHEM_SMOKE_MIST_CONCL",
+      "prompt": "冬天口中呼出的“白气”与红磷燃烧产生的“白烟”，从微粒状态看分别是？",
+      "options": [
+        { "key": "A", "text": "两者都是白色气体", "outcome": "retrigger_tag", "physicsLinkId": "phy_phase_vapor_condense" },
+        { "key": "B", "text": "“白气”是液化小液滴（雾），“白烟”是分散的固体小颗粒", "outcome": "pass" },
+        { "key": "C", "text": "“白气”是固体小颗粒，“白烟”是小液滴", "outcome": "retrigger_tag", "physicsLinkId": "phy_phase_vapor_condense" }
+      ],
+      "explanation": "液滴为雾，固体小颗粒为烟，水蒸气本身无色透明不可见。"
+    },
+    {
+      "id": "tr_chem_ch2_fuel_01",
+      "targetTag": "M_CHEM_O2_FUEL",
+      "prompt": "运载火箭常携带液氢和液氧，其中液氧的作用是？",
+      "options": [
+        { "key": "A", "text": "作高能燃料，利用氧气的可燃性", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "作助燃剂，利用氧气支持燃烧的性质", "outcome": "pass" },
+        { "key": "C", "text": "作灭火降温保护气", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "氧气本身不能燃烧，只具有助燃性，在火箭推进中作助燃剂（氧化剂）。"
+    },
+    {
+      "id": "tr_chem_ch2_fuel_02",
+      "targetTag": "M_CHEM_O2_FUEL",
+      "prompt": "将带火星的木条伸入纯氧集气瓶中木条复燃，这一现象说明？",
+      "options": [
+        { "key": "A", "text": "氧气具有助燃性（支持木条燃烧）", "outcome": "pass" },
+        { "key": "B", "text": "氧气自己被点燃燃烧了", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "木条降低了氧气的着火点", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "燃烧的是可燃物木条，氧气提供高浓度助燃环境。"
+    },
+    {
+      "id": "tr_chem_ch2_fuel_03",
+      "targetTag": "M_CHEM_O2_FUEL",
+      "prompt": "下列说法中存在科学性错误的是？",
+      "options": [
+        { "key": "A", "text": "氧气可用于医疗急救和炼钢助燃", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "氧气化学性质比较活泼，能支持燃烧", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "因为氧气具有可燃性，所以能用于切割金属", "outcome": "pass" }
+      ],
+      "explanation": "氧炔焰切割金属利用的是氧气支持乙炔剧烈燃烧放出高温，氧气不具可燃性。"
+    },
+    {
+      "id": "tr_chem_ch2_cat_01",
+      "targetTag": "M_CHEM_CATALYST_YIELD",
+      "prompt": "取两份完全等质量、等浓度的过氧化氢溶液，甲份加入少量 MnO2，乙份不加。充分反应至完全结束后，两者产生氧气总质量的关系是？",
+      "options": [
+        { "key": "A", "text": "甲比乙多产生很多氧气", "outcome": "retrigger_tag", "mathGapId": "math_curve_slope_plateau" },
+        { "key": "B", "text": "甲和乙最终产生的氧气总质量相等，仅甲反应更快", "outcome": "pass" },
+        { "key": "C", "text": "乙永远不会产生任何氧气", "outcome": "retrigger_tag", "mathGapId": "math_curve_slope_plateau" }
+      ],
+      "explanation": "催化剂只改变化学反应速率，不改变反应物总量，因此最终生成物质量完全相等。"
+    },
+    {
+      "id": "tr_chem_ch2_cat_02",
+      "targetTag": "M_CHEM_CATALYST_YIELD",
+      "prompt": "关于催化剂（如 MnO2 在双氧水分解中的作用），说法正确的是？",
+      "options": [
+        { "key": "A", "text": "反应前后其质量和化学性质均保持不变", "outcome": "pass" },
+        { "key": "B", "text": "催化剂一定只能加快反应速率，不能减慢", "outcome": "retrigger_tag", "mathGapId": "math_curve_slope_plateau" },
+        { "key": "C", "text": "反应前后其物理性质和质量都绝对不会有任何改变", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "催化剂特点是“一变（改速率）两不变（质量、化学性质不变）”，且催化剂可加快也可减慢速率。"
+    },
+    {
+      "id": "tr_chem_ch2_cat_03",
+      "targetTag": "M_CHEM_CATALYST_YIELD",
+      "prompt": "用双氧水制氧气结束后，将反应液过滤、洗涤、干燥并称量 MnO2 固体，发现质量与加入前相等，下一步还必须验证什么才能证明它是催化剂？",
+      "options": [
+        { "key": "A", "text": "只需验证质量不变就已经足够", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "将其重新加入新的过氧化氢溶液中，检验其化学性质（催化能力）是否不变", "outcome": "pass" },
+        { "key": "C", "text": "测量它的颜色是否变白", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "证明催化剂必须同时验证：改变反应速率、反应前后质量不变、反应前后化学性质不变。"
+    },
+    {
+      "id": "tr_chem_ch2_suck_01",
+      "targetTag": "M_CHEM_SUCKBACK_ORDER",
+      "prompt": "实验室加热高锰酸钾并用排水法收集完氧气后，正确的收尾操作顺序及其原因是？",
+      "options": [
+        { "key": "A", "text": "先熄灭酒精灯再撤导管，防止浪费酒精", "outcome": "retrigger_tag", "physicsLinkId": "phy_pres_gas" },
+        { "key": "B", "text": "先把导管移出水面，再熄灭酒精灯，防止试管冷却气压减小引起冷水倒吸炸裂试管", "outcome": "pass" },
+        { "key": "C", "text": "两种顺序完全一样，没有安全隐患", "outcome": "retrigger_tag", "physicsLinkId": "phy_pres_gas" }
+      ],
+      "explanation": "先熄灯会使管内温度下降、气压低于外界大气压，水槽冷水被压回热试管引起炸裂。"
+    },
+    {
+      "id": "tr_chem_ch2_suck_02",
+      "targetTag": "M_CHEM_SUCKBACK_ORDER",
+      "prompt": "加热高锰酸钾制氧气时，试管口略向下倾斜并且塞一团棉花，各自的作用是？",
+      "options": [
+        { "key": "A", "text": "倾斜防冷凝水倒流炸裂试管，棉花防高锰酸钾粉末随气流进入导管", "outcome": "pass" },
+        { "key": "B", "text": "棉花是催化剂用来增加氧气产量", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "倾斜是为了让固体粉末滑进导管", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "管口略向下倾斜防止冷凝水倒流至试管底部炸裂，塞棉花防止粉末堵塞导管或染红水槽。"
+    },
+    {
+      "id": "tr_chem_ch2_suck_03",
+      "targetTag": "M_CHEM_SUCKBACK_ORDER",
+      "prompt": "排水法收集氧气时，刚加热冒出第一串气泡就立即把导管伸进集气瓶收集，会导致？",
+      "options": [
+        { "key": "A", "text": "收集到的氧气最纯净", "outcome": "retrigger_tag", "physicsLinkId": "phy_pres_gas" },
+        { "key": "B", "text": "混入试管内原有受热排出的空气，氧气纯度偏低", "outcome": "pass" },
+        { "key": "C", "text": "集气瓶立刻炸裂", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "刚加热逸出的主要是装置内原有空气，必须等导管口气泡连续均匀冒出时再开始收集。"
+    },
+    {
+      "id": "tr_chem_ch2_wat_01",
+      "targetTag": "M_CHEM_WATER_CONTAINS_GAS",
+      "prompt": "电解水实验正极产生氧气、负极产生氢气（体积比约 1:2），由此可以得出的正确结论是？",
+      "options": [
+        { "key": "A", "text": "水是由氢气和氧气混合组成的", "outcome": "retrigger_tag", "mathGapId": "math_volume_ratio_pct" },
+        { "key": "B", "text": "水是由氢元素和氧元素组成的纯净物", "outcome": "pass" },
+        { "key": "C", "text": "每个水分子里含有一个氢分子和一个氧原子", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "水是纯净物，不含氢气和氧气分子；电解水发生化学变化，依据元素守恒推知水由氢、氧元素组成。"
+    },
+    {
+      "id": "tr_chem_ch2_wat_02",
+      "targetTag": "M_CHEM_WATER_CONTAINS_GAS",
+      "prompt": "在霍夫曼电解水实验中，若正极收集到 6 mL 气体，则负极理论上应收集到多少气体、如何检验？",
+      "options": [
+        { "key": "A", "text": "3 mL，用带火星木条检验", "outcome": "retrigger_tag", "mathGapId": "math_volume_ratio_pct" },
+        { "key": "B", "text": "12 mL，用燃着木条点燃呈淡蓝色火焰（验纯后）", "outcome": "pass" },
+        { "key": "C", "text": "6 mL，通入澄清石灰水检验", "outcome": "retrigger_tag", "mathGapId": "math_volume_ratio_pct" }
+      ],
+      "explanation": "正氧负氢，氢二氧一：负极氢气体积为正极氧气的 2 倍（12 mL）。"
+    },
+    {
+      "id": "tr_chem_ch2_wat_03",
+      "targetTag": "M_CHEM_WATER_CONTAINS_GAS",
+      "prompt": "向电解水中加入少量硫酸钠溶液的目的是？",
+      "options": [
+        { "key": "A", "text": "作为反应物生成更多氢气", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "增强水的导电性（纯水导电性极弱）", "outcome": "pass" },
+        { "key": "C", "text": "降低水的沸点使其蒸发", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "纯水几乎不导电，加入少量硫酸钠或氢氧化钠可显著增强导电性而不改变电解产物。"
+    }
+  ]
+}

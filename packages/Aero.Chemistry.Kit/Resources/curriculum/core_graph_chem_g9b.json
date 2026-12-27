@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0",
+  "subject": "chemistry",
+  "grade": 9,
+  "semester": "Spring",
+  "concepts": [
+    {
+      "id": "chem_metal_smelt", "name": "金属矿物及铁的冶炼", "domain": "物质的性质与应用", "unlockStage": 3,
+      "stdCodes": ["MOE2022_CHEM:2.5"], "misconceptionTags": ["M_CHEM_ALLOY_PURE_HARD"],
+      "mathLinks": [],
+      "physicsLinks": [{ "id": "phy_prop_attributes", "skill": "金属硬度/熔点/导电物理属性", "probeCue": "合金通常比组分纯金属硬度更大、熔点更低。" }]
+    },
+    {
+      "id": "chem_metal_prop", "name": "金属的性质和应用", "domain": "物质的性质与应用", "unlockStage": 3,
+      "stdCodes": ["MOE2022_CHEM:2.5", "MOE2022_CHEM:4.2"], "misconceptionTags": ["M_CHEM_FE_HCL_FECL3", "M_CHEM_METAL_PRIORITY"],
+      "mathLinks": [{ "id": "math_stoich_proportion", "skill": "分步优先置换限量计量计算", "probeCue": "活动性距越远越先置换：Fe 先置换 Ag+ 再置换 Cu2+，均生成 Fe2+。" }],
+      "physicsLinks": []
+    },
+    {
+      "id": "chem_metal_protect", "name": "金属防护和废金属回收", "domain": "化学与社会·跨学科实践", "unlockStage": 3,
+      "stdCodes": ["MOE2022_CHEM:2.5"], "misconceptionTags": ["M_CHEM_RUST_WATER_ONLY"],
+      "mathLinks": [], "physicsLinks": []
+    },
+    {
+      "id": "chem_sol_formation", "name": "物质在水中的溶解", "domain": "物质的性质与应用", "unlockStage": 3,
+      "stdCodes": ["MOE2022_CHEM:2.6"], "misconceptionTags": ["M_CHEM_SOLUTION_COLORLESS"],
+      "mathLinks": [], "physicsLinks": []
+    },
+    {
+      "id": "chem_sol_fraction", "name": "溶液组成的表示", "domain": "物质的性质与应用", "unlockStage": 3,
+      "stdCodes": ["MOE2022_CHEM:2.6", "MOE2022_CHEM:1.3"], "misconceptionTags": ["M_CHEM_PREP_SOL_ERR"],
+      "mathLinks": [{ "id": "math_fraction_error_dir", "skill": "溶质质量分数 w = m_质/(m_质+m_剂) 分子分母偏差", "probeCue": "左码右物使 m_质 偏小，量水俯视使 m_剂 偏小，装瓶洒出 w 不变。" }],
+      "physicsLinks": [{ "id": "phy_prop_mass", "skill": "天平左码右物称量纠偏", "probeCue": "左码右物放反时实际溶质质量 m = m_码 - m_游。" }]
+    },
+    {
+      "id": "chem_sol_solubility", "name": "物质的溶解性", "domain": "物质的性质与应用", "unlockStage": 3,
+      "stdCodes": ["MOE2022_CHEM:2.6"], "misconceptionTags": ["M_CHEM_SATURATED_CONC", "M_CHEM_SOLUBILITY_UNITS", "M_CHEM_EVAP_DRY_STOP"],
+      "mathLinks": [{ "id": "math_solubility_fraction", "skill": "溶解度曲线交点与 w = S/(100+S) 换算", "probeCue": "溶解度基准为 100 g 溶剂而非 100 g 溶液；Ca(OH)2 升温溶解度减小。" }],
+      "physicsLinks": [{ "id": "phy_phase_boiling", "skill": "蒸发结晶余热蒸干防爆溅", "probeCue": "蒸发皿出现较多固体即熄灯，利用余热蒸干。" }]
+    },
+    {
+      "id": "chem_acid_ph", "name": "溶液的酸碱性", "domain": "物质的性质与应用", "unlockStage": 3,
+      "stdCodes": ["MOE2022_CHEM:2.7"], "misconceptionTags": ["M_CHEM_PH_ACID_STRENGTH", "M_CHEM_CONC_H2SO4_DILUTE"],
+      "mathLinks": [{ "id": "math_log_ph_scale", "skill": "pH 0-14 标尺与稀释趋近 7 规律", "probeCue": "pH 越小酸性越强；润湿试纸稀释使酸 pH 偏大、碱 pH 偏小。" }],
+      "physicsLinks": [{ "id": "phy_prop_density", "skill": "浓硫酸密度大于水稀释防沸溅", "probeCue": "酸入水沿器壁慢慢倒不断搅拌，绝不可水入酸。" }]
+    },
+    {
+      "id": "chem_acid_base_neutral", "name": "常见的酸和碱（中和反应）", "domain": "物质的性质与应用", "unlockStage": 3,
+      "stdCodes": ["MOE2022_CHEM:2.7", "MOE2022_CHEM:4.2"], "misconceptionTags": ["M_CHEM_NEUTRAL_NO_SIGN"],
+      "mathLinks": [{ "id": "math_curve_slope_plateau", "skill": "pH-V 滴定突变点与温度峰值判读", "probeCue": "pH=7 与温度最高点同步标定酸碱恰好完全中和。" }],
+      "physicsLinks": []
+    },
+    {
+      "id": "chem_salt_metathesis", "name": "几种重要的盐（复分解与除杂）", "domain": "物质的性质与应用", "unlockStage": 3,
+      "stdCodes": ["MOE2022_CHEM:2.8", "MOE2022_CHEM:4.2"], "misconceptionTags": ["M_CHEM_NA2CO3_ALKALI", "M_CHEM_METATHESIS_COND", "M_CHEM_PURIFY_NEW_IMPURITY"],
+      "mathLinks": [], "physicsLinks": []
+    },
+    {
+      "id": "chem_soc_energy", "name": "能源的综合利用", "domain": "化学与社会·跨学科实践", "unlockStage": 3,
+      "stdCodes": ["MOE2022_CHEM:5.1"], "misconceptionTags": [], "mathLinks": [], "physicsLinks": []
+    },
+    {
+      "id": "chem_soc_material", "name": "化学与材料研制", "domain": "化学与社会·跨学科实践", "unlockStage": 3,
+      "stdCodes": ["MOE2022_CHEM:5.1"], "misconceptionTags": ["M_CHEM_ORGANIC_CO2"], "mathLinks": [], "physicsLinks": []
+    },
+    {
+      "id": "chem_soc_health", "name": "化学与人体健康", "domain": "化学与社会·跨学科实践", "unlockStage": 3,
+      "stdCodes": ["MOE2022_CHEM:5.2"], "misconceptionTags": [], "mathLinks": [], "physicsLinks": []
+    },
+    {
+      "id": "chem_soc_env", "name": "化学与环境保护", "domain": "化学与社会·跨学科实践", "unlockStage": 3,
+      "stdCodes": ["MOE2022_CHEM:5.2"], "misconceptionTags": [], "mathLinks": [], "physicsLinks": []
+    }
+  ],
+  "edges": [
+    { "from": "chem_metal_smelt", "to": "chem_metal_prop" },
+    { "from": "chem_metal_prop", "to": "chem_metal_protect" },
+    { "from": "chem_sol_formation", "to": "chem_sol_fraction" },
+    { "from": "chem_sol_fraction", "to": "chem_sol_solubility" },
+    { "from": "chem_sol_solubility", "to": "chem_acid_ph" },
+    { "from": "chem_acid_ph", "to": "chem_acid_base_neutral" },
+    { "from": "chem_metal_prop", "to": "chem_acid_base_neutral" },
+    { "from": "chem_acid_base_neutral", "to": "chem_salt_metathesis" },
+    { "from": "chem_salt_metathesis", "to": "chem_soc_material" },
+    { "from": "chem_soc_energy", "to": "chem_soc_env" },
+    { "from": "chem_soc_material", "to": "chem_soc_env" },
+    { "from": "chem_soc_health", "to": "chem_soc_env" }
+  ]
+}

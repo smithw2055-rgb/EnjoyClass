@@ -1,0 +1,137 @@
+{
+  "chapterId": 4,
+  "items": [
+    {
+      "id": "tr_chem_ch4_ign_01",
+      "targetTag": "M_CHEM_IGNITION_POINT_LOWER",
+      "prompt": "消防员用高压水枪扑灭木材火灾，其主要灭火原理表述最科学的是？",
+      "options": [
+        { "key": "A", "text": "水降低了木材的着火点", "outcome": "retrigger_tag", "physicsLinkId": "phy_phase_boiling" },
+        { "key": "B", "text": "水蒸发吸热，使木材的温度降至其着火点以下", "outcome": "pass" },
+        { "key": "C", "text": "水把木材变成了不可燃物质", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "着火点是可燃物的固有属性，一般不可改变；水灭火降低的是可燃物的实际温度。"
+    },
+    {
+      "id": "tr_chem_ch4_ign_02",
+      "targetTag": "M_CHEM_IGNITION_POINT_LOWER",
+      "prompt": "80 ℃ 热水烧杯上的铜片放有白磷（着火点 40 ℃）和红磷（着火点 240 ℃），水下放有白磷。向水下白磷通入氧气后它也剧烈燃烧，此对照证明燃烧需要？",
+      "options": [
+        { "key": "A", "text": "温度达到着火点且与氧气（空气）接触", "outcome": "pass" },
+        { "key": "B", "text": "只要有热水就一定会燃烧", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "氧气降低了红磷的着火点", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "铜片白磷 vs 红磷验证需达着火点；水下白磷通氧前后对照验证需接触氧气。"
+    },
+    {
+      "id": "tr_chem_ch4_ign_03",
+      "targetTag": "M_CHEM_IGNITION_POINT_LOWER",
+      "prompt": "炒菜时油锅突然起火，最安全有效的灭火措施及原理是？",
+      "options": [
+        { "key": "A", "text": "立即浇大量冷水降低油的着火点", "outcome": "retrigger_tag", "physicsLinkId": "phy_phase_boiling" },
+        { "key": "B", "text": "立即盖上锅盖，隔绝氧气（空气）", "outcome": "pass" },
+        { "key": "C", "text": "用扇子猛扇把火焰吹灭", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "油密度小于水，浇水会使热油飞溅扩大火势；盖锅盖可迅速隔绝空气灭火。"
+    },
+    {
+      "id": "tr_chem_ch4_mass_01",
+      "targetTag": "M_CHEM_MASS_OPEN_LOST",
+      "prompt": "在敞口烧杯中将稀盐酸加入碳酸钠粉末，天平指针明显向右偏转（示数变小）。对此现象最准确的解释是？",
+      "options": [
+        { "key": "A", "text": "该反应不遵守质量守恒定律", "outcome": "retrigger_tag", "physicsLinkId": "phy_prop_mass" },
+        { "key": "B", "text": "该反应严格遵守质量守恒定律，只是生成的二氧化碳气体逸入空气未被称量", "outcome": "pass" },
+        { "key": "C", "text": "反应过程中一部分原子消失了", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "任何化学变化都遵守质量守恒定律，有气体参与或生成的验证实验必须在密闭容器中进行。"
+    },
+    {
+      "id": "tr_chem_ch4_mass_02",
+      "targetTag": "M_CHEM_MASS_OPEN_LOST",
+      "prompt": "将碳酸钠与稀盐酸放入瓶口套有气球的密闭锥形瓶中反应，气球剧烈鼓大后天平示数略微偏小，最可能的原因是？",
+      "options": [
+        { "key": "A", "text": "质量守恒定律在气球里失效了", "outcome": "retrigger_tag", "physicsLinkId": "phy_buoy_archimedes" },
+        { "key": "B", "text": "气球膨胀排开空气体积增大，受到向上的空气浮力增大导致示数略偏小", "outcome": "pass" },
+        { "key": "C", "text": "二氧化碳在瓶内自己变成了零质量", "outcome": "retrigger_tag", "physicsLinkId": "phy_buoy_archimedes" }
+      ],
+      "explanation": "密闭气球膨胀体积增大，依据阿基米德原理额外向上的空气浮力 ΔF_浮 = ρ_空 g ΔV 使天平左盘压力略减。"
+    },
+    {
+      "id": "tr_chem_ch4_mass_03",
+      "targetTag": "M_CHEM_MASS_OPEN_LOST",
+      "prompt": "化学反应前后总质量守恒的微观本质是？",
+      "options": [
+        { "key": "A", "text": "分子的种类和数目一定都不变", "outcome": "retrigger_tag", "physicsLinkId": "phy_atom_molecule" },
+        { "key": "B", "text": "原子的种类、数目和质量均保持不变", "outcome": "pass" },
+        { "key": "C", "text": "物质的种类和状态都不变", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "化学反应本质是分子破裂成原子再重组，原子的种类、数目和质量三不变决定了宏观质量守恒。"
+    },
+    {
+      "id": "tr_chem_ch4_phys_01",
+      "targetTag": "M_CHEM_MASS_PHYS_APPLY",
+      "prompt": "下列现象中，可以用“质量守恒定律”来解释的是？",
+      "options": [
+        { "key": "A", "text": "10 g 冰完全熔化后得到 10 g 水", "outcome": "retrigger_tag", "physicsLinkId": "phy_prop_mass" },
+        { "key": "B", "text": "5 g 食盐完全溶于 95 g 水得到 100 g 盐水", "outcome": "retrigger_tag", "physicsLinkId": "phy_prop_mass" },
+        { "key": "C", "text": "2.4 g 镁条在足量氧气中完全燃烧生成 4.0 g 氧化镁（结合了 1.6 g 氧气）", "outcome": "pass" }
+      ],
+      "explanation": "质量守恒定律仅适用于化学变化；冰熔化和食盐溶解均属物理变化。"
+    },
+    {
+      "id": "tr_chem_ch4_phys_02",
+      "targetTag": "M_CHEM_MASS_PHYS_APPLY",
+      "prompt": "小刚说：“50 mL 酒精加 50 mL 水体积不到 100 mL，这违反了质量守恒定律。”他的错误在于？",
+      "options": [
+        { "key": "A", "text": "把体积守恒与质量守恒混淆，且酒精与水混合是物理变化不适用质量守恒定律", "outcome": "pass" },
+        { "key": "B", "text": "酒精和水混合本来就等于 100 mL", "outcome": "retrigger_tag", "physicsLinkId": "phy_atom_molecule" },
+        { "key": "C", "text": "质量守恒定律也要求体积必须守恒", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "质量守恒定律只针对化学变化中的质量关系，不针对体积也不用于物理混合。"
+    },
+    {
+      "id": "tr_chem_ch4_phys_03",
+      "targetTag": "M_CHEM_MASS_PHYS_APPLY",
+      "prompt": "密闭容器中盛有水蒸气，降温液化后测得总质量未变。这一事实说明？",
+      "options": [
+        { "key": "A", "text": "物理变化同样遵守化学反应的质量守恒定律", "outcome": "retrigger_tag", "physicsLinkId": "phy_prop_mass" },
+        { "key": "B", "text": "物体质量不随物态变化而改变（物理属性），但不属于化学变化的质量守恒定律范畴", "outcome": "pass" },
+        { "key": "C", "text": "液化生成了新物质水", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "物态变化中质量不变是八下物理“质量属性不变”，质量守恒定律特指化学变化。"
+    },
+    {
+      "id": "tr_chem_ch4_eq_01",
+      "targetTag": "M_CHEM_EQ_UNBALANCED_ARROWS",
+      "prompt": "下列化学方程式书写完全规范（配平、条件与气体/沉淀符号均正确）的是？",
+      "options": [
+        { "key": "A", "text": "C + O2 ==(点燃)== CO2↑", "outcome": "retrigger_tag", "mathGapId": "math_lcm_balancing" },
+        { "key": "B", "text": "H2 + O2 ==(点燃)== H2O2", "outcome": "retrigger_tag", "mathGapId": "math_lcm_balancing" },
+        { "key": "C", "text": "4P + 5O2 ==(点燃)== 2P2O5", "outcome": "pass" }
+      ],
+      "explanation": "A 反应物已有气体 O2，CO2 不应标 ↑；B 违规改下标把水改成过氧化氢；C 配平与条件完全正确。"
+    },
+    {
+      "id": "tr_chem_ch4_eq_02",
+      "targetTag": "M_CHEM_EQ_UNBALANCED_ARROWS",
+      "prompt": "关于电解水化学方程式 2H2O ==(通电)== 2H2↑ + O2↑，下列有关质量比计算正确的是？（H-1, O-16）",
+      "options": [
+        { "key": "A", "text": "每 36 g 水完全分解可生成 4 g 氢气和 32 g 氧气", "outcome": "pass" },
+        { "key": "B", "text": "生成的氢气与氧气质量比为 2:1", "outcome": "retrigger_tag", "mathGapId": "math_stoich_proportion" },
+        { "key": "C", "text": "每 18 g 水可生成 16 g 氢气和 2 g 氧气", "outcome": "retrigger_tag", "mathGapId": "math_stoich_proportion" }
+      ],
+      "explanation": "2:1 是体积比和分子个数比；按相对分子质量算，质量比为 2×18 : 2×2 : 32 = 36 : 4 : 32 = 9 : 1 : 8。"
+    },
+    {
+      "id": "tr_chem_ch4_eq_03",
+      "targetTag": "M_CHEM_EQ_UNBALANCED_ARROWS",
+      "prompt": "某同学写铁丝在氧气中燃烧方程式为 2Fe + O2 ==(点燃)== 2FeO，其根本错误是？",
+      "options": [
+        { "key": "A", "text": "没有标气体符号 ↑", "outcome": "retrigger_tag", "mathGapId": "math_lcm_balancing" },
+        { "key": "B", "text": "违背客观事实，铁在纯氧中燃烧产物应为 Fe3O4，正确式为 3Fe + 2O2 ==(点燃)== Fe3O4", "outcome": "pass" },
+        { "key": "C", "text": "系数没有用小数配平", "outcome": "retrigger_tag", "mathGapId": "math_lcm_balancing" }
+      ],
+      "explanation": "书写化学方程式必须同时遵守“客观事实”和“质量守恒定律”两条原则。"
+    }
+  ]
+}

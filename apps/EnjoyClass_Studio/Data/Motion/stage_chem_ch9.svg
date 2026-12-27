@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
+  <line x1="48" y1="376" x2="792" y2="376" stroke="#2c4962" stroke-width="1.6"/>
+  <g id="carbon_sorter" data-pivot="420,220">
+    <rect x="120" y="116" width="260" height="218" rx="14" fill="#102234" stroke="#3fe0c0" stroke-width="1.8"/>
+    <rect x="460" y="116" width="260" height="218" rx="14" fill="#141226" stroke="#b26bff" stroke-width="1.8"/>
+  </g>
+</svg>

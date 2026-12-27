@@ -1,0 +1,35 @@
+{
+  "chapterId": 9,
+  "items": [
+    {
+      "id": "tr_chem_ch9_org_01", "targetTag": "M_CHEM_ORGANIC_CO2",
+      "prompt": "下列物质都含有碳元素，其中属于“无机化合物”而非有机物的是？",
+      "options": [
+        { "key": "A", "text": "甲烷 CH4", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "乙醇 C2H5OH", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "二氧化碳 CO2 与碳酸钙 CaCO3", "outcome": "pass" }
+      ],
+      "explanation": "CO、CO2、H2CO3 与碳酸盐虽含碳，但性质与无机物相似，归类为无机化合物。"
+    },
+    {
+      "id": "tr_chem_ch9_org_02", "targetTag": "M_CHEM_ORGANIC_CO2",
+      "prompt": "鉴别天然羊毛纤维与合成涤纶纤维最简单有效的化学方法是？",
+      "options": [
+        { "key": "A", "text": "灼烧闻气味：羊毛有烧焦羽毛气味，涤纶熔成硬球有特殊气味", "outcome": "pass" },
+        { "key": "B", "text": "放入水中观察是否溶解", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "直接用肉眼看颜色", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "羊毛主要成分为蛋白质，灼烧产生独特烧焦羽毛气味且灰烬易碎。"
+    },
+    {
+      "id": "tr_chem_ch9_org_03", "targetTag": "M_CHEM_ORGANIC_CO2",
+      "prompt": "关于有机物与合成材料，下列说法正确的是？",
+      "options": [
+        { "key": "A", "text": "凡是含碳元素的化合物都一定是有机物", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "聚乙烯塑料、合成纤维、合成橡胶属于三大有机合成材料", "outcome": "pass" },
+        { "key": "C", "text": "钢铁和玻璃都属于有机合成材料", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "三大有机合成材料为塑料、合成纤维、合成橡胶；钢铁是金属材料，玻璃是无机非金属材料。"
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "schemaVersion": "1.0",
+  "subject": "chemistry",
+  "grade": 9,
+  "semester": "Fall",
+  "concepts": [
+    {
+      "id": "chem_intro_science",
+      "name": "认识化学科学",
+      "domain": "科学探究与化学实验",
+      "unlockStage": 1,
+      "stdCodes": ["MOE2022_CHEM:1.1"],
+      "misconceptionTags": [],
+      "mathLinks": [],
+      "physicsLinks": []
+    },
+    {
+      "id": "chem_intro_change",
+      "name": "化学研究什么（变化与性质）",
+      "domain": "物质的性质与应用",
+      "unlockStage": 1,
+      "stdCodes": ["MOE2022_CHEM:2.1", "MOE2022_CHEM:4.1"],
+      "misconceptionTags": ["M_CHEM_CHANGE_PHENOM", "M_CHEM_PROP_VS_CHANGE"],
+      "mathLinks": [],
+      "physicsLinks": [
+        { "id": "phy_phase_melting", "skill": "物态变化与物理变化判据", "probeCue": "熔化、沸腾、升华仅改变物态，未生成新物质。" }
+      ]
+    },
+    {
+      "id": "chem_intro_method",
+      "name": "怎样学习化学（基础操作与量筒读数）",
+      "domain": "科学探究与化学实验",
+      "unlockStage": 1,
+      "stdCodes": ["MOE2022_CHEM:1.2"],
+      "misconceptionTags": ["M_CHEM_CYLINDER_READ"],
+      "mathLinks": [
+        { "id": "math_fraction_error_dir", "skill": "测量读数偏差与实际量取反向关系", "probeCue": "俯视使读数偏大；按目标刻度量取时提前停止，实际体积偏小。" }
+      ],
+      "physicsLinks": []
+    },
+    {
+      "id": "chem_air_comp",
+      "name": "空气的组成",
+      "domain": "物质的性质与应用",
+      "unlockStage": 1,
+      "stdCodes": ["MOE2022_CHEM:2.2"],
+      "misconceptionTags": ["M_CHEM_AIR_MASS_VOL", "M_CHEM_AIR_O2_ERR"],
+      "mathLinks": [
+        { "id": "math_volume_ratio_pct", "skill": "体积分数 21% 与气压下降比例换算", "probeCue": "红磷耗尽氧气后密闭气压下降约 1/5，大气压将水压入集气瓶约 1/5。" }
+      ],
+      "physicsLinks": [
+        { "id": "phy_pres_gas", "skill": "大气压强差驱动液柱回流", "probeCue": "只有瓶内气压显著低于外界大气压时，烧杯中的水才会被压入瓶内。" }
+      ]
+    },
+    {
+      "id": "chem_o2_prop",
+      "name": "性质活泼的氧气",
+      "domain": "物质的性质与应用",
+      "unlockStage": 1,
+      "stdCodes": ["MOE2022_CHEM:2.2"],
+      "misconceptionTags": ["M_CHEM_SMOKE_MIST_CONCL", "M_CHEM_O2_FUEL"],
+      "mathLinks": [],
+      "physicsLinks": [
+        { "id": "phy_phase_vapor_condense", "skill": "小液滴（雾）与固体小颗粒（烟）区分", "probeCue": "白烟是固体小颗粒，白雾是液化形成的小液滴。" }
+      ]
+    },
+    {
+      "id": "chem_o2_prep",
+      "name": "氧气的制备",
+      "domain": "科学探究与化学实验",
+      "unlockStage": 1,
+      "stdCodes": ["MOE2022_CHEM:1.3", "MOE2022_CHEM:2.2"],
+      "misconceptionTags": ["M_CHEM_CATALYST_YIELD", "M_CHEM_SUCKBACK_ORDER"],
+      "mathLinks": [
+        { "id": "math_curve_slope_plateau", "skill": "产气曲线斜率（速率）与平台终值（总量）分离", "probeCue": "催化剂只改变曲线斜率，不改变最终水平平台高度。" }
+      ],
+      "physicsLinks": [
+        { "id": "phy_pres_gas", "skill": "先熄灯降温降压引发冷水倒吸", "probeCue": "先熄灭酒精灯会导致试管内气压小于大气压，引发水倒吸炸裂试管。" }
+      ]
+    },
+    {
+      "id": "chem_water_electro",
+      "name": "水的组成和净化",
+      "domain": "物质的性质与应用",
+      "unlockStage": 1,
+      "stdCodes": ["MOE2022_CHEM:2.3"],
+      "misconceptionTags": ["M_CHEM_WATER_CONTAINS_GAS"],
+      "mathLinks": [
+        { "id": "math_volume_ratio_pct", "skill": "电解水阴极氢气与阳极氧气体积比 2:1", "probeCue": "负极氢气体积约为正极氧气体积的 2 倍。" }
+      ],
+      "physicsLinks": []
+    },
+    {
+      "id": "chem_micro_particle",
+      "name": "构成物质的微观粒子",
+      "domain": "物质的组成与结构",
+      "unlockStage": 2,
+      "stdCodes": ["MOE2022_CHEM:3.1"],
+      "misconceptionTags": ["M_CHEM_ATOM_DIVIDE_STATE", "M_CHEM_MACRO_MICRO_MIX"],
+      "mathLinks": [],
+      "physicsLinks": [
+        { "id": "phy_atom_molecule", "skill": "分子热运动与分子间隔", "probeCue": "热胀冷缩与水蒸发仅改变分子间隔，不改变单分子大小与种类。" }
+      ]
+    },
+    {
+      "id": "chem_micro_element",
+      "name": "组成物质的化学元素",
+      "domain": "物质的组成与结构",
+      "unlockStage": 2,
+      "stdCodes": ["MOE2022_CHEM:3.2"],
+      "misconceptionTags": ["M_CHEM_ELEM_COUNT_ATOM"],
+      "mathLinks": [],
+      "physicsLinks": [
+        { "id": "phy_atom_structure", "skill": "原子核质子数与核外电子排布", "probeCue": "核电荷数（质子数）决定元素种类，得失电子变为离子不改元素种类。" }
+      ]
+    },
+    {
+      "id": "chem_micro_formula",
+      "name": "物质组成的表示和分析",
+      "domain": "物质的组成与结构",
+      "unlockStage": 2,
+      "stdCodes": ["MOE2022_CHEM:3.3"],
+      "misconceptionTags": ["M_CHEM_VALENCE_SUBSCRIPT"],
+      "mathLinks": [
+        { "id": "math_stoich_proportion", "skill": "化合价代数和为零与元素质量比计算", "probeCue": "化合物中各元素正负化合价代数和严格等于 0。" }
+      ],
+      "physicsLinks": []
+    },
+    {
+      "id": "chem_rxn_combustion",
+      "name": "化学反应发生的条件（燃烧与灭火）",
+      "domain": "物质的化学变化",
+      "unlockStage": 3,
+      "stdCodes": ["MOE2022_CHEM:4.2"],
+      "misconceptionTags": ["M_CHEM_IGNITION_POINT_LOWER"],
+      "mathLinks": [],
+      "physicsLinks": [
+        { "id": "phy_phase_boiling", "skill": "水蒸发吸热降温至着火点以下", "probeCue": "着火点是物质固有属性不可降低，浇水降低的是可燃物实际温度。" }
+      ]
+    },
+    {
+      "id": "chem_rxn_conservation",
+      "name": "化学反应中的质量关系",
+      "domain": "物质的化学变化",
+      "unlockStage": 3,
+      "stdCodes": ["MOE2022_CHEM:4.3"],
+      "misconceptionTags": ["M_CHEM_MASS_OPEN_LOST", "M_CHEM_MASS_PHYS_APPLY"],
+      "mathLinks": [],
+      "physicsLinks": [
+        { "id": "phy_prop_mass", "skill": "托盘天平称量与质量守恒适用边界", "probeCue": "化学变化原子种类与数目守恒；敞口气体逸出只是未被称入。" },
+        { "id": "phy_buoy_archimedes", "skill": "密闭气球膨胀空气浮力偏差", "probeCue": "气球膨胀排开空气体积增大，额外向上浮力使天平示数略偏小。" }
+      ]
+    },
+    {
+      "id": "chem_rxn_equation",
+      "name": "化学方程式的书写及应用",
+      "domain": "物质的化学变化",
+      "unlockStage": 3,
+      "stdCodes": ["MOE2022_CHEM:4.4"],
+      "misconceptionTags": ["M_CHEM_EQ_UNBALANCED_ARROWS"],
+      "mathLinks": [
+        { "id": "math_lcm_balancing", "skill": "最小公倍数整数配平", "probeCue": "只能调化学式前系数，禁止改右下角下标。" },
+        { "id": "math_stoich_proportion", "skill": "化学方程式定量比例计算", "probeCue": "按相对分子质量与计量数乘积列正比例求解。" }
+      ],
+      "physicsLinks": []
+    },
+    {
+      "id": "chem_co2_prop",
+      "name": "二氧化碳的性质与用途",
+      "domain": "物质的性质与应用",
+      "unlockStage": 3,
+      "stdCodes": ["MOE2022_CHEM:2.4"],
+      "misconceptionTags": ["M_CHEM_CO2_ACID_DIRECT"],
+      "mathLinks": [],
+      "physicsLinks": [
+        { "id": "phy_pres_gas", "skill": "气体溶解导致软塑料瓶内压降低", "probeCue": "CO2 溶于水使瓶内气压低于外界大气压，软塑料瓶被压瘪。" }
+      ]
+    },
+    {
+      "id": "chem_co2_prep",
+      "name": "二氧化碳的实验室制法",
+      "domain": "科学探究与化学实验",
+      "unlockStage": 3,
+      "stdCodes": ["MOE2022_CHEM:1.3", "MOE2022_CHEM:2.4"],
+      "misconceptionTags": ["M_CHEM_CO2_H2SO4_PASSIV", "M_CHEM_CO2_COLLECT_METHOD"],
+      "mathLinks": [
+        { "id": "math_curve_slope_plateau", "skill": "大理石遇稀硫酸钝化产气曲线判读", "probeCue": "生成微溶 CaSO4 包裹表面导致产气曲线迅速走平。" }
+      ],
+      "physicsLinks": [
+        { "id": "phy_pres_gas", "skill": "长颈漏斗液封与多孔隔板气压控停", "probeCue": "关闭止水夹气压上升将酸液压回漏斗，实现固液分离随开随停。" }
+      ]
+    },
+    {
+      "id": "chem_co2_cycle",
+      "name": "自然界中的碳循环",
+      "domain": "化学与社会·跨学科实践",
+      "unlockStage": 3,
+      "stdCodes": ["MOE2022_CHEM:5.2"],
+      "misconceptionTags": [],
+      "mathLinks": [],
+      "physicsLinks": []
+    }
+  ],
+  "edges": [
+    { "from": "chem_intro_science", "to": "chem_intro_change" },
+    { "from": "chem_intro_change", "to": "chem_intro_method" },
+    { "from": "chem_intro_method", "to": "chem_air_comp" },
+    { "from": "chem_air_comp", "to": "chem_o2_prop" },
+    { "from": "chem_o2_prop", "to": "chem_o2_prep" },
+    { "from": "chem_o2_prep", "to": "chem_water_electro" },
+    { "from": "chem_water_electro", "to": "chem_micro_particle" },
+    { "from": "chem_micro_particle", "to": "chem_micro_element" },
+    { "from": "chem_micro_element", "to": "chem_micro_formula" },
+    { "from": "chem_o2_prop", "to": "chem_rxn_combustion" },
+    { "from": "chem_micro_formula", "to": "chem_rxn_conservation" },
+    { "from": "chem_rxn_combustion", "to": "chem_rxn_conservation" },
+    { "from": "chem_rxn_conservation", "to": "chem_rxn_equation" },
+    { "from": "chem_rxn_equation", "to": "chem_co2_prop" },
+    { "from": "chem_o2_prep", "to": "chem_co2_prep" },
+    { "from": "chem_co2_prop", "to": "chem_co2_prep" },
+    { "from": "chem_co2_prep", "to": "chem_co2_cycle" }
+  ]
+}

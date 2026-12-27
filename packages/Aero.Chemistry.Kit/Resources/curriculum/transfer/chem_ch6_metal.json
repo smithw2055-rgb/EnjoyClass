@@ -1,0 +1,125 @@
+{
+  "chapterId": 6,
+  "items": [
+    {
+      "id": "tr_chem_ch6_alloy_01", "targetTag": "M_CHEM_ALLOY_PURE_HARD",
+      "prompt": "用黄铜片（铜锌合金）和纯铜片互相刻画，观察到纯铜片表面留下明显划痕。说明合金与纯金属相比通常？",
+      "options": [
+        { "key": "A", "text": "硬度更大、熔点更低", "outcome": "pass" },
+        { "key": "B", "text": "硬度更小、熔点更高", "outcome": "retrigger_tag", "physicsLinkId": "phy_prop_attributes" },
+        { "key": "C", "text": "属于纯净物，成分完全单一", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "合金是混合物，异径原子阻滞滑移使其通常硬度更大、熔点低于组分纯金属。"
+    },
+    {
+      "id": "tr_chem_ch6_alloy_02", "targetTag": "M_CHEM_ALLOY_PURE_HARD",
+      "prompt": "焊锡（锡铅合金）常用于焊接电子元件，主要利用合金的什么性能优势？",
+      "options": [
+        { "key": "A", "text": "熔点比纯锡和纯铅都低，更易熔化焊接", "outcome": "pass" },
+        { "key": "B", "text": "熔点比纯锡和纯铅都高", "outcome": "retrigger_tag", "physicsLinkId": "phy_prop_attributes" },
+        { "key": "C", "text": "完全不导电", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "合金熔点低于组分纯金属，焊锡因此适合低温焊接。"
+    },
+    {
+      "id": "tr_chem_ch6_alloy_03", "targetTag": "M_CHEM_ALLOY_PURE_HARD",
+      "prompt": "实验室用一氧化碳还原氧化铁时，正确的加热与通气顺序是？",
+      "options": [
+        { "key": "A", "text": "先加热氧化铁再通入 CO", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "先通 CO 排尽空气再加热；结束后先停热，继续通 CO 至冷却并处理尾气", "outcome": "pass" },
+        { "key": "C", "text": "尾气可直接排放无需点燃处理", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "先通 CO 防空气混合加热爆炸，冷却后再停 CO 防灼热铁再次被氧化，尾气点燃防中毒。"
+    },
+    {
+      "id": "tr_chem_ch6_fe2_01", "targetTag": "M_CHEM_FE_HCL_FECL3",
+      "prompt": "洁净铁钉投入足量稀盐酸中，反应方程式与溶液最终颜色正确的是？",
+      "options": [
+        { "key": "A", "text": "2Fe + 6HCl == 2FeCl3 + 3H2↑，黄色", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "Fe + 2HCl == FeCl2 + H2↑，浅绿色", "outcome": "pass" },
+        { "key": "C", "text": "铁不与稀盐酸反应", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "铁参与置换反应一律生成 +2 价亚铁盐，FeCl2 溶液呈浅绿色。"
+    },
+    {
+      "id": "tr_chem_ch6_fe2_02", "targetTag": "M_CHEM_FE_HCL_FECL3",
+      "prompt": "将铁丝浸入硫酸铜溶液中，一段时间后溶液由蓝色逐渐变为？",
+      "options": [
+        { "key": "A", "text": "浅绿色（生成 FeSO4）", "outcome": "pass" },
+        { "key": "B", "text": "棕黄色（生成 Fe2(SO4)3）", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "保持深蓝色不变", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "Fe + CuSO4 == FeSO4 + Cu，生成浅绿色硫酸亚铁溶液和紫红色铜。"
+    },
+    {
+      "id": "tr_chem_ch6_fe2_03", "targetTag": "M_CHEM_FE_HCL_FECL3",
+      "prompt": "氧化铁（铁锈主要成分 Fe2O3）与稀盐酸反应，与铁单质不同的是其溶液显？",
+      "options": [
+        { "key": "A", "text": "浅绿色（FeCl2）", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "黄色（FeCl3，复分解反应化合价不变仍为 +3 价）", "outcome": "pass" },
+        { "key": "C", "text": "蓝色", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "Fe2O3 中铁本就是 +3 价，与盐酸复分解生成黄色 FeCl3 溶液，注意区分置换（+2）与铁锈溶酸（+3）。"
+    },
+    {
+      "id": "tr_chem_ch6_pri_01", "targetTag": "M_CHEM_METAL_PRIORITY",
+      "prompt": "向含 Cu(NO3)2 和 AgNO3 的混合溶液中加入少量铁粉充分反应后过滤，滤渣中一定首先出现的金属是？",
+      "options": [
+        { "key": "A", "text": "只有 Cu", "outcome": "retrigger_tag", "mathGapId": "math_stoich_proportion" },
+        { "key": "B", "text": "Ag（活动性最弱，距铁最远最先被置换）", "outcome": "pass" },
+        { "key": "C", "text": "Fe 和 Cu 一起先析出", "outcome": "retrigger_tag", "mathGapId": "math_stoich_proportion" }
+      ],
+      "explanation": "金属活动性 Fe > Cu > Ag，优先置换距铁最远的 Ag+，Ag+ 耗尽后才置换 Cu2+。"
+    },
+    {
+      "id": "tr_chem_ch6_pri_02", "targetTag": "M_CHEM_METAL_PRIORITY",
+      "prompt": "向 Cu(NO3)2 和 AgNO3 混合溶液中加入过量铁粉充分反应后过滤，滤渣和滤液中溶质分别是？",
+      "options": [
+        { "key": "A", "text": "滤渣：Ag、Cu、Fe；滤液溶质：只有 Fe(NO3)2", "outcome": "pass" },
+        { "key": "B", "text": "滤渣：只有 Ag；滤液：Fe(NO3)2 和 Cu(NO3)2", "outcome": "retrigger_tag", "mathGapId": "math_stoich_proportion" },
+        { "key": "C", "text": "滤渣：Ag、Cu；滤液：Fe(NO3)3", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "铁粉过量时 Ag+ 与 Cu2+ 均完全析出且有 Fe 剩余，滤液只含 Fe(NO3)2。"
+    },
+    {
+      "id": "tr_chem_ch6_pri_03", "targetTag": "M_CHEM_METAL_PRIORITY",
+      "prompt": "向滤渣中滴加稀盐酸有气泡产生，说明向 Cu(NO3)2 和 AgNO3 混合液中加入的铁粉处于什么状态？",
+      "options": [
+        { "key": "A", "text": "铁粉不足，滤液一定还有 AgNO3", "outcome": "retrigger_tag", "mathGapId": "math_stoich_proportion" },
+        { "key": "B", "text": "铁粉过量，滤渣含 Ag、Cu、Fe 且滤液只剩 Fe(NO3)2", "outcome": "pass" },
+        { "key": "C", "text": "是 Cu 与稀盐酸反应放出了氢气", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "Ag 和 Cu 均排在氢后不与稀盐酸反应，有气泡必含剩余 Fe，意味着 Ag+、Cu2+ 已被完全置换。"
+    },
+    {
+      "id": "tr_chem_ch6_rust_01", "targetTag": "M_CHEM_RUST_WATER_ONLY",
+      "prompt": "三支试管探究铁生锈条件：1号煮沸蒸馏水+油封、2号干燥空气+CaCl2、3号水+空气。一周后明显生锈的是？",
+      "options": [
+        { "key": "A", "text": "仅 1 号管", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "仅 3 号管（铁生锈需水与氧气共同作用）", "outcome": "pass" },
+        { "key": "C", "text": "1 号和 2 号管都生锈", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "铁生锈是铁与空气中的氧气和水蒸气共同作用的结果。"
+    },
+    {
+      "id": "tr_chem_ch6_rust_02", "targetTag": "M_CHEM_RUST_WATER_ONLY",
+      "prompt": "铝比铁更活泼，但铝制品在空气中反而更耐腐蚀，原因是？",
+      "options": [
+        { "key": "A", "text": "铝根本不与氧气发生反应", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "铝表面迅速形成一层致密的氧化铝薄膜，阻止内部继续氧化", "outcome": "pass" },
+        { "key": "C", "text": "铁锈比氧化铝更致密", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "氧化铝膜致密起保护作用，而铁锈疏松多孔反而吸水加速内部生锈。"
+    },
+    {
+      "id": "tr_chem_ch6_rust_03", "targetTag": "M_CHEM_RUST_WATER_ONLY",
+      "prompt": "下列防锈措施中，原理与“表面隔绝水和氧气”不同（而是改变金属内部结构）的是？",
+      "options": [
+        { "key": "A", "text": "自行车链条涂防锈油", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "栏杆表面刷防锈漆", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "在铁中加入铬、镍制成不锈钢", "outcome": "pass" }
+      ],
+      "explanation": "涂油、刷漆靠表面涂覆隔绝水与氧气；制成不锈钢是通过改变金属内部组成结构提高耐腐蚀性。"
+    }
+  ]
+}

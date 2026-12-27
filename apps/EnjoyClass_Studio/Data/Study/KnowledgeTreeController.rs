@@ -52,17 +52,27 @@ public class KnowledgeTreeController
             _win.HomePortal.OnSubjectSelected = (int subjectIdx) => {
                 if (subjectIdx == 1)
                 {
+                    _win.SubjectMode = 0;
                     _win.SwitchRoute(11);
+                }
+                else if (subjectIdx == 2 && _win.ChemG9A != null)
+                {
+                    _win.SubjectMode = 1;
+                    _win.ChemG9A.OpenCurrentLesson();
                 }
                 else
                 {
                     _win.HomePortal.SetHoveredSubject(subjectIdx);
-                    _win.TelemetryReadout = "江苏初中研学 | 当前已开放苏科版初中物理全套探究课程与知识树";
+                    _win.TelemetryReadout = "江苏初中研学 | 已开放苏科版初中物理与沪教版九上下化学探究课程";
                     BindingEngine.Flush();
                 }
             };
             _win.HomePortal.OnResumeClicked = () => {
-                if (_win.TermMode == 1 && _win.G8B != null)
+                if (_win.SubjectMode == 1 && _win.ChemG9A != null)
+                {
+                    _win.ChemG9A.OpenCurrentLesson();
+                }
+                else if (_win.TermMode == 1 && _win.G8B != null)
                 {
                     _win.G8B.OpenLesson(_win.G8B.Store.Section);
                 }
@@ -179,11 +189,15 @@ public class KnowledgeTreeController
         int g8b = (_win.G8B != null && _win.G8B.Store != null) ? _win.G8B.Store.PassedCount() : 0;
         int openTags = CountOpenMisconceptions();
         string recent = BuildRecentTitle();
+        int chemPassed = (_win.ChemG9A != null && _win.ChemG9A.Store != null) ? _win.ChemG9A.Store.PassedCount() : 0;
+        int chemBPassed = (_win.ChemG9A != null && _win.ChemG9A.StoreB != null) ? _win.ChemG9A.StoreB.PassedCount() : 0;
+        int chemOpen = (_win.ChemG9A != null && _win.ChemG9A.Book != null) ? (_win.ChemG9A.Book.OpenCount() + (_win.ChemG9A.BookB != null ? _win.ChemG9A.BookB.OpenCount() : 0)) : 0;
         if (_win.HomePortal != null)
         {
             _win.HomePortal.SetPhysicsProgress(g8a, g8b, openTags, recent);
+            _win.HomePortal.SetChemProgress(chemPassed, chemBPassed, chemOpen);
         }
-        _win.TelemetryReadout = "江苏初中研学首页 · 物理已学 " + (g8a + g8b) + " / 43 节";
+        _win.TelemetryReadout = "江苏初中研学首页 · 物理 " + (g8a + g8b) + "/43 节 · 化学 " + (chemPassed + chemBPassed) + "/29 节";
         BindingEngine.Flush();
     }
 

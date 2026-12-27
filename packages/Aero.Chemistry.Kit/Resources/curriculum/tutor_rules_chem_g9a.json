@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.0",
+  "subject": "chemistry",
+  "grade": 9,
+  "semester": "Fall",
+  "globalBannedPhrases": [
+    "标准答案", "正确答案是", "答案是A", "答案是B", "答案是C", "答案是D",
+    "直接选A", "直接选B", "直接选C", "直接选D", "所以选A", "所以选B", "所以选C", "所以选D"
+  ],
+  "dangerousBlockedKeywords": [
+    "自制炸药", "黑火药配方", "84和洁厕灵", "洁厕灵和84", "漂白水混盐酸", "水倒入浓硫酸", "制造氯气"
+  ],
+  "labHighlights": [
+    { "labId": "chem_ch01_change_prop", "allowed": ["sample_selector", "phenomena_card", "new_substance_badge", "prop_change_toggle"] },
+    { "labId": "chem_ch01_lab_ops", "allowed": ["view_angle_slider", "meniscus_line", "volume_error_bar", "lamp_safety_panel"] },
+    { "labId": "chem_ch02_air_o2", "allowed": ["reagent_selector", "dose_slider", "leak_toggle", "clamp_btn", "pressure_curve"] },
+    { "labId": "chem_ch02_o2_burn", "allowed": ["o2_conc_toggle", "burn_sample_selector", "smoke_mist_lens", "phenomena_checker"] },
+    { "labId": "chem_ch02_o2_prep", "allowed": ["catalyst_toggle", "rate_yield_curve", "shutdown_order_toggle", "suckback_alert"] },
+    { "labId": "chem_ch02_water_elec", "allowed": ["elec_power_btn", "gas_ratio_tubes", "splint_test_btn", "filter_chain_panel"] },
+    { "labId": "chem_ch03_particle_zoom", "allowed": ["micro_lens_btn", "micro_mode_selector", "spacing_ruler", "atom_ledger"] },
+    { "labId": "chem_ch03_element_table", "allowed": ["proton_stepper", "electron_stepper", "periodic_highlight", "grammar_matcher"] },
+    { "labId": "chem_ch03_valence_builder", "allowed": ["ion_palette", "valence_sum_lamp", "digit_position_lens", "mr_readout"] },
+    { "labId": "chem_ch04_burn_cond", "allowed": ["water_temp_slider", "o2_flow_toggle", "ignition_redline", "extinguish_btn"] },
+    { "labId": "chem_ch04_mass_balance", "allowed": ["vessel_mode_toggle", "balance_beam", "buoyancy_overlay", "atom_ledger"] },
+    { "labId": "chem_ch04_eq_balancer", "allowed": ["coeff_steppers", "condition_selector", "arrow_toggles", "atom_balance_scale"] },
+    { "labId": "chem_ch05_co2_prop", "allowed": ["flower_case_selector", "candle_stair_btn", "plastic_bottle_btn", "limewater_tube"] },
+    { "labId": "chem_ch05_co2_prep", "allowed": ["acid_selector", "solid_selector", "passivation_lens", "generator_selector", "splint_pos_toggle"] }
+  ],
+  "tagRules": [
+    {
+      "tagId": "M_CHEM_CHANGE_PHENOM", "unlockStage": 1,
+      "tier1": "白炽灯通电又亮又烫、水沸腾也冒气泡，它们生成了什么新物质吗？",
+      "tier2": "请把水沸腾和加热碱式碳酸铜并排对比，哪一个结束后出现了原本没有的新物质？",
+      "tier3": "发光放热冒泡只是伴随现象，判断物理变化与化学变化的唯一核心标尺是什么？"
+    },
+    {
+      "tagId": "M_CHEM_PROP_VS_CHANGE", "unlockStage": 1,
+      "tier1": "对比“酒精能燃烧”和“酒精正在燃烧”，哪一句在描述物质本身的本领？",
+      "tier2": "找找句子里有没有“能、易、可以、具有”这些表示能力的关键词？",
+      "tier3": "能力趋势叫“性质”，正在发生的过程叫“变化”，再试着重新归类一次？"
+    },
+    {
+      "tagId": "M_CHEM_CYLINDER_READ", "unlockStage": 1,
+      "tier1": "把视线滑块调到俯视位置，看看切过凹液面最低处的延长线落在了更高还是更低的刻度上？",
+      "tier2": "既然俯视读数偏大，你打算倒满 50 mL 水时，眼睛提前看到 50 mL 刻度就停手，实际倒进去的水够 50 mL 吗？",
+      "tier3": "先区分题目问的是“读数偏差”还是“实际量取体积偏差”，再对照量筒几何视线图检查！"
+    },
+    {
+      "tagId": "M_CHEM_AIR_MASS_VOL", "unlockStage": 1,
+      "tier1": "氧气和氮气密度一样大吗？同体积时谁更重？",
+      "tier2": "看空气成分双柱图：体积分数 21% 和质量分数 23.2% 哪一个才是教材说的“约占 1/5”？",
+      "tier3": "空气各成分百分比默认按体积计还是按质量计？再核对一下双柱数值吧。"
+    },
+    {
+      "tagId": "M_CHEM_AIR_O2_ERR", "unlockStage": 1,
+      "tier1": "看右侧密闭压强传感器曲线：烧杯里的水能倒流进集气瓶，是谁把水压进去的？",
+      "tier2": "换成木炭后虽然消耗了氧气，但新生成的二氧化碳气体让瓶内压强降下来了吗？",
+      "tier3": "对比红磷不足、漏气、未冷却开夹三条曲线，为什么它们都会让最终气压降得不够低？"
+    },
+    {
+      "tagId": "M_CHEM_SMOKE_MIST_CONCL", "unlockStage": 1,
+      "tier1": "红磷燃烧飘起的白色物质是固体小颗粒还是液化小液滴？",
+      "tier2": "不经过后续检验，你单凭肉眼能直接“看”出白色固体叫“五氧化二磷”吗？",
+      "tier3": "固体小颗粒叫烟、小液滴叫雾；描述实验现象时绝对不能写出生成物的化学名称哦！"
+    },
+    {
+      "tagId": "M_CHEM_O2_FUEL", "unlockStage": 1,
+      "tier1": "把燃着木条伸进纯氧瓶里，烧起来的是木条还是氧气本身？",
+      "tier2": "如果在纯氧里不放任何可燃物直接点火，氧气自己能点着吗？",
+      "tier3": "氧气能支持燃烧但本身不能燃烧，它具有的是助燃性还是可燃性？"
+    },
+    {
+      "tagId": "M_CHEM_CATALYST_YIELD", "unlockStage": 1,
+      "tier1": "对比有、无二氧化锰两条氧气曲线，哪一条起步更陡？",
+      "tier2": "把时间拉长到两条曲线都走平，最终收集到的氧气总高度差了多少？",
+      "tier3": "二氧化锰只改变了反应速率，有没有增加最终生成的氧气总质量？"
+    },
+    {
+      "tagId": "M_CHEM_SUCKBACK_ORDER", "unlockStage": 1,
+      "tier1": "先点熄灭酒精灯后，看试管内温度和气压传感器读数发生了什么剧烈变化？",
+      "tier2": "当试管内气压降到低于外界大气压时，水槽里的冷水会被谁压进导管？",
+      "tier3": "为了防止冷水倒吸炸裂滚烫试管，结束时应该先撤导管还是先熄灭酒精灯？"
+    },
+    {
+      "tagId": "M_CHEM_WATER_CONTAINS_GAS", "unlockStage": 1,
+      "tier1": "没接通电源前，纯水里有没有气泡冒出？",
+      "tier2": "电解水是物理分离还是生成了新物质的化学变化？",
+      "tier3": "既然氢气和氧气是通电新生成的，能说“水由氢气和氧气组成”还是应说“由氢、氧元素组成”？"
+    },
+    {
+      "tagId": "M_CHEM_ATOM_DIVIDE_STATE", "unlockStage": 2,
+      "tier1": "打开微观透视镜看水蒸发：单个水分子变胖了吗，还是分子之间的空隙拉大了？",
+      "tier2": "再切到水电解模式：水分子裂开成原子，但氢原子和氧原子本身碎掉了吗？",
+      "tier3": "物理变化分子本身不变、化学变化分子分裂而原子不变，对照两帧微粒图再验证一下！"
+    },
+    {
+      "tagId": "M_CHEM_MACRO_MICRO_MIX", "unlockStage": 2,
+      "tier1": "“水”是宏观物质还是微观粒子？它应该和“元素”搭配还是和“原子”搭配？",
+      "tier2": "说到“一个水分子”时，我们是在谈宏观还是微观？它里面能装“氢元素”吗？",
+      "tier3": "记住双轨配对：宏观物质配元素（只讲种类），微观分子配原子（既讲种类又讲个数）。"
+    },
+    {
+      "tagId": "M_CHEM_ELEM_COUNT_ATOM", "unlockStage": 2,
+      "tier1": "把钠原子最外层 1 个电子减掉变成钠离子，原子核里的 11 个质子变了吗？",
+      "tier2": "看看周期表高亮格子：质子数不变时，它还是不是钠元素？",
+      "tier3": "同种元素看质子数，但还要注意对比单个原子/单核离子与多核分子（如 Ne 与 H2O）的区别哦！"
+    },
+    {
+      "tagId": "M_CHEM_VALENCE_SUBSCRIPT", "unlockStage": 2,
+      "tier1": "点击符号位置拆解镜：在 2H2O 里，前面的大 2 和右下角的小 2 各自管的是谁的个数？",
+      "tier2": "检查铝和氧配对的化合价代数和灯，为什么 AlO 亮红灯而 Al2O3 亮绿灯？",
+      "tier3": "系数表微粒个数、下标表单微粒内原子数、正负化合价代数和必须等于 0！"
+    },
+    {
+      "tagId": "M_CHEM_IGNITION_POINT_LOWER", "unlockStage": 3,
+      "tier1": "点击浇水灭火后，观察温度计数值和旁边标着“着火点 250 ℃”的红线，哪一个掉下来了？",
+      "tier2": "木材这种物质的着火点是固有属性，浇水能改掉木材的固有属性吗？",
+      "tier3": "浇水降低的是可燃物的实际温度至着火点以下，绝不能说“降低了着火点”！"
+    },
+    {
+      "tagId": "M_CHEM_MASS_OPEN_LOST", "unlockStage": 3,
+      "tier1": "敞口烧杯里碳酸钠和盐酸冒泡后天平歪了，跑进空气的二氧化碳被称进去了吗？",
+      "tier2": "切到密闭刚性瓶并打开微观原子账本，反应前后每种原子的个数变了吗？",
+      "tier3": "如果瓶口套的是会鼓大的气球，为什么示数会比刚性瓶略小一点点？想想八下学过的浮力！"
+    },
+    {
+      "tagId": "M_CHEM_MASS_PHYS_APPLY", "unlockStage": 3,
+      "tier1": "10 g 冰化成 10 g 水有没有发生化学变化？有没有原子重新组合？",
+      "tier2": "质量守恒定律专门用来描述哪一类变化前后参加反应的物质质量关系？",
+      "tier3": "冰化水和糖溶解属于物理变化，虽然质量也没变，但不能用质量守恒定律来解释哦！"
+    },
+    {
+      "tagId": "M_CHEM_EQ_UNBALANCED_ARROWS", "unlockStage": 3,
+      "tier1": "如果把 H2O 下标改成 H2O2，氧原子数确实平了，但生成的还是水吗？",
+      "tier2": "看看反应物里有没有气体（比如氧气）：当反应物已有气体时，生成气体还要标 ↑ 吗？",
+      "tier3": "配平只能调化学式前系数，还要同步核对反应条件与 ↑/↓ 标注规则！"
+    },
+    {
+      "tagId": "M_CHEM_CO2_ACID_DIRECT", "unlockStage": 3,
+      "tier1": "对比第 3 朵（干花+干 CO2）和第 4 朵（湿花+CO2），第 3 朵变红了吗？",
+      "tier2": "水自己不能让石蕊变红，干 CO2 自己也不能让石蕊变红，那第 4 朵里到底生成了什么新物质？",
+      "tier3": "把第 4 朵变红的纸花吹风加热看看颜色怎么变，就能验证是谁在起作用了！"
+    },
+    {
+      "tagId": "M_CHEM_CO2_H2SO4_PASSIV", "unlockStage": 3,
+      "tier1": "打开大理石加稀硫酸的显微钝化视窗，固体表面裹上了一层什么物质？",
+      "tier2": "微溶的硫酸钙把大理石包住后，稀硫酸还能继续接触里面的碳酸钙吗？",
+      "tier3": "再对比碳酸钠粉末的喷涌曲线，为什么实验室制 CO2 既不用稀硫酸也不用碳酸钠粉末？"
+    },
+    {
+      "tagId": "M_CHEM_CO2_COLLECT_METHOD", "unlockStage": 3,
+      "tier1": "看长颈漏斗管口悬空时的气流动画，生成的二氧化碳往哪条路偷偷跑掉了？",
+      "tier2": "把燃着木条伸进集气瓶底熄灭了，能保证瓶口上方也已经装满二氧化碳吗？",
+      "tier3": "长颈漏斗下端必须液封；验满 CO2 必须把燃着木条放在集气瓶口处！"
+    }
+  ]
+}

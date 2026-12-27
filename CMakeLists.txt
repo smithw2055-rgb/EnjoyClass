@@ -118,6 +118,33 @@ target_include_directories(enjoyclass_physics_core
 )
 enjoyclass_apply_no_rtti(enjoyclass_physics_core)
 
+# Independent deterministic chemistry core (G9A/G9B, zero-dependency, /GR- safe)
+set(ENJOYCLASS_CHEM_CORE_SOURCES
+    src/chemistry_core/src/ChemMisconceptionEngine.cpp
+    src/chemistry_core/src/ChemistrySnapshot.cpp
+    src/chemistry_core/src/SubstanceRegistry.cpp
+    src/chemistry_core/src/ReactionMatcher.cpp
+    src/chemistry_core/src/ChemTutorGuardrail.cpp
+    src/chemistry_core/src/AirWaterEngine.cpp
+    src/chemistry_core/src/GasPrepEngine.cpp
+    src/chemistry_core/src/ParticleFormulaEngine.cpp
+    src/chemistry_core/src/ReactionStoichEngine.cpp
+    src/chemistry_core/src/MetalReactivityEngine.cpp
+    src/chemistry_core/src/SolutionSolubilityEngine.cpp
+    src/chemistry_core/src/AcidBaseSaltEngine.cpp
+    src/chemistry_core/src/ChemLabSessionManager.cpp
+    src/chemistry_core/src/EnjoyClassChemCApi.cpp
+)
+
+add_library(enjoyclass_chemistry_core STATIC
+    ${ENJOYCLASS_CHEM_CORE_SOURCES}
+)
+target_include_directories(enjoyclass_chemistry_core
+    PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src/chemistry_core/include>
+)
+enjoyclass_apply_no_rtti(enjoyclass_chemistry_core)
+
 if(WIN32)
     target_link_libraries(enjoyclass_physics_core PUBLIC winhttp)
 else()
@@ -144,7 +171,7 @@ target_include_directories(enjoyclass_studio_bridge
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src/studio>
 )
-target_link_libraries(enjoyclass_studio_bridge PUBLIC enjoyclass_physics_core)
+target_link_libraries(enjoyclass_studio_bridge PUBLIC enjoyclass_physics_core enjoyclass_chemistry_core)
 if(WIN32)
     target_link_libraries(enjoyclass_studio_bridge PUBLIC winmm)
 endif()
@@ -182,11 +209,17 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
             STDLIB_DIR "${_aero_stdlib_dir}"
             ${_kit_extra_pkg_args}
         )
+        aero_add_package(aero_chemistry_kit
+            PACKAGE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Chemistry.Kit"
+            ASSEMBLY_NAME "Aero.Chemistry.Kit"
+            STDLIB_DIR "${_aero_stdlib_dir}"
+            ${_kit_extra_pkg_args}
+        )
         set(_enjoyclass_pkg_dirs "${CMAKE_BINARY_DIR}/packages")
         if(_aero_packages_dir)
             list(APPEND _enjoyclass_pkg_dirs "${_aero_packages_dir}")
         endif()
-        set(_enjoyclass_pkg_targets aero_physics_kit)
+        set(_enjoyclass_pkg_targets aero_physics_kit aero_chemistry_kit)
     endif()
 
     set(_enjoyclass_cjk_font "")
@@ -257,12 +290,15 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
         )
     endif()
 
-    # Stage runtime curriculum JSON assets (transfer/*.json, tutor_rules_g8a.json, editions/*.json) alongside Studio.
+    # Stage runtime curriculum JSON assets (physics + chemistry G9A) alongside Studio.
     add_custom_command(TARGET enjoyclass_studio POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory
             "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Physics.Kit/Resources/curriculum"
             "$<TARGET_FILE_DIR:enjoyclass_studio>/Data/curriculum"
-        COMMENT "Staging EnjoyClass curriculum JSON assets for enjoyclass_studio"
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Chemistry.Kit/Resources/curriculum"
+            "$<TARGET_FILE_DIR:enjoyclass_studio>/Data/curriculum_chem"
+        COMMENT "Staging EnjoyClass physics & chemistry curriculum JSON assets for enjoyclass_studio"
     )
 
     # The upstream sample launcher has no application-specific startup/exit hooks.
@@ -442,4 +478,75 @@ if(ENJOYCLASS_ENABLE_TESTS)
     )
     enjoyclass_apply_no_rtti(enjoyclass_studio_bridge_tests)
     add_test(NAME enjoyclass_studio_bridge_tests COMMAND enjoyclass_studio_bridge_tests)
+
+    # Chemistry Core Unit Tests (7 independent test suites, zero physics coupling)
+    add_executable(enjoyclass_chem_registry_tests
+        tests/chem_registry_tests.cpp
+    )
+    target_link_libraries(enjoyclass_chem_registry_tests PRIVATE enjoyclass_chemistry_core)
+    enjoyclass_apply_no_rtti(enjoyclass_chem_registry_tests)
+    add_test(NAME enjoyclass_chem_registry_tests COMMAND enjoyclass_chem_registry_tests)
+
+    add_executable(enjoyclass_chem_air_water_tests
+        tests/chem_air_water_tests.cpp
+    )
+    target_link_libraries(enjoyclass_chem_air_water_tests PRIVATE enjoyclass_chemistry_core)
+    enjoyclass_apply_no_rtti(enjoyclass_chem_air_water_tests)
+    add_test(NAME enjoyclass_chem_air_water_tests COMMAND enjoyclass_chem_air_water_tests)
+
+    add_executable(enjoyclass_chem_gas_prep_tests
+        tests/chem_gas_prep_tests.cpp
+    )
+    target_link_libraries(enjoyclass_chem_gas_prep_tests PRIVATE enjoyclass_chemistry_core)
+    enjoyclass_apply_no_rtti(enjoyclass_chem_gas_prep_tests)
+    add_test(NAME enjoyclass_chem_gas_prep_tests COMMAND enjoyclass_chem_gas_prep_tests)
+
+    add_executable(enjoyclass_chem_particle_tests
+        tests/chem_particle_tests.cpp
+    )
+    target_link_libraries(enjoyclass_chem_particle_tests PRIVATE enjoyclass_chemistry_core)
+    enjoyclass_apply_no_rtti(enjoyclass_chem_particle_tests)
+    add_test(NAME enjoyclass_chem_particle_tests COMMAND enjoyclass_chem_particle_tests)
+
+    add_executable(enjoyclass_chem_stoich_tests
+        tests/chem_stoich_tests.cpp
+    )
+    target_link_libraries(enjoyclass_chem_stoich_tests PRIVATE enjoyclass_chemistry_core)
+    enjoyclass_apply_no_rtti(enjoyclass_chem_stoich_tests)
+    add_test(NAME enjoyclass_chem_stoich_tests COMMAND enjoyclass_chem_stoich_tests)
+
+    add_executable(enjoyclass_chem_guardrail_tests
+        tests/chem_guardrail_tests.cpp
+    )
+    target_link_libraries(enjoyclass_chem_guardrail_tests PRIVATE enjoyclass_chemistry_core)
+    enjoyclass_apply_no_rtti(enjoyclass_chem_guardrail_tests)
+    add_test(NAME enjoyclass_chem_guardrail_tests COMMAND enjoyclass_chem_guardrail_tests)
+
+    add_executable(enjoyclass_chem_c_api_tests
+        tests/chem_c_api_tests.cpp
+    )
+    target_link_libraries(enjoyclass_chem_c_api_tests PRIVATE enjoyclass_chemistry_core)
+    enjoyclass_apply_no_rtti(enjoyclass_chem_c_api_tests)
+    add_test(NAME enjoyclass_chem_c_api_tests COMMAND enjoyclass_chem_c_api_tests)
+
+    add_executable(enjoyclass_chem_metal_tests
+        tests/chem_metal_tests.cpp
+    )
+    target_link_libraries(enjoyclass_chem_metal_tests PRIVATE enjoyclass_chemistry_core)
+    enjoyclass_apply_no_rtti(enjoyclass_chem_metal_tests)
+    add_test(NAME enjoyclass_chem_metal_tests COMMAND enjoyclass_chem_metal_tests)
+
+    add_executable(enjoyclass_chem_solution_tests
+        tests/chem_solution_tests.cpp
+    )
+    target_link_libraries(enjoyclass_chem_solution_tests PRIVATE enjoyclass_chemistry_core)
+    enjoyclass_apply_no_rtti(enjoyclass_chem_solution_tests)
+    add_test(NAME enjoyclass_chem_solution_tests COMMAND enjoyclass_chem_solution_tests)
+
+    add_executable(enjoyclass_chem_acid_base_tests
+        tests/chem_acid_base_tests.cpp
+    )
+    target_link_libraries(enjoyclass_chem_acid_base_tests PRIVATE enjoyclass_chemistry_core)
+    enjoyclass_apply_no_rtti(enjoyclass_chem_acid_base_tests)
+    add_test(NAME enjoyclass_chem_acid_base_tests COMMAND enjoyclass_chem_acid_base_tests)
 endif()

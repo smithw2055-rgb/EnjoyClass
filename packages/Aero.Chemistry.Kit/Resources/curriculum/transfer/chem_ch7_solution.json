@@ -1,0 +1,155 @@
+{
+  "chapterId": 7,
+  "items": [
+    {
+      "id": "tr_chem_ch7_col_01", "targetTag": "M_CHEM_SOLUTION_COLORLESS",
+      "prompt": "关于溶液的特征，下列说法正确的是？",
+      "options": [
+        { "key": "A", "text": "溶液一定是无色透明的液体", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "溶液是均一、稳定的混合物，可以带有颜色（如蓝色 CuSO4 溶液）", "outcome": "pass" },
+        { "key": "C", "text": "泥水和油水静置分层也属于溶液", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "溶液核心特征为均一、稳定的混合物，但并不要求无色。"
+    },
+    {
+      "id": "tr_chem_ch7_col_02", "targetTag": "M_CHEM_SOLUTION_COLORLESS",
+      "prompt": "下列固体分别投入室温水中搅拌，能使溶液温度显著降低的是？",
+      "options": [
+        { "key": "A", "text": "氢氧化钠（强放热升温）", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "硝酸铵 NH4NO3（溶解吸热降温）", "outcome": "pass" },
+        { "key": "C", "text": "氯化钠（温度几乎不变）", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "NH4NO3 溶水吸热降温，NaOH 与浓 H2SO4 溶水放热升温，NaCl 几乎无温度变化。"
+    },
+    {
+      "id": "tr_chem_ch7_col_03", "targetTag": "M_CHEM_SOLUTION_COLORLESS",
+      "prompt": "用洗洁精清洗油污餐具利用了洗涤剂的什么作用？",
+      "options": [
+        { "key": "A", "text": "乳化作用（将大油滴分散成细小液滴随水冲走）", "outcome": "pass" },
+        { "key": "B", "text": "把油脂完全溶解成了均一溶液", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "化学反应把油变成了水", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "洗洁精使油水形成较稳定的乳浊液，属于乳化作用而非溶解。"
+    },
+    {
+      "id": "tr_chem_ch7_sat_01", "targetTag": "M_CHEM_SATURATED_CONC",
+      "prompt": "20 ℃ 时 100 g 水中溶 0.165 g Ca(OH)2 即达饱和，而溶 30 g NaCl 仍未饱和。这直接说明？",
+      "options": [
+        { "key": "A", "text": "饱和溶液一定是浓溶液", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" },
+        { "key": "B", "text": "饱和溶液不一定是浓溶液，不饱和溶液也可能是浓溶液", "outcome": "pass" },
+        { "key": "C", "text": "不饱和溶液一定比饱和溶液更稀", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" }
+      ],
+      "explanation": "饱和与否取决于溶解度上限，浓稀取决于溶质质量分数，不同物质无必然对应。"
+    },
+    {
+      "id": "tr_chem_ch7_sat_02", "targetTag": "M_CHEM_SATURATED_CONC",
+      "prompt": "在同一温度下、对于同一种溶质（如 NaCl），其饱和溶液与不饱和溶液相比？",
+      "options": [
+        { "key": "A", "text": "饱和溶液的溶质质量分数一定大于不饱和溶液", "outcome": "pass" },
+        { "key": "B", "text": "两者质量分数必然相等", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" },
+        { "key": "C", "text": "不饱和溶液更浓", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "限定“同温同溶质”前提时，饱和溶液达到最大溶解浓度，一定更浓。"
+    },
+    {
+      "id": "tr_chem_ch7_sat_03", "targetTag": "M_CHEM_SATURATED_CONC",
+      "prompt": "判断一杯 20 ℃ 的 KNO3 溶液是否已经饱和，最可靠的方法是？",
+      "options": [
+        { "key": "A", "text": "看溶液是否无色透明", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "在 20 ℃ 不变条件下再加少量 KNO3 固体，观察是否继续溶解", "outcome": "pass" },
+        { "key": "C", "text": "往里加入少量 NaCl 固体看能否溶解", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "某溶质饱和溶液仍可继续溶解其他溶质，必须加同种溶质检验。"
+    },
+    {
+      "id": "tr_chem_ch7_sol_01", "targetTag": "M_CHEM_SOLUBILITY_UNITS",
+      "prompt": "20 ℃ 时 NaCl 溶解度为 36 g，则该温度下 NaCl 饱和溶液的溶质质量分数列式正确的是？",
+      "options": [
+        { "key": "A", "text": "36 / 100 × 100%", "outcome": "retrigger_tag", "mathGapId": "math_solubility_fraction" },
+        { "key": "B", "text": "36 / (100 + 36) × 100%", "outcome": "pass" },
+        { "key": "C", "text": "100 / 36 × 100%", "outcome": "retrigger_tag", "mathGapId": "math_solubility_fraction" }
+      ],
+      "explanation": "溶解度 36 g 指 100 g 水中最多溶 36 g，此时溶液总质量为 136 g，故 w = S/(100+S)。"
+    },
+    {
+      "id": "tr_chem_ch7_sol_02", "targetTag": "M_CHEM_SOLUBILITY_UNITS",
+      "prompt": "将 60 ℃ 的饱和澄清石灰水（Ca(OH)2）降温至 20 ℃，溶液的变化是？",
+      "options": [
+        { "key": "A", "text": "析出大量白色沉淀", "outcome": "retrigger_tag", "mathGapId": "math_solubility_fraction" },
+        { "key": "B", "text": "变为不饱和溶液，无晶体析出，溶质质量分数不变", "outcome": "pass" },
+        { "key": "C", "text": "溶质质量分数大幅减小", "outcome": "retrigger_tag", "mathGapId": "math_solubility_fraction" }
+      ],
+      "explanation": "Ca(OH)2 溶解度随温度降低反而增大，故降温变不饱和且无析晶。"
+    },
+    {
+      "id": "tr_chem_ch7_sol_03", "targetTag": "M_CHEM_SOLUBILITY_UNITS",
+      "prompt": "从混有少量 NaCl 的 KNO3 固体中提纯 KNO3，最佳结晶方法是？",
+      "options": [
+        { "key": "A", "text": "降温结晶（冷却热饱和溶液，KNO3 溶解度受温度影响极大）", "outcome": "pass" },
+        { "key": "B", "text": "直接高温蒸干", "outcome": "retrigger_tag", "mathGapId": "math_solubility_fraction" },
+        { "key": "C", "text": "过滤除去固体", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "KNO3 曲线陡峭宜降温结晶；NaCl 曲线平缓宜蒸发结晶。"
+    },
+    {
+      "id": "tr_chem_ch7_prep_01", "targetTag": "M_CHEM_PREP_SOL_ERR",
+      "prompt": "配制 50 g 6% NaCl 溶液时，若量取 47 mL 水时俯视量筒读数，则配得溶液溶质质量分数会？",
+      "options": [
+        { "key": "A", "text": "偏大（实际量取的水偏少，溶剂偏小）", "outcome": "pass" },
+        { "key": "B", "text": "偏小（实际量取的水偏多）", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" },
+        { "key": "C", "text": "准确不变", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "俯视量取水使真实水体积偏少，分母变小故溶质质量分数偏大。"
+    },
+    {
+      "id": "tr_chem_ch7_prep_02", "targetTag": "M_CHEM_PREP_SOL_ERR",
+      "prompt": "配好 6% NaCl 溶液后装入试剂瓶时不慎洒出约 5 mL，瓶内剩余溶液的质量分数会？",
+      "options": [
+        { "key": "A", "text": "偏小", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" },
+        { "key": "B", "text": "偏大", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" },
+        { "key": "C", "text": "保持 6% 不变（溶液具有均一性）", "outcome": "pass" }
+      ],
+      "explanation": "溶液各处浓度均一，洒出部分溶液不改变剩余溶液的质量分数。"
+    },
+    {
+      "id": "tr_chem_ch7_prep_03", "targetTag": "M_CHEM_PREP_SOL_ERR",
+      "prompt": "称量 3.0 g NaCl 时用了 2 g 砝码和 1.0 g 游码，但不慎放成了“左码右物”，则配得溶液质量分数？",
+      "options": [
+        { "key": "A", "text": "偏小（实际溶质仅 2.0 - 1.0 = 1.0 g）", "outcome": "pass" },
+        { "key": "B", "text": "偏大（实际溶质 3.0 g 以上）", "outcome": "retrigger_tag", "physicsLinkId": "phy_prop_mass" },
+        { "key": "C", "text": "不变", "outcome": "retrigger_tag", "physicsLinkId": "phy_prop_mass" }
+      ],
+      "explanation": "左码右物时 m_物 = m_码 - m_游，实际食盐偏少导致质量分数偏小。"
+    },
+    {
+      "id": "tr_chem_ch7_evap_01", "targetTag": "M_CHEM_EVAP_DRY_STOP",
+      "prompt": "粗盐提纯蒸发结晶操作中，停止加热的正确时机是？",
+      "options": [
+        { "key": "A", "text": "一直加热至水分完全蒸干、蒸发皿彻底干透", "outcome": "retrigger_tag", "physicsLinkId": "phy_phase_boiling" },
+        { "key": "B", "text": "当蒸发皿中出现较多固体时停止加热，利用余热蒸干剩余水分", "outcome": "pass" },
+        { "key": "C", "text": "刚一冒热气就熄灯", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "防止局部过热导致食盐固体飞溅造成烫伤与产率偏低。"
+    },
+    {
+      "id": "tr_chem_ch7_evap_02", "targetTag": "M_CHEM_EVAP_DRY_STOP",
+      "prompt": "蒸发操作中必须用玻璃棒不断搅拌的目的是？",
+      "options": [
+        { "key": "A", "text": "防止局部温度过高造成液滴飞溅", "outcome": "pass" },
+        { "key": "B", "text": "加快食盐溶解", "outcome": "retrigger_tag" },
+        { "key": "C", "text": "起引流作用", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "溶解时搅拌促溶，过滤时引流，蒸发时搅拌防局部过热飞溅。"
+    },
+    {
+      "id": "tr_chem_ch7_evap_03", "targetTag": "M_CHEM_EVAP_DRY_STOP",
+      "prompt": "粗盐初步提纯的三个核心实验步骤依次为？",
+      "options": [
+        { "key": "A", "text": "过滤 → 溶解 → 蒸发", "outcome": "retrigger_tag" },
+        { "key": "B", "text": "溶解 → 过滤 → 蒸发", "outcome": "pass" },
+        { "key": "C", "text": "蒸发 → 溶解 → 过滤", "outcome": "retrigger_tag" }
+      ],
+      "explanation": "先溶解使 NaCl 溶水、再过滤除难溶性泥沙、最后蒸发结晶得精盐。"
+    }
+  ]
+}
