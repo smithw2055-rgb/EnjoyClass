@@ -4,7 +4,8 @@ import Aero.Native;
 import Aero.UI;
 import RealScript.Math;
 
-// Chapter 10 (Particles to the Universe: Scale Ladder, Coexisting Molecular Force Curves & Electrostatic Ledger).
+// Chapter 10 (Particles to the Universe: Scale Ladder, Coexisting Molecular Force Curves,
+// Live Brownian Thermal Particles & Electrostatic Conservation Electron Stream).
 public class Ch10CosmicRenderer
 {
     public static void Render(DrawingContext dc, SpringLabCanvas c, float w, float h)
@@ -18,7 +19,7 @@ public class Ch10CosmicRenderer
 
         if (c.SubMode == 1)
         {
-            // 10.2 Electrostatics & conservation ledger + electroscope foil spread
+            // 10.2 Electrostatics & conservation ledger + animated electron transfer stream + electroscope
             int rubs = (int)(Math.Clampf(c.ParamA, 0.0f, 20.0f) + 0.5f);
             float dist = Math.Clampf(c.ParamB, 1.0f, 20.0f);
             int xfer = rubs * 50;
@@ -28,6 +29,20 @@ public class Ch10CosmicRenderer
             dc.DrawText("玻璃棒 +" + xfer + "e", 94.0f, 112.0f, 120.0f, 20.0f, "Droid Sans Fallback", 14.0f, ParseUtil.ParseColor("#FF0C1826"));
             dc.FillRoundedRect(320.0f, 106.0f, 180.0f, 32.0f, 14.0f, 14.0f, cyan);
             dc.DrawText("丝绸 -" + xfer + "e", 360.0f, 112.0f, 120.0f, 20.0f, "Droid Sans Fallback", 14.0f, ParseUtil.ParseColor("#FF0C1826"));
+            if (rubs > 0)
+            {
+                // Animated flowing electrons jumping from glass rod to silk
+                int ei = 0;
+                while (ei < 3)
+                {
+                    float ePh = c.AnimClock * 0.9f + (float)ei * 0.33f;
+                    float ef = ePh - (float)((int)ePh);
+                    float exE = 248.0f + ef * 68.0f;
+                    float eyE = 122.0f - Math.Sinf(ef * 3.14159f) * 14.0f;
+                    dc.FillEllipse(exE, eyE, 4.0f, 4.0f, cyan);
+                    ei = ei + 1;
+                }
+            }
             dc.DrawText("总质子数 = 10000（不变） | 总电子数 = 10000（守恒）", 64.0f, 168.0f, 480.0f, 24.0f, "Droid Sans Fallback", 15.0f, teal);
             dc.DrawText("棒与纸屑距离：" + LabPresetsCatalog.Fmt1(dist) + " cm", 64.0f, 208.0f, 260.0f, 22.0f, "Droid Sans Fallback", 14.0f, ink);
             dc.DrawText(polar ? "感应极化：纸屑近端聚负电(-)，远端留正电(+) → 净相吸！" : "距离较远或未摩擦：纸屑保持电中性分布。", 64.0f, 244.0f, 520.0f, 24.0f, "Droid Sans Fallback", 15.0f, polar ? amber : muted);
@@ -44,12 +59,7 @@ public class Ch10CosmicRenderer
         }
         if (c.SubMode == 0 && c.ToggleB)
         {
-            // v2.1: Coexisting intermolecular attraction & repulsion curves (r/r0 from 0.75 to 2.0)
             float rOverR0 = Math.Clampf(0.75f + ((c.ParamA + 15.0f) / 41.0f) * 1.25f, 0.75f, 2.0f);
-            float r2 = rOverR0 * rOverR0;
-            float r4 = r2 * r2;
-            float fAttr = 1.0f / (r4 * r2 * rOverR0);
-            float fRep = 1.0f / (r4 * r4 * r4 * rOverR0);
             c.DrawBackdrop(dc, w, h, "10.1 分子间作用力 · 引力与斥力始终同时存在");
             float ox = 72.0f;
             float oy = h * 0.56f;
@@ -60,7 +70,6 @@ public class Ch10CosmicRenderer
             dc.DrawText("r / r0", ox + aw - 44.0f, oy + 8.0f, 52.0f, 16.0f, "Droid Sans Fallback", 11.5f, muted);
             dc.DrawText("斥力 (+)", ox + 8.0f, oy - ah, 72.0f, 16.0f, "Droid Sans Fallback", 11.5f, amber);
             dc.DrawText("引力 (-)", ox + 8.0f, oy + ah * 0.52f, 72.0f, 16.0f, "Droid Sans Fallback", 11.5f, cyan);
-            // Plot smooth repulsion (+), attraction (-), and net force curves
             int si = 0;
             float prevX = 0.0f;
             float prevRepY = 0.0f;
@@ -94,7 +103,7 @@ public class Ch10CosmicRenderer
             dc.DrawText("当前 r/r0 = " + LabPresetsCatalog.Fmt2(rOverR0) + " | " + dom, 72.0f, 66.0f, 540.0f, 22.0f, "Droid Sans Fallback", 13.5f, teal);
             return;
         }
-        // 10.1 / 10.3 / 10.4 / 10.5 Log scale hierarchy
+        // 10.1 / 10.3 / 10.4 / 10.5 Log scale hierarchy + live animated particle preview
         float logS = Math.Clampf(c.ParamA, -15.0f, 26.0f);
         bool airOn = !c.ToggleA;
         string lbl = logS <= -14.0f ? "原子核 / 夸克 (~10^-15 m)" : (logS <= -9.0f ? "水分子 (~3×10^-10 m)" : (logS <= -7.0f ? "病毒 (~10^-7 m)" : (logS <= -4.0f ? "阳光灰尘 (~10^-5 m)" : (logS <= 12.0f ? "太阳系 (~10^11 m)" : "银河系 / 可观测宇宙 (~10^22+ m)"))));
@@ -119,6 +128,25 @@ public class Ch10CosmicRenderer
         float t = (logS + 15.0f) / 41.0f;
         float px = 60.0f + t * (w - 120.0f);
         dc.FillEllipse(px, 218.0f, 12.0f, 12.0f, amber);
+
+        // Live animated microscopic viewport box on bottom right
+        float vx = w - 210.0f;
+        float vy = 66.0f;
+        dc.FillRoundedRect(vx, vy, 152.0f, 92.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FF0E1F30"));
+        dc.StrokeRoundedRect(vx, vy, 152.0f, 92.0f, 10.0f, 10.0f, cyan, 1.1f);
+        float speedMul = logS <= -9.0f ? (c.ModeTag == 0 ? 1.8f : (c.ModeTag == 1 ? 3.2f : 5.0f)) : (airOn ? 1.4f : 0.35f);
+        int pi = 0;
+        while (pi < 7)
+        {
+            float seed = (float)(pi + 1);
+            float mxP = vx + 22.0f + (float)((pi * 21) % 108) + Math.Sinf(c.AnimClock * speedMul + seed * 1.7f) * (airOn || logS <= -9.0f ? 10.0f : 1.5f);
+            float myP = (!airOn && logS >= -6.0f && logS <= -3.0f)
+                ? (vy + 76.0f - (float)(pi % 3) * 4.0f)
+                : (vy + 22.0f + (float)((pi * 17) % 48) + Math.Cosf(c.AnimClock * speedMul * 1.3f + seed * 2.1f) * 8.0f);
+            dc.FillEllipse(mxP, myP, logS <= -9.0f ? 3.5f : 5.0f, logS <= -9.0f ? 3.5f : 5.0f, logS <= -9.0f ? teal : amber);
+            pi = pi + 1;
+        }
+
         if (logS >= -6.0f && logS <= -3.0f)
         {
             dc.DrawText(airOn ? "气流开启：灰尘随空气流动飞舞（机械运动）" : "气流关闭：灰尘在重力作用下慢慢沉降！", 60.0f, 268.0f, 480.0f, 24.0f, "Droid Sans Fallback", 15.0f, airOn ? amber : teal);
@@ -126,7 +154,7 @@ public class Ch10CosmicRenderer
         else if (logS <= -9.0f)
         {
             float waterTemp = c.ModeTag == 0 ? 20.0f : (c.ModeTag == 1 ? 50.0f : 80.0f);
-            dc.DrawText("分子尺度 (水温 " + LabPresetsCatalog.Fmt1(waterTemp) + "°C)：温度越高扩散越快，比灰尘小约 10^5 倍。", 60.0f, 268.0f, 520.0f, 24.0f, "Droid Sans Fallback", 14.5f, teal);
+            dc.DrawText("分子尺度 (水温 " + LabPresetsCatalog.Fmt1(waterTemp) + "°C)：温度越高热运动越剧烈，比灰尘小约 10^5 倍。", 60.0f, 268.0f, 540.0f, 24.0f, "Droid Sans Fallback", 14.5f, teal);
         }
     }
 }

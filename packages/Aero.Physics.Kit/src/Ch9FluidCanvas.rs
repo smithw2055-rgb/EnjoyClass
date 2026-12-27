@@ -4,10 +4,10 @@ import Aero.Native;
 import Aero.UI;
 import RealScript.Math;
 
-// Chapter 9 (Pressure & Buoyancy) modular vector renderer with:
-// - 9.2 U-tube air-leak self-check (ToggleA)
-// - 9.3 Bernoulli airfoil lift profile (ToggleB)
-// - 9.4 Bidirectional F_buoy-h plot <-> winch scrubbing + Archimedes 4-step errors (ToggleA/ToggleB)
+// Chapter 9 (Pressure & Buoyancy) animated vector renderer with:
+// - 9.2 U-tube air-leak self-check (ToggleA) + live liquid surface shimmer
+// - 9.3 Bernoulli airfoil lift profile (ToggleB) + flowing streamlines
+// - 9.4 Bidirectional F_buoy-h plot <-> winch scrubbing + Archimedes 4-step errors + buoyancy/gravity vectors
 // - 9.5 ModeTag cycling: (0) Stone-in-boat (-6mm), (1) Floating ice melt (water vs brine), (2) PRJ-06 Hydrometer scale
 public class Ch9FluidRenderer
 {
@@ -39,7 +39,6 @@ public class Ch9FluidRenderer
 
         if (c.SubMode == 0)
         {
-            // 9.1 Solid pressure F vs G
             int pMode = c.ModeTag; // 0=horiz, 1=inclined, 2=pressed, 3=wall
             float gVal = 2.0f * c.Gravity;
             float extra = Math.Clampf(c.ParamA, 0.0f, 30.0f);
@@ -59,7 +58,6 @@ public class Ch9FluidRenderer
         }
         if (c.SubMode == 1)
         {
-            // 9.2 Liquid pressure vessels (+ ToggleA U-tube rubber-hose air leak fault self-check)
             float depthCm = Math.Clampf(c.ParamA, 0.0f, 50.0f);
             float rho = Math.Clampf(c.ParamB, 800.0f, 1400.0f);
             bool airLeak = c.ToggleA;
@@ -74,6 +72,9 @@ public class Ch9FluidRenderer
                 float baseY = h * 0.75f;
                 float topW = v == 0 ? 120.0f : (v == 1 ? 80.0f : 34.0f);
                 dc.FillRoundedRect(vx - topW * 0.5f, baseY - fillH, topW, fillH, 4.0f, 4.0f, ParseUtil.ParseColor("#6638BDF8"));
+                // Subtle animated water surface ripple line
+                float rip = Math.Sinf(c.AnimClock * 3.0f + (float)v * 1.4f) * 1.5f;
+                if (fillH > 4.0f) { dc.DrawLine(vx - topW * 0.45f, baseY - fillH + rip, vx + topW * 0.45f, baseY - fillH - rip, cyan, 1.5f); }
                 dc.StrokeRoundedRect(vx - topW * 0.5f, baseY - 144.0f, topW, 144.0f, 4.0f, 4.0f, steel, 2.0f);
                 string lbl = v == 0 ? "上宽下窄" : (v == 1 ? "直筒" : "细管");
                 dc.DrawText(lbl, vx - 28.0f, baseY + 8.0f, 64.0f, 18.0f, "Droid Sans Fallback", 12.5f, muted);
@@ -102,7 +103,6 @@ public class Ch9FluidRenderer
         }
         if (c.SubMode == 2)
         {
-            // 9.3 Atmospheric pressure & suction (+ ToggleB Bernoulli airfoil lift profile)
             if (c.ToggleB)
             {
                 float vBot = 12.0f;
@@ -114,6 +114,18 @@ public class Ch9FluidRenderer
                 dc.FillRoundedRect(cx - 120.0f, cy - 18.0f, 240.0f, 32.0f, 16.0f, 16.0f, steel);
                 c.DrawArrow(dc, cx - 160.0f, cy - 42.0f, cx + 160.0f, cy - 42.0f, cyan, 3.2f);
                 c.DrawArrow(dc, cx - 160.0f, cy + 44.0f, cx + 120.0f, cy + 44.0f, amber, 2.2f);
+                // Animated airflow particles (faster on top surface than bottom)
+                int pi = 0;
+                while (pi < 3)
+                {
+                    float topPh = c.AnimClock * (0.45f + vTop * 0.03f) + (float)pi * 0.33f;
+                    float botPh = c.AnimClock * 0.55f + (float)pi * 0.33f;
+                    float tx = cx - 155.0f + (topPh - (float)((int)topPh)) * 310.0f;
+                    float bx = cx - 155.0f + (botPh - (float)((int)botPh)) * 270.0f;
+                    dc.FillEllipse(tx, cy - 42.0f, 4.0f, 4.0f, cyan);
+                    dc.FillEllipse(bx, cy + 44.0f, 3.5f, 3.5f, amber);
+                    pi = pi + 1;
+                }
                 c.DrawArrow(dc, cx, cy + 16.0f, cx, cy - 78.0f, teal, 4.0f);
                 dc.DrawText("上表面：凸起流速快 v_上 = " + LabPresetsCatalog.Fmt1(vTop) + " m/s → 压强小", 56.0f, 78.0f, 440.0f, 22.0f, "Droid Sans Fallback", 14.0f, cyan);
                 dc.DrawText("下表面：平坦流速慢 v_下 = " + LabPresetsCatalog.Fmt1(vBot) + " m/s → 压强大", 56.0f, 108.0f, 440.0f, 22.0f, "Droid Sans Fallback", 14.0f, amber);
@@ -139,7 +151,7 @@ public class Ch9FluidRenderer
         }
         if (c.SubMode == 3)
         {
-            // 9.4 Buoyancy depth piecewise F_buoy(h) + Archimedes 4-step order error toggles
+            // 9.4 Buoyancy depth piecewise F_buoy(h) + Archimedes 4-step error toggles + live vector arrows & water ripple
             float hCm = Math.Clampf(c.ParamA, 0.0f, 30.0f);
             float rho = Math.Clampf(c.ParamB, 800.0f, 1400.0f);
             bool cupUnfilled = c.ToggleA;
@@ -154,11 +166,22 @@ public class Ch9FluidRenderer
             c.DrawBackdrop(dc, w, h, "9.4 绞车浮力实验 · 拖右侧曲线可反向回放绞车");
             float tx = 64.0f;
             float ty = 128.0f;
-            dc.FillRoundedRect(tx, ty, 140.0f, 172.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#4A38BDF8"));
+            float risePx = vDispL * 14.0f;
+            float surfY = ty - risePx;
+            dc.FillRoundedRect(tx, surfY, 140.0f, 172.0f + risePx, 6.0f, 6.0f, ParseUtil.ParseColor("#4A38BDF8"));
+            float rip = Math.Sinf(c.AnimClock * 3.2f) * 1.4f;
+            dc.DrawLine(tx + 4.0f, surfY + rip, tx + 136.0f, surfY - rip, cyan, 1.6f);
             dc.StrokeRoundedRect(tx, ty - 26.0f, 140.0f, 198.0f, 6.0f, 6.0f, steel, 2.0f);
             float blockBottom = ty + hCm * 5.0f;
-            dc.DrawLine(tx + 70.0f, ty - 26.0f, tx + 70.0f, blockBottom - 50.0f, muted, 1.8f);
-            dc.FillRoundedRect(tx + 40.0f, blockBottom - 50.0f, 60.0f, 50.0f, 4.0f, 4.0f, amber);
+            float blockTop = blockBottom - 50.0f;
+            float blockCx = tx + 70.0f;
+            float blockCy = blockTop + 25.0f;
+            dc.DrawLine(blockCx, ty - 26.0f, blockCx, blockTop, muted, 1.8f);
+            dc.FillRoundedRect(tx + 40.0f, blockTop, 60.0f, 50.0f, 4.0f, 4.0f, amber);
+            // Live buoyancy (upward teal) & gravity (downward amber) vector arrows
+            if (fBuoy > 0.2f) { c.DrawArrow(dc, blockCx - 10.0f, blockCy, blockCx - 10.0f, blockCy - Math.Clampf(fBuoy * 3.4f, 12.0f, 52.0f), teal, 3.0f); }
+            c.DrawArrow(dc, blockCx + 10.0f, blockCy, blockCx + 10.0f, blockCy + 42.0f, amber, 2.8f);
+
             dc.DrawText("h = " + LabPresetsCatalog.Fmt1(hCm) + " cm | V排 = " + LabPresetsCatalog.Fmt2(vDispL) + " L", 48.0f, 314.0f, 250.0f, 20.0f, "Droid Sans Fallback", 13.0f, cyan);
             dc.DrawText("F浮 = " + LabPresetsCatalog.Fmt2(fBuoy) + " N | 测力计 = " + LabPresetsCatalog.Fmt2(scaleN) + " N", 48.0f, 336.0f, 260.0f, 20.0f, "Droid Sans Fallback", 13.0f, amber);
             if (cupUnfilled || wetBucketErr)
@@ -203,11 +226,11 @@ public class Ch9FluidRenderer
             float curX = ox + (hCm / 30.0f) * aw * 0.92f;
             float curY = oy - (fBuoy / fMax) * ah * 0.75f;
             dc.DrawLine(curX, oy, curX, curY, amber, 1.4f);
-            dc.FillEllipse(curX, curY, 8.5f, 8.5f, amber);
+            float glowR = 8.0f + Math.Absf(Math.Sinf(c.AnimClock * 3.8f)) * 2.5f;
+            dc.FillEllipse(curX, curY, glowR, glowR, amber);
             dc.DrawText("h=10 cm 浸没拐点 (可拖拽)", platX - 50.0f, platY - 26.0f, 190.0f, 18.0f, "Droid Sans Fallback", 12.0f, teal);
             return;
         }
-        // 9.5 Float/sink modes: (0) Stone in boat, (1) Ice melt in water vs brine, (2) PRJ-06 Hydrometer scale
         int sub95 = c.ModeTag % 3;
         if (sub95 == 1)
         {
@@ -222,23 +245,22 @@ public class Ch9FluidRenderer
             dc.DrawText("化水后体积 V_水 = 1.00 L", 56.0f, 156.0f, 280.0f, 22.0f, "Droid Sans Fallback", 15.0f, teal);
             dc.FillRoundedRect(56.0f, 198.0f, vDispL * 220.0f, 26.0f, 5.0f, 5.0f, amber);
             dc.FillRoundedRect(56.0f, 236.0f, vMeltL * 220.0f, 26.0f, 5.0f, 5.0f, teal);
-            string resTxt = !melted ? "点击对照按钮触发冰块融化..." : (deltaMm < 0.05f ? "纯水中融化：V_水 = V_排，液面保持不变 (0.0 mm)！" : ("浓盐水中融化：V_水 > V_排，液面上升 +" + LabPresetsCatalog.Fmt2(deltaMm) + " mm！"));
+            string resTxt = !melted ? "点击左侧「扔石/融冰」按钮触发冰块融化..." : (deltaMm < 0.05f ? "纯水中融化：V_水 = V_排，液面保持不变 (0.0 mm)！" : ("浓盐水中融化：V_水 > V_排，液面上升 +" + LabPresetsCatalog.Fmt2(deltaMm) + " mm！"));
             dc.DrawText(resTxt, 56.0f, 290.0f, 560.0f, 26.0f, "Droid Sans Fallback", 15.5f, deltaMm > 0.05f && melted ? amber : teal);
             return;
         }
         if (sub95 == 2)
         {
-            // PRJ-06 Hydrometer non-uniform scale: h = 10 / rho (for m=20g, S=2cm^2)
             float curRhoG = Math.Clampf(c.ParamB, 800.0f, 1400.0f) / 1000.0f;
             float curH = 10.0f / curRhoG;
             c.DrawBackdrop(dc, w, h, "PRJ-06 简易密度计 · 上小下大、上疏下密刻度标定");
             float sx = w * 0.30f;
             dc.FillRoundedRect(sx - 66.0f, 140.0f, 132.0f, 196.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#4538BDF8"));
             dc.StrokeRoundedRect(sx - 68.0f, 110.0f, 136.0f, 228.0f, 8.0f, 8.0f, steel, 2.0f);
-            float stemBot = 140.0f + curH * 14.0f;
+            float bob = Math.Sinf(c.AnimClock * 2.4f) * 2.2f;
+            float stemBot = 140.0f + curH * 14.0f + bob;
             dc.FillRoundedRect(sx - 10.0f, stemBot - 200.0f, 20.0f, 200.0f, 6.0f, 6.0f, ink);
             dc.FillEllipse(sx, stemBot, 14.0f, 14.0f, amber);
-            // Non-uniform calibration marks: 0.8, 1.0, 1.2, 1.4 g/cm^3
             float[] rhos = new float[4];
             rhos[0] = 0.8f; rhos[1] = 1.0f; rhos[2] = 1.2f; rhos[3] = 1.4f;
             int ri = 0;

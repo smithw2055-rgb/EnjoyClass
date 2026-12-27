@@ -4,7 +4,7 @@ import Aero.Native;
 import Aero.UI;
 import RealScript.Math;
 
-// Chapter 8 (Force & Motion: Balance vs Pair, Galileo Track, Inertia Brake) modular vector renderer.
+// Chapter 8 (Force & Motion: Balance vs Pair, Galileo Track, Inertia Brake) animated vector renderer.
 public class Ch8DynamicsRenderer
 {
     public static void Render(DrawingContext dc, SpringLabCanvas c, float w, float h)
@@ -28,7 +28,8 @@ public class Ch8DynamicsRenderer
             if (c.ToggleB)
             {
                 bool cut = c.ToggleA;
-                float gap = cut ? 42.0f : 0.0f;
+                float pulse = Math.Absf(Math.Sinf(c.AnimClock * 3.0f)) * 10.0f;
+                float gap = cut ? (38.0f + pulse) : 0.0f;
                 dc.FillRoundedRect(cx - 56.0f - gap, by - 22.0f, 54.0f, 44.0f, 4.0f, 4.0f, panel);
                 dc.FillRoundedRect(cx + 2.0f + gap, by - 22.0f, 54.0f, 44.0f, 4.0f, 4.0f, panel);
                 dc.StrokeRoundedRect(cx - 56.0f - gap, by - 22.0f, 54.0f, 44.0f, 4.0f, 4.0f, cyan, 1.6f);
@@ -38,11 +39,12 @@ public class Ch8DynamicsRenderer
                 dc.DrawText(cut ? "纸片已剪断：两半瞬间飞向两侧（不在同一物体上，失衡）！" : "完整轻纸片：等大、反向、共线、同体 → 静止平衡", 56.0f, 96.0f, 490.0f, 24.0f, "Droid Sans Fallback", 14.5f, cut ? red : teal);
                 return;
             }
+            float fallOff = tableOn ? 0.0f : (Math.Absf(Math.Sinf(c.AnimClock * 2.8f)) * 16.0f);
             if (tableOn) { dc.FillRoundedRect(cx - 140.0f, by + 32.0f, 280.0f, 18.0f, 4.0f, 4.0f, steel); }
-            dc.FillRoundedRect(cx - 56.0f, by - 26.0f, 112.0f, 58.0f, 6.0f, 6.0f, panel);
-            dc.StrokeRoundedRect(cx - 56.0f, by - 26.0f, 112.0f, 58.0f, 6.0f, 6.0f, ink, 1.4f);
-            dc.DrawText("书本 (2 kg)", cx - 34.0f, by - 8.0f, 80.0f, 20.0f, "Droid Sans Fallback", 13.0f, ink);
-            c.DrawArrow(dc, cx, by + 4.0f, cx, by + 95.0f, amber, 3.6f); // Gravity always exists!
+            dc.FillRoundedRect(cx - 56.0f, by - 26.0f + fallOff, 112.0f, 58.0f, 6.0f, 6.0f, panel);
+            dc.StrokeRoundedRect(cx - 56.0f, by - 26.0f + fallOff, 112.0f, 58.0f, 6.0f, 6.0f, ink, 1.4f);
+            dc.DrawText("书本 (2 kg)", cx - 34.0f, by - 8.0f + fallOff, 80.0f, 20.0f, "Droid Sans Fallback", 13.0f, ink);
+            c.DrawArrow(dc, cx, by + 4.0f + fallOff, cx, by + 95.0f + fallOff, amber, 3.6f); // Gravity always exists!
             if (tableOn)
             {
                 c.DrawArrow(dc, cx, by - 26.0f, cx, by - 105.0f, cyan, 3.6f);
@@ -59,17 +61,22 @@ public class Ch8DynamicsRenderer
         }
         if (c.SubMode == 1)
         {
-            // 8.2 Galileo frictionless track
+            // 8.2 Galileo frictionless track with live continuous gliding animation when μ = 0
             float mu = c.ModeTag == 0 ? 0.4f : (c.ModeTag == 1 ? 0.1f : (c.ModeTag == 2 ? 0.02f : 0.0f));
             string surf = c.ModeTag == 0 ? "毛巾 (μ=0.40)" : (c.ModeTag == 1 ? "棉布 (μ=0.10)" : (c.ModeTag == 2 ? "光滑木板 (μ=0.02)" : "理想无摩擦 (μ=0.00)"));
             float v0 = Math.Clampf(c.ParamA, 2.0f, 8.0f);
             float dist = mu > 0.001f ? (v0 * v0) / (2.0f * mu * c.Gravity) : 999.0f;
             c.DrawBackdrop(dc, w, h, "8.2 伽利略轨道 · 牛顿第一定律外推");
             dc.DrawText("轨道材质：" + surf, 56.0f, 82.0f, 300.0f, 22.0f, "Droid Sans Fallback", 15.0f, mu < 0.001f ? teal : cyan);
-            dc.DrawText(mu < 0.001f ? "滑行距离：∞（恒速 " + LabPresetsCatalog.Fmt1(v0) + " m/s 直线运动）" : "停下距离 s = " + LabPresetsCatalog.Fmt1(dist) + " m", 56.0f, 114.0f, 380.0f, 22.0f, "Droid Sans Fallback", 15.0f, amber);
+            dc.DrawText(mu < 0.001f ? "滑行距离：∞（恒速 " + LabPresetsCatalog.Fmt1(v0) + " m/s 匀速直线运动）" : "停下距离 s = " + LabPresetsCatalog.Fmt1(dist) + " m", 56.0f, 114.0f, 420.0f, 22.0f, "Droid Sans Fallback", 15.0f, amber);
             float ty = h * 0.66f;
             dc.DrawLine(56.0f, ty, w - 56.0f, ty, mu < 0.001f ? teal : steel, 5.0f);
-            float normDist = mu < 0.001f ? 0.90f : Math.Clampf(dist / 40.0f, 0.08f, 0.85f);
+            float normDist = Math.Clampf(dist / 40.0f, 0.08f, 0.85f);
+            if (mu < 0.001f)
+            {
+                float gPh = c.AnimClock * (0.20f + v0 * 0.05f);
+                normDist = gPh - (float)((int)gPh);
+            }
             float cx = 76.0f + normDist * (w - 200.0f);
             dc.FillRoundedRect(cx - 28.0f, ty - 34.0f, 56.0f, 28.0f, 6.0f, 6.0f, cyan);
             c.DrawArrow(dc, cx + 28.0f, ty - 20.0f, cx + 28.0f + v0 * 10.0f, ty - 20.0f, amber, 3.0f);

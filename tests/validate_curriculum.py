@@ -1,4 +1,4 @@
-"""Validate Grade 8 Fall curriculum JSONs, editions, tutor rules, C++ tags, DynamicMisconceptionBook, LessonQaCatalog, Studio links, and FallLesson."""
+"""Validate Grade 8 Fall curriculum JSONs, editions, tutor rules, C++ tags, DynamicMisconceptionBook, LessonQaCatalog, animations, UI focus cards, Studio links, and FallLesson."""
 import json
 import re
 from pathlib import Path
@@ -110,19 +110,38 @@ def main() -> None:
     for kw in ("敲玻璃瓶", "体温计缩口", "80 °C 热水浴", "机械停表", "太阳能海水淡化"):
         assert kw in lesson_src, f"FallLesson.rs missing expected curriculum enrichment: {kw}"
 
-    # Validate LessonQaCatalog covers all 22 G8A synchronized lessons
+    # Validate LessonQaCatalog covers all 22 G8A synchronized lessons (QA, Pitfalls, QA Chips)
     qa_src = (kit / "src/LessonQaCatalog.rs").read_text(encoding="utf-8-sig")
-    fall_qa_block = qa_src.split("FallWrongHint", 1)[0]
+    fall_qa_block = qa_src.split("FallPitfalls", 1)[0]
     fall_qa_ids = {int(n) for n in re.findall(r"if \(sec == (\d+)\)", fall_qa_block)}
     assert fall_qa_ids == set(range(22)), f"LessonQaCatalog FallLessonQa missing sections: {set(range(22)) ^ fall_qa_ids}"
 
-    # Validate Studio G8A deep-link fixes & 15-tag Chinese badge parity
+    fall_pit_block = qa_src.split("FallPitfalls", 1)[1].split("FallQaChips", 1)[0]
+    fall_pit_ids = {int(n) for n in re.findall(r"if \(sec == (\d+)\)", fall_pit_block)}
+    assert fall_pit_ids == set(range(22)), f"LessonQaCatalog FallPitfalls missing sections: {set(range(22)) ^ fall_pit_ids}"
+
+    # Validate live animations & UI focus-card / tab wiring
+    lesson_diag = (kit / "src/LessonDiagram.rs").read_text(encoding="utf-8-sig")
+    assert "void StepAnim(float dt)" in lesson_diag, "LessonDiagram.rs missing StepAnim(float dt)"
+
     studio_data = root / "apps/EnjoyClass_Studio/Data"
+    main_rs = (studio_data / "MainWindow.rs").read_text(encoding="utf-8-sig")
+    assert main_rs.count("        SwitchRoute(0);") == 1, "MainWindow.rs startup marker mismatch"
+    assert "StudyDiagram.StepAnim(dt)" in main_rs, "MainWindow.rs missing StudyDiagram.StepAnim(dt) hook"
+
+    main_xaml = (studio_data / "MainWindow.xaml").read_text(encoding="utf-8-sig")
+    xaml_names = set(re.findall(r'x:Name="([^"]+)"', main_xaml))
+    rs_props = set(re.findall(r"public string ([A-Za-z0-9_]+) \{ get; set; \}", main_rs))
+    collisions = xaml_names & rs_props
+    assert not collisions, f"MainWindow x:Name / property collisions detected: {collisions}"
+    for req_name in ("StudyPitfall", "BtnLessonCapstone", "BtnLessonTabQuiz", "BtnLessonTabQa", "PanelLessonQaTab", "BtnLessonQaChip0"):
+        assert req_name in xaml_names, f"MainWindow.xaml missing G8A focus/Q&A element: {req_name}"
+
     lesson_ctrl = (studio_data / "Study/LessonFlowController.rs").read_text(encoding="utf-8-sig")
     assert "OpenReferenceLabSafe()" in lesson_ctrl and "lab >= 40" in lesson_ctrl and "lab >= 20" in lesson_ctrl, \
         "LessonFlowController missing OpenReferenceLabSafe routing for Ch2/Ch4 sub-modes"
-    assert "LessonQaCatalog.FallWrongHint" in lesson_ctrl and "LessonQaCatalog.FallLessonQa" in lesson_ctrl, \
-        "LessonFlowController not wired to LessonQaCatalog"
+    assert "LessonQaCatalog.FallWrongHint" in lesson_ctrl and "LessonQaCatalog.FallPitfalls" in lesson_ctrl, \
+        "LessonFlowController not wired to LessonQaCatalog pitfalls & anti-spoiler hints"
 
     capstone_ctrl = (studio_data / "Study/CapstoneBenchController.rs").read_text(encoding="utf-8-sig")
     assert "OpenReferenceLabSafe()" in capstone_ctrl, "CapstoneBenchController BtnExtraReference not routed via OpenReferenceLabSafe"
@@ -134,7 +153,8 @@ def main() -> None:
 
     print(
         f"OK: {len(concepts)} concepts, {len(cpp_tags)} C++ & UI book/badge tags, {len(edition_files)} editions, "
-        f"{len(rule_tags)} tutor rule sets, {total_items} transfer items, 22 lessons + 22 Q&A, and safe lab links validated."
+        f"{len(rule_tags)} tutor rule sets, {total_items} transfer items, 22 lessons + 22 Q&A/pitfalls, "
+        f"animated diagrams, dual focus cards, and zero XAML collisions validated."
     )
 
 
