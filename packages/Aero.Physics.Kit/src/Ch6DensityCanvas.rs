@@ -5,10 +5,18 @@ import Aero.UI;
 import RealScript.Math;
 
 // Chapter 6 (Physical Properties of Matter) modular renderer for SpringLabCanvas.
-public class Ch6DensityCanvas
+public class Ch6DensityRenderer
 {
-    public static void Render(DrawingContext dc, float w, float h, int subMode, float gravity, float paramA, float paramB, bool toggleA, bool toggleB, int modeTag, float animClock)
+    public static void Render(DrawingContext dc, SpringLabCanvas c, float w, float h)
     {
+        int subMode = c.SubMode;
+        float gravity = c.Gravity;
+        float paramA = c.ParamA;
+        float paramB = c.ParamB;
+        bool toggleA = c.ToggleA;
+        bool toggleB = c.ToggleB;
+        int modeTag = c.ModeTag;
+        float animClock = c.AnimClock;
         uint cyan = ParseUtil.ParseColor("#FF38D9F5");
         uint amber = ParseUtil.ParseColor("#FFFFB65E");
         uint teal = ParseUtil.ParseColor("#FF4CDCC9");
@@ -33,7 +41,7 @@ public class Ch6DensityCanvas
             float sway = Math.Sinf(animClock * 2.2f) * 0.008f;
             float tilt = Math.Clampf(netLeftMinusRight * 0.03f + sway, -0.14f, 0.14f);
             float dy = Math.Sinf(tilt) * 125.0f;
-            SpringCanvasHelper.DrawBackdrop(dc, w, h, gravity, panSwapped ? "6.1 托盘天平 · 左码右物放反纠偏 (m物 = m码 - m游)" : "6.1 托盘天平 · 质量不变性对照台");
+            c.DrawBackdrop(dc, w, h, panSwapped ? "6.1 托盘天平 · 左码右物放反纠偏 (m物 = m码 - m游)" : "6.1 托盘天平 · 质量不变性对照台");
 
             float cx = w * 0.36f;
             float by = h * 0.52f;
@@ -103,7 +111,7 @@ public class Ch6DensityCanvas
             float rho = gasMode ? (1.43f / (float)denom) : 8.9f;
             float m = gasMode ? (14.3f / (float)denom) : (178.0f / (float)denom);
             float v = gasMode ? 10.0f : (m / rho);
-            SpringCanvasHelper.DrawBackdrop(dc, w, h, gravity, gasMode ? "6.2 钢瓶氧气用去一半 · V 不变故 ρ 减半" : (showHollow ? "6.2 实心斜率 vs 空心铜球鉴别 (ρ均 < ρ铜)" : "6.2 激光切割 · m-V 斜率点阵台"));
+            c.DrawBackdrop(dc, w, h, gasMode ? "6.2 钢瓶氧气用去一半 · V 不变故 ρ 减半" : (showHollow ? "6.2 实心斜率 vs 空心铜球鉴别 (ρ均 < ρ铜)" : "6.2 激光切割 · m-V 斜率点阵台"));
 
             float bw = gasMode ? 90.0f : (152.0f / Math.Sqrtf((float)denom));
             float bh = gasMode ? 120.0f : (104.0f / Math.Sqrtf((float)denom));
@@ -127,8 +135,8 @@ public class Ch6DensityCanvas
             float oy = h * 0.80f;
             float aw = w * 0.48f;
             float ah = h * 0.56f;
-            SpringCanvasHelper.DrawArrow(dc, ox, oy, ox + aw, oy, ink, 2.0f);
-            SpringCanvasHelper.DrawArrow(dc, ox, oy, ox, oy - ah, ink, 2.0f);
+            c.DrawArrow(dc, ox, oy, ox + aw, oy, ink, 2.0f);
+            c.DrawArrow(dc, ox, oy, ox, oy - ah, ink, 2.0f);
             dc.DrawText(gasMode ? "V (L)" : "V (cm^3)", ox + aw - 56.0f, oy + 20.0f, 68.0f, 18.0f, "Droid Sans Fallback", 12.0f, muted);
             dc.DrawText("m (g)", ox - 48.0f, oy - ah - 4.0f, 48.0f, 18.0f, "Droid Sans Fallback", 12.0f, muted);
             int ti = 0;
@@ -181,7 +189,7 @@ public class Ch6DensityCanvas
                 float mTotal = 55.0f;
                 float vPoured = (mTotal - residG) / 1.10f;
                 float rhoWrong = mTotal / vPoured;
-                SpringCanvasHelper.DrawBackdrop(dc, w, h, gravity, "6.3 盐水测密度 · 杯壁残液误差与差值法消偏");
+                c.DrawBackdrop(dc, w, h, "6.3 盐水测密度 · 杯壁残液误差与差值法消偏");
                 float cx = w * 0.28f;
                 float cy = h * 0.52f;
                 dc.StrokeRoundedRect(cx - 52.0f, cy - 60.0f, 104.0f, 118.0f, 6.0f, 6.0f, steel, 2.2f);
@@ -202,7 +210,7 @@ public class Ch6DensityCanvas
             float vMeas = 20.0f + bubbleV;
             float rhoMeas = mMeas / vMeas;
             float errPct = (rhoMeas - 2.70f) / 2.70f * 100.0f;
-            SpringCanvasHelper.DrawBackdrop(dc, w, h, gravity, "6.3 测密度误差 · 水膜与气泡显微台");
+            c.DrawBackdrop(dc, w, h, "6.3 测密度误差 · 水膜与气泡显微台");
 
             float cx = w * 0.30f;
             float cy = h * 0.50f;
@@ -229,7 +237,7 @@ public class Ch6DensityCanvas
         }
 
         // 6.4 Attributes matrix
-        SpringCanvasHelper.DrawBackdrop(dc, w, h, gravity, "6.4 物质的物理属性 · 工程选材对比矩阵");
+        c.DrawBackdrop(dc, w, h, "6.4 物质的物理属性 · 工程选材对比矩阵");
         string[] rows = "导电/导热|弹性|硬度|磁性|透光性".Split("|");
         string[] best = "铜/铝 (导体/锅底)，塑料/木头 (绝缘/锅柄)|弹簧钢/橡胶 (缓冲/测力)|金刚石 (玻璃刀)，铅 (较软)|铁/钴/镍 (铁磁性)|玻璃/亚克力 (窗镜)".Split("|");
         int ri = 0;

@@ -5,24 +5,33 @@ import Aero.UI;
 import RealScript.Math;
 
 // Chapter 9 (Pressure & Buoyancy) modular renderer + F_buoy(h) direct plot drag mapper.
-public class Ch9FluidCanvas
+public class Ch9FluidRenderer
 {
-    public static bool TryMapPlotToDepthCm(float w, float h, float localX, out float depthCm)
+    public static float TryMapPlotToDepthCm(float x, float y, float w, float h)
     {
         float ox = w * 0.44f;
+        float oy = h * 0.78f;
         float aw = w * 0.48f;
-        if (localX >= ox - 12.0f && localX <= ox + aw + 12.0f)
-        {
-            float norm = Math.Clampf((localX - ox) / (aw * 0.92f), 0.0f, 1.0f);
-            depthCm = Math.Clampf(norm * 30.0f, 0.0f, 30.0f);
-            return true;
-        }
-        depthCm = 0.0f;
-        return false;
+        float ah = h * 0.50f;
+        float plotW = aw * 0.92f;
+        if (plotW < 20.0f) { return -1.0f; }
+        if (x < ox - 12.0f || x > ox + plotW + 14.0f) { return -1.0f; }
+        if (y < oy - ah - 24.0f || y > oy + 24.0f) { return -1.0f; }
+        float t = Math.Clampf((x - ox) / plotW, 0.0f, 1.0f);
+        int halfSteps = (int)(t * 60.0f + 0.5f);
+        return (float)halfSteps * 0.5f;
     }
 
-    public static void Render(DrawingContext dc, float w, float h, int subMode, float gravity, float paramA, float paramB, bool toggleA, bool toggleB, int modeTag, float animClock)
+    public static void Render(DrawingContext dc, SpringLabCanvas c, float w, float h)
     {
+        int subMode = c.SubMode;
+        float gravity = c.Gravity;
+        float paramA = c.ParamA;
+        float paramB = c.ParamB;
+        bool toggleA = c.ToggleA;
+        bool toggleB = c.ToggleB;
+        int modeTag = c.ModeTag;
+        float animClock = c.AnimClock;
         uint cyan = ParseUtil.ParseColor("#FF38D9F5");
         uint amber = ParseUtil.ParseColor("#FFFFB65E");
         uint teal = ParseUtil.ParseColor("#FF4CDCC9");
@@ -43,7 +52,7 @@ public class Ch9FluidCanvas
             float fPress = pMode == 0 ? gVal : (pMode == 1 ? gVal * Math.Cosf(deg * 0.01745329252f) : (pMode == 2 ? gVal + extra : extra));
             float pa = fPress / area;
             string mName = pMode == 0 ? "水平自由放置" : (pMode == 1 ? "斜面放置 (" + LabPresetsCatalog.Fmt1(deg) + "°)" : (pMode == 2 ? "手向下按压" : "水平压竖直墙"));
-            SpringCanvasHelper.DrawBackdrop(dc, w, h, gravity, "9.1 固体压强 · 压力 F_压 与重力 G 分离对照");
+            c.DrawBackdrop(dc, w, h, "9.1 固体压强 · 压力 F_压 与重力 G 分离对照");
 
             dc.DrawText("模式：" + mName, 44.0f, 76.0f, 300.0f, 22.0f, "Droid Sans Fallback", 15.0f, cyan);
             dc.DrawText("重力 G = " + LabPresetsCatalog.Fmt1(gVal) + " N", 44.0f, 114.0f, 240.0f, 22.0f, "Droid Sans Fallback", 14.5f, amber);
@@ -70,8 +79,8 @@ public class Ch9FluidCanvas
                 float wallX = vx + vw - 44.0f;
                 dc.FillRect(wallX, 102.0f, 22.0f, h - 156.0f, steel);
                 dc.FillRoundedRect(wallX - 54.0f, h * 0.48f - 28.0f, 52.0f, 56.0f, 5.0f, 5.0f, amber);
-                SpringCanvasHelper.DrawArrow(dc, wallX - 134.0f, h * 0.48f, wallX - 56.0f, h * 0.48f, cyan, 3.2f);
-                SpringCanvasHelper.DrawArrow(dc, wallX - 28.0f, h * 0.48f, wallX - 28.0f, h * 0.48f + 56.0f, amber, 2.4f);
+                c.DrawArrow(dc, wallX - 134.0f, h * 0.48f, wallX - 56.0f, h * 0.48f, cyan, 3.2f);
+                c.DrawArrow(dc, wallX - 28.0f, h * 0.48f, wallX - 28.0f, h * 0.48f + 56.0f, amber, 2.4f);
                 dc.DrawText("墙面压力仅由水平推力决定", vx + 16.0f, h - 62.0f, vw - 32.0f, 20.0f, "Droid Sans Fallback", 12.0f, teal);
             }
             else
@@ -82,7 +91,7 @@ public class Ch9FluidCanvas
                 float brickW = toggleA ? 46.0f : 96.0f;
                 float brickH = toggleA ? 78.0f : 42.0f;
                 dc.FillRoundedRect(vcx - brickW * 0.5f, spY - brickH + dent, brickW, brickH, 5.0f, 5.0f, amber);
-                SpringCanvasHelper.DrawArrow(dc, vcx, spY - brickH + dent - 32.0f, vcx, spY - brickH + dent - 2.0f, cyan, 2.8f);
+                c.DrawArrow(dc, vcx, spY - brickH + dent - 32.0f, vcx, spY - brickH + dent - 2.0f, cyan, 2.8f);
                 dc.DrawText("海绵凹陷深度随压强 p 增大而加深", vx + 16.0f, h - 50.0f, vw - 32.0f, 18.0f, "Droid Sans Fallback", 11.5f, cyan);
             }
             return;
@@ -95,7 +104,7 @@ public class Ch9FluidCanvas
             float rho = Math.Clampf(paramB, 800.0f, 1400.0f);
             bool leakFault = toggleA;
             float pa = rho * gravity * (depthCm / 100.0f);
-            SpringCanvasHelper.DrawBackdrop(dc, w, h, gravity, leakFault ? "9.2 微压计漏气排查 · 橡皮膜漏气则 U 形管液面差 Δh=0!" : "9.2 异形连通器 · 等深处 p = ρgh 完全一致");
+            c.DrawBackdrop(dc, w, h, leakFault ? "9.2 微压计漏气排查 · 橡皮膜漏气则 U 形管液面差 Δh=0!" : "9.2 异形连通器 · 等深处 p = ρgh 完全一致");
             float baseY = h * 0.78f;
             float fillH = depthCm * 2.5f;
             float vx0 = w * 0.17f;
@@ -160,7 +169,7 @@ public class Ch9FluidCanvas
             bool bernoulli = toggleB;
             if (bernoulli)
             {
-                SpringCanvasHelper.DrawBackdrop(dc, w, h, gravity, "9.3 流体压强与流速关系 · 机翼升力与高铁安全线");
+                c.DrawBackdrop(dc, w, h, "9.3 流体压强与流速关系 · 机翼升力与高铁安全线");
                 float wx = w * 0.44f;
                 float wy = h * 0.50f;
                 // True cambered airfoil via DrawPath
@@ -172,7 +181,7 @@ public class Ch9FluidCanvas
                 dc.DrawLine(64.0f, wy + 52.0f, w - 64.0f, wy + 52.0f, amber, 2.0f);
                 dc.FillEllipse(64.0f + fFast * (w - 128.0f), wy - 42.0f, 5.0f, 5.0f, cyan);
                 dc.FillEllipse(64.0f + fSlow * (w - 128.0f), wy + 52.0f, 5.0f, 5.0f, amber);
-                SpringCanvasHelper.DrawArrow(dc, wx, wy - 14.0f, wx, wy - 88.0f, teal, 3.6f);
+                c.DrawArrow(dc, wx, wy - 14.0f, wx, wy - 88.0f, teal, 3.6f);
                 dc.DrawText("上表面凸起：流速快 → 压强小", 64.0f, wy - 76.0f, 240.0f, 20.0f, "Droid Sans Fallback", 13.5f, cyan);
                 dc.DrawText("下表面平缓：流速慢 → 压强大", 64.0f, wy + 62.0f, 240.0f, 20.0f, "Droid Sans Fallback", 13.5f, amber);
                 dc.DrawText("上下压强差产生向上升力！高铁站台安全线同理防压向列车。", 64.0f, h - 56.0f, w - 128.0f, 22.0f, "Droid Sans Fallback", 13.5f, teal);
@@ -183,7 +192,7 @@ public class Ch9FluidCanvas
             bool cupSealed = toggleA;
             float dp = cupSealed ? 0.0f : (pOut - pIn);
             float mmHg = (pOut * 1000.0f) / (13600.0f * gravity) * 1000.0f;
-            SpringCanvasHelper.DrawBackdrop(dc, w, h, gravity, "9.3 大气压与压差 · 外部气压压入而非“吸力”");
+            c.DrawBackdrop(dc, w, h, "9.3 大气压与压差 · 外部气压压入而非“吸力”");
 
             // Lifelike cup + straw + ambient atmosphere push arrows
             float cx = w * 0.28f;
@@ -196,8 +205,8 @@ public class Ch9FluidCanvas
             }
             else
             {
-                SpringCanvasHelper.DrawArrow(dc, cx - 36.0f, cupB - 156.0f, cx - 36.0f, cupB - 90.0f, amber, 2.6f);
-                SpringCanvasHelper.DrawArrow(dc, cx + 36.0f, cupB - 156.0f, cx + 36.0f, cupB - 90.0f, amber, 2.6f);
+                c.DrawArrow(dc, cx - 36.0f, cupB - 156.0f, cx - 36.0f, cupB - 90.0f, amber, 2.6f);
+                c.DrawArrow(dc, cx + 36.0f, cupB - 156.0f, cx + 36.0f, cupB - 90.0f, amber, 2.6f);
             }
             // Straw + rising liquid column driven by dp
             dc.StrokeRoundedRect(cx - 10.0f, 78.0f, 20.0f, cupB - 96.0f, 3.0f, 3.0f, ink, 1.8f);
@@ -225,7 +234,7 @@ public class Ch9FluidCanvas
             float gOverflow = cupNotFull ? Math.Clampf(fBuoy - 2.0f, 0.0f, 40.0f) : fBuoy;
             float gBlock = 2.0f * gravity;
             float scaleN = Math.Clampf(gBlock - fBuoy, 0.0f, 40.0f);
-            SpringCanvasHelper.DrawBackdrop(dc, w, h, gravity, cupNotFull ? "9.4 溢水杯未装满故障 · G排 偏小导致误判!" : "9.4 绞车浮力实验 · 拖动右侧曲线点观察浸没平台");
+            c.DrawBackdrop(dc, w, h, cupNotFull ? "9.4 溢水杯未装满故障 · G排 偏小导致误判!" : "9.4 绞车浮力实验 · 拖动右侧曲线点观察浸没平台");
 
             float tx = 64.0f;
             float ty = 136.0f;
@@ -241,8 +250,8 @@ public class Ch9FluidCanvas
             float oy = h * 0.78f;
             float aw = w * 0.48f;
             float ah = h * 0.50f;
-            SpringCanvasHelper.DrawArrow(dc, ox, oy, ox + aw, oy, ink, 2.0f);
-            SpringCanvasHelper.DrawArrow(dc, ox, oy, ox, oy - ah, ink, 2.0f);
+            c.DrawArrow(dc, ox, oy, ox + aw, oy, ink, 2.0f);
+            c.DrawArrow(dc, ox, oy, ox, oy - ah, ink, 2.0f);
             dc.DrawText("h (cm)", ox + aw - 44.0f, oy + 20.0f, 50.0f, 16.0f, "Droid Sans Fallback", 11.5f, muted);
             dc.DrawText("F浮 (N)", ox - 48.0f, oy - ah - 6.0f, 52.0f, 16.0f, "Droid Sans Fallback", 11.5f, muted);
             float fMax = rho * gravity * 0.001f;
@@ -285,7 +294,7 @@ public class Ch9FluidCanvas
         bool iceMode = toggleB;
         if (iceMode)
         {
-            SpringCanvasHelper.DrawBackdrop(dc, w, h, gravity, "9.5 冰块熔化液面变化对照 · 纯水不变 vs 盐水上升");
+            c.DrawBackdrop(dc, w, h, "9.5 冰块熔化液面变化对照 · 纯水不变 vs 盐水上升");
             float lx = w * 0.24f;
             float rx = w * 0.70f;
             float bBot = h - 76.0f;
@@ -304,7 +313,7 @@ public class Ch9FluidCanvas
             dc.DrawText("V排 = m/ρ盐 < V化水", rx - 66.0f, bBot + 36.0f, 160.0f, 18.0f, "Droid Sans Fallback", 11.5f, teal);
             return;
         }
-        SpringCanvasHelper.DrawBackdrop(dc, w, h, gravity, "9.5 浮沉排液比较 · 船载石块抛入水池与密度计");
+        c.DrawBackdrop(dc, w, h, "9.5 浮沉排液比较 · 船载石块抛入水池与密度计");
         dc.DrawText("沉底铁块 V排 = 1.20 L (F浮 = " + LabPresetsCatalog.Fmt1(1.2f * gravity) + " N)", 46.0f, 76.0f, 340.0f, 22.0f, "Droid Sans Fallback", 13.5f, cyan);
         dc.DrawText("漂浮木塞 V排 = 0.01 L (F浮 = " + LabPresetsCatalog.Fmt2(0.01f * gravity) + " N)", 46.0f, 104.0f, 340.0f, 22.0f, "Droid Sans Fallback", 13.5f, muted);
         dc.DrawText("船载 2 kg 石块：V排1 = 2.00 L", 46.0f, 150.0f, 260.0f, 22.0f, "Droid Sans Fallback", 14.5f, amber);
