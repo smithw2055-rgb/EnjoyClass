@@ -10,7 +10,7 @@ namespace enjoyclass::chem {
 
 // Covers Chapter 8 (常见的酸、碱、盐) & Chapter 9 (化学与社会发展), Stage 3:
 // - chem_ch08_ph_indicator: pH 0-14, wet pH paper dilution error, conc H2SO4 dilution safety alert
-// - chem_ch08_neutralization (Hard Gate): NaOH + HCl pH-V titration curve, ΔT peak, H+ + OH- -> H2O ion ledger
+// - chem_ch08_neutralization (Hard Gate): 20 mL 1.0 mol/L NaOH + V mL 1.0 mol/L HCl pH-V curve, ΔT peak, H+ + OH- -> H2O ion ledger
 // - chem_ch08_metathesis_purify (Hard Gate): Na2CO3 salt-not-base, metathesis ↓/↑/H2O matrix, purification 3 redlines
 // - chem_bench_901..904: Ch9 Energy / Materials (Organic vs Inorganic Carbon sort) / Health / Environment
 class AcidBaseSaltEngine final : public IChemLabEngine {
@@ -47,7 +47,7 @@ private:
     bool waterIntoAcid_ = false;
     bool phChecked_ = false;
 
-    // 8.2 Neutralization titration (Hard Gate): 20 mL 0.1 mol/L NaOH + V mL 0.1 mol/L HCl
+    // 8.2 Neutralization titration (Hard Gate): 20 mL 1.0 mol/L NaOH + V mL 1.0 mol/L HCl
     double hclAddedMl_ = 0.0; // 0..40 mL, equivalence at 20.0 mL
     bool neutPredLocked_ = false;
     int neutObservedMask_ = 0; // bit0=V<15, bit1=V==20, bit2=V>25

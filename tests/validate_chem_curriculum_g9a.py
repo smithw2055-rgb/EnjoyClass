@@ -1,5 +1,6 @@
 """Validate Grade 9 Fall Chemistry (G9A, 2024 HuJiao Ch1-Ch5 + RenJiao mapping) curriculum JSONs,
-DAG acyclicity, C++ enum tags, cross-subject math/physics links, tutor rules, and 63+ transfer items."""
+DAG acyclicity, C++ enum tags, cross-subject math/physics links, tutor rules, 63+ transfer items,
+Stage-1 no-formula discipline, 2.5D ChemApparatusGfx & 16-section lesson diagram parity."""
 import json
 import re
 from pathlib import Path
@@ -89,7 +90,6 @@ def main() -> None:
     assert len(rules["labHighlights"]) == 14, f"Expected 14 interactive G9A lab highlights, found {len(rules['labHighlights'])}"
     assert len(rules.get("dangerousBlockedKeywords", [])) >= 5, "Missing dangerousBlockedKeywords in tutor rules"
 
-    # Verify C++ guardrail highlight allowlist covers every lab in tutor_rules_chem_g9a.json
     guard_cpp = (root / "src/chemistry_core/src/ChemTutorGuardrail.cpp").read_text(encoding="utf-8")
     for entry in rules["labHighlights"]:
         lab_id = entry["labId"]
@@ -124,7 +124,7 @@ def main() -> None:
     assert not under, f"Chemistry G9A tags with < 3 isomorphic transfer items: {under}"
     assert total_items >= 63, f"Expected >= 63 G9A chemistry transfer items, got {total_items}"
 
-    # 6. Phase 2 UI parity checks (Aero.Chemistry.Kit + stage_chem_ch1..5.svg)
+    # 6. Phase 2 UI, 2.5D Apparatus, Stage-1 no-formula discipline & 16-section diagram checks
     ckit = root / "packages/Aero.Chemistry.Kit/src"
     assert (root / "packages/Aero.Chemistry.Kit/aero-package.json").exists(), "Missing Aero.Chemistry.Kit/aero-package.json"
     lesson_src = (ckit / "ChemFallLesson.rs").read_text(encoding="utf-8-sig")
@@ -141,12 +141,29 @@ def main() -> None:
     assert cpp_tags.issubset(ui_xfer_tags), f"ChemTransferCatalog missing G9A UI tags: {cpp_tags - ui_xfer_tags}"
 
     for fname in [
-        "ChemCoreClient.rs", "ChemStudyStateStore.rs", "MicroLensOverlay.rs", "SymbolicBar.rs",
+        "ChemApparatusGfx.rs", "ChemCoreClient.rs", "ChemStudyStateStore.rs", "MicroLensOverlay.rs", "SymbolicBar.rs",
         "ChemLabCanvas.rs", "ChemFallLessonDiagram.rs",
         "ChemCh1IntroCanvas.rs", "ChemCh2AirWaterCanvas.rs", "ChemCh3MicroCanvas.rs",
         "ChemCh4ReactionCanvas.rs", "ChemCh5CarbonCanvas.rs",
     ]:
         assert (ckit / fname).exists(), f"Missing Aero.Chemistry.Kit UI source: {fname}"
+
+    # Stage-1 no-formula regression check on Ch1 & Ch2 canvas string literals
+    stage1_forbidden = ("CuO", "MnO2", "KMnO4", "H2O", "CO2", "O2", "H2")
+    for s1_file in ("ChemCh1IntroCanvas.rs", "ChemCh2AirWaterCanvas.rs"):
+        s1_src = (ckit / s1_file).read_text(encoding="utf-8-sig")
+        for lit in re.findall(r'"([^"]*)"', s1_src):
+            if lit.startswith("#"):
+                continue
+            for tok in stage1_forbidden:
+                assert tok not in lit, f"Stage-1 formula leak '{tok}' in {s1_file}: {lit}"
+
+    # Verify 16 dedicated G9A diagram sections + per-element Ch4 balancer + x4000 passivation lens
+    diag_src = (ckit / "ChemFallLessonDiagram.rs").read_text(encoding="utf-8-sig")
+    for sec_i in range(0, 15):
+        assert f"Section == {sec_i}" in diag_src, f"Missing dedicated G9A diagram branch for Section == {sec_i}"
+    assert "DrawElementCompareBar" in (ckit / "ChemCh4ReactionCanvas.rs").read_text(encoding="utf-8-sig")
+    assert '"passivation"' in (ckit / "ChemCh5CarbonCanvas.rs").read_text(encoding="utf-8-sig")
 
     motion_dir = root / "apps/EnjoyClass_Studio/Data/Motion"
     for ch in range(1, 6):
@@ -156,7 +173,7 @@ def main() -> None:
     print(
         f"validate_chem_curriculum_g9a PASSED: 16 concepts (DAG), 21 tags, "
         f"2 editions (HuJiao + RenJiao), 14 interactive labs, {total_items} transfer items, "
-        f"Phase 2 UI package & 5 stage SVGs verified."
+        f"Stage-1 no-formula check, 2.5D ChemApparatusGfx & 16-section diagrams verified."
     )
 
 

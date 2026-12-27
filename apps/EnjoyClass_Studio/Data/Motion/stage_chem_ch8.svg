@@ -1,11 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
-  <line x1="48" y1="376" x2="792" y2="376" stroke="#2c4962" stroke-width="1.6"/>
-  <g id="titration_burette" data-pivot="260,220">
-    <rect x="246" y="76" width="28" height="170" rx="4" fill="#102234" stroke="#38e2ff" stroke-width="1.8"/>
-    <rect x="196" y="266" width="128" height="98" rx="12" fill="#102234" stroke="#b26bff" stroke-width="2"/>
+  <defs>
+    <linearGradient id="titGlass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c4f3ff" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#38e2ff" stop-opacity="0.16"/>
+    </linearGradient>
+  </defs>
+  <line x1="48" y1="376" x2="792" y2="376" stroke="#2c4962" stroke-width="1.8"/>
+  <g id="titration_burette" data-pivot="240,220">
+    <rect x="136" y="72" width="8" height="300" rx="3" fill="#5c778e"/>
+    <rect x="112" y="364" width="168" height="12" rx="4" fill="#2a3e52"/>
+    <rect x="228" y="68" width="24" height="162" rx="4" fill="url(#titGlass)" stroke="#38e2ff" stroke-width="1.8"/>
+    <rect x="220" y="238" width="40" height="10" rx="4" fill="#184a64" stroke="#38e2ff" stroke-width="1.4"/>
+    <path d="M 218 270 L 262 270 L 258 296 L 296 356 Q 298 366 284 366 L 196 366 Q 182 366 184 356 L 222 296 Z" fill="url(#titGlass)" stroke="#38e2ff" stroke-width="1.8"/>
+    <polygon points="204,322 276,322 292,360 188,360" fill="#ec4899" fill-opacity="0.62"/>
   </g>
   <g id="ph_curve" data-pivot="580,220">
-    <rect x="440" y="106" width="280" height="236" rx="12" fill="#102234" stroke="#3fe0c0" stroke-width="1.8"/>
-    <polyline points="464,148 566,164 584,306 696,320" fill="none" stroke="#3fe0c0" stroke-width="2.8"/>
+    <rect x="404" y="96" width="352" height="252" rx="12" fill="#102234" stroke="#3fe0c0" stroke-width="1.8"/>
+    <line x1="432" y1="222" x2="732" y2="222" stroke="#3fe0c0" stroke-dasharray="5,4" stroke-opacity="0.5"/>
+    <polyline points="432,126 566,144 584,306 732,324" fill="none" stroke="#38e2ff" stroke-width="3"/>
+    <circle cx="575" cy="222" r="7" fill="#ffb65e"/>
   </g>
 </svg>

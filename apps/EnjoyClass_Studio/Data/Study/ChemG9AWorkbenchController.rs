@@ -8,9 +8,9 @@ import RealScript.Math;
 
 // Unified controller for Jiangsu Grade-9 Fall & Spring Chemistry (2024/2025 HuJiao Ch1-Ch9 + RenJiao mapping):
 // - G9A (Ch1-5, 16 lessons + 9 capstones + 21 misconceptions) & G9B (Ch6-9, 13 lessons + 6 capstones + 16 misconceptions)
-// - Synchronized lesson reader with animated ChemFallLessonDiagram, 3 observation cases, Check+Transfer quizzes & hard gates
-// - 3-column interactive Macro-Micro-Symbolic workbench driving ChemLabCanvas + MicroLensOverlay + SymbolicBar
-// - Chemistry Misconception Book view (reusing PanelMisconceptionBook) with direct jump-to-lab & Physics cross-subject links.
+// - Synchronized lesson reader with 29-section ChemFallLessonDiagram, 3 observation cases, Check+Transfer quizzes & hard gates
+// - 3-column interactive Macro-Micro-Symbolic workbench driving lifelike 2.5D ChemLabCanvas + MicroLensOverlay + SymbolicBar
+// - Semantic C++ controlId dispatch, Stage-1 no-formula discipline, all 37 misconception tags reachable, & 3-tier Socratic tutor.
 public class ChemG9AWorkbenchController
 {
     private MainWindow _win;
@@ -33,6 +33,7 @@ public class ChemG9AWorkbenchController
 
     private int _capIdx = 0;
     private bool _predLocked = false;
+    private int _socraticTier = 1;
 
     public ChemG9AWorkbenchController(MainWindow win)
     {
@@ -147,15 +148,17 @@ public class ChemG9AWorkbenchController
         ToggleA = false;
         ToggleB = false;
         ModeTag = 0;
-        ParamA = Chapter == 6 ? 2.0f : (Chapter == 7 ? 6.0f : (Chapter == 8 ? (SubMode == 0 ? 2.0f : 4.0f) : 1.0f));
+        ParamA = Chapter == 6 ? 1.0f : (Chapter == 7 ? 6.0f : (Chapter == 8 ? (SubMode == 0 ? 2.0f : 0.0f) : 1.0f));
         ParamB = 0.0f;
         _predLocked = false;
+        _socraticTier = 1;
         int sec = SpringSectionForLab(Chapter, SubMode);
         StoreB.SelectSection(sec);
         ActiveTag = SpringTagFor(Chapter, SubMode);
         CoreClient.SwitchLab(StoreB.CurrentLesson.LabId, Chapter);
         _win.HideAllPanels();
         if (_win.PanelChemG9AWorkbench != null) { _win.PanelChemG9AWorkbench.Visibility = Visibility.Visible; }
+        if (_win.ChemTutorMsg != null) { _win.ChemTutorMsg.Text = CoreClient.GetSocraticReply(ActiveTag, 1); }
         SyncCanvas();
         _win.SyncUnifiedChrome();
         BindingEngine.Flush();
@@ -279,6 +282,44 @@ public class ChemG9AWorkbenchController
         return 5;
     }
 
+    private void SyncDynamicActiveTag()
+    {
+        string next = ChemTermMode == 1 ? SpringTagFor(Chapter, SubMode) : PrimaryTagFor(Chapter, SubMode);
+        // Surface secondary misconception tags dynamically when student explores corresponding contrast/fault states
+        if (Chapter == 1 && SubMode == 1 && (ModeTag % 2 == 1)) { next = "M_CHEM_PROP_VS_CHANGE"; }
+        else if (Chapter == 2 && SubMode == 0 && !ToggleA && !ToggleB && (ModeTag % 2 == 1)) { next = "M_CHEM_AIR_MASS_VOL"; }
+        else if (Chapter == 2 && SubMode == 1 && ToggleA) { next = "M_CHEM_O2_FUEL"; }
+        else if (Chapter == 2 && SubMode == 2 && ToggleB) { next = "M_CHEM_SUCKBACK_ORDER"; }
+        else if (Chapter == 3 && SubMode == 0 && (ModeTag % 4 >= 2)) { next = "M_CHEM_MACRO_MICRO_MIX"; }
+        else if (Chapter == 4 && SubMode == 1 && ToggleA) { next = "M_CHEM_MASS_PHYS_APPLY"; }
+        else if (Chapter == 5 && SubMode == 1 && (ToggleB || (ModeTag % 4 == 1) || (ModeTag % 4 == 2))) { next = "M_CHEM_CO2_COLLECT_METHOD"; }
+        else if (Chapter == 6 && SubMode == 1 && ToggleA) { next = "M_CHEM_FE_HCL_FECL3"; }
+        else if (Chapter == 7 && SubMode == 2 && ToggleB) { next = "M_CHEM_EVAP_DRY_STOP"; }
+        else if (Chapter == 7 && SubMode == 2 && (ModeTag % 3 == 2)) { next = "M_CHEM_SATURATED_CONC"; }
+        else if (Chapter == 8 && SubMode == 0 && ToggleB) { next = "M_CHEM_CONC_H2SO4_DILUTE"; }
+        else if (Chapter == 8 && SubMode == 2 && (ModeTag % 3 != 0)) { next = "M_CHEM_PURIFY_NEW_IMPURITY"; }
+        else if (Chapter == 8 && SubMode == 2 && ToggleB) { next = "M_CHEM_NA2CO3_ALKALI"; }
+        if (next != ActiveTag)
+        {
+            ActiveTag = next;
+            _socraticTier = 1;
+        }
+    }
+
+    private int ModeCycleModulo()
+    {
+        if (Chapter == 1 && SubMode == 1) { return 2; }
+        if (Chapter == 2 && SubMode == 0) { return 2; }
+        if (Chapter == 2 && SubMode == 1) { return 4; }
+        if (Chapter == 2 && SubMode == 2) { return 2; }
+        if (Chapter == 3 && (SubMode == 0 || SubMode == 2)) { return 4; }
+        if (Chapter == 4 && SubMode == 2) { return 4; }
+        if (Chapter == 5 && SubMode == 1) { return 4; }
+        if (Chapter == 7 && SubMode == 0) { return 5; }
+        if (Chapter == 9 && SubMode == 2) { return 4; }
+        return 3;
+    }
+
     public void Wire()
     {
         // Lesson chapter & section tabs + G9A/G9B semester switch
@@ -324,13 +365,38 @@ public class ChemG9AWorkbenchController
                     int ionE = p <= 2 ? p : (p <= 4 ? 2 : (p <= 10 ? 10 : (p <= 13 ? 10 : 18)));
                     ParamB = ToggleA ? (float)ionE : (float)p;
                 }
-                DispatchCore("toggle_a", ToggleA ? 1.0f : 0.0f, "");
+                SyncDynamicActiveTag();
+                DispatchSemanticToggleA();
                 SyncCanvas();
             };
         }
-        if (_win.BtnChemToggleB != null) { _win.BtnChemToggleB.Click += (object s, RoutedEventArgs e) => { ToggleB = !ToggleB; DispatchCore("toggle_b", ToggleB ? 1.0f : 0.0f, ""); SyncCanvas(); }; }
-        if (_win.BtnChemModeCycle != null) { _win.BtnChemModeCycle.Click += (object s, RoutedEventArgs e) => { ModeTag = (ModeTag + 1) % 3; DispatchCore("mode_cycle", (float)ModeTag, ""); SyncCanvas(); }; }
-        if (_win.BtnChemMicroLens != null) { _win.BtnChemMicroLens.Click += (object s, RoutedEventArgs e) => { MicroLensOn = !MicroLensOn; SyncCanvas(); }; }
+        if (_win.BtnChemToggleB != null)
+        {
+            _win.BtnChemToggleB.Click += (object s, RoutedEventArgs e) => {
+                ToggleB = !ToggleB;
+                SyncDynamicActiveTag();
+                DispatchSemanticToggleB();
+                SyncCanvas();
+            };
+        }
+        if (_win.BtnChemModeCycle != null)
+        {
+            _win.BtnChemModeCycle.Click += (object s, RoutedEventArgs e) => {
+                int mod = ModeCycleModulo();
+                ModeTag = (ModeTag + 1) % mod;
+                // Reset coefficients to unbalanced state when cycling 4.3 reaction or 3.3 valence pair
+                if ((Chapter == 4 && SubMode == 2) || (Chapter == 3 && SubMode == 2))
+                {
+                    ParamA = 1.0f;
+                    ParamB = 1.0f;
+                    ToggleB = false;
+                }
+                SyncDynamicActiveTag();
+                DispatchSemanticModeCycle();
+                SyncCanvas();
+            };
+        }
+        if (_win.BtnChemMicroLens != null) { _win.BtnChemMicroLens.Click += (object s, RoutedEventArgs e) => { MicroLensOn = !MicroLensOn; DispatchCore("toggle_micro_lens", MicroLensOn ? 1.0f : 0.0f, ""); SyncCanvas(); }; }
         if (_win.BtnChemRecordEvidence != null) { _win.BtnChemRecordEvidence.Click += (object s, RoutedEventArgs e) => { RecordEvidence(); }; }
         if (_win.BtnChemPredA != null) { _win.BtnChemPredA.Click += (object s, RoutedEventArgs e) => { LockPrediction(1); }; }
         if (_win.BtnChemPredB != null) { _win.BtnChemPredB.Click += (object s, RoutedEventArgs e) => { LockPrediction(2); }; }
@@ -411,9 +477,11 @@ public class ChemG9AWorkbenchController
         ToggleA = false;
         ToggleB = false;
         ModeTag = 0;
-        ParamA = Chapter == 1 ? 0.0f : (Chapter == 3 && SubMode == 1 ? 11.0f : (Chapter == 3 && SubMode == 2 ? 2.0f : (Chapter == 4 && SubMode == 2 ? 4.0f : 1.0f)));
-        ParamB = Chapter == 1 ? 50.0f : (Chapter == 3 && SubMode == 1 ? 11.0f : (Chapter == 3 && SubMode == 2 ? 3.0f : (Chapter == 4 && SubMode == 2 ? 5.0f : 0.0f)));
+        // Start 3.3 valence builder & 4.3 equation balancer UNBALANCED (1, 1) so students actively solve them!
+        ParamA = Chapter == 1 ? 0.0f : (Chapter == 3 && SubMode == 1 ? 11.0f : (Chapter == 3 && SubMode == 2 ? 1.0f : (Chapter == 4 && SubMode == 2 ? 1.0f : (Chapter == 5 && SubMode == 2 ? 6.0f : 1.0f))));
+        ParamB = Chapter == 1 ? 50.0f : (Chapter == 3 && SubMode == 1 ? 11.0f : (Chapter == 3 && SubMode == 2 ? 1.0f : (Chapter == 4 && SubMode == 2 ? 1.0f : (Chapter == 5 && SubMode == 2 ? 4.5f : 0.0f))));
         _predLocked = false;
+        _socraticTier = 1;
         int sec = SectionForLab(Chapter, SubMode);
         Store.SelectSection(sec);
         ActiveTag = PrimaryTagFor(Chapter, SubMode);
@@ -421,6 +489,7 @@ public class ChemG9AWorkbenchController
 
         _win.HideAllPanels();
         if (_win.PanelChemG9AWorkbench != null) { _win.PanelChemG9AWorkbench.Visibility = Visibility.Visible; }
+        if (_win.ChemTutorMsg != null) { _win.ChemTutorMsg.Text = CoreClient.GetSocraticReply(ActiveTag, 1); }
         SyncCanvas();
         _win.SyncUnifiedChrome();
         BindingEngine.Flush();
@@ -738,31 +807,209 @@ public class ChemG9AWorkbenchController
 
     private void StepParamA(float delta)
     {
-        if (Chapter == 1) { ParamA = Math.Clampf(ParamA + delta * 5.0f, -30.0f, 30.0f); }
-        else if (Chapter == 2) { ParamA = Math.Clampf(ParamA + delta * 0.3f, 0.3f, 1.5f); }
+        if (Chapter == 1)
+        {
+            ParamA = Math.Clampf(ParamA + delta * 5.0f, -30.0f, 30.0f);
+            DispatchCore("view_angle_deg", ParamA, "");
+        }
+        else if (Chapter == 2)
+        {
+            ParamA = Math.Clampf(ParamA + delta * 0.3f, 0.3f, 1.5f);
+            if (SubMode == 0) { DispatchCore("dose_level", ParamA, ""); }
+            else { DispatchCore("elec_sec", Math.Clampf(ParamA * 20.0f, 10.0f, 60.0f), ""); }
+        }
         else if (Chapter == 3)
         {
             ParamA = Math.Clampf(ParamA + delta, 1.0f, SubMode == 2 ? 4.0f : 18.0f);
             if (SubMode == 1 && !ToggleA) { ParamB = ParamA; }
+            DispatchCore(SubMode == 1 ? "protons" : "cation_sub", ParamA, "");
         }
-        else if (Chapter == 4) { ParamA = Math.Clampf(ParamA + delta, 1.0f, 8.0f); }
-        else if (Chapter == 5) { ParamA = Math.Clampf(ParamA + delta, 1.0f, 10.0f); }
-        else if (Chapter == 6) { ParamA = Math.Clampf(ParamA + delta, 0.0f, 8.0f); }
-        else if (Chapter == 7) { ParamA = Math.Clampf(ParamA + delta, 0.0f, 8.0f); }
-        else if (Chapter == 8) { ParamA = Math.Clampf(ParamA + delta, SubMode == 0 ? 1.0f : 0.0f, SubMode == 0 ? 13.0f : 8.0f); }
-        else { ParamA = Math.Clampf(ParamA + delta, 1.0f, 4.0f); }
-        DispatchCore("param_a", ParamA, "");
+        else if (Chapter == 4)
+        {
+            ParamA = Math.Clampf(ParamA + delta, 1.0f, 8.0f);
+            DispatchCore(SubMode == 2 ? "coeff_0" : "water_temp_c", ParamA, "");
+        }
+        else if (Chapter == 5)
+        {
+            ParamA = Math.Clampf(ParamA + delta, 1.0f, 10.0f);
+            DispatchCore("fossil_index", ParamA * 10.0f, "");
+        }
+        else if (Chapter == 6)
+        {
+            ParamA = Math.Clampf(ParamA + delta, 0.0f, 8.0f);
+            DispatchCore("fe_added_mol", ParamA * 0.05f, "");
+        }
+        else if (Chapter == 7)
+        {
+            ParamA = Math.Clampf(ParamA + delta, 0.0f, 8.0f);
+            DispatchCore("temp_c", ParamA * 10.0f, "");
+        }
+        else if (Chapter == 8)
+        {
+            if (SubMode == 1)
+            {
+                // Fine 0.2 (=1.0 mL) resolution near equivalence (18..22 mL), 0.5 (=2.5 mL) elsewhere, preserving ParamA=4.0f == 20.0 mL!
+                float step = (ParamA >= 3.4f && ParamA <= 4.6f) ? 0.2f : 0.5f;
+                ParamA = Math.Clampf(ParamA + delta * step, 0.0f, 8.0f);
+                DispatchCore("hcl_added_ml", ParamA * 5.0f, "");
+            }
+            else
+            {
+                ParamA = Math.Clampf(ParamA + delta, 1.0f, 13.0f);
+                DispatchCore("base_ph", ParamA, "");
+            }
+        }
+        else
+        {
+            ParamA = Math.Clampf(ParamA + delta, 1.0f, 4.0f);
+            DispatchCore("param_a", ParamA, "");
+        }
         SyncCanvas();
     }
 
     private void StepParamB(float delta)
     {
-        if (Chapter == 1) { ParamB = Math.Clampf(ParamB + delta * 5.0f, 10.0f, 90.0f); }
-        else if (Chapter == 3) { ParamB = Math.Clampf(ParamB + delta, SubMode == 2 ? 1.0f : 0.0f, SubMode == 2 ? 6.0f : 18.0f); }
-        else if (Chapter == 4) { ParamB = Math.Clampf(ParamB + delta, 1.0f, 8.0f); }
-        else { ParamB = Math.Clampf(ParamB + delta, 1.0f, 10.0f); }
-        DispatchCore("param_b", ParamB, "");
+        if (Chapter == 1)
+        {
+            ParamB = Math.Clampf(ParamB + delta * 5.0f, 10.0f, 90.0f);
+            DispatchCore("target_ml", ParamB, "");
+        }
+        else if (Chapter == 3)
+        {
+            ParamB = Math.Clampf(ParamB + delta, SubMode == 2 ? 1.0f : 0.0f, SubMode == 2 ? 6.0f : 18.0f);
+            DispatchCore(SubMode == 1 ? "electrons" : "anion_sub", ParamB, "");
+        }
+        else if (Chapter == 4)
+        {
+            ParamB = Math.Clampf(ParamB + delta, 1.0f, 8.0f);
+            DispatchCore("coeff_1", ParamB, "");
+        }
+        else
+        {
+            ParamB = Math.Clampf(ParamB + delta, 1.0f, 10.0f);
+            DispatchCore("forest_index", ParamB * 10.0f, "");
+        }
         SyncCanvas();
+    }
+
+    private void DispatchSemanticToggleA()
+    {
+        if (Chapter == 1 && SubMode == 2) { DispatchCore("cyl_mode", ToggleA ? 1.0f : 0.0f, ToggleA ? "measure" : "read"); return; }
+        if (Chapter == 1) { DispatchCore("sample_id", ToggleA ? 1.0f : 0.0f, ToggleA ? "cu2oh2co3_heat" : "water_boil"); return; }
+        if (Chapter == 2 && SubMode == 0) { DispatchCore("reagent_type", ToggleA ? 1.0f : 0.0f, ToggleA ? "charcoal" : "red_phosphorus"); return; }
+        if (Chapter == 2 && SubMode == 1) { DispatchCore("o2_conc", ToggleA ? 21.0f : 100.0f, ToggleA ? "air" : "pure"); return; }
+        if (Chapter == 2 && SubMode == 2) { DispatchCore("has_mno2", ToggleA ? 0.0f : 1.0f, ""); return; }
+        if (Chapter == 3 && SubMode == 1) { DispatchCore("electrons", ParamB, ""); return; }
+        if (Chapter == 4 && SubMode == 0) { DispatchCore("apply_water_extinguish", ToggleA ? 1.0f : 0.0f, ""); return; }
+        if (Chapter == 4 && SubMode == 1) { DispatchCore("mass_scenario", ToggleA ? 1.0f : 0.0f, ToggleA ? "fe_cuso4" : "na2co3_hcl"); return; }
+        if (Chapter == 5 && SubMode == 0) { DispatchCore("flower_case", ToggleA ? 5.0f : 4.0f, ""); return; }
+        if (Chapter == 5 && SubMode == 1) { DispatchCore("acid_type", ToggleA ? 1.0f : 0.0f, ToggleA ? "dilute_h2so4" : "dilute_hcl"); return; }
+        if (Chapter == 6 && SubMode == 0) { DispatchCore("alloy_mode", ToggleA ? 0.0f : 1.0f, ""); return; }
+        if (Chapter == 6 && SubMode == 1) { DispatchCore("test_fe_hcl", ToggleA ? 1.0f : 0.0f, ""); return; }
+        if (Chapter == 7 && SubMode == 1) { DispatchCore("swapped_pan", ToggleA ? 1.0f : 0.0f, ""); return; }
+        if (Chapter == 8 && SubMode == 0) { DispatchCore("wet_paper", ToggleA ? 1.0f : 0.0f, ""); return; }
+        if (Chapter == 8 && SubMode == 2) { DispatchCore("pair_id", ToggleA ? 1.0f : 0.0f, ToggleA ? "nacl_kno3" : "naoh_cuso4"); return; }
+        DispatchCore("toggle_a", ToggleA ? 1.0f : 0.0f, "");
+    }
+
+    private void DispatchSemanticToggleB()
+    {
+        if (Chapter == 1 && SubMode == 2) { DispatchCore("lamp_blow_out", ToggleB ? 1.0f : 0.0f, ""); return; }
+        if (Chapter == 2 && SubMode == 0) { DispatchCore("leak_rate", ToggleB ? 0.45f : 0.0f, ""); return; }
+        if (Chapter == 2 && SubMode == 1) { DispatchCore("water_cushion", ToggleB ? 0.0f : 1.0f, ""); return; }
+        if (Chapter == 2 && SubMode == 2) { DispatchCore("sub_mode", ToggleB ? 1.0f : 0.0f, ToggleB ? "kmno4_heat" : "h2o2_catalyst"); return; }
+        if (Chapter == 4 && SubMode == 0) { DispatchCore("o2_flow", ToggleB ? 1.0f : 0.0f, ""); return; }
+        if (Chapter == 4 && SubMode == 2) { DispatchCore("edit_subscript", ToggleB ? 1.0f : 0.0f, ""); return; }
+        if (Chapter == 5 && SubMode == 1) { DispatchCore("generator_type", ToggleB ? 1.0f : 0.0f, ToggleB ? "unsealed_funnel" : "sealed_funnel"); return; }
+        if (Chapter == 6 && SubMode == 0) { DispatchCore("co_purged_first", ToggleB ? 0.0f : 1.0f, ""); return; }
+        if (Chapter == 7 && SubMode == 1) { DispatchCore("spilled_after_mix", ToggleB ? 1.0f : 0.0f, ""); return; }
+        if (Chapter == 7 && SubMode == 2) { DispatchCore("evap_dry_stop", ToggleB ? 1.0f : 0.0f, ""); return; }
+        if (Chapter == 8 && SubMode == 0) { DispatchCore("water_into_acid", ToggleB ? 1.0f : 0.0f, ""); return; }
+        if (Chapter == 8 && SubMode == 2) { DispatchCore("inspect_na2co3_ions", ToggleB ? 1.0f : 0.0f, ""); return; }
+        DispatchCore("toggle_b", ToggleB ? 1.0f : 0.0f, "");
+    }
+
+    private void DispatchSemanticModeCycle()
+    {
+        if (Chapter == 2 && SubMode == 1)
+        {
+            int m = ModeTag % 4;
+            string sample = m == 0 ? "iron" : (m == 1 ? "sulfur" : (m == 2 ? "carbon" : "red_phosphorus"));
+            DispatchCore("burn_sample", (float)m, sample);
+            return;
+        }
+        if (Chapter == 2 && SubMode == 2)
+        {
+            DispatchCore("shutdown_order", (float)(ModeTag % 2), (ModeTag % 2 == 1) ? "extinguish_first" : "tube_first");
+            return;
+        }
+        if (Chapter == 3 && SubMode == 0)
+        {
+            int m = ModeTag % 4;
+            string mm = m == 0 ? "evaporation" : (m == 1 ? "electrolysis" : (m == 2 ? "diffusion" : "mixing"));
+            DispatchCore("micro_mode", (float)m, mm);
+            return;
+        }
+        if (Chapter == 3 && SubMode == 2)
+        {
+            int m = ModeTag % 4;
+            string pair = m == 0 ? "Al_O" : (m == 1 ? "Mg_Cl" : (m == 2 ? "Ca_OH" : "Fe3_O"));
+            DispatchCore("set_pair", (float)m, pair);
+            return;
+        }
+        if (Chapter == 4 && SubMode == 1)
+        {
+            int m = ModeTag % 3;
+            string vm = m == 0 ? "open" : (m == 1 ? "closed_rigid" : "closed_balloon");
+            DispatchCore("vessel_mode", (float)m, vm);
+            return;
+        }
+        if (Chapter == 4 && SubMode == 2)
+        {
+            int m = ModeTag % 4;
+            string eq = m == 0 ? "rxn_p_o2" : (m == 1 ? "rxn_h2o_elec" : (m == 2 ? "rxn_fe_o2" : "rxn_caco3_hcl"));
+            DispatchCore("select_eq", (float)m, eq);
+            return;
+        }
+        if (Chapter == 5 && SubMode == 1)
+        {
+            int m = ModeTag % 4;
+            if (m == 1) { DispatchCore("stopcock_open", 0.0f, ""); }
+            else if (m == 2) { DispatchCore("splint_pos", 1.0f, "inside"); }
+            else if (m == 3) { DispatchCore("solid_type", 1.0f, "na2co3_powder"); }
+            else { DispatchCore("solid_type", 0.0f, "marble_lumps"); }
+            return;
+        }
+        if (Chapter == 6 && SubMode == 2) { DispatchCore("rust_tube_case", (float)(ModeTag % 3), ""); return; }
+        if (Chapter == 7 && SubMode == 0)
+        {
+            int m = ModeTag % 5;
+            string sol = m == 0 ? "CuSO4" : (m == 1 ? "NH4NO3" : (m == 2 ? "NaOH" : (m == 3 ? "mud" : "oil_soap")));
+            DispatchCore("mix_solute", (float)m, sol);
+            return;
+        }
+        if (Chapter == 7 && SubMode == 1)
+        {
+            int m = ModeTag % 3;
+            float ang = m == 1 ? 20.0f : (m == 2 ? -20.0f : 0.0f);
+            DispatchCore("water_view_angle_deg", ang, "");
+            return;
+        }
+        if (Chapter == 7 && SubMode == 2)
+        {
+            int m = ModeTag % 3;
+            string cs = m == 0 ? "KNO3" : (m == 1 ? "NaCl" : "Ca(OH)2");
+            DispatchCore("curve_solute", (float)m, cs);
+            return;
+        }
+        if (Chapter == 8 && SubMode == 2)
+        {
+            int m = ModeTag % 3;
+            string ch = m == 0 ? "hcl" : (m == 1 ? "h2so4" : "agno3");
+            DispatchCore("purify_choice", (float)m, ch);
+            return;
+        }
+        DispatchCore("mode_cycle", (float)ModeTag, "");
     }
 
     private void DispatchCore(string ctrl, float num, string strVal)
@@ -791,8 +1038,8 @@ public class ChemG9AWorkbenchController
         if (_win.ChemTutorMsg != null)
         {
             _win.ChemTutorMsg.Text = opt == 1
-                ? "已锁存预测（疑似命中高频迷思），现在动手切换左侧对照参数取证反驳！"
-                : "已锁存预测！现在操作左侧实验参数并记录两组传感器证据验证你的判断。";
+                ? "已锁存预测（疑似命中高频迷思）！\n" + CoreClient.GetSocraticReply(ActiveTag, 1)
+                : "已锁存假设！现在操作左侧实验参数并记录两组对照传感证据验证你的判断。";
         }
         _win.SyncUnifiedChrome();
         BindingEngine.Flush();
@@ -844,10 +1091,11 @@ public class ChemG9AWorkbenchController
         }
         else
         {
+            string socratic = CoreClient.GetSocraticReply(ActiveTag, _socraticTier);
+            if (_socraticTier < 3) { _socraticTier = _socraticTier + 1; }
             ChemMisconceptionEntry e = ChemTermMode == 1 ? BookB.Find(ActiveTag) : Book.Find(ActiveTag);
-            _win.ChemTutorMsg.Text = e != null
-                ? ("苏格拉底追问：" + e.CrossLinkCue + "。结合当前台面传感器读数，再检验一下你的猜想吧！")
-                : "观察当前实验现象与传感器曲线，哪一项控制变量改变了最终结果？";
+            string cue = (e != null && e.CrossLinkCue != "") ? ("\n" + e.CrossLinkCue) : "";
+            _win.ChemTutorMsg.Text = socratic + cue;
         }
         _win.TxtChemStudentInput.Text = "";
         BindingEngine.Flush();
@@ -861,7 +1109,10 @@ public class ChemG9AWorkbenchController
         if (e.PhysicsLinkId == "phy_pres_gas" && _win.G8B != null) { _win.SetSemesterSilent(1); _win.G8B.OpenLab(9, 2); }
         else if (e.PhysicsLinkId == "phy_buoy_archimedes" && _win.G8B != null) { _win.SetSemesterSilent(1); _win.G8B.OpenLab(9, 3); }
         else if (e.PhysicsLinkId == "phy_prop_mass" && _win.G8B != null) { _win.SetSemesterSilent(1); _win.G8B.OpenLab(6, 0); }
+        else if (e.PhysicsLinkId == "phy_prop_density" && _win.G8B != null) { _win.SetSemesterSilent(1); _win.G8B.OpenLab(6, 1); }
+        else if (e.PhysicsLinkId == "phy_prop_attributes" && _win.G8B != null) { _win.SetSemesterSilent(1); _win.G8B.OpenLab(6, 3); }
         else if (e.PhysicsLinkId == "phy_atom_molecule" && _win.G8B != null) { _win.SetSemesterSilent(1); _win.G8B.OpenLab(10, 0); }
+        else if (e.PhysicsLinkId == "phy_atom_structure" && _win.G8B != null) { _win.SetSemesterSilent(1); _win.G8B.OpenLab(10, 2); }
         else { _win.SetSemesterSilent(0); _win.SwitchRoute(4); }
     }
 
@@ -1001,6 +1252,8 @@ public class ChemG9AWorkbenchController
             OpenLab(entry.ChapterId, entry.SubMode);
         }
         ActiveTag = entry.TagId;
+        _socraticTier = 1;
+        if (_win.ChemTutorMsg != null) { _win.ChemTutorMsg.Text = CoreClient.GetSocraticReply(ActiveTag, 1); }
         SyncCanvas();
     }
 
@@ -1065,10 +1318,19 @@ public class ChemG9AWorkbenchController
                 predA = "大于 50 mL";
                 predB = "小于 50 mL";
             }
+            else if (SubMode == 0)
+            {
+                showTogA = false; showTogB = false; showMode = true;
+                modeLbl = "轮换化学应用象限 (" + ((ModeTag % 4) + 1) + "/4)";
+                prompt = "预测：化学科学最核心的价值在于创造自然界原本没有的新物质吗？";
+                predA = "只是物理裁剪";
+                predB = "合成新物质✓";
+            }
             else
             {
-                showTogA = true; showTogB = false;
-                togA = ToggleA ? "切回：物理变化(水沸腾)" : "切换：化学变化(碱式碳酸铜)";
+                showTogA = true; showTogB = false; showMode = true;
+                togA = ToggleA ? "切回：物理变化(水沸腾)" : "切换：化学变化(加热碱式碳酸铜)";
+                modeLbl = (ModeTag % 2 == 1) ? "当前：性质 vs 变化词卡" : "切换：性质 vs 变化词卡";
                 prompt = "预测：只要伴随发光、放热或冒气泡，就一定是化学变化吗？";
                 predA = "是化学变化";
                 predB = "看有无新物质";
@@ -1076,21 +1338,26 @@ public class ChemG9AWorkbenchController
         }
         else if (Chapter == 2)
         {
+            // Stage 1: strictly Chinese substance names — NO chemical formulas!
             if (SubMode == 0)
             {
-                showA = true; showTogA = true; showTogB = true;
+                showA = true; showTogA = true; showTogB = true; showMode = true;
                 lblA = "红磷用量倍率 (" + ChemCoreClient.Fmt1(ParamA) + "×)";
                 togA = ToggleA ? "切回：足量红磷" : "反证：木炭替代红磷";
                 togB = ToggleB ? "修正：恢复装置气密" : "演练：装置漏气故障";
-                prompt = "预测：直接用木炭代替红磷测氧（瓶内无 NaOH），水位能上升 1/5 吗？";
+                modeLbl = (ModeTag % 2 == 1) ? "切回：密闭压强曲线" : "对照：体积分数 vs 质量分数";
+                prompt = "预测：直接用木炭代替红磷测氧（瓶内仅装水），水位能上升五分之一吗？";
                 predA = "能升至 1/5";
                 predB = "几乎不上升";
             }
             else if (SubMode == 1)
             {
-                showTogA = true; showTogB = true;
+                showTogA = true; showTogB = true; showMode = true;
+                int bm = ModeTag % 4;
+                string bName = bm == 0 ? "铁丝" : (bm == 1 ? "硫磺" : (bm == 2 ? "木炭" : "红磷"));
                 togA = ToggleA ? "切回：纯氧环境(100%)" : "切换：空气环境(21%)";
-                togB = ToggleB ? "修正：瓶底加少量水" : "演练：瓶底无水垫风险";
+                togB = ToggleB ? "修正：瓶底加少量水垫" : "演练：瓶底无水垫风险";
+                modeLbl = "燃烧样本：" + bName + " (" + (bm + 1) + "/4)";
                 prompt = "预测：氧气能让铁丝剧烈燃烧，说明氧气本身能作燃料吗？";
                 predA = "可作燃料";
                 predB = "仅具助燃性";
@@ -1098,10 +1365,10 @@ public class ChemG9AWorkbenchController
             else if (SubMode == 2)
             {
                 showTogA = true; showTogB = true; showMode = ToggleB;
-                togA = ToggleA ? "双氧水：加入 MnO2(快)" : "双氧水：不加 MnO2(慢)";
-                togB = ToggleB ? "切回：双氧水双曲线" : "切换：KMnO4 加热制氧";
+                togA = ToggleA ? "过氧化氢：加入二氧化锰(快)" : "过氧化氢：不加二氧化锰(慢)";
+                togB = ToggleB ? "切回：过氧化氢双曲线" : "切换：高锰酸钾加热排水法";
                 modeLbl = (ModeTag % 2 == 1) ? "修正：先撤导管后熄灯" : "演练：先熄灯引发倒吸";
-                prompt = "预测：向等量双氧水加 MnO2 催化剂，最终氧气总产量会增加吗？";
+                prompt = "预测：向等量过氧化氢溶液加二氧化锰催化剂，最终氧气总产量会增加吗？";
                 predA = "产量大幅增加";
                 predB = "变快但总量相等";
             }
@@ -1109,7 +1376,7 @@ public class ChemG9AWorkbenchController
             {
                 showA = true; showTogA = false; showTogB = false;
                 lblA = "通电时长 (" + ChemCoreClient.Fmt1(Math.Clampf(ParamA * 20.0f, 10.0f, 60.0f)) + " s)";
-                prompt = "预测：电解水阴极(H2)与阳极(O2)体积比是多少？水含 H2/O2 吗？";
+                prompt = "预测：电解水负极(氢气)与正极(氧气)体积比是多少？水含氢气氧气吗？";
                 predA = "水含氢气氧气";
                 predB = "2:1 · 氢氧元素";
             }
@@ -1118,8 +1385,10 @@ public class ChemG9AWorkbenchController
         {
             if (SubMode == 0)
             {
-                showTogA = true; showTogB = false;
-                togA = ToggleA ? "切回：水蒸发(分子不变)" : "切换：水电解(分子裂解)";
+                showTogA = false; showTogB = false; showMode = true;
+                int pm = ModeTag % 4;
+                string pmName = pm == 0 ? "水蒸发(分子间隔)" : (pm == 1 ? "水电解(分子裂解)" : (pm == 2 ? "氨水酚酞扩散" : "50+50 酒精水混合"));
+                modeLbl = "微观场景：" + pmName;
                 prompt = "预测：水烧开变成水蒸气时，单个水分子本身变大或破裂了吗？";
                 predA = "分子变大/裂开";
                 predB = "单分子不变间隔增";
@@ -1136,9 +1405,12 @@ public class ChemG9AWorkbenchController
             }
             else
             {
-                showA = true; showB = true; showTogA = false; showTogB = false;
-                lblA = "Al(+3) 下标 (" + (int)ParamA + ")";
-                lblB = "O(-2) 下标 (" + (int)ParamB + ")";
+                showA = true; showB = true; showTogA = false; showTogB = false; showMode = true;
+                int vm = ModeTag % 4;
+                string vName = vm == 0 ? "Al(+3) 与 O(-2)" : (vm == 1 ? "Mg(+2) 与 Cl(-1)" : (vm == 2 ? "Ca(+2) 与 OH(-1)" : "Fe(+3) 与 O(-2)"));
+                lblA = "阳离子下标 (" + (int)ParamA + ")";
+                lblB = "阴离子下标 (" + (int)ParamB + ")";
+                modeLbl = "切换化合物：" + vName;
                 prompt = "预测：Al(+3) 与 O(-2) 组成的氧化铝化学式应为？";
                 predA = "AlO 或 Al3O2";
                 predB = "Al2O3 (和为0)";
@@ -1157,7 +1429,8 @@ public class ChemG9AWorkbenchController
             }
             else if (SubMode == 1)
             {
-                showTogA = false; showTogB = false; showMode = true;
+                showTogA = true; showTogB = false; showMode = true;
+                togA = ToggleA ? "切回：Na2CO3 + HCl" : "切换对照：铁钉 + CuSO4 / 镁条";
                 modeLbl = (ModeTag % 3 == 0) ? "切换：刚性密闭容器" : ((ModeTag % 3 == 1) ? "切换：套气球(浮力误差)" : "切换：敞口烧杯(逸气)");
                 prompt = "预测：敞口碳酸钠+盐酸示数变轻，质量守恒定律失效了吗？";
                 predA = "质量不再守恒";
@@ -1165,10 +1438,15 @@ public class ChemG9AWorkbenchController
             }
             else
             {
-                showA = true; showB = true; showTogA = false; showTogB = true;
-                lblA = "P 前系数 (" + (int)ParamA + ")";
-                lblB = "O2 前系数 (" + (int)ParamB + ")";
+                showA = true; showB = true; showTogA = false; showTogB = true; showMode = true;
+                int em = ModeTag % 4;
+                string eLblA = em == 0 ? "P 前系数" : (em == 1 ? "H2O 前系数" : (em == 2 ? "Fe 前系数" : "CaCO3 前系数"));
+                string eLblB = em == 0 ? "O2 前系数" : (em == 1 ? "H2 前系数" : (em == 2 ? "O2 前系数" : "HCl 前系数"));
+                string eName = em == 0 ? "红磷燃烧" : (em == 1 ? "水通电分解" : (em == 2 ? "铁丝燃烧" : "大理石加盐酸"));
+                lblA = eLblA + " (" + (int)ParamA + ")";
+                lblB = eLblB + " (" + (int)ParamB + ")";
                 togB = ToggleB ? "恢复合法配平" : "演练：改下标违规红警";
+                modeLbl = "切换方程式：" + eName + " (" + (em + 1) + "/4)";
                 prompt = "预测：配平化学方程式时，可以直接改化学式右下角下标吗？";
                 predA = "可以改下标";
                 predB = "只能调前系数";
@@ -1178,8 +1456,9 @@ public class ChemG9AWorkbenchController
         {
             if (SubMode == 0)
             {
-                showTogA = true; showTogB = false;
+                showTogA = true; showTogB = true;
                 togA = ToggleA ? "停止吹风加热" : "吹风加热第 4 朵花";
+                togB = ToggleB ? "切回：阶梯蜡烛熄灭" : "切换：软塑料瓶压瘪 (88 kPa)";
                 prompt = "预测：干燥的紫色石蕊纸花放进干燥 CO2 瓶中会变红吗？";
                 predA = "立刻变红";
                 predB = "保持紫色(需水)";
@@ -1189,7 +1468,8 @@ public class ChemG9AWorkbenchController
                 showTogA = true; showTogB = true; showMode = true;
                 togA = ToggleA ? "修正：换用稀盐酸" : "演练：改用稀硫酸(钝化)";
                 togB = ToggleB ? "修正：长颈漏斗液封" : "演练：漏斗未液封漏气";
-                modeLbl = (ModeTag % 3 == 0) ? "多孔隔板：关闭止水夹" : ((ModeTag % 3 == 1) ? "演练：木条伸入瓶内" : "切回：瓶口验满规范态");
+                int cm = ModeTag % 4;
+                modeLbl = cm == 0 ? "多孔隔板：关闭止水夹" : (cm == 1 ? "演练：木条伸入瓶内" : (cm == 2 ? "反证：碳酸钠粉末喷涌" : "切回：大理石+稀盐酸规范"));
                 prompt = "预测：能用块状大理石和稀硫酸在实验室制取大量 CO2 吗？";
                 predA = "可以平稳制取";
                 predB = "CaSO4 钝化骤停";
@@ -1217,8 +1497,9 @@ public class ChemG9AWorkbenchController
             }
             else if (SubMode == 1)
             {
-                showA = true; showTogA = false; showTogB = false;
-                lblA = "投入铁粉 (" + ChemCoreClient.Fmt1(ParamA * 0.5f) + "×0.1 mol)";
+                showA = true; showTogA = true; showTogB = false;
+                lblA = "投入铁粉 (" + ChemCoreClient.Fmt2(ParamA * 0.05f) + " mol)";
+                togA = ToggleA ? "切回：混合盐优先置换" : "对照：Fe + HCl (浅绿 Fe2+)";
                 prompt = "预测：向 AgNO3+Cu(NO3)2 混合液加少量铁粉，先置换出哪种金属？";
                 predA = "先置换出 Cu";
                 predB = "先置换出 Ag";
@@ -1236,9 +1517,10 @@ public class ChemG9AWorkbenchController
         {
             if (SubMode == 0)
             {
-                showTogA = true; showTogB = true;
-                togA = ToggleA ? "切回：蓝色 CuSO4 溶液" : "切换：NH4NO3 吸热降温";
-                togB = ToggleB ? "切回：蓝色 CuSO4 溶液" : "切换：NaOH 放热升温";
+                showTogA = false; showTogB = false; showMode = true;
+                int sm = ModeTag % 5;
+                string sName = sm == 0 ? "蓝色 CuSO4 溶液" : (sm == 1 ? "NH4NO3 吸热降温" : (sm == 2 ? "NaOH 放热升温" : (sm == 3 ? "泥水(悬浊液)" : "油水+洗洁精(乳化)")));
+                modeLbl = "切换样本：" + sName + " (" + (sm + 1) + "/5)";
                 prompt = "预测：蓝色透明均一的 CuSO4 液体属于溶液吗？";
                 predA = "有色不是溶液";
                 predB = "均一稳定属溶液";
@@ -1279,15 +1561,16 @@ public class ChemG9AWorkbenchController
             else if (SubMode == 1)
             {
                 showA = true; showTogA = false; showTogB = false;
-                lblA = "滴加稀 HCl 体积 (" + ChemCoreClient.Fmt1(ParamA * 5.0f) + " mL)";
+                lblA = "滴加 1.0 mol/L HCl (" + ChemCoreClient.Fmt1(ParamA * 5.0f) + " mL)";
                 prompt = "预测：NaOH+HCl 看不见沉淀气泡，说明两者没有发生反应吗？";
                 predA = "无现象未反应";
                 predB = "pH 骤降且放热";
             }
             else
             {
-                showTogA = true; showTogB = false; showMode = true;
+                showTogA = true; showTogB = true; showMode = true;
                 togA = ToggleA ? "切回：NaOH+CuSO4(↓)" : "反例：NaCl+KNO3(不反应)";
+                togB = ToggleB ? "焦点：复分解与除杂" : "焦点：纯碱 Na2CO3 离子透视";
                 modeLbl = (ModeTag % 3 == 0) ? "除杂试稀硫酸(违不增)" : ((ModeTag % 3 == 1) ? "除杂试 AgNO3(违不减)" : "除杂选稀盐酸(通过✓)");
                 prompt = "预测：纯碱 Na2CO3 使酚酞变红，按组成属于“碱”吗？";
                 predA = "显碱性就是碱";
@@ -1325,12 +1608,13 @@ public class ChemG9AWorkbenchController
         if (Chapter == 2 && SubMode == 0 && ToggleB) { return "leak"; }
         if (Chapter == 2 && SubMode == 1 && ToggleB) { return "overheated"; }
         if (Chapter == 2 && SubMode == 2 && ToggleB && (ModeTag % 2 == 1)) { return "suckback"; }
-        if (Chapter == 4 && SubMode == 1 && (ModeTag % 3 == 0)) { return "open_gas_escape"; }
-        if (Chapter == 4 && SubMode == 1 && (ModeTag % 3 == 2)) { return "balloon_buoyancy"; }
+        if (Chapter == 4 && SubMode == 1 && !ToggleA && (ModeTag % 3 == 0)) { return "open_gas_escape"; }
+        if (Chapter == 4 && SubMode == 1 && !ToggleA && (ModeTag % 3 == 2)) { return "balloon_buoyancy"; }
         if (Chapter == 4 && SubMode == 2 && ToggleB) { return "unsafe_op"; }
         if (Chapter == 5 && SubMode == 1 && ToggleA) { return "passivated"; }
         if (Chapter == 5 && SubMode == 1 && ToggleB) { return "unsealedFunnel"; }
-        if (Chapter == 5 && SubMode == 1 && (ModeTag % 3 == 2)) { return "splint_inside"; }
+        if (Chapter == 5 && SubMode == 1 && (ModeTag % 4 == 2)) { return "splint_inside"; }
+        if (Chapter == 5 && SubMode == 1 && (ModeTag % 4 == 3)) { return "overheated"; }
         if (Chapter == 6 && SubMode == 0 && ToggleB) { return "co_explosion_risk"; }
         if (Chapter == 7 && SubMode == 2 && ToggleB) { return "evap_splatter"; }
         if (Chapter == 8 && SubMode == 0 && ToggleB) { return "water_into_acid"; }

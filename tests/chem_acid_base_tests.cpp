@@ -29,8 +29,10 @@ int main() {
     CHECK(eng.DispatchAction({130, "water_into_acid", "toggle", 1.0, ""}, &mis).accepted);
     CHECK(eng.Snapshot(&mis).macro.faultState == "overheated");
 
-    // 8.2 Neutralization titration (Hard Gate): V=0 pH~13, V=20 pH=7.0 & T peak, V=30 pH<2
+    // 8.2 Neutralization titration (Hard Gate, 1.0 mol/L): V=0 pH=14.0, V=20 pH=7.0 & T peak, V=30 pH<2
     CHECK(eng.SelectLab("chem_ch08_neutralization"));
+    auto initSnap = eng.Snapshot(&mis);
+    CHECK_NEAR(initSnap.macro.ph, 14.0, 0.05);
     CHECK(eng.DispatchAction({200, "lock_prediction", "lock_prediction", 0.0, "no_reaction"}, &mis).accepted);
     CHECK(eng.DispatchAction({210, "hcl_added_ml", "set", 20.0, ""}, &mis).accepted);
     auto atEq = eng.Snapshot(&mis);

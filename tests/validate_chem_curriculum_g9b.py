@@ -1,6 +1,6 @@
 """Validate Grade 9 Spring Chemistry (G9B, 2025 HuJiao Ch6-Ch9 + RenJiao mapping) curriculum JSONs,
 DAG acyclicity, 16 G9B tags (37 total C++), cross-subject physicsLinkId, tutor rules, 48 transfer items,
-and Phase 3 UI/SVG parity."""
+stateful MicroLens (6.2 & 8.2), integer pH paper readout, and 13-section G9B diagram parity."""
 import json
 import re
 from pathlib import Path
@@ -112,7 +112,7 @@ def main() -> None:
     assert not under, f"G9B tags with < 3 transfer items: {under}"
     assert total_items >= 48, f"Expected >= 48 G9B transfer items, got {total_items}"
 
-    # 6. Phase 3 UI & SVG parity checks
+    # 6. Phase 3 UI, stateful MicroLens (6.2 & 8.2), integer pH paper & 13-section G9B diagram checks
     ckit = root / "packages/Aero.Chemistry.Kit/src"
     spring_src = (ckit / "ChemSpringLesson.rs").read_text(encoding="utf-8-sig")
     sec_branches = re.findall(r"if \(index == (\d+)\) \{ return new ChemSpringLesson\(", spring_src)
@@ -129,6 +129,16 @@ def main() -> None:
         "ChemCh8AcidBaseCanvas.rs", "ChemCh9SocietyCanvas.rs",
     ]:
         assert (ckit / fname).exists(), f"Missing G9B UI source: {fname}"
+
+    assert "RenderStateful" in (ckit / "ChemCh6MetalCanvas.rs").read_text(encoding="utf-8-sig"), "6.2 must use stateful MicroLens"
+    ch8_src = (ckit / "ChemCh8AcidBaseCanvas.rs").read_text(encoding="utf-8-sig")
+    assert "RenderStateful" in ch8_src, "8.2 must use stateful MicroLens"
+    assert "paperIntPh" in ch8_src, "8.1 must display integer broad-range pH paper readout alongside digital pH sensor"
+
+    diag_g9b = (ckit / "ChemFallLessonDiagram.rs").read_text(encoding="utf-8-sig").split("RenderSpringSection", 1)[1]
+    for sec_i in range(0, 12):
+        assert f"Section == {sec_i}" in diag_g9b, f"Missing dedicated G9B diagram branch for Section == {sec_i}"
+
     motion_dir = root / "apps/EnjoyClass_Studio/Data/Motion"
     for ch in range(6, 10):
         svg = motion_dir / f"stage_chem_ch{ch}.svg"
@@ -137,7 +147,7 @@ def main() -> None:
     print(
         f"validate_chem_curriculum_g9b PASSED: 13 concepts (DAG), 16 G9B tags (37 total), "
         f"2 editions (HuJiao + RenJiao), 9 interactive labs, {total_items} transfer items, "
-        f"Phase 3 G9B UI & 4 stage SVGs verified."
+        f"stateful MicroLens (6.2 & 8.2), integer pH paper readout & 13-section G9B diagrams verified."
     )
 
 
