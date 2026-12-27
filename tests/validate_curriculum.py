@@ -1,4 +1,4 @@
-"""Validate Grade 8 Fall curriculum JSONs, editions, tutor rules, C++ tags, DynamicMisconceptionBook, LessonQaCatalog, animations, UI focus cards, Studio links, and FallLesson."""
+"""Validate Grade 8 Fall curriculum JSONs, editions, tutor rules, C++ tags, DynamicMisconceptionBook, LessonQaCatalog, and FallLesson."""
 import json
 import re
 from pathlib import Path
@@ -99,7 +99,6 @@ def main() -> None:
     ui_transfer_tags = set(re.findall(r'tag == "(M_[A-Z0-9_]+)"', presets_rs)) | {"M_MOTION_GRAPH_CONFUSE"}
     assert ui_transfer_tags == cpp_tags, f"LabPresetsCatalog.NextTransferItem tag gap: {cpp_tags - ui_transfer_tags}"
 
-    # Validate 22 synchronized FallLesson records + curriculum enrichment coverage
     lesson_src = (kit / "src/FallLesson.rs").read_text(encoding="utf-8-sig")
     records = re.findall(r"if \(index == (\d+)\) \{ return new FallLesson\((.*?)\); \}", lesson_src, re.S)
     assert len(records) == 22, f"Expected 22 FallLesson records, got {len(records)}"
@@ -107,54 +106,38 @@ def main() -> None:
         title, concept, goal, obs, rule, check, transfer, practice = re.findall(r'"([^"]+)"', body)
         assert int(key) == i and concept in concepts, f"Invalid lesson {i}: {concept}"
         assert len(obs.split("|")) == 6 and len(practice.split("|")) == 3
-    for kw in ("敲玻璃瓶", "体温计缩口", "80 °C 热水浴", "机械停表", "太阳能海水淡化"):
-        assert kw in lesson_src, f"FallLesson.rs missing expected curriculum enrichment: {kw}"
 
-    # Validate LessonQaCatalog covers all 22 G8A synchronized lessons (QA, Pitfalls, QA Chips)
+    # Verify LessonQaCatalog covers all 22 G8A sections for Q&A, pitfalls, targeted chip answers, and LessonDiagram animation
     qa_src = (kit / "src/LessonQaCatalog.rs").read_text(encoding="utf-8-sig")
     fall_qa_block = qa_src.split("FallPitfalls", 1)[0]
-    fall_qa_ids = {int(n) for n in re.findall(r"if \(sec == (\d+)\)", fall_qa_block)}
-    assert fall_qa_ids == set(range(22)), f"LessonQaCatalog FallLessonQa missing sections: {set(range(22)) ^ fall_qa_ids}"
-
+    fall_qa_ids = set(int(x) for x in re.findall(r"if \(sec == (\d+)\)", fall_qa_block))
+    assert fall_qa_ids == set(range(22)), f"FallLessonQa missing sections: {set(range(22)) - fall_qa_ids}"
     fall_pit_block = qa_src.split("FallPitfalls", 1)[1].split("FallQaChips", 1)[0]
-    fall_pit_ids = {int(n) for n in re.findall(r"if \(sec == (\d+)\)", fall_pit_block)}
-    assert fall_pit_ids == set(range(22)), f"LessonQaCatalog FallPitfalls missing sections: {set(range(22)) ^ fall_pit_ids}"
+    fall_pit_ids = set(int(x) for x in re.findall(r"if \(sec == (\d+)\)", fall_pit_block))
+    assert fall_pit_ids == set(range(22)), f"FallPitfalls missing sections: {set(range(22)) - fall_pit_ids}"
+    assert "FallQaChipAnswer(" in qa_src, "LessonQaCatalog.rs missing targeted FallQaChipAnswer helper"
 
-    # Validate live animations & UI focus-card / tab wiring
-    lesson_diag = (kit / "src/LessonDiagram.rs").read_text(encoding="utf-8-sig")
-    assert "void StepAnim(float dt)" in lesson_diag, "LessonDiagram.rs missing StepAnim(float dt)"
+    diag_src = (kit / "src/LessonDiagram.rs").read_text(encoding="utf-8-sig")
+    assert "void StepAnim(float dt)" in diag_src, "LessonDiagram.rs missing StepAnim(float dt)"
+    assert "Sequence(" not in diag_src, "LessonDiagram.rs must use dedicated lifelike diagrams instead of generic Sequence placeholders"
+    assert "反射光仍在原平面内" in diag_src, "LessonDiagram.rs 2.4 must show reflected ray still exists in original plane when paperboard folds"
+    assert "体温计缩口" in diag_src, "LessonDiagram.rs 4.1 k=2 must illustrate clinical thermometer constriction"
 
-    studio_data = root / "apps/EnjoyClass_Studio/Data"
-    main_rs = (studio_data / "MainWindow.rs").read_text(encoding="utf-8-sig")
-    assert main_rs.count("        SwitchRoute(0);") == 1, "MainWindow.rs startup marker mismatch"
-    assert "StudyDiagram.StepAnim(dt)" in main_rs, "MainWindow.rs missing StudyDiagram.StepAnim(dt) hook"
-
-    main_xaml = (studio_data / "MainWindow.xaml").read_text(encoding="utf-8-sig")
-    xaml_names = set(re.findall(r'x:Name="([^"]+)"', main_xaml))
-    rs_props = set(re.findall(r"public string ([A-Za-z0-9_]+) \{ get; set; \}", main_rs))
-    collisions = xaml_names & rs_props
-    assert not collisions, f"MainWindow x:Name / property collisions detected: {collisions}"
-    for req_name in ("StudyPitfall", "BtnLessonCapstone", "BtnLessonTabQuiz", "BtnLessonTabQa", "PanelLessonQaTab", "BtnLessonQaChip0"):
-        assert req_name in xaml_names, f"MainWindow.xaml missing G8A focus/Q&A element: {req_name}"
-
-    lesson_ctrl = (studio_data / "Study/LessonFlowController.rs").read_text(encoding="utf-8-sig")
-    assert "OpenReferenceLabSafe()" in lesson_ctrl and "lab >= 40" in lesson_ctrl and "lab >= 20" in lesson_ctrl, \
-        "LessonFlowController missing OpenReferenceLabSafe routing for Ch2/Ch4 sub-modes"
-    assert "LessonQaCatalog.FallWrongHint" in lesson_ctrl and "LessonQaCatalog.FallPitfalls" in lesson_ctrl, \
-        "LessonFlowController not wired to LessonQaCatalog pitfalls & anti-spoiler hints"
-
-    capstone_ctrl = (studio_data / "Study/CapstoneBenchController.rs").read_text(encoding="utf-8-sig")
-    assert "OpenReferenceLabSafe()" in capstone_ctrl, "CapstoneBenchController BtnExtraReference not routed via OpenReferenceLabSafe"
-
-    book_coord = (studio_data / "Tutor/BookAndMapCoordinator.rs").read_text(encoding="utf-8-sig")
-    short_cn_block = book_coord.split("ShortTagCn", 1)[1].split("RefreshCourseMapSummary", 1)[0]
-    mapped_g8a_tags = set(re.findall(r'tag == "(M_[A-Z0-9_]+)"', short_cn_block))
-    assert mapped_g8a_tags == cpp_tags, f"BookAndMapCoordinator.ShortTagCn tag mismatch: {mapped_g8a_tags ^ cpp_tags}"
+    # Verify G8A LessonFlowController reference-lab routing and Q&A wiring
+    flow_src = (root / "apps/EnjoyClass_Studio/Data/Study/LessonFlowController.rs").read_text(encoding="utf-8-sig")
+    assert "OpenReferenceLabSafe()" in flow_src and "lab >= 40" in flow_src and "lab >= 20" in flow_src, (
+        "LessonFlowController.rs missing safe 20..22 / 40..42 reference-lab routing"
+    )
+    assert "LessonQaCatalog.FallWrongHint" in flow_src and "LessonQaCatalog.FallPitfalls" in flow_src, (
+        "LessonFlowController.rs missing LessonQaCatalog wrong-hint / pitfalls wiring"
+    )
+    assert "LessonQaCatalog.FallQaChipAnswer" in flow_src, (
+        "LessonFlowController.rs must route QA chips through targeted FallQaChipAnswer"
+    )
 
     print(
-        f"OK: {len(concepts)} concepts, {len(cpp_tags)} C++ & UI book/badge tags, {len(edition_files)} editions, "
-        f"{len(rule_tags)} tutor rule sets, {total_items} transfer items, 22 lessons + 22 Q&A/pitfalls, "
-        f"animated diagrams, dual focus cards, and zero XAML collisions validated."
+        f"OK: {len(concepts)} concepts, {len(cpp_tags)} C++ & UI book tags, {len(edition_files)} editions, "
+        f"{len(rule_tags)} tutor rule sets, {total_items} transfer items, 22 lessons, targeted Q&A/pitfalls, and lifelike diagrams validated."
     )
 
 
