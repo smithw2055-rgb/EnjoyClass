@@ -4,7 +4,7 @@ import Aero.Native;
 import Aero.UI;
 import RealScript.Math;
 
-// Chapter 6 (Physical Properties of Matter) modular vector renderer.
+// Chapter 6 (Physical Properties of Matter) animated modular vector renderer.
 // Supports v2.1 mandatory lab variants: swapped balance pans (ModeTag odd in 6.1),
 // hollow copper sphere verification (ToggleA in 6.2), and liquid wall-residue error (ToggleB in 6.3).
 public class Ch6DensityRenderer
@@ -22,7 +22,6 @@ public class Ch6DensityRenderer
 
         if (c.SubMode == 0)
         {
-            // 6.1 Balance measure, Moon/shape invariance, and swapped-pan error check
             bool onMoon = c.ToggleA;
             bool reshaped = c.ToggleB;
             bool panSwapped = (c.ModeTag % 2) == 1;
@@ -39,10 +38,10 @@ public class Ch6DensityRenderer
             float by = h * 0.52f;
             dc.FillRoundedRect(cx - 12.0f, by, 24.0f, 84.0f, 4.0f, 4.0f, steel);
             dc.FillRoundedRect(cx - 90.0f, by + 80.0f, 180.0f, 18.0f, 5.0f, 5.0f, panel);
-            float tilt = Math.Clampf((3.0f - riderG) * 0.03f, -0.14f, 0.14f);
+            float microSway = Math.Sinf(c.AnimClock * 2.4f) * 0.008f;
+            float tilt = Math.Clampf((3.0f - riderG) * 0.03f, -0.14f, 0.14f) + microSway;
             float dy = Math.Sinf(tilt) * 120.0f;
             dc.DrawLine(cx - 120.0f, by - dy, cx + 120.0f, by + dy, ink, 5.0f);
-            // Left pan & Right pan (visually swap object/weights when panSwapped == true)
             dc.FillRoundedRect(cx - 160.0f, by - dy + 28.0f, 80.0f, 8.0f, 3.0f, 3.0f, panSwapped ? red : cyan);
             dc.DrawLine(cx - 120.0f, by - dy, cx - 150.0f, by - dy + 28.0f, muted, 1.4f);
             dc.DrawLine(cx - 120.0f, by - dy, cx - 90.0f, by - dy + 28.0f, muted, 1.4f);
@@ -62,7 +61,6 @@ public class Ch6DensityRenderer
                 dc.FillEllipse(objCx, objY + 10.0f, 20.0f, 18.0f, amber);
             }
             dc.FillRoundedRect(wCx - 20.0f, wY + 2.0f, 40.0f, 26.0f, 3.0f, 3.0f, steel);
-            // Right readout card
             float rx = w * 0.67f;
             dc.FillRoundedRect(rx, 72.0f, w - rx - 20.0f, h - 122.0f, 10.0f, 10.0f, panel);
             dc.DrawText(onMoon ? "环境：月球 (1.63 N/kg)" : "环境：地球", rx + 14.0f, 92.0f, 200.0f, 20.0f, "Droid Sans Fallback", 14.0f, onMoon ? amber : teal);
@@ -83,7 +81,6 @@ public class Ch6DensityRenderer
         }
         if (c.SubMode == 1)
         {
-            // 6.2 Laser cut & m-V scatter plot (+ ToggleA hollow copper sphere diagnostic)
             int denom = c.ModeTag == 0 ? 1 : (c.ModeTag == 1 ? 2 : (c.ModeTag == 2 ? 4 : 8));
             bool showHollow = c.ToggleA;
             float rho = 8.9f;
@@ -92,10 +89,18 @@ public class Ch6DensityRenderer
             c.DrawBackdrop(dc, w, h, showHollow ? "6.2 密度鉴别 · 实心铜线 vs 空心铜球落点" : "6.2 激光切割 · m-V 斜率点阵台");
             float bw = 160.0f / Math.Sqrtf((float)denom);
             float bh = 110.0f / Math.Sqrtf((float)denom);
-            dc.FillRoundedRect(76.0f, h * 0.42f - bh * 0.5f, bw, bh, 6.0f, 6.0f, ParseUtil.ParseColor("#FFB87333"));
+            float bx0 = 76.0f;
+            float by0 = h * 0.42f - bh * 0.5f;
+            dc.FillRoundedRect(bx0, by0, bw, bh, 6.0f, 6.0f, ParseUtil.ParseColor("#FFB87333"));
+            // Subtle animated laser scan beam across block when cut > 1
+            if (denom > 1)
+            {
+                float scanY = by0 + (0.5f + 0.5f * Math.Sinf(c.AnimClock * 3.6f)) * bh;
+                dc.DrawLine(bx0 - 8.0f, scanY, bx0 + bw + 8.0f, scanY, red, 1.8f);
+            }
             if (showHollow)
             {
-                dc.FillEllipse(76.0f + bw * 0.5f, h * 0.42f, bw * 0.24f, bh * 0.24f, ParseUtil.ParseColor("#FF0C1826"));
+                dc.FillEllipse(bx0 + bw * 0.5f, h * 0.42f, bw * 0.24f, bh * 0.24f, ParseUtil.ParseColor("#FF0C1826"));
                 dc.DrawText("空心球 V_总=30, V_空=10 cm^3", 56.0f, h * 0.62f, 220.0f, 20.0f, "Droid Sans Fallback", 12.5f, red);
             }
             dc.DrawText("切割比例：1/" + denom, 76.0f, h * 0.69f, 180.0f, 22.0f, "Droid Sans Fallback", 14.0f, cyan);
@@ -133,13 +138,13 @@ public class Ch6DensityRenderer
                     float f = 1.0f / (float)k;
                     float px = ox + aw * 0.9f * f;
                     float py = oy - ah * 0.9f * f;
-                    dc.FillEllipse(px, py, k == denom ? 9.0f : 5.5f, k == denom ? 9.0f : 5.5f, k == denom ? amber : cyan);
+                    float pr = k == denom ? (8.5f + Math.Absf(Math.Sinf(c.AnimClock * 3.5f)) * 2.0f) : 5.5f;
+                    dc.FillEllipse(px, py, pr, pr, k == denom ? amber : cyan);
                 }
                 k = k * 2;
             }
             if (showHollow)
             {
-                // Hollow point (V=15 cm^3, m=89 g => rho_avg=5.93 < 8.90) sits clearly below solid copper line
                 float hx = ox + aw * 0.9f * 0.75f;
                 float hy = oy - ah * 0.9f * 0.50f;
                 dc.FillEllipse(hx, hy, 8.5f, 8.5f, red);
@@ -149,14 +154,13 @@ public class Ch6DensityRenderer
         }
         if (c.SubMode == 2)
         {
-            // 6.3 Density measurement order error (+ ToggleB brine beaker-residue error mode)
             bool dipFirst = c.ToggleA;
             bool liquidMode = c.ToggleB;
             if (liquidMode)
             {
                 float residueMl = Math.Clampf(c.ParamB > 0.1f ? c.ParamB : 2.5f, 0.5f, 5.0f);
                 float mSaltG = 55.0f;
-                float vTrueMl = 50.0f; // rho_true = 1.10 g/cm^3
+                float vTrueMl = 50.0f;
                 float vMeasMl = dipFirst ? (vTrueMl - residueMl) : vTrueMl;
                 float rhoMeas = mSaltG / vMeasMl;
                 float errPct = (rhoMeas - 1.10f) / 1.10f * 100.0f;
@@ -196,12 +200,13 @@ public class Ch6DensityRenderer
             dc.FillRoundedRect(cx - 56.0f, cy - 42.0f, 112.0f, 84.0f, 22.0f, 22.0f, steel);
             if (dipFirst)
             {
-                dc.StrokeRoundedRect(cx - 64.0f, cy - 50.0f, 128.0f, 100.0f, 26.0f, 26.0f, cyan, 5.0f);
+                dc.StrokeRoundedRect(cx - 64.0f, cy - 50.0f, 128.0f, 100.0f, 26.0f, 26.0f, cyan, 4.5f + Math.Absf(Math.Sinf(c.AnimClock * 3.0f)));
                 dc.DrawText("表面水膜 +" + LabPresetsCatalog.Fmt1(filmG) + " g", cx - 64.0f, cy + 62.0f, 160.0f, 20.0f, "Droid Sans Fallback", 13.0f, cyan);
             }
             if (bubbleV > 0.05f)
             {
-                dc.StrokeEllipse(cx + 50.0f, cy - 30.0f, 14.0f + bubbleV * 2.0f, 14.0f + bubbleV * 2.0f, amber, 2.0f);
+                float bRise = Math.Absf(Math.Sinf(c.AnimClock * 2.5f)) * 6.0f;
+                dc.StrokeEllipse(cx + 50.0f, cy - 30.0f - bRise, 14.0f + bubbleV * 2.0f, 14.0f + bubbleV * 2.0f, amber, 2.0f);
                 dc.DrawText("粘附气泡 +" + LabPresetsCatalog.Fmt1(bubbleV) + " cm^3", cx - 64.0f, cy + 86.0f, 170.0f, 20.0f, "Droid Sans Fallback", 13.0f, amber);
             }
             float bx = w * 0.56f;
@@ -213,7 +218,6 @@ public class Ch6DensityRenderer
             dc.DrawText("相对偏差：" + (errPct >= 0.0f ? "+" : "") + LabPresetsCatalog.Fmt1(errPct) + "%", bx + 18.0f, 258.0f, 240.0f, 22.0f, "Droid Sans Fallback", 15.0f, Math.Absf(errPct) < 0.2f ? teal : red);
             return;
         }
-        // 6.4 Attributes matrix
         c.DrawBackdrop(dc, w, h, "6.4 物质的物理属性 · 材料对比矩阵");
         string[] rows = "导电/导热|弹性|硬度|磁性|透光性".Split("|");
         string[] best = "铜 / 铝 (优良)，塑料 (绝缘)|弹簧钢 / 橡胶|金刚石 (最高)，铅 (较软)|铁 / 钴 / 镍|玻璃 / 亚克力".Split("|");

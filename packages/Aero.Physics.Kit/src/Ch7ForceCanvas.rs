@@ -4,7 +4,7 @@ import Aero.Native;
 import Aero.UI;
 import RealScript.Math;
 
-// Chapter 7 (Force: Elasticity, Gravity Slope, Friction, Interaction Pair) modular vector renderer.
+// Chapter 7 (Force: Elasticity, Gravity Slope, Friction, Interaction Pair) animated vector renderer.
 public class Ch7ForceRenderer
 {
     public static void Render(DrawingContext dc, SpringLabCanvas c, float w, float h)
@@ -20,14 +20,14 @@ public class Ch7ForceRenderer
 
         if (c.SubMode == 0)
         {
-            // 7.1 Hooke's law spring (+ dual-end equal pull equivalent view via ToggleA)
             float pull = Math.Clampf(c.ParamA, 0.0f, 15.0f);
             bool over = pull > 10.0f;
             float extCm = Math.Clampf(pull, 0.0f, 10.0f);
             c.DrawBackdrop(dc, w, h, c.ToggleA ? "7.1 弹簧测力计 · 双向等力拉等效张力" : "7.1 弹簧测力计 · 胡克定律线性区间");
             float sx = w * 0.36f;
             dc.FillRoundedRect(sx - 40.0f, 66.0f, 80.0f, 12.0f, 3.0f, 3.0f, steel);
-            float endY = 120.0f + extCm * 18.0f;
+            float micro = Math.Sinf(c.AnimClock * 3.0f) * 2.0f;
+            float endY = 120.0f + extCm * 18.0f + micro;
             int coils = 8;
             float py = 78.0f;
             float step = (endY - 78.0f) / (float)coils;
@@ -54,7 +54,6 @@ public class Ch7ForceRenderer
         }
         if (c.SubMode == 1)
         {
-            // 7.2 Gravity slope vs plumb line
             float deg = Math.Clampf(c.ParamA, 0.0f, 45.0f);
             float rad = deg * 0.01745329252f;
             float gVal = 2.0f * c.Gravity;
@@ -71,7 +70,7 @@ public class Ch7ForceRenderer
             float by = (y0 + y1) * 0.52f - 18.0f;
             dc.FillEllipse(bx, by, 14.0f, 14.0f, ink);
             c.DrawArrow(dc, bx, by, bx, by + 110.0f, amber, 3.6f); // Gravity always vertical!
-            c.DrawArrow(dc, bx, by, bx + 95.0f * Math.Sinf(rad), by + 95.0f * Math.Cosf(rad), cyan, 2.2f); // Slope normal
+            c.DrawArrow(dc, bx, by, bx + 95.0f * Math.Sinf(rad), by + 95.0f * Math.Cosf(rad), cyan, 2.2f);
             dc.DrawText("G = " + LabPresetsCatalog.Fmt1(gVal) + " N (竖直向下)", bx + 12.0f, by + 96.0f, 210.0f, 20.0f, "Droid Sans Fallback", 13.0f, amber);
             dc.DrawText("斜面倾角 θ = " + LabPresetsCatalog.Fmt1(deg) + "°", w * 0.62f, 110.0f, 220.0f, 22.0f, "Droid Sans Fallback", 15.0f, cyan);
             dc.DrawText("法向夹角 = " + LabPresetsCatalog.Fmt1(deg) + "°", w * 0.62f, 144.0f, 220.0f, 22.0f, "Droid Sans Fallback", 15.0f, ink);
@@ -80,7 +79,6 @@ public class Ch7ForceRenderer
         }
         if (c.SubMode == 2)
         {
-            // 7.3 Dual-gauge friction bench + walking push-off (+ ToggleB pulling-board improved lab)
             float mu = Math.Clampf(c.ParamB, 0.0f, 0.8f);
             float pull = Math.Clampf(c.ParamA, 0.0f, 15.0f);
             float nVal = 2.0f * c.Gravity;
@@ -95,12 +93,24 @@ public class Ch7ForceRenderer
             float tx = w * 0.28f;
             float ty = h * 0.56f;
             dc.DrawLine(60.0f, ty + 32.0f, w - 60.0f, ty + 32.0f, mu < 0.01f ? cyan : steel, 4.0f);
+            // Animated moving surface ticks when pulling board or sliding
+            if (pullBoard || sliding)
+            {
+                float speed = pullBoard ? 58.0f : (24.0f + accel * 20.0f);
+                float shift = (c.AnimClock * speed) - (float)((int)(c.AnimClock * speed / 36.0f)) * 36.0f;
+                float gx = 72.0f + (pullBoard ? shift : (36.0f - shift));
+                while (gx < w - 72.0f)
+                {
+                    dc.DrawLine(gx, ty + 32.0f, gx - 6.0f, ty + 40.0f, teal, 1.4f);
+                    gx = gx + 36.0f;
+                }
+            }
             dc.FillRoundedRect(tx, ty - 26.0f, 112.0f, 58.0f, 6.0f, 6.0f, panel);
             dc.StrokeRoundedRect(tx, ty - 26.0f, 112.0f, 58.0f, 6.0f, 6.0f, amber, 1.5f);
             dc.DrawText(walk ? "鞋底蹬地" : "2.0 kg 木块", tx + 18.0f, ty - 6.0f, 90.0f, 20.0f, "Droid Sans Fallback", 13.0f, ink);
             if (walk)
             {
-                if (fActual > 0.01f) { c.DrawArrow(dc, tx + 60.0f, ty + 28.0f, tx + 165.0f, ty + 28.0f, teal, 3.8f); }
+                if (fActual > 0.01f) { c.DrawArrow(dc, tx + 60.0f, ty + 28.0f, tx + 158.0f + Math.Absf(Math.Sinf(c.AnimClock * 3.5f)) * 12.0f, ty + 28.0f, teal, 3.8f); }
                 dc.DrawText(mu < 0.01f ? "光滑冰面：f = 0，原地打滑！" : "静摩擦力向前推人：f = " + LabPresetsCatalog.Fmt1(fActual) + " N", 80.0f, 96.0f, 380.0f, 24.0f, "Droid Sans Fallback", 15.0f, mu < 0.01f ? red : teal);
             }
             else if (pullBoard)
@@ -120,7 +130,6 @@ public class Ch7ForceRenderer
             }
             return;
         }
-        // 7.4 Interaction pair
         float fPair = Math.Clampf(c.ParamA, 1.0f, 15.0f);
         c.DrawBackdrop(dc, w, h, "7.4 双测力计对拉 · 相互作用力等大反向异体");
         float cy = h * 0.50f;
