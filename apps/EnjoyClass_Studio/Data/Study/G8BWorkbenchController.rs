@@ -5,15 +5,13 @@ import Aero.UI;
 import Aero.Physics.Kit;
 import RealScript.Math;
 
-// Unified controller for Grade-8 Spring (2025 SuKe Ch6-Ch10, v2.2):
-// - Course map (Ch6-10 mastery)
-// - 21-section synchronized lesson reader with 4 mandatory evidence gates (6.3, 7.3, 8.2, 9.4),
-//   anti-spoiler Socratic hints, and per-section classroom Q&A
-// - 9-item Capstone & interdisciplinary practice view (INTRO-B, CAP-06..10, PRJ-06/08/09) with lab deep-links
-// - 3-column workbench driving modular SpringLabCanvas + lab11..15.amob MotionView + g=10/9.8 switch
-// - Exact C++ physics_core controlId wiring + 3-tier Socratic blind-prediction tutor for all 18 G8B tags
-// - Bidirectional F_buoy-h curve scrubbing in Ch9 SubMode 3
-// - 18-tag Misconception Book deep-linking & dual-gate transfer modal routing
+// Unified controller for Grade-8 Spring (2025 SuKe Ch6-Ch10, v2.3):
+// - 21-section synchronized lesson reader with dual focus cards (Core Law + Pitfalls),
+//   left sidebar selection highlights, pill condition tabs & right [随堂检测 | 迷思答疑] tabs
+// - 9-item Capstone & interdisciplinary practice view with direct LaunchCapstoneLab routing
+// - 3-column interactive workbench with semantic control labels, animated SpringLabCanvas,
+//   and full AI Socratic Tutor (auto-collapsing blind prediction, 3 quick chips,
+//   free-text guardrail input, one-click counterexample & reverse-error challenge).
 public class G8BWorkbenchController
 {
     private MainWindow _win;
@@ -35,7 +33,9 @@ public class G8BWorkbenchController
     private TransferQuizItem _activeQuiz;
     private string _lastQuizId = "";
     private bool _predLocked = false;
+    private bool _reverseErrorMode = false;
     private int _socraticTier = 0; // 0=pre-predict, 1=observe, 2=scaffold, 3=transfer-ready
+    private int _rightTab = 0;     // 0=Quiz, 1=Q&A
     private int _capIdx = 0;
 
     public G8BWorkbenchController(MainWindow win)
@@ -90,10 +90,19 @@ public class G8BWorkbenchController
         if (_win.G8BChoice1 != null) { _win.G8BChoice1.Click += (object s, RoutedEventArgs e) => { AnswerLesson(1); }; }
         if (_win.G8BChoice2 != null) { _win.G8BChoice2.Click += (object s, RoutedEventArgs e) => { AnswerLesson(2); }; }
         if (_win.BtnG8BLessonLab != null) { _win.BtnG8BLessonLab.Click += (object s, RoutedEventArgs e) => { OpenLabForLesson(Store.Section); }; }
+        if (_win.BtnG8BLessonCapstone != null) { _win.BtnG8BLessonCapstone.Click += (object s, RoutedEventArgs e) => { OpenCapstone(LessonQaCatalog.SpringCapstoneForSection(Store.Section)); }; }
         if (_win.BtnG8BSolution != null) { _win.BtnG8BSolution.Click += (object s, RoutedEventArgs e) => { ShowSolution = !ShowSolution; RefreshSolution(); }; }
         if (_win.BtnG8BAdvance != null) { _win.BtnG8BAdvance.Click += (object s, RoutedEventArgs e) => { AdvanceLesson(); }; }
         if (_win.BtnG8BReason != null) { _win.BtnG8BReason.Click += (object s, RoutedEventArgs e) => { SaveReason(); }; }
         if (_win.BtnG8BRetry != null) { _win.BtnG8BRetry.Click += (object s, RoutedEventArgs e) => { Store.ResetSection(Store.Section); OpenLesson(Store.Section); }; }
+
+        // Lesson right-panel [随堂检测 | 迷思答疑] tabs
+        if (_win.BtnG8BTabQuiz != null) { _win.BtnG8BTabQuiz.Click += (object s, RoutedEventArgs e) => { SetLessonRightTab(0); }; }
+        if (_win.BtnG8BTabQa != null) { _win.BtnG8BTabQa.Click += (object s, RoutedEventArgs e) => { SetLessonRightTab(1); }; }
+        if (_win.BtnG8BQaChip0 != null) { _win.BtnG8BQaChip0.Click += (object s, RoutedEventArgs e) => { AnswerLessonQaChip(0); }; }
+        if (_win.BtnG8BQaChip1 != null) { _win.BtnG8BQaChip1.Click += (object s, RoutedEventArgs e) => { AnswerLessonQaChip(1); }; }
+        if (_win.BtnG8BQaChip2 != null) { _win.BtnG8BQaChip2.Click += (object s, RoutedEventArgs e) => { AnswerLessonQaChip(2); }; }
+        if (_win.BtnG8BQaOpenLab != null) { _win.BtnG8BQaOpenLab.Click += (object s, RoutedEventArgs e) => { OpenLabForLesson(Store.Section); }; }
 
         // Capstone buttons
         if (_win.BtnG8BCap0 != null) { _win.BtnG8BCap0.Click += (object s, RoutedEventArgs e) => { OpenCapstone(0); }; }
@@ -109,6 +118,7 @@ public class G8BWorkbenchController
         if (_win.BtnG8BCapRef != null) { _win.BtnG8BCapRef.Click += (object s, RoutedEventArgs e) => {
             if (Store.CapstoneEvidence[_capIdx] != "") { _win.G8BCapRef.Text = G8BCapstone.At(_capIdx)[4]; }
         }; }
+        if (_win.BtnG8BCapLab != null) { _win.BtnG8BCapLab.Click += (object s, RoutedEventArgs e) => { LaunchCapstoneLab(_capIdx); }; }
 
         // Workbench controls + Ch9 F_buoy-h bidirectional curve scrubbing
         if (_win.G8BCanvas != null)
@@ -149,11 +159,17 @@ public class G8BWorkbenchController
             RecordGateEvidenceIfApplicable();
             SyncCanvas();
         }; }
-        if (_win.BtnG8BRecordEvidence != null) { _win.BtnG8BRecordEvidence.Click += (object s, RoutedEventArgs e) => {
-            RecordManualEvidence();
-        }; }
+        if (_win.BtnG8BRecordEvidence != null) { _win.BtnG8BRecordEvidence.Click += (object s, RoutedEventArgs e) => { RecordManualEvidence(); }; }
+
+        // Workbench AI Socratic Tutor full controls (parity with G8A)
         if (_win.BtnG8BPredA != null) { _win.BtnG8BPredA.Click += (object s, RoutedEventArgs e) => { LockPrediction(1); }; }
         if (_win.BtnG8BPredB != null) { _win.BtnG8BPredB.Click += (object s, RoutedEventArgs e) => { LockPrediction(2); }; }
+        if (_win.BtnG8BChip0 != null) { _win.BtnG8BChip0.Click += (object s, RoutedEventArgs e) => { HandleQuickChip(0); }; }
+        if (_win.BtnG8BChip1 != null) { _win.BtnG8BChip1.Click += (object s, RoutedEventArgs e) => { HandleQuickChip(1); }; }
+        if (_win.BtnG8BChip2 != null) { _win.BtnG8BChip2.Click += (object s, RoutedEventArgs e) => { HandleQuickChip(2); }; }
+        if (_win.BtnG8BSendInput != null) { _win.BtnG8BSendInput.Click += (object s, RoutedEventArgs e) => { HandleFreeInput(); }; }
+        if (_win.BtnG8BReverseError != null) { _win.BtnG8BReverseError.Click += (object s, RoutedEventArgs e) => { ToggleReverseError(); }; }
+        if (_win.BtnG8BPresetAction != null) { _win.BtnG8BPresetAction.Click += (object s, RoutedEventArgs e) => { ExecuteCounterexamplePreset(); }; }
         if (_win.BtnG8BTransfer != null) { _win.BtnG8BTransfer.Click += (object s, RoutedEventArgs e) => { OpenTransferModal(); }; }
     }
 
@@ -164,6 +180,51 @@ public class G8BWorkbenchController
         if (chapter == 8) { return 8 + (subMode < 0 ? 0 : (subMode > 2 ? 2 : subMode)); }
         if (chapter == 9) { return 11 + (subMode < 0 ? 0 : (subMode > 4 ? 4 : subMode)); }
         return 16 + (subMode < 0 ? 0 : (subMode > 4 ? 4 : subMode));
+    }
+
+    public void SetLessonRightTab(int tab)
+    {
+        _rightTab = tab == 1 ? 1 : 0;
+        if (_win.G8BTabQuizBg != null) { _win.G8BTabQuizBg.Visibility = _rightTab == 0 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.G8BTabQaBg != null) { _win.G8BTabQaBg.Visibility = _rightTab == 1 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.PanelG8BQuizTab != null) { _win.PanelG8BQuizTab.Visibility = _rightTab == 0 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.PanelG8BQaTab != null) { _win.PanelG8BQaTab.Visibility = _rightTab == 1 ? Visibility.Visible : Visibility.Collapsed; }
+        BindingEngine.Flush();
+    }
+
+    private void AnswerLessonQaChip(int idx)
+    {
+        int sec = Store.Section;
+        string[] chips = LessonQaCatalog.SpringQaChips(sec);
+        string qTitle = (chips != null && idx < chips.Length) ? chips[idx] : "本节高频问题";
+        string qa = LessonQaCatalog.SpringLessonQa(sec);
+        string cue = (Store.CurrentLesson != null && Store.CurrentLesson.Practice.Length > 2) ? Store.CurrentLesson.Practice[2] : "";
+        _win.G8BQaAnswerText = "【问】" + qTitle + "\n" + qa + (cue != "" ? ("\n【探究线索】" + cue) : "");
+        BindingEngine.Flush();
+    }
+
+    private void SetPairVis(Border a, Border b, bool active)
+    {
+        Visibility v = active ? Visibility.Visible : Visibility.Collapsed;
+        if (a != null) { a.Visibility = v; }
+        if (b != null) { b.Visibility = v; }
+    }
+
+    private void SyncLessonOutlinerHighlights(int index)
+    {
+        int chIdx = index < 4 ? 0 : (index < 8 ? 1 : (index < 11 ? 2 : (index < 16 ? 3 : 4)));
+        int secOff = index - Store.ChapterStart;
+        if (_win.G8BLessonChSel0 != null) { _win.G8BLessonChSel0.Visibility = chIdx == 0 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.G8BLessonChSel1 != null) { _win.G8BLessonChSel1.Visibility = chIdx == 1 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.G8BLessonChSel2 != null) { _win.G8BLessonChSel2.Visibility = chIdx == 2 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.G8BLessonChSel3 != null) { _win.G8BLessonChSel3.Visibility = chIdx == 3 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.G8BLessonChSel4 != null) { _win.G8BLessonChSel4.Visibility = chIdx == 4 ? Visibility.Visible : Visibility.Collapsed; }
+
+        SetPairVis(_win.G8BLessonSecSel0, _win.G8BLessonSecBar0, secOff == 0);
+        SetPairVis(_win.G8BLessonSecSel1, _win.G8BLessonSecBar1, secOff == 1);
+        SetPairVis(_win.G8BLessonSecSel2, _win.G8BLessonSecBar2, secOff == 2);
+        SetPairVis(_win.G8BLessonSecSel3, _win.G8BLessonSecBar3, secOff == 3);
+        SetPairVis(_win.G8BLessonSecSel4, _win.G8BLessonSecBar4, secOff == 4);
     }
 
     public void OpenMap()
@@ -188,7 +249,6 @@ public class G8BWorkbenchController
     public void OpenLesson(int index)
     {
         if (index < 0 || index >= 21) { return; }
-        // Preserve exact section when switching from G8B workbench via unified top-bar ModeLesson toggle
         if (_win.PanelG8BWorkbench != null && _win.PanelG8BWorkbench.Visibility == Visibility.Visible)
         {
             int labSec = LessonSectionForLab(Chapter, SubMode);
@@ -217,12 +277,24 @@ public class G8BWorkbenchController
         string s4 = Store.SectionDisplayTitle(4);
         _win.G8BSecLabel4 = s4;
         if (_win.G8BSecTab4 != null) { _win.G8BSecTab4.Visibility = s4 == "" ? Visibility.Collapsed : Visibility.Visible; }
+        SyncLessonOutlinerHighlights(index);
+
         if (_win.G8BStudyTitle != null) { _win.G8BStudyTitle.Text = Store.CurrentLesson.Title; }
         if (_win.G8BStudyGoal != null) { _win.G8BStudyGoal.Text = Store.CurrentLesson.Goal; }
+        _win.G8BStudyPitfallText = LessonQaCatalog.SpringPitfalls(index);
+        string[] qaChips = LessonQaCatalog.SpringQaChips(index);
+        if (qaChips != null && qaChips.Length >= 3)
+        {
+            _win.G8BQaChip0 = "Q1 · " + qaChips[0];
+            _win.G8BQaChip1 = "Q2 · " + qaChips[1];
+            _win.G8BQaChip2 = "Q3 · " + qaChips[2];
+        }
+        _win.G8BQaAnswerText = LessonQaCatalog.SpringLessonQa(index);
         if (_win.G8BStudyLink != null) { _win.G8BStudyLink.Text = SpringLesson.KnowledgeLinkText(index); }
         if (_win.G8BStudyPractice != null) { _win.G8BStudyPractice.Text = Store.CurrentLesson.Practice[0]; }
         ShowSolution = false;
         RefreshSolution();
+        SetLessonRightTab(0);
         Observe(Store.LastCase[index]);
         RefreshCheck();
         _win.SyncUnifiedChrome();
@@ -250,11 +322,15 @@ public class G8BWorkbenchController
         if ((mask / bit) % 2 == 0) { Store.Observed[sec] = mask + bit; }
         Store.MarkDirty();
         SpringLesson l = Store.CurrentLesson;
-        _win.G8BCaseLabel0 = (which == 0 ? "> " : "") + l.Cases[0];
-        _win.G8BCaseLabel1 = (which == 1 ? "> " : "") + l.Cases[2];
-        _win.G8BCaseLabel2 = (which == 2 ? "> " : "") + l.Cases[4];
+        _win.G8BCaseLabel0 = l.Cases[0];
+        _win.G8BCaseLabel1 = l.Cases[2];
+        _win.G8BCaseLabel2 = l.Cases[4];
+        if (_win.G8BCaseSel0 != null) { _win.G8BCaseSel0.Visibility = which == 0 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.G8BCaseSel1 != null) { _win.G8BCaseSel1.Visibility = which == 1 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.G8BCaseSel2 != null) { _win.G8BCaseSel2.Visibility = which == 2 ? Visibility.Visible : Visibility.Collapsed; }
+
         if (_win.G8BStudyEvidence != null) { _win.G8BStudyEvidence.Text = l.Cases[which * 2] + "   ·   " + l.Cases[which * 2 + 1]; }
-        if (_win.G8BStudyRule != null) { _win.G8BStudyRule.Text = Store.Observed[sec] == 7 ? l.Rule : "请继续观察其余条件，归纳共性与差异。"; }
+        if (_win.G8BStudyRule != null) { _win.G8BStudyRule.Text = Store.Observed[sec] == 7 ? l.Rule : "请继续观察其余条件，解锁完整规律要点。"; }
         if (_win.G8BDiagram != null) { _win.G8BDiagram.ShowCase(sec, which); }
         RefreshCheck();
     }
@@ -269,6 +345,8 @@ public class G8BWorkbenchController
         {
             _win.G8BStudyPhase.Text = phase < 2 ? "当前步骤 · 01 证据判断" : (phase == 3 ? "本节已通过 ✓" : "当前步骤 · 02 迁移应用");
         }
+        if (_win.G8BPhase0Pill != null) { _win.G8BPhase0Pill.Opacity = phase < 2 ? 1.0f : 0.48f; }
+        if (_win.G8BPhase1Pill != null) { _win.G8BPhase1Pill.Opacity = phase >= 2 ? 1.0f : 0.48f; }
         if (_win.G8BStudyQuestion != null) { _win.G8BStudyQuestion.Text = q[0]; }
         _win.G8BChoiceLabel0 = "A    " + q[1];
         if (_win.G8BChoice0 != null) { _win.G8BChoice0.IsEnabled = phase == 0 || phase == 2; }
@@ -325,7 +403,6 @@ public class G8BWorkbenchController
         {
             Store.Misses[sec] = Store.Misses[sec] + 1;
             Store.MarkDirty();
-            // Anti-spoiler: do NOT leak q[5] on wrong answer; show targeted Socratic cue instead.
             if (_win.G8BStudyFeedback != null)
             {
                 _win.G8BStudyFeedback.Text = LessonQaCatalog.SpringWrongHint(sec, phase, choice);
@@ -398,18 +475,17 @@ public class G8BWorkbenchController
         BindingEngine.Flush();
     }
 
-    // Mirrors G8A CapstoneBenchController.LaunchCapstoneLab across all 9 Grade-8 Spring capstones.
     public void LaunchCapstoneLab(int idx)
     {
-        if (idx == 0) { OpenLab(6, 0); return; } // INTRO-B -> 6.1 balance
-        if (idx == 1) { OpenLab(6, 2); return; } // CAP-06 -> 6.3 density error
-        if (idx == 2) { OpenLab(7, 2); return; } // CAP-07 -> 7.3 friction bench
-        if (idx == 3) { OpenLab(8, 1); return; } // CAP-08 -> 8.2 Galileo track
-        if (idx == 4) { OpenLab(9, 4); return; } // CAP-09 -> 9.5 stone boat
-        if (idx == 5) { OpenLab(10, 1); return; } // CAP-10 -> 10.2 electrostatic ledger
-        if (idx == 6) { OpenLab(9, 4); ModeTag = 2; SyncCanvas(); return; } // PRJ-06 -> hydrometer
-        if (idx == 7) { OpenLab(8, 2); return; } // PRJ-08 -> inertia & braking
-        OpenLab(9, 4); // PRJ-09 -> submarine / float-sink
+        if (idx == 0) { OpenLab(6, 0); return; }
+        if (idx == 1) { OpenLab(6, 2); return; }
+        if (idx == 2) { OpenLab(7, 2); return; }
+        if (idx == 3) { OpenLab(8, 1); return; }
+        if (idx == 4) { OpenLab(9, 4); return; }
+        if (idx == 5) { OpenLab(10, 1); return; }
+        if (idx == 6) { OpenLab(9, 4); ModeTag = 2; SyncCanvas(); return; }
+        if (idx == 7) { OpenLab(8, 2); return; }
+        OpenLab(9, 4);
     }
 
     private void SaveCapstone()
@@ -440,6 +516,7 @@ public class G8BWorkbenchController
         ToggleB = false;
         ModeTag = 0;
         _predLocked = false;
+        _reverseErrorMode = false;
         _socraticTier = 0;
         if (chapter == 6) { ParamA = 1.8f; ParamB = 0.0f; }
         else if (chapter == 7) { ParamA = subMode == 1 ? 30.0f : 4.0f; ParamB = 0.25f; }
@@ -461,35 +538,134 @@ public class G8BWorkbenchController
         if (_win.G8BInstrumentView != null) { _win.G8BInstrumentView.Source = "lab" + (chapter + 5) + ".amob"; }
 
         ActiveTag = CurrentTagForLab();
-        RefreshTutorPrompt();
+        RefreshTutorUi();
         SyncCanvas();
     }
 
-    private void RefreshTutorPrompt()
+    private void RefreshTutorUi()
     {
-        if (_win.G8BTutorMsg == null) { return; }
         string[] spec = LessonQaCatalog.G8BPredictionSpec(ActiveTag);
-        if (spec == null || spec.Length < 6)
+        if (spec != null && spec.Length >= 6)
         {
-            _win.G8BTutorMsg.Text = "已进入 " + CurrentLabTitle() + "。" + BuildControlHint();
-            return;
+            _win.G8BPredPromptText = spec[0];
+            _win.G8BPredALabel = spec[1];
+            _win.G8BPredBLabel = spec[2];
         }
-        if (_socraticTier == 0)
+        string[] chips = LessonQaCatalog.G8BQuickChips(ActiveTag);
+        if (chips != null && chips.Length >= 3)
         {
-            _win.G8BTutorMsg.Text = "【课前盲猜】" + spec[0] + "\nA：" + spec[1] + "  |  B：" + spec[2] + "\n操作提示：" + BuildControlHint();
+            _win.G8BChip0Label = chips[0];
+            _win.G8BChip1Label = chips[1];
+            _win.G8BChip2Label = chips[2];
         }
-        else if (_socraticTier == 1)
+        if (_win.G8BPredictionPanel != null)
         {
-            _win.G8BTutorMsg.Text = spec[3];
+            _win.G8BPredictionPanel.Visibility = _predLocked ? Visibility.Collapsed : Visibility.Visible;
         }
-        else if (_socraticTier == 2)
+        if (_win.G8BTutorMsg != null && !_reverseErrorMode)
         {
-            _win.G8BTutorMsg.Text = spec[4];
+            if (spec == null || spec.Length < 6)
+            {
+                _win.G8BTutorMsg.Text = "已进入 " + CurrentLabTitle() + "。" + BuildControlHint();
+            }
+            else if (_socraticTier == 0)
+            {
+                _win.G8BTutorMsg.Text = "先在上方完成课前盲猜，再调节左侧器材观察物理量变化。";
+            }
+            else if (_socraticTier == 1) { _win.G8BTutorMsg.Text = spec[3]; }
+            else if (_socraticTier == 2) { _win.G8BTutorMsg.Text = spec[4]; }
+            else { _win.G8BTutorMsg.Text = spec[5]; }
+        }
+    }
+
+    private void HandleQuickChip(int idx)
+    {
+        _reverseErrorMode = false;
+        MisconceptionBookEntry e = Book.Find(ActiveTag);
+        if (e != null && e.State == "UNSEEN") { Book.UpdateStatus(ActiveTag, "ACTIVE", 1, 0); }
+        if (_socraticTier < 2) { _socraticTier = 2; }
+        else { _socraticTier = 3; if (e != null && e.State != "RESOLVED") { e.State = "VERIFYING"; } }
+        string[] chips = LessonQaCatalog.G8BQuickChips(ActiveTag);
+        string chipText = (chips != null && idx < chips.Length) ? chips[idx] : "";
+        if (_win.Tutor != null && _win.Tutor.CoreClient != null)
+        {
+            _win.Tutor.CoreClient.RecordNativeTutorOutput(_win.Tutor.CoreClient.BuildTutorInputJson(chipText, "quick_chip", false));
+        }
+        RefreshTutorUi();
+        SyncCanvas();
+    }
+
+    private void HandleFreeInput()
+    {
+        string text = _win.G8BStudentInputText;
+        if (_win.Tutor != null && _win.Tutor.CoreClient != null && text != null && text != "")
+        {
+            _win.Tutor.CoreClient.RecordNativeTutorOutput(_win.Tutor.CoreClient.BuildTutorInputJson(text, "free_text", _reverseErrorMode));
+        }
+        string raw = LessonQaCatalog.G8BFreeTextReply(ActiveTag, text);
+        string[] parts = raw.Split("|");
+        string kind = parts.Length > 0 ? parts[0] : "HINT";
+        string msg = parts.Length > 1 ? parts[1] : raw;
+        _reverseErrorMode = false;
+        if (kind == "VERIFY")
+        {
+            _socraticTier = 3;
+            MisconceptionBookEntry e = Book.Find(ActiveTag);
+            if (e != null && e.State != "RESOLVED") { e.State = "VERIFYING"; }
+        }
+        if (_win.G8BTutorMsg != null) { _win.G8BTutorMsg.Text = msg; }
+        _win.G8BStudentInputText = "";
+        SyncCanvas();
+    }
+
+    private void ToggleReverseError()
+    {
+        _reverseErrorMode = !_reverseErrorMode;
+        if (_win.G8BTutorMsg != null)
+        {
+            _win.G8BTutorMsg.Text = _reverseErrorMode
+                ? LessonQaCatalog.G8BReverseErrorPrompt(ActiveTag)
+                : "已退出扮错挑战，可继续动手探究或点击「迁移验收」。";
+        }
+        BindingEngine.Flush();
+    }
+
+    private void ExecuteCounterexamplePreset()
+    {
+        _reverseErrorMode = false;
+        if (Chapter == 6)
+        {
+            if (SubMode == 0) { ToggleA = true; DispatchToggleACore(); }
+            else if (SubMode == 1) { ModeTag = 2; DispatchModeCycleCore(); }
+            else { ToggleA = true; ParamA = 1.8f; DispatchToggleACore(); }
+        }
+        else if (Chapter == 7)
+        {
+            if (SubMode == 1) { ParamA = 35.0f; DispatchCore("set_slope_deg", ParamA, ""); }
+            else if (SubMode == 2) { ParamA = 8.0f; DispatchCore("set_pull_n", ParamA, ""); }
+            else { ParamA = 6.0f; ToggleA = true; DispatchToggleACore(); }
+        }
+        else if (Chapter == 8)
+        {
+            if (SubMode == 0) { ToggleA = true; DispatchToggleACore(); }
+            else if (SubMode == 1) { ModeTag = 3; DispatchModeCycleCore(); }
+            else { ParamA = 2.0f; ParamB = 8.0f; DispatchCore("set_mass_kg", ParamA, ""); }
+        }
+        else if (Chapter == 9)
+        {
+            if (SubMode == 0) { ModeTag = 3; ParamA = 15.0f; DispatchModeCycleCore(); }
+            else if (SubMode == 1) { ParamA = 25.0f; DispatchCore("set_depth_cm", ParamA, ""); }
+            else if (SubMode == 2) { ToggleA = true; DispatchToggleACore(); }
+            else if (SubMode == 3) { ParamA = 25.0f; DispatchCore("set_winch_depth_cm", ParamA, ""); }
+            else { ModeTag = 0; ToggleA = true; DispatchToggleACore(); }
         }
         else
         {
-            _win.G8BTutorMsg.Text = spec[5];
+            if (SubMode == 1) { ParamA = 10.0f; ParamB = 3.0f; DispatchCore("set_rub_count", ParamA, ""); }
+            else { ParamA = -5.0f; ToggleA = true; DispatchToggleACore(); }
         }
+        RecordGateEvidenceIfApplicable();
+        SyncCanvas();
     }
 
     private void CycleSubMode(int delta)
@@ -657,6 +833,7 @@ public class G8BWorkbenchController
     private void LockPrediction(int opt)
     {
         _predLocked = true;
+        _reverseErrorMode = false;
         int sec = (Chapter == 6 && SubMode == 2) ? 2 : ((Chapter == 7 && SubMode == 2) ? 6 : ((Chapter == 8 && SubMode == 1) ? 9 : ((Chapter == 9 && SubMode == 3) ? 14 : -1)));
         if (sec >= 0) { Store.Predictions[sec] = opt; Store.MarkDirty(); }
         if (_win.Tutor != null && _win.Tutor.CoreClient != null)
@@ -666,7 +843,7 @@ public class G8BWorkbenchController
         }
         Book.UpdateStatus(ActiveTag, opt == 1 ? "ACTIVE" : "VERIFYING", 1, 0);
         _socraticTier = (opt == 1) ? 1 : 2;
-        RefreshTutorPrompt();
+        RefreshTutorUi();
         SyncCanvas();
     }
 
@@ -677,7 +854,7 @@ public class G8BWorkbenchController
         if (_socraticTier == 1) { _socraticTier = 2; }
         else if (_socraticTier == 2) { _socraticTier = 3; }
         else if (_socraticTier == 0) { _socraticTier = 2; }
-        RefreshTutorPrompt();
+        RefreshTutorUi();
     }
 
     private void RecordManualEvidence()
@@ -685,7 +862,7 @@ public class G8BWorkbenchController
         int sec = (Chapter == 6 && SubMode == 2) ? 2 : ((Chapter == 7 && SubMode == 2) ? 6 : ((Chapter == 8 && SubMode == 1) ? 9 : ((Chapter == 9 && SubMode == 3) ? 14 : -1)));
         if (sec < 0)
         {
-            if (_win.G8BTutorMsg != null) { _win.G8BTutorMsg.Text = "已记录当前读数 (g=" + LabPresetsCatalog.Fmt1(Gravity) + " N/kg)。可继续对比参数或点击「打开变式迁移验收」。"; }
+            if (_win.G8BTutorMsg != null) { _win.G8BTutorMsg.Text = "已记录当前读数 (g=" + LabPresetsCatalog.Fmt1(Gravity) + " N/kg)。可继续对比参数或点击「迁移验收」。"; }
             BindingEngine.Flush();
             return;
         }
@@ -699,7 +876,7 @@ public class G8BWorkbenchController
         if (_win.G8BTutorMsg != null)
         {
             _win.G8BTutorMsg.Text = Store.RecordB[sec] != ""
-                ? "两组硬门禁证据已记录！返回同步课程填写一句解释即可解锁迁移题，或直接点「打开变式迁移验收」。"
+                ? "两组硬门禁证据已记录！返回同步课程填写一句解释即可解锁迁移题，或直接点「迁移验收」。"
                 : "已记录第 1 组证据，请切换对照条件后再记录第 2 组对比证据！";
         }
         BindingEngine.Flush();
@@ -735,9 +912,16 @@ public class G8BWorkbenchController
     {
         string prevTag = ActiveTag;
         ActiveTag = CurrentTagForLab();
-        if (prevTag != ActiveTag && _socraticTier == 0)
+        if (prevTag != ActiveTag)
         {
-            RefreshTutorPrompt();
+            RefreshTutorUi();
+        }
+        string[] ctrlLabels = LessonQaCatalog.G8BControlLabels(Chapter, SubMode);
+        if (ctrlLabels != null && ctrlLabels.Length >= 3)
+        {
+            _win.G8BToggleALabel = ctrlLabels[0];
+            _win.G8BToggleBLabel = ctrlLabels[1];
+            _win.G8BModeCycleLabel = ctrlLabels[2];
         }
         if (_win.G8BCanvas != null)
         {
@@ -849,7 +1033,7 @@ public class G8BWorkbenchController
             DispatchCore("set_rub_count", ParamA, "");
         }
         ActiveTag = entry.TagId;
-        RefreshTutorPrompt();
+        RefreshTutorUi();
         SyncCanvas();
     }
 

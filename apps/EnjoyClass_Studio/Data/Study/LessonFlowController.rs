@@ -4,13 +4,16 @@ module EnjoyClass.Studio;
 import Aero.UI;
 import Aero.Physics.Kit;
 
-// Controller for the 22-section Grade-8 Fall synchronized lesson reader,
-// reference lab deep-linking, anti-spoiler Socratic Q&A & mastery gate.
+// Controller for the 22-section Grade-8 Fall synchronized lesson reader:
+// - Dual structured focus cards (Core Law + High-Frequency Pitfalls)
+// - Right-panel segmented [随堂检测 | 迷思答疑] tabs with 3 clickable FAQ chips
+// - Reference lab deep-linking (OpenReferenceLabSafe), Capstone shortcut & mastery gate.
 public class LessonFlowController
 {
     private MainWindow _win;
     private StudyStateStore _store;
     public bool ShowSolution { get; set; } = false;
+    private int _rightTab = 0; // 0=Quiz, 1=Q&A
 
     public LessonFlowController(MainWindow win, StudyStateStore store)
     {
@@ -44,6 +47,12 @@ public class LessonFlowController
         _win.BtnStudy.Click += (object sender, RoutedEventArgs args) => { OpenLesson(_store.Section); };
         _win.BtnStudyResume.Click += (object sender, RoutedEventArgs args) => { OpenLesson(_store.Section); };
         _win.BtnStudyLab.Click += (object sender, RoutedEventArgs args) => { GoToLessonLab(); };
+        if (_win.BtnLessonCapstone != null)
+        {
+            _win.BtnLessonCapstone.Click += (object sender, RoutedEventArgs args) => {
+                _win.Capstone.OpenCapstone(LessonQaCatalog.FallCapstoneForSection(_store.Section));
+            };
+        }
         _win.BtnSolution.Click += (object sender, RoutedEventArgs args) => {
             ShowSolution = !ShowSolution;
             DisplaySolution();
@@ -54,6 +63,35 @@ public class LessonFlowController
             _store.ResetSection(_store.Section);
             OpenLesson(_store.Section);
         };
+
+        // Right panel segmented tab switch: [随堂检测 | 迷思答疑]
+        if (_win.BtnLessonTabQuiz != null) { _win.BtnLessonTabQuiz.Click += (object s, RoutedEventArgs e) => { SetRightTab(0); }; }
+        if (_win.BtnLessonTabQa != null) { _win.BtnLessonTabQa.Click += (object s, RoutedEventArgs e) => { SetRightTab(1); }; }
+        if (_win.BtnLessonQaChip0 != null) { _win.BtnLessonQaChip0.Click += (object s, RoutedEventArgs e) => { AnswerQaChip(0); }; }
+        if (_win.BtnLessonQaChip1 != null) { _win.BtnLessonQaChip1.Click += (object s, RoutedEventArgs e) => { AnswerQaChip(1); }; }
+        if (_win.BtnLessonQaChip2 != null) { _win.BtnLessonQaChip2.Click += (object s, RoutedEventArgs e) => { AnswerQaChip(2); }; }
+        if (_win.BtnLessonQaOpenLab != null) { _win.BtnLessonQaOpenLab.Click += (object s, RoutedEventArgs e) => { GoToLessonLab(); }; }
+    }
+
+    public void SetRightTab(int tab)
+    {
+        _rightTab = tab == 1 ? 1 : 0;
+        if (_win.LessonTabQuizBg != null) { _win.LessonTabQuizBg.Visibility = _rightTab == 0 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.LessonTabQaBg != null) { _win.LessonTabQaBg.Visibility = _rightTab == 1 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.PanelLessonQuizTab != null) { _win.PanelLessonQuizTab.Visibility = _rightTab == 0 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.PanelLessonQaTab != null) { _win.PanelLessonQaTab.Visibility = _rightTab == 1 ? Visibility.Visible : Visibility.Collapsed; }
+        BindingEngine.Flush();
+    }
+
+    private void AnswerQaChip(int idx)
+    {
+        int sec = _store.Section;
+        string[] chips = LessonQaCatalog.FallQaChips(sec);
+        string qTitle = (chips != null && idx < chips.Length) ? chips[idx] : "本节高频问题";
+        string qa = LessonQaCatalog.FallLessonQa(sec);
+        string cue = (_store.CurrentLesson != null && _store.CurrentLesson.Practice.Length > 2) ? _store.CurrentLesson.Practice[2] : "";
+        _win.StudyQaAnswerText = "【问】" + qTitle + "\n" + qa + (cue != "" ? ("\n【探究线索】" + cue) : "");
+        BindingEngine.Flush();
     }
 
     public void StudySummary()
@@ -120,10 +158,20 @@ public class LessonFlowController
 
         _win.StudyTitle.Text = _store.CurrentLesson.Title;
         _win.StudyGoal.Text = _store.CurrentLesson.Goal;
+        _win.StudyPitfallText = LessonQaCatalog.FallPitfalls(index);
+        string[] chips = LessonQaCatalog.FallQaChips(index);
+        if (chips != null && chips.Length >= 3)
+        {
+            _win.StudyQaChip0 = "Q1 · " + chips[0];
+            _win.StudyQaChip1 = "Q2 · " + chips[1];
+            _win.StudyQaChip2 = "Q3 · " + chips[2];
+        }
+        _win.StudyQaAnswerText = LessonQaCatalog.FallLessonQa(index);
         if (_win.StudyLinkBanner != null) { _win.StudyLinkBanner.Text = FallLesson.KnowledgeLinkText(index); }
         _win.StudyPractice.Text = _store.CurrentLesson.Practice[0];
         ShowSolution = false;
         DisplaySolution();
+        SetRightTab(0);
         _win.BtnStudyLab.Visibility = Visibility.Visible;
         _win.StudyLabLabel = "进入互动实验 →";
         StudySummary();
@@ -150,7 +198,7 @@ public class LessonFlowController
         if (_win.CaseSel2 != null) { _win.CaseSel2.Visibility = which == 2 ? Visibility.Visible : Visibility.Collapsed; }
 
         _win.StudyEvidence.Text = lesson.Cases[which * 2] + "   ·   " + lesson.Cases[which * 2 + 1];
-        _win.StudyRule.Text = seen == 7 ? lesson.Rule : "再观察 " + ((seen == 1 || seen == 2 || seen == 4) ? "两组" : "一组") + " 条件，归纳它们的共同点和差异。";
+        _win.StudyRule.Text = seen == 7 ? lesson.Rule : "再观察 " + ((seen == 1 || seen == 2 || seen == 4) ? "两组" : "一组") + " 条件，解锁完整规律要点。";
         _win.StudyDiagram.ShowCase(sec, which);
         if (_store.Phase[sec] == 1 && seen == 7) { ShowCheck(); }
         BindingEngine.Flush();
@@ -187,7 +235,7 @@ public class LessonFlowController
         _win.StudyChoice1.IsEnabled = phase == 0 || phase == 2;
         _win.ChoiceLabel2 = "C    " + q[3];
         _win.StudyChoice2.IsEnabled = phase == 0 || phase == 2;
-        _win.StudyFeedback.Text = "选择一个答案，再用左侧的观察结果解释；遇卡壳可点左侧「思路与随堂答疑」。";
+        _win.StudyFeedback.Text = "选择一个答案，再用左侧的观察结果解释；遇卡壳可切上方「迷思答疑」。";
         _win.StudyEvidenceStatus.Text = _store.RequiresEvidence() ? (_store.HasLessonEvidence() ? "实验对照已记录" : _store.EvidenceInstructions()) : "";
         bool showReason = _store.RequiresEvidence() && _store.HasLessonEvidence() && phase > 0;
         _win.StudyReasonPanel.Visibility = showReason ? Visibility.Visible : Visibility.Collapsed;
@@ -255,10 +303,6 @@ public class LessonFlowController
         }
     }
 
-    // Safe reference workbench router covering all G8A encoded lab IDs:
-    //   1 -> Ch1 oscilloscope, 3 -> Ch3 convex lens, 5 -> Ch5 dual graph,
-    //   20..22 -> Ch2 sub-modes (0=mirror, 1=reflection, 2=pinhole),
-    //   40..41 -> Ch4 sub-modes (0=crystal melt, 1=double cup).
     public void OpenReferenceLabSafe()
     {
         if (_store.CurrentLesson == null) { return; }
@@ -323,7 +367,6 @@ public class LessonFlowController
             _win.SyncUnifiedChrome();
             return;
         }
-        _win.OpenReferenceLab();
     }
 
     public void GoToLessonLab()
