@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0",
+  "editionId": "renjiao_2024_math_g8b",
+  "name": "2024 新课标修订版人教版数学映射（南通市适用·八下含跨册双向开放）",
+  "grade": 8,
+  "semester": "Spring",
+  "chapters": [
+    {
+      "chapter": 16,
+      "title": "第十六章 二次根式（人教八下）",
+      "sections": [
+        { "section": "16.1", "title": "二次根式", "conceptId": "math_rad_concept", "coachId": "math_ch11_rad_def", "hardGate": true, "targetTags": ["M_MATH_RAD_HIDDEN_SIGN"] },
+        { "section": "16.2", "title": "二次根式的乘除", "conceptId": "math_rad_mul_div", "coachId": "math_ch11_rad_mul_div", "hardGate": false, "targetTags": [] },
+        { "section": "16.3", "title": "二次根式的加减", "conceptId": "math_rad_add_sub", "coachId": "math_ch11_rad_add_sub", "hardGate": false, "targetTags": ["M_MATH_RAD_ADD_UNDER_ROOT"] }
+      ]
+    },
+    {
+      "chapter": 18,
+      "title": "第十八章 平行四边形 & 第二十三章 旋转",
+      "sections": [
+        { "section": "23.1", "title": "图形的旋转", "conceptId": "math_para_rotation", "coachId": "math_ch08_rotation", "hardGate": false, "targetTags": ["M_MATH_ROT_ANGLE_MISIDENT"] },
+        { "section": "23.2", "title": "中心对称", "conceptId": "math_para_central_sym", "coachId": "math_ch08_central_sym", "hardGate": false, "targetTags": [] },
+        { "section": "18.1", "title": "平行四边形", "conceptId": "math_para_parallelogram", "coachId": "math_ch08_parallelogram", "hardGate": false, "targetTags": ["M_MATH_PARA_DIAG_CRIT"] },
+        { "section": "18.2", "title": "特殊的平行四边形", "conceptId": "math_para_special", "coachId": "math_ch08_special_quad", "hardGate": true, "targetTags": ["M_MATH_RECT_RHOMB_PREM"] },
+        { "section": "18.1.2", "title": "三角形的中位线", "conceptId": "math_para_midline", "coachId": "math_ch08_midline", "hardGate": false, "targetTags": ["M_MATH_MIDLINE_AUX_MISS"] }
+      ]
+    },
+    {
+      "chapter": 15,
+      "title": "第十八章 分式（人教八上双向开放）",
+      "sections": [
+        { "section": "18.1", "title": "分式", "conceptId": "math_frac_concept", "coachId": "math_ch09_frac_zero", "hardGate": false, "targetTags": ["M_MATH_FRAC_ZERO_DENOM"] },
+        { "section": "18.1.2", "title": "分式的基本性质", "conceptId": "math_frac_prop", "coachId": "math_ch09_frac_prop", "hardGate": false, "targetTags": [] },
+        { "section": "18.2.2", "title": "分式的加减", "conceptId": "math_frac_add_sub", "coachId": "math_ch09_frac_add_sub", "hardGate": false, "targetTags": ["M_MATH_FRAC_DROP_DENOM"] },
+        { "section": "18.2.1", "title": "分式的乘除", "conceptId": "math_frac_mul_div", "coachId": "math_ch09_frac_mul_div", "hardGate": false, "targetTags": [] },
+        { "section": "18.3", "title": "分式方程", "conceptId": "math_frac_equation", "coachId": "math_ch09_frac_eq", "hardGate": true, "targetTags": ["M_MATH_FRAC_EQ_EXTRANEOUS", "M_MATH_FRAC_EQ_NO_SOL_2CASE"] }
+      ]
+    },
+    {
+      "chapter": 26,
+      "title": "第二十六章 反比例函数（人教九下前置开放）",
+      "sections": [
+        { "section": "26.1.1", "title": "反比例函数", "conceptId": "math_inv_concept", "coachId": "math_ch10_inv_def", "hardGate": false, "targetTags": [] },
+        { "section": "26.1.2", "title": "反比例函数的图象和性质", "conceptId": "math_inv_graph", "coachId": "math_ch10_inv_graph", "hardGate": true, "targetTags": ["M_MATH_INV_CROSS_QUAD_MONO", "M_MATH_INV_K_AREA_HALF", "M_MATH_INV_LIN_4INTERVALS"] },
+        { "section": "26.2", "title": "实际问题与反比例函数", "conceptId": "math_inv_model", "coachId": "math_ch10_inv_model", "hardGate": false, "targetTags": [] }
+      ]
+    },
+    {
+      "chapter": 20,
+      "title": "统计与概率（跨册整合）",
+      "sections": [
+        { "section": "10.1", "title": "统计调查", "conceptId": "math_stat_survey", "coachId": "math_ch06_stat_survey", "hardGate": false, "targetTags": ["M_MATH_STAT_SAMPLE_SIZE"] },
+        { "section": "10.1.2", "title": "统计图选用", "conceptId": "math_stat_charts", "coachId": "math_ch06_stat_charts", "hardGate": false, "targetTags": [] },
+        { "section": "10.2.1", "title": "频数与频率", "conceptId": "math_stat_freq", "coachId": "math_ch06_stat_freq", "hardGate": false, "targetTags": [] },
+        { "section": "10.2.2", "title": "直方图", "conceptId": "math_stat_hist", "coachId": "math_ch06_stat_hist", "hardGate": false, "targetTags": ["M_MATH_STAT_HIST_BOUND"] },
+        { "section": "25.1", "title": "随机事件", "conceptId": "math_prob_events", "coachId": "math_ch07_prob_events", "hardGate": false, "targetTags": [] },
+        { "section": "25.1.2", "title": "概率", "conceptId": "math_prob_chance", "coachId": "math_ch07_prob_chance", "hardGate": false, "targetTags": [] },
+        { "section": "25.3", "title": "用频率估计概率", "conceptId": "math_prob_freq", "coachId": "math_ch07_prob_freq", "hardGate": false, "targetTags": ["M_MATH_PROB_SMALL_TRIAL"] }
+      ]
+    }
+  ]
+}

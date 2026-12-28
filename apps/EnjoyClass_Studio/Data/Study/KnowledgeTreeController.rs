@@ -50,7 +50,12 @@ public class KnowledgeTreeController
         if (_win.HomePortal != null)
         {
             _win.HomePortal.OnSubjectSelected = (int subjectIdx) => {
-                if (subjectIdx == 1)
+                if (subjectIdx == 0 && _win.MathG8A != null)
+                {
+                    _win.SubjectMode = 2;
+                    _win.MathG8A.OpenCurrentLesson();
+                }
+                else if (subjectIdx == 1)
                 {
                     _win.SubjectMode = 0;
                     _win.SwitchRoute(11);
@@ -63,12 +68,16 @@ public class KnowledgeTreeController
                 else
                 {
                     _win.HomePortal.SetHoveredSubject(subjectIdx);
-                    _win.TelemetryReadout = "江苏初中研学 | 已开放苏科版初中物理与沪教版九上下化学探究课程";
+                    _win.TelemetryReadout = "江苏初中研学 | 已开放苏科/人教版数学(初二+九年级中考压轴)、物理(八上下)与沪教版化学(九上下)";
                     BindingEngine.Flush();
                 }
             };
             _win.HomePortal.OnResumeClicked = () => {
-                if (_win.SubjectMode == 1 && _win.ChemG9A != null)
+                if (_win.SubjectMode == 2 && _win.MathG8A != null)
+                {
+                    _win.MathG8A.OpenCurrentLesson();
+                }
+                else if (_win.SubjectMode == 1 && _win.ChemG9A != null)
                 {
                     _win.ChemG9A.OpenCurrentLesson();
                 }
@@ -192,12 +201,16 @@ public class KnowledgeTreeController
         int chemPassed = (_win.ChemG9A != null && _win.ChemG9A.Store != null) ? _win.ChemG9A.Store.PassedCount() : 0;
         int chemBPassed = (_win.ChemG9A != null && _win.ChemG9A.StoreB != null) ? _win.ChemG9A.StoreB.PassedCount() : 0;
         int chemOpen = (_win.ChemG9A != null && _win.ChemG9A.Book != null) ? (_win.ChemG9A.Book.OpenCount() + (_win.ChemG9A.BookB != null ? _win.ChemG9A.BookB.OpenCount() : 0)) : 0;
+        int mathPassed = (_win.MathG8A != null && _win.MathG8A.Store != null) ? _win.MathG8A.Store.PassedCount() : 0;
+        int mathBPassed = (_win.MathG8A != null && _win.MathG8A.StoreB != null) ? _win.MathG8A.StoreB.PassedCount() : 0;
+        int mathOpen = (_win.MathG8A != null && _win.MathG8A.Book != null) ? (_win.MathG8A.Book.OpenCount() + (_win.MathG8A.BookB != null ? _win.MathG8A.BookB.OpenCount() : 0)) : 0;
         if (_win.HomePortal != null)
         {
             _win.HomePortal.SetPhysicsProgress(g8a, g8b, openTags, recent);
             _win.HomePortal.SetChemProgress(chemPassed, chemBPassed, chemOpen);
+            _win.HomePortal.SetMathProgress(mathPassed, mathBPassed, mathOpen);
         }
-        _win.TelemetryReadout = "江苏初中研学首页 · 物理 " + (g8a + g8b) + "/43 节 · 化学 " + (chemPassed + chemBPassed) + "/29 节";
+        _win.TelemetryReadout = "江苏初中研学首页 · 数学 " + (mathPassed + mathBPassed) + "/42 节 · 物理 " + (g8a + g8b) + "/43 节 · 化学 " + (chemPassed + chemBPassed) + "/29 节";
         BindingEngine.Flush();
     }
 

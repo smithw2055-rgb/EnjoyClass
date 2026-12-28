@@ -1,0 +1,193 @@
+{
+  "schemaVersion": "1.0",
+  "subject": "math",
+  "grade": 8,
+  "semester": "Fall",
+  "globalBannedPhrases": [
+    "标准答案是", "正确答案是", "最终答案是", "完整证明如下：",
+    "答案是A", "答案是B", "答案是C", "答案是D",
+    "直接选A", "直接选B", "直接选C", "直接选D",
+    "所以选A", "所以选B", "所以选C", "所以选D"
+  ],
+  "outOfScopeSyllabusKeywords": [
+    "相似三角形", "∽", "锐角三角函数", "sin(", "cos(", "tan(",
+    "圆幂定理", "四点共圆", "求根公式", "韦达定理", "一元二次方程",
+    "k1*k2=-1", "k1k2=-1", "斜率乘积为-1", "余弦定理", "正弦定理", "向量叉积", "导数"
+  ],
+  "coachHighlights": [
+    { "coachId": "math_ch01_tri_seg_angle", "allowed": ["tri_sides_hinge", "altitude_foot", "exterior_angle", "median_area_split"] },
+    { "coachId": "math_ch01_cong_corresp", "allowed": ["vertex_corresp_badges", "rigid_transform_ghost", "matched_edges"] },
+    { "coachId": "math_ch01_cong_criteria", "allowed": ["shared_edge_angle", "ssa_compass_arc", "hl_right_angle_box", "criterion_slots"] },
+    { "coachId": "math_ch01_bisectors", "allowed": ["perp_bisector_eq", "angle_bisector_perp", "oblique_counter_seg", "mirror_unfold_ray"] },
+    { "coachId": "math_ch01_isosceles", "allowed": ["iso_case_pose_a", "iso_case_pose_b", "tri_ineq_break_alert", "three_lines_apex"] },
+    { "coachId": "MODEL-M01", "allowed": ["median_double_aux", "cut_extend_seg", "bisector_fold_sym"] },
+    { "coachId": "MODEL-M02", "allowed": ["hand_in_hand_rot", "k_model_perp_legs", "cross_line_flip"] },
+    { "coachId": "MODEL-M03", "allowed": ["mirror_point_a_prime", "river_line_l", "opt_reflect_angle"] },
+    { "coachId": "math_ch02_sqrt", "allowed": ["nested_sqrt_box", "plus_minus_fork", "abs_nonneg_gate", "square_restore_step"] },
+    { "coachId": "math_ch02_cbrt", "allowed": ["cube_sign_mirror", "shift_decimal_ruler", "opp_radicand_eq"] },
+    { "coachId": "math_ch02_real_number_line", "allowed": ["rational_sieve_funnel", "compass_arc_axis", "bracket_integers"] },
+    { "coachId": "math_ch02_approx_precision", "allowed": ["place_value_grid", "sci_notation_expand", "half_open_interval"] },
+    { "coachId": "MODEL-M04", "allowed": ["nonneg_sum_zero", "two_way_domain_clamp", "int_frac_split"] },
+    { "coachId": "math_ch03_pyth_explore", "allowed": ["zhaoshuang_square", "hypotenuse_case_a", "hypotenuse_case_b"] },
+    { "coachId": "math_ch03_pyth_converse", "allowed": ["max_side_balance", "diag_ac_aux", "right_vertex_mark"] },
+    { "coachId": "math_ch03_pyth_fold_app", "allowed": ["fold_shadow_ghost", "corner_rt_tri", "cylinder_unfold_net"] },
+    { "coachId": "MODEL-M05", "allowed": ["rect_diag_fold", "ant_wrap_unfold", "sonar_rt_altitude"] },
+    { "coachId": "math_ch04_coord_quadrant", "allowed": ["quadrant_sign_grid", "perp_to_x_axis", "perp_to_y_axis"] },
+    { "coachId": "math_ch04_coord_transform", "allowed": ["mirror_axis_fold", "shift_vector_arrow", "bounding_box_cut"] },
+    { "coachId": "MODEL-M06", "allowed": ["bounding_rect_area", "plumb_height_line", "k_rot_coord_tri"] },
+    { "coachId": "math_ch05_func_domain", "allowed": ["vertical_scan_line", "domain_ray_axis", "denom_hole_circle"] },
+    { "coachId": "math_ch05_linear_param", "allowed": ["exponent_eq_one", "k_zero_flat_line", "proportional_origin"] },
+    { "coachId": "math_ch05_linear_kb_graph", "allowed": ["quadrant_kb_map", "origin_pass_case", "x_shift_bracket"] },
+    { "coachId": "math_ch05_linear_piecewise", "allowed": ["kink_point_marker", "seg2_extend_y_intercept", "dual_plan_compare"] },
+    { "coachId": "math_ch05_linear_eq_ineq", "allowed": ["intersect_v_line", "upper_line_glow", "x_axis_solution_ray"] },
+    { "coachId": "MODEL-M07", "allowed": ["axis_meaning_tag", "kink_event_track", "distance_abs_cases"] },
+    { "coachId": "MODEL-M08", "allowed": ["circle_center_a", "circle_center_b", "perp_bisector_ab", "collinear_filter"] },
+    { "coachId": "PRJ-M01", "allowed": ["thermo_two_points", "fixed_point_diag", "spring_l0_intercept"] }
+  ],
+  "tagRules": [
+    {
+      "tagId": "M_MATH_TRI_INEQ_IGNORE", "unlockStage": 1,
+      "tier1": "把长为 3 和 7 的两根木棒接在一起，如果第三根只有 4，它们能撑起三角形还是被拉成直线？",
+      "tier2": "第三边既要小于两边之和，还要严格大于两边之差，看看上下两个边界分别是多少？",
+      "tier3": "列出 7-3 < x < 7+3 得到 4 < x < 10，再从中筛选满足条件的奇数。"
+    },
+    {
+      "tagId": "M_MATH_TRI_ALTITUDE_OUT", "unlockStage": 1,
+      "tier1": "当一个内角已经是钝角（大于 90°）时，如果腰上的高画在形内，小三角形内角和会超过多少度？",
+      "tier2": "把配图切到钝角姿态，观察垂足滑到对边反向延长线后，两个夹角是相加还是相减？",
+      "tier3": "高在形内时 ∠BAC = 40°+20°，高在形外时 ∠BAC = 40°-20°，两类必须写全！"
+    },
+    {
+      "tagId": "M_MATH_CONG_VERTEX_ORDER", "unlockStage": 1,
+      "tier1": "在符号 △ABC ≌ △___ 中，第 1 个字母 A 必须对准对面图形里哪个相等角的顶点？",
+      "tier2": "按你现在的字母顺序叠合配图，看看第一条边 AB 对准的边长真的和它相等吗？",
+      "tier3": "先标出三对对应角（A↔A, B↔D, C↔E），再严格按一一对应顺序填入顶点字母。"
+    },
+    {
+      "tagId": "M_MATH_CONG_SSA_AAA", "unlockStage": 1,
+      "tier1": "仔细看已知相等的角：它夹在两条已知边中间，还是其中一条边的对角？",
+      "tier2": "推动圆规摆臂滑块，同一组边边角在射线上交出了几个不同位置的点 C1、C2？",
+      "tier3": "SSA 与 AAA 不能证全等！只能补充两已知边的夹角（SAS）或第三边（SSS）。"
+    },
+    {
+      "tagId": "M_MATH_CONG_HL_NON_RIGHT", "unlockStage": 1,
+      "tier1": "使用 HL 定理前，三角形符号前面必须先冠上什么前缀？",
+      "tier2": "擦掉直角符号后，斜边配一直角边会退化成什么伪判定？",
+      "tier3": "先由垂直条件写出 ∠... = ∠... = 90°，确认是 Rt△ 后再用 HL。"
+    },
+    {
+      "tagId": "M_MATH_BISECTOR_NO_PERP", "unlockStage": 1,
+      "tier1": "角平分线上的点到角两边的“距离”相等，几何里的点到直线距离必须满足什么角度？",
+      "tier2": "对比配图里的垂线段和旋转斜线段，斜线段长度和垂线段一样长吗？",
+      "tier3": "若题面没有垂直条件，需先过角平分线上一点向两边作垂线，再用 AAS 证垂线段相等。"
+    },
+    {
+      "tagId": "M_MATH_SHORTEST_PATH_SAME", "unlockStage": 1,
+      "tier1": "点 P 是在河岸直线 l 上跑动的，拿动点做对称的话目标也在乱动，应该对称哪个点？",
+      "tier2": "把定点 A 关于直线 l 翻折到另一侧得 A'，现在折线 AP+PB 转化成了哪条折线？",
+      "tier3": "连接对称点 A' 与定点 B，交直线 l 于点 P，由两点之间线段最短锁定最小路径。"
+    },
+    {
+      "tagId": "M_MATH_ISO_CASE_OMIT", "unlockStage": 1,
+      "tier1": "题目只说两边长是 3 和 7，谁是腰谁是底确定了吗？",
+      "tier2": "算出 3,3,7 与 7,7,3 两组后，先用三边不等式安检：3+3 大于 7 吗？",
+      "tier3": "分类讨论后必须逐一检验两边之和大于第三边（边问题）及底角必为锐角（角问题）。"
+    },
+    {
+      "tagId": "M_MATH_ISO_3LINES_NON_APEX", "unlockStage": 1,
+      "tier1": "“三线合一”指的是哪一个角的平分线、哪一条边上的中线和高互相重合？",
+      "tier2": "看配图里画在腰上的中线、高与底角平分线，三条线重合在一起了吗？",
+      "tier3": "非等边等腰三角形中，三线合一仅对顶角与底边成立，绝不能套在腰线上。"
+    },
+    {
+      "tagId": "M_MATH_SQRT_ARITH_CONFUSE", "unlockStage": 2,
+      "tier1": "先把题目里的 √16 拆盒翻译成一个普通整数，它等于几？",
+      "tier2": "现在题目真正问的是“4 的平方根”，一个正数的平方根有几个？",
+      "tier3": "分两层拆题：先算 √16 = 4，再对 4 开平方根得到 ±2；若是两平方根互为相反数别忘平方还原原数。"
+    },
+    {
+      "tagId": "M_MATH_SQRT_SQUARE_ABS", "unlockStage": 2,
+      "tier1": "根号前面没有负号时，√( ) 代表算术平方根，它的结果能不能是负数？",
+      "tier2": "(-5)² 先平方变成正数 25，再取 25 的算术平方根应该是正几？",
+      "tier3": "牢记 √(a²) = |a|：当 a < 0 时脱绝对值必须加负号变为 -a，保证非负输出。"
+    },
+    {
+      "tagId": "M_MATH_CBRT_SIGN_CONFUSE", "unlockStage": 2,
+      "tier1": "哪个数的三次方等于 -8？有没有第二个不同的实数三次方也等于 -8？",
+      "tier2": "对比平方的偶对称与立方的单调保号，负数能开立方根吗？",
+      "tier3": "任何实数都有且只有一个立方根，且与原数同号，绝不加 ± 号。"
+    },
+    {
+      "tagId": "M_MATH_IRRATIONAL_FRAC_PI", "unlockStage": 2,
+      "tier1": "能归入有理数的“分数”，要求分子和分母都必须是什么数？",
+      "tier2": "π 是整数吗？把无限不循环小数 π 除以 3，小数部分会变成循环小数吗？",
+      "tier3": "π/3 属于伪分数（无理数），而 22/7 是两整数之比（有理数），√9 = 3 也是有理数。"
+    },
+    {
+      "tagId": "M_MATH_APPROX_TRAILING_ZERO", "unlockStage": 2,
+      "tier1": "别只盯着小数点后面！把 3.20×10⁴ 还原成普通数字 32000 看看。",
+      "tier2": "对齐数位标尺，3.20 最后那个有效数字 0 站在 32000 的个、十、百、千哪一位？",
+      "tier3": "近似数末位 0 决定精确度不可抹去；真值四舍五入区间遵循左闭右开 [a-0.05, a+0.05)。"
+    },
+    {
+      "tagId": "M_MATH_PYTH_HYPOT_ASSUME", "unlockStage": 3,
+      "tier1": "题目有没有明确说长为 4 的那条边一定是直角边？",
+      "tier2": "如果 4 恰好是最长的斜边，另一直角边的平方应该等于 4² 减 3² 还是加 3²？",
+      "tier3": "未指明斜边时分两类：① 4 为直角边得 5；② 4 为斜边得 √(16-9)=√7。"
+    },
+    {
+      "tagId": "M_MATH_PYTH_MAX_SIDE_CHECK", "unlockStage": 3,
+      "tier1": "在直角三角形里哪条边一定最长？先比较三条边 5、12、13 谁最大。",
+      "tier2": "验证两条较短边平方和是否等于最大边平方后，90° 直角应该对着哪条边？",
+      "tier3": "先连对角线 AC=5，再对 △ACD 按最大边 AD=13 检验 5²+12²=13² 证出 ∠ACD=90°。"
+    },
+    {
+      "tagId": "M_MATH_PYTH_FOLD_EQ_MISS", "unlockStage": 3,
+      "tier1": "折叠本质上是轴对称全等！折过去的线段 EF 原本和矩形里的哪条边一样长？",
+      "tier2": "设 BE = x 后，BC 总长为 8，剩下的线段 EC 用含 x 的式子怎么表示？",
+      "tier3": "把已知边 FC=4 与含 x 的两段 EF=x、EC=8-x 汇入小 Rt△EFC，列方程 x²+4²=(8-x)²。"
+    },
+    {
+      "tagId": "M_MATH_COORD_AXIS_DIST_SWAP", "unlockStage": 4,
+      "tier1": "从点 P(-3, 4) 向水平的 x 轴画垂线段，这条竖直垂线段的长由横坐标还是纵坐标决定？",
+      "tier2": "到 x 轴距离是 3 的点，在 x 轴上方和下方各有几条水平线？再结合象限符号筛选！",
+      "tier3": "牢记“到 x 轴距离看 |y|，到 y 轴距离看 |x|”，并按所在象限确定正负号。"
+    },
+    {
+      "tagId": "M_MATH_COORD_SYM_SHIFT_SIGN", "unlockStage": 4,
+      "tier1": "把点沿着 x 轴上下对折过去，它左右位置（横坐标 x）变没变？",
+      "tier2": "关于 y 轴左右翻折时，上下高度（纵坐标 y）不变，变号的是哪一个坐标？",
+      "tier3": "关于 x 轴对称 (x, -y)，关于 y 轴对称 (-x, y)，平移则对图形所有顶点同步加减 (Δx, Δy)。"
+    },
+    {
+      "tagId": "M_MATH_FUNC_MULTI_Y_DOMAIN", "unlockStage": 5,
+      "tier1": "给自变量 x 取一个确定的正数，函数定义允许同时算出两个不同的 y 值吗？",
+      "tier2": "看分式根号表达式里的两道门槛：被开方数要求什么？分母又要求什么？",
+      "tier3": "联立 x+2 >= 0 且 x-1 != 0，在数轴射线 [-2, +∞) 上把 x=1 处挖空。"
+    },
+    {
+      "tagId": "M_MATH_LINEAR_K_ZERO_MISS", "unlockStage": 5,
+      "tier1": "解出指数 m²-8=1 得 m=±3 后，试把 m=3 代回一次项系数 (m-3) 里看看？",
+      "tier2": "当 k=0 时，图像在配图里坍缩成了什么线？它还是一次函数吗？",
+      "tier3": "含参一次函数必须同时满足“次数 = 1”和“一次项系数 k != 0”双约束，舍去 m=3。"
+    },
+    {
+      "tagId": "M_MATH_LINEAR_KB_SHIFT_RULE", "unlockStage": 5,
+      "tier1": "左右平移是横坐标 x 变化，“左加右减”应该紧贴着 x 加括号还是加在常数项上？",
+      "tier2": "用与 x 轴交点验算：把直线向右平移 2 个单位，新截距点满足哪一条解析式？",
+      "tier3": "向右移 2 把 x 换成 (x-2)，向下移 1 整体减 1，即 y = -2(x-2) + 3 - 1 再展开化简。"
+    },
+    {
+      "tagId": "M_MATH_PIECEWISE_SLOPE_ORIGIN", "unlockStage": 5,
+      "tier1": "看第二段折线：把它往左下方延长，它穿过坐标原点 (0,0) 吗？",
+      "tier2": "不经过原点的直线能不能只设正比例 y=kx？请读出第二段上两个端点的完整坐标。",
+      "tier3": "设第二段为 y=kx+b，代入拐点 (15,45) 与端点 (20,65) 列方程组求 k 和 b。"
+    },
+    {
+      "tagId": "M_MATH_INEQ_GRAPH_ABOVE_X", "unlockStage": 5,
+      "tier1": "先过两直线交点 P(-1,2) 画竖直分界线，把平面切成左右两半。",
+      "tier2": "题目要求 y1 > y2，在交点左边还是右边，直线 l1 画在直线 l2 的上方？",
+      "tier3": "不等式解集写自变量 x 的范围而非纵坐标 y，读取上方区域对应的 x 轴射线 x < -1。"
+    }
+  ]
+}

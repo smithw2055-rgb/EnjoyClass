@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0",
+  "chapter": "math_ch10",
+  "items": [
+    {
+      "id": "M10_MONO_01",
+      "targetTag": "M_MATH_INV_CROSS_QUAD_MONO",
+      "stem": "点 A(-2, y1) 和 B(3, y2) 在反比例函数 y = -6/x 图象上，则 y1 与 y2 的大小关系是：",
+      "options": [
+        { "id": "A", "text": "y1 < y2（误跨象限套 k<0 递增！）", "outcome": "fail", "misconceptionTag": "M_MATH_INV_CROSS_QUAD_MONO" },
+        { "id": "B", "text": "y1 > y2（A 在第二象限 y1=3>0，B 在第四象限 y2=-2<0）", "outcome": "pass" },
+        { "id": "C", "text": "y1 = y2", "outcome": "fail", "misconceptionTag": "M_MATH_INV_CROSS_QUAD_MONO" }
+      ]
+    },
+    {
+      "id": "M10_MONO_02",
+      "targetTag": "M_MATH_INV_CROSS_QUAD_MONO",
+      "stem": "关于反比例函数 y = k/x（k < 0）的增减性，表述最严谨的是：",
+      "options": [
+        { "id": "A", "text": "y 随 x 的增大而增大", "outcome": "fail", "misconceptionTag": "M_MATH_INV_CROSS_QUAD_MONO" },
+        { "id": "B", "text": "在每一个象限内，y 随 x 的增大而增大", "outcome": "pass" },
+        { "id": "C", "text": "在全体实数范围内单调递增", "outcome": "fail", "misconceptionTag": "M_MATH_INV_CROSS_QUAD_MONO" }
+      ]
+    },
+    {
+      "id": "M10_MONO_03",
+      "targetTag": "M_MATH_INV_CROSS_QUAD_MONO",
+      "stem": "已知 A(-3, y1), B(-1, y2), C(2, y3) 在 y = 4/x 图象上，三者纵坐标排序正确的是：",
+      "options": [
+        { "id": "A", "text": "y1 > y2 > y3", "outcome": "fail", "misconceptionTag": "M_MATH_INV_CROSS_QUAD_MONO" },
+        { "id": "B", "text": "y2 < y1 < y3（A、B 在第三象限 y2=-4 < y1=-4/3 < 0 < y3=2）", "outcome": "pass" },
+        { "id": "C", "text": "y3 < y2 < y1", "outcome": "fail", "misconceptionTag": "M_MATH_INV_CROSS_QUAD_MONO" }
+      ]
+    },
+    {
+      "id": "M10_AREA_01",
+      "targetTag": "M_MATH_INV_K_AREA_HALF",
+      "stem": "双曲线 y = k/x 位于第二、四象限，点 P 在第二象限双曲线上，PA ⊥ x 轴于 A，若 △PAO 面积为 3，则 k = ？",
+      "options": [
+        { "id": "A", "text": "6", "outcome": "fail", "misconceptionTag": "M_MATH_INV_K_AREA_HALF" },
+        { "id": "B", "text": "-6（S△=|k|/2=3 ⇒ |k|=6，第二象限 k<0）", "outcome": "pass" },
+        { "id": "C", "text": "-3", "outcome": "fail", "misconceptionTag": "M_MATH_INV_K_AREA_HALF" }
+      ]
+    },
+    {
+      "id": "M10_AREA_02",
+      "targetTag": "M_MATH_INV_K_AREA_HALF",
+      "stem": "过反比例函数 y = 8/x 图象上任意一点分别向 x 轴、y 轴作垂线，与两坐标轴围成的矩形面积为：",
+      "options": [
+        { "id": "A", "text": "4", "outcome": "fail", "misconceptionTag": "M_MATH_INV_K_AREA_HALF" },
+        { "id": "B", "text": "8（矩形面积恒等于 |k|，直角三角形面积才是 |k|/2）", "outcome": "pass" },
+        { "id": "C", "text": "16", "outcome": "fail", "misconceptionTag": "M_MATH_INV_K_AREA_HALF" }
+      ]
+    },
+    {
+      "id": "M10_AREA_03",
+      "targetTag": "M_MATH_INV_K_AREA_HALF",
+      "stem": "物理中压力 F = 600 N 恒定时，压强 p = 600/S（S > 0）图象上任一点向两轴作垂线围成的矩形面积代表：",
+      "options": [
+        { "id": "A", "text": "恒定压力 F = p·S = 600 N", "outcome": "pass", "physicsLinkId": "phy_pres_solid" },
+        { "id": "B", "text": "受力面积 S", "outcome": "fail", "misconceptionTag": "M_MATH_INV_K_AREA_HALF" },
+        { "id": "C", "text": "压力的一半 300 N", "outcome": "fail", "misconceptionTag": "M_MATH_INV_K_AREA_HALF" }
+      ]
+    },
+    {
+      "id": "M10_4INT_01",
+      "targetTag": "M_MATH_INV_LIN_4INTERVALS",
+      "stem": "一次函数 y1 = ax+b 与反比例 y2 = k/x 交于 A(-2, 3) 和 B(3, -2)，则 y1 > y2 的解集是：",
+      "options": [
+        { "id": "A", "text": "x > -2（漏掉 y 轴 x=0 渐近分界线！）", "outcome": "fail", "misconceptionTag": "M_MATH_INV_LIN_4INTERVALS" },
+        { "id": "B", "text": "-2 < x < 0 或 x > 3（双交点 + x=0 切分四区间，不连续两段）", "outcome": "pass" },
+        { "id": "C", "text": "-2 < x < 3", "outcome": "fail", "misconceptionTag": "M_MATH_INV_LIN_4INTERVALS" }
+      ]
+    },
+    {
+      "id": "M10_4INT_02",
+      "targetTag": "M_MATH_INV_LIN_4INTERVALS",
+      "stem": "看一次函数与反比例函数图象解不等式 ax+b < k/x 时，除两个交点横坐标 xA、xB 外，绝不能遗漏哪条分界线？",
+      "options": [
+        { "id": "A", "text": "y 轴（渐近断开线 x = 0）", "outcome": "pass" },
+        { "id": "B", "text": "x 轴（y = 0）", "outcome": "fail", "misconceptionTag": "M_MATH_INV_LIN_4INTERVALS" },
+        { "id": "C", "text": "不需要第三条分界线", "outcome": "fail", "misconceptionTag": "M_MATH_INV_LIN_4INTERVALS" }
+      ]
+    },
+    {
+      "id": "M10_4INT_03",
+      "targetTag": "M_MATH_INV_LIN_4INTERVALS",
+      "stem": "若双曲线 y = k/x 与直线交于 (-1, 2) 和 (2, -1)，不等式直线在双曲线下方（y_直 < y_双）的解集结构通常是：",
+      "options": [
+        { "id": "A", "text": "被 x=0 隔开的两段不连续区间（如 x < -1 或 0 < x < 2）", "outcome": "pass" },
+        { "id": "B", "text": "单一连续区间 x < 2", "outcome": "fail", "misconceptionTag": "M_MATH_INV_LIN_4INTERVALS" },
+        { "id": "C", "text": "用纵坐标表示 -1 < y < 2", "outcome": "fail", "misconceptionTag": "M_MATH_INV_LIN_4INTERVALS" }
+      ]
+    }
+  ]
+}

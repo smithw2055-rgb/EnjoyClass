@@ -1,0 +1,298 @@
+{
+  "schemaVersion": "1.0",
+  "subject": "math",
+  "grade": 8,
+  "semester": "Spring",
+  "concepts": [
+    {
+      "id": "math_stat_survey",
+      "name": "普查与抽样调查",
+      "domain": "统计与概率",
+      "unlockStage": 6,
+      "coachId": "math_ch06_stat_survey",
+      "stdCodes": ["MOE2022_MATH:3.1.1"],
+      "misconceptionTags": ["M_MATH_STAT_SAMPLE_SIZE"],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_stat_charts",
+      "name": "统计表、统计图的选用",
+      "domain": "统计与概率",
+      "unlockStage": 6,
+      "coachId": "math_ch06_stat_charts",
+      "stdCodes": ["MOE2022_MATH:3.1.1"],
+      "misconceptionTags": [],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_stat_freq",
+      "name": "频数和频率",
+      "domain": "统计与概率",
+      "unlockStage": 6,
+      "coachId": "math_ch06_stat_freq",
+      "stdCodes": ["MOE2022_MATH:3.1.2"],
+      "misconceptionTags": [],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_stat_hist",
+      "name": "频数分布表和频数分布直方图",
+      "domain": "统计与概率",
+      "unlockStage": 6,
+      "coachId": "math_ch06_stat_hist",
+      "stdCodes": ["MOE2022_MATH:3.1.2"],
+      "misconceptionTags": ["M_MATH_STAT_HIST_BOUND"],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_prob_events",
+      "name": "确定事件与随机事件",
+      "domain": "统计与概率",
+      "unlockStage": 7,
+      "coachId": "math_ch07_prob_events",
+      "stdCodes": ["MOE2022_MATH:3.2.1"],
+      "misconceptionTags": [],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_prob_chance",
+      "name": "可能性的大小",
+      "domain": "统计与概率",
+      "unlockStage": 7,
+      "coachId": "math_ch07_prob_chance",
+      "stdCodes": ["MOE2022_MATH:3.2.1"],
+      "misconceptionTags": [],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_prob_freq",
+      "name": "频率与概率",
+      "domain": "统计与概率",
+      "unlockStage": 7,
+      "coachId": "math_ch07_prob_freq",
+      "stdCodes": ["MOE2022_MATH:3.2.2"],
+      "misconceptionTags": ["M_MATH_PROB_SMALL_TRIAL"],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_para_rotation",
+      "name": "图形的旋转",
+      "domain": "图形与几何",
+      "unlockStage": 8,
+      "coachId": "math_ch08_rotation",
+      "stdCodes": ["MOE2022_MATH:2.2.2"],
+      "misconceptionTags": ["M_MATH_ROT_ANGLE_MISIDENT"],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_para_central_sym",
+      "name": "中心对称与中心对称图形",
+      "domain": "图形与几何",
+      "unlockStage": 8,
+      "coachId": "math_ch08_central_sym",
+      "stdCodes": ["MOE2022_MATH:2.2.2"],
+      "misconceptionTags": [],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_para_parallelogram",
+      "name": "平行四边形",
+      "domain": "图形与几何",
+      "unlockStage": 8,
+      "coachId": "math_ch08_parallelogram",
+      "stdCodes": ["MOE2022_MATH:2.1.4"],
+      "misconceptionTags": ["M_MATH_PARA_DIAG_CRIT"],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_para_special",
+      "name": "矩形、菱形、正方形",
+      "domain": "图形与几何",
+      "unlockStage": 8,
+      "coachId": "math_ch08_special_quad",
+      "hardGate": true,
+      "stdCodes": ["MOE2022_MATH:2.1.4"],
+      "misconceptionTags": ["M_MATH_RECT_RHOMB_PREM"],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_para_midline",
+      "name": "三角形的中位线",
+      "domain": "图形与几何",
+      "unlockStage": 8,
+      "coachId": "math_ch08_midline",
+      "stdCodes": ["MOE2022_MATH:2.1.4"],
+      "misconceptionTags": ["M_MATH_MIDLINE_AUX_MISS"],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_frac_concept",
+      "name": "分式",
+      "domain": "数与代数",
+      "unlockStage": 9,
+      "coachId": "math_ch09_frac_zero",
+      "stdCodes": ["MOE2022_MATH:1.2.1"],
+      "misconceptionTags": ["M_MATH_FRAC_ZERO_DENOM"],
+      "physicsLinks": [
+        { "id": "phy_prop_density_app", "mathLinkId": "math_fraction_error_dir", "skill": "分式分子分母偏差对商的影响方向" }
+      ],
+      "chemLinks": [
+        { "id": "chem_sol_solubility", "mathLinkId": "math_solubility_fraction", "skill": "饱和溶液质量分数 w=S/(100+S) 分式辨析" }
+      ]
+    },
+    {
+      "id": "math_frac_prop",
+      "name": "分式的基本性质",
+      "domain": "数与代数",
+      "unlockStage": 9,
+      "coachId": "math_ch09_frac_prop",
+      "stdCodes": ["MOE2022_MATH:1.2.1"],
+      "misconceptionTags": [],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_frac_add_sub",
+      "name": "分式的加减",
+      "domain": "数与代数",
+      "unlockStage": 9,
+      "coachId": "math_ch09_frac_add_sub",
+      "stdCodes": ["MOE2022_MATH:1.2.1"],
+      "misconceptionTags": ["M_MATH_FRAC_DROP_DENOM"],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_frac_mul_div",
+      "name": "分式的乘除",
+      "domain": "数与代数",
+      "unlockStage": 9,
+      "coachId": "math_ch09_frac_mul_div",
+      "stdCodes": ["MOE2022_MATH:1.2.1"],
+      "misconceptionTags": [],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_frac_equation",
+      "name": "分式方程",
+      "domain": "数与代数",
+      "unlockStage": 9,
+      "coachId": "math_ch09_frac_eq",
+      "hardGate": true,
+      "stdCodes": ["MOE2022_MATH:1.2.2"],
+      "misconceptionTags": ["M_MATH_FRAC_EQ_EXTRANEOUS", "M_MATH_FRAC_EQ_NO_SOL_2CASE"],
+      "physicsLinks": [
+        { "id": "phy_motion_avg_speed", "mathLinkId": "math_weighted_ratio", "skill": "行程/工程分式方程建模与增根检验" }
+      ],
+      "chemLinks": []
+    },
+    {
+      "id": "math_inv_concept",
+      "name": "反比例函数",
+      "domain": "函数",
+      "unlockStage": 10,
+      "coachId": "math_ch10_inv_def",
+      "stdCodes": ["MOE2022_MATH:1.3.3"],
+      "misconceptionTags": [],
+      "physicsLinks": [
+        { "id": "phy_pres_solid", "mathLinkId": "math_pressure_ratio", "skill": "压力恒定时压强 p=F/S 与受力面积成反比例" }
+      ],
+      "chemLinks": []
+    },
+    {
+      "id": "math_inv_graph",
+      "name": "反比例函数的图象与性质",
+      "domain": "函数",
+      "unlockStage": 10,
+      "coachId": "math_ch10_inv_graph",
+      "hardGate": true,
+      "stdCodes": ["MOE2022_MATH:1.3.3"],
+      "misconceptionTags": ["M_MATH_INV_CROSS_QUAD_MONO", "M_MATH_INV_K_AREA_HALF", "M_MATH_INV_LIN_4INTERVALS"],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_inv_model",
+      "name": "用反比例函数解决问题",
+      "domain": "函数",
+      "unlockStage": 10,
+      "coachId": "math_ch10_inv_model",
+      "stdCodes": ["MOE2022_MATH:1.3.3"],
+      "misconceptionTags": [],
+      "physicsLinks": [
+        { "id": "phy_pres_solid", "mathLinkId": "math_pressure_ratio", "skill": "压强与受力面积反比例安全阈值建模" }
+      ],
+      "chemLinks": []
+    },
+    {
+      "id": "math_rad_concept",
+      "name": "二次根式",
+      "domain": "数与代数",
+      "unlockStage": 11,
+      "coachId": "math_ch11_rad_def",
+      "hardGate": true,
+      "stdCodes": ["MOE2022_MATH:1.1.3"],
+      "misconceptionTags": ["M_MATH_RAD_HIDDEN_SIGN"],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_rad_mul_div",
+      "name": "二次根式的乘除",
+      "domain": "数与代数",
+      "unlockStage": 11,
+      "coachId": "math_ch11_rad_mul_div",
+      "stdCodes": ["MOE2022_MATH:1.1.3"],
+      "misconceptionTags": [],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_rad_add_sub",
+      "name": "二次根式的加减",
+      "domain": "数与代数",
+      "unlockStage": 11,
+      "coachId": "math_ch11_rad_add_sub",
+      "stdCodes": ["MOE2022_MATH:1.1.3"],
+      "misconceptionTags": ["M_MATH_RAD_ADD_UNDER_ROOT"],
+      "physicsLinks": [],
+      "chemLinks": []
+    }
+  ],
+  "edges": [
+    { "from": "math_stat_survey", "to": "math_stat_charts", "strength": "hard" },
+    { "from": "math_stat_charts", "to": "math_stat_freq", "strength": "hard" },
+    { "from": "math_stat_freq", "to": "math_stat_hist", "strength": "hard" },
+    { "from": "math_stat_freq", "to": "math_prob_freq", "strength": "soft" },
+    { "from": "math_prob_events", "to": "math_prob_chance", "strength": "hard" },
+    { "from": "math_prob_chance", "to": "math_prob_freq", "strength": "hard" },
+    { "from": "math_para_rotation", "to": "math_para_central_sym", "strength": "hard" },
+    { "from": "math_para_central_sym", "to": "math_para_parallelogram", "strength": "hard" },
+    { "from": "math_para_parallelogram", "to": "math_para_special", "strength": "hard" },
+    { "from": "math_para_parallelogram", "to": "math_para_midline", "strength": "hard" },
+    { "from": "math_para_special", "to": "math_para_midline", "strength": "soft" },
+    { "from": "math_frac_concept", "to": "math_frac_prop", "strength": "hard" },
+    { "from": "math_frac_prop", "to": "math_frac_add_sub", "strength": "hard" },
+    { "from": "math_frac_prop", "to": "math_frac_mul_div", "strength": "hard" },
+    { "from": "math_frac_add_sub", "to": "math_frac_equation", "strength": "hard" },
+    { "from": "math_frac_mul_div", "to": "math_frac_equation", "strength": "soft" },
+    { "from": "math_frac_concept", "to": "math_inv_concept", "strength": "soft" },
+    { "from": "math_inv_concept", "to": "math_inv_graph", "strength": "hard" },
+    { "from": "math_inv_graph", "to": "math_inv_model", "strength": "hard" },
+    { "from": "math_rad_concept", "to": "math_rad_mul_div", "strength": "hard" },
+    { "from": "math_rad_mul_div", "to": "math_rad_add_sub", "strength": "hard" }
+  ]
+}

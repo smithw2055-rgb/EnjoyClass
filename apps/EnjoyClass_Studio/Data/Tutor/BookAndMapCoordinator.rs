@@ -86,6 +86,7 @@ public class BookAndMapCoordinator
     public void NavigateToBookEntry(MisconceptionBookEntry entry)
     {
         if (entry == null) { return; }
+        if (_win.SubjectMode == 2 && _win.MathG8A != null) { _win.MathG8A.NavigateToBookEntry(entry); return; }
         if (_win.SubjectMode == 1 && _win.ChemG9A != null) { _win.ChemG9A.NavigateToBookEntry(entry); return; }
         if (_win.TermMode == 1 && _win.G8B != null) { _win.G8B.NavigateToBookEntry(entry); return; }
         _win.SetSemesterSilent(0);
@@ -178,6 +179,7 @@ public class BookAndMapCoordinator
 
     public void RefreshMisconceptionBookView()
     {
+        if (_win.SubjectMode == 2 && _win.MathG8A != null) { _win.MathG8A.RefreshMisconceptionBookView(_filterMode); return; }
         if (_win.SubjectMode == 1 && _win.ChemG9A != null) { _win.ChemG9A.RefreshMisconceptionBookView(_filterMode); return; }
         if (_win.TermMode == 1 && _win.G8B != null) { _win.G8B.RefreshMisconceptionBookView(_filterMode); return; }
         if (_win.BookCourseEvidence != null)

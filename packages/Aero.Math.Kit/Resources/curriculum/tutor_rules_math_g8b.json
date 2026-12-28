@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0",
+  "subject": "math",
+  "grade": 8,
+  "semester": "Spring",
+  "coachHighlights": [
+    { "coachId": "math_ch06_stat_survey", "allowed": ["sample_capacity_card", "bias_sample_bar"] },
+    { "coachId": "math_ch06_stat_charts", "allowed": ["sector_angle_calc", "bar_line_compare"] },
+    { "coachId": "math_ch06_stat_freq", "allowed": ["freq_sum_one", "total_n_calc"] },
+    { "coachId": "math_ch06_stat_hist", "allowed": ["hist_left_closed_bound", "sector_hist_link"] },
+    { "coachId": "math_ch07_prob_events", "allowed": ["certain_random_bins"] },
+    { "coachId": "math_ch07_prob_chance", "allowed": ["area_prob_ratio"] },
+    { "coachId": "math_ch07_prob_freq", "allowed": ["trial_10_vs_5000_curve", "target_prob_line"] },
+    { "coachId": "math_ch08_rotation", "allowed": ["rot_center_ray", "corresp_angle_arc"] },
+    { "coachId": "math_ch08_central_sym", "allowed": ["sym_center_midpoint", "axis_vs_central"] },
+    { "coachId": "math_ch08_parallelogram", "allowed": ["iso_trapezoid_counter", "same_pair_parallel_eq"] },
+    { "coachId": "math_ch08_special_quad", "allowed": ["kite_counter_example", "trapezoid_counter_example", "para_premise_lock"] },
+    { "coachId": "math_ch08_midline", "allowed": ["midline_half_parallel", "midpoint_quad_diag"] },
+    { "coachId": "math_ch09_frac_zero", "allowed": ["num_zero_set", "denom_hole_alarm"] },
+    { "coachId": "math_ch09_frac_prop", "allowed": ["factor_reduce_steps"] },
+    { "coachId": "math_ch09_frac_add_sub", "allowed": ["simplify_vs_eq_wall", "common_denom_preserve"] },
+    { "coachId": "math_ch09_frac_mul_div", "allowed": ["factor_cancel_guard"] },
+    { "coachId": "math_ch09_frac_eq", "allowed": ["mul_every_term_scale", "div_zero_extraneous_alarm", "no_sol_two_branch_tree"] },
+    { "coachId": "math_ch10_inv_def", "allowed": ["xy_const_table", "pressure_inv_link"] },
+    { "coachId": "math_ch10_inv_graph", "allowed": ["cross_quadrant_gap", "k_rect_tri_area", "four_region_y_axis_split"] },
+    { "coachId": "math_ch10_inv_model", "allowed": ["lever_pressure_curve"] },
+    { "coachId": "math_ch11_rad_def", "allowed": ["hidden_sign_probe", "neg_sign_outside_lock"] },
+    { "coachId": "math_ch11_rad_mul_div", "allowed": ["denom_rationalize_step"] },
+    { "coachId": "math_ch11_rad_add_sub", "allowed": ["seg_len_counter", "like_radical_merge"] },
+    { "coachId": "MODEL-M09", "allowed": ["sector_hist_link", "total_n_calc", "hist_left_closed_bound"] },
+    { "coachId": "MODEL-M10", "allowed": ["rhomb_mirror_path", "midpoint_quad_diag", "midline_half_parallel"] },
+    { "coachId": "MODEL-M11", "allowed": ["no_sol_two_branch_tree", "div_zero_extraneous_alarm", "pos_root_exclude_hole"] },
+    { "coachId": "MODEL-M12", "allowed": ["k_rect_tri_area", "parallel_shear_area", "quadrant_k_sign"] },
+    { "coachId": "MODEL-M13", "allowed": ["four_region_y_axis_split", "y_axis_tri_split_area"] },
+    { "coachId": "MODEL-M14", "allowed": ["hidden_sign_probe", "conjugate_rationalize", "square_complete_sub"] }
+  ],
+  "tagRules": [
+    {
+      "tagId": "M_MATH_STAT_SAMPLE_SIZE", "unlockStage": 6,
+      "tier1": "样本指被抽取个体的考察指标，而“样本容量”只是一个表示数量的什么？",
+      "tier2": "如果写“200 名学生”，那带上单位了！样本容量允许带单位吗？",
+      "tier3": "样本容量是纯数字 200，绝不能带任何单位。"
+    },
+    {
+      "tagId": "M_MATH_STAT_HIST_BOUND", "unlockStage": 6,
+      "tier1": "频数分布直方图各组之间紧挨着，分界线上的数据 80 算哪一组？",
+      "tier2": "回忆统计分组的“上限不在内”规则：每个区间都是左闭右开 [a, b)。",
+      "tier3": "80 归入 [80, 90) 这一组，并核对总人数 n = 频数 / 频率。"
+    },
+    {
+      "tagId": "M_MATH_PROB_SMALL_TRIAL", "unlockStage": 7,
+      "tier1": "硬币有记忆吗？前面连出 4 次正面会改变第 5 次抛出正面的机会吗？",
+      "tier2": "对比配图里 10 次试验的剧烈震荡与 5000 次试验的平稳收敛线。",
+      "tier3": "大数定律指大量重复试验的频率趋稳于概率，少量试验允许波动。"
+    },
+    {
+      "tagId": "M_MATH_PARA_DIAG_CRIT", "unlockStage": 8,
+      "tier1": "只知道“一组对边平行、另一组对边相等”，能把斜腰向里摆成什么反例图形？",
+      "tier2": "看等腰梯形：上底平行下底，两斜腰相等，它是平行四边形吗？",
+      "tier3": "必须证明同一组对边平行且相等，才能判定平行四边形。"
+    },
+    {
+      "tagId": "M_MATH_RECT_RHOMB_PREM", "unlockStage": 8,
+      "tier1": "画一个普通筝形（风筝），它的两条对角线互相垂直，它是菱形吗？",
+      "tier2": "再画一个等腰梯形，它的两条对角线相等，它是矩形吗？",
+      "tier3": "判定矩形/菱形必须先锁定“平行四边形”前提（对角线先互相平分）！"
+    },
+    {
+      "tagId": "M_MATH_ROT_ANGLE_MISIDENT", "unlockStage": 8,
+      "tier1": "旋转角是两个图形之间的空隙夹角，还是对应点与旋转中心连线的夹角？",
+      "tier2": "从旋转中心 O 分别连向旋转前的 A 与旋转后的 A'，看看夹角 ∠AOA'。",
+      "tier3": "旋转角 = ∠AOA' = ∠BOB'，是对应射线扫过的角度。"
+    },
+    {
+      "tagId": "M_MATH_MIDLINE_AUX_MISS", "unlockStage": 8,
+      "tier1": "题干里同时出现两边中点 D、E，连接 DE 会得到什么特殊线段？",
+      "tier2": "三角形中位线在位置上和数量上与第三边分别有什么关系？",
+      "tier3": "连接双中点构中位线：DE ∥ BC 且 DE = 1/2 BC。"
+    },
+    {
+      "tagId": "M_MATH_FRAC_ZERO_DENOM", "unlockStage": 9,
+      "tier1": "解出分子 x²-4=0 得 x=±2 后，试把 x=2 代入分母 x-2 看看发生什么？",
+      "tier2": "分母等于 0 时整个分式还有意义吗？",
+      "tier3": "分式值为 0 须同时满足分子 = 0 且分母 != 0，舍去 x=2 得 x=-2。"
+    },
+    {
+      "tagId": "M_MATH_FRAC_DROP_DENOM", "unlockStage": 9,
+      "tier1": "这道题有等号吗？它是一个“分式化简求值”还是“解分式方程”？",
+      "tier2": "没有等号天平两边同乘的条件，把分母直接扔掉原式会扩大多少倍？",
+      "tier3": "分式加减只能通分保值保留分母，绝不能像解方程那样去分母！"
+    },
+    {
+      "tagId": "M_MATH_FRAC_EQ_EXTRANEOUS", "unlockStage": 9,
+      "tier1": "去分母时方程两边每一项都要乘最简公分母，你漏乘常数项 1 了吗？",
+      "tier2": "求出整式方程的根后，代回最简公分母检验是否等于 0 了吗？",
+      "tier3": "去分母逐项乘公分母，解毕必须验根，使公分母为 0 的是增根须舍去！"
+    },
+    {
+      "tagId": "M_MATH_FRAC_EQ_NO_SOL_2CASE", "unlockStage": 9,
+      "tier1": "去分母化为 (m-1)x = 2 后，除了产生增根 x=1，还有什么情况让方程无解？",
+      "tier2": "如果一次项系数 m-1 直接等于 0，方程变成 0·x = 2 有解吗？",
+      "tier3": "含参分式方程无解分两大支：① 整式方程本身无解(m=1)；② 整式有解但为增根(m=3)！"
+    },
+    {
+      "tagId": "M_MATH_INV_CROSS_QUAD_MONO", "unlockStage": 10,
+      "tier1": "点 (-2, y1) 和点 (3, y2) 在同一个象限里吗？它们各自的 y 值是正还是负？",
+      "tier2": "对于 y=-6/x，第二象限的 y1 > 0，第四象限的 y2 < 0，谁更大？",
+      "tier3": "反比例增减性必须限定“在每个象限内”，跨象限直接比正负号即可！"
+    },
+    {
+      "tagId": "M_MATH_INV_K_AREA_HALF", "unlockStage": 10,
+      "tier1": "连接原点围成的是直角三角形还是矩形？它的面积等于 |k| 还是 |k|/2？",
+      "tier2": "算出 |k|=6 后，先看双曲线落在第几象限，k 是正数还是负数？",
+      "tier3": "三角形面积 = |k|/2 ⇒ |k|=6，第二象限 k<0，故 k = -6！"
+    },
+    {
+      "tagId": "M_MATH_INV_LIN_4INTERVALS", "unlockStage": 10,
+      "tier1": "反比例双曲线在 y 轴（x=0）处是连着的还是断开的？",
+      "tier2": "用两个交点 x=-2、x=3 再加上 y 轴 x=0 三条竖线，把平面切成几个区间？",
+      "tier3": "切出四区间分别判高低，解集必须写成两段不连续区间 -2 < x < 0 或 x > 3！"
+    },
+    {
+      "tagId": "M_MATH_RAD_HIDDEN_SIGN", "unlockStage": 11,
+      "tier1": "先看根号里面的 -1/a：要让它有意义，必须满足 -1/a > 0，由此推得 a 是正还是负？",
+      "tier2": "既然 a < 0，原式 a√(-1/a) 整体是负数！如果直接写成 √(-a) 正负号对得上吗？",
+      "tier3": "先把负号留在根号外，再把 (-a) 平方移入根号化简得 -√(-a)！"
+    },
+    {
+      "tagId": "M_MATH_RAD_ADD_UNDER_ROOT", "unlockStage": 11,
+      "tier1": "对比一下近似长度：√2≈1.414 加上 √3≈1.732 约 3.146，而 √5 只有 2.236，相等吗？",
+      "tier2": "√8 和 √18 看起来被开方数不同，先把它们化为最简二次根式看看？",
+      "tier3": "先化最简 √8=2√2、√18=3√2 再合并同类二次根式得 5√2，禁把被开方数相加！"
+    }
+  ]
+}

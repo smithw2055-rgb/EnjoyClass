@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.0",
+  "chapter": "math_ch08",
+  "items": [
+    {
+      "id": "M8_PARA_01",
+      "targetTag": "M_MATH_PARA_DIAG_CRIT",
+      "stem": "下列条件中，不能判定四边形 ABCD 是平行四边形的是：",
+      "options": [
+        { "id": "A", "text": "AB ∥ CD 且 AB = CD", "outcome": "fail", "misconceptionTag": "M_MATH_PARA_DIAG_CRIT" },
+        { "id": "B", "text": "AB ∥ CD 且 AD = BC（可能是等腰梯形！）", "outcome": "pass" },
+        { "id": "C", "text": "对角线 AC 与 BD 互相平分", "outcome": "fail", "misconceptionTag": "M_MATH_PARA_DIAG_CRIT" }
+      ]
+    },
+    {
+      "id": "M8_PARA_02",
+      "targetTag": "M_MATH_PARA_DIAG_CRIT",
+      "stem": "若一个四边形满足“一组对边平行、另一组对边相等”，则它可能是：",
+      "options": [
+        { "id": "A", "text": "一定是平行四边形", "outcome": "fail", "misconceptionTag": "M_MATH_PARA_DIAG_CRIT" },
+        { "id": "B", "text": "平行四边形或等腰梯形", "outcome": "pass" },
+        { "id": "C", "text": "一定是矩形", "outcome": "fail", "misconceptionTag": "M_MATH_PARA_DIAG_CRIT" }
+      ]
+    },
+    {
+      "id": "M8_PARA_03",
+      "targetTag": "M_MATH_PARA_DIAG_CRIT",
+      "stem": "已知四边形 ABCD 中 AB=CD，再补充下列哪一个条件可以确保它是平行四边形？",
+      "options": [
+        { "id": "A", "text": "AB ∥ CD（同一组对边平行且相等）", "outcome": "pass" },
+        { "id": "B", "text": "AD ∥ BC", "outcome": "fail", "misconceptionTag": "M_MATH_PARA_DIAG_CRIT" },
+        { "id": "C", "text": "AC = BD", "outcome": "fail", "misconceptionTag": "M_MATH_RECT_RHOMB_PREM" }
+      ]
+    },
+    {
+      "id": "M8_SPEC_01",
+      "targetTag": "M_MATH_RECT_RHOMB_PREM",
+      "stem": "关于“对角线互相垂直的四边形一定是菱形”这一命题，下列判断正确的是：",
+      "options": [
+        { "id": "A", "text": "正确，对角线垂直即菱形", "outcome": "fail", "misconceptionTag": "M_MATH_RECT_RHOMB_PREM" },
+        { "id": "B", "text": "错误，反例为普通筝形；必须先满足“平行四边形”前提（对角线互相垂直平分）", "outcome": "pass" },
+        { "id": "C", "text": "错误，应改为对角线相等才是菱形", "outcome": "fail", "misconceptionTag": "M_MATH_RECT_RHOMB_PREM" }
+      ]
+    },
+    {
+      "id": "M8_SPEC_02",
+      "targetTag": "M_MATH_RECT_RHOMB_PREM",
+      "stem": "顺次连接对角线相等的任意四边形（如等腰梯形）各边中点所得的中点四边形一定是：",
+      "options": [
+        { "id": "A", "text": "矩形", "outcome": "fail", "misconceptionTag": "M_MATH_RECT_RHOMB_PREM" },
+        { "id": "B", "text": "菱形（四边均等于原对角线一半且相等）", "outcome": "pass" },
+        { "id": "C", "text": "正方形", "outcome": "fail", "misconceptionTag": "M_MATH_RECT_RHOMB_PREM" }
+      ]
+    },
+    {
+      "id": "M8_SPEC_03",
+      "targetTag": "M_MATH_RECT_RHOMB_PREM",
+      "stem": "下列条件中，能直接判定一般四边形 ABCD 是矩形的是：",
+      "options": [
+        { "id": "A", "text": "对角线 AC = BD", "outcome": "fail", "misconceptionTag": "M_MATH_RECT_RHOMB_PREM" },
+        { "id": "B", "text": "对角线 AC 与 BD 互相平分且相等（先成平行四边形再加相等）", "outcome": "pass" },
+        { "id": "C", "text": "有两个内角是 90°", "outcome": "fail", "misconceptionTag": "M_MATH_RECT_RHOMB_PREM" }
+      ]
+    },
+    {
+      "id": "M8_ROT_01",
+      "targetTag": "M_MATH_ROT_ANGLE_MISIDENT",
+      "stem": "将 Rt△ABC（∠BAC=35°）绕点 A 逆时针旋转至 △ADE，使点 D 落在线段 AC 延长线一侧且 ∠CAD=25°，则旋转角为：",
+      "options": [
+        { "id": "A", "text": "25°（误把缝隙角当旋转角）", "outcome": "fail", "misconceptionTag": "M_MATH_ROT_ANGLE_MISIDENT" },
+        { "id": "B", "text": "60°（旋转角 = ∠BAD = ∠BAC + ∠CAD = 35°+25°）", "outcome": "pass" },
+        { "id": "C", "text": "35°", "outcome": "fail", "misconceptionTag": "M_MATH_ROT_ANGLE_MISIDENT" }
+      ]
+    },
+    {
+      "id": "M8_ROT_02",
+      "targetTag": "M_MATH_ROT_ANGLE_MISIDENT",
+      "stem": "图形绕中心 O 旋转 180° 后与自身完全重合，下列图形中既是轴对称又是中心对称图形的是：",
+      "options": [
+        { "id": "A", "text": "等边三角形", "outcome": "fail", "misconceptionTag": "M_MATH_ROT_ANGLE_MISIDENT" },
+        { "id": "B", "text": "菱形（或矩形、正方形）", "outcome": "pass" },
+        { "id": "C", "text": "等腰梯形", "outcome": "fail", "misconceptionTag": "M_MATH_ROT_ANGLE_MISIDENT" }
+      ]
+    },
+    {
+      "id": "M8_ROT_03",
+      "targetTag": "M_MATH_ROT_ANGLE_MISIDENT",
+      "stem": "关于图形旋转的基本性质，下列说法正确的是：",
+      "options": [
+        { "id": "A", "text": "对应点到旋转中心距离相等，且每一对对应点与旋转中心连线的夹角都等于旋转角", "outcome": "pass" },
+        { "id": "B", "text": "旋转角就是旋转前后两图形之间的空白夹角", "outcome": "fail", "misconceptionTag": "M_MATH_ROT_ANGLE_MISIDENT" },
+        { "id": "C", "text": "旋转会改变图形边长大小", "outcome": "fail", "misconceptionTag": "M_MATH_ROT_ANGLE_MISIDENT" }
+      ]
+    },
+    {
+      "id": "M8_MID_01",
+      "targetTag": "M_MATH_MIDLINE_AUX_MISS",
+      "stem": "在 △ABC 中，D、E 分别为 AB、AC 的中点，若 BC = 10 cm，则中位线 DE 的位置与长度为：",
+      "options": [
+        { "id": "A", "text": "DE ∥ BC 且 DE = 5 cm", "outcome": "pass" },
+        { "id": "B", "text": "DE ⊥ BC 且 DE = 5 cm", "outcome": "fail", "misconceptionTag": "M_MATH_MIDLINE_AUX_MISS" },
+        { "id": "C", "text": "DE ∥ BC 且 DE = 10 cm", "outcome": "fail", "misconceptionTag": "M_MATH_MIDLINE_AUX_MISS" }
+      ]
+    },
+    {
+      "id": "M8_MID_02",
+      "targetTag": "M_MATH_MIDLINE_AUX_MISS",
+      "stem": "任意四边形 ABCD 中，E、F、G、H 分别是四边中点，连接 EFGH 所得四边形的周长等于原四边形：",
+      "options": [
+        { "id": "A", "text": "两条对角线长度之和（AC + BD）", "outcome": "pass" },
+        { "id": "B", "text": "四边周长之和", "outcome": "fail", "misconceptionTag": "M_MATH_MIDLINE_AUX_MISS" },
+        { "id": "C", "text": "两条对角线长度之和的一半", "outcome": "fail", "misconceptionTag": "M_MATH_MIDLINE_AUX_MISS" }
+      ]
+    },
+    {
+      "id": "M8_MID_03",
+      "targetTag": "M_MATH_MIDLINE_AUX_MISS",
+      "stem": "在直角三角形斜边中线与中位线综合题中，若见多个中点，首选的通法辅助线是：",
+      "options": [
+        { "id": "A", "text": "连接双中点构造三角形中位线，将分散线段平行折半搬运", "outcome": "pass" },
+        { "id": "B", "text": "直接断定中线等于底边一半", "outcome": "fail", "misconceptionTag": "M_MATH_MIDLINE_AUX_MISS" },
+        { "id": "C", "text": "任作垂线不利用中点条件", "outcome": "fail", "misconceptionTag": "M_MATH_MIDLINE_AUX_MISS" }
+      ]
+    }
+  ]
+}

@@ -20,6 +20,10 @@ class StudyPersistence final {
     std::string loadedChemG9A_;
     std::filesystem::path pathChemG9B_;
     std::string loadedChemG9B_;
+    std::filesystem::path pathMathG8A_;
+    std::string loadedMathG8A_;
+    std::filesystem::path pathMathG8B_;
+    std::string loadedMathG8B_;
 
     static std::wstring Env(const wchar_t* name) {
         const DWORD n = GetEnvironmentVariableW(name, nullptr, 0);
@@ -73,6 +77,28 @@ class StudyPersistence final {
         const std::filesystem::path base(Env(L"LOCALAPPDATA"));
         if (!base.is_absolute()) return {};
         return base / L"EnjoyClass" / L"chem-g9b-study-v1.txt";
+    }
+    static std::filesystem::path ResolveMathG8A(bool headless) {
+        const auto overridePath = Env(L"ENJOYCLASS_STUDY_FILE_MATH_G8A");
+        if (!overridePath.empty()) {
+            const std::filesystem::path path(overridePath);
+            return path.is_absolute() ? path : std::filesystem::path{};
+        }
+        if (headless) return {};
+        const std::filesystem::path base(Env(L"LOCALAPPDATA"));
+        if (!base.is_absolute()) return {};
+        return base / L"EnjoyClass" / L"math-g8a-study-v1.txt";
+    }
+    static std::filesystem::path ResolveMathG8B(bool headless) {
+        const auto overridePath = Env(L"ENJOYCLASS_STUDY_FILE_MATH_G8B");
+        if (!overridePath.empty()) {
+            const std::filesystem::path path(overridePath);
+            return path.is_absolute() ? path : std::filesystem::path{};
+        }
+        if (headless) return {};
+        const std::filesystem::path base(Env(L"LOCALAPPDATA"));
+        if (!base.is_absolute()) return {};
+        return base / L"EnjoyClass" / L"math-g8b-study-v1.txt";
     }
     std::string ReadPath(const std::filesystem::path& p) const {
         std::ifstream in(p, std::ios::binary | std::ios::ate);
@@ -154,7 +180,7 @@ class StudyPersistence final {
     }
 public:
     StudyPersistence(aero::AeroAppHost& host, bool headless)
-        : host_(host), audioHost_(headless), path_(Resolve(headless)), pathG8B_(ResolveG8B(headless)), pathChemG9A_(ResolveChemG9A(headless)), pathChemG9B_(ResolveChemG9B(headless)) {
+        : host_(host), audioHost_(headless), path_(Resolve(headless)), pathG8B_(ResolveG8B(headless)), pathChemG9A_(ResolveChemG9A(headless)), pathChemG9B_(ResolveChemG9B(headless)), pathMathG8A_(ResolveMathG8A(headless)), pathMathG8B_(ResolveMathG8B(headless)) {
         host_.SetSimTickCallback([this](float dt, aero::AeroAppHost& h) {
             const auto& played = h.PlayedSounds();
             if (!played.empty()) {
@@ -226,6 +252,28 @@ public:
                 pathChemG9B_.clear();
             }
         }
+        if (!pathMathG8A_.empty()) {
+            std::error_code ecM;
+            const bool existingM = std::filesystem::exists(pathMathG8A_, ecM);
+            loadedMathG8A_ = ReadPath(pathMathG8A_);
+            if (ecM || (existingM && loadedMathG8A_.empty())) {
+                pathMathG8A_.clear();
+            } else if (!loadedMathG8A_.empty() && !host_.InvokeScriptMethod(host_.RootScriptObject(), "ImportStudyStateMathG8A",
+                    {aero::UnifiedValue{aero::rs_rt::StringValue{std::string_view(loadedMathG8A_)}}})) {
+                pathMathG8A_.clear();
+            }
+        }
+        if (!pathMathG8B_.empty()) {
+            std::error_code ecM2;
+            const bool existingM2 = std::filesystem::exists(pathMathG8B_, ecM2);
+            loadedMathG8B_ = ReadPath(pathMathG8B_);
+            if (ecM2 || (existingM2 && loadedMathG8B_.empty())) {
+                pathMathG8B_.clear();
+            } else if (!loadedMathG8B_.empty() && !host_.InvokeScriptMethod(host_.RootScriptObject(), "ImportStudyStateMathG8B",
+                    {aero::UnifiedValue{aero::rs_rt::StringValue{std::string_view(loadedMathG8B_)}}})) {
+                pathMathG8B_.clear();
+            }
+        }
     }
     ~StudyPersistence() noexcept {
         audioHost_.Shutdown();
@@ -250,6 +298,16 @@ public:
                 const auto dataC2 = ExportMethod("ExportStudyStateChemG9B");
                 if (!dataC2.empty() && dataC2 != loadedChemG9B_ && (dataC2.size() > MaxBytes || !WritePath(pathChemG9B_, dataC2)))
                     std::cerr << "[EnjoyClass] Could not save Chemistry G9B study progress.\n";
+            }
+            if (!pathMathG8A_.empty()) {
+                const auto dataM = ExportMethod("ExportStudyStateMathG8A");
+                if (!dataM.empty() && dataM != loadedMathG8A_ && (dataM.size() > MaxBytes || !WritePath(pathMathG8A_, dataM)))
+                    std::cerr << "[EnjoyClass] Could not save Math G8A study progress.\n";
+            }
+            if (!pathMathG8B_.empty()) {
+                const auto dataM2 = ExportMethod("ExportStudyStateMathG8B");
+                if (!dataM2.empty() && dataM2 != loadedMathG8B_ && (dataM2.size() > MaxBytes || !WritePath(pathMathG8B_, dataM2)))
+                    std::cerr << "[EnjoyClass] Could not save Math G8B study progress.\n";
             }
         } catch (...) {
             std::cerr << "[EnjoyClass] Could not save study progress.\n";

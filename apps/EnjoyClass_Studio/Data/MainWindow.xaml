@@ -6,8 +6,9 @@
   xmlns:local="clr-namespace:EnjoyClass.Studio"
   xmlns:kit="clr-namespace:Aero.Physics.Kit"
   xmlns:ckit="clr-namespace:Aero.Chemistry.Kit"
+  xmlns:mkit="clr-namespace:Aero.Math.Kit"
   xmlns:motion="clr-namespace:Aero.UI.Motion;assembly=Aero.UI.Motion"
-  Title="EnjoyClass - 江苏初中科学AI研学平台 (物理八上/八下 · 化学九上)"
+  Title="EnjoyClass - 江苏初中数理化AI研学平台 (数学八上下 · 物理八上下 · 化学九上下)"
   Background="#07131E"
   FontFamily="./#Droid Sans Fallback">
 
@@ -168,6 +169,7 @@
               <Border Background="#0E2538" BorderBrush="#1F4863" BorderThickness="1" CornerRadius="13" Padding="11,5" Margin="0,0,8,0">
                 <TextBlock x:Name="TreeMasteryText" Text="物理掌握度 0%" Foreground="#38E2FF" FontSize="12" FontWeight="Bold"/>
               </Border>
+              <Button x:Name="BtnTreePhyZhongkao" Content="★ 物理中考压轴 (8专题)" Background="#3A2512" BorderBrush="#FFB84D" Foreground="#FFE8B8" FontSize="12.2" FontWeight="Bold" Padding="11,5" Margin="0,0,8,0"/>
               <Button x:Name="BtnTreeOpenBook" Content="迷思本" Background="#10253A" BorderBrush="#244766" Foreground="#D8EEFC" FontSize="12.5" Padding="11,5"/>
             </StackPanel>
           </Grid>
@@ -494,7 +496,8 @@
                 <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0" Orientation="Horizontal">
                   <Button x:Name="BtnSolution" Content="{Binding SolutionLabel}" Background="#10253A" BorderBrush="#244766" Foreground="#A5D8F3" FontSize="12.5" Padding="12,7" Margin="0,0,8,0"/>
-                  <Button x:Name="BtnLessonCapstone" Content="跨学科实践" Background="#10253A" BorderBrush="#244766" Foreground="#FFD08A" FontSize="12.5" Padding="12,7"/>
+                  <Button x:Name="BtnLessonCapstone" Content="跨学科实践" Background="#10253A" BorderBrush="#244766" Foreground="#FFD08A" FontSize="12.5" Padding="12,7" Margin="0,0,8,0"/>
+                  <Button x:Name="BtnLessonPhyZhongkao" Content="★ 物理中考压轴" Background="#3A2512" BorderBrush="#FFB84D" Foreground="#FFE8B8" FontSize="12.5" FontWeight="Bold" Padding="12,7"/>
                 </StackPanel>
                 <Button x:Name="BtnStudyLab" Grid.Column="2" Content="{Binding StudyLabLabel}" Background="#13526E" BorderBrush="#38E2FF" Foreground="#F0FAFF" FontSize="13.5" FontWeight="Bold" Padding="18,8"/>
               </Grid>
@@ -871,7 +874,8 @@
                 <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0" Orientation="Horizontal">
                   <Button x:Name="BtnG8BSolution" Content="{Binding G8BSolutionLabel}" Background="#10253A" BorderBrush="#244766" Foreground="#A5D8F3" FontSize="12.5" Padding="12,7" Margin="0,0,8,0"/>
-                  <Button x:Name="BtnG8BLessonCapstone" Content="跨学科实践" Background="#10253A" BorderBrush="#244766" Foreground="#FFD08A" FontSize="12.5" Padding="12,7"/>
+                  <Button x:Name="BtnG8BLessonCapstone" Content="跨学科实践" Background="#10253A" BorderBrush="#244766" Foreground="#FFD08A" FontSize="12.5" Padding="12,7" Margin="0,0,8,0"/>
+                  <Button x:Name="BtnG8BLessonPhyZhongkao" Content="★ 物理中考压轴" Background="#3A2512" BorderBrush="#FFB84D" Foreground="#FFE8B8" FontSize="12.5" FontWeight="Bold" Padding="12,7"/>
                 </StackPanel>
                 <Button x:Name="BtnG8BLessonLab" Grid.Column="2" Content="进入互动实验 →" Background="#13526E" BorderBrush="#38E2FF" Foreground="#F0FAFF" FontSize="13.5" FontWeight="Bold" Padding="18,8"/>
               </Grid>
@@ -1084,7 +1088,8 @@
           <ScrollViewer VerticalScrollBarVisibility="Auto">
             <StackPanel Orientation="Vertical">
               <TextBlock Text="初中化学 · 2024 沪教版" Foreground="#D4A8FF" FontSize="14.5" FontWeight="Bold"/>
-              <Button x:Name="BtnChemTermSwitch" Content="{Binding ChemTermSwitchLabel}" Background="#251A47" BorderBrush="#B26BFF" Foreground="#E9D6FF" FontSize="11.5" Padding="8,5" Margin="0,6,0,6"/>
+              <Button x:Name="BtnChemTermSwitch" Content="{Binding ChemTermSwitchLabel}" Background="#251A47" BorderBrush="#B26BFF" Foreground="#E9D6FF" FontSize="11.5" Padding="8,5" Margin="0,6,0,5"/>
+              <Button x:Name="BtnChemZhongkao" Content="★ 化学中考压轴 (8专题)" Background="#3A2512" BorderBrush="#FFB84D" Foreground="#FFE8B8" FontSize="11.5" FontWeight="Bold" Padding="8,5" Margin="0,0,0,6"/>
               <TextBlock x:Name="ChemStudyProgress" Foreground="#38E2FF" FontSize="11.5" Margin="0,2,0,10"/>
               <Button x:Name="ChemChTab0" Content="{Binding ChemChTabLabel0}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
               <Button x:Name="ChemChTab1" Content="{Binding ChemChTabLabel1}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
@@ -1175,7 +1180,8 @@
               <TextBox x:Name="ChemCapInput" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="96" MaxLength="800" FontSize="14"/>
               <StackPanel Orientation="Horizontal" Margin="0,10,0,8">
                 <Button x:Name="BtnChemCapSave" Content="保存实践证据" Padding="10,7" Margin="0,0,8,0"/>
-                <Button x:Name="BtnChemCapLab" Content="进入配套实验台 →" Background="#2E1B59" BorderBrush="#B26BFF" Foreground="#F5EEFF" FontWeight="Bold" Padding="14,7"/>
+                <Button x:Name="BtnChemCapLab" Content="进入配套实验台 →" Background="#2E1B59" BorderBrush="#B26BFF" Foreground="#F5EEFF" FontWeight="Bold" Padding="14,7" Margin="0,0,8,0"/>
+                <Button x:Name="BtnChemCapZhongkao" Content="★ 化学中考压轴 (8专题)" Background="#3A2512" BorderBrush="#FFB84D" Foreground="#FFE8B8" FontWeight="Bold" Padding="12,7"/>
               </StackPanel>
               <TextBlock x:Name="ChemCapStatus" Foreground="#38E2FF" TextWrapping="Wrap"/>
               <TextBlock x:Name="ChemCapRef" Foreground="#FFB84D" TextWrapping="Wrap" FontSize="14" Margin="0,8,0,0"/>
@@ -1251,6 +1257,385 @@
                 <Button x:Name="BtnChemSendInput" Grid.Column="1" Content="提问" Background="#2E1B59" BorderBrush="#B26BFF" Foreground="#F5EEFF" Padding="10,5"/>
               </Grid>
               <Button x:Name="BtnChemCrossPhysics" Content="跨学科回溯 · 打开关联物理实验 →" Background="#134660" BorderBrush="#38E2FF" Foreground="#EAF8FF" FontSize="12" Padding="8,7" Visibility="Collapsed"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+
+      <!-- VIEW MATH-G8A-LESSONS: GRADE-8 FALL MATH (2024 SUKE CH1-CH5, 19 SECTIONS) -->
+      <Grid x:Name="PanelMathG8ALessons" Margin="14,12" Visibility="Collapsed">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="236"/><ColumnDefinition Width="*"/><ColumnDefinition Width="346"/></Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="#0D1D2C" BorderBrush="#234873" BorderThickness="1" CornerRadius="12" Padding="12" Margin="0,0,12,0">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+              <TextBlock Text="{Binding MathEditionHeading}" Foreground="#9CC5FF" FontSize="14.0" FontWeight="Bold"/>
+              <Grid Margin="0,6,0,4">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Button x:Name="BtnMathTermSwitch" Grid.Column="0" Content="{Binding MathTermSwitchLabel}" Background="#142C4C" BorderBrush="#438BFF" Foreground="#D4E8FF" FontSize="11.0" Padding="5,5" Margin="0,0,3,0"/>
+                <Button x:Name="BtnMathEditionSwitch" Grid.Column="1" Content="{Binding MathEditionSwitchLabel}" Background="#122B3F" BorderBrush="#3FE0C0" Foreground="#C8FBF0" FontSize="11.0" Padding="5,5" Margin="3,0,0,0"/>
+              </Grid>
+              <Button x:Name="BtnMathZhongkao" Content="★ 九年级中考压轴 (8大专题)" Background="#2E1E4A" BorderBrush="#FFB84D" Foreground="#FFE8B6" FontSize="11.5" FontWeight="Bold" Padding="8,6" Margin="0,2,0,6"/>
+              <TextBlock x:Name="MathStudyProgress" Foreground="#38E2FF" FontSize="11.5" Margin="0,2,0,8"/>
+              <Button x:Name="MathChTab0" Content="{Binding MathChTabLabel0}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+              <Button x:Name="MathChTab1" Content="{Binding MathChTabLabel1}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+              <Button x:Name="MathChTab2" Content="{Binding MathChTabLabel2}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+              <Button x:Name="MathChTab3" Content="{Binding MathChTabLabel3}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+              <Button x:Name="MathChTab4" Content="{Binding MathChTabLabel4}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+              <Button x:Name="MathChTab5" Content="{Binding MathChTabLabel5}" Padding="8,6" Margin="0,0,0,10" HorizontalContentAlignment="Left" Visibility="Collapsed"/>
+              <TextBlock Text="本章课节" Foreground="#95AFC6" FontSize="11.5" Margin="0,0,0,6"/>
+              <Button x:Name="MathSecTab0" Content="{Binding MathSecLabel0}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+              <Button x:Name="MathSecTab1" Content="{Binding MathSecLabel1}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+              <Button x:Name="MathSecTab2" Content="{Binding MathSecLabel2}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+              <Button x:Name="MathSecTab3" Content="{Binding MathSecLabel3}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+              <Button x:Name="MathSecTab4" Content="{Binding MathSecLabel4}" Padding="8,6" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+        <Border Grid.Column="1" Background="#0D1D2C" BorderBrush="#234873" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,12,0">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+              <TextBlock x:Name="MathLessonTitle" Foreground="#F0FAFF" FontSize="19" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock x:Name="MathLessonGoal" Foreground="#C4DCEF" FontSize="13.5" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <mkit:MathDiagramStage x:Name="MathLessonStage" Height="230" Margin="0,0,0,10"/>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <Button x:Name="MathCase0" Content="{Binding MathCaseLabel0}" Padding="10,6" Margin="0,0,6,0"/>
+                <Button x:Name="MathCase1" Content="{Binding MathCaseLabel1}" Padding="10,6" Margin="0,0,6,0"/>
+                <Button x:Name="MathCase2" Content="{Binding MathCaseLabel2}" Padding="10,6"/>
+              </StackPanel>
+              <Border Background="#0B1927" BorderBrush="#1C344C" BorderThickness="1" CornerRadius="8" Padding="12,9" Margin="0,0,0,10">
+                <TextBlock x:Name="MathCaseDetail" Foreground="#EAF6FF" FontSize="13" TextWrapping="Wrap"/>
+              </Border>
+              <Border Background="#0F2038" BorderBrush="#438BFF" BorderThickness="1" CornerRadius="8" Padding="12,9" Margin="0,0,0,10">
+                <TextBlock x:Name="MathLessonRule" Foreground="#D4E8FF" FontSize="13" TextWrapping="Wrap"/>
+              </Border>
+              <TextBlock x:Name="MathLessonPractice" Foreground="#88C8E6" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12"/>
+              <StackPanel Orientation="Horizontal">
+                <Button x:Name="BtnMathLessonCoach" Content="进入「题—理」智能教练台 →" Background="#163560" BorderBrush="#438BFF" Foreground="#F0FAFF" FontWeight="Bold" Padding="14,8" Margin="0,0,8,0"/>
+                <Button x:Name="BtnMathLessonCapstone" Content="{Binding MathCapstoneBtnLabel}" Padding="11,8" Margin="0,0,8,0"/>
+                <Button x:Name="BtnMathLessonTransfer" Content="同源变式题库验收" Background="#123A4A" BorderBrush="#3FE0C0" Foreground="#DFFCF5" Padding="11,8"/>
+              </StackPanel>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+        <Border Grid.Column="2" Background="#0D1D2C" BorderBrush="#234873" BorderThickness="1" CornerRadius="12" Padding="14">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+              <TextBlock x:Name="MathStudyPhase" Foreground="#FFB84D" FontSize="12.5" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock x:Name="MathStudyQuestion" Foreground="#F0FAFF" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,10"/>
+              <Button x:Name="MathChoice0" Content="{Binding MathChoiceLabel0}" Padding="10,8" Margin="0,0,0,6" HorizontalContentAlignment="Left"/>
+              <Button x:Name="MathChoice1" Content="{Binding MathChoiceLabel1}" Padding="10,8" Margin="0,0,0,6" HorizontalContentAlignment="Left"/>
+              <Button x:Name="MathChoice2" Content="{Binding MathChoiceLabel2}" Padding="10,8" Margin="0,0,0,10" HorizontalContentAlignment="Left"/>
+              <Border Background="#0B2230" BorderBrush="#1F4D5C" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,10">
+                <TextBlock x:Name="MathStudyFeedback" Foreground="#79E4DD" TextWrapping="Wrap" FontSize="12.5"/>
+              </Border>
+              <StackPanel x:Name="MathReasonPanel" Visibility="Collapsed" Margin="0,0,0,10">
+                <TextBlock Text="★ 硬门禁归纳：写下本节防错判据（解锁变式题）" Foreground="#EDF5FF" FontSize="12"/>
+                <TextBox x:Name="MathReasonInput" MaxLength="260" MinHeight="42" TextWrapping="Wrap" Margin="0,4,0,4"/>
+                <Button x:Name="BtnMathReason" Content="提交防错判据" Padding="8,5"/>
+              </StackPanel>
+              <Button x:Name="BtnMathAdvance" Content="进入教练台 / 下一节 →" Background="#163560" BorderBrush="#438BFF" Foreground="#F0FAFF" FontWeight="Bold" Padding="10,8" Margin="0,0,0,8"/>
+              <TextBlock x:Name="MathEvidenceStatus" Foreground="#FFB84D" TextWrapping="Wrap" FontSize="12"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+
+      <!-- VIEW MATH-G8A-CAPSTONE: 15 JIANGSU HIGH-FREQUENCY MODELS (9 G8A + 6 G8B) WITH DEDICATED DIAGRAMS & 4-STAGE ANALYSIS -->
+      <Grid x:Name="PanelMathG8ACapstone" Margin="14,12" Visibility="Collapsed">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="248"/><ColumnDefinition Width="*"/><ColumnDefinition Width="346"/></Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="#0D1D2C" BorderBrush="#234873" BorderThickness="1" CornerRadius="12" Padding="12" Margin="0,0,12,0">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+              <TextBlock x:Name="MathCapHeading" Text="{Binding MathCapHeadingText}" Foreground="#9CC5FF" FontSize="14.5" FontWeight="Bold" Margin="0,0,0,6"/>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <Button x:Name="BtnMathCapTermSwitch" Content="{Binding MathTermSwitchLabel}" Background="#142C4C" BorderBrush="#438BFF" Foreground="#D4E8FF" FontSize="11.0" Padding="6,4" Margin="0,0,5,0"/>
+                <Button x:Name="BtnMathCapBackLessons" Content="← 同步课" FontSize="11.0" Padding="6,4"/>
+              </StackPanel>
+              <Button x:Name="BtnMathCapZhongkao" Content="★ 九年级中考压轴 (8大专题)" Background="#2E1E4A" BorderBrush="#FFB84D" Foreground="#FFE8B6" FontSize="11.2" FontWeight="Bold" Padding="7,5" Margin="0,0,0,8"/>
+              <Button x:Name="BtnMathCap0" Content="{Binding MathCapLabel0}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnMathCap1" Content="{Binding MathCapLabel1}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnMathCap2" Content="{Binding MathCapLabel2}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnMathCap3" Content="{Binding MathCapLabel3}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnMathCap4" Content="{Binding MathCapLabel4}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnMathCap5" Content="{Binding MathCapLabel5}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnMathCap6" Content="{Binding MathCapLabel6}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnMathCap7" Content="{Binding MathCapLabel7}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnMathCap8" Content="{Binding MathCapLabel8}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+        <Border Grid.Column="1" Background="#0E1D2C" BorderBrush="#234873" BorderThickness="1" CornerRadius="12" Padding="15" Margin="0,0,12,0">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+              <TextBlock x:Name="MathCapTitle" Foreground="#F0FAFF" FontSize="17.5" FontWeight="Bold" TextWrapping="Wrap"/>
+              <Border Background="#112642" BorderBrush="#38E2FF" BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="0,8,0,8">
+                <TextBlock x:Name="MathCapExamTag" Foreground="#88E4FF" FontSize="12" TextWrapping="Wrap"/>
+              </Border>
+              <Border Background="#0B1927" BorderBrush="#244872" BorderThickness="1" CornerRadius="8" Padding="11,9" Margin="0,0,0,8">
+                <TextBlock x:Name="MathCapTask" Foreground="#EAF6FF" FontSize="13.2" TextWrapping="Wrap"/>
+              </Border>
+              <mkit:MathDiagramStage x:Name="MathCapDiagramStage" Height="234" Margin="0,0,0,8"/>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <Button x:Name="BtnMathCapDiagAux" Content="辅助线 / 构造渐显" Background="#143258" BorderBrush="#438BFF" Foreground="#EAF6FF" FontSize="11.5" Padding="9,5" Margin="0,0,6,0"/>
+                <Button x:Name="BtnMathCapDiagCase" Content="切换构型 / 变式" FontSize="11.5" Padding="9,5" Margin="0,0,6,0"/>
+                <Button x:Name="BtnMathCapDiagCounter" Content="死胡同 / 反例警示" Background="#3B1A22" BorderBrush="#EF6D6D" Foreground="#FFD4D0" FontSize="11.5" Padding="9,5"/>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <Button x:Name="BtnMathCapStep0" Content="① 审题译码" Padding="9,5" Margin="0,0,5,0" FontSize="11.8"/>
+                <Button x:Name="BtnMathCapStep1" Content="② 构造策略" Padding="9,5" Margin="0,0,5,0" FontSize="11.8"/>
+                <Button x:Name="BtnMathCapStep2" Content="③ 满分步骤" Padding="9,5" Margin="0,0,5,0" FontSize="11.8"/>
+                <Button x:Name="BtnMathCapStep3" Content="④ 避坑安检" Padding="9,5" FontSize="11.8"/>
+              </StackPanel>
+              <Border Background="#0F2038" BorderBrush="#438BFF" BorderThickness="1" CornerRadius="8" Padding="12,9" Margin="0,0,0,8">
+                <TextBlock x:Name="MathCapAnalysisText" Foreground="#E4F4FF" FontSize="12.8" TextWrapping="Wrap"/>
+              </Border>
+              <TextBlock x:Name="MathCapCrossLink" Foreground="#88C8E6" FontSize="11.8" TextWrapping="Wrap"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+        <Border Grid.Column="2" Background="#0D1D2C" BorderBrush="#234873" BorderThickness="1" CornerRadius="12" Padding="14">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+              <TextBlock Text="同源压轴变式自测（附详解）" Foreground="#FFB84D" FontSize="13.5" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock x:Name="MathCapQuizStem" Foreground="#F0FAFF" FontSize="13.2" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,8"/>
+              <Button x:Name="BtnMathCapQuiz0" Content="{Binding MathCapQuizLabel0}" Padding="9,7" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnMathCapQuiz1" Content="{Binding MathCapQuizLabel1}" Padding="9,7" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnMathCapQuiz2" Content="{Binding MathCapQuizLabel2}" Padding="9,7" Margin="0,0,0,8" HorizontalContentAlignment="Left"/>
+              <Border Background="#0B2230" BorderBrush="#1F4D5C" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,12">
+                <TextBlock x:Name="MathCapQuizFeedback" Foreground="#79E4DD" FontSize="12.2" TextWrapping="Wrap"/>
+              </Border>
+              <TextBlock x:Name="MathCapSubmit" Foreground="#38E2FF" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
+              <TextBox x:Name="MathCapInput" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="82" MaxLength="800" FontSize="13"/>
+              <StackPanel Orientation="Horizontal" Margin="0,8,0,6">
+                <Button x:Name="BtnMathCapSave" Content="保存复盘笔记" Padding="9,6" Margin="0,0,6,0"/>
+                <Button x:Name="BtnMathCapCoach" Content="进入专属压轴教练台 →" Background="#163560" BorderBrush="#438BFF" Foreground="#F0FAFF" FontWeight="Bold" Padding="11,6"/>
+              </StackPanel>
+              <TextBlock x:Name="MathCapStatus" Foreground="#38E2FF" FontSize="12" TextWrapping="Wrap"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+
+      <!-- VIEW MATH-G8A-COACH: 3-COLUMN PROBLEM-COACH WORKBENCH -->
+      <Grid x:Name="PanelMathG8ACoach" Margin="12" Visibility="Collapsed">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="260"/><ColumnDefinition Width="*"/><ColumnDefinition Width="330"/></Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Margin="0,0,10,0" Background="#0D1D2C" BorderBrush="#234873" BorderThickness="1" CornerRadius="12" Padding="12">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+              <TextBlock x:Name="MathCoachHeader" Text="1.1 三角形中的线段和角" Foreground="#F0FAFF" FontSize="14.5" FontWeight="Bold" Margin="0,0,0,6"/>
+              <Border Background="#112642" BorderBrush="#38E2FF" BorderThickness="1" CornerRadius="8" Padding="8,7" Margin="0,0,0,8">
+                <TextBlock x:Name="MathCoachProblemStem" Foreground="#EAF6FF" FontSize="11.6" TextWrapping="Wrap"/>
+              </Border>
+              <Border Background="#0B1927" BorderBrush="#1F3E64" BorderThickness="1" CornerRadius="8" Padding="8,7" Margin="0,0,0,10">
+                <TextBlock x:Name="MathTheoremToolbox" Foreground="#9CC5FF" FontSize="11.0" TextWrapping="Wrap"/>
+              </Border>
+              <Button x:Name="BtnMathDecodeClue" Content="① 审题译码 · 高亮题干条件" Background="#143258" BorderBrush="#438BFF" Foreground="#EAF6FF" Padding="8,7" Margin="0,0,0,6"/>
+              <Button x:Name="BtnMathAuxLine" Content="② 辅助线 / 构造策略渐显" Padding="8,7" Margin="0,0,0,6"/>
+              <Button x:Name="BtnMathCounterEx" Content="② 触发死胡同 / 反例证伪层" Background="#3B1A22" BorderBrush="#EF6D6D" Foreground="#FFD4D0" Padding="8,7" Margin="0,0,0,8"/>
+              <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Button x:Name="BtnMathPosePrev" Grid.Column="0" Content="◀ 姿态回退" Padding="6,6" Margin="0,0,4,0"/>
+                <Button x:Name="BtnMathPoseNext" Grid.Column="1" Content="姿态推进 ▶" Padding="6,6" Margin="4,0,0,0"/>
+              </Grid>
+              <Button x:Name="BtnMathCaseToggle" Content="③ 切换多解姿态（情况①/②）" Padding="8,6" Margin="0,0,0,10"/>
+              <Button x:Name="BtnMathRecordEvidence" Content="记录本组取证证据" Background="#13526E" BorderBrush="#38E2FF" Foreground="#F0FAFF" FontWeight="Bold" Padding="10,8" Margin="0,0,0,6"/>
+              <Button x:Name="BtnMathBackLesson" Content="返回本节课程" Padding="8,6"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+        <Grid Grid.Column="1" Margin="0,0,10,0">
+          <Grid.RowDefinitions><RowDefinition Height="40"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+          <Border Grid.Row="0" Background="#0D1D2C" BorderBrush="#234873" BorderThickness="1" CornerRadius="10" Padding="8,4" Margin="0,0,0,8">
+            <Grid VerticalAlignment="Center">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <StackPanel Grid.Column="0" Orientation="Horizontal">
+                <Button x:Name="BtnMathSubPrev" Content="← 上一课" Padding="8,4" Margin="0,0,6,0"/>
+                <Button x:Name="BtnMathSubNext" Content="下一课 →" Padding="8,4"/>
+              </StackPanel>
+              <Border Grid.Column="2" Background="#142C4C" BorderBrush="#438BFF" BorderThickness="1" CornerRadius="8" Padding="10,3">
+                <TextBlock x:Name="MathTagBadge" Text="四阶拆解教练 · 待诊断" Foreground="#9CC5FF" FontSize="11.5" FontWeight="Bold"/>
+              </Border>
+            </Grid>
+          </Border>
+          <mkit:MathDiagramStage x:Name="MathCanvas" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+        </Grid>
+        <Border Grid.Column="2" Background="#0D1D2C" BorderBrush="#234873" BorderThickness="1" CornerRadius="12" Padding="14">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+              <TextBlock Text="数学 AI 教练 · 四重防超纲护栏" Foreground="#9CC5FF" FontSize="14.5" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock Text="{Binding MathPredPromptText}" Foreground="#D4E8FF" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,6"/>
+              <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Button x:Name="BtnMathPredA" Grid.Column="0" Content="{Binding MathPredALabel}" Padding="6,6" Margin="0,0,4,0"/>
+                <Button x:Name="BtnMathPredB" Grid.Column="1" Content="{Binding MathPredBLabel}" Padding="6,6" Margin="4,0,0,0"/>
+              </Grid>
+              <Button x:Name="BtnMathHintTier" Content="三阶渐进提示（防剧透）" Background="#143258" BorderBrush="#438BFF" Foreground="#EAF6FF" Padding="8,6" Margin="0,0,0,8"/>
+              <Border Background="#11243B" BorderBrush="#2A507A" BorderThickness="1" CornerRadius="10" Padding="10,9" Margin="0,0,0,8">
+                <TextBlock x:Name="MathTutorMsg" Text="先锁存直觉预判，再按 ①审题译码 → ②破题策略 → ③多解取证 完成拆解！" Foreground="#EBF7FF" FontSize="12.2" TextWrapping="Wrap"/>
+              </Border>
+              <Border Background="#0D2234" BorderBrush="#3FE0C0" BorderThickness="1" CornerRadius="9" Padding="9,8" Margin="0,0,0,8">
+                <StackPanel Orientation="Vertical">
+                  <TextBlock x:Name="MathCoachSlotPrompt" Text="③ 核心推理/多解检验：" Foreground="#79E4DD" FontSize="11.5" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,5"/>
+                  <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBox x:Name="TxtMathSlotAnswer" Grid.Column="0" Padding="6,4" Margin="0,0,6,0" FontSize="12.5"/>
+                    <Button x:Name="BtnMathSlotVerify" Grid.Column="1" Content="核验" Background="#13526E" BorderBrush="#3FE0C0" Foreground="#F0FAFF" FontWeight="Bold" Padding="10,4"/>
+                  </Grid>
+                </StackPanel>
+              </Border>
+              <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBox x:Name="TxtMathStudentInput" Grid.Column="0" Padding="7,5" Margin="0,0,6,0"/>
+                <Button x:Name="BtnMathSendInput" Grid.Column="1" Content="追问" Background="#163560" BorderBrush="#438BFF" Foreground="#F0FAFF" Padding="10,5"/>
+              </Grid>
+              <Button x:Name="BtnMathCoachTransfer" Content="同源变式题库验收（消解迷思）→" Background="#123A4A" BorderBrush="#3FE0C0" Foreground="#DFFCF5" FontSize="12" Padding="8,7" Margin="0,0,0,6"/>
+              <Button x:Name="BtnMathCrossPhysics" Content="数理跨科联动 · 打开关联物理实验 →" Background="#134660" BorderBrush="#38E2FF" Foreground="#EAF8FF" FontSize="12" Padding="8,7" Visibility="Collapsed"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+
+      <!-- VIEW MATH-KNOWLEDGE-MAP: FULL JUNIOR-HIGH MATH CURRICULUM & ZHONGKAO CAPSTONE MAP -->
+      <Grid x:Name="PanelMathKnowledgeMap" Margin="14,12" Visibility="Collapsed">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#0D1D2C" BorderBrush="#234873" BorderThickness="1" CornerRadius="12" Padding="14,10" Margin="0,0,0,12">
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Orientation="Vertical">
+              <TextBlock Text="江苏初中数学 · 全学段知识图谱与中考压轴总览（八上 · 八下 · 九年级中考）" Foreground="#F0FAFF" FontSize="16.5" FontWeight="Bold"/>
+              <TextBlock x:Name="MathMapSummaryText" Foreground="#79E4DD" FontSize="12.2" Margin="0,4,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+              <Button x:Name="BtnMathMapEdition" Content="{Binding MathEditionSwitchLabel}" Background="#122B3F" BorderBrush="#3FE0C0" Foreground="#C8FBF0" Padding="10,6" Margin="0,0,8,0"/>
+              <Button x:Name="BtnMathMapBook" Content="数学迷思本 (40项)" Background="#142C4C" BorderBrush="#438BFF" Foreground="#D4E8FF" Padding="10,6" Margin="0,0,8,0"/>
+              <Button x:Name="BtnMathMapResume" Content="继续当前课节 →" Background="#163560" BorderBrush="#438BFF" Foreground="#F0FAFF" FontWeight="Bold" Padding="12,6"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Grid Grid.Row="1">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <Border Grid.Column="0" Background="#0D1D2C" BorderBrush="#234873" BorderThickness="1" CornerRadius="12" Padding="14" Margin="0,0,10,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <StackPanel Orientation="Vertical">
+                <TextBlock Text="八年级上册 · 5 章 19 节 + 9 项压轴" Foreground="#9CC5FF" FontSize="14.5" FontWeight="Bold" Margin="0,0,0,8"/>
+                <Button x:Name="BtnMapMathA0" Content="01  三角形（5节 · 含 1.3★ / 1.5★ 硬门禁）" Padding="10,8" Margin="0,0,0,6" HorizontalContentAlignment="Left"/>
+                <Button x:Name="BtnMapMathA1" Content="02  实数的初步认识（4节 · 含 2.1★ 硬门禁）" Padding="10,8" Margin="0,0,0,6" HorizontalContentAlignment="Left"/>
+                <Button x:Name="BtnMapMathA2" Content="03  勾股定理（3节 · 含 3.1★ 硬门禁）" Padding="10,8" Margin="0,0,0,6" HorizontalContentAlignment="Left"/>
+                <Button x:Name="BtnMapMathA3" Content="04  平面直角坐标系（2节 · 割补与对称）" Padding="10,8" Margin="0,0,0,6" HorizontalContentAlignment="Left"/>
+                <Button x:Name="BtnMapMathA4" Content="05  一次函数（5节 · 含 5.5★ 硬门禁）" Padding="10,8" Margin="0,0,0,10" HorizontalContentAlignment="Left"/>
+                <Button x:Name="BtnMapMathACap" Content="进入八上江苏压轴模型与跨学科 (9项) →" Background="#163560" BorderBrush="#438BFF" Foreground="#F0FAFF" FontWeight="Bold" Padding="10,9"/>
+              </StackPanel>
+            </ScrollViewer>
+          </Border>
+          <Border Grid.Column="1" Background="#0D1D2C" BorderBrush="#234873" BorderThickness="1" CornerRadius="12" Padding="14" Margin="0,0,10,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <StackPanel Orientation="Vertical">
+                <TextBlock Text="八年级下册 · 6 章 23 节 + 6 项压轴" Foreground="#38E2FF" FontSize="14.5" FontWeight="Bold" Margin="0,0,0,8"/>
+                <Button x:Name="BtnMapMathB0" Content="06  数据的收集、整理、描述（4节）" Padding="10,7" Margin="0,0,0,6" HorizontalContentAlignment="Left"/>
+                <Button x:Name="BtnMapMathB1" Content="07  认识概率（3节 · 大数收敛）" Padding="10,7" Margin="0,0,0,6" HorizontalContentAlignment="Left"/>
+                <Button x:Name="BtnMapMathB2" Content="08  中心对称与平行四边形（5节 · 8.4★）" Padding="10,7" Margin="0,0,0,6" HorizontalContentAlignment="Left"/>
+                <Button x:Name="BtnMapMathB3" Content="09  分式与分式方程（5节 · 9.5★）" Padding="10,7" Margin="0,0,0,6" HorizontalContentAlignment="Left"/>
+                <Button x:Name="BtnMapMathB4" Content="10  反比例函数（3节 · 10.2★）" Padding="10,7" Margin="0,0,0,6" HorizontalContentAlignment="Left"/>
+                <Button x:Name="BtnMapMathB5" Content="11  二次根式（3节 · 11.1★）" Padding="10,7" Margin="0,0,0,10" HorizontalContentAlignment="Left"/>
+                <Button x:Name="BtnMapMathBCap" Content="进入八下江苏高频压轴模型 (6项) →" Background="#123A4A" BorderBrush="#38E2FF" Foreground="#EAF8FF" FontWeight="Bold" Padding="10,9"/>
+              </StackPanel>
+            </ScrollViewer>
+          </Border>
+          <Border Grid.Column="2" Background="#12182E" BorderBrush="#FFB84D" BorderThickness="1.2" CornerRadius="12" Padding="14">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <StackPanel Orientation="Vertical">
+                <TextBlock Text="★ 九年级中考核心压轴（8 大专题 · Stage 12）" Foreground="#FFB84D" FontSize="14.5" FontWeight="Bold" Margin="0,0,0,8"/>
+                <Button x:Name="BtnMapMathZ0" Content="ZK-M01 · 一元二次方程判别式与韦达降次" Padding="9,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+                <Button x:Name="BtnMapMathZ1" Content="ZK-M02 · 垂径定理、圆周角双解与切线证明" Padding="9,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+                <Button x:Name="BtnMapMathZ2" Content="ZK-M03 · 隐圆四大判定与一箭穿心最值" Padding="9,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+                <Button x:Name="BtnMapMathZ3" Content="ZK-M04 · 相似母模型：一线三等角与射影" Padding="9,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+                <Button x:Name="BtnMapMathZ4" Content="ZK-M05 · 锐角三角函数双直角测高建模" Padding="9,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+                <Button x:Name="BtnMapMathZ5" Content="ZK-M06 · 二次函数铅锤高面积最值" Padding="9,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+                <Button x:Name="BtnMapMathZ6" Content="ZK-M07 · 二次函数两线一圆与平行四边形存在性" Padding="9,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+                <Button x:Name="BtnMapMathZ7" Content="ZK-M08 · 中考最值三杰：胡不归/阿氏圆/瓜豆" Padding="9,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              </StackPanel>
+            </ScrollViewer>
+          </Border>
+        </Grid>
+      </Grid>
+
+      <!-- VIEW SCIENCE-ZHONGKAO: SHARED 3-COLUMN PHYSICS (ZK-P01..P08) & CHEMISTRY (ZK-C01..C08) CAPSTONE MASTERCLASS -->
+      <Grid x:Name="PanelScienceZhongkao" Margin="14,12" Visibility="Collapsed">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="248"/><ColumnDefinition Width="*"/><ColumnDefinition Width="344"/></Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="#0D1D2C" BorderBrush="#3E3558" BorderThickness="1" CornerRadius="12" Padding="12" Margin="0,0,12,0">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+              <TextBlock x:Name="SciZkHeading" Text="{Binding SciZkHeadingText}" Foreground="#FFB84D" FontSize="14.2" FontWeight="Bold" Margin="0,0,0,8"/>
+              <Button x:Name="BtnSciZkSwitch" Content="{Binding SciZkSwitchLabel}" Background="#172A44" BorderBrush="#38E2FF" Foreground="#DDF6FF" FontSize="11.5" FontWeight="SemiBold" Padding="8,6" Margin="0,0,0,8"/>
+              <Button x:Name="BtnSciZk0" Content="{Binding SciZkLabel0}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnSciZk1" Content="{Binding SciZkLabel1}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnSciZk2" Content="{Binding SciZkLabel2}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnSciZk3" Content="{Binding SciZkLabel3}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnSciZk4" Content="{Binding SciZkLabel4}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnSciZk5" Content="{Binding SciZkLabel5}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnSciZk6" Content="{Binding SciZkLabel6}" Padding="8,6" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnSciZk7" Content="{Binding SciZkLabel7}" Padding="8,6" Margin="0,0,0,10" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnSciZkBack" Content="← 返回学科课程" Background="#10253A" BorderBrush="#244766" Foreground="#C4DCEF" Padding="8,6"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+        <Border Grid.Column="1" Background="#0D1D2C" BorderBrush="#3E3558" BorderThickness="1" CornerRadius="12" Padding="15" Margin="0,0,12,0">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+              <TextBlock x:Name="SciZkTitle" Foreground="#F0FAFF" FontSize="18.5" FontWeight="Bold" TextWrapping="Wrap"/>
+              <TextBlock x:Name="SciZkExamTag" Foreground="#FFB84D" FontSize="12" FontWeight="SemiBold" Margin="0,4,0,8"/>
+              <Border Background="#112238" BorderBrush="#38E2FF" BorderThickness="1" CornerRadius="8" Padding="11,9" Margin="0,0,0,10">
+                <TextBlock x:Name="SciZkProblemStem" Foreground="#EAF6FF" FontSize="13" TextWrapping="Wrap"/>
+              </Border>
+              <kit:PhysicsZhongkaoCanvas x:Name="PhyZkCanvas" Height="224" Margin="0,0,0,8"/>
+              <ckit:ChemZhongkaoCanvas x:Name="ChemZkCanvas" Height="224" Margin="0,0,0,8" Visibility="Collapsed"/>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <Button x:Name="BtnSciZkAux" Content="矢量/辅助标注" Padding="9,5" Margin="0,0,6,0"/>
+                <Button x:Name="BtnSciZkCase" Content="切换双状态/工况" Padding="9,5" Margin="0,0,6,0"/>
+                <Button x:Name="BtnSciZkCounter" Content="⚠ 反例/避坑红线" Background="#3B1A22" BorderBrush="#EF6D6D" Foreground="#FFD4D0" Padding="9,5"/>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <Button x:Name="BtnSciZkStep0" Content="① 审题译码" Padding="10,6" Margin="0,0,6,0"/>
+                <Button x:Name="BtnSciZkStep1" Content="② 模型构造" Padding="10,6" Margin="0,0,6,0"/>
+                <Button x:Name="BtnSciZkStep2" Content="③ 满分规范步骤" Padding="10,6" Margin="0,0,6,0"/>
+                <Button x:Name="BtnSciZkStep3" Content="④ 高频避坑安检" Padding="10,6"/>
+              </StackPanel>
+              <Border Background="#0B1826" BorderBrush="#234366" BorderThickness="1" CornerRadius="8" Padding="12,10">
+                <TextBlock x:Name="SciZkStageBody" Foreground="#E4F4FF" FontSize="13" TextWrapping="Wrap"/>
+              </Border>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+        <Border Grid.Column="2" Background="#0D1D2C" BorderBrush="#3E3558" BorderThickness="1" CornerRadius="12" Padding="14">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+              <TextBlock Text="③ 中考采分点定量核验" Foreground="#3FE0C0" FontSize="14" FontWeight="Bold" Margin="0,0,0,6"/>
+              <Border Background="#0D2234" BorderBrush="#3FE0C0" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,10">
+                <StackPanel Orientation="Vertical">
+                  <TextBlock x:Name="SciZkSlotPrompt" Foreground="#D8FBF3" FontSize="12.2" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                  <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBox x:Name="TxtSciZkSlotAnswer" Grid.Column="0" Padding="6,4" Margin="0,0,6,0" FontSize="12.5"/>
+                    <Button x:Name="BtnSciZkSlotVerify" Grid.Column="1" Content="核验" Background="#13526E" BorderBrush="#3FE0C0" Foreground="#F0FAFF" FontWeight="Bold" Padding="11,4"/>
+                  </Grid>
+                  <TextBlock x:Name="SciZkSlotFeedback" Foreground="#79E4DD" FontSize="12" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Border>
+              <TextBlock Text="同源江苏中考变式自测" Foreground="#FFB84D" FontSize="14" FontWeight="Bold" Margin="0,0,0,6"/>
+              <TextBlock x:Name="SciZkQuizPrompt" Foreground="#F0FAFF" FontSize="12.6" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,8"/>
+              <Button x:Name="BtnSciZkQuiz0" Content="{Binding SciZkQuizLabel0}" Padding="9,7" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnSciZkQuiz1" Content="{Binding SciZkQuizLabel1}" Padding="9,7" Margin="0,0,0,5" HorizontalContentAlignment="Left"/>
+              <Button x:Name="BtnSciZkQuiz2" Content="{Binding SciZkQuizLabel2}" Padding="9,7" Margin="0,0,0,8" HorizontalContentAlignment="Left"/>
+              <Border Background="#0B2230" BorderBrush="#1F4D5C" BorderThickness="1" CornerRadius="8" Padding="9,8" Margin="0,0,0,10">
+                <TextBlock x:Name="SciZkQuizFeedback" Foreground="#79E4DD" FontSize="12" TextWrapping="Wrap"/>
+              </Border>
+              <TextBlock Text="压轴错题复盘笔记" Foreground="#9CC5FF" FontSize="12.5" FontWeight="Bold" Margin="0,0,0,4"/>
+              <TextBox x:Name="TxtSciZkNote" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="64" MaxLength="600" FontSize="12.5"/>
+              <StackPanel Orientation="Horizontal" Margin="0,8,0,6">
+                <Button x:Name="BtnSciZkSaveNote" Content="保存复盘笔记" Padding="9,6" Margin="0,0,6,0"/>
+                <Button x:Name="BtnSciZkOpenLab" Content="{Binding SciZkOpenLabLabel}" Background="#163560" BorderBrush="#38E2FF" Foreground="#F0FAFF" FontWeight="Bold" Padding="10,6"/>
+              </StackPanel>
+              <TextBlock x:Name="SciZkNoteStatus" Foreground="#38E2FF" FontSize="11.8" TextWrapping="Wrap"/>
             </StackPanel>
           </ScrollViewer>
         </Border>

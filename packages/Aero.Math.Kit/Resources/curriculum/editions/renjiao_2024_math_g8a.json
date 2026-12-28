@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "editionId": "renjiao_2024_math_g8a",
+  "name": "2024 新课标修订版人教版数学映射（南通市适用·含跨册衔接）",
+  "grade": 8,
+  "semester": "Fall",
+  "chapters": [
+    {
+      "chapter": 13,
+      "title": "第十三章 三角形（人教八上）",
+      "sections": [
+        { "section": "13.1-13.3", "title": "三角形的边、中线、高与内外角", "conceptId": "math_tri_seg_angle", "coachId": "math_ch01_tri_seg_angle", "hardGate": false, "targetTags": ["M_MATH_TRI_INEQ_IGNORE", "M_MATH_TRI_ALTITUDE_OUT"] }
+      ]
+    },
+    {
+      "chapter": 14,
+      "title": "第十四章 全等三角形（人教八上）",
+      "sections": [
+        { "section": "14.1", "title": "全等三角形", "conceptId": "math_tri_congruent_prop", "coachId": "math_ch01_cong_corresp", "hardGate": false, "targetTags": ["M_MATH_CONG_VERTEX_ORDER"] },
+        { "section": "14.2", "title": "三角形全等的判定", "conceptId": "math_tri_congruent_crit", "coachId": "math_ch01_cong_criteria", "hardGate": true, "targetTags": ["M_MATH_CONG_SSA_AAA", "M_MATH_CONG_HL_NON_RIGHT"] },
+        { "section": "14.3", "title": "角的平分线的性质", "conceptId": "math_tri_bisectors", "coachId": "math_ch01_bisectors", "hardGate": false, "targetTags": ["M_MATH_BISECTOR_NO_PERP", "M_MATH_SHORTEST_PATH_SAME"] }
+      ]
+    },
+    {
+      "chapter": 15,
+      "title": "第十五章 轴对称（人教八上）",
+      "sections": [
+        { "section": "15.1-15.3", "title": "等腰三角形与最短路径", "conceptId": "math_tri_isosceles", "coachId": "math_ch01_isosceles", "hardGate": true, "targetTags": ["M_MATH_ISO_CASE_OMIT", "M_MATH_ISO_3LINES_NON_APEX"] }
+      ]
+    },
+    {
+      "chapter": 8,
+      "title": "第八章 实数 & 第九章 平面直角坐标系（人教七下前置巩固）",
+      "sections": [
+        { "section": "8.1", "title": "平方根", "conceptId": "math_real_sqrt", "coachId": "math_ch02_sqrt", "hardGate": true, "targetTags": ["M_MATH_SQRT_ARITH_CONFUSE", "M_MATH_SQRT_SQUARE_ABS"] },
+        { "section": "8.2", "title": "立方根", "conceptId": "math_real_cbrt", "coachId": "math_ch02_cbrt", "hardGate": false, "targetTags": ["M_MATH_CBRT_SIGN_CONFUSE"] },
+        { "section": "8.3", "title": "实数", "conceptId": "math_real_set", "coachId": "math_ch02_real_number_line", "hardGate": false, "targetTags": ["M_MATH_IRRATIONAL_FRAC_PI"] },
+        { "section": "8.4", "title": "近似值与精确度", "conceptId": "math_real_approx", "coachId": "math_ch02_approx_precision", "hardGate": false, "targetTags": ["M_MATH_APPROX_TRAILING_ZERO"] },
+        { "section": "9.1", "title": "用坐标描述平面内点的位置", "conceptId": "math_coord_point", "coachId": "math_ch04_coord_quadrant", "hardGate": false, "targetTags": ["M_MATH_COORD_AXIS_DIST_SWAP"] },
+        { "section": "9.2", "title": "坐标方法的简单应用（对称与平移）", "conceptId": "math_coord_transform", "coachId": "math_ch04_coord_transform", "hardGate": false, "targetTags": ["M_MATH_COORD_SYM_SHIFT_SIGN"] }
+      ]
+    },
+    {
+      "chapter": 17,
+      "title": "勾股定理 & 一次函数（人教八下同步/八上培优）",
+      "sections": [
+        { "section": "17.1", "title": "勾股定理", "conceptId": "math_pyth_theorem", "coachId": "math_ch03_pyth_explore", "hardGate": true, "targetTags": ["M_MATH_PYTH_HYPOT_ASSUME"] },
+        { "section": "17.2", "title": "勾股定理的逆定理", "conceptId": "math_pyth_converse", "coachId": "math_ch03_pyth_converse", "hardGate": false, "targetTags": ["M_MATH_PYTH_MAX_SIDE_CHECK"] },
+        { "section": "17.3", "title": "勾股定理的综合应用", "conceptId": "math_pyth_application", "coachId": "math_ch03_pyth_fold_app", "hardGate": false, "targetTags": ["M_MATH_PYTH_FOLD_EQ_MISS"] },
+        { "section": "19.1", "title": "函数", "conceptId": "math_func_concept", "coachId": "math_ch05_func_domain", "hardGate": false, "targetTags": ["M_MATH_FUNC_MULTI_Y_DOMAIN"] },
+        { "section": "19.2.1", "title": "一次函数的概念", "conceptId": "math_func_linear_def", "coachId": "math_ch05_linear_param", "hardGate": false, "targetTags": ["M_MATH_LINEAR_K_ZERO_MISS"] },
+        { "section": "19.2.2", "title": "一次函数的图象与性质", "conceptId": "math_func_linear_graph", "coachId": "math_ch05_linear_kb_graph", "hardGate": false, "targetTags": ["M_MATH_LINEAR_KB_SHIFT_RULE"] },
+        { "section": "19.2.3", "title": "一次函数与实际分段建模", "conceptId": "math_func_linear_model", "coachId": "math_ch05_linear_piecewise", "hardGate": false, "targetTags": ["M_MATH_PIECEWISE_SLOPE_ORIGIN"] },
+        { "section": "19.2.4", "title": "一次函数与方程、不等式", "conceptId": "math_func_eq_ineq", "coachId": "math_ch05_linear_eq_ineq", "hardGate": true, "targetTags": ["M_MATH_INEQ_GRAPH_ABOVE_X"] }
+      ]
+    }
+  ]
+}

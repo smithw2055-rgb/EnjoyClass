@@ -137,6 +137,11 @@ public class SocraticTutorController
 
     public void CloseTransferModal()
     {
+        if (_win.MathG8A != null && _win.MathG8A.TransferActive)
+        {
+            _win.MathG8A.CloseTransferModal();
+            return;
+        }
         if (_win.G8B != null && _win.G8B.TransferActive)
         {
             _win.G8B.CloseTransferModal();
@@ -166,6 +171,11 @@ public class SocraticTutorController
 
     public void SubmitTransferChoice(int selectedIdx)
     {
+        if (_win.MathG8A != null && _win.MathG8A.TransferActive)
+        {
+            _win.MathG8A.SubmitTransferChoice(selectedIdx);
+            return;
+        }
         if (_win.G8B != null && _win.G8B.TransferActive)
         {
             _win.G8B.SubmitTransferChoice(selectedIdx);

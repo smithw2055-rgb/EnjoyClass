@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "1.0",
+  "chapter": "math_ch05",
+  "items": [
+    {
+      "id": "M5_DOM_01",
+      "targetTag": "M_MATH_FUNC_MULTI_Y_DOMAIN",
+      "stem": "下列各关系式中，y 不是 x 的函数的是：",
+      "options": [
+        { "id": "A", "text": "y = 2x - 1", "outcome": "fail", "misconceptionTag": "M_MATH_FUNC_MULTI_Y_DOMAIN" },
+        { "id": "B", "text": "y = x²", "outcome": "fail", "misconceptionTag": "M_MATH_FUNC_MULTI_Y_DOMAIN" },
+        { "id": "C", "text": "y² = x（当 x=4 时 y=±2，不满足唯一确定）", "outcome": "pass" }
+      ]
+    },
+    {
+      "id": "M5_DOM_02",
+      "targetTag": "M_MATH_FUNC_MULTI_Y_DOMAIN",
+      "stem": "函数 y = √(x+2) / (x-1) 中自变量 x 的取值范围是：",
+      "options": [
+        { "id": "A", "text": "x ≥ -2", "outcome": "fail", "misconceptionTag": "M_MATH_FUNC_MULTI_Y_DOMAIN" },
+        { "id": "B", "text": "x ≥ -2 且 x ≠ 1（被开方数非负与分母不为 0 双约束）", "outcome": "pass" },
+        { "id": "C", "text": "x > -2 且 x ≠ 1", "outcome": "fail", "misconceptionTag": "M_MATH_FUNC_MULTI_Y_DOMAIN" }
+      ]
+    },
+    {
+      "id": "M5_DOM_03",
+      "targetTag": "M_MATH_FUNC_MULTI_Y_DOMAIN",
+      "stem": "用竖直扫描线检验平面直角坐标系中的曲线是否为 y 关于 x 的函数，其判定标准是：",
+      "options": [
+        { "id": "A", "text": "任意竖直线 x=c 与曲线至多只有 1 个交点", "outcome": "pass" },
+        { "id": "B", "text": "任意水平线 y=c 与曲线至多只有 1 个交点", "outcome": "fail", "misconceptionTag": "M_MATH_FUNC_MULTI_Y_DOMAIN" },
+        { "id": "C", "text": "只要曲线连续光滑就一定是函数", "outcome": "fail", "misconceptionTag": "M_MATH_FUNC_MULTI_Y_DOMAIN" }
+      ]
+    },
+    {
+      "id": "M5_KZERO_01",
+      "targetTag": "M_MATH_LINEAR_K_ZERO_MISS",
+      "stem": "已知 y = (m-3)x^(m²-8) + m + 1 是关于 x 的一次函数，则 m 的值为：",
+      "options": [
+        { "id": "A", "text": "±3", "outcome": "fail", "misconceptionTag": "M_MATH_LINEAR_K_ZERO_MISS" },
+        { "id": "B", "text": "-3（m²-8=1 得 ±3，且须满足一次项系数 m-3 ≠ 0）", "outcome": "pass" },
+        { "id": "C", "text": "3", "outcome": "fail", "misconceptionTag": "M_MATH_LINEAR_K_ZERO_MISS" }
+      ]
+    },
+    {
+      "id": "M5_KZERO_02",
+      "targetTag": "M_MATH_LINEAR_K_ZERO_MISS",
+      "stem": "已知 y = (k+2)x^(|k|-1) + k - 2 是正比例函数，则 k 的值为：",
+      "options": [
+        { "id": "A", "text": "2（|k|-1=1 ⇒ k=±2，且 k+2 ≠ 0 且常数项 k-2=0）", "outcome": "pass", "physicsLinkId": "phy_prop_density" },
+        { "id": "B", "text": "±2", "outcome": "fail", "misconceptionTag": "M_MATH_LINEAR_K_ZERO_MISS" },
+        { "id": "C", "text": "-2", "outcome": "fail", "misconceptionTag": "M_MATH_LINEAR_K_ZERO_MISS" }
+      ]
+    },
+    {
+      "id": "M5_KZERO_03",
+      "targetTag": "M_MATH_LINEAR_K_ZERO_MISS",
+      "stem": "关于一次函数 y = kx + b（k ≠ 0）与正比例函数的关系，下列说法正确的是：",
+      "options": [
+        { "id": "A", "text": "当 k=0 时它仍是一次函数", "outcome": "fail", "misconceptionTag": "M_MATH_LINEAR_K_ZERO_MISS" },
+        { "id": "B", "text": "正比例函数是 b=0 且 k ≠ 0 的特殊一次函数，图象必过原点", "outcome": "pass", "physicsLinkId": "phy_prop_density" },
+        { "id": "C", "text": "所有一次函数图象都经过原点", "outcome": "fail", "misconceptionTag": "M_MATH_LINEAR_K_ZERO_MISS" }
+      ]
+    },
+    {
+      "id": "M5_SHIFT_01",
+      "targetTag": "M_MATH_LINEAR_KB_SHIFT_RULE",
+      "stem": "将直线 y = -2x + 3 向右平移 2 个单位，再向下平移 1 个单位，所得直线解析式为：",
+      "options": [
+        { "id": "A", "text": "y = -2x", "outcome": "fail", "misconceptionTag": "M_MATH_LINEAR_KB_SHIFT_RULE" },
+        { "id": "B", "text": "y = -2x + 6（y = -2(x-2) + 3 - 1）", "outcome": "pass" },
+        { "id": "C", "text": "y = -2x - 2", "outcome": "fail", "misconceptionTag": "M_MATH_LINEAR_KB_SHIFT_RULE" }
+      ]
+    },
+    {
+      "id": "M5_SHIFT_02",
+      "targetTag": "M_MATH_LINEAR_KB_SHIFT_RULE",
+      "stem": "一次函数 y = (2m-1)x + m + 3 的图象不经过第四象限，则 m 需满足的完整条件是：",
+      "options": [
+        { "id": "A", "text": "2m-1 > 0 且 m+3 > 0（漏了过原点 b=0 情形）", "outcome": "fail", "misconceptionTag": "M_MATH_LINEAR_KB_SHIFT_RULE" },
+        { "id": "B", "text": "2m-1 > 0 且 m+3 ≥ 0（允许过原点经一、三象限）", "outcome": "pass" },
+        { "id": "C", "text": "2m-1 < 0 且 m+3 ≥ 0", "outcome": "fail", "misconceptionTag": "M_MATH_LINEAR_KB_SHIFT_RULE" }
+      ]
+    },
+    {
+      "id": "M5_SHIFT_03",
+      "targetTag": "M_MATH_LINEAR_KB_SHIFT_RULE",
+      "stem": "弹性限度内弹簧总长 L 与拉力 F 满足 L = kF + L0（L0 > 0），若把纵轴换为伸长量 ΔL = L - L0，相当于把原直线：",
+      "options": [
+        { "id": "A", "text": "向下平移 L0 个单位变为过原点的正比例函数 ΔL = kF", "outcome": "pass", "physicsLinkId": "phy_force_elastic" },
+        { "id": "B", "text": "向右平移 L0 个单位", "outcome": "fail", "misconceptionTag": "M_MATH_LINEAR_KB_SHIFT_RULE", "physicsLinkId": "phy_force_elastic" },
+        { "id": "C", "text": "向上平移 L0 个单位", "outcome": "fail", "misconceptionTag": "M_MATH_LINEAR_KB_SHIFT_RULE" }
+      ]
+    },
+    {
+      "id": "M5_PIECE_01",
+      "targetTag": "M_MATH_PIECEWISE_SLOPE_ORIGIN",
+      "stem": "阶梯水费折线图中，超过 15 吨后的第二段经过拐点 (15, 45) 和点 (20, 65)，则第二段（x > 15）的函数解析式为：",
+      "options": [
+        { "id": "A", "text": "y = 4x", "outcome": "fail", "misconceptionTag": "M_MATH_PIECEWISE_SLOPE_ORIGIN" },
+        { "id": "B", "text": "y = 4x - 15（不过原点，须设 y=kx+b 代两端点求解）", "outcome": "pass" },
+        { "id": "C", "text": "y = 3x + 5", "outcome": "fail", "misconceptionTag": "M_MATH_PIECEWISE_SLOPE_ORIGIN" }
+      ]
+    },
+    {
+      "id": "M5_PIECE_02",
+      "targetTag": "M_MATH_PIECEWISE_SLOPE_ORIGIN",
+      "stem": "双车行程 s-t 折线图中，甲车折线在 t ∈ [1, 2] 小时内呈水平线段，其物理与数学含义是：",
+      "options": [
+        { "id": "A", "text": "甲车在该时段匀速直线前进", "outcome": "fail", "misconceptionTag": "M_MATH_PIECEWISE_SLOPE_ORIGIN", "physicsLinkId": "phy_motion_st_vt_graph" },
+        { "id": "B", "text": "斜率 k=0，甲车中途静止停留了 1 小时", "outcome": "pass", "physicsLinkId": "phy_motion_st_vt_graph" },
+        { "id": "C", "text": "甲车正在沿水平坡道下坡", "outcome": "fail", "misconceptionTag": "M_MATH_PIECEWISE_SLOPE_ORIGIN" }
+      ]
+    },
+    {
+      "id": "M5_PIECE_03",
+      "targetTag": "M_MATH_PIECEWISE_SLOPE_ORIGIN",
+      "stem": "一支刻度均匀但失准的温度计，冰水混合物（0℃）示数 4℃，沸水（100℃）示数 94℃，当它示数恰好等于真实温度时温度为：",
+      "options": [
+        { "id": "A", "text": "40℃（建 T_真 = (10/9)T_示 - 40/9 并令 T_真 = T_示）", "outcome": "pass", "physicsLinkId": "phy_phase_melting" },
+        { "id": "B", "text": "50℃", "outcome": "fail", "misconceptionTag": "M_MATH_PIECEWISE_SLOPE_ORIGIN" },
+        { "id": "C", "text": "不存在这样的温度", "outcome": "fail", "misconceptionTag": "M_MATH_PIECEWISE_SLOPE_ORIGIN" }
+      ]
+    },
+    {
+      "id": "M5_INEQ_01",
+      "targetTag": "M_MATH_INEQ_GRAPH_ABOVE_X",
+      "stem": "直线 l1: y1=kx+b 与 l2: y2=mx+n 交于点 P(-1, 2)，且在交点左侧 l1 位于 l2 上方，则不等式 kx+b > mx+n 的解集为：",
+      "options": [
+        { "id": "A", "text": "x < -1（看交点竖直分界线左侧对应的 x 轴区间）", "outcome": "pass" },
+        { "id": "B", "text": "x > -1", "outcome": "fail", "misconceptionTag": "M_MATH_INEQ_GRAPH_ABOVE_X" },
+        { "id": "C", "text": "y > 2", "outcome": "fail", "misconceptionTag": "M_MATH_INEQ_GRAPH_ABOVE_X" }
+      ]
+    },
+    {
+      "id": "M5_INEQ_02",
+      "targetTag": "M_MATH_INEQ_GRAPH_ABOVE_X",
+      "stem": "已知一次函数 y = kx + b 图象经过点 (3, 0) 且 y 随 x 增大而减小，则不等式 kx + b ≥ 0 的解集是：",
+      "options": [
+        { "id": "A", "text": "x ≥ 3", "outcome": "fail", "misconceptionTag": "M_MATH_INEQ_GRAPH_ABOVE_X" },
+        { "id": "B", "text": "x ≤ 3（图象在 x 轴上方及交点处位于 x=3 左侧）", "outcome": "pass" },
+        { "id": "C", "text": "y ≥ 0", "outcome": "fail", "misconceptionTag": "M_MATH_INEQ_GRAPH_ABOVE_X" }
+      ]
+    },
+    {
+      "id": "M5_INEQ_03",
+      "targetTag": "M_MATH_INEQ_GRAPH_ABOVE_X",
+      "stem": "直线 y = -3/4x + 3 与坐标轴交于 A(4,0), B(0,3)，在 x 轴上用“两圆一线”找使 △PAB 为等腰三角形的点 P，共有几个？",
+      "options": [
+        { "id": "A", "text": "4 个（圆A得(-1,0),(9,0)；圆B得(-4,0)舍重合；AB中垂线得(7/8,0)）", "outcome": "pass" },
+        { "id": "B", "text": "2 个（只考虑了以 A 为圆心）", "outcome": "fail", "misconceptionTag": "M_MATH_ISO_CASE_OMIT" },
+        { "id": "C", "text": "5 个（未剔除与点 A 重合的退化点）", "outcome": "fail", "misconceptionTag": "M_MATH_ISO_CASE_OMIT" }
+      ]
+    }
+  ]
+}

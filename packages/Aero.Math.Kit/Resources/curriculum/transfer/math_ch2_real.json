@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "1.0",
+  "chapter": "math_ch02",
+  "items": [
+    {
+      "id": "M2_SQRT_01",
+      "targetTag": "M_MATH_SQRT_ARITH_CONFUSE",
+      "stem": "√16 的平方根是：",
+      "options": [
+        { "id": "A", "text": "±4", "outcome": "fail", "misconceptionTag": "M_MATH_SQRT_ARITH_CONFUSE" },
+        { "id": "B", "text": "4", "outcome": "fail", "misconceptionTag": "M_MATH_SQRT_ARITH_CONFUSE" },
+        { "id": "C", "text": "±2（先化简 √16=4，再求 4 的平方根）", "outcome": "pass" }
+      ]
+    },
+    {
+      "id": "M2_SQRT_02",
+      "targetTag": "M_MATH_SQRT_ARITH_CONFUSE",
+      "stem": "已知某正数的两个不同平方根分别为 2a-1 和 -a+2，则这个正数是：",
+      "options": [
+        { "id": "A", "text": "-1", "outcome": "fail", "misconceptionTag": "M_MATH_SQRT_ARITH_CONFUSE" },
+        { "id": "B", "text": "9（解得 a=-1，平方根为 ±3，再平方得原正数 9）", "outcome": "pass" },
+        { "id": "C", "text": "3", "outcome": "fail", "misconceptionTag": "M_MATH_SQRT_ARITH_CONFUSE" }
+      ]
+    },
+    {
+      "id": "M2_SQRT_03",
+      "targetTag": "M_MATH_SQRT_ARITH_CONFUSE",
+      "stem": "已知 y = √(x-3) + √(3-x) + 6，则 x + y 的平方根是：",
+      "options": [
+        { "id": "A", "text": "±3（x=3, y=6, x+y=9 的平方根）", "outcome": "pass" },
+        { "id": "B", "text": "3", "outcome": "fail", "misconceptionTag": "M_MATH_SQRT_ARITH_CONFUSE" },
+        { "id": "C", "text": "9", "outcome": "fail", "misconceptionTag": "M_MATH_SQRT_ARITH_CONFUSE" }
+      ]
+    },
+    {
+      "id": "M2_ABS_01",
+      "targetTag": "M_MATH_SQRT_SQUARE_ABS",
+      "stem": "化简 √((-5)²) 的结果是：",
+      "options": [
+        { "id": "A", "text": "-5", "outcome": "fail", "misconceptionTag": "M_MATH_SQRT_SQUARE_ABS" },
+        { "id": "B", "text": "5", "outcome": "pass" },
+        { "id": "C", "text": "±5", "outcome": "fail", "misconceptionTag": "M_MATH_SQRT_ARITH_CONFUSE" }
+      ]
+    },
+    {
+      "id": "M2_ABS_02",
+      "targetTag": "M_MATH_SQRT_SQUARE_ABS",
+      "stem": "当 x < 2 时，化简 √((x-2)²) 的结果是：",
+      "options": [
+        { "id": "A", "text": "x - 2", "outcome": "fail", "misconceptionTag": "M_MATH_SQRT_SQUARE_ABS" },
+        { "id": "B", "text": "2 - x（由 |x-2| 且 x-2 < 0 脱绝对值变号）", "outcome": "pass" },
+        { "id": "C", "text": "±(x - 2)", "outcome": "fail", "misconceptionTag": "M_MATH_SQRT_SQUARE_ABS" }
+      ]
+    },
+    {
+      "id": "M2_ABS_03",
+      "targetTag": "M_MATH_SQRT_SQUARE_ABS",
+      "stem": "若 √(a²) = -a，则实数 a 的取值范围是：",
+      "options": [
+        { "id": "A", "text": "a < 0", "outcome": "fail", "misconceptionTag": "M_MATH_SQRT_SQUARE_ABS" },
+        { "id": "B", "text": "a ≤ 0（含 a=0 时 0=-0）", "outcome": "pass" },
+        { "id": "C", "text": "a ≥ 0", "outcome": "fail", "misconceptionTag": "M_MATH_SQRT_SQUARE_ABS" }
+      ]
+    },
+    {
+      "id": "M2_CBRT_01",
+      "targetTag": "M_MATH_CBRT_SIGN_CONFUSE",
+      "stem": "关于 -8 的立方根，下列说法正确的是：",
+      "options": [
+        { "id": "A", "text": "负数没有立方根", "outcome": "fail", "misconceptionTag": "M_MATH_CBRT_SIGN_CONFUSE" },
+        { "id": "B", "text": "-8 的立方根是 ±2", "outcome": "fail", "misconceptionTag": "M_MATH_CBRT_SIGN_CONFUSE" },
+        { "id": "C", "text": "-8 的立方根唯一确定为 -2", "outcome": "pass" }
+      ]
+    },
+    {
+      "id": "M2_CBRT_02",
+      "targetTag": "M_MATH_CBRT_SIGN_CONFUSE",
+      "stem": "计算 ∛(-27) + √((-3)²) - ∛((-2)³) 的结果为：",
+      "options": [
+        { "id": "A", "text": "2（-3 + 3 - (-2) = 2）", "outcome": "pass" },
+        { "id": "B", "text": "-2", "outcome": "fail", "misconceptionTag": "M_MATH_CBRT_SIGN_CONFUSE" },
+        { "id": "C", "text": "-8", "outcome": "fail", "misconceptionTag": "M_MATH_SQRT_SQUARE_ABS" }
+      ]
+    },
+    {
+      "id": "M2_CBRT_03",
+      "targetTag": "M_MATH_CBRT_SIGN_CONFUSE",
+      "stem": "若 ∛(2x-1) + ∛(x-5) = 0，则 x 的值是：",
+      "options": [
+        { "id": "A", "text": "2（立方根互为相反数则被开方数之和为 0）", "outcome": "pass" },
+        { "id": "B", "text": "±2", "outcome": "fail", "misconceptionTag": "M_MATH_CBRT_SIGN_CONFUSE" },
+        { "id": "C", "text": "无实数解", "outcome": "fail", "misconceptionTag": "M_MATH_CBRT_SIGN_CONFUSE" }
+      ]
+    },
+    {
+      "id": "M2_IRRAT_01",
+      "targetTag": "M_MATH_IRRATIONAL_FRAC_PI",
+      "stem": "在实数 -22/7、π/3、√9、-√5、0.1010010001…（相邻两 1 间依次多一个 0）中，无理数的个数为：",
+      "options": [
+        { "id": "A", "text": "2 个（遗漏了 π/3）", "outcome": "fail", "misconceptionTag": "M_MATH_IRRATIONAL_FRAC_PI" },
+        { "id": "B", "text": "3 个（π/3、-√5、0.1010010001…）", "outcome": "pass" },
+        { "id": "C", "text": "4 个（误把 -22/7 或 √9 当无理数）", "outcome": "fail", "misconceptionTag": "M_MATH_IRRATIONAL_FRAC_PI" }
+      ]
+    },
+    {
+      "id": "M2_IRRAT_02",
+      "targetTag": "M_MATH_IRRATIONAL_FRAC_PI",
+      "stem": "关于无理数 √13 的整数部分 x 与小数部分 y，下列精确表示正确的是：",
+      "options": [
+        { "id": "A", "text": "x=3, y=0.6", "outcome": "fail", "misconceptionTag": "M_MATH_IRRATIONAL_FRAC_PI" },
+        { "id": "B", "text": "x=3, y=√13 - 3", "outcome": "pass" },
+        { "id": "C", "text": "x=4, y=4 - √13", "outcome": "fail", "misconceptionTag": "M_MATH_IRRATIONAL_FRAC_PI" }
+      ]
+    },
+    {
+      "id": "M2_IRRAT_03",
+      "targetTag": "M_MATH_IRRATIONAL_FRAC_PI",
+      "stem": "为什么 π/2 不能算作有理数里的“分数”？",
+      "options": [
+        { "id": "A", "text": "因为有理分数要求分子分母均为整数，而 π 不是整数，π/2 仍是无限不循环小数", "outcome": "pass" },
+        { "id": "B", "text": "因为所有带分数线的数都是有理数，π/2 是有理数", "outcome": "fail", "misconceptionTag": "M_MATH_IRRATIONAL_FRAC_PI" },
+        { "id": "C", "text": "因为 π/2 化简后是有限小数 1.57", "outcome": "fail", "misconceptionTag": "M_MATH_IRRATIONAL_FRAC_PI" }
+      ]
+    },
+    {
+      "id": "M2_APPROX_01",
+      "targetTag": "M_MATH_APPROX_TRAILING_ZERO",
+      "stem": "用科学记数法表示的近似数 3.20×10⁴ 精确到哪一位？",
+      "options": [
+        { "id": "A", "text": "百分位", "outcome": "fail", "misconceptionTag": "M_MATH_APPROX_TRAILING_ZERO" },
+        { "id": "B", "text": "百位（还原为 32000，末位有效数字 0 位于百位）", "outcome": "pass", "physicsLinkId": "phy_atom_molecule" },
+        { "id": "C", "text": "千位", "outcome": "fail", "misconceptionTag": "M_MATH_APPROX_TRAILING_ZERO" }
+      ]
+    },
+    {
+      "id": "M2_APPROX_02",
+      "targetTag": "M_MATH_APPROX_TRAILING_ZERO",
+      "stem": "实验测得某物体质量的近似值为 52.4 g，则其真实质量 m（g）的取值范围是：",
+      "options": [
+        { "id": "A", "text": "52.35 ≤ m < 52.45", "outcome": "pass", "physicsLinkId": "phy_prop_mass", "chemLinkId": "chem_intro_method" },
+        { "id": "B", "text": "52.35 < m ≤ 52.45", "outcome": "fail", "misconceptionTag": "M_MATH_APPROX_TRAILING_ZERO" },
+        { "id": "C", "text": "52.3 ≤ m < 52.5", "outcome": "fail", "misconceptionTag": "M_MATH_APPROX_TRAILING_ZERO" }
+      ]
+    },
+    {
+      "id": "M2_APPROX_03",
+      "targetTag": "M_MATH_APPROX_TRAILING_ZERO",
+      "stem": "近似数 2.40 与 2.4 的区别在于：",
+      "options": [
+        { "id": "A", "text": "两者完全相同，近似数末尾的 0 可以随意删去", "outcome": "fail", "misconceptionTag": "M_MATH_APPROX_TRAILING_ZERO" },
+        { "id": "B", "text": "2.40 精确到百分位（误差界 ±0.005），2.4 精确到十分位（误差界 ±0.05），精确度不同", "outcome": "pass", "chemLinkId": "chem_intro_method" },
+        { "id": "C", "text": "2.4 比 2.40 更精确", "outcome": "fail", "misconceptionTag": "M_MATH_APPROX_TRAILING_ZERO" }
+      ]
+    }
+  ]
+}

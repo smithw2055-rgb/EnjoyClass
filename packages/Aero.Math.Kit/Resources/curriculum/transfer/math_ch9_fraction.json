@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.0",
+  "chapter": "math_ch09",
+  "items": [
+    {
+      "id": "M9_ZERO_01",
+      "targetTag": "M_MATH_FRAC_ZERO_DENOM",
+      "stem": "若分式 (x² - 4) / (x - 2) 的值为 0，则 x 的值是：",
+      "options": [
+        { "id": "A", "text": "±2", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_ZERO_DENOM" },
+        { "id": "B", "text": "-2（x=2 使分母为 0 必须舍去）", "outcome": "pass" },
+        { "id": "C", "text": "2", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_ZERO_DENOM" }
+      ]
+    },
+    {
+      "id": "M9_ZERO_02",
+      "targetTag": "M_MATH_FRAC_ZERO_DENOM",
+      "stem": "化简分式求值后，题干要求从 {-1, 0, 1, 2} 中自选一个数代入，若原分式含分母 x(x-1)，选值红线是：",
+      "options": [
+        { "id": "A", "text": "避开所有使原分母及除式为 0 的数（即禁选 0 与 1）", "outcome": "pass" },
+        { "id": "B", "text": "只要化简后的最终结果分母不为 0，原分母为 0 也能代", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_ZERO_DENOM" },
+        { "id": "C", "text": "优先代入 0 计算最快", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_ZERO_DENOM" }
+      ]
+    },
+    {
+      "id": "M9_ZERO_03",
+      "targetTag": "M_MATH_FRAC_ZERO_DENOM",
+      "stem": "化学饱和溶液质量分数公式 w = S / (100 + S) 中，关于分式单调性与分母，说法正确的是：",
+      "options": [
+        { "id": "A", "text": "S > 0 时分母 100+S 恒大于 0 有意义，且 S 越大 w 越接近 1 但恒小于 1", "outcome": "pass", "chemLinkId": "chem_sol_solubility" },
+        { "id": "B", "text": "分母可以简化为 100 写成 S/100", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_ZERO_DENOM" },
+        { "id": "C", "text": "当 S=100 g 时质量分数为 100%", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_ZERO_DENOM" }
+      ]
+    },
+    {
+      "id": "M9_DROP_01",
+      "targetTag": "M_MATH_FRAC_DROP_DENOM",
+      "stem": "计算分式加法 1/(x-1) + 2/(x+1) 时，正确的第一步变形是：",
+      "options": [
+        { "id": "A", "text": "同乘 (x-1)(x+1) 去分母得 (x+1) + 2(x-1)", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_DROP_DENOM" },
+        { "id": "B", "text": "通分保值，保留最简公分母 (x-1)(x+1) 得 (3x-1)/((x-1)(x+1))", "outcome": "pass" },
+        { "id": "C", "text": "分子相加、分母相加得 3/(2x)", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_DROP_DENOM" }
+      ]
+    },
+    {
+      "id": "M9_DROP_02",
+      "targetTag": "M_MATH_FRAC_DROP_DENOM",
+      "stem": "为什么分式加减化简时绝不能像解分式方程那样直接“去分母”？",
+      "options": [
+        { "id": "A", "text": "因为化简是代数式等值变形而非等式两边同乘，扔掉分母会把原式扩大公分母倍", "outcome": "pass" },
+        { "id": "B", "text": "只要结果是整式，去分母不影响分式的值", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_DROP_DENOM" },
+        { "id": "C", "text": "只有分母是数字时才不能去分母", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_DROP_DENOM" }
+      ]
+    },
+    {
+      "id": "M9_DROP_03",
+      "targetTag": "M_MATH_FRAC_DROP_DENOM",
+      "stem": "化简 (x² / (x-1)) - x - 1 的正确结果是：",
+      "options": [
+        { "id": "A", "text": "x² - (x+1)(x-1) = 1（误丢分母！）", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_DROP_DENOM" },
+        { "id": "B", "text": "1 / (x - 1)（把 -(x+1) 通分为 -(x²-1)/(x-1) 后保留分母）", "outcome": "pass" },
+        { "id": "C", "text": "-1 / (x - 1)", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_DROP_DENOM" }
+      ]
+    },
+    {
+      "id": "M9_EXT_01",
+      "targetTag": "M_MATH_FRAC_EQ_EXTRANEOUS",
+      "stem": "解分式方程 2/(x-1) - 1 = x/(x-1) 去分母时，两边同乘 (x-1) 得到的正确整式方程是：",
+      "options": [
+        { "id": "A", "text": "2 - 1 = x（常数项 -1 漏乘了 (x-1)！）", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_EQ_EXTRANEOUS" },
+        { "id": "B", "text": "2 - (x - 1) = x（解得 x=3/2，经检验非增根）", "outcome": "pass" },
+        { "id": "C", "text": "2 - x - 1 = x", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_EQ_EXTRANEOUS" }
+      ]
+    },
+    {
+      "id": "M9_EXT_02",
+      "targetTag": "M_MATH_FRAC_EQ_EXTRANEOUS",
+      "stem": "解分式方程 x/(x-2) - 2/(x-2) = 1 得到整式根 x=2 后，最终结论应写为：",
+      "options": [
+        { "id": "A", "text": "原方程的解为 x = 2", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_EQ_EXTRANEOUS" },
+        { "id": "B", "text": "经检验 x=2 使最简公分母 x-2=0，是增根，故原分式方程无解", "outcome": "pass" },
+        { "id": "C", "text": "原方程有无数解", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_EQ_EXTRANEOUS" }
+      ]
+    },
+    {
+      "id": "M9_EXT_03",
+      "targetTag": "M_MATH_FRAC_EQ_EXTRANEOUS",
+      "stem": "物理行程应用题中列出分式方程求解速度 v 后，检验步骤必须同时核查：",
+      "options": [
+        { "id": "A", "text": "既要验最简公分母不为 0（非增根），又要验 v > 0 符合实际物理意义", "outcome": "pass", "physicsLinkId": "phy_motion_avg_speed" },
+        { "id": "B", "text": "应用题不会产生增根，无需检验", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_EQ_EXTRANEOUS" },
+        { "id": "C", "text": "只需检验整式方程左边等于右边", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_EQ_EXTRANEOUS" }
+      ]
+    },
+    {
+      "id": "M9_NOSOL_01",
+      "targetTag": "M_MATH_FRAC_EQ_NO_SOL_2CASE",
+      "stem": "关于 x 的分式方程 (m x)/(x-1) - 2/(x-1) = 1（去分母化为 (m-1)x = 2-1+1 ⇒ (m-1)x = 2，或类似 (m-1)x=2）无解，则参数 m 需考虑：",
+      "options": [
+        { "id": "A", "text": "只需令增根 x=1 代入求 m=3 即可", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_EQ_NO_SOL_2CASE" },
+        { "id": "B", "text": "双分支：① 整式方程无解 (m-1=0 ⇒ m=1)；② 产生增根 x=1 (m-1=2 ⇒ m=3)", "outcome": "pass" },
+        { "id": "C", "text": "只需令 m-1=0 得 m=1", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_EQ_NO_SOL_2CASE" }
+      ]
+    },
+    {
+      "id": "M9_NOSOL_02",
+      "targetTag": "M_MATH_FRAC_EQ_NO_SOL_2CASE",
+      "stem": "若关于 x 的分式方程去分母后化为 (a-2)x = 4 且原方程无解（公分母为 x-2），则 a 的所有可能值为：",
+      "options": [
+        { "id": "A", "text": "a = 4", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_EQ_NO_SOL_2CASE" },
+        { "id": "B", "text": "a = 2 或 a = 4（a=2 使 0·x=4 无解；a=4 得增根 x=2）", "outcome": "pass" },
+        { "id": "C", "text": "a = 2", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_EQ_NO_SOL_2CASE" }
+      ]
+    },
+    {
+      "id": "M9_NOSOL_03",
+      "targetTag": "M_MATH_FRAC_EQ_NO_SOL_2CASE",
+      "stem": "江苏期末压轴题区分“分式方程有增根”与“分式方程无解”的关键差异是：",
+      "options": [
+        { "id": "A", "text": "两者完全等价，无解必然有增根", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_EQ_NO_SOL_2CASE" },
+        { "id": "B", "text": "“无解”包含“有增根”和“去分母后整式方程本身系数为 0 无解”两大情形", "outcome": "pass" },
+        { "id": "C", "text": "有增根时方程一定有其他合法解", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_EQ_NO_SOL_2CASE" }
+      ]
+    }
+  ]
+}

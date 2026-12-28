@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0",
+  "chapter": "math_ch03",
+  "items": [
+    {
+      "id": "M3_HYPOT_01",
+      "targetTag": "M_MATH_PYTH_HYPOT_ASSUME",
+      "stem": "一个直角三角形的两边长分别为 3 和 4，则第三边长为：",
+      "options": [
+        { "id": "A", "text": "只能是 5", "outcome": "fail", "misconceptionTag": "M_MATH_PYTH_HYPOT_ASSUME" },
+        { "id": "B", "text": "5 或 √7（未指明斜边，需分 4 为直角边与 4 为斜边两类）", "outcome": "pass" },
+        { "id": "C", "text": "5 或 7", "outcome": "fail", "misconceptionTag": "M_MATH_PYTH_HYPOT_ASSUME" }
+      ]
+    },
+    {
+      "id": "M3_HYPOT_02",
+      "targetTag": "M_MATH_PYTH_HYPOT_ASSUME",
+      "stem": "已知直角三角形的两边长分别为 5 和 12，则以第三边为边长的正方形面积是：",
+      "options": [
+        { "id": "A", "text": "169", "outcome": "fail", "misconceptionTag": "M_MATH_PYTH_HYPOT_ASSUME" },
+        { "id": "B", "text": "169 或 119（12²+5²=169 或 12²-5²=119）", "outcome": "pass" },
+        { "id": "C", "text": "13 或 √119", "outcome": "fail", "misconceptionTag": "M_MATH_PYTH_HYPOT_ASSUME" }
+      ]
+    },
+    {
+      "id": "M3_HYPOT_03",
+      "targetTag": "M_MATH_PYTH_HYPOT_ASSUME",
+      "stem": "赵爽弦图中大正方形面积为 13，四个全等直角三角形的较短直角边长为 2，则中间小正方形面积为：",
+      "options": [
+        { "id": "A", "text": "1（另一直角边 √(13-4)=3，小正方形边长 3-2=1）", "outcome": "pass" },
+        { "id": "B", "text": "9", "outcome": "fail", "misconceptionTag": "M_MATH_PYTH_HYPOT_ASSUME" },
+        { "id": "C", "text": "5", "outcome": "fail", "misconceptionTag": "M_MATH_PYTH_HYPOT_ASSUME" }
+      ]
+    },
+    {
+      "id": "M3_CONV_01",
+      "targetTag": "M_MATH_PYTH_MAX_SIDE_CHECK",
+      "stem": "在 △ABC 中，三边长分别为 AB=13, BC=5, AC=12，则 △ABC 的直角顶点是：",
+      "options": [
+        { "id": "A", "text": "顶点 A（∠A=90°）", "outcome": "fail", "misconceptionTag": "M_MATH_PYTH_MAX_SIDE_CHECK" },
+        { "id": "B", "text": "顶点 C（最大边 AB=13 所对的角 ∠C=90°）", "outcome": "pass" },
+        { "id": "C", "text": "顶点 B（∠B=90°）", "outcome": "fail", "misconceptionTag": "M_MATH_PYTH_MAX_SIDE_CHECK" }
+      ]
+    },
+    {
+      "id": "M3_CONV_02",
+      "targetTag": "M_MATH_PYTH_MAX_SIDE_CHECK",
+      "stem": "四边形 ABCD 中 ∠B=90°, AB=3, BC=4, CD=12, AD=13，连接 AC 后求该四边形面积的正确流程是：",
+      "options": [
+        { "id": "A", "text": "先由勾股得 AC=5，再由 5²+12²=13² 证 ∠ACD=90°，面积 = 6 + 30 = 36", "outcome": "pass" },
+        { "id": "B", "text": "直接套用 (3+13)×4÷2 算梯形面积", "outcome": "fail", "misconceptionTag": "M_MATH_PYTH_MAX_SIDE_CHECK" },
+        { "id": "C", "text": "无需证明 ∠ACD=90°，直接按 (12×13)/2 算 △ACD 面积", "outcome": "fail", "misconceptionTag": "M_MATH_PYTH_MAX_SIDE_CHECK" }
+      ]
+    },
+    {
+      "id": "M3_CONV_03",
+      "targetTag": "M_MATH_PYTH_MAX_SIDE_CHECK",
+      "stem": "下列各组数据中，能作为直角三角形三边长的一组是：",
+      "options": [
+        { "id": "A", "text": "6、7、8", "outcome": "fail", "misconceptionTag": "M_MATH_PYTH_MAX_SIDE_CHECK" },
+        { "id": "B", "text": "15、8、17（最大边 17，8²+15²=289=17²）", "outcome": "pass" },
+        { "id": "C", "text": "1/3、1/4、1/5", "outcome": "fail", "misconceptionTag": "M_MATH_PYTH_MAX_SIDE_CHECK" }
+      ]
+    },
+    {
+      "id": "M3_FOLD_01",
+      "targetTag": "M_MATH_PYTH_FOLD_EQ_MISS",
+      "stem": "矩形纸片 ABCD 中 AB=6, BC=8，沿 AE 折叠使点 B 落在对角线 AC 上的 F 处，设 BE=x，则在 Rt△EFC 中建立的勾股方程为：",
+      "options": [
+        { "id": "A", "text": "x² + 4² = (8 - x)²（解得 x=3）", "outcome": "pass" },
+        { "id": "B", "text": "x² + 6² = 8²", "outcome": "fail", "misconceptionTag": "M_MATH_PYTH_FOLD_EQ_MISS" },
+        { "id": "C", "text": "x² + 8² = (10 - x)²", "outcome": "fail", "misconceptionTag": "M_MATH_PYTH_FOLD_EQ_MISS" }
+      ]
+    },
+    {
+      "id": "M3_FOLD_02",
+      "targetTag": "M_MATH_PYTH_FOLD_EQ_MISS",
+      "stem": "底面周长 12 cm、高 8 cm 的圆柱外壁，蚂蚁从下底面点 A 绕侧面半圈爬到上底面正对面点 B 的最短路程是：",
+      "options": [
+        { "id": "A", "text": "√(12²+8²) cm", "outcome": "fail", "misconceptionTag": "M_MATH_PYTH_FOLD_EQ_MISS" },
+        { "id": "B", "text": "10 cm（展开矩形半周长宽 6 cm、高 8 cm，斜边 √(6²+8²)=10）", "outcome": "pass" },
+        { "id": "C", "text": "14 cm（6 + 8）", "outcome": "fail", "misconceptionTag": "M_MATH_PYTH_FOLD_EQ_MISS" }
+      ]
+    },
+    {
+      "id": "M3_FOLD_03",
+      "targetTag": "M_MATH_PYTH_FOLD_EQ_MISS",
+      "stem": "巡逻艇正北航行，声呐探测东偏北暗礁得斜距 5 km，再向北行 3 km 至正东位置，借助勾股与等面积法可求暗礁距航线最近距离为：",
+      "options": [
+        { "id": "A", "text": "4 km（由 √(5²-3²)=4 得航线正东垂线段最短距离）", "outcome": "pass", "physicsLinkId": "phy_sound_propagation" },
+        { "id": "B", "text": "√34 km", "outcome": "fail", "misconceptionTag": "M_MATH_PYTH_FOLD_EQ_MISS", "physicsLinkId": "phy_sound_propagation" },
+        { "id": "C", "text": "2 km", "outcome": "fail", "misconceptionTag": "M_MATH_PYTH_FOLD_EQ_MISS" }
+      ]
+    }
+  ]
+}

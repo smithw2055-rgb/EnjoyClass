@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0",
+  "chapter": "math_ch11",
+  "items": [
+    {
+      "id": "M11_SIGN_01",
+      "targetTag": "M_MATH_RAD_HIDDEN_SIGN",
+      "stem": "把 a·√(-1/a) 根号外的因式 a 移入根号内化简的结果是：",
+      "options": [
+        { "id": "A", "text": "√(-a)（忽略了由 -1/a>0 推得 a<0 丢掉外侧负号！）", "outcome": "fail", "misconceptionTag": "M_MATH_RAD_HIDDEN_SIGN" },
+        { "id": "B", "text": "-√(-a)（隐含 a<0，留负号在外保负值恒等）", "outcome": "pass" },
+        { "id": "C", "text": "√a", "outcome": "fail", "misconceptionTag": "M_MATH_RAD_HIDDEN_SIGN" }
+      ]
+    },
+    {
+      "id": "M11_SIGN_02",
+      "targetTag": "M_MATH_RAD_HIDDEN_SIGN",
+      "stem": "已知 b < 0，化简 √(-a³b) 时隐含的 a 的符号与化简结果中移出根号外的因式符号为：",
+      "options": [
+        { "id": "A", "text": "因 b<0 且 -a³b ≥ 0 ⇒ a ≥ 0，可移出非负因式 a 得 a√(-ab)", "outcome": "pass" },
+        { "id": "B", "text": "a 一定小于 0", "outcome": "fail", "misconceptionTag": "M_MATH_RAD_HIDDEN_SIGN" },
+        { "id": "C", "text": "直接写成 -a√(ab)", "outcome": "fail", "misconceptionTag": "M_MATH_RAD_HIDDEN_SIGN" }
+      ]
+    },
+    {
+      "id": "M11_SIGN_03",
+      "targetTag": "M_MATH_RAD_HIDDEN_SIGN",
+      "stem": "当 x < 1 时，将 (x - 1)√(1/(1 - x)) 化简的正确结果是：",
+      "options": [
+        { "id": "A", "text": "√(1 - x)", "outcome": "fail", "misconceptionTag": "M_MATH_RAD_HIDDEN_SIGN" },
+        { "id": "B", "text": "-√(1 - x)（因 x-1 < 0，外侧必须保留负号）", "outcome": "pass" },
+        { "id": "C", "text": "√(x - 1)", "outcome": "fail", "misconceptionTag": "M_MATH_RAD_HIDDEN_SIGN" }
+      ]
+    },
+    {
+      "id": "M11_ADD_01",
+      "targetTag": "M_MATH_RAD_ADD_UNDER_ROOT",
+      "stem": "下列二次根式运算完全正确的是：",
+      "options": [
+        { "id": "A", "text": "√2 + √3 = √5", "outcome": "fail", "misconceptionTag": "M_MATH_RAD_ADD_UNDER_ROOT" },
+        { "id": "B", "text": "√8 + √18 = 2√2 + 3√2 = 5√2", "outcome": "pass" },
+        { "id": "C", "text": "3√2 - √2 = 3", "outcome": "fail", "misconceptionTag": "M_MATH_RAD_ADD_UNDER_ROOT" }
+      ]
+    },
+    {
+      "id": "M11_ADD_02",
+      "targetTag": "M_MATH_RAD_ADD_UNDER_ROOT",
+      "stem": "下列二次根式中，化为最简二次根式后与 √3 是同类二次根式的是：",
+      "options": [
+        { "id": "A", "text": "√12（化简为 2√3）", "outcome": "pass" },
+        { "id": "B", "text": "√18（化简为 3√2）", "outcome": "fail", "misconceptionTag": "M_MATH_RAD_ADD_UNDER_ROOT" },
+        { "id": "C", "text": "√6", "outcome": "fail", "misconceptionTag": "M_MATH_RAD_ADD_UNDER_ROOT" }
+      ]
+    },
+    {
+      "id": "M11_ADD_03",
+      "targetTag": "M_MATH_RAD_ADD_UNDER_ROOT",
+      "stem": "把 1/√2 + √8 化简计算的结果是：",
+      "options": [
+        { "id": "A", "text": "(5√2)/2（先有理化 √2/2 + 2√2 = 5√2/2）", "outcome": "pass" },
+        { "id": "B", "text": "√(17/2)", "outcome": "fail", "misconceptionTag": "M_MATH_RAD_ADD_UNDER_ROOT" },
+        { "id": "C", "text": "3√2", "outcome": "fail", "misconceptionTag": "M_MATH_RAD_ADD_UNDER_ROOT" }
+      ]
+    }
+  ]
+}

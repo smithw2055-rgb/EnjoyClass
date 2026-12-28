@@ -145,6 +145,38 @@ target_include_directories(enjoyclass_chemistry_core
 )
 enjoyclass_apply_no_rtti(enjoyclass_chemistry_core)
 
+# Independent deterministic math core (G8A/G8B, zero-dependency, /GR- safe)
+set(ENJOYCLASS_MATH_CORE_SOURCES
+    src/math_core/src/MathMisconceptionEngine.cpp
+    src/math_core/src/MathSnapshot.cpp
+    src/math_core/src/ProblemStepStateMachine.cpp
+    src/math_core/src/GeometryProofValidator.cpp
+    src/math_core/src/AlgebraicEquivChecker.cpp
+    src/math_core/src/MathTutorGuardrail.cpp
+    src/math_core/src/TriangleProofEngine.cpp
+    src/math_core/src/RealNumberEngine.cpp
+    src/math_core/src/PythagorasFoldEngine.cpp
+    src/math_core/src/CoordTransformEngine.cpp
+    src/math_core/src/LinearFunctionEngine.cpp
+    src/math_core/src/StatsProbEngine.cpp
+    src/math_core/src/ParallelogramEngine.cpp
+    src/math_core/src/FractionEqEngine.cpp
+    src/math_core/src/InverseFuncEngine.cpp
+    src/math_core/src/RadicalEngine.cpp
+    src/math_core/src/Grade9CapstoneEngine.cpp
+    src/math_core/src/MathCoachSessionManager.cpp
+    src/math_core/src/EnjoyClassMathCApi.cpp
+)
+
+add_library(enjoyclass_math_core STATIC
+    ${ENJOYCLASS_MATH_CORE_SOURCES}
+)
+target_include_directories(enjoyclass_math_core
+    PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src/math_core/include>
+)
+enjoyclass_apply_no_rtti(enjoyclass_math_core)
+
 if(WIN32)
     target_link_libraries(enjoyclass_physics_core PUBLIC winhttp)
 else()
@@ -171,7 +203,7 @@ target_include_directories(enjoyclass_studio_bridge
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src/studio>
 )
-target_link_libraries(enjoyclass_studio_bridge PUBLIC enjoyclass_physics_core enjoyclass_chemistry_core)
+target_link_libraries(enjoyclass_studio_bridge PUBLIC enjoyclass_physics_core enjoyclass_chemistry_core enjoyclass_math_core)
 if(WIN32)
     target_link_libraries(enjoyclass_studio_bridge PUBLIC winmm)
 endif()
@@ -215,11 +247,17 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
             STDLIB_DIR "${_aero_stdlib_dir}"
             ${_kit_extra_pkg_args}
         )
+        aero_add_package(aero_math_kit
+            PACKAGE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Math.Kit"
+            ASSEMBLY_NAME "Aero.Math.Kit"
+            STDLIB_DIR "${_aero_stdlib_dir}"
+            ${_kit_extra_pkg_args}
+        )
         set(_enjoyclass_pkg_dirs "${CMAKE_BINARY_DIR}/packages")
         if(_aero_packages_dir)
             list(APPEND _enjoyclass_pkg_dirs "${_aero_packages_dir}")
         endif()
-        set(_enjoyclass_pkg_targets aero_physics_kit aero_chemistry_kit)
+        set(_enjoyclass_pkg_targets aero_physics_kit aero_chemistry_kit aero_math_kit)
     endif()
 
     set(_enjoyclass_cjk_font "")
@@ -290,7 +328,7 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
         )
     endif()
 
-    # Stage runtime curriculum JSON assets (physics + chemistry G9A) alongside Studio.
+    # Stage runtime curriculum JSON assets (physics + chemistry G9A + math G8A) alongside Studio.
     add_custom_command(TARGET enjoyclass_studio POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory
             "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Physics.Kit/Resources/curriculum"
@@ -298,7 +336,10 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
         COMMAND ${CMAKE_COMMAND} -E copy_directory
             "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Chemistry.Kit/Resources/curriculum"
             "$<TARGET_FILE_DIR:enjoyclass_studio>/Data/curriculum_chem"
-        COMMENT "Staging EnjoyClass physics & chemistry curriculum JSON assets for enjoyclass_studio"
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Math.Kit/Resources/curriculum"
+            "$<TARGET_FILE_DIR:enjoyclass_studio>/Data/curriculum_math"
+        COMMENT "Staging EnjoyClass physics, chemistry & math curriculum JSON assets for enjoyclass_studio"
     )
 
     # The upstream sample launcher has no application-specific startup/exit hooks.
@@ -549,4 +590,68 @@ if(ENJOYCLASS_ENABLE_TESTS)
     target_link_libraries(enjoyclass_chem_acid_base_tests PRIVATE enjoyclass_chemistry_core)
     enjoyclass_apply_no_rtti(enjoyclass_chem_acid_base_tests)
     add_test(NAME enjoyclass_chem_acid_base_tests COMMAND enjoyclass_chem_acid_base_tests)
+
+    # Math Core Unit Tests (7 independent test suites, zero physics/chemistry coupling)
+    add_executable(enjoyclass_math_validator_tests
+        tests/math_validator_tests.cpp
+    )
+    target_link_libraries(enjoyclass_math_validator_tests PRIVATE enjoyclass_math_core)
+    enjoyclass_apply_no_rtti(enjoyclass_math_validator_tests)
+    add_test(NAME enjoyclass_math_validator_tests COMMAND enjoyclass_math_validator_tests)
+
+    add_executable(enjoyclass_math_triangle_tests
+        tests/math_triangle_tests.cpp
+    )
+    target_link_libraries(enjoyclass_math_triangle_tests PRIVATE enjoyclass_math_core)
+    enjoyclass_apply_no_rtti(enjoyclass_math_triangle_tests)
+    add_test(NAME enjoyclass_math_triangle_tests COMMAND enjoyclass_math_triangle_tests)
+
+    add_executable(enjoyclass_math_real_tests
+        tests/math_real_tests.cpp
+    )
+    target_link_libraries(enjoyclass_math_real_tests PRIVATE enjoyclass_math_core)
+    enjoyclass_apply_no_rtti(enjoyclass_math_real_tests)
+    add_test(NAME enjoyclass_math_real_tests COMMAND enjoyclass_math_real_tests)
+
+    add_executable(enjoyclass_math_pythagoras_tests
+        tests/math_pythagoras_tests.cpp
+    )
+    target_link_libraries(enjoyclass_math_pythagoras_tests PRIVATE enjoyclass_math_core)
+    enjoyclass_apply_no_rtti(enjoyclass_math_pythagoras_tests)
+    add_test(NAME enjoyclass_math_pythagoras_tests COMMAND enjoyclass_math_pythagoras_tests)
+
+    add_executable(enjoyclass_math_coord_linear_tests
+        tests/math_coord_linear_tests.cpp
+    )
+    target_link_libraries(enjoyclass_math_coord_linear_tests PRIVATE enjoyclass_math_core)
+    enjoyclass_apply_no_rtti(enjoyclass_math_coord_linear_tests)
+    add_test(NAME enjoyclass_math_coord_linear_tests COMMAND enjoyclass_math_coord_linear_tests)
+
+    add_executable(enjoyclass_math_guardrail_tests
+        tests/math_guardrail_tests.cpp
+    )
+    target_link_libraries(enjoyclass_math_guardrail_tests PRIVATE enjoyclass_math_core)
+    enjoyclass_apply_no_rtti(enjoyclass_math_guardrail_tests)
+    add_test(NAME enjoyclass_math_guardrail_tests COMMAND enjoyclass_math_guardrail_tests)
+
+    add_executable(enjoyclass_math_c_api_tests
+        tests/math_c_api_tests.cpp
+    )
+    target_link_libraries(enjoyclass_math_c_api_tests PRIVATE enjoyclass_math_core)
+    enjoyclass_apply_no_rtti(enjoyclass_math_c_api_tests)
+    add_test(NAME enjoyclass_math_c_api_tests COMMAND enjoyclass_math_c_api_tests)
+
+    add_executable(enjoyclass_math_g8b_geom_stats_tests
+        tests/math_g8b_geom_stats_tests.cpp
+    )
+    target_link_libraries(enjoyclass_math_g8b_geom_stats_tests PRIVATE enjoyclass_math_core)
+    enjoyclass_apply_no_rtti(enjoyclass_math_g8b_geom_stats_tests)
+    add_test(NAME enjoyclass_math_g8b_geom_stats_tests COMMAND enjoyclass_math_g8b_geom_stats_tests)
+
+    add_executable(enjoyclass_math_g8b_frac_inv_rad_tests
+        tests/math_g8b_frac_inv_rad_tests.cpp
+    )
+    target_link_libraries(enjoyclass_math_g8b_frac_inv_rad_tests PRIVATE enjoyclass_math_core)
+    enjoyclass_apply_no_rtti(enjoyclass_math_g8b_frac_inv_rad_tests)
+    add_test(NAME enjoyclass_math_g8b_frac_inv_rad_tests COMMAND enjoyclass_math_g8b_frac_inv_rad_tests)
 endif()

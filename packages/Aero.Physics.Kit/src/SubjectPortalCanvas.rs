@@ -18,6 +18,9 @@ public class SubjectPortalCanvas : CustomDrawElement
     public int ChemG9APassed { get; set; } = 0;      // 0..16
     public int ChemG9BPassed { get; set; } = 0;      // 0..13
     public int ChemOpenTags { get; set; } = 0;       // active/relapsed count
+    public int MathG8APassed { get; set; } = 0;      // 0..19
+    public int MathG8BPassed { get; set; } = 0;      // 0..23
+    public int MathOpenTags { get; set; } = 0;       // active/relapsed count
     public string RecentTitle { get; set; } = "八上 第一章 声现象";
     public int HoveredIndex { get; private set; } = -1;
 
@@ -169,6 +172,14 @@ public class SubjectPortalCanvas : CustomDrawElement
         ChemG9APassed = g9aPassed < 0 ? 0 : (g9aPassed > 16 ? 16 : g9aPassed);
         ChemG9BPassed = g9bPassed < 0 ? 0 : (g9bPassed > 13 ? 13 : g9bPassed);
         ChemOpenTags = openTags < 0 ? 0 : openTags;
+        InvalidateDraw();
+    }
+
+    public void SetMathProgress(int g8aPassed, int g8bPassed, int openTags)
+    {
+        MathG8APassed = g8aPassed < 0 ? 0 : (g8aPassed > 19 ? 19 : g8aPassed);
+        MathG8BPassed = g8bPassed < 0 ? 0 : (g8bPassed > 23 ? 23 : g8bPassed);
+        MathOpenTags = openTags < 0 ? 0 : openTags;
         InvalidateDraw();
     }
 
@@ -569,10 +580,10 @@ public class SubjectPortalCanvas : CustomDrawElement
                 dc.FillRoundedRect(px + 16.0f, py + 141.0f, barW * ((float)PhysicsG8BPassed / 21.0f), 5.5f, 2.75f, 2.75f, accent);
             }
 
-            // G9 bar
-            DrawTextMid(dc, "九上/九下", px + 16.0f, py + 154.0f, 100.0f, 18.0f, "Droid Sans Fallback", 12.0f, muted, HorizontalAlignment.Left);
-            DrawTextMid(dc, "待探索", px + pw - 78.0f, py + 154.0f, 62.0f, 18.0f, "Droid Sans Fallback", 11.2f, muted, HorizontalAlignment.Right);
-            DrawDashedLine(dc, px + 16.0f, py + 177.0f, px + 16.0f + barW, py + 177.0f, ParseUtil.ParseColor("#FF2E4962"), 4.0f, 26);
+            // G9 Zhongkao Capstone bar
+            DrawTextMid(dc, "中考压轴专题", px + 16.0f, py + 154.0f, 100.0f, 18.0f, "Droid Sans Fallback", 12.0f, ink, HorizontalAlignment.Left);
+            DrawTextMid(dc, "8 专题已上线", px + pw - 92.0f, py + 154.0f, 76.0f, 18.0f, "Droid Sans Fallback", 11.2f, teal, HorizontalAlignment.Right);
+            dc.FillRoundedRect(px + 16.0f, py + 175.0f, barW, 5.5f, 2.75f, 2.75f, teal);
 
             // Misconception badge row
             dc.DrawLine(px + 16.0f, py + 188.0f, px + pw - 16.0f, py + 188.0f, ParseUtil.ParseColor("#33355470"), 1.0f);
@@ -594,6 +605,53 @@ public class SubjectPortalCanvas : CustomDrawElement
             dc.FillRoundedRect(px + 14.0f, btnY, pw - 28.0f, 32.0f, 8.0f, 8.0f, _ctaGrad);
             dc.StrokeRoundedRect(px + 14.0f, btnY, pw - 28.0f, 32.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#AAFFFFFF"), 1.0f);
             DrawTextMid(dc, "点击进入物理知识树", px + 14.0f, btnY, pw - 52.0f, 32.0f, "Droid Sans Fallback", 13.0f, ParseUtil.ParseColor("#FF061B29"), HorizontalAlignment.Center);
+            DrawArrowRightIcon(dc, px + pw - 56.0f, btnY + 9.5f, 13.0f, ParseUtil.ParseColor("#FF061B29"), 2.0f);
+            return;
+        }
+
+        if (idx == 0)
+        {
+            int mathTotal = MathG8APassed + MathG8BPassed;
+            int mathPct = (int)((float)mathTotal * 100.0f / 42.0f + 0.5f);
+            DrawMiniBookIcon(dc, px + 16.0f, py + 16.0f, accent);
+            DrawTextMid(dc, "数学 · 苏科版 (2024新课标 · 附人教)", px + 38.0f, py + 12.0f, pw - 52.0f, 22.0f, "Droid Sans Fallback", 12.0f, ink, HorizontalAlignment.Left);
+
+            float rCx = px + pw - 38.0f;
+            float rCy = py + 60.0f;
+            float rRing = 23.0f;
+            float ringW = 4.4f;
+            dc.StrokeEllipse(rCx, rCy, rRing, rRing, trackBg, ringW);
+            if (mathTotal > 0)
+            {
+                DrawSmoothArc(dc, rCx, rCy, rRing - ringW * 0.5f, -90.0f, 360.0f * ((float)mathTotal / 42.0f), accent, ringW);
+            }
+            DrawTextMid(dc, mathPct + "%", rCx - rRing, rCy - 12.0f, rRing * 2.0f, 24.0f, "Consolas", 12.0f, ink, HorizontalAlignment.Center);
+            dc.DrawLine(px + 16.0f, py + 41.0f, px + pw - 74.0f, py + 41.0f, ParseUtil.ParseColor("#33355470"), 1.0f);
+
+            float barW = pw - 32.0f;
+            DrawTextMid(dc, "八上 (第1-5章)", px + 16.0f, py + 84.0f, 110.0f, 18.0f, "Droid Sans Fallback", 12.0f, ink, HorizontalAlignment.Left);
+            DrawTextMid(dc, MathG8APassed + "/19 节", px + pw - 92.0f, py + 84.0f, 76.0f, 18.0f, "Droid Sans Fallback", 11.4f, MathG8APassed >= 19 ? teal : accent, HorizontalAlignment.Right);
+            dc.FillRoundedRect(px + 16.0f, py + 106.0f, barW, 5.5f, 2.75f, 2.75f, trackBg);
+            if (MathG8APassed > 0)
+            {
+                dc.FillRoundedRect(px + 16.0f, py + 106.0f, barW * ((float)MathG8APassed / 19.0f), 5.5f, 2.75f, 2.75f, accent);
+            }
+
+            DrawTextMid(dc, "八下 (第6-11章)", px + 16.0f, py + 122.0f, 114.0f, 18.0f, "Droid Sans Fallback", 12.0f, ink, HorizontalAlignment.Left);
+            DrawTextMid(dc, MathG8BPassed + "/23 节", px + pw - 92.0f, py + 122.0f, 76.0f, 18.0f, "Droid Sans Fallback", 11.4f, MathG8BPassed >= 23 ? teal : amber, HorizontalAlignment.Right);
+            dc.FillRoundedRect(px + 16.0f, py + 144.0f, barW, 5.5f, 2.75f, 2.75f, trackBg);
+            if (MathG8BPassed > 0)
+            {
+                dc.FillRoundedRect(px + 16.0f, py + 144.0f, barW * ((float)MathG8BPassed / 23.0f), 5.5f, 2.75f, 2.75f, amber);
+            }
+
+            dc.DrawLine(px + 16.0f, py + 164.0f, px + pw - 16.0f, py + 164.0f, ParseUtil.ParseColor("#33355470"), 1.0f);
+            DrawTextMid(dc, MathOpenTags > 0 ? ("待攻克数学迷思：" + MathOpenTags + " 项") : "初二 42 节 + 九年级中考压轴 8 项已上线！", px + 16.0f, py + 174.0f, pw - 32.0f, 22.0f, "Droid Sans Fallback", 11.4f, MathOpenTags > 0 ? amber : teal, HorizontalAlignment.Left);
+
+            float btnY = py + ph - 44.0f;
+            dc.FillRoundedRect(px + 14.0f, btnY, pw - 28.0f, 32.0f, 8.0f, 8.0f, _ctaGrad);
+            dc.StrokeRoundedRect(px + 14.0f, btnY, pw - 28.0f, 32.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#AAFFFFFF"), 1.0f);
+            DrawTextMid(dc, "点击进入初中数学教练台", px + 14.0f, btnY, pw - 52.0f, 32.0f, "Droid Sans Fallback", 13.0f, ParseUtil.ParseColor("#FF061B29"), HorizontalAlignment.Center);
             DrawArrowRightIcon(dc, px + pw - 56.0f, btnY + 9.5f, 13.0f, ParseUtil.ParseColor("#FF061B29"), 2.0f);
             return;
         }
@@ -635,7 +693,7 @@ public class SubjectPortalCanvas : CustomDrawElement
             }
 
             dc.DrawLine(px + 16.0f, py + 164.0f, px + pw - 16.0f, py + 164.0f, ParseUtil.ParseColor("#33355470"), 1.0f);
-            DrawTextMid(dc, ChemOpenTags > 0 ? ("待攻克化学迷思：" + ChemOpenTags + " 项") : "九上/九下全 9 章 29 节已全部上线！", px + 16.0f, py + 174.0f, pw - 32.0f, 22.0f, "Droid Sans Fallback", 11.4f, ChemOpenTags > 0 ? amber : teal, HorizontalAlignment.Left);
+            DrawTextMid(dc, ChemOpenTags > 0 ? ("待攻克化学迷思：" + ChemOpenTags + " 项") : "九上/九下 29 节 + 中考压轴 8 专题已上线！", px + 16.0f, py + 174.0f, pw - 32.0f, 22.0f, "Droid Sans Fallback", 11.4f, ChemOpenTags > 0 ? amber : teal, HorizontalAlignment.Left);
 
             float btnY = py + ph - 44.0f;
             dc.FillRoundedRect(px + 14.0f, btnY, pw - 28.0f, 32.0f, 8.0f, 8.0f, _ctaGrad);

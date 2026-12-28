@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0",
+  "chapter": "math_ch04",
+  "items": [
+    {
+      "id": "M4_DIST_01",
+      "targetTag": "M_MATH_COORD_AXIS_DIST_SWAP",
+      "stem": "点 P(-3, 4) 到 x 轴的距离和到 y 轴的距离分别是：",
+      "options": [
+        { "id": "A", "text": "3 和 4", "outcome": "fail", "misconceptionTag": "M_MATH_COORD_AXIS_DIST_SWAP" },
+        { "id": "B", "text": "4 和 3（到 x 轴看 |y|=4，到 y 轴看 |x|=3）", "outcome": "pass" },
+        { "id": "C", "text": "-3 和 4", "outcome": "fail", "misconceptionTag": "M_MATH_COORD_AXIS_DIST_SWAP" }
+      ]
+    },
+    {
+      "id": "M4_DIST_02",
+      "targetTag": "M_MATH_COORD_AXIS_DIST_SWAP",
+      "stem": "点 Q 在第四象限，且到 x 轴距离为 2，到 y 轴距离为 5，则点 Q 的坐标是：",
+      "options": [
+        { "id": "A", "text": "(2, -5)", "outcome": "fail", "misconceptionTag": "M_MATH_COORD_AXIS_DIST_SWAP" },
+        { "id": "B", "text": "(5, -2)（第四象限横正纵负，|x|=5, |y|=2）", "outcome": "pass" },
+        { "id": "C", "text": "(-5, 2)", "outcome": "fail", "misconceptionTag": "M_MATH_COORD_AXIS_DIST_SWAP" }
+      ]
+    },
+    {
+      "id": "M4_DIST_03",
+      "targetTag": "M_MATH_COORD_AXIS_DIST_SWAP",
+      "stem": "已知点 P(2m+4, m-1) 在 y 轴上，则点 P 的坐标为：",
+      "options": [
+        { "id": "A", "text": "(0, -3)（y 轴上横坐标 2m+4=0 ⇒ m=-2）", "outcome": "pass" },
+        { "id": "B", "text": "(6, 0)", "outcome": "fail", "misconceptionTag": "M_MATH_COORD_AXIS_DIST_SWAP" },
+        { "id": "C", "text": "(0, 1)", "outcome": "fail", "misconceptionTag": "M_MATH_COORD_AXIS_DIST_SWAP" }
+      ]
+    },
+    {
+      "id": "M4_SYM_01",
+      "targetTag": "M_MATH_COORD_SYM_SHIFT_SIGN",
+      "stem": "点 A(3, 4) 关于 x 轴对称的点 A1 与关于 y 轴对称的点 A2 的坐标分别是：",
+      "options": [
+        { "id": "A", "text": "A1(-3, 4), A2(3, -4)", "outcome": "fail", "misconceptionTag": "M_MATH_COORD_SYM_SHIFT_SIGN" },
+        { "id": "B", "text": "A1(3, -4), A2(-3, 4)（关于哪轴对称，哪轴坐标不变）", "outcome": "pass", "physicsLinkId": "phy_opt_plane_mirror" },
+        { "id": "C", "text": "A1(-3, -4), A2(4, 3)", "outcome": "fail", "misconceptionTag": "M_MATH_COORD_SYM_SHIFT_SIGN" }
+      ]
+    },
+    {
+      "id": "M4_SYM_02",
+      "targetTag": "M_MATH_COORD_SYM_SHIFT_SIGN",
+      "stem": "将线段 AB 平移至 A'B'，已知 A(-1, 2) 平移后对应 A'(2, -1)，则点 B(3, 5) 平移后的对应点 B' 坐标为：",
+      "options": [
+        { "id": "A", "text": "(6, 2)（向右移 3、向下移 3：x+3, y-3）", "outcome": "pass" },
+        { "id": "B", "text": "(0, 8)", "outcome": "fail", "misconceptionTag": "M_MATH_COORD_SYM_SHIFT_SIGN" },
+        { "id": "C", "text": "(6, 8)", "outcome": "fail", "misconceptionTag": "M_MATH_COORD_SYM_SHIFT_SIGN" }
+      ]
+    },
+    {
+      "id": "M4_SYM_03",
+      "targetTag": "M_MATH_COORD_SYM_SHIFT_SIGN",
+      "stem": "坐标系中 A(-1,4), B(-4,-1), C(2,1) 围成的 △ABC 面积，用外接矩形割补法算得：",
+      "options": [
+        { "id": "A", "text": "12（6×5=30 减去三块直角三角形 7.5+4.5+6=18）", "outcome": "pass" },
+        { "id": "B", "text": "15", "outcome": "fail", "misconceptionTag": "M_MATH_COORD_SYM_SHIFT_SIGN" },
+        { "id": "C", "text": "18", "outcome": "fail", "misconceptionTag": "M_MATH_COORD_SYM_SHIFT_SIGN" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0",
+  "editionId": "suke_2024_math_g8b",
+  "name": "2024/2026 新版苏科版八年级下册数学（江苏12市主线 · 6章23节）",
+  "grade": 8,
+  "semester": "Spring",
+  "chapters": [
+    {
+      "chapter": 6,
+      "title": "第 6 章 数据的收集、整理、描述",
+      "sections": [
+        { "section": "6.1", "title": "普查与抽样调查", "conceptId": "math_stat_survey", "coachId": "math_ch06_stat_survey", "hardGate": false, "targetTags": ["M_MATH_STAT_SAMPLE_SIZE"] },
+        { "section": "6.2", "title": "统计表、统计图的选用", "conceptId": "math_stat_charts", "coachId": "math_ch06_stat_charts", "hardGate": false, "targetTags": [] },
+        { "section": "6.3", "title": "频数和频率", "conceptId": "math_stat_freq", "coachId": "math_ch06_stat_freq", "hardGate": false, "targetTags": [] },
+        { "section": "6.4", "title": "频数分布表和频数分布直方图", "conceptId": "math_stat_hist", "coachId": "math_ch06_stat_hist", "hardGate": false, "targetTags": ["M_MATH_STAT_HIST_BOUND"] }
+      ]
+    },
+    {
+      "chapter": 7,
+      "title": "第 7 章 认识概率",
+      "sections": [
+        { "section": "7.1", "title": "确定事件与随机事件", "conceptId": "math_prob_events", "coachId": "math_ch07_prob_events", "hardGate": false, "targetTags": [] },
+        { "section": "7.2", "title": "可能性的大小", "conceptId": "math_prob_chance", "coachId": "math_ch07_prob_chance", "hardGate": false, "targetTags": [] },
+        { "section": "7.3", "title": "频率与概率", "conceptId": "math_prob_freq", "coachId": "math_ch07_prob_freq", "hardGate": false, "targetTags": ["M_MATH_PROB_SMALL_TRIAL"] }
+      ]
+    },
+    {
+      "chapter": 8,
+      "title": "第 8 章 中心对称图形——平行四边形",
+      "sections": [
+        { "section": "8.1", "title": "图形的旋转", "conceptId": "math_para_rotation", "coachId": "math_ch08_rotation", "hardGate": false, "targetTags": ["M_MATH_ROT_ANGLE_MISIDENT"] },
+        { "section": "8.2", "title": "中心对称与中心对称图形", "conceptId": "math_para_central_sym", "coachId": "math_ch08_central_sym", "hardGate": false, "targetTags": [] },
+        { "section": "8.3", "title": "平行四边形", "conceptId": "math_para_parallelogram", "coachId": "math_ch08_parallelogram", "hardGate": false, "targetTags": ["M_MATH_PARA_DIAG_CRIT"] },
+        { "section": "8.4", "title": "矩形、菱形、正方形", "conceptId": "math_para_special", "coachId": "math_ch08_special_quad", "hardGate": true, "targetTags": ["M_MATH_RECT_RHOMB_PREM"] },
+        { "section": "8.5", "title": "三角形的中位线", "conceptId": "math_para_midline", "coachId": "math_ch08_midline", "hardGate": false, "targetTags": ["M_MATH_MIDLINE_AUX_MISS"] }
+      ]
+    },
+    {
+      "chapter": 9,
+      "title": "第 9 章 分式",
+      "sections": [
+        { "section": "9.1", "title": "分式", "conceptId": "math_frac_concept", "coachId": "math_ch09_frac_zero", "hardGate": false, "targetTags": ["M_MATH_FRAC_ZERO_DENOM"] },
+        { "section": "9.2", "title": "分式的基本性质", "conceptId": "math_frac_prop", "coachId": "math_ch09_frac_prop", "hardGate": false, "targetTags": [] },
+        { "section": "9.3", "title": "分式的加减", "conceptId": "math_frac_add_sub", "coachId": "math_ch09_frac_add_sub", "hardGate": false, "targetTags": ["M_MATH_FRAC_DROP_DENOM"] },
+        { "section": "9.4", "title": "分式的乘除", "conceptId": "math_frac_mul_div", "coachId": "math_ch09_frac_mul_div", "hardGate": false, "targetTags": [] },
+        { "section": "9.5", "title": "分式方程", "conceptId": "math_frac_equation", "coachId": "math_ch09_frac_eq", "hardGate": true, "targetTags": ["M_MATH_FRAC_EQ_EXTRANEOUS", "M_MATH_FRAC_EQ_NO_SOL_2CASE"] }
+      ]
+    },
+    {
+      "chapter": 10,
+      "title": "第 10 章 反比例函数",
+      "sections": [
+        { "section": "10.1", "title": "反比例函数", "conceptId": "math_inv_concept", "coachId": "math_ch10_inv_def", "hardGate": false, "targetTags": [] },
+        { "section": "10.2", "title": "反比例函数的图象与性质", "conceptId": "math_inv_graph", "coachId": "math_ch10_inv_graph", "hardGate": true, "targetTags": ["M_MATH_INV_CROSS_QUAD_MONO", "M_MATH_INV_K_AREA_HALF", "M_MATH_INV_LIN_4INTERVALS"] },
+        { "section": "10.3", "title": "用反比例函数解决问题", "conceptId": "math_inv_model", "coachId": "math_ch10_inv_model", "hardGate": false, "targetTags": [] }
+      ]
+    },
+    {
+      "chapter": 11,
+      "title": "第 11 章 二次根式",
+      "sections": [
+        { "section": "11.1", "title": "二次根式", "conceptId": "math_rad_concept", "coachId": "math_ch11_rad_def", "hardGate": true, "targetTags": ["M_MATH_RAD_HIDDEN_SIGN"] },
+        { "section": "11.2", "title": "二次根式的乘除", "conceptId": "math_rad_mul_div", "coachId": "math_ch11_rad_mul_div", "hardGate": false, "targetTags": [] },
+        { "section": "11.3", "title": "二次根式的加减", "conceptId": "math_rad_add_sub", "coachId": "math_ch11_rad_add_sub", "hardGate": false, "targetTags": ["M_MATH_RAD_ADD_UNDER_ROOT"] }
+      ]
+    }
+  ]
+}

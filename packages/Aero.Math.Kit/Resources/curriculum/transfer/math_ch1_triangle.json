@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "1.0",
+  "chapter": "math_ch01",
+  "items": [
+    {
+      "id": "M1_TRI_INEQ_01",
+      "targetTag": "M_MATH_TRI_INEQ_IGNORE",
+      "stem": "已知三角形两边长分别为 3 cm 和 7 cm，第三边长为奇数，则第三边长共有几种可能？",
+      "options": [
+        { "id": "A", "text": "3 种（5 cm、7 cm、9 cm）", "outcome": "pass" },
+        { "id": "B", "text": "4 种（3 cm、5 cm、7 cm、9 cm）", "outcome": "fail", "misconceptionTag": "M_MATH_TRI_INEQ_IGNORE" },
+        { "id": "C", "text": "5 种（1 cm、3 cm、5 cm、7 cm、9 cm）", "outcome": "fail", "misconceptionTag": "M_MATH_TRI_INEQ_IGNORE" }
+      ]
+    },
+    {
+      "id": "M1_TRI_INEQ_02",
+      "targetTag": "M_MATH_TRI_INEQ_IGNORE",
+      "stem": "下列各组长度的三根木棒中，能首尾顺次相接围成三角形的是：",
+      "options": [
+        { "id": "A", "text": "4 cm、6 cm、10 cm", "outcome": "fail", "misconceptionTag": "M_MATH_TRI_INEQ_IGNORE" },
+        { "id": "B", "text": "5 cm、8 cm、12 cm", "outcome": "pass" },
+        { "id": "C", "text": "2 cm、3 cm、6 cm", "outcome": "fail", "misconceptionTag": "M_MATH_TRI_INEQ_IGNORE" }
+      ]
+    },
+    {
+      "id": "M1_TRI_INEQ_03",
+      "targetTag": "M_MATH_TRI_INEQ_IGNORE",
+      "stem": "在 △ABC 中，AB=5, AC=9，AD 是 BC 边上的中线，倍长中线 AD 至 E 得 △ABE 后，中线 AD 的取值范围是：",
+      "options": [
+        { "id": "A", "text": "4 < AD < 14", "outcome": "fail", "misconceptionTag": "M_MATH_TRI_INEQ_IGNORE" },
+        { "id": "B", "text": "2 < AD < 7", "outcome": "pass" },
+        { "id": "C", "text": "2 ≤ AD ≤ 7", "outcome": "fail", "misconceptionTag": "M_MATH_TRI_INEQ_IGNORE" }
+      ]
+    },
+    {
+      "id": "M1_ALT_OUT_01",
+      "targetTag": "M_MATH_TRI_ALTITUDE_OUT",
+      "stem": "在 △ABC 中，高 AD 与边 AB、AC 的夹角分别为 40° 和 20°，则 ∠BAC 的度数为：",
+      "options": [
+        { "id": "A", "text": "60°", "outcome": "fail", "misconceptionTag": "M_MATH_TRI_ALTITUDE_OUT" },
+        { "id": "B", "text": "60° 或 20°", "outcome": "pass" },
+        { "id": "C", "text": "40° 或 20°", "outcome": "fail", "misconceptionTag": "M_MATH_TRI_ALTITUDE_OUT" }
+      ]
+    },
+    {
+      "id": "M1_ALT_OUT_02",
+      "targetTag": "M_MATH_TRI_ALTITUDE_OUT",
+      "stem": "关于钝角三角形的三条高，下列说法正确的是：",
+      "options": [
+        { "id": "A", "text": "三条高都在三角形内部", "outcome": "fail", "misconceptionTag": "M_MATH_TRI_ALTITUDE_OUT" },
+        { "id": "B", "text": "有两条高落在三角形外部（对边反向延长线上），一条在内部", "outcome": "pass" },
+        { "id": "C", "text": "三条高全在三角形外部", "outcome": "fail", "misconceptionTag": "M_MATH_TRI_ALTITUDE_OUT" }
+      ]
+    },
+    {
+      "id": "M1_ALT_OUT_03",
+      "targetTag": "M_MATH_TRI_ALTITUDE_OUT",
+      "stem": "等腰三角形一腰上的高与另一腰的夹角为 30°，则该等腰三角形顶角的度数为：",
+      "options": [
+        { "id": "A", "text": "60°", "outcome": "fail", "misconceptionTag": "M_MATH_TRI_ALTITUDE_OUT" },
+        { "id": "B", "text": "60° 或 120°", "outcome": "pass" },
+        { "id": "C", "text": "30° 或 150°", "outcome": "fail", "misconceptionTag": "M_MATH_TRI_ALTITUDE_OUT" }
+      ]
+    },
+    {
+      "id": "M1_VERTEX_01",
+      "targetTag": "M_MATH_CONG_VERTEX_ORDER",
+      "stem": "已知 △ABC ≌ △DEF，AB=5, BC=7, AC=6，且 ∠A=50°, ∠B=70°，则 EF 的长与 ∠F 的度数分别为：",
+      "options": [
+        { "id": "A", "text": "EF=7, ∠F=60°", "outcome": "pass" },
+        { "id": "B", "text": "EF=5, ∠F=70°", "outcome": "fail", "misconceptionTag": "M_MATH_CONG_VERTEX_ORDER" },
+        { "id": "C", "text": "EF=6, ∠F=50°", "outcome": "fail", "misconceptionTag": "M_MATH_CONG_VERTEX_ORDER" }
+      ]
+    },
+    {
+      "id": "M1_VERTEX_02",
+      "targetTag": "M_MATH_CONG_VERTEX_ORDER",
+      "stem": "已知 △ABC 与 △DEF 全等（未用 ≌ 锁定对应顺序），AB=4, BC=6, AC=5，若 DE=4，则 EF 的长可能是：",
+      "options": [
+        { "id": "A", "text": "只能是 6", "outcome": "fail", "misconceptionTag": "M_MATH_CONG_VERTEX_ORDER" },
+        { "id": "B", "text": "6 或 5", "outcome": "pass" },
+        { "id": "C", "text": "4 或 6", "outcome": "fail", "misconceptionTag": "M_MATH_CONG_VERTEX_ORDER" }
+      ]
+    },
+    {
+      "id": "M1_VERTEX_03",
+      "targetTag": "M_MATH_CONG_VERTEX_ORDER",
+      "stem": "将 △ABC 绕顶点 A 逆时针旋转得 △ADE，使 B 与 D 对应、C 与 E 对应，规范的全等写法是：",
+      "options": [
+        { "id": "A", "text": "△ABC ≌ △AED", "outcome": "fail", "misconceptionTag": "M_MATH_CONG_VERTEX_ORDER" },
+        { "id": "B", "text": "△ABC ≌ △ADE", "outcome": "pass" },
+        { "id": "C", "text": "△ABC ≌ △DAE", "outcome": "fail", "misconceptionTag": "M_MATH_CONG_VERTEX_ORDER" }
+      ]
+    },
+    {
+      "id": "M1_SSA_01",
+      "targetTag": "M_MATH_CONG_SSA_AAA",
+      "stem": "在 △ABC 和 △DEF 中，已知 AB=DE, AC=DF，补充下列哪一个条件仍不能判定两三角形全等？",
+      "options": [
+        { "id": "A", "text": "∠A = ∠D", "outcome": "fail", "misconceptionTag": "M_MATH_CONG_SSA_AAA" },
+        { "id": "B", "text": "BC = EF", "outcome": "fail", "misconceptionTag": "M_MATH_CONG_SSA_AAA" },
+        { "id": "C", "text": "∠B = ∠E", "outcome": "pass" }
+      ]
+    },
+    {
+      "id": "M1_SSA_02",
+      "targetTag": "M_MATH_CONG_SSA_AAA",
+      "stem": "下列各组条件中，一定不能唯一判定两个一般三角形全等的是：",
+      "options": [
+        { "id": "A", "text": "三边分别相等（SSS）", "outcome": "fail", "misconceptionTag": "M_MATH_CONG_SSA_AAA" },
+        { "id": "B", "text": "三个内角分别相等（AAA）", "outcome": "pass" },
+        { "id": "C", "text": "两角及其中一角的对边分别相等（AAS）", "outcome": "fail", "misconceptionTag": "M_MATH_CONG_SSA_AAA" }
+      ]
+    },
+    {
+      "id": "M1_SSA_03",
+      "targetTag": "M_MATH_CONG_SSA_AAA",
+      "stem": "如图，固定 ∠B=35° 与 AB=6，以 A 为圆心、4 为半径画弧交射线 BC 于 C1、C2 两点，此图最直接反驳了哪种伪判定？",
+      "options": [
+        { "id": "A", "text": "SSA（边边角）", "outcome": "pass" },
+        { "id": "B", "text": "SAS（边角边）", "outcome": "fail", "misconceptionTag": "M_MATH_CONG_SSA_AAA" },
+        { "id": "C", "text": "ASA（角边角）", "outcome": "fail", "misconceptionTag": "M_MATH_CONG_SSA_AAA" }
+      ]
+    },
+    {
+      "id": "M1_HL_01",
+      "targetTag": "M_MATH_CONG_HL_NON_RIGHT",
+      "stem": "欲用 HL 定理证明 △ABD ≌ △ACD（已知 AB=AC, AD 为公共边），必须先具备或证明的前提是：",
+      "options": [
+        { "id": "A", "text": "AD ⊥ BC（先证 ∠ADB = ∠ADC = 90°，写成 Rt△）", "outcome": "pass" },
+        { "id": "B", "text": "无需直角条件，直接由 AB=AC、AD=AD 写 HL", "outcome": "fail", "misconceptionTag": "M_MATH_CONG_HL_NON_RIGHT" },
+        { "id": "C", "text": "只要 ∠B = ∠C 即可直接写 HL", "outcome": "fail", "misconceptionTag": "M_MATH_CONG_HL_NON_RIGHT" }
+      ]
+    },
+    {
+      "id": "M1_HL_02",
+      "targetTag": "M_MATH_CONG_HL_NON_RIGHT",
+      "stem": "在 Rt△ABC 与 Rt△DEF 中，∠C=∠F=90°，若已知 AC=DF、BC=EF，则判定它们全等最直接的依据是：",
+      "options": [
+        { "id": "A", "text": "HL", "outcome": "fail", "misconceptionTag": "M_MATH_CONG_HL_NON_RIGHT" },
+        { "id": "B", "text": "SAS（两直角边夹直角）", "outcome": "pass" },
+        { "id": "C", "text": "SSA", "outcome": "fail", "misconceptionTag": "M_MATH_CONG_SSA_AAA" }
+      ]
+    },
+    {
+      "id": "M1_HL_03",
+      "targetTag": "M_MATH_CONG_HL_NON_RIGHT",
+      "stem": "在证明 Rt△ABE ≌ Rt△CDF (HL) 时，下列书写规范中最容易在江苏中考阅卷被扣分的是：",
+      "options": [
+        { "id": "A", "text": "先由垂直证得 ∠AEB=∠CFD=90°，再列斜边 AB=CD 与直角边 AE=CF", "outcome": "fail", "misconceptionTag": "M_MATH_CONG_HL_NON_RIGHT" },
+        { "id": "B", "text": "漏写 90° 直角声明及 Rt△ 前缀，直接大括号写 AB=CD、AE=CF 得 HL", "outcome": "pass" },
+        { "id": "C", "text": "检查对应顶点字母 A↔C, B↔D, E↔F 一一对齐", "outcome": "fail", "misconceptionTag": "M_MATH_CONG_VERTEX_ORDER" }
+      ]
+    },
+    {
+      "id": "M1_BISEC_01",
+      "targetTag": "M_MATH_BISECTOR_NO_PERP",
+      "stem": "已知点 P 在 ∠AOB 的平分线上，PD ⊥ OA 于 D 且 PD=4，点 E 是射线 OB 上任意一动点，则 PE 的长度满足：",
+      "options": [
+        { "id": "A", "text": "PE 恒等于 4", "outcome": "fail", "misconceptionTag": "M_MATH_BISECTOR_NO_PERP" },
+        { "id": "B", "text": "PE ≥ 4（仅当 PE ⊥ OB 时取等号）", "outcome": "pass" },
+        { "id": "C", "text": "PE ≤ 4", "outcome": "fail", "misconceptionTag": "M_MATH_BISECTOR_NO_PERP" }
+      ]
+    },
+    {
+      "id": "M1_BISEC_02",
+      "targetTag": "M_MATH_BISECTOR_NO_PERP",
+      "stem": "在 △ABC 中，AD 平分 ∠BAC，若要利用角平分线性质求 △ABD 与 △ACD 的面积比，最关键的辅助线是：",
+      "options": [
+        { "id": "A", "text": "过点 D 分别向 AB、AC 作垂线段 DE ⊥ AB、DF ⊥ AC，得等高 DE=DF", "outcome": "pass" },
+        { "id": "B", "text": "直接断定 BD = CD", "outcome": "fail", "misconceptionTag": "M_MATH_BISECTOR_NO_PERP" },
+        { "id": "C", "text": "过点 D 向两边随意连两条斜线段即可相等", "outcome": "fail", "misconceptionTag": "M_MATH_BISECTOR_NO_PERP" }
+      ]
+    },
+    {
+      "id": "M1_BISEC_03",
+      "targetTag": "M_MATH_BISECTOR_NO_PERP",
+      "stem": "物理光学中，光线经平面镜反射时法线平分入射光线与反射光线夹角；若在法线上取点 P，则点 P 到两光线的哪种线段相等？",
+      "options": [
+        { "id": "A", "text": "垂线段距离相等", "outcome": "pass", "physicsLinkId": "phy_opt_reflection" },
+        { "id": "B", "text": "到镜面任意斜线段都相等", "outcome": "fail", "misconceptionTag": "M_MATH_BISECTOR_NO_PERP", "physicsLinkId": "phy_opt_reflection" },
+        { "id": "C", "text": "平行线段相等", "outcome": "fail", "misconceptionTag": "M_MATH_BISECTOR_NO_PERP" }
+      ]
+    },
+    {
+      "id": "M1_SHORT_01",
+      "targetTag": "M_MATH_SHORTEST_PATH_SAME",
+      "stem": "河岸直线 l 同侧有两村庄 A、B，欲在 l 上建水泵站 P 使 PA+PB 最短，正确的尺规作图步骤是：",
+      "options": [
+        { "id": "A", "text": "作定点 A 关于直线 l 的对称点 A'，连 A'B 交 l 于点 P", "outcome": "pass", "physicsLinkId": "phy_opt_plane_mirror" },
+        { "id": "B", "text": "直接连接 A、B 两点并延长交直线 l 于点 P", "outcome": "fail", "misconceptionTag": "M_MATH_SHORTEST_PATH_SAME" },
+        { "id": "C", "text": "作动点 P 关于 AB 的对称点 P'", "outcome": "fail", "misconceptionTag": "M_MATH_SHORTEST_PATH_SAME" }
+      ]
+    },
+    {
+      "id": "M1_SHORT_02",
+      "targetTag": "M_MATH_SHORTEST_PATH_SAME",
+      "stem": "激光从点 A 射向平面镜 l 后反射经过同侧点 B，由平面镜成像对称像点 A' 连线定入射点 P，其几何本质是：",
+      "options": [
+        { "id": "A", "text": "利用轴对称把折线光程 AP+PB 转化为 A'P+PB ≥ A'B（光程最短且反射角=入射角）", "outcome": "pass", "physicsLinkId": "phy_opt_plane_mirror" },
+        { "id": "B", "text": "让镜面转动直到 A、B 与镜面重合", "outcome": "fail", "misconceptionTag": "M_MATH_SHORTEST_PATH_SAME" },
+        { "id": "C", "text": "取 AB 垂直平分线与镜面交点即可使所有同侧路径最短", "outcome": "fail", "misconceptionTag": "M_MATH_SHORTEST_PATH_SAME" }
+      ]
+    },
+    {
+      "id": "M1_SHORT_03",
+      "targetTag": "M_MATH_SHORTEST_PATH_SAME",
+      "stem": "已知 ∠MON=30°，角内定点 P 满足 OP=6，动点 A 在 OM 上、B 在 ON 上，则 △PAB 周长的最小值为：",
+      "options": [
+        { "id": "A", "text": "12", "outcome": "fail", "misconceptionTag": "M_MATH_SHORTEST_PATH_SAME" },
+        { "id": "B", "text": "6（作两次对称得 ∠P1OP2=60° 的等边三角形）", "outcome": "pass" },
+        { "id": "C", "text": "3", "outcome": "fail", "misconceptionTag": "M_MATH_SHORTEST_PATH_SAME" }
+      ]
+    },
+    {
+      "id": "M1_ISO_CASE_01",
+      "targetTag": "M_MATH_ISO_CASE_OMIT",
+      "stem": "已知等腰三角形的两边长分别为 3 和 7，则这个等腰三角形的周长是：",
+      "options": [
+        { "id": "A", "text": "13 或 17", "outcome": "fail", "misconceptionTag": "M_MATH_ISO_CASE_OMIT" },
+        { "id": "B", "text": "17（3,3,7 因 3+3<7 须舍去）", "outcome": "pass" },
+        { "id": "C", "text": "13", "outcome": "fail", "misconceptionTag": "M_MATH_ISO_CASE_OMIT" }
+      ]
+    },
+    {
+      "id": "M1_ISO_CASE_02",
+      "targetTag": "M_MATH_ISO_CASE_OMIT",
+      "stem": "已知等腰三角形的两边长分别为 4 和 7，则其周长为：",
+      "options": [
+        { "id": "A", "text": "15 或 18", "outcome": "pass" },
+        { "id": "B", "text": "18", "outcome": "fail", "misconceptionTag": "M_MATH_ISO_CASE_OMIT" },
+        { "id": "C", "text": "15", "outcome": "fail", "misconceptionTag": "M_MATH_ISO_CASE_OMIT" }
+      ]
+    },
+    {
+      "id": "M1_ISO_CASE_03",
+      "targetTag": "M_MATH_ISO_CASE_OMIT",
+      "stem": "等腰三角形的一个内角为 100°，则它的底角度数为：",
+      "options": [
+        { "id": "A", "text": "40° 或 100°", "outcome": "fail", "misconceptionTag": "M_MATH_ISO_CASE_OMIT" },
+        { "id": "B", "text": "40°（钝角只能作顶角，底角必为锐角）", "outcome": "pass" },
+        { "id": "C", "text": "80°", "outcome": "fail", "misconceptionTag": "M_MATH_ISO_CASE_OMIT" }
+      ]
+    },
+    {
+      "id": "M1_3LINES_01",
+      "targetTag": "M_MATH_ISO_3LINES_NON_APEX",
+      "stem": "在非等边的等腰 △ABC（AB=AC）中，点 E 是腰 AB 的中点，连结 CE，下列说法正确的是：",
+      "options": [
+        { "id": "A", "text": "CE 必垂直于 AB 且平分 ∠ACB", "outcome": "fail", "misconceptionTag": "M_MATH_ISO_3LINES_NON_APEX" },
+        { "id": "B", "text": "CE 只是腰 AB 上的中线，不满足“三线合一”（仅底边 BC 上成立）", "outcome": "pass" },
+        { "id": "C", "text": "任意等腰三角形三条边上的中线都垂直平分对边", "outcome": "fail", "misconceptionTag": "M_MATH_ISO_3LINES_NON_APEX" }
+      ]
+    },
+    {
+      "id": "M1_3LINES_02",
+      "targetTag": "M_MATH_ISO_3LINES_NON_APEX",
+      "stem": "在等腰 △ABC 中，AB=AC，若要直接应用“三线合一”推得 AD ⊥ BC 且 BD=CD，条件应为：",
+      "options": [
+        { "id": "A", "text": "AD 是顶角 ∠BAC 的平分线", "outcome": "pass" },
+        { "id": "B", "text": "BD 是底角 ∠ABC 的平分线", "outcome": "fail", "misconceptionTag": "M_MATH_ISO_3LINES_NON_APEX" },
+        { "id": "C", "text": "CE 是腰 AB 上的高", "outcome": "fail", "misconceptionTag": "M_MATH_ISO_3LINES_NON_APEX" }
+      ]
+    },
+    {
+      "id": "M1_3LINES_03",
+      "targetTag": "M_MATH_ISO_3LINES_NON_APEX",
+      "stem": "一个三角形若满足“每条边上的中线都与该边上的高重合”，则该三角形一定是：",
+      "options": [
+        { "id": "A", "text": "任意等腰三角形", "outcome": "fail", "misconceptionTag": "M_MATH_ISO_3LINES_NON_APEX" },
+        { "id": "B", "text": "等边三角形", "outcome": "pass" },
+        { "id": "C", "text": "直角三角形", "outcome": "fail", "misconceptionTag": "M_MATH_ISO_3LINES_NON_APEX" }
+      ]
+    }
+  ]
+}

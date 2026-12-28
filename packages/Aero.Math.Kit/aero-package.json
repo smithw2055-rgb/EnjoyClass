@@ -1,0 +1,7 @@
+{
+  "name": "Aero.Math.Kit",
+  "version": "0.1.0",
+  "description": "EnjoyClass Jiangsu Grade-8 Fall Math Problem-Coach Kit (2024 SuKe + RenJiao NanTong mapping): 4-stage problem deconstruction, 4-layer MTSDF vector diagrams, 5 hard gates, and 24-tag Misconception Book",
+  "sources": ["src"],
+  "resources": "Resources"
+}

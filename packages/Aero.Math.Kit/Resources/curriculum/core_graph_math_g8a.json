@@ -1,0 +1,279 @@
+{
+  "schemaVersion": "1.0",
+  "subject": "math",
+  "grade": 8,
+  "semester": "Fall",
+  "concepts": [
+    {
+      "id": "math_tri_seg_angle",
+      "name": "三角形中的线段和角",
+      "domain": "图形与几何",
+      "unlockStage": 1,
+      "coachId": "math_ch01_tri_seg_angle",
+      "stdCodes": ["MOE2022_MATH:2.1.3"],
+      "misconceptionTags": ["M_MATH_TRI_INEQ_IGNORE", "M_MATH_TRI_ALTITUDE_OUT"],
+      "physicsLinks": [
+        { "id": "phy_opt_reflection", "mathLinkId": "math_complementary_angle", "skill": "法线垂直镜面互余角推导与外角转化" }
+      ],
+      "chemLinks": []
+    },
+    {
+      "id": "math_tri_congruent_prop",
+      "name": "全等三角形",
+      "domain": "图形与几何",
+      "unlockStage": 1,
+      "coachId": "math_ch01_cong_corresp",
+      "stdCodes": ["MOE2022_MATH:2.1.3"],
+      "misconceptionTags": ["M_MATH_CONG_VERTEX_ORDER"],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_tri_congruent_crit",
+      "name": "全等三角形的判定",
+      "domain": "图形与几何",
+      "unlockStage": 1,
+      "coachId": "math_ch01_cong_criteria",
+      "hardGate": true,
+      "stdCodes": ["MOE2022_MATH:2.1.3"],
+      "misconceptionTags": ["M_MATH_CONG_SSA_AAA", "M_MATH_CONG_HL_NON_RIGHT"],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_tri_bisectors",
+      "name": "线段垂直平分线与角平分线",
+      "domain": "图形与几何",
+      "unlockStage": 1,
+      "coachId": "math_ch01_bisectors",
+      "stdCodes": ["MOE2022_MATH:2.1.3", "MOE2022_MATH:2.2.1"],
+      "misconceptionTags": ["M_MATH_BISECTOR_NO_PERP", "M_MATH_SHORTEST_PATH_SAME"],
+      "physicsLinks": [
+        { "id": "phy_opt_plane_mirror", "mathLinkId": "math_symmetry_visual_angle", "skill": "平面镜对称像点与将军饮马最短光路" },
+        { "id": "phy_opt_reflection", "mathLinkId": "math_complementary_angle", "skill": "入射角等于反射角与垂线距离" }
+      ],
+      "chemLinks": []
+    },
+    {
+      "id": "math_tri_isosceles",
+      "name": "等腰三角形",
+      "domain": "图形与几何",
+      "unlockStage": 1,
+      "coachId": "math_ch01_isosceles",
+      "hardGate": true,
+      "stdCodes": ["MOE2022_MATH:2.1.3"],
+      "misconceptionTags": ["M_MATH_ISO_CASE_OMIT", "M_MATH_ISO_3LINES_NON_APEX"],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_real_sqrt",
+      "name": "平方根",
+      "domain": "数与代数",
+      "unlockStage": 2,
+      "coachId": "math_ch02_sqrt",
+      "hardGate": true,
+      "stdCodes": ["MOE2022_MATH:1.1.2"],
+      "misconceptionTags": ["M_MATH_SQRT_ARITH_CONFUSE", "M_MATH_SQRT_SQUARE_ABS"],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_real_cbrt",
+      "name": "立方根",
+      "domain": "数与代数",
+      "unlockStage": 2,
+      "coachId": "math_ch02_cbrt",
+      "stdCodes": ["MOE2022_MATH:1.1.2"],
+      "misconceptionTags": ["M_MATH_CBRT_SIGN_CONFUSE"],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_real_set",
+      "name": "实数",
+      "domain": "数与代数",
+      "unlockStage": 2,
+      "coachId": "math_ch02_real_number_line",
+      "stdCodes": ["MOE2022_MATH:1.1.2"],
+      "misconceptionTags": ["M_MATH_IRRATIONAL_FRAC_PI"],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_real_approx",
+      "name": "近似值",
+      "domain": "数与代数",
+      "unlockStage": 2,
+      "coachId": "math_ch02_approx_precision",
+      "stdCodes": ["MOE2022_MATH:1.1.2"],
+      "misconceptionTags": ["M_MATH_APPROX_TRAILING_ZERO"],
+      "physicsLinks": [
+        { "id": "phy_prop_mass", "mathLinkId": "math_mass_unit_scale", "skill": "测量估读有效位数与精度边界" },
+        { "id": "phy_atom_molecule", "mathLinkId": "math_scientific_notation", "skill": "科学记数法还原与数量级精确数位" }
+      ],
+      "chemLinks": [
+        { "id": "chem_intro_method", "mathLinkId": "math_fraction_error_dir", "skill": "量筒读数精确位与误差边界区间" }
+      ]
+    },
+    {
+      "id": "math_pyth_theorem",
+      "name": "勾股定理的探究",
+      "domain": "图形与几何",
+      "unlockStage": 3,
+      "coachId": "math_ch03_pyth_explore",
+      "hardGate": true,
+      "stdCodes": ["MOE2022_MATH:2.1.3"],
+      "misconceptionTags": ["M_MATH_PYTH_HYPOT_ASSUME"],
+      "physicsLinks": [
+        { "id": "phy_sound_propagation", "mathLinkId": "math_ratio_svt", "skill": "超声回波斜距直角三角形建模" }
+      ],
+      "chemLinks": []
+    },
+    {
+      "id": "math_pyth_converse",
+      "name": "勾股定理的逆定理",
+      "domain": "图形与几何",
+      "unlockStage": 3,
+      "coachId": "math_ch03_pyth_converse",
+      "stdCodes": ["MOE2022_MATH:2.1.3"],
+      "misconceptionTags": ["M_MATH_PYTH_MAX_SIDE_CHECK"],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_pyth_application",
+      "name": "勾股定理的简单应用",
+      "domain": "图形与几何",
+      "unlockStage": 3,
+      "coachId": "math_ch03_pyth_fold_app",
+      "stdCodes": ["MOE2022_MATH:2.1.3"],
+      "misconceptionTags": ["M_MATH_PYTH_FOLD_EQ_MISS"],
+      "physicsLinks": [
+        { "id": "phy_sound_propagation", "mathLinkId": "math_ratio_svt", "skill": "声呐斜向测距与最近避险垂线段" },
+        { "id": "phy_force_gravity", "mathLinkId": "math_vector_angle_decomp", "skill": "斜面直角三角形高与斜边几何关系" }
+      ],
+      "chemLinks": []
+    },
+    {
+      "id": "math_coord_point",
+      "name": "点的位置与坐标表示",
+      "domain": "图形与坐标",
+      "unlockStage": 4,
+      "coachId": "math_ch04_coord_quadrant",
+      "stdCodes": ["MOE2022_MATH:2.3.1"],
+      "misconceptionTags": ["M_MATH_COORD_AXIS_DIST_SWAP"],
+      "physicsLinks": [
+        { "id": "phy_motion_st_vt_graph", "mathLinkId": "math_coord_slope", "skill": "直角坐标系横纵轴读取与坐标点定位" }
+      ],
+      "chemLinks": []
+    },
+    {
+      "id": "math_coord_transform",
+      "name": "图形的平移与坐标变化",
+      "domain": "图形与坐标",
+      "unlockStage": 4,
+      "coachId": "math_ch04_coord_transform",
+      "stdCodes": ["MOE2022_MATH:2.3.2"],
+      "misconceptionTags": ["M_MATH_COORD_SYM_SHIFT_SIGN"],
+      "physicsLinks": [
+        { "id": "phy_opt_plane_mirror", "mathLinkId": "math_symmetry_visual_angle", "skill": "坐标系轴对称与镜像对称坐标法则" }
+      ],
+      "chemLinks": []
+    },
+    {
+      "id": "math_func_concept",
+      "name": "变量与函数",
+      "domain": "函数",
+      "unlockStage": 5,
+      "coachId": "math_ch05_func_domain",
+      "stdCodes": ["MOE2022_MATH:1.3.1"],
+      "misconceptionTags": ["M_MATH_FUNC_MULTI_Y_DOMAIN"],
+      "physicsLinks": [],
+      "chemLinks": []
+    },
+    {
+      "id": "math_func_linear_def",
+      "name": "一次函数的概念",
+      "domain": "函数",
+      "unlockStage": 5,
+      "coachId": "math_ch05_linear_param",
+      "stdCodes": ["MOE2022_MATH:1.3.2"],
+      "misconceptionTags": ["M_MATH_LINEAR_K_ZERO_MISS"],
+      "physicsLinks": [
+        { "id": "phy_prop_density", "mathLinkId": "math_linear_slope_density", "skill": "正比例函数 m=ρV 与一般一次函数区分" }
+      ],
+      "chemLinks": []
+    },
+    {
+      "id": "math_func_linear_graph",
+      "name": "一次函数的图象与性质",
+      "domain": "函数",
+      "unlockStage": 5,
+      "coachId": "math_ch05_linear_kb_graph",
+      "stdCodes": ["MOE2022_MATH:1.3.2"],
+      "misconceptionTags": ["M_MATH_LINEAR_KB_SHIFT_RULE"],
+      "physicsLinks": [
+        { "id": "phy_motion_st_vt_graph", "mathLinkId": "math_coord_slope", "skill": "s-t 直线斜率与截距意义" },
+        { "id": "phy_force_elastic", "mathLinkId": "math_hooke_linear", "skill": "弹簧伸长量正比例与总长 L=kF+L0 一次函数" }
+      ],
+      "chemLinks": []
+    },
+    {
+      "id": "math_func_linear_model",
+      "name": "用一次函数解决问题",
+      "domain": "函数",
+      "unlockStage": 5,
+      "coachId": "math_ch05_linear_piecewise",
+      "stdCodes": ["MOE2022_MATH:1.3.2"],
+      "misconceptionTags": ["M_MATH_PIECEWISE_SLOPE_ORIGIN"],
+      "physicsLinks": [
+        { "id": "phy_phase_melting", "mathLinkId": "math_piecewise_plateau", "skill": "熔化水平平台段与拐点解析" },
+        { "id": "phy_motion_avg_speed", "mathLinkId": "math_weighted_ratio", "skill": "双车分段行程 s-t 折线图与停留平台" },
+        { "id": "phy_force_friction", "mathLinkId": "math_piecewise_friction", "skill": "分段线性函数与拐点过渡" },
+        { "id": "phy_buoy_archimedes", "mathLinkId": "math_buoyancy_piecewise", "skill": "浸没前线性递增与浸没后平台分段模型" }
+      ],
+      "chemLinks": [
+        { "id": "chem_o2_prep", "mathLinkId": "math_curve_slope_plateau", "skill": "产气曲线斜率变化与终值平台拐点意义" }
+      ]
+    },
+    {
+      "id": "math_func_eq_ineq",
+      "name": "一次函数与二元一次方程",
+      "domain": "函数",
+      "unlockStage": 5,
+      "coachId": "math_ch05_linear_eq_ineq",
+      "hardGate": true,
+      "stdCodes": ["MOE2022_MATH:1.3.2"],
+      "misconceptionTags": ["M_MATH_INEQ_GRAPH_ABOVE_X"],
+      "physicsLinks": [],
+      "chemLinks": []
+    }
+  ],
+  "edges": [
+    { "from": "math_tri_seg_angle", "to": "math_tri_congruent_prop", "strength": "hard" },
+    { "from": "math_tri_congruent_prop", "to": "math_tri_congruent_crit", "strength": "hard" },
+    { "from": "math_tri_congruent_crit", "to": "math_tri_bisectors", "strength": "hard" },
+    { "from": "math_tri_congruent_crit", "to": "math_tri_isosceles", "strength": "hard" },
+    { "from": "math_tri_bisectors", "to": "math_tri_isosceles", "strength": "soft" },
+    { "from": "math_real_sqrt", "to": "math_real_cbrt", "strength": "soft" },
+    { "from": "math_real_sqrt", "to": "math_real_set", "strength": "hard" },
+    { "from": "math_real_cbrt", "to": "math_real_set", "strength": "soft" },
+    { "from": "math_real_set", "to": "math_real_approx", "strength": "soft" },
+    { "from": "math_tri_isosceles", "to": "math_pyth_theorem", "strength": "soft" },
+    { "from": "math_real_sqrt", "to": "math_pyth_theorem", "strength": "hard" },
+    { "from": "math_pyth_theorem", "to": "math_pyth_converse", "strength": "hard" },
+    { "from": "math_pyth_theorem", "to": "math_pyth_application", "strength": "hard" },
+    { "from": "math_pyth_converse", "to": "math_pyth_application", "strength": "soft" },
+    { "from": "math_real_set", "to": "math_coord_point", "strength": "hard" },
+    { "from": "math_coord_point", "to": "math_coord_transform", "strength": "hard" },
+    { "from": "math_tri_bisectors", "to": "math_coord_transform", "strength": "soft" },
+    { "from": "math_coord_point", "to": "math_func_concept", "strength": "hard" },
+    { "from": "math_func_concept", "to": "math_func_linear_def", "strength": "hard" },
+    { "from": "math_func_linear_def", "to": "math_func_linear_graph", "strength": "hard" },
+    { "from": "math_coord_transform", "to": "math_func_linear_graph", "strength": "soft" },
+    { "from": "math_func_linear_graph", "to": "math_func_linear_model", "strength": "hard" },
+    { "from": "math_func_linear_graph", "to": "math_func_eq_ineq", "strength": "hard" },
+    { "from": "math_pyth_application", "to": "math_func_eq_ineq", "strength": "soft" }
+  ]
+}

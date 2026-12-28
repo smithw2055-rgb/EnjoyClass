@@ -6,6 +6,7 @@ import Aero.UI;
 import Aero.UI.Motion;
 import Aero.Physics.Kit;
 import Aero.Chemistry.Kit;
+import Aero.Math.Kit;
 import RealScript.Math;
 
 // Unified Studio MainWindow shell: coordinates modular Ch1-Ch5 + Ch6-Ch10 lab controllers,
@@ -238,9 +239,64 @@ public partial class MainWindow : Window
     public string ChemPredALabel { get; set; } = "预测 A";
     public string ChemPredBLabel { get; set; } = "预测 B";
 
+    // G8A/G8B/G9 Math (2024 SuKe + RenJiao NanTong mapping) synchronized lesson & problem-coach bindings
+    public string MathEditionHeading { get; set; } = "初中数学 · 2024 苏科版";
+    public string MathEditionSwitchLabel { get; set; } = "苏科 | 切人教";
+    public string MathTermSwitchLabel { get; set; } = "八上 | 切八下";
+    public string MathCapHeadingText { get; set; } = "江苏八上 · 压轴模型与跨学科";
+    public string MathChTabLabel0 { get; set; } = "01  三角形";
+    public string MathChTabLabel1 { get; set; } = "02  实数的初步认识";
+    public string MathChTabLabel2 { get; set; } = "03  勾股定理";
+    public string MathChTabLabel3 { get; set; } = "04  平面直角坐标系";
+    public string MathChTabLabel4 { get; set; } = "05  一次函数";
+    public string MathChTabLabel5 { get; set; } = "11  二次根式";
+    public string MathCapstoneBtnLabel { get; set; } = "江苏压轴模型与跨学科 (9项)";
+    public string MathCapLabel0 { get; set; } = "MODEL-M01 · 倍长中线/截长补短";
+    public string MathCapLabel1 { get; set; } = "MODEL-M02 · 手拉手与一线三垂直";
+    public string MathCapLabel2 { get; set; } = "MODEL-M03 · 将军饮马与反射光路";
+    public string MathCapLabel3 { get; set; } = "MODEL-M04 · 实数非负性与夹逼";
+    public string MathCapLabel4 { get; set; } = "MODEL-M05 · 勾股折叠与声呐测距";
+    public string MathCapLabel5 { get; set; } = "MODEL-M06 · 外接矩形割补与K字旋转";
+    public string MathCapLabel6 { get; set; } = "MODEL-M07 · 双车分段 s-t 折线图";
+    public string MathCapLabel7 { get; set; } = "MODEL-M08 · 两圆一线等腰存在性";
+    public string MathCapLabel8 { get; set; } = "PRJ-M01 · 温度计与弹簧一次函数";
+    public string MathSecLabel0 { get; set; } = "";
+    public string MathSecLabel1 { get; set; } = "";
+    public string MathSecLabel2 { get; set; } = "";
+    public string MathSecLabel3 { get; set; } = "";
+    public string MathSecLabel4 { get; set; } = "";
+    public string MathCaseLabel0 { get; set; } = "";
+    public string MathCaseLabel1 { get; set; } = "";
+    public string MathCaseLabel2 { get; set; } = "";
+    public string MathChoiceLabel0 { get; set; } = "";
+    public string MathChoiceLabel1 { get; set; } = "";
+    public string MathChoiceLabel2 { get; set; } = "";
+    public string MathCapQuizLabel0 { get; set; } = "";
+    public string MathCapQuizLabel1 { get; set; } = "";
+    public string MathCapQuizLabel2 { get; set; } = "";
+    public string MathPredPromptText { get; set; } = "先做直觉预判，再分步拆解取证：";
+    public string MathPredALabel { get; set; } = "预判 A";
+    public string MathPredBLabel { get; set; } = "预判 B";
+
+    // Physics & Chemistry Zhongkao Capstone Masterclass bindings (ZK-P01..P08 & ZK-C01..C08)
+    public string SciZkHeadingText { get; set; } = "★ 物理中考核心压轴（8 大专题）";
+    public string SciZkSwitchLabel { get; set; } = "当前：物理中考 | 切化学中考";
+    public string SciZkLabel0 { get; set; } = "";
+    public string SciZkLabel1 { get; set; } = "";
+    public string SciZkLabel2 { get; set; } = "";
+    public string SciZkLabel3 { get; set; } = "";
+    public string SciZkLabel4 { get; set; } = "";
+    public string SciZkLabel5 { get; set; } = "";
+    public string SciZkLabel6 { get; set; } = "";
+    public string SciZkLabel7 { get; set; } = "";
+    public string SciZkQuizLabel0 { get; set; } = "";
+    public string SciZkQuizLabel1 { get; set; } = "";
+    public string SciZkQuizLabel2 { get; set; } = "";
+    public string SciZkOpenLabLabel { get; set; } = "进入关联实验台 →";
+
     public int ActiveRoute { get; set; } = 0; // 0=SubjectHome, 1..5=G8A Labs, 7=Extra, 8=G8ALesson, 9=Book, 10=Capstone, 11=KnowledgeTree, 12=LegacyMap
     public int TermMode { get; set; } = 0;    // 0=G8A Fall, 1=G8B Spring
-    public int SubjectMode { get; set; } = 0; // 0=Physics, 1=Chemistry G9A
+    public int SubjectMode { get; set; } = 0; // 0=Physics, 1=Chemistry G9A/B, 2=Math G8A
 
     public InquiryLabState StateCh1 { get; private set; }
     public InquiryLabState StateCh2 { get; private set; }
@@ -262,6 +318,8 @@ public partial class MainWindow : Window
     public InstrumentDockController Instruments { get; private set; }
     public G8BWorkbenchController G8B { get; private set; }
     public ChemG9AWorkbenchController ChemG9A { get; private set; }
+    public MathG8AWorkbenchController MathG8A { get; private set; }
+    public ScienceZhongkaoController SciZhongkao { get; private set; }
     public KnowledgeTreeController Tree { get; private set; }
 
     public MainWindow()
@@ -286,6 +344,8 @@ public partial class MainWindow : Window
         Instruments = new InstrumentDockController(this);
         G8B = new G8BWorkbenchController(this);
         ChemG9A = new ChemG9AWorkbenchController(this);
+        MathG8A = new MathG8AWorkbenchController(this);
+        SciZhongkao = new ScienceZhongkaoController(this);
         Tree = new KnowledgeTreeController(this);
 
         Ch5.ConfigureCharts();
@@ -304,6 +364,8 @@ public partial class MainWindow : Window
         Instruments.Wire();
         G8B.Wire();
         ChemG9A.Wire();
+        MathG8A.Wire();
+        SciZhongkao.Wire();
         Tree.Wire();
         WireUnifiedTopChrome();
 
@@ -325,12 +387,22 @@ public partial class MainWindow : Window
             if (PanelG8BWorkbench != null && PanelG8BWorkbench.Visibility == Visibility.Visible && G8BCanvas != null) { G8BCanvas.StepAnim(dt); }
             if (PanelChemG9ALessons != null && PanelChemG9ALessons.Visibility == Visibility.Visible && ChemDiagram != null) { ChemDiagram.StepAnim(dt); }
             if (PanelChemG9AWorkbench != null && PanelChemG9AWorkbench.Visibility == Visibility.Visible && ChemCanvas != null) { ChemCanvas.StepAnim(dt); }
+            if (PanelMathG8ALessons != null && PanelMathG8ALessons.Visibility == Visibility.Visible && MathLessonStage != null) { MathLessonStage.StepAnim(dt); }
+            if (PanelMathG8ACapstone != null && PanelMathG8ACapstone.Visibility == Visibility.Visible && MathCapDiagramStage != null) { MathCapDiagramStage.StepAnim(dt); }
+            if (PanelMathG8ACoach != null && PanelMathG8ACoach.Visibility == Visibility.Visible && MathCanvas != null) { MathCanvas.StepAnim(dt); }
+            if (PanelScienceZhongkao != null && PanelScienceZhongkao.Visibility == Visibility.Visible && SciZhongkao != null) { SciZhongkao.StepAnim(dt); }
         });
     }
 
     private void WireUnifiedTopChrome()
     {
-        if (BtnTopBackTree != null) { BtnTopBackTree.Click += (object s, RoutedEventArgs e) => { SwitchRoute(11); }; }
+        if (BtnTopBackTree != null)
+        {
+            BtnTopBackTree.Click += (object s, RoutedEventArgs e) => {
+                if (SubjectMode == 2 && MathG8A != null) { MathG8A.OpenKnowledgeMap(); }
+                else { SwitchRoute(11); }
+            };
+        }
         if (BtnTopHome != null) { BtnTopHome.Click += (object s, RoutedEventArgs e) => { SwitchRoute(0); }; }
         if (BtnTopBook != null) { BtnTopBook.Click += (object s, RoutedEventArgs e) => { SwitchRoute(9); }; }
 
@@ -365,7 +437,11 @@ public partial class MainWindow : Window
         if (BtnModeLesson != null)
         {
             BtnModeLesson.Click += (object s, RoutedEventArgs e) => {
-                if (SubjectMode == 1 && ChemG9A != null)
+                if (SubjectMode == 2 && MathG8A != null)
+                {
+                    MathG8A.OpenCurrentLesson();
+                }
+                else if (SubjectMode == 1 && ChemG9A != null)
                 {
                     ChemG9A.OpenCurrentLesson();
                 }
@@ -385,7 +461,11 @@ public partial class MainWindow : Window
         if (BtnModeLab != null)
         {
             BtnModeLab.Click += (object s, RoutedEventArgs e) => {
-                if (SubjectMode == 1 && ChemG9A != null)
+                if (SubjectMode == 2 && MathG8A != null)
+                {
+                    MathG8A.OpenCurrentCoach();
+                }
+                else if (SubjectMode == 1 && ChemG9A != null)
                 {
                     ChemG9A.OpenCurrentLab();
                 }
@@ -414,21 +494,93 @@ public partial class MainWindow : Window
             (PanelG8BCapstone != null && PanelG8BCapstone.Visibility == Visibility.Visible) ||
             (PanelChemG9ALessons != null && PanelChemG9ALessons.Visibility == Visibility.Visible) ||
             (PanelChemG9AWorkbench != null && PanelChemG9AWorkbench.Visibility == Visibility.Visible) ||
-            (PanelChemG9ACapstone != null && PanelChemG9ACapstone.Visibility == Visibility.Visible);
+            (PanelChemG9ACapstone != null && PanelChemG9ACapstone.Visibility == Visibility.Visible) ||
+            (PanelMathG8ALessons != null && PanelMathG8ALessons.Visibility == Visibility.Visible) ||
+            (PanelMathG8ACoach != null && PanelMathG8ACoach.Visibility == Visibility.Visible) ||
+            (PanelMathG8ACapstone != null && PanelMathG8ACapstone.Visibility == Visibility.Visible) ||
+            (PanelMathKnowledgeMap != null && PanelMathKnowledgeMap.Visibility == Visibility.Visible) ||
+            (PanelScienceZhongkao != null && PanelScienceZhongkao.Visibility == Visibility.Visible);
         if (UnifiedTopBar != null) { UnifiedTopBar.Visibility = showUnified ? Visibility.Visible : Visibility.Collapsed; }
         if (!showUnified) { return; }
 
         bool onLesson =
             (PanelLessons != null && PanelLessons.Visibility == Visibility.Visible) ||
             (PanelG8BLessons != null && PanelG8BLessons.Visibility == Visibility.Visible) ||
-            (PanelChemG9ALessons != null && PanelChemG9ALessons.Visibility == Visibility.Visible);
+            (PanelChemG9ALessons != null && PanelChemG9ALessons.Visibility == Visibility.Visible) ||
+            (PanelMathG8ALessons != null && PanelMathG8ALessons.Visibility == Visibility.Visible);
         bool onLab =
             (PanelWorkbench != null && PanelWorkbench.Visibility == Visibility.Visible) ||
             (PanelExtra != null && PanelExtra.Visibility == Visibility.Visible) ||
             (PanelG8BWorkbench != null && PanelG8BWorkbench.Visibility == Visibility.Visible) ||
-            (PanelChemG9AWorkbench != null && PanelChemG9AWorkbench.Visibility == Visibility.Visible);
+            (PanelChemG9AWorkbench != null && PanelChemG9AWorkbench.Visibility == Visibility.Visible) ||
+            (PanelMathG8ACoach != null && PanelMathG8ACoach.Visibility == Visibility.Visible);
         if (ModeLessonBg != null) { ModeLessonBg.Visibility = onLesson ? Visibility.Visible : Visibility.Collapsed; }
         if (ModeLabBg != null) { ModeLabBg.Visibility = onLab ? Visibility.Visible : Visibility.Collapsed; }
+
+        if (PanelScienceZhongkao != null && PanelScienceZhongkao.Visibility == Visibility.Visible && SciZhongkao != null)
+        {
+            TopProgressPillText = SciZhongkao.ActiveSubject == 0 ? "物理中考压轴 · 8 大专题" : "化学中考压轴 · 8 大专题";
+            NavBreadcrumbChapter = SciZhongkao.ActiveSubject == 0 ? "江苏初中物理 · 中考压轴专题" : "江苏初中化学 · 中考压轴专题";
+            NavBreadcrumbSection = SciZhongkao.CurrentBreadcrumbTitle();
+            BindingEngine.Flush();
+            return;
+        }
+
+        if (SubjectMode == 2 && MathG8A != null)
+        {
+            if (PanelMathKnowledgeMap != null && PanelMathKnowledgeMap.Visibility == Visibility.Visible)
+            {
+                TopProgressPillText = "数学全学段 " + (MathG8A.Store.PassedCount() + MathG8A.StoreB.PassedCount()) + "/42 节 · 23 压轴";
+                NavBreadcrumbChapter = MathG8A.MathEditionMode == 1 ? "2024 人教版（南通适配）" : "2024 苏科版（江苏全覆盖）";
+                NavBreadcrumbSection = "全学段知识图谱与中考压轴总览";
+                if (TopBookAlertDot != null) { TopBookAlertDot.Visibility = (MathG8A.Book.OpenCount() + MathG8A.BookB.OpenCount()) > 0 ? Visibility.Visible : Visibility.Collapsed; }
+                BindingEngine.Flush();
+                return;
+            }
+            if (MathG8A.MathTermMode == 2)
+            {
+                TopProgressPillText = "九年级中考压轴 · 8 大专题";
+                NavBreadcrumbChapter = "九年级中考压轴冲刺（Stage 12）";
+                NavBreadcrumbSection = (PanelMathG8ACoach != null && PanelMathG8ACoach.Visibility == Visibility.Visible)
+                    ? "中考压轴专属教练台" : "江苏中考核心压轴精讲";
+                if (TopBookAlertDot != null) { TopBookAlertDot.Visibility = (MathG8A.Book.OpenCount() + MathG8A.BookB.OpenCount()) > 0 ? Visibility.Visible : Visibility.Collapsed; }
+                BindingEngine.Flush();
+                return;
+            }
+            if (MathG8A.MathTermMode == 1)
+            {
+                TopProgressPillText = "数学八下 " + MathG8A.StoreB.PassedCount() + "/23 节";
+                int chMB = (PanelMathG8ACoach != null && PanelMathG8ACoach.Visibility == Visibility.Visible)
+                    ? MathG8A.Chapter
+                    : (MathG8A.StoreB.CurrentLesson != null ? MathG8A.StoreB.CurrentLesson.Chapter : 6);
+                NavBreadcrumbChapter = chMB == 6 ? "第六章 数据的收集、整理、描述"
+                    : (chMB == 7 ? "第七章 认识概率"
+                    : (chMB == 8 ? "第八章 中心对称图形——平行四边形"
+                    : (chMB == 9 ? "第九章 分式"
+                    : (chMB == 10 ? "第十章 反比例函数" : "第十一章 二次根式"))));
+                if (PanelMisconceptionBook != null && PanelMisconceptionBook.Visibility == Visibility.Visible) { NavBreadcrumbSection = "八下数学迷思本"; }
+                else if (PanelMathG8ACapstone != null && PanelMathG8ACapstone.Visibility == Visibility.Visible) { NavBreadcrumbSection = "八下江苏压轴模型"; }
+                else { NavBreadcrumbSection = MathG8A.StoreB.CurrentLesson != null ? MathG8A.StoreB.CurrentLesson.Title : "同步课程"; }
+                if (TopBookAlertDot != null) { TopBookAlertDot.Visibility = MathG8A.BookB.OpenCount() > 0 ? Visibility.Visible : Visibility.Collapsed; }
+            }
+            else
+            {
+                TopProgressPillText = "数学八上 " + MathG8A.Store.PassedCount() + "/19 节";
+                int chM = (PanelMathG8ACoach != null && PanelMathG8ACoach.Visibility == Visibility.Visible)
+                    ? MathG8A.Chapter
+                    : (MathG8A.Store.CurrentLesson != null ? MathG8A.Store.CurrentLesson.Chapter : 1);
+                NavBreadcrumbChapter = chM == 1 ? "第一章 三角形"
+                    : (chM == 2 ? "第二章 实数的初步认识"
+                    : (chM == 3 ? "第三章 勾股定理"
+                    : (chM == 4 ? "第四章 平面直角坐标系" : "第五章 一次函数")));
+                if (PanelMisconceptionBook != null && PanelMisconceptionBook.Visibility == Visibility.Visible) { NavBreadcrumbSection = "八上数学迷思本"; }
+                else if (PanelMathG8ACapstone != null && PanelMathG8ACapstone.Visibility == Visibility.Visible) { NavBreadcrumbSection = "江苏压轴模型与跨学科"; }
+                else { NavBreadcrumbSection = MathG8A.Store.CurrentLesson != null ? MathG8A.Store.CurrentLesson.Title : "同步课程"; }
+                if (TopBookAlertDot != null) { TopBookAlertDot.Visibility = MathG8A.Book.OpenCount() > 0 ? Visibility.Visible : Visibility.Collapsed; }
+            }
+            BindingEngine.Flush();
+            return;
+        }
 
         if (SubjectMode == 1 && ChemG9A != null)
         {
@@ -529,6 +681,11 @@ public partial class MainWindow : Window
         if (PanelChemG9ALessons != null) { PanelChemG9ALessons.Visibility = Visibility.Collapsed; }
         if (PanelChemG9ACapstone != null) { PanelChemG9ACapstone.Visibility = Visibility.Collapsed; }
         if (PanelChemG9AWorkbench != null) { PanelChemG9AWorkbench.Visibility = Visibility.Collapsed; }
+        if (PanelMathG8ALessons != null) { PanelMathG8ALessons.Visibility = Visibility.Collapsed; }
+        if (PanelMathG8ACapstone != null) { PanelMathG8ACapstone.Visibility = Visibility.Collapsed; }
+        if (PanelMathG8ACoach != null) { PanelMathG8ACoach.Visibility = Visibility.Collapsed; }
+        if (PanelMathKnowledgeMap != null) { PanelMathKnowledgeMap.Visibility = Visibility.Collapsed; }
+        if (PanelScienceZhongkao != null) { PanelScienceZhongkao.Visibility = Visibility.Collapsed; }
     }
 
     public void SetSemesterSilent(int mode)
@@ -557,6 +714,10 @@ public partial class MainWindow : Window
     public void ImportStudyStateChemG9A(string state) { if (ChemG9A != null) { ChemG9A.Store.ImportText(state); SyncUnifiedChrome(); } }
     public string ExportStudyStateChemG9B() { return ChemG9A != null ? ChemG9A.StoreB.ExportText() : ""; }
     public void ImportStudyStateChemG9B(string state) { if (ChemG9A != null) { ChemG9A.StoreB.ImportText(state); SyncUnifiedChrome(); } }
+    public string ExportStudyStateMathG8A() { return MathG8A != null ? MathG8A.Store.ExportText() : ""; }
+    public void ImportStudyStateMathG8A(string state) { if (MathG8A != null) { MathG8A.Store.ImportText(state); if (Tree != null) { Tree.RefreshHome(); } SyncUnifiedChrome(); } }
+    public string ExportStudyStateMathG8B() { return MathG8A != null ? MathG8A.StoreB.ExportText() : ""; }
+    public void ImportStudyStateMathG8B(string state) { if (MathG8A != null) { MathG8A.StoreB.ImportText(state); if (Tree != null) { Tree.RefreshHome(); } SyncUnifiedChrome(); } }
     public void OnNativeAudioTelemetry(string payload) { if (Ch1 != null) { Ch1.OnNativeAudioTelemetry(payload); } }
 
     public void OpenReferenceLab()
@@ -634,7 +795,11 @@ public partial class MainWindow : Window
         if (route == 9)
         {
             BookMap.RefreshMisconceptionBookView();
-            if (SubjectMode == 1 && ChemG9A != null)
+            if (SubjectMode == 2 && MathG8A != null)
+            {
+                TelemetryReadout = MathG8A.MathTermMode == 1 ? "我的数学迷思本 | 八下 16 项优先级排序" : "我的数学迷思本 | 八上 24 项优先级排序";
+            }
+            else if (SubjectMode == 1 && ChemG9A != null)
             {
                 TelemetryReadout = ChemG9A.ChemTermMode == 1 ? "我的化学迷思本 | 九下 16 项优先级排序" : "我的化学迷思本 | 九上 21 项优先级排序";
             }
