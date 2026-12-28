@@ -44,14 +44,14 @@ public class MathGrade9DiagramRenderer
         float bw = (w - 84.0f) / 3.0f; float by = topY + 12.0f; float bh = panelH - 24.0f;
         DrawBox(dc, 26.0f, by, bw, bh, s.CounterExampleOn ? red : amber,
             "① 首项分类红线（有实根）",
-            "方程 mx² - 2x + 1 = 0 有实根：\n• 若未限定“一元二次”：\n  支A：m=0 ⇒ -2x+1=0 有实根 ✓\n  支B：m≠0 且 Δ=4-4m≥0 ⇒ m≤1\n• 综合：m ≤ 1（含 m=0！）");
+            "方程 mx² - 2x + 1 = 0 有实根：\n• 若未限定“一元二次”：\n  支A：m=0 ⇒ -2x+1=0 有实根\n  支B：m≠0 且 Δ=4-4m≥0 ⇒ m≤1\n• 综合：m ≤ 1（含 m=0！）");
         DrawBox(dc, 26.0f + bw + 16.0f, by, bw, bh, cyan,
             "② 韦达定理对称恒等式",
-            "x² - 3x + 1 = 0 两根 x1, x2：\n• x1 + x2 = 3,  x1·x2 = 1\n• x1² + x2² = (x1+x2)² - 2x1x2\n            = 9 - 2 = 7 ✓\n• 先验 Δ = 9-4 = 5 > 0 存在实根");
+            "x² - 3x + 1 = 0 两根 x1, x2：\n• x1 + x2 = 3,  x1·x2 = 1\n• x1² + x2² = (x1+x2)² - 2x1x2\n            = 9 - 2 = 7\n• 先验 Δ = 9-4 = 5 > 0 存在实根");
         DrawBox(dc, 26.0f + 2.0f * (bw + 16.0f), by, bw, bh, teal,
             "③ 高次降次技巧（根代入）",
-            "由 x1² = 3x1 - 1：\n求 x1² + 3x2 = (3x1-1) + 3x2\n            = 3(x1+x2) - 1 = 8 ✓\n（杜绝硬套求根公式展开出错！）");
-        StepReasoningPanel.Render(dc, 14.0f, h - 46.0f, w - 28.0f, 34.0f, 12, s.CurrentStage, "有实根检 a=0 · 韦达先验 Δ≥0 · 根代入整体降次", !s.CounterExampleOn, "中考代数 ✓");
+            "由 x1² = 3x1 - 1：\n求 x1² + 3x2 = (3x1-1) + 3x2\n            = 3(x1+x2) - 1 = 8\n（杜绝硬套求根公式展开出错！）");
+        StepReasoningPanel.Render(dc, 14.0f, h - 46.0f, w - 28.0f, 34.0f, 12, s.CurrentStage, "有实根检 a=0 · 韦达先验 Δ≥0 · 根代入整体降次", !s.CounterExampleOn, "中考代数");
     }
 
     // ZK-M02: 圆的垂径定理 + 切线证垂直 + 同弦优劣弧圆周角互补 (40°/140°)
@@ -96,7 +96,7 @@ public class MathGrade9DiagramRenderer
         DrawBox(dc, w * 0.52f, topY + 8.0f, w * 0.45f, panelH - 16.0f, s.CounterExampleOn ? red : teal,
             "圆压轴三大必考通法",
             "1. 垂径定理：r² = d² + (c/2)²（r=5, d=3 ⇒ 弦=8）\n2. 同弦圆周角双解：圆心角 80° ⇒ 优弧 40°\n   或劣弧 180°-40° = 140°（防漏钝角！）\n3. 切线证明：有交点“连半径证垂直”，\n   无交点“作垂直证距离等于半径”！");
-        StepReasoningPanel.Render(dc, 14.0f, h - 46.0f, w - 28.0f, 34.0f, 12, s.CurrentStage, "垂径勾股 · 同弦优劣弧互补(40°/140°) · 切线双通法", !s.CounterExampleOn, "圆压轴 ✓");
+        StepReasoningPanel.Render(dc, 14.0f, h - 46.0f, w - 28.0f, 34.0f, 12, s.CurrentStage, "垂径勾股 · 同弦优劣弧互补(40°/140°) · 切线双通法", !s.CounterExampleOn, "圆压轴");
     }
 
     // ZK-M03: 隐圆（定弦定角 90° 直径圆 + 一箭穿心最短距 OC - r = √5 - 1）
@@ -136,8 +136,8 @@ public class MathGrade9DiagramRenderer
 
         DrawBox(dc, w * 0.50f, topY + 8.0f, w * 0.47f, panelH - 16.0f, teal,
             "隐圆四大判定 + 一箭穿心",
-            "• 题型：边长 2 正方形内动点 P 满足 ∠APB=90°\n• 隐圆判定：定弦 AB=2 对定角 90°\n  ⇒ P 轨迹是以 AB 中点 O 为圆心、r=1 的半圆！\n• 一箭穿心求 CP 最小值：\n  OC = √(1² + 2²) = √5 ⇒ CP_min = OC - r = √5 - 1 ✓");
-        StepReasoningPanel.Render(dc, 14.0f, h - 46.0f, w - 28.0f, 34.0f, 12, s.CurrentStage, "定弦定角锁隐圆(r=1) · 一箭穿心 CP_min = OC - r = √5 - 1", true, "隐圆最值 ✓");
+            "• 题型：边长 2 正方形内动点 P 满足 ∠APB=90°\n• 隐圆判定：定弦 AB=2 对定角 90°\n  ⇒ P 轨迹是以 AB 中点 O 为圆心、r=1 的半圆！\n• 一箭穿心求 CP 最小值：\n  OC = √(1² + 2²) = √5 ⇒ CP_min = OC - r = √5 - 1");
+        StepReasoningPanel.Render(dc, 14.0f, h - 46.0f, w - 28.0f, 34.0f, 12, s.CurrentStage, "定弦定角锁隐圆(r=1) · 一箭穿心 CP_min = OC - r = √5 - 1", true, "隐圆最值");
     }
 
     // ZK-M04: 一线三等角相似 (△ACD ∽ △CBE) & 直角双垂直射影定理 (CD²=AD·BD)
@@ -162,13 +162,13 @@ public class MathGrade9DiagramRenderer
         dc.DrawText("A", ax - 14.0f, by + 4.0f, 18.0f, 16.0f, "Consolas", 11.2f, ink);
         dc.DrawText("D(AD=4)", dx - 24.0f, by + 6.0f, 64.0f, 16.0f, "Consolas", 10.6f, amber);
         dc.DrawText("B(BD=9)", bx - 22.0f, by + 6.0f, 64.0f, 16.0f, "Consolas", 10.6f, teal);
-        dc.DrawText("C(90°)", dx - 18.0f, cy - 20.0f, 56.0f, 16.0f, "Consolas", 11.0f, ink);
+        dc.DrawText("C(90°)", dx - 18.0f, cy - 20.0f, 56.0f, 16.0f, "Droid Sans Fallback", 11.0f, ink);
         dc.DrawText("CD=6", dx + 8.0f, (cy + by) * 0.5f - 8.0f, 48.0f, 16.0f, "Consolas", 11.2f, teal);
 
         DrawBox(dc, w * 0.52f, topY + 8.0f, w * 0.45f, panelH - 16.0f, teal,
             "相似母模型升级（九年级解锁）",
-            "• 射影定理（双垂直）：Rt△ADC ∽ Rt△CDB\n  ⇒ CD² = AD · BD = 4 × 9 = 36 ⇒ CD = 6 ✓\n  另 AC² = AD·AB，BC² = BD·AB\n• 一线三等角：三个相等角 α 落在同一直线\n  ⇒ 由外角定理导角直接证 △ACD ∽ △CBE！");
-        StepReasoningPanel.Render(dc, 14.0f, h - 46.0f, w - 28.0f, 34.0f, 12, s.CurrentStage, "射影定理 CD²=AD·BD=36 ⇒ CD=6 · 一线三等角证相似", true, "相似母模型 ✓");
+            "• 射影定理（双垂直）：Rt△ADC ∽ Rt△CDB\n  ⇒ CD² = AD · BD = 4 × 9 = 36 ⇒ CD = 6\n  另 AC² = AD·AB，BC² = BD·AB\n• 一线三等角：三个相等角 α 落在同一直线\n  ⇒ 由外角定理导角直接证 △ACD ∽ △CBE！");
+        StepReasoningPanel.Render(dc, 14.0f, h - 46.0f, w - 28.0f, 34.0f, 12, s.CurrentStage, "射影定理 CD²=AD·BD=36 ⇒ CD=6 · 一线三等角证相似", true, "相似母模型");
     }
 
     private static uint redOrAmber(bool warn)
@@ -196,18 +196,18 @@ public class MathGrade9DiagramRenderer
         dc.DrawLine(c1x, by, bx, topTowerY, cyan, 2.2f);
         dc.DrawLine(d1x, by, bx, topTowerY, amber, 2.2f);
         dc.DrawText("塔顶 A", bx - 12.0f, topTowerY - 20.0f, 58.0f, 16.0f, "Droid Sans Fallback", 10.6f, teal);
-        dc.DrawText("C(30°)", c1x - 18.0f, by + 6.0f, 52.0f, 16.0f, "Consolas", 10.6f, cyan);
-        dc.DrawText("D(60°)", d1x - 18.0f, by + 6.0f, 52.0f, 16.0f, "Consolas", 10.6f, amber);
+        dc.DrawText("C(30°)", c1x - 18.0f, by + 6.0f, 52.0f, 16.0f, "Droid Sans Fallback", 10.6f, cyan);
+        dc.DrawText("D(60°)", d1x - 18.0f, by + 6.0f, 52.0f, 16.0f, "Droid Sans Fallback", 10.6f, amber);
         dc.DrawText("CD = 40m", (c1x + d1x) * 0.5f - 28.0f, by - 20.0f, 72.0f, 16.0f, "Consolas", 10.6f, ink);
         dc.DrawText("h=?", bx + 8.0f, (topTowerY + by) * 0.5f, 34.0f, 16.0f, "Consolas", 11.2f, teal);
 
         DrawBox(dc, w * 0.52f, topY + 8.0f, w * 0.45f, panelH - 16.0f, teal,
             "双直角共高设 h 建方程通法",
-            "• 设塔高 AB = h（保留精确根式，最后再近似！）\n• Rt△ABD：BD = h / tan60° = (√3/3)h\n• Rt△ABC：BC = h / tan30° = √3·h\n• 母子型作差：BC - BD = 40\n  ⇒ (2√3/3)h = 40 ⇒ h = 20√3 m ✓");
-        StepReasoningPanel.Render(dc, 14.0f, h - 46.0f, w - 28.0f, 34.0f, 12, s.CurrentStage, "母子型作差 h(cot30°-cot60°)=d ⇒ h = 20√3", true, "精确测高 ✓");
+            "• 设塔高 AB = h（保留精确根式，最后再近似！）\n• Rt△ABD：BD = h / tan60° = (√3/3)h\n• Rt△ABC：BC = h / tan30° = √3·h\n• 母子型作差：BC - BD = 40\n  ⇒ (2√3/3)h = 40 ⇒ h = 20√3 m");
+        StepReasoningPanel.Render(dc, 14.0f, h - 46.0f, w - 28.0f, 34.0f, 12, s.CurrentStage, "母子型作差 h(cot30°-cot60°)=d ⇒ h = 20√3", true, "精确测高");
     }
 
-    // ZK-M06: 二次函数铅锤高面积最值 (y=-x²+2x+3 与直线 y=-x+3 间 △PAB 最大面积 = 8)
+    // ZK-M06: 二次函数铅锤高面积最值 (y=-x²+3x+4 与直线 y=-x+4 间 △PAB 最大面积 = 8)
     private static void RenderZk06(DrawingContext dc, MathDiagramStage s, float w, float h)
     {
         uint cyan = ParseUtil.ParseColor("#FF38E2FF");
@@ -221,8 +221,6 @@ public class MathGrade9DiagramRenderer
         float ox = w * 0.16f; float oy = topY + panelH - 36.0f; float ux = 38.0f; float uy = 24.0f;
         dc.DrawLine(28.0f, oy, w * 0.48f, oy, ink, 1.6f);
         dc.DrawLine(ox, topY + 14.0f, ox, topY + panelH - 12.0f, ink, 1.6f);
-        // Plot parabola y = -x² + 4x (passes (0,0), (2,4), (4,0)) & chord (0,0)-(4,0) or y=-x²+2x+3 chord (0,3)-(3,0)
-        // Use clean parabola y = -x² + 4x with chord A(0,0) to B(4,0) or shifted chord y = -x + 4 -> intersections (0,4)? No: y=-x²+3x+4 & chord y=-x+4 -> ints (0,4) and (4,0), diff = -x²+4x, max=4 at x=2 -> S = 1/2 * 4 * 4 = 8!
         int st = 20; int i = 0;
         while (i < st)
         {
@@ -247,8 +245,8 @@ public class MathGrade9DiagramRenderer
 
         DrawBox(dc, w * 0.52f, topY + 8.0f, w * 0.45f, panelH - 16.0f, teal,
             "铅锤高万能公式（S = ½·w·h）",
-            "• 抛物线 y=-x²+3x+4 与直线 y=-x+4\n  交于 A(0,4)、B(4,0) ⇒ 水平宽 w = 4\n• 设 P(t,-t²+3t+4), Q(t,-t+4) (0<t<4)\n• 铅锤高 PQ = -t²+4t = -(t-2)² + 4\n• t = 2 时最大 h=4 ⇒ S_max = ½×4×4 = 8 ✓");
-        StepReasoningPanel.Render(dc, 14.0f, h - 46.0f, w - 28.0f, 34.0f, 12, s.CurrentStage, "S△PAB = ½·水平宽·(y_P - y_Q) · 配方 t=2 得 S_max = 8", true, "面积最值 = 8 ✓");
+            "• 抛物线 y=-x²+3x+4 与直线 y=-x+4\n  交于 A(0,4)、B(4,0) ⇒ 水平宽 w = 4\n• 设 P(t,-t²+3t+4), Q(t,-t+4) (0<t<4)\n• 铅锤高 PQ = -t²+4t = -(t-2)² + 4\n• t = 2 时最大 h=4 ⇒ S_max = ½×4×4 = 8");
+        StepReasoningPanel.Render(dc, 14.0f, h - 46.0f, w - 28.0f, 34.0f, 12, s.CurrentStage, "S△PAB = ½·水平宽·(y_P - y_Q) · 配方 t=2 得 S_max = 8", true, "面积最值 = 8");
     }
 
     // ZK-M07: 二次函数几何存在性（直角「两线一圆」+ 平行四边形对角线中点平移 3 解）
@@ -280,7 +278,7 @@ public class MathGrade9DiagramRenderer
         DrawBox(dc, w * 0.52f, topY + 8.0f, w * 0.45f, panelH - 16.0f, s.CounterExampleOn ? red : teal,
             "三大几何存在性口诀表",
             "• 等腰三角形：两圆一线（圆A、圆B、中垂线）\n• 直角三角形：两线一圆（过A/B垂线 + 直径圆）\n• 平行四边形（已知三定点 A,B,C 求第四点 D）：\n  按谁作对角线分 3 类中点平移公式：\n  D1=A+B-C、D2=A+C-B、D3=B+C-A（共 3 解！）");
-        StepReasoningPanel.Render(dc, 14.0f, h - 46.0f, w - 28.0f, 34.0f, 12, s.CurrentStage, "直角「两线一圆」 · 平行四边形三对角线中点公式（3 解）", !s.CounterExampleOn, "存在性全齐 ✓");
+        StepReasoningPanel.Render(dc, 14.0f, h - 46.0f, w - 28.0f, 34.0f, 12, s.CurrentStage, "直角「两线一圆」 · 平行四边形三对角线中点公式（3 解）", !s.CounterExampleOn, "存在性全齐");
     }
 
     // ZK-M08: 江苏中考最值终极三杰：胡不归 (PA + ½PB) & 瓜豆/阿氏圆
@@ -308,13 +306,13 @@ public class MathGrade9DiagramRenderer
         dc.DrawLine(bx, by, px, by, red, 2.0f);
         dc.FillEllipse(ax, ay, 5.0f, 5.0f, teal); dc.FillEllipse(bx, by, 5.0f, 5.0f, amber); dc.FillEllipse(px, by, 4.5f, 4.5f, ink);
         dc.DrawText("A", ax + 6.0f, ay - 10.0f, 20.0f, 16.0f, "Consolas", 11.2f, teal);
-        dc.DrawText("B(∠=30°)", bx - 22.0f, by + 8.0f, 64.0f, 16.0f, "Consolas", 10.4f, amber);
+        dc.DrawText("B(∠=30°)", bx - 22.0f, by + 8.0f, 64.0f, 16.0f, "Droid Sans Fallback", 10.4f, amber);
         dc.DrawText("P(动点)", px + 4.0f, by - 18.0f, 58.0f, 16.0f, "Droid Sans Fallback", 10.4f, ink);
-        dc.DrawText("PH=½PB", hx - 48.0f, hy + 4.0f, 58.0f, 16.0f, "Consolas", 10.4f, teal);
+        dc.DrawText("PH=½PB", hx - 48.0f, hy + 4.0f, 58.0f, 16.0f, "Droid Sans Fallback", 10.4f, teal);
 
         DrawBox(dc, w * 0.52f, topY + 8.0f, w * 0.45f, panelH - 16.0f, teal,
             "带系数加权最值与轨迹三绝",
             "1. 胡不归（P在直线上, k<1）：作锐角 sinθ=k，\n   把 k·PB 化为垂线段 PH，垂线段最短！\n   （如 AB=4, ∠=60° ⇒ PA+½PB ≥ 2√3）\n2. 阿氏圆（P在定圆上）：找点 Q 使 OP/r=r/OQ=k\n   构母子相似转化 k·PB = PQ！\n3. 瓜豆原理：主从定角定比 ⇒ 轨迹同形！");
-        StepReasoningPanel.Render(dc, 14.0f, h - 46.0f, w - 28.0f, 34.0f, 12, s.CurrentStage, "胡不归 sinθ=k · 阿氏圆母子相似 · 瓜豆主从同轨", true, "中考终极最值 ✓");
+        StepReasoningPanel.Render(dc, 14.0f, h - 46.0f, w - 28.0f, 34.0f, 12, s.CurrentStage, "胡不归 sinθ=k · 阿氏圆母子相似 · 瓜豆主从同轨", true, "中考终极最值");
     }
 }

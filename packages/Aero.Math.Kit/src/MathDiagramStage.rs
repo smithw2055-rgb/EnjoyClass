@@ -4,16 +4,16 @@ import Aero.Native;
 import Aero.UI;
 import RealScript.Math;
 
-// Controlled 4-layer dynamic vector diagram stage for Grade-8 Fall Math (Ch1-Ch5).
+// Controlled 4-layer dynamic vector diagram stage for Grade-8/9 Math.
 // Layer 0: Base figure / coordinate grid
 // Layer 1: Clue decode highlight
 // Layer 2: Auxiliary line reveal / red dead-end counter-example frame
 // Layer 3: Multi-case pose toggle (Case A / Case B) & single pose parameter slider
 public class MathDiagramStage : CustomDrawElement
 {
-    public int Chapter { get; set; } = 1;       // 1..11
+    public int Chapter { get; set; } = 1;       // 1..12
     public int SubMode { get; set; } = 0;       // 0..4 within chapter
-    public int CapstoneId { get; set; } = 0;    // 0=Sync Lesson, 1..9=G8A Capstones, 10..15=G8B Capstones
+    public int CapstoneId { get; set; } = 0;    // 0=Sync Lesson, 1..9=G8A, 10..15=G8B, 16..23=G9 Zhongkao
     public int CurrentStage { get; set; } = 1;  // 1..4
     public float PoseParam { get; set; } = 0.0f; // 0.0..1.0
     public bool ClueHighlight { get; set; } = true;
@@ -28,7 +28,7 @@ public class MathDiagramStage : CustomDrawElement
     public int UnlockStage()
     {
         if (Chapter <= 1) { return 1; }
-        if (Chapter >= 11) { return 11; }
+        if (Chapter >= 12) { return 12; }
         return Chapter;
     }
 

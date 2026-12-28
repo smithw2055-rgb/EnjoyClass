@@ -33,6 +33,6 @@ public class StepReasoningPanel
         dc.DrawText(toolInfo, x + 216.0f, y + 11.0f, w - 348.0f, 18.0f, "Droid Sans Fallback", 11.2f, ink);
 
         dc.FillRoundedRect(x + w - 124.0f, y + 6.0f, 116.0f, h - 12.0f, 5.0f, 5.0f, passed ? ParseUtil.ParseColor("#2E3FE0C0") : ParseUtil.ParseColor("#33438BFF"));
-        dc.DrawText(statusTag != "" ? statusTag : (passed ? "验真通过 ✓" : "分步拆解中"), x + w - 118.0f, y + 11.0f, 106.0f, 18.0f, "Droid Sans Fallback", 10.6f, passed ? teal : muted);
+        dc.DrawText(statusTag != "" ? statusTag : (passed ? "验真通过" : "分步拆解中"), x + w - 118.0f, y + 11.0f, 106.0f, 18.0f, "Droid Sans Fallback", 10.6f, passed ? teal : muted);
     }
 }

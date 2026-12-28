@@ -68,15 +68,15 @@ public class ChemZhongkaoCanvas : CustomDrawElement
 
     private void DrawPitfallBanner(DrawingContext dc, float w, float h)
     {
-        string msg = "⚠ 易错陷阱：";
-        if (ModelIndex == 0) { msg = "⚠ 反例陷阱：Na₂CO₃ 绝不能加在 BaCl₂ 之前；且必须先过滤 4 种沉淀后再加稀盐酸！"; }
-        else if (ModelIndex == 1) { msg = "⚠ 反例陷阱：必须「先除杂(NaHCO₃)后干燥(浓H₂SO₄)」；排水法集气一律「短进长出」！"; }
-        else if (ModelIndex == 2) { msg = "⚠ 反例陷阱：3CO + Fe₂O₃ =高温= 2Fe + 3CO₂ 中反应物已有气体，CO₂ 绝不标 ↑ 且条件写高温！"; }
-        else if (ModelIndex == 3) { msg = "⚠ 反例陷阱：滤液呈蓝色时仍可能不含 AgNO₃；Fe 换 Ag 和 Cu 均使溶液质量减小！"; }
-        else if (ModelIndex == 4) { msg = "⚠ 反例陷阱：60g 甲入 50g 水仅溶 55g，溶液质量 105g（不是 110g）；熟石灰升温才析晶！"; }
-        else if (ModelIndex == 5) { msg = "⚠ 反例陷阱：检验部分变质严禁用 Ca(OH)₂（新生成 NaOH 干扰），且 CaCl₂ 必须注明「过量」！"; }
-        else if (ModelIndex == 6) { msg = "⚠ 反例陷阱：横坐标是「加酸质量」时起始段重合；HCl+CuCl₂ 加 NaOH 起点必须有一段 0 沉淀平台！"; }
-        else { msg = "⚠ 反例陷阱：算滤液质量分数时分母必须扣掉 2.5g 不溶杂质（105.6g 而非 108.1g）！"; }
+        string msg = "[警示] 易错陷阱：";
+        if (ModelIndex == 0) { msg = "[警示] 反例陷阱：Na₂CO₃ 绝不能加在 BaCl₂ 之前；且必须先过滤 4 种沉淀后再加稀盐酸！"; }
+        else if (ModelIndex == 1) { msg = "[警示] 反例陷阱：必须「先除杂(NaHCO₃)后干燥(浓H₂SO₄)」；排水法集气一律「短进长出」！"; }
+        else if (ModelIndex == 2) { msg = "[警示] 反例陷阱：3CO + Fe₂O₃ =高温= 2Fe + 3CO₂ 中反应物已有气体，CO₂ 绝不标 ↑ 且条件写高温！"; }
+        else if (ModelIndex == 3) { msg = "[警示] 反例陷阱：滤液呈蓝色时仍可能不含 AgNO₃；Fe 换 Ag 和 Cu 均使溶液质量减小！"; }
+        else if (ModelIndex == 4) { msg = "[警示] 反例陷阱：60g 甲入 50g 水仅溶 55g，溶液质量 105g（不是 110g）；熟石灰升温才析晶！"; }
+        else if (ModelIndex == 5) { msg = "[警示] 反例陷阱：检验部分变质严禁用 Ca(OH)₂（新生成 NaOH 干扰），且 CaCl₂ 必须注明「过量」！"; }
+        else if (ModelIndex == 6) { msg = "[警示] 反例陷阱：横坐标是「加酸质量」时起始段重合；HCl+CuCl₂ 加 NaOH 起点必须有一段 0 沉淀平台！"; }
+        else { msg = "[警示] 反例陷阱：算滤液质量分数时分母必须扣掉 2.5g 不溶杂质（105.6g 而非 108.1g）！"; }
 
         dc.FillRoundedRect(12.0f, h - 36.0f, w - 24.0f, 28.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#E84A1424"));
         dc.StrokeRoundedRect(12.0f, h - 36.0f, w - 24.0f, 28.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FFFF5C77"), 1.3f);
@@ -182,8 +182,8 @@ public class ChemZhongkaoCanvas : CustomDrawElement
         dc.StrokeRoundedRect(x2, by, bw, bh, 8.0f, 8.0f, teal, 1.6f);
         dc.DrawLine(x2 + bw * 0.30f, by - 14.0f, x2 + bw * 0.30f, by + bh * 0.82f, CaseIndex == 0 ? teal : ink, 2.2f);
         dc.DrawLine(x2 + bw * 0.72f, by - 14.0f, x2 + bw * 0.72f, by + bh * 0.22f, CaseIndex == 1 ? teal : ink, 2.2f);
-        dc.DrawText("a长", x2 + bw * 0.14f, by - 26.0f, 34.0f, 16.0f, "Consolas", 10.5f, teal, HorizontalAlignment.Center, VerticalAlignment.Center);
-        dc.DrawText("b短", x2 + bw * 0.58f, by - 26.0f, 34.0f, 16.0f, "Consolas", 10.5f, purp, HorizontalAlignment.Center, VerticalAlignment.Center);
+        dc.DrawText("a长", x2 + bw * 0.14f, by - 26.0f, 34.0f, 16.0f, "Droid Sans Fallback", 10.5f, teal, HorizontalAlignment.Center, VerticalAlignment.Center);
+        dc.DrawText("b短", x2 + bw * 0.58f, by - 26.0f, 34.0f, 16.0f, "Droid Sans Fallback", 10.5f, purp, HorizontalAlignment.Center, VerticalAlignment.Center);
         dc.DrawText(CaseIndex == 0 ? "③ 空瓶集 CO₂\na 进 b 出" : "③ 装满水集气\nb 进 a 出水", x2 + 4.0f, by + bh * 0.52f, bw - 8.0f, 36.0f, "Droid Sans Fallback", 10.6f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
 
         // Bubble animation
@@ -221,7 +221,7 @@ public class ChemZhongkaoCanvas : CustomDrawElement
         dc.DrawText("高温", cxL + 46.0f, yTop - 20.0f, cxM - cxL - 90.0f, 18.0f, "Droid Sans Fallback", 10.4f, amber, HorizontalAlignment.Center, VerticalAlignment.Center);
 
         DrawArrow(dc, cxL, yTop + 18.0f, cxL, yBot - 18.0f, teal, 1.6f);
-        dc.DrawText("CaO+H₂O", cxL - 62.0f, (yTop + yBot) * 0.5f - 9.0f, 58.0f, 18.0f, "Consolas", 9.8f, teal, HorizontalAlignment.Right, VerticalAlignment.Center);
+        dc.DrawText("CaO+H₂O", cxL - 62.0f, (yTop + yBot) * 0.5f - 9.0f, 58.0f, 18.0f, "Droid Sans Fallback", 9.8f, teal, HorizontalAlignment.Right, VerticalAlignment.Center);
 
         DrawArrow(dc, cxM, yTop + 18.0f, cxM, yBot - 18.0f, amber, 1.8f);
         dc.DrawText("+C(黑)高温", cxM + 4.0f, (yTop + yBot) * 0.5f - 9.0f, 70.0f, 18.0f, "Droid Sans Fallback", 10.0f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
@@ -230,7 +230,7 @@ public class ChemZhongkaoCanvas : CustomDrawElement
         dc.DrawText("+Fe₂O₃高温", cxM + 40.0f, yBot - 20.0f, cxR - cxM - 84.0f, 18.0f, "Droid Sans Fallback", 10.0f, red, HorizontalAlignment.Center, VerticalAlignment.Center);
 
         DrawArrow(dc, cxR, yTop + 18.0f, cxR, yBot - 18.0f, red, 1.6f);
-        dc.DrawText("3CO + Fe₂O₃ ==(高温)== 2Fe + 3CO₂（工业高炉炼铁核心）", 20.0f, h - 54.0f, w - 40.0f, 18.0f, "Consolas", 11.0f, cyan, HorizontalAlignment.Center, VerticalAlignment.Center);
+        dc.DrawText("3CO + Fe₂O₃ ==(高温)== 2Fe + 3CO₂（工业高炉炼铁核心）", 20.0f, h - 54.0f, w - 40.0f, 18.0f, "Droid Sans Fallback", 11.0f, cyan, HorizontalAlignment.Center, VerticalAlignment.Center);
     }
 
     private void DrawNodeBox(DrawingContext dc, float x, float y, float bw, float bh, string label, uint stroke, uint ink)
@@ -268,7 +268,7 @@ public class ChemZhongkaoCanvas : CustomDrawElement
         dc.DrawText("段② 再换 Cu\n(溶液质量↑)", p1, ay - 34.0f, p2 - p1, 28.0f, "Droid Sans Fallback", 10.4f, cyan, HorizontalAlignment.Center, VerticalAlignment.Center);
         dc.DrawText("段③ Zn 过量\n(加HCl冒泡!)", p2, ay - 34.0f, ax1 - p2, 28.0f, "Droid Sans Fallback", 10.4f, teal, HorizontalAlignment.Center, VerticalAlignment.Center);
 
-        dc.DrawText("Ag⁺耗尽", p1 - 30.0f, ay + 10.0f, 60.0f, 18.0f, "Consolas", 10.2f, amber, HorizontalAlignment.Center, VerticalAlignment.Center);
+        dc.DrawText("Ag⁺耗尽", p1 - 30.0f, ay + 10.0f, 60.0f, 18.0f, "Droid Sans Fallback", 10.2f, amber, HorizontalAlignment.Center, VerticalAlignment.Center);
         dc.DrawText("Cu²⁺耗尽(无色)", p2 - 46.0f, ay + 10.0f, 92.0f, 18.0f, "Droid Sans Fallback", 10.2f, teal, HorizontalAlignment.Center, VerticalAlignment.Center);
 
         // Highlight selected case
@@ -306,7 +306,7 @@ public class ChemZhongkaoCanvas : CustomDrawElement
         DrawArrow(dc, ox, oy, ox, oy - ch, ink, 1.6f);
         DrawArrow(dc, ox, oy, ox + cw, oy, ink, 1.6f);
         dc.DrawText("S/g", ox - 36.0f, oy - ch - 4.0f, 34.0f, 18.0f, "Consolas", 10.5f, ink, HorizontalAlignment.Right, VerticalAlignment.Center);
-        dc.DrawText("t/°C", ox + cw - 12.0f, oy + 4.0f, 36.0f, 18.0f, "Consolas", 10.5f, ink, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("t/°C", ox + cw - 12.0f, oy + 4.0f, 36.0f, 18.0f, "Droid Sans Fallback", 10.5f, ink, HorizontalAlignment.Left, VerticalAlignment.Center);
 
         float x20 = ox + cw * 0.28f;
         float x60 = ox + cw * 0.82f;
@@ -325,10 +325,10 @@ public class ChemZhongkaoCanvas : CustomDrawElement
         dc.FillEllipse(x60, yA60, 4.5f, 4.5f, amber);
         dc.FillEllipse(x20, yB20, 4.5f, 4.5f, cyan);
         dc.FillEllipse(x60, yB60, 4.5f, 4.5f, cyan);
-        dc.DrawText("甲(110g)", x60 - 16.0f, yA60 - 20.0f, 68.0f, 18.0f, "Consolas", 10.2f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("乙(38g)", x60 - 8.0f, yB60 - 20.0f, 56.0f, 18.0f, "Consolas", 10.2f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("20°C", x20 - 18.0f, oy + 4.0f, 36.0f, 16.0f, "Consolas", 10.0f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
-        dc.DrawText("60°C", x60 - 18.0f, oy + 4.0f, 36.0f, 16.0f, "Consolas", 10.0f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
+        dc.DrawText("甲(110g)", x60 - 16.0f, yA60 - 20.0f, 68.0f, 18.0f, "Droid Sans Fallback", 10.2f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("乙(38g)", x60 - 8.0f, yB60 - 20.0f, 56.0f, 18.0f, "Droid Sans Fallback", 10.2f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("20°C", x20 - 18.0f, oy + 4.0f, 36.0f, 16.0f, "Droid Sans Fallback", 10.0f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
+        dc.DrawText("60°C", x60 - 18.0f, oy + 4.0f, 36.0f, 16.0f, "Droid Sans Fallback", 10.0f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
 
         float rx = ox + cw + 24.0f;
         float rw = w - rx - 18.0f;
@@ -336,9 +336,9 @@ public class ChemZhongkaoCanvas : CustomDrawElement
         dc.StrokeRoundedRect(rx, 24.0f, rw, h - 72.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FF384C72"), 1.0f);
         dc.DrawText("溶解度定量速算卡", rx + 10.0f, 32.0f, rw - 20.0f, 20.0f, "Droid Sans Fallback", 12.0f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
         dc.DrawText("60°C 50g水最多溶甲：55g", rx + 10.0f, 60.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.8f, ink, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("加60g甲 → 溶液=105g (剩5g)", rx + 10.0f, 84.0f, rw - 20.0f, 18.0f, "Consolas", 10.6f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("加60g甲 → 溶液=105g (剩5g)", rx + 10.0f, 84.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.6f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
         dc.DrawText("60→20°C 降温：析晶 甲 > 乙", rx + 10.0f, 112.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.8f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("20°C 饱和 ω：乙(36) > 甲(30)", rx + 10.0f, 136.0f, rw - 20.0f, 18.0f, "Consolas", 10.6f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("20°C 饱和 ω：乙(36) > 甲(30)", rx + 10.0f, 136.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.6f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
         dc.DrawText("提纯甲(含少乙)：降温结晶", rx + 10.0f, 162.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.8f, ink, HorizontalAlignment.Left, VerticalAlignment.Center);
     }
 
@@ -363,7 +363,7 @@ public class ChemZhongkaoCanvas : CustomDrawElement
         dc.FillRoundedRect(t1x + 3.0f, ty + th * 0.45f, 48.0f, th * 0.52f, 12.0f, 12.0f, ParseUtil.ParseColor("#66DCEBFF"));
         dc.FillRoundedRect(t1x + 5.0f, ty + th * 0.80f, 44.0f, th * 0.16f, 8.0f, 8.0f, ParseUtil.ParseColor("#DDFFFFFF"));
         dc.StrokeRoundedRect(t1x, ty, 54.0f, th, 16.0f, 16.0f, cyan, 1.6f);
-        dc.DrawText("① 加过量\n" + (CaseIndex == 0 ? "CaCl₂" : "Ca(OH)₂"), t1x - 16.0f, ty - 2.0f, 86.0f, 36.0f, "Consolas", 10.5f, CaseIndex == 0 ? amber : red, HorizontalAlignment.Center, VerticalAlignment.Center);
+        dc.DrawText("① 加过量\n" + (CaseIndex == 0 ? "CaCl₂" : "Ca(OH)₂"), t1x - 16.0f, ty - 2.0f, 86.0f, 36.0f, "Droid Sans Fallback", 10.5f, CaseIndex == 0 ? amber : red, HorizontalAlignment.Center, VerticalAlignment.Center);
         dc.DrawText("白沉淀\nCaCO₃↓", t1x - 8.0f, ty + th * 0.52f, 70.0f, 34.0f, "Droid Sans Fallback", 10.0f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
 
         DrawArrow(dc, t1x + 64.0f, ty + th * 0.48f, t2x - 10.0f, ty + th * 0.48f, teal, 2.0f);
@@ -462,7 +462,7 @@ public class ChemZhongkaoCanvas : CustomDrawElement
         // Total before = 112.5g
         dc.FillRoundedRect(bx, y1, bw, 28.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF1B3452"));
         dc.StrokeRoundedRect(bx, y1, bw, 28.0f, 6.0f, 6.0f, cyan, 1.3f);
-        dc.DrawText("反应前总质量：12.5 g 样品 + 100.0 g 稀盐酸 = 112.5 g", bx + 10.0f, y1 + 4.0f, bw - 20.0f, 20.0f, "Consolas", 11.0f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
+        dc.DrawText("反应前总质量：12.5 g 样品 + 100.0 g 稀盐酸 = 112.5 g", bx + 10.0f, y1 + 4.0f, bw - 20.0f, 20.0f, "Droid Sans Fallback", 11.0f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
 
         // Split after = 105.6g filtrate + 2.5g impurity + 4.4g CO2
         float y2 = 94.0f;
@@ -476,11 +476,11 @@ public class ChemZhongkaoCanvas : CustomDrawElement
 
         dc.DrawText("反应后滤液 105.6g (含CaCl₂ 11.1g)", bx + 6.0f, y2 + 6.0f, wFilt - 12.0f, 20.0f, "Droid Sans Fallback", 10.8f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
         dc.DrawText("杂质2.5g", bx + wFilt, y2 + 6.0f, wImp, 20.0f, "Droid Sans Fallback", 9.8f, amber, HorizontalAlignment.Center, VerticalAlignment.Center);
-        dc.DrawText("CO₂ 4.4g↑", bx + wFilt + wImp, y2 + 6.0f, wGas, 20.0f, "Consolas", 9.8f, ParseUtil.ParseColor("#FFFFD6DC"), HorizontalAlignment.Center, VerticalAlignment.Center);
+        dc.DrawText("CO₂ 4.4g↑", bx + wFilt + wImp, y2 + 6.0f, wGas, 20.0f, "Droid Sans Fallback", 9.8f, ParseUtil.ParseColor("#FFFFD6DC"), HorizontalAlignment.Center, VerticalAlignment.Center);
 
         dc.FillRoundedRect(bx, 138.0f, bw, h - 180.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#AA131C33"));
         dc.StrokeRoundedRect(bx, 138.0f, bw, h - 180.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FF384C72"), 1.0f);
-        dc.DrawText("① 差量求气体：m(CO₂) = 112.5 - 108.1 = 4.4 g → m(CaCO₃)=10g，纯度 = 80%", bx + 10.0f, 146.0f, bw - 20.0f, 18.0f, "Consolas", 10.8f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("② 滤液分母扣杂质：108.1 - 2.5 = 105.6 g → ω(CaCl₂) = 11.1 / 105.6 ≈ 10.5%", bx + 10.0f, 170.0f, bw - 20.0f, 18.0f, "Consolas", 10.8f, red, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("① 差量求气体：m(CO₂) = 112.5 - 108.1 = 4.4 g → m(CaCO₃)=10g，纯度 = 80%", bx + 10.0f, 146.0f, bw - 20.0f, 18.0f, "Droid Sans Fallback", 10.8f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("② 滤液分母扣杂质：108.1 - 2.5 = 105.6 g → ω(CaCl₂) = 11.1 / 105.6 ≈ 10.5%", bx + 10.0f, 170.0f, bw - 20.0f, 18.0f, "Droid Sans Fallback", 10.8f, red, HorizontalAlignment.Left, VerticalAlignment.Center);
     }
 }

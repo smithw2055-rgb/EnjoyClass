@@ -72,15 +72,15 @@ public class PhysicsZhongkaoCanvas : CustomDrawElement
 
     private void DrawPitfallBanner(DrawingContext dc, float w, float h)
     {
-        string msg = "⚠ 易错陷阱：";
-        if (ModelIndex == 0) { msg = "⚠ 反例陷阱：误以为石块扔水里液面上升！实际 V_排 从 600 cm³ 降至 200 cm³ → 液面下降 Δh=2 cm"; }
-        else if (ModelIndex == 1) { msg = "⚠ 反例陷阱：圆台/叠加物绝不能直接套 p=ρgh；水平切去厚度必须校验 Δh < min(L_A, L_B)"; }
-        else if (ModelIndex == 2) { msg = "⚠ 反例陷阱：水中打捞有用功是 (G-F_浮)h 而非 Gh；绳端功率 v_绳 = n·v_物 切勿漏乘 n"; }
-        else if (ModelIndex == 3) { msg = "⚠ 反例陷阱：必须先看电压表测 R_2 还是测 R_1！若改测 R_1，满偏限制的是最大电流而非最大阻值"; }
-        else if (ModelIndex == 4) { msg = "⚠ 反例陷阱：高温挡并联总功率 P_高 = P_1 + P_2，绝不能直接用 R_2 = U²/P_高 计算支路阻值！"; }
-        else if (ModelIndex == 5) { msg = "⚠ 反例陷阱：第二步切换开关必须「保持滑片位置不动」；且测小灯泡功率严禁求平均值！"; }
-        else if (ModelIndex == 6) { msg = "⚠ 反例陷阱：顶杆给浮子向下的反作用力，故 F_浮 = G + F（不是 F - G）；注意是否含线圈电阻"; }
-        else { msg = "⚠ 反例陷阱：72 km/h 必须换算为 20 m/s；标准大气压下水沸腾最高 100 °C，不可算出 110 °C！"; }
+        string msg = "[警示] 易错陷阱：";
+        if (ModelIndex == 0) { msg = "[警示] 反例陷阱：误以为石块扔水里液面上升！实际 V_排 从 600 cm³ 降至 200 cm³ → 液面下降 Δh=2 cm"; }
+        else if (ModelIndex == 1) { msg = "[警示] 反例陷阱：圆台/叠加物绝不能直接套 p=ρgh；水平切去厚度必须校验 Δh < min(L_A, L_B)"; }
+        else if (ModelIndex == 2) { msg = "[警示] 反例陷阱：水中打捞有用功是 (G-F_浮)h 而非 Gh；绳端功率 v_绳 = n·v_物 切勿漏乘 n"; }
+        else if (ModelIndex == 3) { msg = "[警示] 反例陷阱：必须先看电压表测 R_2 还是测 R_1！若改测 R_1，满偏限制的是最大电流而非最大阻值"; }
+        else if (ModelIndex == 4) { msg = "[警示] 反例陷阱：高温挡并联总功率 P_高 = P_1 + P_2，绝不能直接用 R_2 = U²/P_高 计算支路阻值！"; }
+        else if (ModelIndex == 5) { msg = "[警示] 反例陷阱：第二步切换开关必须「保持滑片位置不动」；且测小灯泡功率严禁求平均值！"; }
+        else if (ModelIndex == 6) { msg = "[警示] 反例陷阱：顶杆给浮子向下的反作用力，故 F_浮 = G + F（不是 F - G）；注意是否含线圈电阻"; }
+        else { msg = "[警示] 反例陷阱：72 km/h 必须换算为 20 m/s；标准大气压下水沸腾最高 100 °C，不可算出 110 °C！"; }
 
         dc.FillRoundedRect(12.0f, h - 36.0f, w - 24.0f, 28.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#E847151E"));
         dc.StrokeRoundedRect(12.0f, h - 36.0f, w - 24.0f, 28.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FFFF5C77"), 1.3f);
@@ -134,14 +134,14 @@ public class PhysicsZhongkaoCanvas : CustomDrawElement
             {
                 DrawArrow(dc, stX - 24.0f, boatY + 18.0f, stX - 24.0f, boatY - 22.0f, teal, 2.0f);
                 DrawArrow(dc, stX + 24.0f, boatY - 8.0f, stX + 24.0f, boatY + 26.0f, amber, 2.0f);
-                dc.DrawText("F_浮1=G_石=6N", stX - 96.0f, boatY - 30.0f, 110.0f, 18.0f, "Consolas", 11.0f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
+                dc.DrawText("F_浮1=G_石=6N", stX - 96.0f, boatY - 30.0f, 110.0f, 18.0f, "Droid Sans Fallback", 11.0f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
             }
             else
             {
                 DrawArrow(dc, bx + bw + 8.0f, by + bh * 0.30f, bx + bw + 8.0f, waterTop, amber, 2.0f);
-                dc.DrawText("Δh↓2cm", bx + bw + 14.0f, (by + bh * 0.30f + waterTop) * 0.5f - 9.0f, 80.0f, 18.0f, "Consolas", 11.5f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
+                dc.DrawText("Δh↓2cm", bx + bw + 14.0f, (by + bh * 0.30f + waterTop) * 0.5f - 9.0f, 80.0f, 18.0f, "Droid Sans Fallback", 11.5f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
                 DrawArrow(dc, stX, stY - 10.0f, stX, stY - 36.0f, teal, 1.8f);
-                dc.DrawText("F_浮2=2N", stX + 18.0f, stY - 30.0f, 80.0f, 18.0f, "Consolas", 10.8f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
+                dc.DrawText("F_浮2=2N", stX + 18.0f, stY - 30.0f, 80.0f, 18.0f, "Droid Sans Fallback", 10.8f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
             }
         }
 
@@ -151,11 +151,11 @@ public class PhysicsZhongkaoCanvas : CustomDrawElement
         dc.FillRoundedRect(rx, 24.0f, rw, h - 72.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#AA0E2133"));
         dc.StrokeRoundedRect(rx, 24.0f, rw, h - 72.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FF2A5278"), 1.0f);
         dc.DrawText(CaseIndex == 0 ? "状态①：石在船上（漂浮）" : "状态②：石沉水底（浸没）", rx + 10.0f, 32.0f, rw - 20.0f, 22.0f, "Droid Sans Fallback", 12.2f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("V_排1 = m/ρ_水 = 600 cm³", rx + 10.0f, 62.0f, rw - 20.0f, 20.0f, "Consolas", 11.2f, CaseIndex == 0 ? amber : ink, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("V_排2 = m/ρ_石 = 200 cm³", rx + 10.0f, 86.0f, rw - 20.0f, 20.0f, "Consolas", 11.2f, CaseIndex == 1 ? teal : ink, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("V_排1 = m/ρ_水 = 600 cm³", rx + 10.0f, 62.0f, rw - 20.0f, 20.0f, "Droid Sans Fallback", 11.2f, CaseIndex == 0 ? amber : ink, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("V_排2 = m/ρ_石 = 200 cm³", rx + 10.0f, 86.0f, rw - 20.0f, 20.0f, "Droid Sans Fallback", 11.2f, CaseIndex == 1 ? teal : ink, HorizontalAlignment.Left, VerticalAlignment.Center);
         dc.DrawText("ΔV_排 = 400 cm³ (减小)", rx + 10.0f, 114.0f, rw - 20.0f, 20.0f, "Droid Sans Fallback", 11.2f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("Δh = ΔV_排/S = 2 cm ↓", rx + 10.0f, 138.0f, rw - 20.0f, 20.0f, "Consolas", 11.4f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("Δp = ρ_水gΔh = 200 Pa", rx + 10.0f, 162.0f, rw - 20.0f, 20.0f, "Consolas", 11.4f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("Δh = ΔV_排/S = 2 cm ↓", rx + 10.0f, 138.0f, rw - 20.0f, 20.0f, "Droid Sans Fallback", 11.4f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("Δp = ρ_水gΔh = 200 Pa", rx + 10.0f, 162.0f, rw - 20.0f, 20.0f, "Droid Sans Fallback", 11.4f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
     }
 
     // ZK-P02: Cubes A & B cut comparison (Case 0: horizontal equal Δh, Case 1: equal Δm)
@@ -190,8 +190,8 @@ public class PhysicsZhongkaoCanvas : CustomDrawElement
         dc.DrawLine(aX - 10.0f, baseY - aSize + cutA, aX + aSize + 10.0f, baseY - aSize + cutA, ParseUtil.ParseColor("#FFFF5C77"), 1.6f);
         dc.DrawLine(bX - 10.0f, baseY - bSize + cutB, bX + bSize + 10.0f, baseY - bSize + cutB, ParseUtil.ParseColor("#FFFF5C77"), 1.6f);
 
-        dc.DrawText("A (L=0.2m, ρ)", aX, baseY - 24.0f, aSize, 20.0f, "Consolas", 10.5f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
-        dc.DrawText("B (0.1m, 2ρ)", bX - 10.0f, baseY - 22.0f, bSize + 20.0f, 20.0f, "Consolas", 10.2f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
+        dc.DrawText("A (L=0.2m, ρ)", aX, baseY - 24.0f, aSize, 20.0f, "Droid Sans Fallback", 10.5f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
+        dc.DrawText("B (0.1m, 2ρ)", bX - 10.0f, baseY - 22.0f, bSize + 20.0f, 20.0f, "Droid Sans Fallback", 10.2f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
 
         float rx = w * 0.64f;
         float rw = w * 0.33f;
@@ -199,18 +199,18 @@ public class PhysicsZhongkaoCanvas : CustomDrawElement
         dc.StrokeRoundedRect(rx, 24.0f, rw, h - 72.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FF2A5278"), 1.0f);
         dc.DrawText(CaseIndex == 0 ? "工况①：水平切等厚 Δh" : "工况②：水平切等重 Δm", rx + 10.0f, 32.0f, rw - 20.0f, 22.0f, "Droid Sans Fallback", 12.0f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
         dc.DrawText("原压强相等：p_A = p_B", rx + 10.0f, 60.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 11.2f, ink, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("ρ_A : ρ_B = L_B : L_A = 1:2", rx + 10.0f, 84.0f, rw - 20.0f, 18.0f, "Consolas", 11.0f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("ρ_A : ρ_B = L_B : L_A = 1:2", rx + 10.0f, 84.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 11.0f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
         if (CaseIndex == 0)
         {
-            dc.DrawText("Δp = ρgΔh ∝ ρ", rx + 10.0f, 112.0f, rw - 20.0f, 18.0f, "Consolas", 11.2f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
-            dc.DrawText("Δp_A : Δp_B = 1 : 2", rx + 10.0f, 136.0f, rw - 20.0f, 18.0f, "Consolas", 11.6f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
-            dc.DrawText("剩余：p_A'(3000) > p_B'(2000)", rx + 10.0f, 160.0f, rw - 20.0f, 18.0f, "Consolas", 10.6f, ink, HorizontalAlignment.Left, VerticalAlignment.Center);
+            dc.DrawText("Δp = ρgΔh ∝ ρ", rx + 10.0f, 112.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 11.2f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
+            dc.DrawText("Δp_A : Δp_B = 1 : 2", rx + 10.0f, 136.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 11.6f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
+            dc.DrawText("剩余：p_A'(3000) > p_B'(2000)", rx + 10.0f, 160.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.6f, ink, HorizontalAlignment.Left, VerticalAlignment.Center);
         }
         else
         {
-            dc.DrawText("Δp = Δmg/S ∝ 1/S", rx + 10.0f, 112.0f, rw - 20.0f, 18.0f, "Consolas", 11.2f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
-            dc.DrawText("S_A = 4 S_B → Δp_A < Δp_B", rx + 10.0f, 136.0f, rw - 20.0f, 18.0f, "Consolas", 11.0f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
-            dc.DrawText("剩余：p_A' > p_B'", rx + 10.0f, 160.0f, rw - 20.0f, 18.0f, "Consolas", 11.4f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
+            dc.DrawText("Δp = Δmg/S ∝ 1/S", rx + 10.0f, 112.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 11.2f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
+            dc.DrawText("S_A = 4 S_B → Δp_A < Δp_B", rx + 10.0f, 136.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 11.0f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
+            dc.DrawText("剩余：p_A' > p_B'", rx + 10.0f, 160.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 11.4f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
         }
     }
 
@@ -256,7 +256,7 @@ public class PhysicsZhongkaoCanvas : CustomDrawElement
         if (AuxReveal && CaseIndex == 0)
         {
             DrawArrow(dc, cx - 34.0f, blkY + 24.0f, cx - 34.0f, blkY - 8.0f, cyan, 1.8f);
-            dc.DrawText("F_浮=200N", cx - 98.0f, blkY - 4.0f, 66.0f, 18.0f, "Consolas", 10.2f, cyan, HorizontalAlignment.Right, VerticalAlignment.Center);
+            dc.DrawText("F_浮=200N", cx - 98.0f, blkY - 4.0f, 66.0f, 18.0f, "Droid Sans Fallback", 10.2f, cyan, HorizontalAlignment.Right, VerticalAlignment.Center);
         }
 
         float rx = w * 0.56f;
@@ -264,10 +264,10 @@ public class PhysicsZhongkaoCanvas : CustomDrawElement
         dc.FillRoundedRect(rx, 24.0f, rw, h - 72.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#AA0E2133"));
         dc.StrokeRoundedRect(rx, 24.0f, rw, h - 72.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FF2A5278"), 1.0f);
         dc.DrawText(CaseIndex == 0 ? "阶段①：完全浸没水中打捞" : "阶段②：完全离水空中提升", rx + 10.0f, 32.0f, rw - 20.0f, 22.0f, "Droid Sans Fallback", 12.0f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("绳段 n = 3，G_动 = 120 N", rx + 10.0f, 60.0f, rw - 20.0f, 18.0f, "Consolas", 11.2f, ink, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText(CaseIndex == 0 ? "有效载荷 F_拉 = G-F_浮 = 400N" : "有效载荷 F_拉 = G = 600 N", rx + 10.0f, 86.0f, rw - 20.0f, 18.0f, "Consolas", 11.0f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText(CaseIndex == 0 ? "η_1 = 400/(400+120) ≈ 76.9%" : "η_2 = 600/(600+120) ≈ 83.3%", rx + 10.0f, 114.0f, rw - 20.0f, 18.0f, "Consolas", 11.2f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("P_2 = F_2·(3v_物) = 240×1.5 = 360W", rx + 10.0f, 142.0f, rw - 20.0f, 18.0f, "Consolas", 10.8f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("绳段 n = 3，G_动 = 120 N", rx + 10.0f, 60.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 11.2f, ink, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText(CaseIndex == 0 ? "有效载荷 F_拉 = G-F_浮 = 400N" : "有效载荷 F_拉 = G = 600 N", rx + 10.0f, 86.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 11.0f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText(CaseIndex == 0 ? "η_1 = 400/(400+120) ≈ 76.9%" : "η_2 = 600/(600+120) ≈ 83.3%", rx + 10.0f, 114.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 11.2f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("P_2 = F_2·(3v_物) = 240×1.5 = 360W", rx + 10.0f, 142.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.8f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
     }
 
     // ZK-P04: Dynamic circuit safety bounds (Case 0: I_max at R2=0, Case 1: U2_max=3V at R2=10)
@@ -300,14 +300,14 @@ public class PhysicsZhongkaoCanvas : CustomDrawElement
         float r1X = x0 + 34.0f;
         dc.FillRoundedRect(r1X, yTop - 11.0f, 64.0f, 22.0f, 3.0f, 3.0f, ParseUtil.ParseColor("#FF143252"));
         dc.StrokeRoundedRect(r1X, yTop - 11.0f, 64.0f, 22.0f, 3.0f, 3.0f, cyan, 1.6f);
-        dc.DrawText("R1=10Ω", r1X, yTop - 10.0f, 64.0f, 20.0f, "Consolas", 10.4f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
+        dc.DrawText("R1=10Ω", r1X, yTop - 10.0f, 64.0f, 20.0f, "Droid Sans Fallback", 10.4f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
 
         // R2 slider on top-right
         float r2X = r1X + 94.0f;
         float r2W = 80.0f;
         dc.FillRoundedRect(r2X, yTop - 11.0f, r2W, 22.0f, 3.0f, 3.0f, ParseUtil.ParseColor("#FF2A2616"));
         dc.StrokeRoundedRect(r2X, yTop - 11.0f, r2W, 22.0f, 3.0f, 3.0f, amber, 1.6f);
-        dc.DrawText("R2 (50Ω)", r2X, yTop - 10.0f, r2W, 20.0f, "Consolas", 10.2f, amber, HorizontalAlignment.Center, VerticalAlignment.Center);
+        dc.DrawText("R2 (50Ω)", r2X, yTop - 10.0f, r2W, 20.0f, "Droid Sans Fallback", 10.2f, amber, HorizontalAlignment.Center, VerticalAlignment.Center);
         float sliderX = CaseIndex == 0 ? (r2X + 8.0f) : (r2X + r2W * 0.45f);
         DrawArrow(dc, sliderX, yTop - 28.0f, sliderX, yTop - 11.0f, teal, 2.0f);
 
@@ -340,11 +340,11 @@ public class PhysicsZhongkaoCanvas : CustomDrawElement
         dc.FillRoundedRect(rx, 24.0f, rw, h - 72.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#AA0E2133"));
         dc.StrokeRoundedRect(rx, 24.0f, rw, h - 72.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FF2A5278"), 1.0f);
         dc.DrawText(CaseIndex == 0 ? "极限①：最大电流定 R2_min" : "极限②：V表满偏定 R2_max", rx + 10.0f, 32.0f, rw - 20.0f, 22.0f, "Droid Sans Fallback", 11.8f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("电流锁：I ≤ min(0.6, 1) = 0.6A", rx + 10.0f, 60.0f, rw - 20.0f, 18.0f, "Consolas", 10.8f, CaseIndex == 0 ? amber : ink, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("→ R2_min = 6/0.6 - 10 = 0 Ω", rx + 10.0f, 84.0f, rw - 20.0f, 18.0f, "Consolas", 10.8f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("电压锁：U2 ≤ 3V → U1 ≥ 3V", rx + 10.0f, 112.0f, rw - 20.0f, 18.0f, "Consolas", 10.8f, CaseIndex == 1 ? amber : ink, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("→ R2_max = 10 Ω (安全 0~10Ω)", rx + 10.0f, 136.0f, rw - 20.0f, 18.0f, "Consolas", 10.8f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("P1 范围：0.9 W ~ 3.6 W", rx + 10.0f, 162.0f, rw - 20.0f, 18.0f, "Consolas", 11.0f, ink, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("电流锁：I ≤ min(0.6, 1) = 0.6A", rx + 10.0f, 60.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.8f, CaseIndex == 0 ? amber : ink, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("→ R2_min = 6/0.6 - 10 = 0 Ω", rx + 10.0f, 84.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.8f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("电压锁：U2 ≤ 3V → U1 ≥ 3V", rx + 10.0f, 112.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.8f, CaseIndex == 1 ? amber : ink, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("→ R2_max = 10 Ω (安全 0~10Ω)", rx + 10.0f, 136.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.8f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("P1 范围：0.9 W ~ 3.6 W", rx + 10.0f, 162.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 11.0f, ink, HorizontalAlignment.Left, VerticalAlignment.Center);
     }
 
     // ZK-P05: 3-gear electric cooker (Case 0: High parallel, Case 1: Low series)
@@ -370,11 +370,11 @@ public class PhysicsZhongkaoCanvas : CustomDrawElement
 
             dc.FillRoundedRect(cx - 38.0f, cy - 43.0f, 76.0f, 22.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FF3B1A22"));
             dc.StrokeRoundedRect(cx - 38.0f, cy - 43.0f, 76.0f, 22.0f, 4.0f, 4.0f, red, 1.6f);
-            dc.DrawText("R1=100Ω", cx - 38.0f, cy - 42.0f, 76.0f, 20.0f, "Consolas", 10.6f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
+            dc.DrawText("R1=100Ω", cx - 38.0f, cy - 42.0f, 76.0f, 20.0f, "Droid Sans Fallback", 10.6f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
 
             dc.FillRoundedRect(cx - 38.0f, cy + 21.0f, 76.0f, 22.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FF3D2A14"));
             dc.StrokeRoundedRect(cx - 38.0f, cy + 21.0f, 76.0f, 22.0f, 4.0f, 4.0f, amber, 1.6f);
-            dc.DrawText("R2=66.7Ω", cx - 38.0f, cy + 22.0f, 76.0f, 20.0f, "Consolas", 10.6f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
+            dc.DrawText("R2=66.7Ω", cx - 38.0f, cy + 22.0f, 76.0f, 20.0f, "Droid Sans Fallback", 10.6f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
             dc.DrawText("并联高温挡：P_高 = P1+P2 = 1210W", cx - 120.0f, cy + 56.0f, 240.0f, 20.0f, "Droid Sans Fallback", 11.4f, red, HorizontalAlignment.Center, VerticalAlignment.Center);
         }
         else
@@ -383,11 +383,11 @@ public class PhysicsZhongkaoCanvas : CustomDrawElement
             dc.DrawLine(cx - 110.0f, cy, cx + 110.0f, cy, teal, 2.0f);
             dc.FillRoundedRect(cx - 84.0f, cy - 12.0f, 72.0f, 24.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FF123648"));
             dc.StrokeRoundedRect(cx - 84.0f, cy - 12.0f, 72.0f, 24.0f, 4.0f, 4.0f, cyan, 1.6f);
-            dc.DrawText("R1=100Ω", cx - 84.0f, cy - 11.0f, 72.0f, 22.0f, "Consolas", 10.5f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
+            dc.DrawText("R1=100Ω", cx - 84.0f, cy - 11.0f, 72.0f, 22.0f, "Droid Sans Fallback", 10.5f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
 
             dc.FillRoundedRect(cx + 12.0f, cy - 12.0f, 72.0f, 24.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FF123648"));
             dc.StrokeRoundedRect(cx + 12.0f, cy - 12.0f, 72.0f, 24.0f, 4.0f, 4.0f, teal, 1.6f);
-            dc.DrawText("R2=66.7Ω", cx + 12.0f, cy - 11.0f, 72.0f, 22.0f, "Consolas", 10.5f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
+            dc.DrawText("R2=66.7Ω", cx + 12.0f, cy - 11.0f, 72.0f, 22.0f, "Droid Sans Fallback", 10.5f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
             dc.DrawText("串联低温挡：R_串=166.7Ω → 290.4W", cx - 124.0f, cy + 36.0f, 248.0f, 20.0f, "Droid Sans Fallback", 11.4f, teal, HorizontalAlignment.Center, VerticalAlignment.Center);
         }
 
@@ -396,10 +396,10 @@ public class PhysicsZhongkaoCanvas : CustomDrawElement
         dc.FillRoundedRect(rx, 24.0f, rw, h - 72.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#AA0E2133"));
         dc.StrokeRoundedRect(rx, 24.0f, rw, h - 72.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FF2A5278"), 1.0f);
         dc.DrawText("220V 三挡功率速算阶梯", rx + 10.0f, 32.0f, rw - 20.0f, 22.0f, "Droid Sans Fallback", 12.0f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("● 高温(并联)：1210 W (R并=40Ω)", rx + 10.0f, 64.0f, rw - 20.0f, 18.0f, "Consolas", 10.8f, red, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("● 中温(仅R1)：484 W (R1=100Ω)", rx + 10.0f, 92.0f, rw - 20.0f, 18.0f, "Consolas", 10.8f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("● 低温(串联)：290.4 W (R串=500/3Ω)", rx + 10.0f, 120.0f, rw - 20.0f, 18.0f, "Consolas", 10.8f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("铁律：U恒定 → P = U²/R_总", rx + 10.0f, 152.0f, rw - 20.0f, 18.0f, "Consolas", 11.2f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("• 高温(并联)：1210 W (R并=40Ω)", rx + 10.0f, 64.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.8f, red, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("• 中温(仅R1)：484 W (R1=100Ω)", rx + 10.0f, 92.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.8f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("• 低温(串联)：290.4 W (R串=500/3Ω)", rx + 10.0f, 120.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.8f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("铁律：U恒定 → P = U²/R_总", rx + 10.0f, 152.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 11.2f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
     }
 
     // ZK-P06: Special measurement (Case 0: Ammeter+R0 parallel, Case 1: Voltmeter+R0 series)
@@ -461,10 +461,10 @@ public class PhysicsZhongkaoCanvas : CustomDrawElement
         dc.FillRoundedRect(rx, 24.0f, rw, h - 72.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#AA0E2133"));
         dc.StrokeRoundedRect(rx, 24.0f, rw, h - 72.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FF2A5278"), 1.0f);
         dc.DrawText(CaseIndex == 0 ? "安阻法（缺V表 · 并联造等压）" : "伏阻法（缺A表 · 串联造等流）", rx + 10.0f, 32.0f, rw - 20.0f, 22.0f, "Droid Sans Fallback", 11.6f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("① I_0 = U_额/R_0 = 2.5/10 = 0.25A", rx + 10.0f, 64.0f, rw - 20.0f, 18.0f, "Consolas", 10.6f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("① I_0 = U_额/R_0 = 2.5/10 = 0.25A", rx + 10.0f, 64.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.6f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
         dc.DrawText("② 滑片不动，测干路 I_总 = 0.55A", rx + 10.0f, 92.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.8f, ink, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("③ I_额 = I_总 - I_0 = 0.30 A", rx + 10.0f, 120.0f, rw - 20.0f, 18.0f, "Consolas", 10.8f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("④ P_额 = 2.5V × 0.30A = 0.75 W", rx + 10.0f, 148.0f, rw - 20.0f, 18.0f, "Consolas", 11.0f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("③ I_额 = I_总 - I_0 = 0.30 A", rx + 10.0f, 120.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.8f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("④ P_额 = 2.5V × 0.30A = 0.75 W", rx + 10.0f, 148.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 11.0f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
     }
 
     // ZK-P07: Buoyancy + Piezoresistive sensor alarm (Case 0: normal water level, Case 1: alarm triggered)
@@ -515,10 +515,10 @@ public class PhysicsZhongkaoCanvas : CustomDrawElement
         dc.FillRoundedRect(rx, 52.0f, rw, h - 98.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#AA0E2133"));
         dc.StrokeRoundedRect(rx, 52.0f, rw, h - 98.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FF2A5278"), 1.0f);
         dc.DrawText("力→阻→电 逆向解链（6V, R0=10Ω）", rx + 10.0f, 58.0f, rw - 20.0f, 20.0f, "Droid Sans Fallback", 11.4f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("① I=0.2A → R_总=30Ω → R_F=20Ω", rx + 10.0f, 84.0f, rw - 20.0f, 18.0f, "Consolas", 10.6f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("② 50-2F=20 → 顶杆压力 F=15 N", rx + 10.0f, 108.0f, rw - 20.0f, 18.0f, "Consolas", 10.6f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("③ F_浮 = G + F = 4+15 = 19 N", rx + 10.0f, 132.0f, rw - 20.0f, 18.0f, "Consolas", 10.6f, ink, HorizontalAlignment.Left, VerticalAlignment.Center);
-        dc.DrawText("④ h = F_浮/(ρgS) = 0.19m = 19cm", rx + 10.0f, 156.0f, rw - 20.0f, 18.0f, "Consolas", 10.8f, red, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("① I=0.2A → R_总=30Ω → R_F=20Ω", rx + 10.0f, 84.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.6f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("② 50-2F=20 → 顶杆压力 F=15 N", rx + 10.0f, 108.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.6f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("③ F_浮 = G + F = 4+15 = 19 N", rx + 10.0f, 132.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.6f, ink, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText("④ h = F_浮/(ρgS) = 0.19m = 19cm", rx + 10.0f, 156.0f, rw - 20.0f, 18.0f, "Droid Sans Fallback", 10.8f, red, HorizontalAlignment.Left, VerticalAlignment.Center);
     }
 
     // ZK-P08: Multi-stage energy efficiency (Case 0: Electric kettle 80%, Case 1: Gasoline engine 40%)
@@ -545,7 +545,7 @@ public class PhysicsZhongkaoCanvas : CustomDrawElement
         dc.FillRoundedRect(bx + bw * eff, barY, bw * (1.0f - eff), barH, 6.0f, 6.0f, ParseUtil.ParseColor("#99A63A48"));
         dc.StrokeRoundedRect(bx, barY, bw, barH, 6.0f, 6.0f, cyan, 1.2f);
 
-        dc.DrawText(kettle ? "有用 Q_吸 = 3.36×10⁵ J (80%)" : "有用 W_有 = 5.4×10⁷ J (40%)", bx + 8.0f, barY + 6.0f, bw * eff - 12.0f, 22.0f, "Consolas", 11.2f, ink, HorizontalAlignment.Left, VerticalAlignment.Center);
+        dc.DrawText(kettle ? "有用 Q_吸 = 3.36×10⁵ J (80%)" : "有用 W_有 = 5.4×10⁷ J (40%)", bx + 8.0f, barY + 6.0f, bw * eff - 12.0f, 22.0f, "Droid Sans Fallback", 11.2f, ink, HorizontalAlignment.Left, VerticalAlignment.Center);
         dc.DrawText(kettle ? "散热 20%" : "尾气/散热损耗 60%", bx + bw * eff + 6.0f, barY + 6.0f, bw * (1.0f - eff) - 10.0f, 22.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FFFFD6DC"), HorizontalAlignment.Left, VerticalAlignment.Center);
 
         // Formula box
@@ -553,15 +553,15 @@ public class PhysicsZhongkaoCanvas : CustomDrawElement
         dc.StrokeRoundedRect(bx, 110.0f, bw, h - 154.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FF2A5278"), 1.0f);
         if (kettle)
         {
-            dc.DrawText("总耗电能：W_电 = Pt = 1500 W × 280 s = 4.20×10⁵ J", bx + 12.0f, 120.0f, bw - 24.0f, 20.0f, "Consolas", 11.4f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
-            dc.DrawText("水吸收热：Q_吸 = cmΔt = 4.2×10³ × 1.0 × (100-20) = 3.36×10⁵ J", bx + 12.0f, 146.0f, bw - 24.0f, 20.0f, "Consolas", 11.4f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
-            dc.DrawText("加热效率：η_电 = Q_吸 / W_电 = 80%", bx + 12.0f, 172.0f, bw - 24.0f, 20.0f, "Consolas", 11.6f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
+            dc.DrawText("总耗电能：W_电 = Pt = 1500 W × 280 s = 4.20×10⁵ J", bx + 12.0f, 120.0f, bw - 24.0f, 20.0f, "Droid Sans Fallback", 11.4f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
+            dc.DrawText("水吸收热：Q_吸 = cmΔt = 4.2×10³ × 1.0 × (100-20) = 3.36×10⁵ J", bx + 12.0f, 146.0f, bw - 24.0f, 20.0f, "Droid Sans Fallback", 11.4f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
+            dc.DrawText("加热效率：η_电 = Q_吸 / W_电 = 80%", bx + 12.0f, 172.0f, bw - 24.0f, 20.0f, "Droid Sans Fallback", 11.6f, cyan, HorizontalAlignment.Left, VerticalAlignment.Center);
         }
         else
         {
-            dc.DrawText("速度换算：v = 72 km/h = 20 m/s，s = vt = 3.6×10⁴ m", bx + 12.0f, 120.0f, bw - 24.0f, 20.0f, "Consolas", 11.4f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
-            dc.DrawText("牵引有用功：W_有 = Fs = 1500 × 3.6×10⁴ = 5.4×10⁷ J", bx + 12.0f, 146.0f, bw - 24.0f, 20.0f, "Consolas", 11.4f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
-            dc.DrawText("汽油放热：Q_放 = mq = 3 × 4.5×10⁷ = 1.35×10⁸ J → η_油 = 40%", bx + 12.0f, 172.0f, bw - 24.0f, 20.0f, "Consolas", 11.4f, red, HorizontalAlignment.Left, VerticalAlignment.Center);
+            dc.DrawText("速度换算：v = 72 km/h = 20 m/s，s = vt = 3.6×10⁴ m", bx + 12.0f, 120.0f, bw - 24.0f, 20.0f, "Droid Sans Fallback", 11.4f, amber, HorizontalAlignment.Left, VerticalAlignment.Center);
+            dc.DrawText("牵引有用功：W_有 = Fs = 1500 × 3.6×10⁴ = 5.4×10⁷ J", bx + 12.0f, 146.0f, bw - 24.0f, 20.0f, "Droid Sans Fallback", 11.4f, teal, HorizontalAlignment.Left, VerticalAlignment.Center);
+            dc.DrawText("汽油放热：Q_放 = mq = 3 × 4.5×10⁷ = 1.35×10⁸ J → η_油 = 40%", bx + 12.0f, 172.0f, bw - 24.0f, 20.0f, "Droid Sans Fallback", 11.4f, red, HorizontalAlignment.Left, VerticalAlignment.Center);
         }
     }
 }
