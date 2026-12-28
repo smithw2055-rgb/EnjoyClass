@@ -68,6 +68,14 @@ int main() {
     CHECK(linear.DispatchAction({750, "rule", "consolidate_rule", 1.0, "rule_correct"}, &misc).accepted);
     CHECK(linear.Snapshot(&misc).sessionMeta.hardGateCleared);
 
+    // MODEL-M07 dual-car piecewise meeting time (1.6 h = 8/5 h) & 20 km spacing {1.4, 1.8, 4.75}
+    CHECK(linear.SelectCoach("MODEL-M07"));
+    CHECK(!linear.DispatchAction({760, "meet_t", "submit_slot", 0.0, "2, 5"}, &misc).accepted);
+    CHECK(linear.DispatchAction({765, "meet_t", "submit_slot", 0.0, "1.6"}, &misc).accepted);
+    CHECK(linear.DispatchAction({768, "meet_t", "submit_slot", 0.0, "8/5"}, &misc).accepted);
+    CHECK(!linear.DispatchAction({770, "dist_20km", "submit_slot", 0.0, "1.4, 1.8"}, &misc).accepted);
+    CHECK(linear.DispatchAction({775, "dist_20km", "submit_slot", 0.0, "1.4, 1.8, 4.75"}, &misc).accepted);
+
     // MODEL-M08 two circles & one line -> 4 exact x values {-1, 9, -4, 7/8}
     CHECK(linear.SelectCoach("MODEL-M08"));
     CHECK(!linear.DispatchAction({800, "pts", "submit_slot", 0.0, "-1, 9"}, &misc).accepted);

@@ -102,7 +102,13 @@ void LinearFunctionEngine::ConfigureActiveTruth() {
         truth_.algebra.domainSpec = "x < -1";
         truth_.algebra.expectedSolutions = {"x < -1"};
     } else if (id == "MODEL-M07") {
-        truth_.algebra.expectedSolutions = {"2", "5"};
+        // Dual-car piecewise s-t: Car A rests at 60 km for t in [1,2], Car B: s=100t-100 for t in [1,4]
+        // Meet at t = 1.6 h (8/5 h); distance 20 km at t in {1.4, 1.8, 4.75} h.
+        truth_.algebra.hasLinearFormula = true;
+        truth_.algebra.linearK = 80.0;
+        truth_.algebra.linearB = -100.0;
+        truth_.algebra.linearFormulaText = "y=80x-100";
+        truth_.algebra.expectedSolutions = {"1.6", "1.4", "1.8", "4.75"};
     } else if (id == "MODEL-M08") {
         // Two circles & one line on x-axis for A(4,0), B(0,3), AB=5: x in {-1, 9, -4, 7/8}
         truth_.algebra.hasLinearFormula = true;
@@ -317,11 +323,22 @@ MathCoachDispatchResult LinearFunctionEngine::DispatchAction(
                 : check.detail;
             return res;
         }
-        // MODEL-M07
-        const auto check = AlgebraicEquivChecker::CompareSolutionSet(action.stringValue, {"2", "5"});
+        // MODEL-M07: dual-car piecewise s-t meeting time (1.6 h = 8/5 h) & 20 km spacing times (1.4, 1.8, 4.75 h)
+        if (action.controlId == "dist_20km") {
+            const auto check = AlgebraicEquivChecker::CompareSolutionSet(action.stringValue, {"1.4", "1.8", "4.75"});
+            fsm_.RecordSlotSubmission(action.controlId, action.stringValue, check.allMatched, check.missingCount, check.detail, check.allMatched);
+            res.accepted = check.allMatched;
+            res.feedbackMessage = check.allMatched
+                ? "正确！两车相距 20 km 的三个合法时刻为 1.4 h、1.8 h 与乙先到站后的 4.75 h。"
+                : "请按三段区间逐一检核，别漏掉乙到 B 地后甲继续追近的末段解 4.75 h！";
+            return res;
+        }
+        const auto check = AlgebraicEquivChecker::CompareSolutionSet(action.stringValue, {"1.6"});
         fsm_.RecordSlotSubmission(action.controlId, action.stringValue, check.allMatched, check.missingCount, check.detail, check.allMatched);
         res.accepted = check.allMatched;
-        res.feedbackMessage = check.detail;
+        res.feedbackMessage = check.allMatched
+            ? "正确！甲在 t∈[1,2] 停于 60 km 处，令乙车 100t - 100 = 60 得相遇时刻 t = 1.6 h（8/5 h）。"
+            : "请检查甲车停留平台 t∈[1,2]（s_甲=60）与乙车 s_乙=100t-100 的交点时刻！";
         return res;
     }
 
