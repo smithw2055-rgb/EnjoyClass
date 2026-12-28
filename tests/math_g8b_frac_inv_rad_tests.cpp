@@ -46,8 +46,9 @@ int main() {
     CHECK(!inv.DispatchAction({310, "s", "select_strategy", 0.0, "ignore_quadrant_split"}, &misc).accepted);
     CHECK(!inv.DispatchAction({320, "k_from_tri_area3_quad2", "submit_slot", 0.0, "6"}, &misc).accepted);
     CHECK(inv.DispatchAction({330, "k_from_tri_area3_quad2", "submit_slot", 0.0, "-6"}, &misc).accepted);
-    CHECK(!inv.DispatchAction({340, "four_interval_ineq", "submit_slot", 0.0, "x > -2"}, &misc).accepted);
-    CHECK(inv.DispatchAction({350, "four_interval_ineq", "submit_slot", 0.0, "-2 < x < 0 或 x > 3"}, &misc).accepted);
+    CHECK(!inv.DispatchAction({340, "four_interval_ineq", "submit_slot", 0.0, "x < 3"}, &misc).accepted);
+    CHECK(!inv.DispatchAction({345, "four_interval_ineq", "submit_slot", 0.0, "-2 < x < 0 或 x > 3"}, &misc).accepted);
+    CHECK(inv.DispatchAction({350, "four_interval_ineq", "submit_slot", 0.0, "x < -2 或 0 < x < 3"}, &misc).accepted);
     CHECK(inv.DispatchAction({360, "rule", "consolidate_rule", 1.0, "rule_correct"}, &misc).accepted);
     CHECK(inv.Snapshot(&misc).sessionMeta.hardGateCleared);
 
@@ -73,7 +74,7 @@ int main() {
     CHECK(inv.SelectCoach("MODEL-M12"));
     CHECK(inv.DispatchAction({540, "k_from_tri_area3_quad2", "submit_slot", 0.0, "-6"}, &misc).accepted);
     CHECK(inv.SelectCoach("MODEL-M13"));
-    CHECK(inv.DispatchAction({550, "four_interval_ineq", "submit_slot", 0.0, "-2 < x < 0 或 x > 3"}, &misc).accepted);
+    CHECK(inv.DispatchAction({550, "four_interval_ineq", "submit_slot", 0.0, "x < -2 或 0 < x < 3"}, &misc).accepted);
     CHECK(inv.DispatchAction({560, "triangle_aob_area", "submit_slot", 0.0, "5/2"}, &misc).accepted);
 
     CHECK(rad.SelectCoach("MODEL-M14"));

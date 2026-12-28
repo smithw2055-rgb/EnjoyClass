@@ -48,10 +48,10 @@ void InverseFuncEngine::ConfigureActiveTruth() {
     truth_ = MathTruth{};
     const auto id = fsm_.Meta().coachId;
     if (id == "math_ch10_inv_graph" || id == "MODEL-M12" || id == "MODEL-M13") {
-        // y = -6/x -> cross-quadrant comparison y1 > y2 for x1=-2, x2=3; triangle area = |k|/2 = 3;
-        // linear > inverse for intersections x=-2, x=3 -> -2 < x < 0 or x > 3 (includes y-axis x=0 split!)
+        // y1 = -x + 1 and y2 = -6/x intersect at A(-2, 3), B(3, -2):
+        // y1 > y2 <=> x < -2 or 0 < x < 3 (split by y-axis x=0); triangle area |k|/2 = 3.
         truth_.algebra.expectedSolutions = {"-6", "3", "5/2"};
-        truth_.algebra.domainSpec = "-2 < x < 0 或 x > 3";
+        truth_.algebra.domainSpec = "x < -2 或 0 < x < 3";
     } else {
         truth_.algebra.expectedSolutions = {"-6"};
     }
@@ -131,16 +131,28 @@ MathCoachDispatchResult InverseFuncEngine::DispatchAction(const MathActionEvent&
             return res;
         }
         if (action.controlId == "four_interval_ineq") {
-            const bool hasZeroSplit = action.stringValue.find('0') != std::string::npos &&
-                                      (action.stringValue.find("或") != std::string::npos || action.stringValue.find(',') != std::string::npos);
-            fsm_.RecordSlotSubmission(action.controlId, action.stringValue, hasZeroSplit, hasZeroSplit ? 0u : 1u,
-                hasZeroSplit ? "正确！牢牢守住 y 轴 x=0 渐近分界线，完整写出两段不连续解集！"
-                             : "遗漏了 y 轴（x=0）渐近断开分界线！应拆成 -2 < x < 0 或 x > 3 两段！", hasZeroSplit);
-            if (!hasZeroSplit) {
+            std::string compact;
+            compact.reserve(action.stringValue.size());
+            for (unsigned char ch : action.stringValue) {
+                if (ch != ' ' && ch != '\t') compact.push_back(static_cast<char>(ch));
+            }
+            const bool hasZeroSplit = compact.find('0') != std::string::npos &&
+                                      (compact.find("或") != std::string::npos || compact.find(',') != std::string::npos);
+            const bool hasCorrectBranches =
+                (compact.find("x<-2") != std::string::npos || compact.find("-2>x") != std::string::npos) &&
+                (compact.find("0<x<3") != std::string::npos || compact.find("3>x>0") != std::string::npos);
+            const bool ok = hasZeroSplit && hasCorrectBranches;
+            fsm_.RecordSlotSubmission(action.controlId, action.stringValue, ok, ok ? 0u : 1u,
+                ok ? "正确！牢牢守住 y 轴 x=0 渐近分界线，精准锁定 y1 > y2 的两段不连续解集 x < -2 或 0 < x < 3！"
+                   : (!hasZeroSplit
+                          ? "遗漏了 y 轴（x=0）渐近断开分界线！应拆成 x < -2 或 0 < x < 3 两段！"
+                          : "区间高低方向判反了！代点验真：x=-3 时 4>2、x=1 时 0>-6，故 y1 > y2 的解集为 x < -2 或 0 < x < 3！"),
+                ok);
+            if (!ok) {
                 TriggerTag(misconceptions, res, MathMisconceptionTag::M_MATH_INV_LIN_4INTERVALS, MathTriggerSource::StepSlotValidator, action.timestampMs);
                 ObserveVisual(fsm_, misconceptions, "inv_linear_four_regions", action.timestampMs);
             }
-            res.accepted = hasZeroSplit;
+            res.accepted = ok;
             res.feedbackMessage = fsm_.Progress().diagnosticMessage;
             return res;
         }

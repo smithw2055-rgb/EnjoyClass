@@ -65,11 +65,11 @@
     {
       "id": "M10_4INT_01",
       "targetTag": "M_MATH_INV_LIN_4INTERVALS",
-      "stem": "一次函数 y1 = ax+b 与反比例 y2 = k/x 交于 A(-2, 3) 和 B(3, -2)，则 y1 > y2 的解集是：",
+      "stem": "一次函数 y1 = -x + 1 与反比例 y2 = -6/x 交于 A(-2, 3) 和 B(3, -2)，则 y1 > y2 的解集是：",
       "options": [
-        { "id": "A", "text": "x > -2（漏掉 y 轴 x=0 渐近分界线！）", "outcome": "fail", "misconceptionTag": "M_MATH_INV_LIN_4INTERVALS" },
-        { "id": "B", "text": "-2 < x < 0 或 x > 3（双交点 + x=0 切分四区间，不连续两段）", "outcome": "pass" },
-        { "id": "C", "text": "-2 < x < 3", "outcome": "fail", "misconceptionTag": "M_MATH_INV_LIN_4INTERVALS" }
+        { "id": "A", "text": "x < 3（漏掉 y 轴 x=0 渐近分界线！）", "outcome": "fail", "misconceptionTag": "M_MATH_INV_LIN_4INTERVALS" },
+        { "id": "B", "text": "x < -2 或 0 < x < 3（双交点 + x=0 切分四区间，代点验真不连续两段）", "outcome": "pass" },
+        { "id": "C", "text": "-2 < x < 0 或 x > 3（高低方向判反，这是 y1 < y2 的解集）", "outcome": "fail", "misconceptionTag": "M_MATH_INV_LIN_4INTERVALS" }
       ]
     },
     {
@@ -85,10 +85,10 @@
     {
       "id": "M10_4INT_03",
       "targetTag": "M_MATH_INV_LIN_4INTERVALS",
-      "stem": "若双曲线 y = k/x 与直线交于 (-1, 2) 和 (2, -1)，不等式直线在双曲线下方（y_直 < y_双）的解集结构通常是：",
+      "stem": "若双曲线 y = -2/x 与直线 y = -x + 1 交于 (-1, 2) 和 (2, -1)，不等式直线在双曲线下方（y_直 < y_双）的解集结构是：",
       "options": [
-        { "id": "A", "text": "被 x=0 隔开的两段不连续区间（如 x < -1 或 0 < x < 2）", "outcome": "pass" },
-        { "id": "B", "text": "单一连续区间 x < 2", "outcome": "fail", "misconceptionTag": "M_MATH_INV_LIN_4INTERVALS" },
+        { "id": "A", "text": "被 x=0 隔开的两段不连续区间（-1 < x < 0 或 x > 2）", "outcome": "pass" },
+        { "id": "B", "text": "单一连续区间 x > -1", "outcome": "fail", "misconceptionTag": "M_MATH_INV_LIN_4INTERVALS" },
         { "id": "C", "text": "用纵坐标表示 -1 < y < 2", "outcome": "fail", "misconceptionTag": "M_MATH_INV_LIN_4INTERVALS" }
       ]
     }
