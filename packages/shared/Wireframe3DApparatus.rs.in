@@ -387,24 +387,117 @@ public class Wireframe3DApparatus
     // UNIFIED CROSS-DISCIPLINARY 3D WIREFRAME LAB APPARATUS
     // =========================================================================
 
-    // 1. 3D Wireframe Borosilicate Beaker
+    // 1. 3D Wireframe Borosilicate Beaker v3.1 (double-wall thickness, thick base refraction,
+    //    flared pouring lip, concentric meniscus highlight, and unobstructed front-left mL scale)
     public static void DrawBeaker3D(DrawingContext dc, float x, float y, float w, float h,
         float fillFrac, uint liqCol, uint edgeCol, bool showTicks)
     {
         float cx = x + w * 0.5f;
         float rx = Math.Maxf(10.0f, (w - 4.0f) * 0.5f);
         float ry = Math.Clampf(rx * 0.22f, 4.0f, 11.0f);
-        DrawWireCylinder3D(dc, cx, y + ry * 0.5f, rx, ry, Math.Maxf(14.0f, h - ry), fillFrac, liqCol, GlassWash(), edgeCol, HiddenInk());
-        // Left pouring spout lip
-        dc.DrawLine(cx - rx - 4.0f, y + ry * 0.35f, cx - rx + 2.0f, y + ry * 0.5f, edgeCol, 1.6f);
+        float bodyTop = y + ry * 0.5f;
+        float bodyH = Math.Maxf(14.0f, h - ry);
+        float wall = Math.Clampf(rx * 0.068f, 1.8f, 4.2f);
+        float baseThick = Math.Clampf(bodyH * 0.065f, 3.0f, 7.0f);
+        float botY = bodyTop + bodyH;
+
+        // Dual ground contact shadow + base cylinder
+        dc.FillEllipse(cx + 2.0f, botY + 2.5f, rx * 1.12f, ry * 1.25f, SoftShadowCol());
+        DrawWireCylinder3D(dc, cx, bodyTop, rx, ry, bodyH, fillFrac, liqCol, GlassWash(), edgeCol, HiddenInk());
+
+        // Thick glass base refraction arc & inner double-wall contour lines
+        DrawEllipseArc(dc, cx, botY - baseThick, rx - wall, ry * 0.90f, false, false, ParseUtil.ParseColor("#70157A8E"), 1.0f);
+        dc.DrawLine(cx - rx + wall, bodyTop + ry * 0.2f, cx - rx + wall, botY - baseThick, ParseUtil.ParseColor("#58157A8E"), 0.85f);
+        dc.DrawLine(cx + rx - wall, bodyTop + ry * 0.2f, cx + rx - wall, botY - baseThick, ParseUtil.ParseColor("#58157A8E"), 0.85f);
+
+        // Concentric meniscus ripple + bright meniscus edge highlight when liquid present
+        if (fillFrac > 0.03f)
+        {
+            float liqY = botY - baseThick - (bodyH - baseThick - 4.0f) * Math.Clampf(fillFrac, 0.0f, 0.95f);
+            dc.StrokeEllipse(cx, liqY, (rx - wall) * 0.72f, ry * 0.66f, ParseUtil.ParseColor("#66FFFFFF"), 0.85f);
+            DrawEllipseArc(dc, cx, liqY + 1.4f, rx - wall - 1.0f, ry * 0.86f, false, false, ParseUtil.ParseColor("#AAFFFFFF"), 1.0f);
+        }
+
+        // Rolled double rim + smooth flared left pouring lip
+        DrawEllipseArc(dc, cx, bodyTop, rx - wall, ry * 0.86f, false, false, ParseUtil.ParseColor("#88157A8E"), 0.95f);
+        dc.DrawLine(cx - rx - 4.8f, bodyTop - 0.8f, cx - rx + 1.5f, bodyTop - 2.2f, GlassRim(), 1.5f);
+        dc.DrawLine(cx - rx - 4.8f, bodyTop - 0.8f, cx - rx + 0.5f, bodyTop + 3.2f, GlassRim(), 1.5f);
+        dc.DrawLine(cx - rx - 3.2f, bodyTop - 0.4f, cx - rx + 1.0f, bodyTop + 0.8f, GlassHi(), 1.0f);
+
+        // Dual flank specular bands (kept outside the scale spine)
+        dc.DrawLine(cx - rx * 0.74f, bodyTop + ry + 3.0f, cx - rx * 0.74f, botY - baseThick - 3.0f, ParseUtil.ParseColor("#CCFFFFFF"), 2.4f);
+        dc.DrawLine(cx - rx * 0.60f, bodyTop + ry + 5.0f, cx - rx * 0.60f, botY - baseThick - 5.0f, ParseUtil.ParseColor("#70FFFFFF"), 1.0f);
+
+        // Unobstructed front-left borosilicate mL graduation scale spine
         if (showTicks && h > 42.0f)
         {
+            float sx = cx - rx * 0.34f;
+            float yLow = botY - baseThick - (bodyH - baseThick - 12.0f) * 0.16f;
+            float yHigh = botY - baseThick - (bodyH - baseThick - 12.0f) * 0.86f;
+            dc.DrawLine(sx, yLow, sx, yHigh, ParseUtil.ParseColor("#66242A30"), 0.8f);
             int ti = 1;
-            while (ti <= 4)
+            while (ti <= 6)
             {
-                float ty = y + h - 10.0f - (h - 24.0f) * ((float)ti * 0.21f);
-                dc.DrawLine(cx + rx - (ti % 2 == 0 ? 15.0f : 10.0f), ty, cx + rx - 3.0f, ty, Ink(), 1.0f);
+                float ty = botY - baseThick - (bodyH - baseThick - 12.0f) * ((float)ti * 0.142f);
+                bool major = (ti % 2 == 0);
+                float tickW = major ? 9.0f : 5.0f;
+                dc.DrawLine(sx, ty, sx + tickW, ty, ParseUtil.ParseColor("#BB242A30"), major ? 1.15f : 0.8f);
+                if (major && h > 72.0f)
+                {
+                    int mlVal = (ti / 2) * 100;
+                    string lbl = ti == 6 ? (mlVal + " mL") : ("" + mlVal);
+                    dc.DrawText(lbl, sx + tickW + 3.0f, ty - 5.5f, 38.0f, 12.0f, "Consolas", 8.5f, ParseUtil.ParseColor("#CC242A30"), HorizontalAlignment.Left, VerticalAlignment.Top);
+                }
                 ti = ti + 1;
+            }
+        }
+    }
+
+    // 1b. 3D Wireframe Overflow Beaker (welded glass side-arm spout with internal flow & elliptical mouth)
+    public static void DrawOverflowBeaker3D(DrawingContext dc, float x, float y, float w, float h,
+        float fillFrac, uint liqCol, uint edgeCol, bool pouring, float streamEndX, float streamEndY)
+    {
+        DrawBeaker3D(dc, x, y, w, h, fillFrac, liqCol, edgeCol, true);
+        float cx = x + w * 0.5f;
+        float rx = Math.Maxf(10.0f, (w - 4.0f) * 0.5f);
+        float ry = Math.Clampf(rx * 0.22f, 4.0f, 11.0f);
+        float bodyTop = y + ry * 0.5f;
+        float bodyH = Math.Maxf(14.0f, h - ry);
+        float spY = bodyTop + bodyH * (1.0f - Math.Clampf(fillFrac, 0.2f, 0.86f));
+        float spLen = Math.Clampf(rx * 0.58f, 18.0f, 36.0f);
+        float x0 = cx + rx - 1.5f;
+        float x1 = x0 + spLen;
+        float y1 = spY + spLen * 0.36f;
+
+        // Welded glass collar + spout body + visible internal liquid ribbon
+        dc.StrokeEllipse(x0, spY + 1.0f, 2.2f, 4.5f, ParseUtil.ParseColor("#99157A8E"), 1.05f);
+        FillQuadSimple(dc, x0, spY - 3.2f, x1, y1 - 3.0f, x1, y1 + 3.4f, x0, spY + 3.6f, GlassWash());
+        if (pouring)
+        {
+            FillQuadSimple(dc, x0, spY, x1, y1 + 0.2f, x1, y1 + 3.2f, x0, spY + 3.4f, ParseUtil.ParseColor("#7732B2D8"));
+            dc.DrawLine(x0, spY, x1, y1 + 0.2f, ParseUtil.ParseColor("#CCFFFFFF"), 0.85f);
+        }
+        dc.DrawLine(x0, spY - 3.2f, x1, y1 - 3.0f, Ink(), 1.35f);
+        dc.DrawLine(x0, spY + 3.6f, x1, y1 + 3.4f, Ink(), 1.35f);
+        dc.DrawLine(x0, spY - 1.5f, x1, y1 - 1.3f, GlassHi(), 1.0f);
+        dc.FillEllipse(x1, y1 + 0.2f, 2.2f, 4.2f, ParseUtil.ParseColor("#668BD8EC"));
+        dc.StrokeEllipse(x1, y1 + 0.2f, 2.2f, 4.2f, Ink(), 1.2f);
+
+        if (pouring)
+        {
+            int si = 0;
+            float prevX = x1;
+            float prevY = y1 + 0.6f;
+            while (si < 12)
+            {
+                si = si + 1;
+                float t = (float)si / 12.0f;
+                float nx = x1 + (streamEndX - x1) * t;
+                float ny = y1 + 0.6f + (streamEndY - (y1 + 0.6f)) * (t * t);
+                dc.DrawLine(prevX, prevY, nx, ny, ParseUtil.ParseColor("#7038BDF8"), 5.6f);
+                dc.DrawLine(prevX, prevY, nx, ny, ParseUtil.ParseColor("#CCFFFFFF"), 1.3f);
+                prevX = nx;
+                prevY = ny;
             }
         }
     }
@@ -421,47 +514,77 @@ public class Wireframe3DApparatus
         dc.FillEllipse(cx, baseY - fh * 0.16f, fw * 0.16f, fh * 0.16f, ParseUtil.ParseColor("#BB38E2FF"));
     }
 
+    // 2b. 3D Wireframe Classic Bell-Shaped Alcohol Lamp v3.1 (curved glass shoulder, thick base,
+    //     braided curved cotton wick with meniscus refraction, frosted neck, porcelain collar, brass sleeve)
     public static void DrawAlcoholLamp3D(DrawingContext dc, float cx, float baseY, float scale,
         bool lit, bool dangerBlow, float animClock)
     {
-        float rxBot = 25.0f * scale;
-        float rxTop = 14.0f * scale;
-        float ry = 5.5f * scale;
-        float h = 38.0f * scale;
-        float topY = baseY - h;
+        float rxBot = 28.0f * scale;
+        float rxMid = 26.5f * scale;
+        float rxShld = 13.5f * scale;
+        float ry = 6.2f * scale;
+        float hBase = 4.8f * scale;
+        float hMid = 17.0f * scale;
+        float hShld = 30.0f * scale;
+        float midY = baseY - hMid;
+        float shldY = baseY - hShld;
 
-        // Shadow & hidden rear base arc
-        dc.FillEllipse(cx + 2.0f, baseY + 2.5f, rxBot * 1.12f, ry * 1.25f, ShadowCol());
-        DrawEllipseArc(dc, cx, baseY, rxBot, ry, true, true, HiddenInk(), 1.0f);
+        // Dual contact shadow & hidden rear base arcs
+        dc.FillEllipse(cx + 2.2f, baseY + 2.6f, rxBot * 1.15f, ry * 1.28f, SoftShadowCol());
+        dc.FillEllipse(cx + 1.0f, baseY + 1.2f, rxBot * 1.02f, ry * 1.05f, ShadowCol());
+        DrawEllipseArc(dc, cx, baseY, rxBot, ry, true, true, HiddenInk(), 0.95f);
 
-        // Glass body wash + alcohol liquid wash
-        FillQuadSimple(dc, cx - rxTop, topY, cx + rxTop, topY, cx + rxBot, baseY, cx - rxBot, baseY, GlassWash());
-        float liqY = baseY - h * 0.56f;
-        float liqRx = rxBot + (rxTop - rxBot) * 0.56f;
-        FillQuadSimple(dc, cx - liqRx, liqY, cx + liqRx, liqY, cx + rxBot - 1.0f, baseY, cx - rxBot + 1.0f, baseY, ParseUtil.ParseColor("#481D9CB5"));
-        dc.FillEllipse(cx, liqY, liqRx, ry * 0.85f, ParseUtil.ParseColor("#44FFFFFF"));
-        DrawEllipseArc(dc, cx, liqY, liqRx, ry * 0.85f, true, true, TealHidden(), 0.9f);
-        DrawEllipseArc(dc, cx, liqY, liqRx, ry * 0.85f, false, false, Teal(), 1.15f);
+        // Thick glass base refraction slab
+        FillQuadSimple(dc, cx - rxBot + 1.8f, baseY - hBase, cx + rxBot - 1.8f, baseY - hBase, cx + rxBot, baseY, cx - rxBot, baseY, ParseUtil.ParseColor("#3C7BAEC7"));
+        DrawEllipseArc(dc, cx, baseY - hBase, rxBot - 2.0f * scale, ry * 0.90f, false, false, ParseUtil.ParseColor("#70157A8E"), 0.9f);
 
-        // Outer wireframe silhouette + front base ellipse + specular streak
-        dc.DrawLine(cx - rxTop, topY, cx - rxBot, baseY, Teal(), 1.55f);
-        dc.DrawLine(cx + rxTop, topY, cx + rxBot, baseY, Teal(), 1.55f);
-        DrawEllipseArc(dc, cx, baseY, rxBot, ry, false, false, Teal(), 1.55f);
-        dc.DrawLine(cx - rxTop * 0.65f, topY + 5.0f * scale, cx - rxBot * 0.68f, baseY - 5.0f * scale, GlassHi(), 1.6f);
-        dc.StrokeEllipse(cx, topY, rxTop, ry * 0.85f, Teal(), 1.4f);
+        // Translucent alcohol reservoir inside bottle
+        float liqY = midY - 1.2f * scale;
+        float liqRx = rxMid - 2.6f * scale;
+        FillQuadSimple(dc, cx - liqRx, liqY, cx + liqRx, liqY, cx + rxBot - 2.0f * scale, baseY - hBase, cx - rxBot + 2.0f * scale, baseY - hBase, ParseUtil.ParseColor("#4828A2C6"));
+        dc.FillEllipse(cx, liqY, liqRx, ry * 0.85f, ParseUtil.ParseColor("#5696DCEE"));
+        DrawEllipseArc(dc, cx, liqY, liqRx, ry * 0.85f, true, true, TealHidden(), 0.85f);
+        DrawEllipseArc(dc, cx, liqY, liqRx, ry * 0.85f, false, false, Teal(), 1.2f);
 
-        // 3D wireframe ceramic wick collar + wick
-        DrawWireCylinder3D(dc, cx, topY - 7.5f * scale, 7.5f * scale, 2.4f * scale, 7.5f * scale, 0.0f, 0u, MetalFront(), Ink(), HiddenInk());
-        dc.DrawLine(cx, topY - 12.0f * scale, cx, baseY - 8.0f * scale, ParseUtil.ParseColor("#FF4D565F"), 2.0f);
+        // Braided cotton wick dipping gracefully into alcohol with subtle meniscus refraction kink
+        dc.DrawLine(cx, shldY - 8.0f * scale, cx - 1.2f * scale, liqY, ParseUtil.ParseColor("#EEF2ECE0"), 3.2f * scale);
+        dc.DrawLine(cx - 2.2f * scale, liqY + 1.0f * scale, cx - 5.5f * scale, baseY - 10.0f * scale, ParseUtil.ParseColor("#CCF2ECE0"), 3.0f * scale);
+        dc.DrawLine(cx - 5.5f * scale, baseY - 10.0f * scale, cx + 5.2f * scale, baseY - 6.0f * scale, ParseUtil.ParseColor("#CCF2ECE0"), 2.8f * scale);
+        dc.DrawLine(cx, shldY - 8.0f * scale, cx - 1.2f * scale, liqY, ParseUtil.ParseColor("#889E927E"), 0.9f);
+
+        // Curved bell-shaped glass body (lower body + smooth curved shoulder)
+        FillQuadSimple(dc, cx - rxMid, midY, cx + rxMid, midY, cx + rxBot, baseY, cx - rxBot, baseY, GlassWash());
+        FillQuadSimple(dc, cx - rxShld, shldY, cx + rxShld, shldY, cx + rxMid, midY, cx - rxMid, midY, GlassWash());
+        dc.DrawLine(cx - rxBot, baseY, cx - rxMid, midY, Ink(), 1.5f);
+        dc.DrawLine(cx + rxBot, baseY, cx + rxMid, midY, Ink(), 1.5f);
+        dc.DrawLine(cx - rxMid, midY, cx - rxShld, shldY, Ink(), 1.5f);
+        dc.DrawLine(cx + rxMid, midY, cx + rxShld, shldY, Ink(), 1.5f);
+        DrawEllipseArc(dc, cx, baseY, rxBot, ry, false, false, Ink(), 1.55f);
+
+        // Dual curved glass specular highlights on left & right shoulders
+        dc.DrawLine(cx - rxBot * 0.58f, baseY - 5.5f * scale, cx - rxMid * 0.58f, midY, ParseUtil.ParseColor("#CCFFFFFF"), 2.6f);
+        dc.DrawLine(cx - rxMid * 0.58f, midY, cx - rxShld * 0.62f, shldY + 2.0f * scale, ParseUtil.ParseColor("#CCFFFFFF"), 2.4f);
+        dc.DrawLine(cx + rxMid * 0.56f, midY + 1.0f * scale, cx + rxShld * 0.58f, shldY + 2.5f * scale, ParseUtil.ParseColor("#66FFFFFF"), 1.3f);
+
+        // Collar contact shadow + frosted glass neck + white porcelain collar + brass wick sleeve
+        dc.FillEllipse(cx, shldY, rxShld * 1.04f, ry * 0.72f, ParseUtil.ParseColor("#222C261F"));
+        DrawWireCylinder3D(dc, cx, shldY - 5.0f * scale, 9.6f * scale, 2.8f * scale, 5.2f * scale, 0.0f, 0u, ParseUtil.ParseColor("#775CA8D4"), Ink(), HiddenInk());
+        DrawWireCylinder3D(dc, cx, shldY - 9.0f * scale, 11.4f * scale, 3.2f * scale, 4.2f * scale, 0.0f, 0u, CardBg(), Ink(), HiddenInk());
+        if (lit)
+        {
+            dc.FillEllipse(cx, shldY - 9.0f * scale, 9.8f * scale, 2.7f * scale, ParseUtil.ParseColor("#30F59E0B"));
+        }
+        DrawWireCylinder3D(dc, cx, shldY - 15.0f * scale, 4.6f * scale, 1.6f * scale, 6.0f * scale, 0.0f, 0u, ParseUtil.ParseColor("#FFD9A44E"), Ink(), HiddenInk());
+        dc.DrawLine(cx, shldY - 18.0f * scale, cx, shldY - 14.8f * scale, Ink(), 2.2f);
 
         if (dangerBlow)
         {
-            DrawFlame3D(dc, cx, topY - 9.0f * scale, scale * 1.2f, Crimson(), Amber(), animClock * 1.5f);
-            dc.FillEllipse(cx, topY + 5.0f * scale, 9.0f * scale, 6.0f * scale, ParseUtil.ParseColor("#88EF6D6D"));
+            DrawFlame3D(dc, cx, shldY - 16.5f * scale, scale * 1.2f, Crimson(), Amber(), animClock * 1.5f);
+            dc.FillEllipse(cx, shldY + 4.0f * scale, 9.0f * scale, 6.0f * scale, ParseUtil.ParseColor("#88EF6D6D"));
         }
         else if (lit)
         {
-            DrawFlame3D(dc, cx, topY - 10.0f * scale, scale * 0.88f, ParseUtil.ParseColor("#FFEFA038"), ParseUtil.ParseColor("#FFFFF3B0"), animClock);
+            DrawFlame3D(dc, cx, shldY - 17.0f * scale, scale * 0.92f, ParseUtil.ParseColor("#FFEFA038"), ParseUtil.ParseColor("#FFFFF3B0"), animClock);
         }
     }
 
@@ -740,14 +863,21 @@ public class Wireframe3DApparatus
             float cx = x + w * 0.5f;
             float rx = Math.Maxf(6.0f, w * 0.46f);
             float ry = Math.Clampf(rx * 0.30f, 2.5f, 6.0f);
+            float wall = Math.Clampf(rx * 0.12f, 1.4f, 3.0f);
             float bodyH = Math.Maxf(14.0f, h - rx);
             DrawWireCylinder3D(dc, cx, y, rx, ry, bodyH, fillFrac, fillCol, GlassWash(), edgeCol, HiddenInk());
-            // Rounded hemispherical bottom wire cap
-            DrawEllipseArc(dc, cx, y + bodyH, rx, rx * 0.85f, false, false, edgeCol, 1.6f);
+            // Flared rolled mouth lip & double-wall inner lines
+            DrawEllipseArc(dc, cx, y, rx + 1.5f, ry * 1.08f, false, false, GlassRim(), 1.5f);
+            DrawEllipseArc(dc, cx, y, rx - wall, ry * 0.85f, false, false, ParseUtil.ParseColor("#88157A8E"), 0.85f);
+            dc.DrawLine(cx - rx + wall, y + ry * 0.3f, cx - rx + wall, y + bodyH, ParseUtil.ParseColor("#58157A8E"), 0.8f);
+            dc.DrawLine(cx + rx - wall, y + ry * 0.3f, cx + rx - wall, y + bodyH, ParseUtil.ParseColor("#58157A8E"), 0.8f);
+            // Double-layer hemispherical thick glass bottom refraction
             if (fillFrac > 0.02f)
             {
-                dc.FillEllipse(cx, y + bodyH, rx - 1.5f, rx * 0.72f, fillCol);
+                dc.FillEllipse(cx, y + bodyH, rx - wall, rx * 0.70f, fillCol);
             }
+            DrawEllipseArc(dc, cx, y + bodyH, rx - wall, rx * 0.72f, false, false, ParseUtil.ParseColor("#66157A8E"), 0.9f);
+            DrawEllipseArc(dc, cx, y + bodyH, rx, rx * 0.88f, false, false, edgeCol, 1.6f);
             return;
         }
 
@@ -781,5 +911,54 @@ public class Wireframe3DApparatus
         dc.FillRoundedRect(x + 12.0f, y + 8.0f, w - 24.0f, h - 18.0f, 16.0f, 11.0f, ParseUtil.ParseColor("#FFF3EFE7"));
         dc.StrokeRoundedRect(x + 12.0f, y + 8.0f, w - 24.0f, h - 18.0f, 16.0f, 11.0f, ParseUtil.ParseColor("#FF8E8A82"), 1.0f);
         dc.DrawLine(x + 28.0f, y + 3.5f, x + w - 28.0f, y + 3.5f, ParseUtil.ParseColor("#BBFFFFFF"), 1.8f);
+    }
+
+    // 11. 3D Wireframe Spring Dynamometer (top lifting ring hooked onto crossbar + bottom J-hook)
+    public static void DrawSpringScale3D(DrawingContext dc, float cx, float hookBarY, float bodyW, float bodyH,
+        float readingFrac, string readoutText)
+    {
+        float topY = hookBarY + 12.0f;
+        // Top metallic lifting ring physically looping around crossbar at hookBarY
+        dc.StrokeEllipse(cx, hookBarY + 4.5f, 5.2f, 6.8f, Ink(), 2.1f);
+        dc.StrokeEllipse(cx, hookBarY + 4.5f, 5.2f, 6.8f, MetalTop(), 0.8f);
+        dc.FillEllipse(cx, hookBarY, 3.6f, 3.6f, MetalFront());
+        dc.StrokeEllipse(cx, hookBarY, 3.6f, 3.6f, Ink(), 1.15f);
+        dc.DrawLine(cx, hookBarY + 10.5f, cx, topY + 1.0f, Ink(), 2.2f);
+
+        // Light warm-paper 3D housing
+        DrawWireBox3D(dc, cx - bodyW * 0.5f, topY, bodyW, bodyH, 10.0f,
+            CardBg(), ParseUtil.ParseColor("#FFF7F4EC"), MetalFront(), Ink(), HiddenInk());
+
+        // Recessed center slot + helical spring + crimson pointer + dual-side ticks
+        float slotW = bodyW * 0.44f;
+        dc.FillRect(cx - slotW * 0.5f, topY + 8.0f, slotW, bodyH - 16.0f, ParseUtil.ParseColor("#FFEFECE4"));
+        dc.StrokeRect(cx - slotW * 0.5f, topY + 8.0f, slotW, bodyH - 16.0f, CardBorder(), 0.9f);
+        float spTop = topY + 10.0f;
+        float spPtr = spTop + (bodyH - 22.0f) * Math.Clampf(readingFrac, 0.08f, 0.92f);
+        int ci = 0;
+        float prevX = cx;
+        float prevY = spTop;
+        while (ci < 10)
+        {
+            ci = ci + 1;
+            float ny = spTop + (spPtr - spTop) * ((float)ci / 10.0f);
+            float nx = ci == 10 ? cx : (cx + (ci % 2 == 0 ? 4.2f : -4.2f));
+            dc.DrawLine(prevX, prevY, nx, ny, Muted(), 1.2f);
+            prevX = nx;
+            prevY = ny;
+        }
+        dc.DrawLine(cx - slotW * 0.62f, spPtr, cx + slotW * 0.62f, spPtr, Crimson(), 2.0f);
+
+        // Bottom metal stem + curved J-hook
+        float botY = topY + bodyH;
+        dc.DrawLine(cx, botY, cx, botY + 10.0f, Ink(), 1.8f);
+        DrawEllipseArc(dc, cx - 2.2f, botY + 12.5f, 4.0f, 4.0f, false, false, Ink(), 1.8f);
+
+        if (readoutText.Length > 0)
+        {
+            dc.FillRoundedRect(cx + bodyW * 0.5f + 12.0f, topY + 12.0f, 118.0f, 24.0f, 8.0f, 8.0f, CardBg());
+            dc.StrokeRoundedRect(cx + bodyW * 0.5f + 12.0f, topY + 12.0f, 118.0f, 24.0f, 8.0f, 8.0f, CardBorder(), 1.0f);
+            DrawPlainCentered(dc, readoutText, cx + bodyW * 0.5f + 12.0f, topY + 12.0f, 118.0f, 24.0f, "Droid Sans Fallback", 10.5f, Emerald());
+        }
     }
 }

@@ -237,7 +237,7 @@ public class Ch9FluidRenderer
 
         if (subMode == 3)
         {
-            // 9.4 Buoyancy depth piecewise F_buoy(h) + winch cable + live F_buoy/G arrows + Archimedes 4-step errors (ToggleA & ToggleB!)
+            // 9.4 Buoyancy depth piecewise F_buoy(h) + suspended spring scale + overflow beaker v3.1 + Archimedes 4-step errors
             float hCm = Math.Clampf(paramA, 0.0f, 30.0f);
             float rho = Math.Clampf(paramB, 800.0f, 1400.0f);
             bool cupUnfilled = toggleA;
@@ -254,16 +254,29 @@ public class Ch9FluidRenderer
             float tx = 60.0f;
             float ty = 132.0f;
             float risePx = vDispL * 14.0f;
-            Wireframe3DApparatus.DrawBeaker3D(dc, tx, ty - 26.0f, 140.0f, 194.0f,
-                Math.Clampf((168.0f + risePx) / 194.0f, 0.2f, 0.90f),
-                ParseUtil.ParseColor("#4A38BDF8"), steel, true);
-
             float blockBottom = ty + hCm * 4.9f;
             float blockTop = blockBottom - 50.0f;
             float blockCx = tx + 70.0f;
             float blockCy = blockTop + 25.0f;
-            // Winch cable + 3D wireframe submerged block + live F_buoy (teal up) & G (amber down) vectors
-            dc.DrawLine(blockCx, ty - 26.0f, blockCx, blockTop, muted, 1.8f);
+
+            // Retort stand vertical pole & horizontal crossbar suspending the spring scale
+            float barY = ty - 92.0f;
+            Wireframe3DApparatus.DrawRetortStand3D(dc, tx - 26.0f, ty + 168.0f, barY - 12.0f, barY, blockCx + 18.0f);
+            ApparatusGlasswareV3.DrawSpringScale3DV3(dc, blockCx, barY, 22.0f, 46.0f,
+                Math.Clampf(scaleN / Math.Maxf(gBlock, 1.0f), 0.10f, 0.90f),
+                LabPresetsCatalog.Fmt2(scaleN) + " N");
+
+            // v3.1 Overflow Beaker + Catch Beaker for displaced water
+            bool pouring = !cupUnfilled && imm > 0.2f;
+            ApparatusGlasswareV3.DrawBeaker3DV3(dc, tx + 166.0f, ty + 106.0f, 52.0f, 62.0f,
+                Math.Clampf(vDispL * 0.65f, 0.06f, 0.82f),
+                ParseUtil.ParseColor("#4A38BDF8"), steel, false);
+            ApparatusGlasswareV3.DrawOverflowBeaker3DV3(dc, tx, ty - 26.0f, 140.0f, 194.0f,
+                Math.Clampf((168.0f + risePx) / 194.0f, 0.2f, 0.90f),
+                ParseUtil.ParseColor("#4A38BDF8"), steel, pouring, tx + 190.0f, ty + 144.0f);
+
+            // Suspension string from spring scale J-hook down to 3D wireframe submerged block + F_buoy/G vectors
+            dc.DrawLine(blockCx, barY + 72.0f, blockCx, blockTop, ink, 1.5f);
             Wireframe3DApparatus.DrawWireBox3D(dc, tx + 40.0f, blockTop, 60.0f, 50.0f, 18.0f,
                 ParseUtil.ParseColor("#99D98A2B"), ParseUtil.ParseColor("#66E8A66A"), ParseUtil.ParseColor("#AA9B5D28"),
                 amber, Wireframe3DApparatus.HiddenInk());
@@ -339,12 +352,12 @@ public class Ch9FluidRenderer
             string resTxt = !melted ? "点击左侧「扔石/融冰」触发冰块融化..." : (deltaMm < 0.05f ? "纯水中融化：V_水 = V_排，液面保持不变 (0.0 mm)！" : ("浓盐水中融化：V_水 > V_排，液面上升 +" + LabPresetsCatalog.Fmt2(deltaMm) + " mm！"));
             dc.DrawText(resTxt, 44.0f, 268.0f, w * 0.54f, 44.0f, "Droid Sans Fallback", 13.8f, deltaMm > 0.05f && melted ? amber : teal);
 
-            // Live beaker on right showing pre-melt waterline vs post-melt waterline!
+            // Live beaker on right showing pre-melt waterline vs post-melt waterline (v3.1 double-walled beaker)
             float bx = w * 0.74f;
             float bBot = h - 78.0f;
             float baseLevel = 112.0f;
             float rise = (melted && deltaMm > 0.05f) ? Math.Clampf(deltaMm * 14.0f, 6.0f, 26.0f) : 0.0f;
-            Wireframe3DApparatus.DrawBeaker3D(dc, bx - 68.0f, bBot - 156.0f, 136.0f, 156.0f,
+            ApparatusGlasswareV3.DrawBeaker3DV3(dc, bx - 68.0f, bBot - 156.0f, 136.0f, 156.0f,
                 Math.Clampf((baseLevel + rise) / 156.0f, 0.2f, 0.90f),
                 rho > 1050.0f ? ParseUtil.ParseColor("#554CDCC9") : ParseUtil.ParseColor("#4A38BDF8"), steel, true);
             dc.DrawLine(bx - 68.0f, bBot - baseLevel, bx + 68.0f, bBot - baseLevel, amber, 1.5f);
@@ -367,7 +380,7 @@ public class Ch9FluidRenderer
             c.DrawBackdrop(dc, w, h, "PRJ-06 简易密度计 · 上小下大、上疏下密刻度标定");
             float sx = w * 0.28f;
             float bTop = 136.0f;
-            Wireframe3DApparatus.DrawBeaker3D(dc, sx - 68.0f, bTop - 28.0f, 136.0f, 218.0f, 0.84f,
+            ApparatusGlasswareV3.DrawBeaker3DV3(dc, sx - 68.0f, bTop - 28.0f, 136.0f, 218.0f, 0.84f,
                 ParseUtil.ParseColor("#4538BDF8"), steel, true);
             float bob = Math.Sinf(animClock * 2.4f) * 2.0f;
             float stemBot = bTop + curH * 13.5f + bob;
