@@ -17,31 +17,25 @@ public class MicroLensOverlay
 
     public static void RenderStateful(DrawingContext dc, float x, float y, float w, float h, int unlockStage, bool active, string mode, float animClock, string ledgerText, float stateA, float stateB)
     {
-        uint bg = ParseUtil.ParseColor("#EA121226");
-        uint border = ParseUtil.ParseColor(unlockStage >= 2 ? "#FFB26BFF" : "#FF475569");
-        uint violet = ParseUtil.ParseColor("#FFD4A8FF");
-        uint cyan = ParseUtil.ParseColor("#FF38E2FF");
-        uint amber = ParseUtil.ParseColor("#FFFFB65E");
-        uint teal = ParseUtil.ParseColor("#FF3FE0C0");
-        uint muted = ParseUtil.ParseColor("#FF95AFC6");
-        uint red = ParseUtil.ParseColor("#FFEF6D6D");
-        uint silver = ParseUtil.ParseColor("#FFE2EEF8");
-        uint blue = ParseUtil.ParseColor("#FF3B82F6");
-        uint ink = ParseUtil.ParseColor("#FFEAF6FF");
-        uint darkTxt = ParseUtil.ParseColor("#FF081420");
+        uint bg = ParseUtil.ParseColor("#F5F9FBFC");
+        uint border = ParseUtil.ParseColor("#FF6847C4");
+        uint violet = ParseUtil.ParseColor("#FF5838A8");
+        uint cyan = ParseUtil.ParseColor("#FF157A8E");
+        uint amber = ParseUtil.ParseColor("#FFB86B14");
+        uint teal = ParseUtil.ParseColor("#FF1A845C");
+        uint muted = ParseUtil.ParseColor("#FF68707A");
+        uint red = ParseUtil.ParseColor("#FFB63B32");
+        uint silver = ParseUtil.ParseColor("#FFC8D2DA");
+        uint blue = ParseUtil.ParseColor("#FF2485D8");
+        uint ink = ParseUtil.ParseColor("#FF1F252B");
+        uint darkTxt = ParseUtil.ParseColor("#FF1F252B");
 
         dc.FillRoundedRect(x, y, w, h, 10.0f, 10.0f, bg);
         dc.StrokeRoundedRect(x, y, w, h, 10.0f, 10.0f, border, 1.4f);
 
-        if (unlockStage < 2)
-        {
-            dc.DrawText("微观透视镜 · 锁定 (Stage 1)", x + 10.0f, y + 8.0f, w - 20.0f, 18.0f, "Droid Sans Fallback", 11.5f, muted);
-            dc.DrawText("第 3 章《物质构成的奥秘》正式解锁微粒分子视角", x + 10.0f, y + 32.0f, w - 20.0f, 34.0f, "Droid Sans Fallback", 10.6f, muted);
-            return;
-        }
         if (!active)
         {
-            dc.DrawText("微观透视镜 · 已收起（点击左侧按钮开启）", x + 10.0f, y + 10.0f, w - 20.0f, 18.0f, "Droid Sans Fallback", 11.2f, violet);
+            dc.DrawText("微观透视镜 · 已收起（点击底栏「微观透视」开启）", x + 10.0f, y + 10.0f, w - 20.0f, 18.0f, "Droid Sans Fallback", 11.2f, violet);
             return;
         }
 
@@ -240,7 +234,7 @@ public class MicroLensOverlay
             else if (hExcess > 0) { dc.FillRoundedRect(x + 12.0f, barY, bw * ((float)hExcess / 4.0f), 7.0f, 3.0f, 3.0f, cyan); }
 
             float rxBar = x + w * 0.52f;
-            dc.DrawText("H2O:" + waterCount + "  Na+:4(恒定)", rxBar, barY - 13.0f, bw + 12.0f, 13.0f, "Consolas", 9.0f, teal);
+            dc.DrawText("H2O:" + waterCount + "  Na+:4(恒定)", rxBar, barY - 13.0f, bw + 12.0f, 13.0f, "Droid Sans Fallback", 9.0f, teal);
             dc.FillRoundedRect(rxBar, barY, bw, 7.0f, 3.0f, 3.0f, ParseUtil.ParseColor("#FF1F2B44"));
             if (waterCount > 0) { dc.FillRoundedRect(rxBar, barY, bw * ((float)waterCount / 4.0f), 7.0f, 3.0f, 3.0f, teal); }
         }

@@ -120,8 +120,8 @@ public class ChemMisconceptionBook
         // Chapter 8 (6)
         b.Entries.Push(new ChemMisconceptionEntry("M_CHEM_PH_ACID_STRENGTH", 8, "chem_ch08_ph_indicator", "pH越小酸越强与湿试纸", "math_log_ph_scale", "", "湿润试纸稀释：测酸偏大、测碱偏小、中性不变"));
         b.Entries.Push(new ChemMisconceptionEntry("M_CHEM_CONC_H2SO4_DILUTE", 8, "chem_ch08_ph_indicator", "浓硫酸稀释必酸入水", "", "phy_prop_density", "跨学科回溯(物理八下 6.2)：酸密度大强放热，水入酸会沸腾飞溅"));
-        b.Entries.Push(new ChemMisconceptionEntry("M_CHEM_NEUTRAL_NO_SIGN", 8, "chem_ch08_neutralization", "中和放热与 H++OH-=H2O", "math_curve_slope_plateau", "", "借助酚酞褪色、pH 骤降与温度峰值实证中和反应"));
-        b.Entries.Push(new ChemMisconceptionEntry("M_CHEM_NA2CO3_ALKALI", 8, "chem_ch08_metathesis_purify", "纯碱 Na2CO3 是盐非碱", "", "", "纯碱由 Na+ 与 CO3²- 构成，属显碱性的盐"));
+        b.Entries.Push(new ChemMisconceptionEntry("M_CHEM_NEUTRAL_NO_SIGN", 8, "chem_ch08_neutralization", "中和放热与 H⁺ + OH⁻ → H₂O", "math_curve_slope_plateau", "", "借助酚酞褪色、pH 骤降与温度峰值实证中和反应"));
+        b.Entries.Push(new ChemMisconceptionEntry("M_CHEM_NA2CO3_ALKALI", 8, "chem_ch08_metathesis_purify", "纯碱 Na2CO3 是盐非碱", "", "", "纯碱由 Na+ 与 CO₃²- 构成，属显碱性的盐"));
         b.Entries.Push(new ChemMisconceptionEntry("M_CHEM_METATHESIS_COND", 8, "chem_ch08_metathesis_purify", "复分解必生沉淀气或水", "", "", "NaCl+KNO3 无沉淀气水，不发生复分解"));
         b.Entries.Push(new ChemMisconceptionEntry("M_CHEM_PURIFY_NEW_IMPURITY", 8, "chem_ch08_metathesis_purify", "除杂不增不减易分", "", "", "除 NaCl 中 Na2CO3 用适量稀 HCl"));
         // Chapter 9 (1)
@@ -241,7 +241,7 @@ public class ChemTransferCatalog
         if (tag == "M_CHEM_PH_ACID_STRENGTH") { return new ChemTransferItem("tr_chem_ch8_ph_01", tag, "用蒸馏水润湿的 pH 试纸测稀盐酸（pH=2）和 NaOH（pH=12），结果？", "测酸偏大、测碱偏小", "测酸偏小、测碱偏大", "均无误差", 0, "润湿相当于稀释，酸碱性均减弱向 pH=7 靠拢。", "pH 稀释误差方向"); }
         if (tag == "M_CHEM_CONC_H2SO4_DILUTE") { return new ChemTransferItem("tr_chem_ch8_h2so4_01", tag, "实验室稀释浓硫酸的正确安全操作是？", "把水慢慢倒入浓硫酸", "把浓硫酸沿器壁慢慢注入水中并不断搅拌", "在量筒内直接稀释", 1, "浓硫酸密度大且溶水剧烈放热，必须酸入水不断搅拌。", "物理回溯：密度与散热"); }
         if (tag == "M_CHEM_NEUTRAL_NO_SIGN") { return new ChemTransferItem("tr_chem_ch8_neut_01", tag, "NaOH 与稀盐酸混合无明显沉淀或气泡，下列最能证明发生中和反应的是？", "滴酚酞由红褪无色、pH 骤降过 7 且温度升高", "肉眼看不到气泡说明没反应", "溶液质量变轻", 0, "中和反应放热并伴随 pH 突变，微观实质为 H+ + OH- == H2O。", "数字化 pH-V 与温度传感"); }
-        if (tag == "M_CHEM_NA2CO3_ALKALI") { return new ChemTransferItem("tr_chem_ch8_soda_01", tag, "纯碱 Na2CO3 水溶液使酚酞变红，按物质组成它属于？", "碱", "盐（显碱性的盐）", "氧化物", 1, "Na2CO3 由金属离子 Na+ 和酸根离子 CO3²- 构成，属盐非碱。", "离子组成决定分类"); }
+        if (tag == "M_CHEM_NA2CO3_ALKALI") { return new ChemTransferItem("tr_chem_ch8_soda_01", tag, "纯碱 Na2CO3 水溶液使酚酞变红，按物质组成它属于？", "碱", "盐（显碱性的盐）", "氧化物", 1, "Na2CO3 由金属离子 Na+ 和酸根离子 CO₃²- 构成，属盐非碱。", "离子组成决定分类"); }
         if (tag == "M_CHEM_METATHESIS_COND") { return new ChemTransferItem("tr_chem_ch8_meta_01", tag, "把 NaCl 溶液与 KNO3 溶液混合，能否发生复分解反应？", "能，交换离子即可", "不能，无沉淀 ↓、气体 ↑ 或水 H2O 生成", "会剧烈冒泡", 1, "复分解反应必须生成沉淀、气体或水之一使自由离子减少。", "复分解三条件判据"); }
         if (tag == "M_CHEM_PURIFY_NEW_IMPURITY") { return new ChemTransferItem("tr_chem_ch8_pur_01", tag, "除去 NaCl 溶液中少量 Na2CO3 的最佳除杂试剂是？", "稀硫酸", "适量稀盐酸", "硝酸银溶液", 1, "稀硫酸引新杂 Na2SO4，AgNO3 耗主成分 NaCl，适量稀盐酸达标。", "除杂不增不减易分三红线"); }
         return new ChemTransferItem("tr_chem_ch9_org_01", "M_CHEM_ORGANIC_CO2", "下列含碳物质中，按化学分类属于无机化合物的是？", "甲烷 CH4", "乙醇 C2H5OH", "二氧化碳 CO2 与碳酸钙 CaCO3", 2, "CO、CO2、H2CO3 与碳酸盐虽含碳但性质与无机物相似，归为无机物。", "有机/无机例外清单");

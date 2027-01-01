@@ -30,7 +30,7 @@ public class StudioSlider : CustomDrawElement
     public StudioSlider() : base()
     {
         this.Focusable = true;
-        AccentColor = ParseUtil.ParseColor("#FF38D9F5");
+        AccentColor = ParseUtil.ParseColor("#FF157A8E");
     }
 
     public override string GetTypeName() { return "StudioSlider"; }
@@ -107,12 +107,12 @@ public class StudioSlider : CustomDrawElement
         float thumbX = pad + span * t;
 
         string valStr = LabPresetsCatalog.Fmt1(Value) + (Unit.Length > 0 ? (" " + Unit) : "");
-        dc.DrawText(Label, pad, 2.0f, w * 0.62f, 16.0f, "Droid Sans Fallback", 11.5f, ParseUtil.ParseColor("#FFB7C9DB"));
+        dc.DrawText(Label, pad, 2.0f, w * 0.62f, 16.0f, "Droid Sans Fallback", 11.5f, ParseUtil.ParseColor("#FF1F252B"));
         dc.DrawText(valStr, w * 0.52f, 2.0f, w * 0.48f - pad, 16.0f, "Droid Sans Fallback", 11.5f, AccentColor, HorizontalAlignment.Right, VerticalAlignment.Top);
 
         // Recessed track groove
-        dc.FillRoundedRect(pad, trackY - 3.0f, span, 6.0f, 3.0f, 3.0f, ParseUtil.ParseColor("#FF0B1622"));
-        dc.StrokeRoundedRect(pad, trackY - 3.0f, span, 6.0f, 3.0f, 3.0f, ParseUtil.ParseColor("#FF273C52"), 1.0f);
+        dc.FillRoundedRect(pad, trackY - 3.0f, span, 6.0f, 3.0f, 3.0f, ParseUtil.ParseColor("#FFEAE4D8"));
+        dc.StrokeRoundedRect(pad, trackY - 3.0f, span, 6.0f, 3.0f, 3.0f, ParseUtil.ParseColor("#FFD4CBB8"), 1.0f);
 
         // Luminous filled track
         float fillW = span * t;
@@ -124,7 +124,7 @@ public class StudioSlider : CustomDrawElement
         // Glowing circular thumb
         dc.FillEllipse(thumbX, trackY, _dragging ? 11.0f : 9.0f, _dragging ? 11.0f : 9.0f, ParseUtil.ParseColor("#4038D9F5"));
         dc.FillEllipse(thumbX, trackY, 6.5f, 6.5f, AccentColor);
-        dc.FillEllipse(thumbX, trackY, 3.0f, 3.0f, ParseUtil.ParseColor("#FFEFFFFF"));
+        dc.FillEllipse(thumbX, trackY, 3.0f, 3.0f, ParseUtil.ParseColor("#FF157A8E"));
     }
 }
 
@@ -162,10 +162,10 @@ public class VerticalInquiryFlowElement : CustomDrawElement
         float w = this.ActualWidth > 140.0f ? this.ActualWidth : 230.0f;
         float h = this.ActualHeight > 120.0f ? this.ActualHeight : 172.0f;
 
-        dc.FillRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF141E2B"));
-        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF243447"), 1.0f);
+        dc.FillRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FFFEFDFB"));
+        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.0f);
 
-        dc.DrawText("探究步骤", 12.0f, 9.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.5f, ParseUtil.ParseColor("#FFE8F4FC"));
+        dc.DrawText("探究步骤", 12.0f, 9.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.5f, ParseUtil.ParseColor("#FF1F252B"));
 
         string[] titles = new string[0];
         titles.Push("1. 猜想");
@@ -180,11 +180,11 @@ public class VerticalInquiryFlowElement : CustomDrawElement
             bool done = i < StageIndex || StatusBadge == "RESOLVED";
             bool active = !done && (i == StageIndex);
 
-            uint rowBg = active ? ParseUtil.ParseColor("#2822C7E8") : (done ? ParseUtil.ParseColor("#182DD4BF") : ParseUtil.ParseColor("#FF0F1824"));
-            uint rowBorder = active ? ParseUtil.ParseColor("#FF38D9F5") : (done ? ParseUtil.ParseColor("#662DD4BF") : ParseUtil.ParseColor("#FF1F3042"));
-            uint textCol = active ? ParseUtil.ParseColor("#FFEFFFFF") : (done ? ParseUtil.ParseColor("#FF9DF3E4") : ParseUtil.ParseColor("#FF7E95AB"));
+            uint rowBg = active ? ParseUtil.ParseColor("#FFE2F4F7") : (done ? ParseUtil.ParseColor("#FFE6F7EF") : ParseUtil.ParseColor("#FFF9F6F0"));
+            uint rowBorder = active ? ParseUtil.ParseColor("#FF157A8E") : (done ? ParseUtil.ParseColor("#FF9CD9BE") : ParseUtil.ParseColor("#FFE4DDD0"));
+            uint textCol = active ? ParseUtil.ParseColor("#FF157A8E") : (done ? ParseUtil.ParseColor("#FF146444") : ParseUtil.ParseColor("#FF5C6670"));
             string tag = done ? "完成" : (active ? "当前" : "待办");
-            uint tagCol = done ? ParseUtil.ParseColor("#FF2DD4BF") : (active ? ParseUtil.ParseColor("#FF38D9F5") : ParseUtil.ParseColor("#FF5C7288"));
+            uint tagCol = done ? ParseUtil.ParseColor("#FF0F8B6C") : (active ? ParseUtil.ParseColor("#FF157A8E") : ParseUtil.ParseColor("#FF68707A"));
 
             dc.FillRoundedRect(10.0f, ry, w - 20.0f, 28.0f, 6.0f, 6.0f, rowBg);
             dc.StrokeRoundedRect(10.0f, ry, w - 20.0f, 28.0f, 6.0f, 6.0f, rowBorder, active ? 1.5f : 1.0f);
@@ -239,14 +239,14 @@ public class ApparatusShelfElement : CustomDrawElement
             if (idx == 1) { return "凸透镜"; }
             if (idx == 2) { return "黑纸遮挡片"; }
             if (idx == 3) { return "磨砂光屏"; }
-            if (idx == 4) { return "凹透镜"; }
-            return "半圆折射槽";
+            if (idx == 4) { return "短焦距 f=8cm"; }
+            return "长焦距 f=12cm";
         }
         if (ch == 4)
         {
             if (idx == 0) { return "酒精灯"; }
-            if (idx == 1) { return "水浴烧杯"; }
-            if (idx == 2) { return "温度计"; }
+            if (idx == 1) { return "套杯沸腾"; }
+            if (idx == 2) { return "白气放大"; }
             if (idx == 3) { return "海波晶体"; }
             if (idx == 4) { return "石蜡样本"; }
             return "微观放大镜";
@@ -279,7 +279,7 @@ public class ApparatusShelfElement : CustomDrawElement
 
     private void DrawMiniIcon(DrawingContext dc, int ch, int idx, float cx, float cy, uint accent)
     {
-        uint steel = ParseUtil.ParseColor("#FF9CB6C8");
+        uint steel = ParseUtil.ParseColor("#FF5C6670");
         uint glass = ParseUtil.ParseColor("#6653DFED");
         if (ch == 1)
         {
@@ -354,10 +354,10 @@ public class ApparatusShelfElement : CustomDrawElement
             return;
         }
         // Generic precision instrument badge icon
-        dc.FillRoundedRect(cx - 11.0f, cy - 9.0f, 22.0f, 18.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FF1A2B3D"));
+        dc.FillRoundedRect(cx - 11.0f, cy - 9.0f, 22.0f, 18.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FFE8E2D7"));
         dc.StrokeRoundedRect(cx - 11.0f, cy - 9.0f, 22.0f, 18.0f, 4.0f, 4.0f, accent, 1.2f);
         dc.DrawLine(cx - 6.0f, cy + 2.0f, cx - 1.0f, cy - 4.0f, accent, 1.6f);
-        dc.DrawLine(cx - 1.0f, cy - 4.0f, cx + 6.0f, cy + 3.0f, ParseUtil.ParseColor("#FFFFB65E"), 1.6f);
+        dc.DrawLine(cx - 1.0f, cy - 4.0f, cx + 6.0f, cy + 3.0f, ParseUtil.ParseColor("#FF9A5A12"), 1.6f);
     }
 
     public override void OnRender(DrawingContext dc)
@@ -365,9 +365,9 @@ public class ApparatusShelfElement : CustomDrawElement
         float w = this.ActualWidth > 140.0f ? this.ActualWidth : 230.0f;
         float h = this.ActualHeight > 160.0f ? this.ActualHeight : 196.0f;
 
-        dc.FillRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF141E2B"));
-        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF243447"), 1.0f);
-        dc.DrawText("器材架", 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.5f, ParseUtil.ParseColor("#FFE8F4FC"));
+        dc.FillRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FFFEFDFB"));
+        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.0f);
+        dc.DrawText("器材架", 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.5f, ParseUtil.ParseColor("#FF1F252B"));
 
         float pad = 10.0f;
         float gap = 6.0f;
@@ -383,11 +383,11 @@ public class ApparatusShelfElement : CustomDrawElement
             float y = 30.0f + (float)row * (cellH + gap);
             bool sel = (i == SelectedIndex);
 
-            dc.FillRoundedRect(x, y, cellW, cellH, 7.0f, 7.0f, sel ? ParseUtil.ParseColor("#2438D9F5") : ParseUtil.ParseColor("#FF0F1824"));
-            dc.StrokeRoundedRect(x, y, cellW, cellH, 7.0f, 7.0f, sel ? ParseUtil.ParseColor("#FF38D9F5") : ParseUtil.ParseColor("#FF213245"), sel ? 1.5f : 1.0f);
-            DrawMiniIcon(dc, Chapter, i, x + cellW * 0.5f, y + 18.0f, sel ? ParseUtil.ParseColor("#FF38D9F5") : ParseUtil.ParseColor("#FF7FA4BD"));
+            dc.FillRoundedRect(x, y, cellW, cellH, 7.0f, 7.0f, sel ? ParseUtil.ParseColor("#FFE2F4F7") : ParseUtil.ParseColor("#FFF9F6F0"));
+            dc.StrokeRoundedRect(x, y, cellW, cellH, 7.0f, 7.0f, sel ? ParseUtil.ParseColor("#FF157A8E") : ParseUtil.ParseColor("#FFE4DDD0"), sel ? 1.5f : 1.0f);
+            DrawMiniIcon(dc, Chapter, i, x + cellW * 0.5f, y + 18.0f, sel ? ParseUtil.ParseColor("#FF157A8E") : ParseUtil.ParseColor("#FF5C6670"));
             dc.DrawText(ItemName(Chapter, i), x + 2.0f, y + 31.0f, cellW - 4.0f, 15.0f, "Droid Sans Fallback", 10.5f,
-                sel ? ParseUtil.ParseColor("#FFEFFFFF") : ParseUtil.ParseColor("#FF9EB3C8"), HorizontalAlignment.Center, VerticalAlignment.Top);
+                sel ? ParseUtil.ParseColor("#FF157A8E") : ParseUtil.ParseColor("#FF1F252B"), HorizontalAlignment.Center, VerticalAlignment.Top);
             i = i + 1;
         }
     }
@@ -410,7 +410,7 @@ public class LiveTelemetryCard : CustomDrawElement
         {
             _keys.Push("");
             _vals.Push("");
-            _cols.Push(ParseUtil.ParseColor("#FF38D9F5"));
+            _cols.Push(ParseUtil.ParseColor("#FF157A8E"));
             i = i + 1;
         }
     }
@@ -443,18 +443,23 @@ public class LiveTelemetryCard : CustomDrawElement
         float w = this.ActualWidth > 140.0f ? this.ActualWidth : 230.0f;
         float h = this.ActualHeight > 120.0f ? this.ActualHeight : 176.0f;
 
-        dc.FillRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF141E2B"));
-        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF243447"), 1.0f);
-        dc.DrawText("关键读数", 12.0f, 9.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.5f, ParseUtil.ParseColor("#FFE8F4FC"));
+        dc.FillRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FFFEFDFB"));
+        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.0f);
+        dc.DrawText("关键读数", 12.0f, 9.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.5f, ParseUtil.ParseColor("#FF1F252B"));
 
         float rowH = _count > 4 ? 26.0f : 31.0f;
         int i = 0;
         while (i < _count)
         {
             float ry = 32.0f + (float)i * rowH;
-            dc.FillRoundedRect(10.0f, ry, w - 20.0f, rowH - 4.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FF0D1723"));
-            dc.DrawText(_keys[i], 16.0f, ry + 4.0f, w * 0.45f, 17.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FF8DA4BA"));
-            dc.DrawText(_vals[i], w * 0.40f, ry + 3.0f, w * 0.60f - 16.0f, 18.0f, "Consolas", 12.0f, _cols[i], HorizontalAlignment.Right, VerticalAlignment.Top);
+            dc.FillRoundedRect(10.0f, ry, w - 20.0f, rowH - 4.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FFF9F6F0"));
+            dc.DrawText(_keys[i], 16.0f, ry + 4.0f, w * 0.45f, 17.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FF5C6670"));
+            uint vc = _cols[i];
+            if (vc == ParseUtil.ParseColor("#FF38D9F5") || vc == ParseUtil.ParseColor("#FF53DFED")) { vc = ParseUtil.ParseColor("#FF157A8E"); }
+            else if (vc == ParseUtil.ParseColor("#FFFFB65E") || vc == ParseUtil.ParseColor("#FFF59E38")) { vc = ParseUtil.ParseColor("#FF9A5A12"); }
+            else if (vc == ParseUtil.ParseColor("#FF4CDCC9") || vc == ParseUtil.ParseColor("#FF2DD4BF")) { vc = ParseUtil.ParseColor("#FF0F8B6C"); }
+            else if (vc == ParseUtil.ParseColor("#FFE8F4FC") || vc == ParseUtil.ParseColor("#FFEFFFFF")) { vc = ParseUtil.ParseColor("#FF1F252B"); }
+            dc.DrawText(_vals[i], w * 0.40f, ry + 3.0f, w * 0.60f - 16.0f, 18.0f, "Consolas", 12.0f, vc, HorizontalAlignment.Right, VerticalAlignment.Top);
             i = i + 1;
         }
     }
@@ -635,9 +640,9 @@ public class RightScienceChartCard : CustomDrawElement
 
     private void DrawGridBox(DrawingContext dc, float x, float y, float w, float h, int cols, int rows)
     {
-        dc.FillRoundedRect(x, y, w, h, 6.0f, 6.0f, ParseUtil.ParseColor("#FF0B141F"));
-        dc.StrokeRoundedRect(x, y, w, h, 6.0f, 6.0f, ParseUtil.ParseColor("#FF1E3247"), 1.0f);
-        uint g = ParseUtil.ParseColor("#2A425E7A");
+        dc.FillRoundedRect(x, y, w, h, 6.0f, 6.0f, ParseUtil.ParseColor("#FFFCFBF7"));
+        dc.StrokeRoundedRect(x, y, w, h, 6.0f, 6.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.0f);
+        uint g = ParseUtil.ParseColor("#FFEDE8DF");
         int c = 1;
         while (c < cols)
         {
@@ -693,10 +698,10 @@ public class RightScienceChartCard : CustomDrawElement
     private void RenderCh1(DrawingContext dc, float w, float h)
     {
         uint cyanGlow = ParseUtil.ParseColor("#4438D9F5");
-        uint cyanCore = ParseUtil.ParseColor("#FF38D9F5");
+        uint cyanCore = ParseUtil.ParseColor("#FF157A8E");
         uint amberGlow = ParseUtil.ParseColor("#44F59E38");
-        uint amberCore = ParseUtil.ParseColor("#FFF59E38");
-        uint emerald = ParseUtil.ParseColor("#FF2DD4BF");
+        uint amberCore = ParseUtil.ParseColor("#FFD97706");
+        uint emerald = ParseUtil.ParseColor("#FF0F8B6C");
 
         string title = "波形与频谱";
         if (CompareMode == 1)
@@ -719,7 +724,7 @@ public class RightScienceChartCard : CustomDrawElement
         {
             title = "波形与频谱 · 发声中";
         }
-        dc.DrawText(title, 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.2f, ParseUtil.ParseColor("#FFE8F4FC"));
+        dc.DrawText(title, 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.2f, ParseUtil.ParseColor("#FF1F252B"));
 
         float x = 12.0f;
         float gw = w - 24.0f;
@@ -819,7 +824,7 @@ public class RightScienceChartCard : CustomDrawElement
             DrawGridBox(dc, x, fftY, gw, fftH, 4, 2);
             dc.DrawText("量化波形对比结论", x + 8.0f, fftY + 4.0f, gw - 16.0f, 14.0f, "Droid Sans Fallback", 9.5f, emerald);
             string cmpTxt = CompareSummary != "" ? CompareSummary : "点击「录人声A」与「录人声B」对比音调疏密与响度振幅";
-            dc.DrawText(cmpTxt, x + 8.0f, fftY + 21.0f, gw - 16.0f, fftH - 24.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FFE8F4FC"));
+            dc.DrawText(cmpTxt, x + 8.0f, fftY + 21.0f, gw - 16.0f, fftH - 24.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF1F252B"));
             return;
         }
 
@@ -892,7 +897,7 @@ public class RightScienceChartCard : CustomDrawElement
         // Bottom 24-bar FFT spectrum (100 Hz .. 2400 Hz, 100 Hz/bin matching C++ AnalyzePcmFrame)
         if (fftH < 26.0f) { return; }
         DrawGridBox(dc, x, fftY, gw, fftH, 6, 2);
-        dc.DrawText("频谱分析 (100–2400 Hz · 基频与谐波)", x + 6.0f, fftY + 2.0f, gw - 12.0f, 14.0f, "Droid Sans Fallback", 9.5f, ParseUtil.ParseColor("#FF8DA4BA"));
+        dc.DrawText("频谱分析 (100–2400 Hz · 基频与谐波)", x + 6.0f, fftY + 2.0f, gw - 12.0f, 14.0f, "Droid Sans Fallback", 9.5f, ParseUtil.ParseColor("#FF5C6670"));
         int bars = 24;
         float bw = (gw - 16.0f) / (float)bars;
         int b = 0;
@@ -961,11 +966,11 @@ public class RightScienceChartCard : CustomDrawElement
 
         if (Ch2SubMode == 0)
         {
-            dc.DrawText("平面镜成像：像高恒定 vs 视角 α(u)", 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.2f, ParseUtil.ParseColor("#FFE8F4FC"));
+            dc.DrawText("平面镜成像：像高恒定 vs 视角 α(u)", 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.2f, ParseUtil.ParseColor("#FF1F252B"));
             DrawGridBox(dc, x, y, gw, gh, 6, 5);
             // Constant image height horizontal line (160cm = 80% height in cyan)
             float hY = y + gh * 0.24f;
-            DrawGlowLine(dc, x, hY, x + gw, hY, ParseUtil.ParseColor("#3838D9F5"), ParseUtil.ParseColor("#FF38D9F5"), 1.8f);
+            DrawGlowLine(dc, x, hY, x + gw, hY, ParseUtil.ParseColor("#3838D9F5"), ParseUtil.ParseColor("#FF157A8E"), 1.8f);
             // Visual angle alpha(u) decreasing curve in amber
             float px = x; float py = y;
             int k = 0;
@@ -975,23 +980,23 @@ public class RightScienceChartCard : CustomDrawElement
                 float alpha = LabPresetsCatalog.PlaneMirrorVisualAngleDeg(160.0f, u);
                 float cx = x + ((u - 40.0f) / 280.0f) * gw;
                 float cy = y + gh - Math.Clampf(alpha / 90.0f, 0.0f, 1.0f) * gh;
-                if (k > 0) { DrawGlowLine(dc, px, py, cx, cy, ParseUtil.ParseColor("#38F59E38"), ParseUtil.ParseColor("#FFF59E38"), 1.8f); }
+                if (k > 0) { DrawGlowLine(dc, px, py, cx, cy, ParseUtil.ParseColor("#38F59E38"), ParseUtil.ParseColor("#FFD97706"), 1.8f); }
                 px = cx; py = cy;
                 k = k + 1;
             }
             float curX = x + Math.Clampf((Ch2MirrorU - 40.0f) / 280.0f, 0.0f, 1.0f) * gw;
             float curY = y + gh - Math.Clampf(Ch2VisualAngle / 90.0f, 0.0f, 1.0f) * gh;
             dc.DrawLine(curX, y, curX, y + gh, ParseUtil.ParseColor("#5538D9F5"), 1.0f);
-            dc.FillEllipse(curX, hY, 4.2f, 4.2f, ParseUtil.ParseColor("#FF38D9F5"));
-            dc.FillEllipse(curX, curY, 5.0f, 5.0f, ParseUtil.ParseColor("#FFF59E38"));
-            dc.DrawText("像高恒 160cm (青)", x + 6.0f, y + 4.0f, 120.0f, 14.0f, "Droid Sans Fallback", 9.5f, ParseUtil.ParseColor("#FF38D9F5"));
-            dc.DrawText("视角 α=" + LabPresetsCatalog.Fmt1(Ch2VisualAngle) + "° (橙)", x + gw - 122.0f, y + 4.0f, 118.0f, 14.0f, "Droid Sans Fallback", 9.5f, ParseUtil.ParseColor("#FFF59E38"), HorizontalAlignment.Right, VerticalAlignment.Top);
-            dc.DrawText("物距 u (40–320 cm)", x + gw * 0.5f - 48.0f, y + gh + 4.0f, 96.0f, 15.0f, "Droid Sans Fallback", 10.0f, ParseUtil.ParseColor("#FF8DA4BA"));
+            dc.FillEllipse(curX, hY, 4.2f, 4.2f, ParseUtil.ParseColor("#FF157A8E"));
+            dc.FillEllipse(curX, curY, 5.0f, 5.0f, ParseUtil.ParseColor("#FFD97706"));
+            dc.DrawText("像高恒 160cm (青)", x + 6.0f, y + 4.0f, 120.0f, 14.0f, "Droid Sans Fallback", 9.5f, ParseUtil.ParseColor("#FF157A8E"));
+            dc.DrawText("视角 α=" + LabPresetsCatalog.Fmt1(Ch2VisualAngle) + "° (橙)", x + gw - 122.0f, y + 4.0f, 118.0f, 14.0f, "Droid Sans Fallback", 9.5f, ParseUtil.ParseColor("#FFD97706"), HorizontalAlignment.Right, VerticalAlignment.Top);
+            dc.DrawText("物距 u (40–320 cm)", x + gw * 0.5f - 48.0f, y + gh + 4.0f, 96.0f, 15.0f, "Droid Sans Fallback", 10.0f, ParseUtil.ParseColor("#FF5C6670"));
             return;
         }
         if (Ch2SubMode == 2)
         {
-            dc.DrawText("小孔成像：孔径 d 与像清晰度关系", 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.2f, ParseUtil.ParseColor("#FFE8F4FC"));
+            dc.DrawText("小孔成像：孔径 d 与像清晰度关系", 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.2f, ParseUtil.ParseColor("#FF1F252B"));
             DrawGridBox(dc, x, y, gw, gh, 6, 4);
             float splitX = x + (8.0f / 40.0f) * gw;
             dc.FillRoundedRect(x + 2.0f, y + 2.0f, splitX - x - 2.0f, gh - 4.0f, 3.0f, 3.0f, ParseUtil.ParseColor("#222DD4BF"));
@@ -1003,7 +1008,7 @@ public class RightScienceChartCard : CustomDrawElement
                 float sharp = 1.0f / (1.0f + (d / 8.0f) * (d / 8.0f));
                 float cx = x + (d / 40.0f) * gw;
                 float cy = y + gh - sharp * (gh - 8.0f) - 4.0f;
-                if (k > 0) { DrawGlowLine(dc, px, py, cx, cy, ParseUtil.ParseColor("#3838D9F5"), ParseUtil.ParseColor("#FF38D9F5"), 1.8f); }
+                if (k > 0) { DrawGlowLine(dc, px, py, cx, cy, ParseUtil.ParseColor("#3838D9F5"), ParseUtil.ParseColor("#FF157A8E"), 1.8f); }
                 px = cx; py = cy;
                 k = k + 1;
             }
@@ -1011,18 +1016,18 @@ public class RightScienceChartCard : CustomDrawElement
             float curSharp = 1.0f / (1.0f + (Ch2ApertureMm / 8.0f) * (Ch2ApertureMm / 8.0f));
             float curY = y + gh - curSharp * (gh - 8.0f) - 4.0f;
             dc.DrawLine(curX, y, curX, y + gh, ParseUtil.ParseColor("#5538D9F5"), 1.0f);
-            dc.FillEllipse(curX, curY, 5.5f, 5.5f, ParseUtil.ParseColor("#FFEFFFFF"));
+            dc.FillEllipse(curX, curY, 5.5f, 5.5f, ParseUtil.ParseColor("#FF157A8E"));
             string stTxt = Ch2ShadowCompare ? "影子对照模式" : (Ch2ApertureMm <= 8.0f ? "清晰倒像(与孔形无关)" : "大孔光斑(呈现孔形)");
-            dc.DrawText("d=" + LabPresetsCatalog.Fmt1(Ch2ApertureMm) + "mm · " + stTxt, x + 6.0f, y + 4.0f, gw - 12.0f, 15.0f, "Droid Sans Fallback", 9.5f, ParseUtil.ParseColor("#FF2DD4BF"));
-            dc.DrawText("孔径 d (1–40 mm)", x + gw * 0.5f - 44.0f, y + gh + 4.0f, 88.0f, 15.0f, "Droid Sans Fallback", 10.0f, ParseUtil.ParseColor("#FF8DA4BA"));
+            dc.DrawText("d=" + LabPresetsCatalog.Fmt1(Ch2ApertureMm) + "mm · " + stTxt, x + 6.0f, y + 4.0f, gw - 12.0f, 15.0f, "Droid Sans Fallback", 9.5f, ParseUtil.ParseColor("#FF0F8B6C"));
+            dc.DrawText("孔径 d (1–40 mm)", x + gw * 0.5f - 44.0f, y + gh + 4.0f, 88.0f, 15.0f, "Droid Sans Fallback", 10.0f, ParseUtil.ParseColor("#FF5C6670"));
             return;
         }
 
-        dc.DrawText("反射规律拟合 (r - i 图像)", 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.5f, ParseUtil.ParseColor("#FFE8F4FC"));
+        dc.DrawText("反射规律拟合 (r - i 图像)", 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.5f, ParseUtil.ParseColor("#FF1F252B"));
         DrawGridBox(dc, x, y, gw, gh, 6, 6);
 
         // r = i fitted diagonal (0..90 deg)
-        DrawGlowLine(dc, x, y + gh, x + gw, y, ParseUtil.ParseColor("#4438D9F5"), ParseUtil.ParseColor("#FF38D9F5"), 1.8f);
+        DrawGlowLine(dc, x, y + gh, x + gw, y, ParseUtil.ParseColor("#4438D9F5"), ParseUtil.ParseColor("#FF157A8E"), 1.8f);
 
         // Reference sample dots (10, 20, 30, 50, 60 deg)
         int s = 1;
@@ -1031,7 +1036,7 @@ public class RightScienceChartCard : CustomDrawElement
             float ang = (float)s * 12.0f;
             float px = x + (ang / 90.0f) * gw;
             float py = y + gh - (ang / 90.0f) * gh;
-            dc.FillEllipse(px, py, 3.0f, 3.0f, ParseUtil.ParseColor("#FF2DD4BF"));
+            dc.FillEllipse(px, py, 3.0f, 3.0f, ParseUtil.ParseColor("#FF0F8B6C"));
             s = s + 1;
         }
 
@@ -1042,15 +1047,15 @@ public class RightScienceChartCard : CustomDrawElement
         dc.DrawLine(ax, y, ax, y + gh, ParseUtil.ParseColor("#4438D9F5"), 1.0f);
         dc.DrawLine(x, ay, x + gw, ay, ParseUtil.ParseColor("#4438D9F5"), 1.0f);
         dc.FillEllipse(ax, ay, 8.5f, 8.5f, ParseUtil.ParseColor("#4438D9F5"));
-        dc.FillEllipse(ax, ay, 4.5f, 4.5f, ParseUtil.ParseColor("#FFEFFFFF"));
-        dc.DrawText("i=r=" + LabPresetsCatalog.Fmt1(clampedI) + "°", x + 8.0f, y + 6.0f, 110.0f, 16.0f, "Consolas", 11.0f, ParseUtil.ParseColor("#FF38D9F5"));
-        dc.DrawText("入射角 i (°)", x + gw * 0.5f - 36.0f, y + gh + 4.0f, 80.0f, 15.0f, "Droid Sans Fallback", 10.0f, ParseUtil.ParseColor("#FF8DA4BA"));
-        dc.DrawText("r", 12.0f, y + 4.0f, 18.0f, 15.0f, "Consolas", 10.5f, ParseUtil.ParseColor("#FF8DA4BA"));
+        dc.FillEllipse(ax, ay, 4.5f, 4.5f, ParseUtil.ParseColor("#FF157A8E"));
+        dc.DrawText("i=r=" + LabPresetsCatalog.Fmt1(clampedI) + "°", x + 8.0f, y + 6.0f, 110.0f, 16.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FF157A8E"));
+        dc.DrawText("入射角 i (°)", x + gw * 0.5f - 36.0f, y + gh + 4.0f, 80.0f, 15.0f, "Droid Sans Fallback", 10.0f, ParseUtil.ParseColor("#FF5C6670"));
+        dc.DrawText("r", 12.0f, y + 4.0f, 18.0f, 15.0f, "Consolas", 10.5f, ParseUtil.ParseColor("#FF5C6670"));
     }
 
     private void RenderCh3(DrawingContext dc, float w, float h)
     {
-        dc.DrawText("成像规律拟合 (v - u 图像)", 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.5f, ParseUtil.ParseColor("#FFE8F4FC"));
+        dc.DrawText("成像规律拟合 (v - u 图像)", 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.5f, ParseUtil.ParseColor("#FF1F252B"));
         float x = 34.0f;
         float y = 32.0f;
         float gw = w - 48.0f;
@@ -1073,7 +1078,7 @@ public class RightScienceChartCard : CustomDrawElement
                 float py = y + gh - (v / maxV) * gh;
                 if (hasPrev)
                 {
-                    DrawGlowLine(dc, prevX, prevY, px, py, ParseUtil.ParseColor("#4438D9F5"), ParseUtil.ParseColor("#FF38D9F5"), 1.8f);
+                    DrawGlowLine(dc, prevX, prevY, px, py, ParseUtil.ParseColor("#4438D9F5"), ParseUtil.ParseColor("#FF157A8E"), 1.8f);
                 }
                 prevX = px; prevY = py; hasPrev = true;
             }
@@ -1082,7 +1087,7 @@ public class RightScienceChartCard : CustomDrawElement
         // Focal asymptote u = f
         float fx = x + (FocalCm / maxU) * gw;
         dc.DrawLine(fx, y, fx, y + gh, ParseUtil.ParseColor("#55FFB65E"), 1.2f);
-        dc.DrawText("f=" + LabPresetsCatalog.Fmt1(FocalCm), fx + 3.0f, y + 4.0f, 54.0f, 14.0f, "Consolas", 10.0f, ParseUtil.ParseColor("#FFFFB65E"));
+        dc.DrawText("f=" + LabPresetsCatalog.Fmt1(FocalCm), fx + 3.0f, y + 4.0f, 54.0f, 14.0f, "Consolas", 10.0f, ParseUtil.ParseColor("#FF9A5A12"));
 
         if (ObjectCm > FocalCm + 0.2f && ImageCm > 0.0f && ImageCm <= maxV)
         {
@@ -1091,10 +1096,10 @@ public class RightScienceChartCard : CustomDrawElement
             dc.DrawLine(ax, y, ax, y + gh, ParseUtil.ParseColor("#4438D9F5"), 1.0f);
             dc.DrawLine(x, ay, x + gw, ay, ParseUtil.ParseColor("#4438D9F5"), 1.0f);
             dc.FillEllipse(ax, ay, 8.0f, 8.0f, ParseUtil.ParseColor("#4438D9F5"));
-            dc.FillEllipse(ax, ay, 4.0f, 4.0f, ParseUtil.ParseColor("#FFEFFFFF"));
+            dc.FillEllipse(ax, ay, 4.0f, 4.0f, ParseUtil.ParseColor("#FF157A8E"));
         }
-        dc.DrawText("物距 u (cm)", x + gw * 0.5f - 32.0f, y + gh + 4.0f, 76.0f, 15.0f, "Droid Sans Fallback", 10.0f, ParseUtil.ParseColor("#FF8DA4BA"));
-        dc.DrawText("v", 12.0f, y + 4.0f, 18.0f, 15.0f, "Consolas", 10.5f, ParseUtil.ParseColor("#FF8DA4BA"));
+        dc.DrawText("物距 u (cm)", x + gw * 0.5f - 32.0f, y + gh + 4.0f, 76.0f, 15.0f, "Droid Sans Fallback", 10.0f, ParseUtil.ParseColor("#FF5C6670"));
+        dc.DrawText("v", 12.0f, y + 4.0f, 18.0f, 15.0f, "Consolas", 10.5f, ParseUtil.ParseColor("#FF5C6670"));
     }
 
     private float EvalCh4EffTime(float t)
@@ -1121,7 +1126,7 @@ public class RightScienceChartCard : CustomDrawElement
 
         if (Ch4SubMode == 1)
         {
-            dc.DrawText("套杯沸腾：气压-沸点曲线 (T沸 - P)", 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.2f, ParseUtil.ParseColor("#FFE8F4FC"));
+            dc.DrawText("套杯沸腾：气压-沸点曲线 (T沸 - P)", 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.2f, ParseUtil.ParseColor("#FF1F252B"));
             DrawGridBox(dc, x, y, gw, gh, 5, 4);
             float x100 = x + ((101.3f - 50.0f) / 100.0f) * gw;
             dc.FillRoundedRect(x + 2.0f, y + 2.0f, x100 - x - 2.0f, gh - 4.0f, 3.0f, 3.0f, ParseUtil.ParseColor("#20F59E38"));
@@ -1133,7 +1138,7 @@ public class RightScienceChartCard : CustomDrawElement
                 float bp = LabPresetsCatalog.ComputeBoilingPointC(pk);
                 float cx = x + ((pk - 50.0f) / 100.0f) * gw;
                 float cy = y + gh - Math.Clampf((bp - 75.0f) / 40.0f, 0.0f, 1.0f) * gh;
-                if (k > 0) { DrawGlowLine(dc, px, py, cx, cy, ParseUtil.ParseColor("#4438D9F5"), ParseUtil.ParseColor("#FF38D9F5"), 1.8f); }
+                if (k > 0) { DrawGlowLine(dc, px, py, cx, cy, ParseUtil.ParseColor("#4438D9F5"), ParseUtil.ParseColor("#FF157A8E"), 1.8f); }
                 px = cx; py = cy;
                 k = k + 1;
             }
@@ -1141,31 +1146,31 @@ public class RightScienceChartCard : CustomDrawElement
             float ax = x + Math.Clampf((Ch4PressureKpa - 50.0f) / 100.0f, 0.0f, 1.0f) * gw;
             float ay = y + gh - Math.Clampf((curBp - 75.0f) / 40.0f, 0.0f, 1.0f) * gh;
             dc.DrawLine(ax, y, ax, y + gh, ParseUtil.ParseColor("#6638D9F5"), 1.2f);
-            dc.FillEllipse(ax, ay, 5.5f, 5.5f, ParseUtil.ParseColor("#FFEFFFFF"));
-            dc.DrawText("P=" + LabPresetsCatalog.Fmt1(Ch4PressureKpa) + "kPa · T沸=" + LabPresetsCatalog.Fmt1(curBp) + "°C", x + 6.0f, y + 4.0f, gw - 12.0f, 15.0f, "Droid Sans Fallback", 9.8f, curBp < 99.9f ? ParseUtil.ParseColor("#FFF59E38") : ParseUtil.ParseColor("#FF38D9F5"));
-            dc.DrawText("气压 P (50–150 kPa)", x + gw * 0.5f - 48.0f, y + gh + 4.0f, 96.0f, 15.0f, "Droid Sans Fallback", 10.0f, ParseUtil.ParseColor("#FF8DA4BA"));
+            dc.FillEllipse(ax, ay, 5.5f, 5.5f, ParseUtil.ParseColor("#FF157A8E"));
+            dc.DrawText("P=" + LabPresetsCatalog.Fmt1(Ch4PressureKpa) + "kPa · T沸=" + LabPresetsCatalog.Fmt1(curBp) + "°C", x + 6.0f, y + 4.0f, gw - 12.0f, 15.0f, "Droid Sans Fallback", 9.8f, curBp < 99.9f ? ParseUtil.ParseColor("#FFD97706") : ParseUtil.ParseColor("#FF157A8E"));
+            dc.DrawText("气压 P (50–150 kPa)", x + gw * 0.5f - 48.0f, y + gh + 4.0f, 96.0f, 15.0f, "Droid Sans Fallback", 10.0f, ParseUtil.ParseColor("#FF5C6670"));
             return;
         }
         if (Ch4SubMode == 2)
         {
-            dc.DrawText("白气微观鉴别：A区 vs B区对比", 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.2f, ParseUtil.ParseColor("#FFE8F4FC"));
+            dc.DrawText("白气微观鉴别：A区 vs B区对比", 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.2f, ParseUtil.ParseColor("#FF1F252B"));
             float cardH = (h - 50.0f) * 0.46f;
-            uint aBorder = Ch4MagZone == 0 ? ParseUtil.ParseColor("#FF38D9F5") : ParseUtil.ParseColor("#FF243447");
-            uint bBorder = Ch4MagZone == 1 ? ParseUtil.ParseColor("#FFF59E38") : ParseUtil.ParseColor("#FF243447");
-            dc.FillRoundedRect(14.0f, 32.0f, w - 28.0f, cardH, 7.0f, 7.0f, Ch4MagZone == 0 ? ParseUtil.ParseColor("#2038D9F5") : ParseUtil.ParseColor("#FF0B141F"));
+            uint aBorder = Ch4MagZone == 0 ? ParseUtil.ParseColor("#FF157A8E") : ParseUtil.ParseColor("#FFD8D1C4");
+            uint bBorder = Ch4MagZone == 1 ? ParseUtil.ParseColor("#FFD97706") : ParseUtil.ParseColor("#FFD8D1C4");
+            dc.FillRoundedRect(14.0f, 32.0f, w - 28.0f, cardH, 7.0f, 7.0f, Ch4MagZone == 0 ? ParseUtil.ParseColor("#2038D9F5") : ParseUtil.ParseColor("#FFFCFBF7"));
             dc.StrokeRoundedRect(14.0f, 32.0f, w - 28.0f, cardH, 7.0f, 7.0f, aBorder, Ch4MagZone == 0 ? 1.8f : 1.0f);
-            dc.DrawText("A区（紧贴壶嘴透明空白）", 22.0f, 38.0f, w - 44.0f, 16.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FF38D9F5"));
-            dc.DrawText("高温气态水蒸气：单分子无色透明，肉眼看不见。", 22.0f, 58.0f, w - 44.0f, 32.0f, "Droid Sans Fallback", 10.2f, ParseUtil.ParseColor("#FFD8EEFA"));
+            dc.DrawText("A区（紧贴壶嘴透明空白）", 22.0f, 38.0f, w - 44.0f, 16.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FF157A8E"));
+            dc.DrawText("高温气态水蒸气：单分子无色透明，肉眼看不见。", 22.0f, 58.0f, w - 44.0f, 32.0f, "Droid Sans Fallback", 10.2f, ParseUtil.ParseColor("#FF1F252B"));
 
             float y2 = 38.0f + cardH;
-            dc.FillRoundedRect(14.0f, y2, w - 28.0f, cardH, 7.0f, 7.0f, Ch4MagZone == 1 ? ParseUtil.ParseColor("#20F59E38") : ParseUtil.ParseColor("#FF0B141F"));
+            dc.FillRoundedRect(14.0f, y2, w - 28.0f, cardH, 7.0f, 7.0f, Ch4MagZone == 1 ? ParseUtil.ParseColor("#20F59E38") : ParseUtil.ParseColor("#FFFCFBF7"));
             dc.StrokeRoundedRect(14.0f, y2, w - 28.0f, cardH, 7.0f, 7.0f, bBorder, Ch4MagZone == 1 ? 1.8f : 1.0f);
-            dc.DrawText("B区（可见“白气”雾团）", 22.0f, y2 + 6.0f, w - 44.0f, 16.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FFF59E38"));
-            dc.DrawText("水蒸气遇冷液化放热形成大量液态小水滴，不是气体！", 22.0f, y2 + 26.0f, w - 44.0f, 32.0f, "Droid Sans Fallback", 10.2f, ParseUtil.ParseColor("#FFD8EEFA"));
+            dc.DrawText("B区（可见“白气”雾团）", 22.0f, y2 + 6.0f, w - 44.0f, 16.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FFD97706"));
+            dc.DrawText("水蒸气遇冷液化放热形成大量液态小水滴，不是气体！", 22.0f, y2 + 26.0f, w - 44.0f, 32.0f, "Droid Sans Fallback", 10.2f, ParseUtil.ParseColor("#FF1F252B"));
             return;
         }
 
-        dc.DrawText("温度-时间曲线 (T - t 图像 · 可拖动)", 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.5f, ParseUtil.ParseColor("#FFE8F4FC"));
+        dc.DrawText("温度-时间曲线 (T - t 图像 · 可拖动)", 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.5f, ParseUtil.ParseColor("#FF1F252B"));
         DrawGridBox(dc, x, y, gw, gh, 6, 5);
 
         float minT = -15.0f;
@@ -1183,7 +1188,7 @@ public class RightScienceChartCard : CustomDrawElement
             float cy = y + gh - Math.Clampf((temp - minT) / (maxT - minT), 0.0f, 1.0f) * gh;
             if (i > 0 && (i % 2 == 1 || Substance == 2))
             {
-                dc.DrawLine(px, py, cx, cy, Substance == 2 ? ParseUtil.ParseColor("#FFF59E38") : ParseUtil.ParseColor("#77F59E38"), Substance == 2 ? 2.0f : 1.3f);
+                dc.DrawLine(px, py, cx, cy, Substance == 2 ? ParseUtil.ParseColor("#FFD97706") : ParseUtil.ParseColor("#77F59E38"), Substance == 2 ? 2.0f : 1.3f);
             }
             px = cx; py = cy;
             i = i + 1;
@@ -1199,7 +1204,7 @@ public class RightScienceChartCard : CustomDrawElement
             float cy = y + gh - Math.Clampf((temp - minT) / (maxT - minT), 0.0f, 1.0f) * gh;
             if (i > 0)
             {
-                DrawGlowLine(dc, px, py, cx, cy, ParseUtil.ParseColor("#3838D9F5"), Substance != 2 ? ParseUtil.ParseColor("#FF38D9F5") : ParseUtil.ParseColor("#6638D9F5"), Substance != 2 ? 2.0f : 1.2f);
+                DrawGlowLine(dc, px, py, cx, cy, ParseUtil.ParseColor("#3838D9F5"), Substance != 2 ? ParseUtil.ParseColor("#FF157A8E") : ParseUtil.ParseColor("#6638D9F5"), Substance != 2 ? 2.0f : 1.2f);
             }
             px = cx; py = cy;
             i = i + 1;
@@ -1210,10 +1215,10 @@ public class RightScienceChartCard : CustomDrawElement
         float ay = y + gh - Math.Clampf((TempC - minT) / (maxT - minT), 0.0f, 1.0f) * gh;
         dc.DrawLine(ax, y, ax, y + gh, ParseUtil.ParseColor("#6638D9F5"), 1.2f);
         dc.FillEllipse(ax, ay, 8.0f, 8.0f, ParseUtil.ParseColor("#4438D9F5"));
-        dc.FillEllipse(ax, ay, 4.0f, 4.0f, ParseUtil.ParseColor("#FFEFFFFF"));
+        dc.FillEllipse(ax, ay, 4.0f, 4.0f, ParseUtil.ParseColor("#FF157A8E"));
         string ch4Tag = !Ch4HeaterOn ? "酒精灯熄火 · 温度/熔化停滞" : (Substance == 2 ? "石蜡(非晶体)" : ("熔化平台 " + LabPresetsCatalog.Fmt1(mp) + "°C"));
-        dc.DrawText(ch4Tag, x + 8.0f, y + 5.0f, gw - 16.0f, 15.0f, "Droid Sans Fallback", 10.0f, !Ch4HeaterOn ? ParseUtil.ParseColor("#FFF59E38") : ParseUtil.ParseColor("#FF38D9F5"));
-        dc.DrawText("时间 t (s)", x + gw * 0.5f - 48.0f, y + gh + 4.0f, 96.0f, 15.0f, "Droid Sans Fallback", 10.0f, ParseUtil.ParseColor("#FF8DA4BA"), HorizontalAlignment.Center, VerticalAlignment.Top);
+        dc.DrawText(ch4Tag, x + 8.0f, y + 5.0f, gw - 16.0f, 15.0f, "Droid Sans Fallback", 10.0f, !Ch4HeaterOn ? ParseUtil.ParseColor("#FFD97706") : ParseUtil.ParseColor("#FF157A8E"));
+        dc.DrawText("时间 t (s)", x + gw * 0.5f - 48.0f, y + gh + 4.0f, 96.0f, 15.0f, "Droid Sans Fallback", 10.0f, ParseUtil.ParseColor("#FF5C6670"), HorizontalAlignment.Center, VerticalAlignment.Top);
     }
 
     private float EvalMotionS(float t)
@@ -1268,7 +1273,7 @@ public class RightScienceChartCard : CustomDrawElement
     private void RenderCh5(DrawingContext dc, float w, float h)
     {
         string modeCn = MotionMode == 0 ? "静止 5m" : (MotionMode == 1 ? "匀速 2m/s" : (MotionMode == 2 ? "斜面加速" : (MotionMode == 3 ? "自由拖拽" : "分段走停")));
-        dc.DrawText("双图 · " + modeCn, 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.5f, ParseUtil.ParseColor("#FFE8F4FC"));
+        dc.DrawText("双图 · " + modeCn, 12.0f, 8.0f, w - 24.0f, 18.0f, "Droid Sans Fallback", 12.5f, ParseUtil.ParseColor("#FF1F252B"));
         float x = 32.0f;
         float gw = w - 44.0f;
         float topY = 30.0f;
@@ -1290,8 +1295,8 @@ public class RightScienceChartCard : CustomDrawElement
             float vy = botY + subH - Math.Clampf(EvalMotionV(t) / vMax, 0.0f, 1.0f) * subH;
             if (i > 0)
             {
-                DrawGlowLine(dc, prevX, prevSY, cx, sy, ParseUtil.ParseColor("#4438D9F5"), ParseUtil.ParseColor("#FF38D9F5"), 1.8f);
-                DrawGlowLine(dc, prevX, prevVY, cx, vy, ParseUtil.ParseColor("#44F59E38"), ParseUtil.ParseColor("#FFF59E38"), 1.8f);
+                DrawGlowLine(dc, prevX, prevSY, cx, sy, ParseUtil.ParseColor("#4438D9F5"), ParseUtil.ParseColor("#FF157A8E"), 1.8f);
+                DrawGlowLine(dc, prevX, prevVY, cx, vy, ParseUtil.ParseColor("#44F59E38"), ParseUtil.ParseColor("#FFD97706"), 1.8f);
             }
             prevX = cx; prevSY = sy; prevVY = vy;
             i = i + 1;
@@ -1303,23 +1308,23 @@ public class RightScienceChartCard : CustomDrawElement
         dc.DrawLine(curX, topY, curX, topY + subH, ParseUtil.ParseColor("#7738D9F5"), 1.2f);
         dc.DrawLine(curX, botY, curX, botY + subH, ParseUtil.ParseColor("#77F59E38"), 1.2f);
         dc.FillEllipse(curX, curSY, 6.0f, 6.0f, ParseUtil.ParseColor("#4438D9F5"));
-        dc.FillEllipse(curX, curSY, 3.2f, 3.2f, ParseUtil.ParseColor("#FFEFFFFF"));
+        dc.FillEllipse(curX, curSY, 3.2f, 3.2f, ParseUtil.ParseColor("#FF157A8E"));
         dc.FillEllipse(curX, curVY, 6.0f, 6.0f, ParseUtil.ParseColor("#44F59E38"));
-        dc.FillEllipse(curX, curVY, 3.2f, 3.2f, ParseUtil.ParseColor("#FFFFF3D6"));
-        dc.DrawText("位移 s-t", x + 6.0f, topY + 3.0f, 70.0f, 14.0f, "Droid Sans Fallback", 9.5f, ParseUtil.ParseColor("#FF38D9F5"));
-        dc.DrawText("速度 v-t", x + 6.0f, botY + 3.0f, 70.0f, 14.0f, "Droid Sans Fallback", 9.5f, ParseUtil.ParseColor("#FFF59E38"));
+        dc.FillEllipse(curX, curVY, 3.2f, 3.2f, ParseUtil.ParseColor("#FF9A5A12"));
+        dc.DrawText("位移 s-t", x + 6.0f, topY + 3.0f, 70.0f, 14.0f, "Droid Sans Fallback", 9.5f, ParseUtil.ParseColor("#FF157A8E"));
+        dc.DrawText("速度 v-t", x + 6.0f, botY + 3.0f, 70.0f, 14.0f, "Droid Sans Fallback", 9.5f, ParseUtil.ParseColor("#FFD97706"));
 
         if (HighlightAlpha > 0.05f)
         {
             if (ActiveHighlightId == "st_y_axis")
             {
                 dc.FillRoundedRect(x - 12.0f, topY, 14.0f, subH, 4.0f, 4.0f, ParseUtil.ParseColor("#3338D9F5"));
-                dc.StrokeRoundedRect(x - 12.0f, topY, 14.0f, subH, 4.0f, 4.0f, ParseUtil.ParseColor("#FF38D9F5"), 2.2f);
+                dc.StrokeRoundedRect(x - 12.0f, topY, 14.0f, subH, 4.0f, 4.0f, ParseUtil.ParseColor("#FF157A8E"), 2.2f);
             }
             else if (ActiveHighlightId == "vt_y_axis")
             {
                 dc.FillRoundedRect(x - 12.0f, botY, 14.0f, subH, 4.0f, 4.0f, ParseUtil.ParseColor("#33F59E38"));
-                dc.StrokeRoundedRect(x - 12.0f, botY, 14.0f, subH, 4.0f, 4.0f, ParseUtil.ParseColor("#FFF59E38"), 2.2f);
+                dc.StrokeRoundedRect(x - 12.0f, botY, 14.0f, subH, 4.0f, 4.0f, ParseUtil.ParseColor("#FFD97706"), 2.2f);
             }
             else if (ActiveHighlightId == "stop_segment_highlight")
             {
@@ -1336,8 +1341,8 @@ public class RightScienceChartCard : CustomDrawElement
         float w = this.ActualWidth > 180.0f ? this.ActualWidth : 330.0f;
         float h = this.ActualHeight > 140.0f ? this.ActualHeight : 230.0f;
 
-        dc.FillRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF141E2B"));
-        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF243447"), 1.0f);
+        dc.FillRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FFFEFDFB"));
+        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.0f);
 
         if (Chapter == 1) { RenderCh1(dc, w, h); }
         else if (Chapter == 2) { RenderCh2(dc, w, h); }

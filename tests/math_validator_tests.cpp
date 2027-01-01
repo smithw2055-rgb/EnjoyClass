@@ -14,6 +14,38 @@
 int main() {
     using namespace enjoyclass::math;
 
+    const auto proof = [](const char* task, const char* text) {
+        return GeometryProofValidator::CheckLessonProof(task, text).valid;
+    };
+    CHECK(proof("fold", "AB=AE,AC=AC,@BAC=@EAC;ABC=AEC;SAS"));
+    CHECK(!proof("fold", "AB=AE,AC=AC,@BAC=@EAC;ABC=ACE;SAS"));
+    CHECK(proof("cut", "AB=AE,AD=AD,@BAD=@EAD;ABD=AED;SAS"));
+    CHECK(!proof("cut", "AB=AE,AD=AD,@BAD=@EAD;ABD=ADE;SAS"));
+    CHECK(proof("mirror", "AH=XH,HP=HP,@AHP=@XHP;AHP=XHP;SAS"));
+    CHECK(!proof("mirror", "AH=XH,HP=HP,@HAP=@HXP;AHP=XHP;SAS"));
+    CHECK(proof("midpoint", "HG∥FE;EF=GH;BD+AC"));
+    CHECK(!proof("midpoint", "HG∥FE;EH=FG;BD+AC"));
+    CHECK(proof("tangent", "∠ODA=∠CAD;OD//AC;OD⊥DE"));
+    CHECK(!proof("tangent", "∠ODA=∠CAD;OD//AC;OD//DE"));
+    CHECK(proof("included", "AB=DE,AC=DF,∠A=∠D;ABC=DEF;SAS"));
+    CHECK(!proof("included", "AB=DE,AC=DF,∠B=∠E;ABC=DEF;SAS"));
+    CHECK(proof("median", "∠BDE=∠CDA,DE=DA,BD=CD;△BDE≌△CDA;SAS"));
+    CHECK(!proof("median", "DE=DA,BD=CD;ACD=EBD;SAS"));
+    CHECK(!proof("median", "DE=DA,BD=CD,BD=CD;ACD=EBD;SAS"));
+    CHECK(!proof("median", "∠BDE=∠CDA,DE=DA,BD=CD;ACD=EDB;SAS"));
+    CHECK(!proof("median", "∠BDE=∠CDA,DE=DA,BD=CD;ACD=EBD;SSA"));
+    CHECK(proof("rotation", "OA=OB,OC=OD,@AOC=@BOD;OAC=OBD;SAS"));
+    CHECK(proof("perpendicular", "@ADC=@CEB,@CAD=@BCE,AC=BC;ADC=CEB;AAS"));
+    CHECK(proof("altitude", "@ADC=@CDB,@ACD=@CBD;ADC~CDB;AA"));
+    CHECK(!proof("altitude", "@ADC=@CDB,@ACD=@CBD;ADC=CDB;AA"));
+    CHECK(proof("inversion", "OP/OB=OQ/OP,@POQ=@BOP;OPQ~OBP;SAS"));
+    CHECK(proof("order", "△ADE") && !proof("order", "AED"));
+    CHECK(proof("right-criterion", "hl") && !proof("right-criterion", "SSA"));
+    CHECK(proof("parallel", "DC∥BA") && !proof("parallel", "BC//AD"));
+    CHECK(proof("bisect", "互相平分") && !proof("bisect", "垂直"));
+    CHECK(proof("iso", "17") && !proof("iso", "13,17"));
+    CHECK(proof("right-sides", "sqrt(7),5") && !proof("right-sides", "5,2.64575"));
+
     // 1. Congruence vertex order: exact match, 6 synchronized permutations, and mismatch rejection
     {
         auto ok = GeometryProofValidator::CheckCongruenceOrder("ABC", "DEF", "ABC", "DEF", true);
@@ -117,6 +149,10 @@ int main() {
         CHECK(!missHole.matched && missHole.missingHoleExclusion);
         auto okDom = AlgebraicEquivChecker::CompareInequality("x ≥ -2 且 x ≠ 1", "x >= -2 且 x != 1");
         CHECK(okDom.matched);
+        // Chained reversed & reordered compound inequalities
+        CHECK(AlgebraicEquivChecker::CompareInequality("52.45 > m >= 52.35", "52.35 <= m < 52.45").matched);
+        CHECK(AlgebraicEquivChecker::CompareInequality("x != 1 且 x >= -2", "-2 <= x 且 x != 1").matched);
+        CHECK(AlgebraicEquivChecker::CompareInequality("-2 > x 或 0 < x < 3", "x < -2 或 0 < x < 3").matched);
     }
 
     std::cout << "enjoyclass_math_validator_tests PASSED\n";

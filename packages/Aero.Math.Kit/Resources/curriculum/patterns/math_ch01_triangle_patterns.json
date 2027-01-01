@@ -1,0 +1,831 @@
+{
+  "schemaVersion": "2.0",
+  "subject": "math",
+  "grade": 8,
+  "semester": "Fall",
+  "chapterId": 1,
+  "chapterName": "三角形",
+  "patterns": [
+    {
+      "id": "math_pat_ch01_01_tri_ineq_alt",
+      "subject": "math",
+      "chapterId": 1,
+      "title": "三角形三边不等式与高线形内/形外双解模型",
+      "examTag": "苏科八上月考/期中高频 · 选择/填空",
+      "frequency": "高频",
+      "scoreRange": "3–6分",
+      "conceptIds": ["math_tri_seg_angle"],
+      "examPointIds": ["math_ep_01_tri_ineq_alt"],
+      "misconceptionTags": ["M_MATH_TRI_INEQ_IGNORE", "M_MATH_TRI_ALTITUDE_OUT"],
+      "triggerKeywords": ["已知两边求第三边", "奇数/整数边长", "三角形的高", "高与两边夹角", "未指明锐角或钝角"],
+      "modelStrategy": "求第三边严格锁死开区间 |a - b| < x < a + b（等号处摊平不成三角形须剔除）；涉及三角形的高而未明确锐角/钝角时，必须分“高在形内（两夹角相加）”与“高在形外延长线（大角减小角）”两类讨论。",
+      "commonTraps": [
+        "只记“两边之和大于第三边”而漏检下界 |a - b| < x",
+        "把严格不等号误写成闭区间 ≤，多算退化边界值",
+        "默认所有三角形的高都在内部，直接漏掉钝角三角形形外高解"
+      ],
+      "scoringPoints": [
+        "正确写出 |a - b| < x < a + b 双向开区间（1分）",
+        "按锐角形内高、钝角形外高完整分类画出双图（2分）",
+        "正确过滤非法边界并给出全部合法解（1分）"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 1,
+        "subMode": 0,
+        "labId": "math_ch01_tri_seg_angle",
+        "label": "返回八上 1.1 铰链与形外高工作台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "math_pat_ch01_01_v1",
+          "tier": "basic",
+          "stem": "已知一个三角形的两边长分别为 4 cm 和 9 cm，且第三边长为奇数，则第三边长共有几种可能？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "3 种（7 cm、9 cm、11 cm）",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！由三边关系得 9 - 4 < x < 9 + 4，即 5 < x < 13，其中的奇数为 7、9、11，共 3 种。"
+            },
+            {
+              "key": "B",
+              "text": "4 种（5 cm、7 cm、9 cm、11 cm）",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_TRI_INEQ_IGNORE",
+              "diagnostic": "错在误把下界取了等号！当第三边为 5 cm 时，4 + 5 = 9，三根木棒首尾摊平成一条线段，不能围成三角形。"
+            },
+            {
+              "key": "C",
+              "text": "5 种（5 cm、7 cm、9 cm、11 cm、13 cm）",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_TRI_INEQ_IGNORE",
+              "diagnostic": "上下界双双误取闭区间！5 cm 与 13 cm 分别满足 4+5=9、4+9=13，均退化为线段无法闭合。"
+            },
+            {
+              "key": "D",
+              "text": "7 种（所有 1 到 13 的奇数）",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_TRI_INEQ_IGNORE",
+              "diagnostic": "只顾及两边之和上限而忽略两边之差下界 x > 9 - 4 = 5，导致 1 cm、3 cm 无法与 4 cm 接通 9 cm。"
+            }
+          ],
+          "solutionSummary": "依据三角形三边关系：|9 - 4| < x < 9 + 4，即 5 < x < 13；在开区间内筛选奇数得 7、9、11，共 3 种。",
+          "scoringPoints": ["写出 5 < x < 13 严格开区间（1分）", "筛选奇数 7、9、11 得 3 种（1分）"]
+        },
+        {
+          "id": "math_pat_ch01_01_v2",
+          "tier": "medium",
+          "stem": "如图所示，在 △ABC 中，AD 是 BC 边上的高，且高 AD 与边 AB、AC 的夹角分别为 38° 和 16°，则 ∠BAC 的度数为：",
+          "diagramSpec": {
+            "kind": "math_triangle",
+            "params": {
+              "vertices": ["A", "B", "C"],
+              "auxLines": ["altitude_AD_inside", "altitude_AD_outside"],
+              "angles": [{ "name": "∠BAD", "deg": 38 }, { "name": "∠CAD", "deg": 16 }],
+              "labels": ["锐角高在形内", "钝角高在形外延长线"]
+            },
+            "caption": "高 AD 落在 BC 上（形内）与落在 BC 延长线上（形外）双构型示意图"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "54°",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_TRI_ALTITUDE_OUT",
+              "diagnostic": "只考虑了锐角三角形高在形内的情形（38°+16°=54°），漏掉了钝角三角形高落在 BC 延长线上的形外高解。"
+            },
+            {
+              "key": "B",
+              "text": "54° 或 22°",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！高在形内时 AB、AC 分居 AD 两侧，∠BAC = 38° + 16° = 54°；高在形外时 AB、AC 位于 AD 同侧，∠BAC = 38° - 16° = 22°。"
+            },
+            {
+              "key": "C",
+              "text": "38° 或 16°",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "直接抄录了高与两边的夹角，未通过角的和差计算 ∠BAC。"
+            },
+            {
+              "key": "D",
+              "text": "22°",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_TRI_ALTITUDE_OUT",
+              "diagnostic": "仅考虑了形外高相减情形（38°-16°=22°），遗漏了高在形内相加的 54°。"
+            }
+          ],
+          "solutionSummary": "题干未指明 △ABC 为锐角或钝角三角形，须分两类：① 高 AD 在形内，∠BAC = 38° + 16° = 54°；② 高 AD 在形外延长线上，∠BAC = 38° - 16° = 22°。",
+          "scoringPoints": ["识别需分形内/形外两类（1分）", "求出形内解 54°（1分）", "求出形外解 22°（1分）"]
+        },
+        {
+          "id": "math_pat_ch01_01_v3",
+          "tier": "challenge",
+          "stem": "如图所示，在 △ABC 中，AB = 6，AC = 10，AD 是 BC 边上的中线。将中线 AD 延长至点 E 使 DE = AD，连接 BE 得 △ABE，则中线 AD 长的取值范围是：",
+          "diagramSpec": {
+            "kind": "math_triangle",
+            "params": {
+              "vertices": ["A", "B", "C", "D", "E"],
+              "auxLines": ["median_AD", "extend_DE_eq_AD", "segment_BE"],
+              "marks": ["BD=CD", "AD=DE", "congruent_ACD_EBD"],
+              "labels": ["AB=6", "AC=10", "BE=10"]
+            },
+            "caption": "倍长中线 AD 至 E，构造 △ACD ≌ △EBD (SAS) 将 AC 搬运至 BE"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "4 < AD < 16",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "高频失误！在 △ABE 中求出的是 AE = 2AD 的范围 4 < 2AD < 16，最后忘记两边同除以 2！"
+            },
+            {
+              "key": "B",
+              "text": "2 ≤ AD ≤ 8",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_TRI_INEQ_IGNORE",
+              "diagnostic": "除 2 正确但误写闭区间！AD=2 或 8 时 2AD=4 或 16，△ABE 退化为共线线段，严格不等号不可取等。"
+            },
+            {
+              "key": "C",
+              "text": "2 < AD < 8",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！由 SAS 证 △ACD ≌ △EBD 得 BE = AC = 10；在 △ABE 中 10 - 6 < 2AD < 10 + 6，同除以 2 得 2 < AD < 8。"
+            },
+            {
+              "key": "D",
+              "text": "4 < AD < 8",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "只对上界 16 除以 2 得 8，却未对下界 4 除以 2，区间计算前后不一致。"
+            }
+          ],
+          "solutionSummary": "倍长中线构造八字全等 △ACD ≌ △EBD (SAS) 得 BE = AC = 10；在 △ABE 中利用三边不等式得 10 - 6 < 2AD < 10 + 6，化简得 2 < AD < 8。",
+          "scoringPoints": ["倍长中线并证 △ACD ≌ △EBD 得 BE = 10（2分）", "在 △ABE 列 4 < 2AD < 16（1分）", "同除以 2 并保持开区间 2 < AD < 8（1分）"]
+        }
+      ]
+    },
+    {
+      "id": "math_pat_ch01_02_cong_crit_order",
+      "subject": "math",
+      "chapterId": 1,
+      "title": "全等三角形对应顺序、SSA/AAA 伪判定与 HL 前置锁",
+      "examTag": "苏科八上期中必考 · 选择/证明基础",
+      "frequency": "高频",
+      "scoreRange": "3–6分",
+      "conceptIds": ["math_tri_congruent_prop", "math_tri_congruent_crit"],
+      "examPointIds": ["math_ep_01_cong_crit_order"],
+      "misconceptionTags": ["M_MATH_CONG_VERTEX_ORDER", "M_MATH_CONG_SSA_AAA", "M_MATH_CONG_HL_NON_RIGHT"],
+      "triggerKeywords": ["△ABC ≌ △DEF", "补充哪个条件仍不能判定", "SSA", "AAA", "Rt△", "HL"],
+      "modelStrategy": "符号“≌”强制锁定对应顶点字母位置顺序（文字“全等”未用符号时须分类）；一般三角形判定仅有 SSS/SAS/ASA/AAS，严禁 SSA/AAA；用 HL 前必须先证直角（90°）并写明 Rt△。",
+      "commonTraps": [
+        "忽略 ≌ 符号顺序直接凭直观猜对应边、对应角",
+        "把两边及非夹角（SSA）误认为 SAS",
+        "使用 HL 定理时漏写“∠…=90°”与“Rt△”前缀导致扣步骤分"
+      ],
+      "scoringPoints": [
+        "按对应顶点一一对齐书写全等式（1分）",
+        "明确区分夹角 SAS 与对角 SSA 伪证（1分）",
+        "HL 证明前先写明直角条件与 Rt△ 标识（2分）"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 1,
+        "subMode": 2,
+        "labId": "math_ch01_cong_criteria",
+        "label": "返回八上 1.3 SSA 圆规反例工作台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "math_pat_ch01_02_v1",
+          "tier": "basic",
+          "stem": "已知 △ABC ≌ △DEF，AB = 5，BC = 8，AC = 7，且 ∠A = 52°，∠B = 68°，则 EF 的长与 ∠F 的度数分别为：",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "EF = 5，∠F = 68°",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_CONG_VERTEX_ORDER",
+              "diagnostic": "对应顶点错位！按 ≌ 书写顺序应为 A↔D、B↔E、C↔F，EF 对应的是 BC（非 AB），∠F 对应 ∠C（非 ∠B）。"
+            },
+            {
+              "key": "B",
+              "text": "EF = 7，∠F = 52°",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_CONG_VERTEX_ORDER",
+              "diagnostic": "把 AC 与 ∠A 错配给了 EF 与 ∠F；严格对齐位置得 EF = BC = 8，∠F = ∠C = 60°。"
+            },
+            {
+              "key": "C",
+              "text": "EF = 8，∠F = 68°",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "对应边 EF = BC = 8 找对了，但漏算三角形内角和：∠F = ∠C = 180° - 52° - 68° = 60°。"
+            },
+            {
+              "key": "D",
+              "text": "EF = 8，∠F = 60°",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！由 △ABC ≌ △DEF 锁定 B↔E、C↔F，故 EF = BC = 8，∠F = ∠C = 180° - 52° - 68° = 60°。"
+            }
+          ],
+          "solutionSummary": "依据全等符号 ≌ 的位置对应原则：A↔D、B↔E、C↔F，得 EF = BC = 8，∠F = ∠C = 180° - (52° + 68°) = 60°。",
+          "scoringPoints": ["正确锁定 B↔E、C↔F（1分）", "求出 EF = 8 与 ∠F = 60°（1分）"]
+        },
+        {
+          "id": "math_pat_ch01_02_v2",
+          "tier": "medium",
+          "stem": "如图所示，固定 ∠B = 35° 与 AB = 6，以点 A 为圆心、4 为半径画弧交射线 BC 于 C₁、C₂ 两点（因 6·sin35° ≈ 3.44 < 4 < 6），得到一钝一锐两个不全等的 △ABC₁ 与 △ABC₂。该作图最直接反驳了下列哪种判定方法？",
+          "diagramSpec": {
+            "kind": "math_triangle",
+            "params": {
+              "vertices": ["A", "B", "C1", "C2"],
+              "auxLines": ["ray_BC", "arc_center_A_r4", "segment_AC1", "segment_AC2"],
+              "angles": [{ "name": "∠B", "deg": 35 }],
+              "labels": ["AB=6", "AC1=AC2=4", "一钝一锐不全等"]
+            },
+            "caption": "固定 ∠B=35°、AB=6，以 A 为圆心半径 4 画弧交射线 BC 于 C₁、C₂ 双解示意图"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "SSA（边边角）",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！△ABC₁ 与 △ABC₂ 满足 AB=AB、AC₁=AC₂=4 且公共非夹角 ∠B=∠B（SSA），却不全等，直接击穿 SSA 伪证。"
+            },
+            {
+              "key": "B",
+              "text": "SAS（边角边）",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_CONG_SSA_AAA",
+              "diagnostic": "混淆了夹角与对角！∠B 不是 AB 与 AC 的夹角（夹角应为 ∠A），因此图中并非 SAS 而是 SSA。"
+            },
+            {
+              "key": "C",
+              "text": "AAS（角角边）",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_CONG_SSA_AAA",
+              "diagnostic": "图中只有一组角 ∠B 相等，不满足两角条件；AAS 是合法且可证全等的公理。"
+            },
+            {
+              "key": "D",
+              "text": "AAA（角角角）",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_CONG_SSA_AAA",
+              "diagnostic": "AAA 虽也不能证全等，但本图固定的是“两边与一非夹角”，其反驳对象是 SSA 而非 AAA。"
+            }
+          ],
+          "solutionSummary": "在 △ABC₁ 与 △ABC₂ 中，两边 AB、AC 相等且公共角 ∠B 为边 AC 的对角（非夹角），构成 SSA 却得到一钝一锐两个不同三角形，证明 SSA 不能判定全等。",
+          "scoringPoints": ["识别相等元素为 AB、AC 及非夹角 ∠B（1分）", "准确指出反驳伪判定 SSA（1分）"]
+        },
+        {
+          "id": "math_pat_ch01_02_v3",
+          "tier": "challenge",
+          "stem": "如图所示，已知 AC ⊥ BC 于点 C，BD ⊥ AD 于点 D，且 AC = BD，AC 与 BD 交于点 O。欲直接利用 HL 定理判定一对三角形全等并推出 ∠CAB = ∠DBA，下列书写最规范、前提完整的是：",
+          "diagramSpec": {
+            "kind": "math_triangle",
+            "params": {
+              "vertices": ["A", "B", "C", "D", "O"],
+              "auxLines": ["segment_AC", "segment_BD", "segment_AD", "segment_BC", "segment_AB"],
+              "marks": ["angle_C=90", "angle_D=90", "AC=BD", "common_AB"],
+              "labels": ["Rt△ABC", "Rt△BAD", "HL"]
+            },
+            "caption": "公共斜边 AB 上的双直角三角形 Rt△ABC 与 Rt△BAD 示意图"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "由 AC = BD、AB = AB 直接写 △ABC ≌ △BAD (HL)",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_CONG_HL_NON_RIGHT",
+              "diagnostic": "缺少 HL 致命前置条件！未在证明中显式写明 ∠ACB = ∠BDA = 90° 并冠以 Rt△，考场必扣过程分。"
+            },
+            {
+              "key": "B",
+              "text": "先写 ∠ACB = ∠BDA = 90°，再由 AC = BD、AB = BA 证 Rt△ABC ≌ Rt△BAD (HL)",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！既有直角前置锁，又有斜边 AB=BA 与直角边 AC=BD，且顶点 A↔B、B↔A、C↔D 严格对齐！"
+            },
+            {
+              "key": "C",
+              "text": "先写 ∠ACB = ∠BDA = 90°，再证 Rt△ABC ≌ Rt△ABD (HL)",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_CONG_VERTEX_ORDER",
+              "diagnostic": "字母顺序错位！应为 A↔B、B↔A、C↔D（即 △BAD），错写 △ABD 会误导得出 AC=AD。"
+            },
+            {
+              "key": "D",
+              "text": "直接用 SAS 判定 △ABC ≌ △BAD，再得 ∠CAB = ∠DBA",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_CONG_SSA_AAA",
+              "diagnostic": "误把直角对边关系当 SAS！已知 ∠C=90° 并非 AC 与 AB 的夹角，此处只能用直角专用的 HL。"
+            }
+          ],
+          "solutionSummary": "∵ AC ⊥ BC，BD ⊥ AD，∴ ∠ACB = ∠BDA = 90°。在 Rt△ABC 和 Rt△BAD 中，AB = BA（公共斜边），AC = BD（直角边），∴ Rt△ABC ≌ Rt△BAD (HL)，故 ∠CAB = ∠DBA。",
+          "scoringPoints": ["显式声明 ∠ACB = ∠BDA = 90°（1分）", "冠以 Rt△ 且顶点顺序对齐 Rt△ABC ≌ Rt△BAD（2分）", "正确引用斜边与直角边并标 (HL)（1分）"]
+        }
+      ]
+    },
+    {
+      "id": "math_pat_ch01_03_aux_cut_extend",
+      "subject": "math",
+      "chapterId": 1,
+      "title": "全等三大辅助线：截长补短与倍长中线综合模型",
+      "examTag": "苏科八上期中/期末几何压轴 · 解答证明",
+      "frequency": "压轴",
+      "scoreRange": "6–8分",
+      "conceptIds": ["math_tri_congruent_crit", "math_tri_seg_angle"],
+      "examPointIds": ["math_ep_01_aux_cut_extend"],
+      "misconceptionTags": ["M_MATH_CONG_VERTEX_ORDER", "M_MATH_TRI_INEQ_IGNORE"],
+      "triggerKeywords": ["求证 AC = AB + BD", "二倍角 ∠B = 2∠C", "中线取值范围", "截长补短", "倍长中线"],
+      "modelStrategy": "欲证线段和差 a = b + c 且伴角平分线或二倍角时，优先采用截长法（在长边 AC 截取 AE = AB）或补短法（延长短边 AB 至 F 使 BF = BD）构造 SAS 全等，再利用外角性质造等腰三角形收尾。",
+      "commonTraps": [
+        "八上尚未学相似与中位线，盲目使用超纲定理作辅助线",
+        "截长后忘记用三角形外角定理推导 ∠EDC = ∠C",
+        "倍长中线求出 2AD 范围后直接把 endpoint 闭区间当作答案"
+      ],
+      "scoringPoints": [
+        "规范陈述辅助线作法（截取 AE = AB，连接 DE）（1分）",
+        "用 SAS 证明 △ABD ≌ △AED 得 BD = DE、∠AED = ∠B（2分）",
+        "用外角定理证得 CE = DE 完成线段等量代换（2分）"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 1,
+        "subMode": 2,
+        "labId": "math_ch01_cong_criteria",
+        "label": "进入 MODEL-M01 倍长中线/截长补短专题",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "math_pat_ch01_03_v1",
+          "tier": "basic",
+          "stem": "如图所示，在 △ABC 中，AD 平分 ∠BAC 交 BC 于点 D，∠B = 2∠C。欲证 AC = AB + BD，在长边 AC 上截取 AE = AB 并连接 DE，第一步判定 △ABD ≌ △AED 所依据的公理是：",
+          "diagramSpec": {
+            "kind": "math_triangle",
+            "params": {
+              "vertices": ["A", "B", "C", "D", "E"],
+              "auxLines": ["bisector_AD", "segment_DE"],
+              "marks": ["AE=AB", "angle_BAD=angle_CAD", "common_AD"],
+              "labels": ["∠B=2∠C", "截长法"]
+            },
+            "caption": "截长法：在 AC 上截取 AE=AB 并连接 DE 构造 SAS 全等"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "SSS",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "尚未证得 BD = DE，无法使用三边相等 SSS；已知条件含夹角 ∠BAD = ∠CAD。"
+            },
+            {
+              "key": "B",
+              "text": "ASA",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_CONG_SSA_AAA",
+              "diagnostic": "题设并未给出 ∠ADB = ∠ADE，只有两组边相等及夹角相等，不符合 ASA。"
+            },
+            {
+              "key": "C",
+              "text": "SAS",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！由作法 AE = AB，角平分线 ∠BAD = ∠CAD，公共边 AD = AD，严格满足两边及夹角相等（SAS）。"
+            },
+            {
+              "key": "D",
+              "text": "AAS",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_CONG_SSA_AAA",
+              "diagnostic": "第一步只有一组角相等（角平分线），不满足 AAS 所需的两组角条件。"
+            }
+          ],
+          "solutionSummary": "在 △ABD 和 △AED 中，AB = AE（截取），∠BAD = ∠EAD（角平分线），AD = AD（公共边），由 SAS 证得全等。",
+          "scoringPoints": ["列全 AB=AE、∠BAD=∠EAD、AD=AD（2分）", "正确标注 (SAS)（1分）"]
+        },
+        {
+          "id": "math_pat_ch01_03_v2",
+          "tier": "medium",
+          "stem": "在 △ABC 中，AB = 5 cm，BC 边上的中线 AD = 4 cm。利用倍长中线法构造全等三角形后，下列长度中**不可能**是边 AC 长的是：",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "3 cm",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！倍长中线得 AE = 2AD = 8 cm，在 △ABE 中 8 - 5 < AC < 8 + 5 即 3 < AC < 13，3 cm 处于退化边界不能围成三角形。"
+            },
+            {
+              "key": "B",
+              "text": "5 cm",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_TRI_INEQ_IGNORE",
+              "diagnostic": "5 cm 满足 3 < 5 < 13，能与 AB=5、AE=8 构成等腰三角形（5+5=10 > 8），因此是合法边长。"
+            },
+            {
+              "key": "C",
+              "text": "9 cm",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_TRI_INEQ_IGNORE",
+              "diagnostic": "9 cm 满足 3 < 9 < 13，合法构成 △ABE（5+8=13 > 9）。"
+            },
+            {
+              "key": "D",
+              "text": "12 cm",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "12 cm 满足 3 < 12 < 13（5+8=13 > 12），合法；3 cm 才是恰好等于 8-5 的非法边界。"
+            }
+          ],
+          "solutionSummary": "延长 AD 至 E 使 DE = AD = 4，故 AE = 8。由 △ACD ≌ △EBD 得 BE = AC。在 △ABE 中 8 - 5 < AC < 8 + 5，即 3 < AC < 13，故 3 cm 不可能。",
+          "scoringPoints": ["倍长中线得出 AE = 8 cm（1分）", "求出开区间 3 < AC < 13 并淘汰边界 3 cm（2分）"]
+        },
+        {
+          "id": "math_pat_ch01_03_v3",
+          "tier": "challenge",
+          "stem": "如图所示，在 △ABC 中，∠B = 2∠C，AD 平分 ∠BAC 交 BC 于点 D。若 AB = 5，BD = 3，则利用截长法可得边 AC 的精确值为：",
+          "diagramSpec": {
+            "kind": "math_triangle",
+            "params": {
+              "vertices": ["A", "B", "C", "D", "E"],
+              "auxLines": ["bisector_AD", "segment_DE"],
+              "marks": ["AE=AB=5", "BD=DE=3", "CE=DE=3"],
+              "labels": ["∠B=2∠C", "∠AED=∠C+∠EDC"]
+            },
+            "caption": "截长法中由外角 ∠AED = ∠B = 2∠C 导出等腰 △DEC（CE = DE = BD）"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "6",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "误按 BD 的两倍计算（3×2=6），未通过全等与外角证出 AC = AE + EC = AB + BD。"
+            },
+            {
+              "key": "B",
+              "text": "8",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！由 SAS 得 AE=AB=5、DE=BD=3、∠AED=∠B=2∠C；又外角 ∠AED=∠C+∠EDC 得 ∠EDC=∠C，故 CE=DE=3，AC = 5 + 3 = 8。"
+            },
+            {
+              "key": "C",
+              "text": "10",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "误认为 AC = 2AB = 10；本题仅知 ∠B = 2∠C（并非 ∠C=30°, ∠B=60° 的直角三角形）。"
+            },
+            {
+              "key": "D",
+              "text": "条件不足无法确定",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_CONG_VERTEX_ORDER",
+              "diagnostic": "尽管单边 BC 长度未单独给出，但截长构造已将 AC 唯一分解为 AB + BD = 5 + 3 = 8，条件充分。"
+            }
+          ],
+          "solutionSummary": "在 AC 上截取 AE = AB = 5 连 DE，证 △ABD ≌ △AED (SAS) 得 DE = BD = 3、∠AED = ∠B = 2∠C；由外角 ∠AED = ∠C + ∠EDC 得 ∠EDC = ∠C，故 EC = DE = 3，从而 AC = AE + EC = 8。",
+          "scoringPoints": ["截长证 △ABD ≌ △AED 得 AE=5、DE=3（2分）", "利用外角定理推证 ∠EDC=∠C ⇒ EC=DE（2分）", "求出 AC = 8（1分）"]
+        }
+      ]
+    },
+    {
+      "id": "math_pat_ch01_04_bisector_path",
+      "subject": "math",
+      "chapterId": 1,
+      "title": "垂直平分线、角平分线垂距与将军饮马最短路径",
+      "examTag": "苏科八上高频 · 跨学科光学联动",
+      "frequency": "高频",
+      "scoreRange": "3–6分",
+      "conceptIds": ["math_tri_bisectors"],
+      "examPointIds": ["math_ep_01_bisector_path"],
+      "misconceptionTags": ["M_MATH_BISECTOR_NO_PERP", "M_MATH_SHORTEST_PATH_SAME"],
+      "triggerKeywords": ["垂直平分线", "角平分线", "周长最小", "将军饮马", "对称点", "垂线段"],
+      "modelStrategy": "中垂线管“到两端点距离相等”常搬运三角形周长；角平分线管“到角两边垂线段距离相等”（斜线段严格更长）；将军饮马须对定点作关于动点所在直线的轴对称，将折线拉直为两点间线段。",
+      "commonTraps": [
+        "忽略角平分线“垂直”前提，误认为任意斜线段 PE = PD",
+        "将军饮马同侧两点直接连线而不经定直线，或误对动点作对称",
+        "角内一定两动模型忘记两次对称使夹角加倍（∠P₁OP₂ = 2∠MON）"
+      ],
+      "scoringPoints": [
+        "利用中垂线 DA = DB 完成周长等量转化（2分）",
+        "强调角平分线距离取等条件为垂直（1分）",
+        "两次轴对称证出 ∠P₁OP₂ = 2∠MON 并求出 P₁P₂（3分）"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 1,
+        "subMode": 3,
+        "labId": "math_ch01_bisectors",
+        "label": "返回八上 1.4 中垂线与将军饮马工作台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "math_pat_ch01_04_v1",
+          "tier": "basic",
+          "stem": "如图所示，在 △ABC 中，DE 是边 AB 的垂直平分线，交 BC 于点 D。若 BC = 11，AC = 7，则 △ACD 的周长为：",
+          "diagramSpec": {
+            "kind": "math_triangle",
+            "params": {
+              "vertices": ["A", "B", "C", "D", "E"],
+              "auxLines": ["perp_bisector_DE"],
+              "marks": ["AE=BE", "DE_perp_AB", "DA=DB"],
+              "labels": ["BC=11", "AC=7"]
+            },
+            "caption": "线段 AB 的垂直平分线 DE 交 BC 于 D，实现 DA = DB 搬运周长"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "14",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "错把 AC 翻倍当成周长（7+7=14），忘记中垂线搬运的是 DA = DB 而非 DA = AC。"
+            },
+            {
+              "key": "B",
+              "text": "18",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！由垂直平分线性质得 DA = DB，故 △ACD 周长 = AC + CD + DA = AC + (CD + DB) = AC + BC = 7 + 11 = 18。"
+            },
+            {
+              "key": "C",
+              "text": "22",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "误把 BC 翻倍（11×2=22）；AC 并没有被等量代换成 BC。"
+            },
+            {
+              "key": "D",
+              "text": "无法确定（缺少 AD 长度）",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_BISECTOR_NO_PERP",
+              "diagnostic": "无需单独知道 AD 长度！整体替换 CD + DA = CD + DB = BC = 11 即可秒解。"
+            }
+          ],
+          "solutionSummary": "∵ DE 垂直平分 AB，∴ DA = DB。于是 △ACD 周长 = AC + CD + DA = AC + CD + DB = AC + BC = 7 + 11 = 18。",
+          "scoringPoints": ["写出 DA = DB（1分）", "整体转化为 AC + BC = 18（1分）"]
+        },
+        {
+          "id": "math_pat_ch01_04_v2",
+          "tier": "medium",
+          "stem": "已知点 P 在 ∠AOB 的平分线上，PD ⊥ OA 于点 D 且 PD = 5，点 E 是射线 OB 上任意一动点，则线段 PE 的长度满足：",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "PE 恒等于 5",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_BISECTOR_NO_PERP",
+              "diagnostic": "遗漏“垂直”条件！只有当 PE ⊥ OB 时才有 PE = PD = 5；E 移动到其他位置形成斜线段，必大于 5。"
+            },
+            {
+              "key": "B",
+              "text": "PE ≤ 5",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "垂线段最短而非最长，不等号方向正好写反了！"
+            },
+            {
+              "key": "C",
+              "text": "PE > 5",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "E 是射线 OB 上“任意”一点，包含垂足位置，因此可以取等号，应为 PE ≥ 5。"
+            },
+            {
+              "key": "D",
+              "text": "PE ≥ 5（仅当 PE ⊥ OB 时取等号）",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！由角平分线性质知点 P 到 OB 的垂线段长为 5，结合“垂线段最短”得 PE ≥ 5。"
+            }
+          ],
+          "solutionSummary": "过 P 作 PF ⊥ OB 于 F，由角平分线性质得 PF = PD = 5；根据垂线段最短，对射线 OB 上任意点 E 均有 PE ≥ PF = 5。",
+          "scoringPoints": ["作 PF ⊥ OB 并得 PF = 5（1分）", "由垂线段最短得出 PE ≥ 5（1分）"]
+        },
+        {
+          "id": "math_pat_ch01_04_v3",
+          "tier": "challenge",
+          "stem": "如图所示，在 ∠MON = 30° 内部有一定点 P，满足 OP = 6。在射线 OM、ON 上分别取动点 A、B，使 △PAB 的周长最小，则最小周长为：",
+          "diagramSpec": {
+            "kind": "math_triangle",
+            "params": {
+              "vertices": ["O", "P", "P1", "P2", "A", "B"],
+              "auxLines": ["ray_OM", "ray_ON", "reflect_P_to_P1", "reflect_P_to_P2", "segment_P1P2"],
+              "angles": [{ "name": "∠MON", "deg": 30 }, { "name": "∠P1OP2", "deg": 60 }],
+              "labels": ["OP=OP1=OP2=6", "△OP1P2为等边"]
+            },
+            "caption": "角内一定两动将军饮马：两次对称得等边 △OP₁P₂，最小周长等于 P₁P₂"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "6",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！作 P 关于 OM、ON 的对称点 P₁、P₂，则 OP₁=OP₂=6，∠P₁OP₂=2∠MON=60°，△OP₁P₂ 为等边三角形，最小周长 = P₁P₂ = 6！"
+            },
+            {
+              "key": "B",
+              "text": "12",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_SHORTEST_PATH_SAME",
+              "diagnostic": "误按 OP₁ + OP₂ = 12 计算，忽略 ∠P₁OP₂ = 60° 时 P₁、O、P₂ 并不共线，而是构成等边三角形。"
+            },
+            {
+              "key": "C",
+              "text": "6√3",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "误套了 ∠P₁OP₂ = 120° 的弦长公式；2 × 30° = 60° 对应等边三角形底边等于腰长 6。"
+            },
+            {
+              "key": "D",
+              "text": "6√2",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "那是 ∠MON = 45°（即 ∠P₁OP₂ = 90°）时的等腰直角三角形结果，本题 ∠MON = 30°。"
+            }
+          ],
+          "solutionSummary": "分别作定点 P 关于 OM、ON 的对称点 P₁、P₂，连接 P₁P₂ 交 OM、ON 于 A、B。由对称性得 PA=P₁A、PB=P₂B、OP₁=OP₂=OP=6，∠P₁OP₂=2∠MON=60°，故 △OP₁P₂ 为等边三角形，最小周长 P₁P₂ = 6。",
+          "scoringPoints": ["作定点 P 关于 OM、ON 的两次对称点 P₁、P₂（2分）", "证明 ∠P₁OP₂ = 60° 及等边 △OP₁P₂（2分）", "得出最小周长 = P₁P₂ = 6（1分）"]
+        }
+      ]
+    },
+    {
+      "id": "math_pat_ch01_05_isosceles_cases",
+      "subject": "math",
+      "chapterId": 1,
+      "title": "等腰三角形分类讨论、合法性安检与三线合一边界",
+      "examTag": "苏科八上硬门禁必考 · 易漏解/多解陷阱",
+      "frequency": "高频",
+      "scoreRange": "3–6分",
+      "conceptIds": ["math_tri_isosceles"],
+      "examPointIds": ["math_ep_01_isosceles_cases"],
+      "misconceptionTags": ["M_MATH_ISO_CASE_OMIT", "M_MATH_ISO_3LINES_NON_APEX"],
+      "triggerKeywords": ["等腰三角形两边长", "一个内角", "一腰上的高", "三线合一", "未指明腰或底"],
+      "modelStrategy": "凡未指明腰/底或顶角/底角一律分类讨论，算完必过“双安检”：① 边长过三边不等式检验；② 内角过底角 < 90° 检验；③ 高线过形内/形外双构型检验。且“三线合一”在非等边等腰中仅适用于顶角与底边。",
+      "commonTraps": [
+        "只分两类不验三边关系，保留 4,4,9 等塌缩废解",
+        "只看一种锐角构型，遗漏钝角等腰腰上高在形外的 120° 解",
+        "误将“三线合一”套用在等腰三角形的腰上"
+      ],
+      "scoringPoints": [
+        "完整列出腰/底或顶/底两类情况（1分）",
+        "显式写出三边不等式或角度合法性检验过程（1分）",
+        "正确舍去废解或保留双合法解（2分）"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 1,
+        "subMode": 4,
+        "labId": "math_ch01_isosceles",
+        "label": "返回八上 1.5 等腰分类与三线合一工作台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "math_pat_ch01_05_v1",
+          "tier": "basic",
+          "stem": "已知等腰三角形的两边长分别为 4 cm 和 9 cm，则该等腰三角形的周长为：",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "17 cm 或 22 cm",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_ISO_CASE_OMIT",
+              "diagnostic": "分类了却漏做三边不等式安检！当 4 cm 为腰时，三边为 4、4、9，因 4 + 4 = 8 < 9 不能闭合，必须舍去 17 cm。"
+            },
+            {
+              "key": "B",
+              "text": "17 cm",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_TRI_INEQ_IGNORE",
+              "diagnostic": "选到了唯一需要淘汰的废解！4 + 4 < 9 无法首尾相接围成三角形。"
+            },
+            {
+              "key": "C",
+              "text": "22 cm",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！分两类：① 腰为 4（4,4,9）违背 4+4>9 舍去；② 腰为 9（9,9,4）满足 4+9>9 合法，周长 = 9 + 9 + 4 = 22 cm。"
+            },
+            {
+              "key": "D",
+              "text": "13 cm",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "直接把 4 + 9 相加漏加了一条腰，三角形周长必须包含三条边。"
+            }
+          ],
+          "solutionSummary": "分两类讨论并做三边检验：4,4,9 因 4+4<9 舍去；9,9,4 合法，周长 = 22 cm。",
+          "scoringPoints": ["分 4 为腰与 9 为腰两类（1分）", "舍去 4,4,9 并算出周长 22 cm（1分）"]
+        },
+        {
+          "id": "math_pat_ch01_05_v2",
+          "tier": "medium",
+          "stem": "已知等腰三角形的一个内角为 72°，则它的顶角度数为：",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "只能是 72°",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_ISO_CASE_OMIT",
+              "diagnostic": "72° 是锐角！它既能作顶角，也能作底角（此时两底角和 144° < 180° 合法），漏掉了顶角 36°。"
+            },
+            {
+              "key": "B",
+              "text": "72° 或 54°",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "审题看反了！54° 是 72° 作顶角时的“底角”，本题问的是“顶角”。"
+            },
+            {
+              "key": "C",
+              "text": "只能是 36°",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_ISO_CASE_OMIT",
+              "diagnostic": "漏掉了 72° 本身作顶角、两底角各为 54° 的合法情形。"
+            },
+            {
+              "key": "D",
+              "text": "72° 或 36°",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！72° 作顶角得 72°；72° 作底角时顶角 = 180° - 2 × 72° = 36°，两解均合法。"
+            }
+          ],
+          "solutionSummary": "72° < 90° 可作顶角也可作底角：① 作顶角时为 72°；② 作底角时顶角 = 180° - 72°×2 = 36°。",
+          "scoringPoints": ["分顶角与底角两类讨论（1分）", "求出 72° 与 36° 双合法解（1分）"]
+        },
+        {
+          "id": "math_pat_ch01_05_v3",
+          "tier": "challenge",
+          "stem": "如图所示，等腰三角形一腰上的高与另一腰的夹角为 30°，且该三角形的非等边情形不适用腰上“三线合一”，则该等腰三角形顶角的度数为：",
+          "diagramSpec": {
+            "kind": "math_triangle",
+            "params": {
+              "vertices": ["A", "B", "C", "D"],
+              "auxLines": ["leg_altitude_BD_inside", "leg_altitude_BD_outside"],
+              "angles": [{ "name": "∠ABD", "deg": 30 }],
+              "labels": ["锐角顶角60°", "钝角顶角120°"]
+            },
+            "caption": "等腰三角形一腰上的高落在另一腰上（形内）与落在其反向延长线上（形外）双构型"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "60°",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_TRI_ALTITUDE_OUT",
+              "diagnostic": "只算了锐角等腰三角形高在形内的解（90°-30°=60°），忽略了钝角等腰三角形腰上的高落在另一腰反向延长线上的解。"
+            },
+            {
+              "key": "B",
+              "text": "30° 或 150°",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "在直角三角形 Rt△ABD 中，顶角（或其邻补角）与 30° 互余等于 60°，而非 30°。"
+            },
+            {
+              "key": "C",
+              "text": "60° 或 120°",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！① 顶角为锐角时高在形内，顶角 = 90° - 30° = 60°；② 顶角为钝角时高在形外延长线，顶角外角 = 90° - 30° = 60°，故顶角 = 180° - 60° = 120°！"
+            },
+            {
+              "key": "D",
+              "text": "60° 或 90°",
+              "outcome": "fail",
+              "misconceptionTag": "M_MATH_ISO_3LINES_NON_APEX",
+              "diagnostic": "若顶角为 90°，腰上的高即为另一腰本身，与另一腰夹角为 0° 而非 30°。"
+            }
+          ],
+          "solutionSummary": "未指明顶角是锐角还是钝角，必分两类：① 高在形内（锐角顶角），在 Rt△ABD 中 ∠A = 90° - 30° = 60°；② 高在形外延长线（钝角顶角），外角 ∠BAD = 90° - 30° = 60°，故顶角 = 180° - 60° = 120°。",
+          "scoringPoints": ["分锐角顶角（高在形内）与钝角顶角（高在形外）（2分）", "分别求出 60° 与 120°（2分）"]
+        }
+      ]
+    }
+  ]
+}

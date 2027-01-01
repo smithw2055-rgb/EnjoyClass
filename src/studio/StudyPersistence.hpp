@@ -1,5 +1,8 @@
 #pragma once
 #include "StudioAudioHost.hpp"
+#include "enjoyclass/math/AlgebraicEquivChecker.hpp"
+#include "enjoyclass/math/GeometryProofValidator.hpp"
+#include "enjoyclass/math/MathTutorGuardrail.hpp"
 #include "aero/app/AeroAppHost.hpp"
 #include <filesystem>
 #include <fstream>
@@ -24,6 +27,8 @@ class StudyPersistence final {
     std::string loadedMathG8A_;
     std::filesystem::path pathMathG8B_;
     std::string loadedMathG8B_;
+    std::filesystem::path pathZhongkao_;
+    std::string loadedZhongkao_;
 
     static std::wstring Env(const wchar_t* name) {
         const DWORD n = GetEnvironmentVariableW(name, nullptr, 0);
@@ -99,6 +104,17 @@ class StudyPersistence final {
         const std::filesystem::path base(Env(L"LOCALAPPDATA"));
         if (!base.is_absolute()) return {};
         return base / L"EnjoyClass" / L"math-g8b-study-v1.txt";
+    }
+    static std::filesystem::path ResolveZhongkao(bool headless) {
+        const auto overridePath = Env(L"ENJOYCLASS_STUDY_FILE_ZHONGKAO");
+        if (!overridePath.empty()) {
+            const std::filesystem::path path(overridePath);
+            return path.is_absolute() ? path : std::filesystem::path{};
+        }
+        if (headless) return {};
+        const std::filesystem::path base(Env(L"LOCALAPPDATA"));
+        if (!base.is_absolute()) return {};
+        return base / L"EnjoyClass" / L"zhongkao-study-v1.txt";
     }
     std::string ReadPath(const std::filesystem::path& p) const {
         std::ifstream in(p, std::ios::binary | std::ios::ate);
@@ -180,8 +196,60 @@ class StudyPersistence final {
     }
 public:
     StudyPersistence(aero::AeroAppHost& host, bool headless)
-        : host_(host), audioHost_(headless), path_(Resolve(headless)), pathG8B_(ResolveG8B(headless)), pathChemG9A_(ResolveChemG9A(headless)), pathChemG9B_(ResolveChemG9B(headless)), pathMathG8A_(ResolveMathG8A(headless)), pathMathG8B_(ResolveMathG8B(headless)) {
+        : host_(host), audioHost_(headless), path_(Resolve(headless)), pathG8B_(ResolveG8B(headless)), pathChemG9A_(ResolveChemG9A(headless)), pathChemG9B_(ResolveChemG9B(headless)), pathMathG8A_(ResolveMathG8A(headless)), pathMathG8B_(ResolveMathG8B(headless)), pathZhongkao_(ResolveZhongkao(headless)) {
         host_.SetSimTickCallback([this](float dt, aero::AeroAppHost& h) {
+            const auto request = ExportMethod("TakeMathSetRequest");
+            const auto split = request.find('\t');
+            if (split != std::string::npos && request.rfind("proof:", 0) == 0) {
+                const auto check = math::GeometryProofValidator::CheckLessonProof(
+                    std::string_view(request).substr(6, split - 6), std::string_view(request).substr(split + 1));
+                (void)h.InvokeScriptMethod(h.RootScriptObject(), "OnGeometryResult",
+                    {aero::UnifiedValue{check.valid}, aero::UnifiedValue{aero::rs_rt::StringValue{std::string_view(check.detail)}}});
+            } else if (split != std::string::npos && request.rfind("ineq:", 0) == 0) {
+                const auto check = math::AlgebraicEquivChecker::CompareInequality(
+                    std::string_view(request).substr(split + 1), std::string_view(request).substr(5, split - 5));
+                (void)h.InvokeScriptMethod(h.RootScriptObject(), "OnMathSetResult",
+                    {aero::UnifiedValue{check.matched}});
+            } else if (split != std::string::npos && request.rfind("lin:", 0) == 0) {
+                const auto expLin = math::AlgebraicEquivChecker::ParseLinearFormula(
+                    std::string_view(request).substr(4, split - 4));
+                const bool ok = expLin && math::AlgebraicEquivChecker::AreLinearFormulasEquivalent(
+                    std::string_view(request).substr(split + 1), expLin->k, expLin->b, false);
+                (void)h.InvokeScriptMethod(h.RootScriptObject(), "OnMathSetResult",
+                    {aero::UnifiedValue{ok}});
+            } else if (split != std::string::npos && request.rfind("guard:", 0) == 0) {
+                const std::string_view meta = std::string_view(request).substr(6, split - 6);
+                const auto bar = meta.find('|');
+                math::MathSnapshot snap{};
+                snap.sessionMeta.coachId = bar == std::string_view::npos ? std::string(meta) : std::string(meta.substr(0, bar));
+                snap.sessionMeta.unlockStage = 8u;
+                if (bar != std::string_view::npos) {
+                    const int st = std::atoi(std::string(meta.substr(bar + 1)).c_str());
+                    if (st >= 1 && st <= 12) snap.sessionMeta.unlockStage = static_cast<std::uint8_t>(st);
+                }
+                math::MathTutorTurnOutput out{};
+                out.replyText = std::string(std::string_view(request).substr(split + 1));
+                math::MathTutorGuardrail guardrail;
+                (void)guardrail.Sanitize(snap, std::nullopt, 1u, nullptr, out);
+                (void)h.InvokeScriptMethod(h.RootScriptObject(), "OnMathGuardrailResult",
+                    {aero::UnifiedValue{aero::rs_rt::StringValue{std::string_view(out.replyText)}}});
+            } else if (split != std::string::npos && request.size() <= 512) {
+                // The script sends the canonical solution set from the active lesson.
+                std::vector<std::string_view> expected;
+                std::string_view remaining(request.data(), split);
+                while (!remaining.empty()) {
+                    const auto comma = remaining.find(',');
+                    expected.push_back(remaining.substr(0, comma));
+                    if (comma == std::string_view::npos) break;
+                    remaining.remove_prefix(comma + 1);
+                }
+                if (!expected.empty()) {
+                    const auto check = math::AlgebraicEquivChecker::CompareSolutionSet(
+                        std::string_view(request).substr(split + 1), expected);
+                    (void)h.InvokeScriptMethod(h.RootScriptObject(), "OnMathSetResult",
+                        {aero::UnifiedValue{check.allMatched && !check.parseError}});
+                }
+            }
             const auto& played = h.PlayedSounds();
             if (!played.empty()) {
                 std::vector<std::pair<std::string, float>> cmds;
@@ -274,6 +342,17 @@ public:
                 pathMathG8B_.clear();
             }
         }
+        if (!pathZhongkao_.empty()) {
+            std::error_code ecM2;
+            const bool existingM2 = std::filesystem::exists(pathZhongkao_, ecM2);
+            loadedZhongkao_ = ReadPath(pathZhongkao_);
+            if (ecM2 || (existingM2 && loadedZhongkao_.empty())) {
+                pathZhongkao_.clear();
+            } else if (!loadedZhongkao_.empty() && !host_.InvokeScriptMethod(host_.RootScriptObject(), "ImportStudyStateZhongkao",
+                    {aero::UnifiedValue{aero::rs_rt::StringValue{std::string_view(loadedZhongkao_)}}})) {
+                pathZhongkao_.clear();
+            }
+        }
     }
     ~StudyPersistence() noexcept {
         audioHost_.Shutdown();
@@ -308,6 +387,11 @@ public:
                 const auto dataM2 = ExportMethod("ExportStudyStateMathG8B");
                 if (!dataM2.empty() && dataM2 != loadedMathG8B_ && (dataM2.size() > MaxBytes || !WritePath(pathMathG8B_, dataM2)))
                     std::cerr << "[EnjoyClass] Could not save Math G8B study progress.\n";
+            }
+            if (!pathZhongkao_.empty()) {
+                const auto dataM2 = ExportMethod("ExportStudyStateZhongkao");
+                if (!dataM2.empty() && dataM2 != loadedZhongkao_ && (dataM2.size() > MaxBytes || !WritePath(pathZhongkao_, dataM2)))
+                    std::cerr << "[EnjoyClass] Could not save Zhongkao study progress.\n";
             }
         } catch (...) {
             std::cerr << "[EnjoyClass] Could not save study progress.\n";

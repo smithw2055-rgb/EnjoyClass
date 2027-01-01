@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnjoyClass 江苏初中数理化 AI 辅导平台 — UI 设计图预览 v2</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="root"></div>
+  <nav class="preview-switcher" id="switcher">
+    <a href="?view=01" data-v="01">01 课前预习</a>
+    <a href="?view=02" data-v="02">02 课堂动态画板</a>
+    <a href="?view=03" data-v="03">03 课后解惑</a>
+    <a href="?view=04" data-v="04">04 错题本</a>
+    <a href="?view=05" data-v="05">05 中考专项</a>
+    <a href="?view=06" data-v="06">06 物理沙盒</a>
+    <a href="?view=07" data-v="07">07 化学沙盒</a>
+    <a href="?view=08" data-v="08">08 设置与高拍仪</a>
+  </nav>
+
+  <script src="./views_math.js"></script>
+  <script src="./views_sci_settings.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const view = params.get("view") || "01";
+    const capture = params.get("capture") === "1";
+
+    document.body.className = capture ? "capture-mode" : "interactive-mode";
+
+    const views = {
+      "01": renderView01,
+      "02": renderView02,
+      "03": renderView03,
+      "04": renderView04,
+      "05": renderView05,
+      "06": renderView06,
+      "07": renderView07,
+      "08": renderView08
+    };
+
+    const renderer = views[view] || renderView01;
+    document.getElementById("root").innerHTML = renderer();
+
+    if (!capture) {
+      document.querySelectorAll("#switcher a").forEach(a => {
+        if (a.dataset.v === view) a.classList.add("current");
+      });
+      const fit = () => {
+        const frame = document.querySelector(".app-frame");
+        if (!frame) return;
+        const scale = Math.min((window.innerWidth - 32) / 1520, (window.innerHeight - 84) / 900, 1);
+        frame.style.transform = `scale(${scale})`;
+      };
+      window.addEventListener("resize", fit);
+      fit();
+    }
+  </script>
+</body>
+</html>

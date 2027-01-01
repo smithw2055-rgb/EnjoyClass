@@ -1,102 +1,410 @@
 {
+  "schemaVersion": "2.0",
   "chapterId": 7,
   "items": [
     {
       "id": "tr_ch7_grav_perp_01",
       "targetTag": "M_FORCE_GRAVITY_PERP",
-      "prompt": "一个木块静止在倾角为 30° 的斜面上，它受到的重力方向应该如何画？",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch07_02_gravity_slope",
+      "examPointId": "phy_ep_07_gravity_slope",
+      "explicitG": "g = 10 N/kg",
+      "diagramSpec": {
+        "kind": "force_slope",
+        "params": {
+          "slopeDeg": 30,
+          "showGravity": true,
+          "showNormal": true,
+          "showFriction": false,
+          "showPlumb": true
+        },
+        "caption": "静止在 30° 斜面上的木块与铅垂线示意"
+      },
+      "prompt": "如图所示，一个木块静止在倾角为 30° 的斜面上，它受到的重力方向应该如何画？",
       "options": [
-        { "key": "A", "text": "垂直于斜面向下", "outcome": "retrigger_tag", "mathGapId": "math_vector_angle_decomp" },
-        { "key": "B", "text": "竖直向下（垂直于水平面）", "outcome": "pass" },
-        { "key": "C", "text": "沿斜面向下", "outcome": "retrigger_tag", "mathGapId": "math_vector_angle_decomp" }
+        {
+          "key": "A",
+          "text": "垂直于斜面向下",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_vector_angle_decomp",
+          "misconceptionTag": "M_FORCE_GRAVITY_PERP",
+          "diagnostic": "把压力方向误当成重力方向；垂直斜面的是压力而非重力。"
+        },
+        {
+          "key": "B",
+          "text": "沿斜面向下",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_vector_angle_decomp",
+          "misconceptionTag": "M_FORCE_GRAVITY_PERP",
+          "diagnostic": "沿斜面向下只是重力引起下滑的分力方向，不是重力本身方向。"
+        },
+        {
+          "key": "C",
+          "text": "竖直向下（垂直于水平面）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：无论斜面如何倾斜，重力方向始终竖直向下（与斜面法向夹 30°）。"
+        },
+        {
+          "key": "D",
+          "text": "水平向左",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_vector_angle_decomp",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "重力由地球吸引产生，必沿竖直方向向下而非水平方向。"
+        }
       ],
       "explanation": "无论物体放在水平面、斜面还是空中，重力的方向始终竖直向下（与斜面法向夹角等于斜面倾角 30°）。"
     },
     {
       "id": "tr_ch7_grav_perp_02",
       "targetTag": "M_FORCE_GRAVITY_PERP",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch07_02_gravity_slope",
+      "examPointId": "phy_ep_07_gravity_slope",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "建筑工人将重锤线悬挂在墙边检查墙面是否竖直，利用的是什么物理原理？",
       "options": [
-        { "key": "A", "text": "重力的方向总是竖直向下", "outcome": "pass" },
-        { "key": "B", "text": "重力垂直于墙面", "outcome": "retrigger_tag", "mathGapId": "math_vector_angle_decomp" },
-        { "key": "C", "text": "重锤的质量越大方向越竖直", "outcome": "retrigger_tag", "mathGapId": "math_vector_angle_decomp" }
+        {
+          "key": "A",
+          "text": "重力的方向总是竖直向下",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：静止重锤线严格与竖直方向重合，可作砌墙基准。"
+        },
+        {
+          "key": "B",
+          "text": "重力垂直于墙面",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_vector_angle_decomp",
+          "misconceptionTag": "M_FORCE_GRAVITY_PERP",
+          "diagnostic": "若重力垂直墙面，重锤线就会水平拉向墙体而非竖直下垂。"
+        },
+        {
+          "key": "C",
+          "text": "重锤的质量越大方向越竖直",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_vector_angle_decomp",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "重力方向与物体质量大小无关（质量大只是抗风吹更稳）。"
+        },
+        {
+          "key": "D",
+          "text": "重力垂直于地球任意斜面",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_vector_angle_decomp",
+          "misconceptionTag": "M_FORCE_GRAVITY_PERP",
+          "diagnostic": "重力垂直于水平面，不垂直于倾斜的坡面。"
+        }
       ],
       "explanation": "地球附近的重力方向始终竖直向下，静止的重锤线与竖直方向重合，可作垂直基准。"
     },
     {
       "id": "tr_ch7_grav_perp_03",
       "targetTag": "M_FORCE_GRAVITY_PERP",
+      "difficulty": "challenge",
+      "patternId": "phy_pat_ch07_02_gravity_slope",
+      "examPointId": "phy_ep_07_gravity_slope",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "把盛水的杯子放在倾角为 20° 的斜面上，水静止后水面与什么方向平行？",
       "options": [
-        { "key": "A", "text": "平行于斜面", "outcome": "retrigger_tag", "mathGapId": "math_vector_angle_decomp" },
-        { "key": "B", "text": "与竖直方向成 20° 夹角", "outcome": "retrigger_tag", "mathGapId": "math_vector_angle_decomp" },
-        { "key": "C", "text": "平行于水平面（垂直于重力方向）", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "平行于斜面",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_vector_angle_decomp",
+          "misconceptionTag": "M_FORCE_GRAVITY_PERP",
+          "diagnostic": "若水面平行斜面，说明水受力方向垂直斜面，与重力竖直向下矛盾。"
+        },
+        {
+          "key": "B",
+          "text": "与竖直方向成 20° 夹角",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_vector_angle_decomp",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "水面应与竖直方向严格垂直（成 90° 夹角），而非 20°。"
+        },
+        {
+          "key": "C",
+          "text": "与水平面成 20° 反向倾斜",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_vector_angle_decomp",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "杯底虽倾斜 20°，静止水面依然保持绝对水平。"
+        },
+        {
+          "key": "D",
+          "text": "平行于水平面（垂直于重力方向）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：静止自由水面始终垂直于竖直向下的重力方向，保持水平。"
+        }
       ],
       "explanation": "静止自由水面始终垂直于竖直向下的重力方向，即保持水平。"
     },
     {
       "id": "tr_ch7_fric_resist_01",
       "targetTag": "M_FORCE_FRIC_RESIST",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch07_03_friction_dir",
+      "examPointId": "phy_ep_07_friction_dir",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "人向前正常走路时，后脚鞋底蹬地瞬间受到地面的静摩擦力方向指向哪里？",
       "options": [
-        { "key": "A", "text": "向后，因为摩擦力总是阻碍人前进", "outcome": "retrigger_tag", "mathGapId": "math_piecewise_friction" },
-        { "key": "B", "text": "向前，阻碍鞋底相对地面向后滑动的趋势", "outcome": "pass" },
-        { "key": "C", "text": "没有摩擦力", "outcome": "retrigger_tag", "mathGapId": "math_piecewise_friction" }
+        {
+          "key": "A",
+          "text": "向后，因为摩擦力总是阻碍人前进",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_piecewise_friction",
+          "misconceptionTag": "M_FORCE_FRIC_RESIST",
+          "diagnostic": "摩擦力阻碍的是相对运动趋势，而非一律阻碍人体前进。"
+        },
+        {
+          "key": "B",
+          "text": "向前，阻碍鞋底相对地面向后滑动的趋势",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：蹬地时鞋底有向后滑的趋势，静摩擦力向前推动人前进。"
+        },
+        {
+          "key": "C",
+          "text": "没有摩擦力",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_piecewise_friction",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "若无静摩擦力人只能在原地打滑，无法加速起步。"
+        },
+        {
+          "key": "D",
+          "text": "竖直向下",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_piecewise_friction",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "摩擦力沿着接触面切线（水平方向），竖直方向的是重力与支持力。"
+        }
       ],
       "explanation": "蹬地时鞋底有相对地面向后的运动趋势，地面给鞋底向前的静摩擦力，正是推动人前进的动力。"
     },
     {
       "id": "tr_ch7_fric_resist_02",
       "targetTag": "M_FORCE_FRIC_RESIST",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch07_03_friction_dir",
+      "examPointId": "phy_ep_07_friction_dir",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "传送带上水平放置一个箱子，随传送带从静止一起向右加速启动且无相对滑动，箱子受到的静摩擦力方向是？",
       "options": [
-        { "key": "A", "text": "向右（充当加速动力）", "outcome": "pass" },
-        { "key": "B", "text": "向左（与运动方向相反）", "outcome": "retrigger_tag", "mathGapId": "math_piecewise_friction" },
-        { "key": "C", "text": "为零", "outcome": "retrigger_tag", "mathGapId": "math_piecewise_friction" }
+        {
+          "key": "A",
+          "text": "竖直向上",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_piecewise_friction",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "竖直向上托住箱子的是支持力，不是摩擦力。"
+        },
+        {
+          "key": "B",
+          "text": "向左（与运动方向相反）",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_piecewise_friction",
+          "misconceptionTag": "M_FORCE_FRIC_RESIST",
+          "diagnostic": "如果静摩擦力向左，箱子就没有向右加速的动力。"
+        },
+        {
+          "key": "C",
+          "text": "为零",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_piecewise_friction",
+          "misconceptionTag": "M_MOTION_FORCE_KEEP",
+          "diagnostic": "加速阶段运动状态发生改变，水平方向必受非零合力（静摩擦力）。"
+        },
+        {
+          "key": "D",
+          "text": "向右（充当加速动力）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：箱子相对传送带有向左滑趋势，向右静摩擦力使其加速。"
+        }
       ],
       "explanation": "箱子相对传送带有向左滑的趋势，传送带给箱子向右的静摩擦力，使箱子随带加速。"
     },
     {
       "id": "tr_ch7_fric_resist_03",
       "targetTag": "M_FORCE_FRIC_RESIST",
+      "difficulty": "challenge",
+      "patternId": "phy_pat_ch07_03_friction_dir",
+      "examPointId": "phy_ep_07_friction_dir",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "假如地面瞬间变得绝对光滑（摩擦因数为 0），自行车骑手还能通过猛踩脚踏让车加速启动吗？",
       "options": [
-        { "key": "A", "text": "能，只要脚踩用力车就能加速", "outcome": "retrigger_tag", "mathGapId": "math_piecewise_friction" },
-        { "key": "B", "text": "能，因为车轮越转摩擦力越大", "outcome": "retrigger_tag", "mathGapId": "math_piecewise_friction" },
-        { "key": "C", "text": "不能，后轮原地打滑，缺少地面向前的摩擦力", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "能，只要脚踩用力车就能加速",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_piecewise_friction",
+          "misconceptionTag": "M_FORCE_FRIC_RESIST",
+          "diagnostic": "脚踏施力属于车人系统内力，没有地面静摩擦力作为外力无法启动加速。"
+        },
+        {
+          "key": "B",
+          "text": "能，因为车轮越转摩擦力越大",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_piecewise_friction",
+          "misconceptionTag": "M_FORCE_FRIC_SPEED",
+          "diagnostic": "绝对光滑接触面摩擦因数恒为 0，无论转多快都无摩擦力。"
+        },
+        {
+          "key": "C",
+          "text": "不能，后轮原地打滑，缺少地面向前的摩擦力",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：自行车启动依靠主动轮受地面向前的静摩擦力作为动力。"
+        },
+        {
+          "key": "D",
+          "text": "不能，因为汽车和自行车都受向后阻力才会加速",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_piecewise_friction",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "启动加速需要向前的动力而非向后的阻力。"
+        }
       ],
       "explanation": "自行车启动依赖地面给主动轮向前的静摩擦力；无摩擦时轮子只能空转打滑。"
     },
     {
       "id": "tr_ch7_fric_speed_01",
       "targetTag": "M_FORCE_FRIC_SPEED",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch07_04_friction_curve",
+      "examPointId": "phy_ep_07_friction_curve",
+      "explicitG": "g = 10 N/kg",
+      "diagramSpec": null,
       "prompt": "木块在水平桌面匀速滑行时弹簧测力计示数为 4 N。若改用 7 N 的水平拉力拉着木块加速前进，此时桌面给木块的滑动摩擦力为多少？",
       "options": [
-        { "key": "A", "text": "7 N", "outcome": "retrigger_tag", "mathGapId": "math_piecewise_friction" },
-        { "key": "B", "text": "4 N（压力与粗糙度未变）", "outcome": "pass" },
-        { "key": "C", "text": "5.5 N", "outcome": "retrigger_tag", "mathGapId": "math_piecewise_friction" }
+        {
+          "key": "A",
+          "text": "4 N（压力与粗糙度未变）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：f = μN 只看压力和粗糙度，多余的 3 N 合力使木块加速。"
+        },
+        {
+          "key": "B",
+          "text": "7 N",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_piecewise_friction",
+          "misconceptionTag": "M_FORCE_FRIC_SPEED",
+          "diagnostic": "加速时拉力不等于摩擦力，滑动摩擦力仍等于匀速时的 4 N。"
+        },
+        {
+          "key": "C",
+          "text": "5.5 N",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_piecewise_friction",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "不可取两次拉力的平均值，滑动摩擦力保持常量 4 N。"
+        },
+        {
+          "key": "D",
+          "text": "3 N",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_piecewise_friction",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "7 − 4 = 3 N 是木块所受的加速合力，而非滑动摩擦力本身。"
+        }
       ],
       "explanation": "滑动摩擦力 f = μN 只由压力与接触面粗糙度决定；多出的 3 N 合力使木块加速。"
     },
     {
       "id": "tr_ch7_fric_speed_02",
       "targetTag": "M_FORCE_FRIC_SPEED",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch07_04_friction_curve",
+      "examPointId": "phy_ep_07_friction_curve",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "同一木块在同一水平木板上先后以 0.2 m/s 和 0.8 m/s 做匀速直线运动，两种情况下的滑动摩擦力 f1 与 f2 关系如何？",
       "options": [
-        { "key": "A", "text": "f2 = 4 f1", "outcome": "retrigger_tag", "mathGapId": "math_piecewise_friction" },
-        { "key": "B", "text": "f2 > f1", "outcome": "retrigger_tag", "mathGapId": "math_piecewise_friction" },
-        { "key": "C", "text": "f1 = f2", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "f2 = 4 f1",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_piecewise_friction",
+          "misconceptionTag": "M_FORCE_FRIC_SPEED",
+          "diagnostic": "滑动摩擦力不随速度成正比增大。"
+        },
+        {
+          "key": "B",
+          "text": "f1 = f2",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：滑动摩擦力与运动速度无关，压力和粗糙度相同则 f1 = f2。"
+        },
+        {
+          "key": "C",
+          "text": "f2 > f1",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_piecewise_friction",
+          "misconceptionTag": "M_FORCE_FRIC_SPEED",
+          "diagnostic": "速度变快不改变压力与接触面粗糙度，滑动摩擦力不变。"
+        },
+        {
+          "key": "D",
+          "text": "f2 < f1",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_piecewise_friction",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "滑动摩擦力同样不会随速度增大而减小。"
+        }
       ],
       "explanation": "滑动摩擦力与运动速度无关，压力和接触面粗糙度不变时两者相等。"
     },
     {
       "id": "tr_ch7_fric_speed_03",
       "targetTag": "M_FORCE_FRIC_SPEED",
+      "difficulty": "challenge",
+      "patternId": "phy_pat_ch07_04_friction_curve",
+      "examPointId": "phy_ep_07_friction_curve",
+      "explicitG": "g = 10 N/kg",
+      "diagramSpec": null,
       "prompt": "某木块放在水平桌面上，最大静摩擦力与滑动摩擦力均为 5 N。用 3 N 的水平力拉它但没拉动，此时木块受到的摩擦力是多少？",
       "options": [
-        { "key": "A", "text": "3 N（静摩擦力与拉力平衡）", "outcome": "pass" },
-        { "key": "B", "text": "5 N", "outcome": "retrigger_tag", "mathGapId": "math_piecewise_friction" },
-        { "key": "C", "text": "0 N", "outcome": "retrigger_tag", "mathGapId": "math_piecewise_friction" }
+        {
+          "key": "A",
+          "text": "5 N",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_piecewise_friction",
+          "misconceptionTag": "M_FORCE_FRIC_SPEED",
+          "diagnostic": "未拉动时静摩擦不会达到最大静摩擦 5 N，否则木块将被拉向反方向。"
+        },
+        {
+          "key": "B",
+          "text": "3 N（静摩擦力与拉力平衡）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：未拉动处于静止平衡态，f_静 = F_拉 = 3 N。"
+        },
+        {
+          "key": "C",
+          "text": "0 N",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_piecewise_friction",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "受力 3 N 仍静止说明存在等大反向的 3 N 静摩擦力。"
+        },
+        {
+          "key": "D",
+          "text": "2 N",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_piecewise_friction",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "错用 5 − 3 = 2 N，静摩擦力应直接等于外加水平拉力 3 N。"
+        }
       ],
       "explanation": "未拉动前处于静止平衡状态，静摩擦力 f = F_拉 = 3 N。"
     }

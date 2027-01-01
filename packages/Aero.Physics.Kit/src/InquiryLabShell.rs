@@ -5,26 +5,26 @@ import Aero.UI;
 import RealScript.Math;
 
 // Unified visual palette & 4-stage inquiry state tokens for Grade 8 physics labs.
-// Dark workbench with cyan, amber and teal traces.
+// Warm paper workbench matching Math & Chemistry design tokens.
 public class PhysicsThemeTokens
 {
-    public static uint BenchBackground() { return ParseUtil.ParseColor("#FF0D1521"); }
-    public static uint TelemetrySurface() { return ParseUtil.ParseColor("#FF1E293B"); }
-    public static uint CardSurface() { return ParseUtil.ParseColor("#FF182535"); }
-    public static uint GridLine() { return ParseUtil.ParseColor("#FF34485C"); }
-    public static uint AxisInk() { return ParseUtil.ParseColor("#FFDBE7F3"); }
-    public static uint CobaltPrimary() { return ParseUtil.ParseColor("#FF53DFED"); }  // Distance / Freq / Cooling
-    public static uint AmberAccent() { return ParseUtil.ParseColor("#FFFFB65E"); }    // Velocity / Amp / Heating
-    public static uint TealSecondary() { return ParseUtil.ParseColor("#FF4CDCC9"); }  // Strobe / Coexistence / TrueVal
+    public static uint BenchBackground() { return ParseUtil.ParseColor("#FFFEFDFB"); }
+    public static uint TelemetrySurface() { return ParseUtil.ParseColor("#FFF9F6F0"); }
+    public static uint CardSurface() { return ParseUtil.ParseColor("#FFFEFDFB"); }
+    public static uint GridLine() { return ParseUtil.ParseColor("#FFE8E2D7"); }
+    public static uint AxisInk() { return ParseUtil.ParseColor("#FF1F252B"); }
+    public static uint CobaltPrimary() { return ParseUtil.ParseColor("#FF157A8E"); }  // Distance / Freq / Cooling
+    public static uint AmberAccent() { return ParseUtil.ParseColor("#FFD97706"); }    // Velocity / Amp / Heating
+    public static uint TealSecondary() { return ParseUtil.ParseColor("#FF0F8B6C"); }  // Strobe / Coexistence / TrueVal
 
     // Extended semantic tokens for AI highlight pulses & status pills
-    public static uint PulseBlueStroke() { return ParseUtil.ParseColor("#FF53DFED"); }
-    public static uint PulseBlueFill() { return ParseUtil.ParseColor("#261D4ED8"); }
-    public static uint PulseOrangeStroke() { return ParseUtil.ParseColor("#FFFFB65E"); }
-    public static uint PulseOrangeFill() { return ParseUtil.ParseColor("#26EA580C"); }
-    public static uint TealSoftFill() { return ParseUtil.ParseColor("#220D9488"); }
-    public static uint SlateMuted() { return ParseUtil.ParseColor("#FF9DB1C6"); }
-    public static uint DarkSnapshotBg() { return ParseUtil.ParseColor("#FF0F172A"); }
+    public static uint PulseBlueStroke() { return ParseUtil.ParseColor("#FF1D9CB5"); }
+    public static uint PulseBlueFill() { return ParseUtil.ParseColor("#261D9CB5"); }
+    public static uint PulseOrangeStroke() { return ParseUtil.ParseColor("#FFD97706"); }
+    public static uint PulseOrangeFill() { return ParseUtil.ParseColor("#26D97706"); }
+    public static uint TealSoftFill() { return ParseUtil.ParseColor("#220F8B6C"); }
+    public static uint SlateMuted() { return ParseUtil.ParseColor("#FF5C6670"); }
+    public static uint DarkSnapshotBg() { return ParseUtil.ParseColor("#FFF4EFE5"); }
 }
 
 // Mirrors C++ UiHighlightDirective from IAiTutorProvider.hpp
@@ -44,7 +44,7 @@ public class SuggestedPresetAction
     public string ActionJson { get; set; } = "";
 }
 
-// Mirrors a transfer quiz item from Resources/curriculum/transfer/*.json
+// Mirrors a transfer quiz item from Resources/curriculum/transfer/*.json or Schema v2.0 PatternBankVariant.
 public class TransferQuizItem
 {
     public string ItemId { get; set; } = "";
@@ -53,10 +53,50 @@ public class TransferQuizItem
     public string OptionA { get; set; } = "";
     public string OptionB { get; set; } = "";
     public string OptionC { get; set; } = "";
-    public int CorrectIndex { get; set; } = 1; // 0=A, 1=B, 2=C
+    public string OptionD { get; set; } = "";
+    public int CorrectIndex { get; set; } = 1; // 0=A, 1=B, 2=C, 3=D
     public string MathGapId { get; set; } = "";
     public string MathProbeCue { get; set; } = "";
     public string Explanation { get; set; } = "";
+    // Schema v2.0 optional extensions (backward compatible with legacy 3-option items)
+    public string DiagA { get; set; } = "";
+    public string DiagB { get; set; } = "";
+    public string DiagC { get; set; } = "";
+    public string DiagD { get; set; } = "";
+    public string FailTagA { get; set; } = "";
+    public string FailTagB { get; set; } = "";
+    public string FailTagC { get; set; } = "";
+    public string FailTagD { get; set; } = "";
+    public string PatternId { get; set; } = "";
+    public string ConceptId { get; set; } = "";
+    public string Tier { get; set; } = "";
+    public string ExplicitG { get; set; } = "";
+    public string DiagramKind { get; set; } = "";
+    public string DiagramParamsJson { get; set; } = "";
+    public string DiagramCaption { get; set; } = "";
+
+    public string DiagnosticFor(int idx)
+    {
+        if (idx == 0) { return DiagA; }
+        if (idx == 1) { return DiagB; }
+        if (idx == 2) { return DiagC; }
+        if (idx == 3) { return DiagD; }
+        return "";
+    }
+
+    public string FailTagFor(int idx)
+    {
+        if (idx == 0) { return FailTagA; }
+        if (idx == 1) { return FailTagB; }
+        if (idx == 2) { return FailTagC; }
+        if (idx == 3) { return FailTagD; }
+        return "";
+    }
+
+    public bool HasOptionD()
+    {
+        return OptionD != null && OptionD != "";
+    }
 }
 
 // Standardized per-lab inquiry & AI tutor session state (preserved across chapter route switches).

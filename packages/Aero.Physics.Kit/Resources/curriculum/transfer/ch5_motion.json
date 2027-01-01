@@ -1,69 +1,335 @@
 {
+  "schemaVersion": "2.0",
   "chapterId": 5,
   "items": [
     {
       "id": "tr_ch5_avg_speed_01",
       "targetTag": "M_MOTION_AVG_SPEED",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch05_02_avg_speed",
+      "examPointId": "phy_ep_05_avg_speed",
+      "diagramSpec": null,
       "prompt": "一辆小车沿直线跑完 100 m，前 50 m 速度为 2 m/s，后 50 m 速度为 10 m/s。全程的平均速度是多少？",
       "options": [
-        { "key": "A", "text": "3.33 m/s", "outcome": "pass" },
-        { "key": "B", "text": "6.0 m/s", "outcome": "retrigger_tag", "mathGapId": "math_weighted_ratio" },
-        { "key": "C", "text": "5.0 m/s", "outcome": "retrigger_tag", "mathGapId": "math_weighted_ratio" }
+        {
+          "key": "A",
+          "text": "3.33 m/s",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：t1=25 s，t2=5 s，t总=30 s，v = 100/30 ≈ 3.33 m/s。"
+        },
+        {
+          "key": "B",
+          "text": "6.0 m/s",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_MOTION_AVG_SPEED",
+          "diagnostic": "典型陷阱：误把等路程平均速度当成速度算术平均 (2+10)/2。",
+          "mathGapId": "math_weighted_ratio"
+        },
+        {
+          "key": "C",
+          "text": "5.0 m/s",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "计算错误：未先求两段各自时间再代入 v = s总/t总。",
+          "mathGapId": "math_weighted_ratio"
+        },
+        {
+          "key": "D",
+          "text": "12.0 m/s",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "错误地将两段速度直接相加。",
+          "mathGapId": "math_weighted_ratio"
+        }
       ],
       "explanation": "前 50 m 用时 25 s，后 50 m 用时 5 s，总时间 30 s，全程平均速度 v = 100 / 30 ≈ 3.33 m/s。"
     },
     {
       "id": "tr_ch5_avg_speed_02",
       "targetTag": "M_MOTION_AVG_SPEED",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch05_02_avg_speed",
+      "examPointId": "phy_ep_05_avg_speed",
+      "diagramSpec": null,
       "prompt": "如果小车前 10 s 保持 2 m/s，后 10 s 保持 10 m/s（两段时间相等），全程平均速度是多少？",
       "options": [
-        { "key": "A", "text": "3.33 m/s", "outcome": "retrigger_tag", "mathGapId": "math_weighted_ratio" },
-        { "key": "B", "text": "6.0 m/s", "outcome": "pass" },
-        { "key": "C", "text": "8.0 m/s", "outcome": "retrigger_tag", "mathGapId": "math_weighted_ratio" }
+        {
+          "key": "A",
+          "text": "3.33 m/s",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_MOTION_AVG_SPEED",
+          "diagnostic": "套错结论：3.33 m/s 是等路程时的调和平均，本题是等时间。",
+          "mathGapId": "math_weighted_ratio"
+        },
+        {
+          "key": "B",
+          "text": "6.0 m/s",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：s总 = 2×10 + 10×10 = 120 m，t总 = 20 s，v = 120/20 = 6.0 m/s。"
+        },
+        {
+          "key": "C",
+          "text": "8.0 m/s",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "数值错误：误把两段路程差除以时间差。",
+          "mathGapId": "math_weighted_ratio"
+        },
+        {
+          "key": "D",
+          "text": "5.0 m/s",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "错误：s总 = 120 m 而非 100 m。",
+          "mathGapId": "math_weighted_ratio"
+        }
       ],
       "explanation": "等时间分段时，总路程 = 20 m + 100 m = 120 m，总时间 20 s，平均速度刚好等于 (2+10)/2 = 6.0 m/s。"
     },
     {
       "id": "tr_ch5_avg_speed_stop_03",
       "targetTag": "M_MOTION_AVG_SPEED",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch05_02_avg_speed",
+      "examPointId": "phy_ep_05_avg_speed",
+      "diagramSpec": null,
       "prompt": "小明骑行 900 m 共用去骑行时间 150 s，途中因等红灯停留了 30 s。他从出发到到达全程的平均速度是多少？",
       "options": [
-        { "key": "A", "text": "6.0 m/s（停留时间不计入总时间）", "outcome": "retrigger_tag", "mathGapId": "math_weighted_ratio" },
-        { "key": "B", "text": "7.5 m/s", "outcome": "retrigger_tag", "mathGapId": "math_weighted_ratio" },
-        { "key": "C", "text": "5.0 m/s（总路程 900 m 除以总时间 180 s）", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "6.0 m/s（停留时间不计入总时间）",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_MOTION_AVG_SPEED",
+          "diagnostic": "典型漏项：全程平均速度的分母必须包含途中停留时间 30 s。",
+          "mathGapId": "math_weighted_ratio"
+        },
+        {
+          "key": "B",
+          "text": "7.5 m/s",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "算术错误：误用 150 - 30 = 120 s 作为总时间。",
+          "mathGapId": "math_weighted_ratio"
+        },
+        {
+          "key": "C",
+          "text": "4.5 m/s",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "分母错误：误将停留时间算了两次（200 s）。",
+          "mathGapId": "math_weighted_ratio"
+        },
+        {
+          "key": "D",
+          "text": "5.0 m/s（总路程 900 m 除以总时间 180 s）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：t总 = 150 + 30 = 180 s，v = 900/180 = 5.0 m/s。"
+        }
       ],
       "explanation": "计算全程平均速度必须包含中途停留时间：总时间 t = 150 s + 30 s = 180 s，v = 900 m / 180 s = 5.0 m/s。"
     },
     {
       "id": "tr_ch5_graph_01",
       "targetTag": "M_MOTION_GRAPH_CONFUSE",
-      "prompt": "在 v-t 图像中，一条平行于时间轴且纵坐标为 v = 3 m/s 的水平直线，表示小车正在做什么运动？",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch05_03_st_vt_graph",
+      "examPointId": "phy_ep_05_st_vt",
+      "diagramSpec": {
+        "kind": "st_vt_graph",
+        "params": {
+          "axes": "v-t",
+          "tMax": 6,
+          "yMax": 5,
+          "series": [
+            {
+              "name": "小车",
+              "points": [
+                [
+                  0,
+                  3
+                ],
+                [
+                  6,
+                  3
+                ]
+              ]
+            }
+          ]
+        },
+        "caption": "纵坐标为 v = 3 m/s 的水平直线"
+      },
+      "prompt": "如图所示，在 v-t 图像中，一条平行于时间轴且纵坐标为 v = 3 m/s 的水平直线，表示小车正在做什么运动？",
       "options": [
-        { "key": "A", "text": "以 3 m/s 做匀速直线运动", "outcome": "pass" },
-        { "key": "B", "text": "静止在 3 m 位置不动", "outcome": "retrigger_tag", "mathGapId": "math_coord_slope" },
-        { "key": "C", "text": "速度随时间均匀增大", "outcome": "retrigger_tag", "mathGapId": "math_coord_slope" }
+        {
+          "key": "A",
+          "text": "以 3 m/s 做匀速直线运动",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：v-t 图纵轴是速度 v，水平线说明速度恒为 3 m/s 不变。"
+        },
+        {
+          "key": "B",
+          "text": "静止在 3 m 位置不动",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_MOTION_GRAPH_CONFUSE",
+          "diagnostic": "读错坐标轴：把 v-t 图误读成 s-t 图。",
+          "mathGapId": "math_coord_slope"
+        },
+        {
+          "key": "C",
+          "text": "速度随时间均匀增大",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_MOTION_GRAPH_CONFUSE",
+          "diagnostic": "误读斜率：水平线表示纵坐标不变，倾斜向上才是速度均匀增大。",
+          "mathGapId": "math_coord_slope"
+        },
+        {
+          "key": "D",
+          "text": "先加速后减速",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "图像全程水平无折点，不可能出现加速和减速。",
+          "mathGapId": "math_coord_slope"
+        }
       ],
       "explanation": "v-t 图纵轴是速度 v，水平线说明任意时刻速度都保持 3 m/s 不变，即匀速直线运动。"
     },
     {
       "id": "tr_ch5_graph_02",
       "targetTag": "M_MOTION_GRAPH_CONFUSE",
-      "prompt": "在 s-t 图像中，一条平行于时间轴且纵坐标为 s = 5 m 的水平直线，表示小车处于什么状态？",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch05_03_st_vt_graph",
+      "examPointId": "phy_ep_05_st_vt",
+      "diagramSpec": {
+        "kind": "st_vt_graph",
+        "params": {
+          "axes": "s-t",
+          "tMax": 6,
+          "yMax": 8,
+          "series": [
+            {
+              "name": "小车",
+              "points": [
+                [
+                  0,
+                  5
+                ],
+                [
+                  6,
+                  5
+                ]
+              ]
+            }
+          ]
+        },
+        "caption": "纵坐标为 s = 5 m 的水平直线"
+      },
+      "prompt": "如图所示，在 s-t 图像中，一条平行于时间轴且纵坐标为 s = 5 m 的水平直线，表示小车处于什么状态？",
       "options": [
-        { "key": "A", "text": "以 5 m/s 做匀速直线运动", "outcome": "retrigger_tag", "mathGapId": "math_coord_slope" },
-        { "key": "B", "text": "静止在 5 m 刻度处", "outcome": "pass" },
-        { "key": "C", "text": "正在做加速运动", "outcome": "retrigger_tag", "mathGapId": "math_coord_slope" }
+        {
+          "key": "A",
+          "text": "以 5 m/s 做匀速直线运动",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_MOTION_GRAPH_CONFUSE",
+          "diagnostic": "读错坐标轴：把 s-t 图水平线误读成 v-t 图的匀速直线运动。",
+          "mathGapId": "math_coord_slope"
+        },
+        {
+          "key": "B",
+          "text": "正在做加速运动",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_MOTION_GRAPH_CONFUSE",
+          "diagnostic": "错误：s-t 图中只有斜率逐渐增大的曲线才表示加速。",
+          "mathGapId": "math_coord_slope"
+        },
+        {
+          "key": "C",
+          "text": "做匀速圆周运动",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "s-t 图像反映位置随时间变化，位置不变代表静止。",
+          "mathGapId": "math_coord_slope"
+        },
+        {
+          "key": "D",
+          "text": "静止在 5 m 刻度处",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：s-t 图纵轴是位置 s，时间推进而 s 始终为 5 m，说明小车静止。"
+        }
       ],
       "explanation": "s-t 图纵轴是路程/位置 s，时间推进而 s 始终停在 5 m，说明小车静止。"
     },
     {
       "id": "tr_ch5_graph_slope_03",
       "targetTag": "M_MOTION_GRAPH_CONFUSE",
-      "prompt": "某小车的 s-t 图像在 0–2 s 从 0 m 上升到 6 m，在 2–5 s 保持 6 m 水平不动。那么 2–5 s 这一段的平均速度是多少？",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch05_03_st_vt_graph",
+      "examPointId": "phy_ep_05_st_vt",
+      "diagramSpec": {
+        "kind": "st_vt_graph",
+        "params": {
+          "axes": "s-t",
+          "tMax": 5,
+          "yMax": 8,
+          "series": [
+            {
+              "name": "小车",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  6
+                ],
+                [
+                  5,
+                  6
+                ]
+              ]
+            }
+          ]
+        },
+        "caption": "0–2 s 上升至 6 m、2–5 s 水平保持的 s-t 图像"
+      },
+      "prompt": "如图所示，某小车的 s-t 图像在 0–2 s 从 0 m 上升到 6 m，在 2–5 s 保持 6 m 水平不动。那么 2–5 s 这一段的平均速度是多少？",
       "options": [
-        { "key": "A", "text": "2.0 m/s", "outcome": "retrigger_tag", "mathGapId": "math_coord_slope" },
-        { "key": "B", "text": "1.2 m/s", "outcome": "retrigger_tag", "mathGapId": "math_coord_slope" },
-        { "key": "C", "text": "0 m/s（该时间段内新增路程为 0）", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "2.0 m/s",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_MOTION_GRAPH_CONFUSE",
+          "diagnostic": "错用终点路程除以该段时间 6/(5-2)=2.0，忘记 Δs = 6 - 6 = 0。",
+          "mathGapId": "math_coord_slope"
+        },
+        {
+          "key": "B",
+          "text": "1.2 m/s",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "算的是 0–5 s 全程平均速度（6/5 = 1.2 m/s），题目问的是 2–5 s 这一段。",
+          "mathGapId": "math_coord_slope"
+        },
+        {
+          "key": "C",
+          "text": "0 m/s（该时间段内新增路程为 0）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：2–5 s 内路程增量 Δs = 6 - 6 = 0 m，平均速度为 0 m/s。"
+        },
+        {
+          "key": "D",
+          "text": "3.0 m/s",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "算的是 0–2 s 这一段的速度（6/2 = 3.0 m/s），而非 2–5 s。",
+          "mathGapId": "math_coord_slope"
+        }
       ],
       "explanation": "s-t 图像水平段表示位置始终停留在 6 m，2–5 s 内路程增量 Δs = 6 m - 6 m = 0 m，因此该段平均速度为 0 m/s。"
     }

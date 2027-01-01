@@ -1,0 +1,803 @@
+{
+  "schemaVersion": "2.0",
+  "subject": "physics",
+  "grade": 8,
+  "semester": "Fall",
+  "chapterId": 3,
+  "chapterName": "光的折射 透镜",
+  "patterns": [
+    {
+      "id": "phy_pat_ch03_01_refraction_law",
+      "subject": "physics",
+      "chapterId": 3,
+      "title": "光的折射偏折规律、光路可逆与视深浅/灯偏高",
+      "examTag": "八上期中/中考高频 · 选择/作图",
+      "frequency": "高频",
+      "scoreRange": "2–4分",
+      "conceptIds": [
+        "phy_opt_refraction"
+      ],
+      "examPointIds": [
+        "phy_ep_03_refraction"
+      ],
+      "misconceptionTags": [
+        "M_OPT_REFRACT_ALWAYS_NORMAL"
+      ],
+      "triggerKeywords": [
+        "折射",
+        "法线",
+        "空气",
+        "水中",
+        "玻璃",
+        "偏高",
+        "偏浅",
+        "叉鱼"
+      ],
+      "modelStrategy": "口诀：“空气中的角最大”（垂直入射除外）。斜射光路无论从空气进水还是从水进空气，法线在空气一侧的夹角始终更大；看水中鱼（偏浅）与水下看岸上灯（偏高）都是逆着折射光线看到的虚像，位置都“比实际高”。",
+      "commonTraps": [
+        "误背“发生折射一律向法线靠拢”，忽略光从水射向空气时远离法线",
+        "岸边看鱼叉鱼时错把虚像位置当成真实鱼身（应向看到的下方叉）",
+        "激光照鱼时误以为要瞄准看到鱼的下方（光路可逆，激光直接瞄准虚像！）"
+      ],
+      "scoringPoints": [
+        "准确比较空气角与水/玻璃角大小",
+        "判断虚像均比实际位置偏高",
+        "区分叉鱼（瞄下方）与激光照鱼（瞄虚像）"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 3,
+        "subMode": 0,
+        "labId": "bench_108",
+        "label": "空气-水可逆折射光路台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch03_01_v1",
+          "tier": "basic",
+          "stem": "如图所示，一束光从空气斜射入水中，已知入射角为 45°。则水中的折射角可能为下列哪一个数值？",
+          "diagramSpec": {
+            "kind": "refraction_ray",
+            "params": {
+              "mediumFrom": "air",
+              "mediumTo": "water",
+              "incidentDeg": 45,
+              "refractDeg": 32
+            },
+            "caption": "光从空气斜射入水中的折射光路"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "32°",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：空气中的角大于水中的角，故折射角小于 45° 且大于 0°。"
+            },
+            {
+              "key": "B",
+              "text": "45°",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_REFRACT_ALWAYS_NORMAL",
+              "diagnostic": "斜射发生折射时角度必然改变，不等于入射角。"
+            },
+            {
+              "key": "C",
+              "text": "60°",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "空气角应大于水中角，60° > 45° 偏折方向相反。"
+            },
+            {
+              "key": "D",
+              "text": "0°",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "只有垂直入射时折射角才为 0°。"
+            }
+          ],
+          "solutionSummary": "光从空气斜射入水中时向法线靠拢，折射角小于入射角（0° < r < 45°），故 32° 符合规律。",
+          "scoringPoints": [
+            "明确空气中的角大",
+            "选出 0° < r < 45° 的合理值"
+          ]
+        },
+        {
+          "id": "phy_pat_ch03_01_v2",
+          "tier": "medium",
+          "stem": "如图所示，渔夫站在岸边用鱼叉捕鱼，同时小刚拿激光笔想照亮水里的同一条鱼。下列操作建议正确的是？",
+          "diagramSpec": {
+            "kind": "refraction_ray",
+            "params": {
+              "mediumFrom": "water",
+              "mediumTo": "air",
+              "incidentDeg": 32,
+              "refractDeg": 45
+            },
+            "caption": "水中鱼发出的光斜射出水面形成偏高的虚像"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "鱼叉和激光笔都瞄准看到的鱼的上方",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_REFRACT_ALWAYS_NORMAL",
+              "diagnostic": "真实鱼在看到虚像的下方，且激光遵循光路可逆应直接瞄虚像。"
+            },
+            {
+              "key": "B",
+              "text": "鱼叉瞄准看到的鱼的下方，激光笔直接瞄准看到的鱼的位置",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：真实鱼在虚像下方故叉下方；因光路可逆，激光瞄准虚像即可沿原光路逆射到真实鱼身上。"
+            },
+            {
+              "key": "C",
+              "text": "鱼叉直接瞄准看到的鱼，激光笔瞄准看到的鱼的下方",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "两者操作刚好弄反。"
+            },
+            {
+              "key": "D",
+              "text": "鱼叉和激光笔都瞄准看到的鱼的下方",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "忽略了激光也会在水面发生折射、光路具有可逆性。"
+            }
+          ],
+          "solutionSummary": "人眼看到的是偏高的虚像，故鱼叉须瞄准下方；激光从空气射入水时同样发生折射，依据光路可逆原理直接对准虚像照射即可命中鱼身。",
+          "scoringPoints": [
+            "判定真实鱼位于虚像下方",
+            "利用光路可逆判断激光瞄准虚像"
+          ]
+        },
+        {
+          "id": "phy_pat_ch03_01_v3",
+          "tier": "challenge",
+          "stem": "如图所示，一束激光以固定角度从空气斜射向盛水的矩形玻璃水槽底面，在槽底形成一个光斑 P。若往水槽中缓缓加水使水面上升（不改变入射激光方向），光斑 P 的位置将如何移动？",
+          "diagramSpec": {
+            "kind": "refraction_ray",
+            "params": {
+              "mediumFrom": "air",
+              "mediumTo": "water",
+              "incidentDeg": 50,
+              "refractDeg": 35
+            },
+            "caption": "水面上升时入射点左移引发槽底光斑移动"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "保持原地不动",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "水面升高使入射点沿原激光向左移动，光路平移导致光斑位置变化。"
+            },
+            {
+              "key": "B",
+              "text": "向右移动（远离入射点正下方）",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "折射角小于入射角，向法线靠拢的水中光路变长时，落点应偏向左侧。"
+            },
+            {
+              "key": "C",
+              "text": "先向左后向右移动",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_REFRACT_ALWAYS_NORMAL",
+              "diagnostic": "水面单调升高，折射光路只作单向平行移动。"
+            },
+            {
+              "key": "D",
+              "text": "向左移动（靠近激光器正下方一侧）",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：设激光从左上方斜射向右下方，水面升高后入射点向左上方移动，因水中折射光方向不变且比原空气光更陡，故槽底光斑向左移动。"
+            }
+          ],
+          "solutionSummary": "水面上升 Δh，折射角不变，故折射光线与原折射光线平行；与原空气中直线相比，光线提前发生向法线的偏折，因此落点向靠近激光器一侧（左侧）移动。",
+          "scoringPoints": [
+            "确认折射角不变故折射光线平行移动",
+            "画出水位上升前后的光线对比得左移结论"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch03_02_lens_intervals",
+      "subject": "physics",
+      "chapterId": 3,
+      "title": "凸透镜成像区间动态规律与焦距边界判定",
+      "examTag": "八上期末/中考高频 · 选择/实验探究",
+      "frequency": "高频",
+      "scoreRange": "4–8分",
+      "conceptIds": [
+        "phy_lens_imaging",
+        "phy_lens_types"
+      ],
+      "examPointIds": [
+        "phy_ep_03_lens_law"
+      ],
+      "misconceptionTags": [
+        "M_LENS_VIRTUAL_UNSEEN"
+      ],
+      "triggerKeywords": [
+        "焦距",
+        "2f",
+        "物距",
+        "像距",
+        "光屏",
+        "倒立",
+        "放大",
+        "缩小",
+        "物近像远"
+      ],
+      "modelStrategy": "画数轴锁定三界两点：`2f`（分大小）、`f`（分虚实）。实像规律“物近像远像变大”（光具座上蜡烛和光屏同向移动）；光路可逆法求焦距：同一光具座移动透镜两次成清晰像，物像距互换且 `u = v = 2f` 时 `L = 4f`。",
+      "commonTraps": [
+        "混淆 `u = f`（不成像）与 `u = 2f`（成等大实像）",
+        "物近像远时错把光屏也拉近透镜",
+        "根据一组 `(u, v)` 数据估算焦距范围时忘记联立两个不等式"
+      ],
+      "scoringPoints": [
+        "准确记忆三大物距区间与成像性质",
+        "运用“物近像远像变大”判断光屏移向",
+        "利用不等式或 u=v=2f 求解焦距 f"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 3,
+        "subMode": 1,
+        "labId": "ch03_convex_lens",
+        "label": "凸透镜动态光路追踪实验室",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch03_02_v1",
+          "tier": "basic",
+          "stem": "如图所示，用焦距 f = 10 cm 的凸透镜做实验，将点燃的蜡烛放在距透镜 u = 25 cm 处。移动光屏承接清晰的像，则光屏距透镜的像距 v 与像的性质分别是？",
+          "diagramSpec": {
+            "kind": "convex_lens",
+            "params": {
+              "fCm": 10,
+              "uCm": 25,
+              "halfBlocked": false,
+              "showScreen": true
+            },
+            "caption": "u = 25 cm > 2f = 20 cm 时的凸透镜成像光路"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "v > 20 cm，倒立放大实像",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "只有 10 cm < u < 20 cm 时才成倒立放大实像。"
+            },
+            {
+              "key": "B",
+              "text": "10 cm < v < 20 cm，倒立缩小实像",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：u = 25 cm > 2f = 20 cm，故 f < v < 2f，成倒立缩小实像（照相机原理）。"
+            },
+            {
+              "key": "C",
+              "text": "v = 20 cm，倒立等大实像",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "u = 20 cm 时才满足 u = v = 2f 成等大实像。"
+            },
+            {
+              "key": "D",
+              "text": "正立放大虚像，光屏承接不到",
+              "outcome": "fail",
+              "misconceptionTag": "M_LENS_VIRTUAL_UNSEEN",
+              "diagnostic": "u < 10 cm 时才成虚像，本题 u = 25 cm 远大于 f。"
+            }
+          ],
+          "solutionSummary": "因 u = 25 cm > 2f = 20 cm，落在照相机区间，因此像距满足 f < v < 2f（10–20 cm），成倒立、缩小的实像。",
+          "scoringPoints": [
+            "判定 u > 2f 区间",
+            "得出 f < v < 2f 与倒立缩小实像"
+          ]
+        },
+        {
+          "id": "phy_pat_ch03_02_v2",
+          "tier": "medium",
+          "stem": "如图所示，某次凸透镜实验中，蜡烛距透镜 u = 18 cm 时，光屏距透镜 v = 36 cm 恰好成清晰的倒立放大实像。若现在把蜡烛移到距透镜 u' = 36 cm 处，应将光屏移到什么位置才能再次成清晰像？像有什么特征？",
+          "diagramSpec": {
+            "kind": "convex_lens",
+            "params": {
+              "fCm": 12,
+              "uCm": 18,
+              "halfBlocked": false,
+              "showScreen": true
+            },
+            "caption": "f = 12 cm，u = 18 cm、v = 36 cm 的光路可逆基准"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "移到 v' = 18 cm 处，成倒立缩小实像",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：由光路可逆性，物距与像距互换（18 cm ↔ 36 cm），像由放大变为倒立缩小实像。"
+            },
+            {
+              "key": "B",
+              "text": "移到 v' = 36 cm 处，成倒立等大实像",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "只有当 u = v = 2f 时才等大；本题算出 f = 12 cm，2f = 24 cm ≠ 36 cm。"
+            },
+            {
+              "key": "C",
+              "text": "移到 v' = 12 cm 处，成正立缩小实像",
+              "outcome": "fail",
+              "misconceptionTag": "M_LENS_VIRTUAL_UNSEEN",
+              "diagnostic": "实像均倒立，且 f = 12 cm 是平行光焦点处，不能成清晰像。"
+            },
+            {
+              "key": "D",
+              "text": "移到 v' = 54 cm 处，成倒立放大实像",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "方向弄反：物距增大，像距必须减小（物远像近像变小）。"
+            }
+          ],
+          "solutionSummary": "由折射光路可逆性可知，原来 u = 18 cm、v = 36 cm，互换后当 u' = 36 cm 时必在 v' = 18 cm 处成清晰的倒立缩小实像（且 f = 12 cm）。",
+          "scoringPoints": [
+            "识别光路可逆物像互换",
+            "正确给出 v' = 18 cm 与缩小实像"
+          ]
+        },
+        {
+          "id": "phy_pat_ch03_02_v3",
+          "tier": "challenge",
+          "stem": "如图所示，在光具座上固定蜡烛与光屏，两者间距恒为 L = 45 cm。在它们之间左右移动凸透镜，先后在两个不同位置都在光屏上得到了清晰的像，其中一次物距为 15 cm。则该凸透镜的焦距 f 以及另一次清晰成像的像性质分别是？",
+          "diagramSpec": {
+            "kind": "convex_lens",
+            "params": {
+              "fCm": 10,
+              "uCm": 15,
+              "halfBlocked": false,
+              "showScreen": true
+            },
+            "caption": "总距 L = u + v = 45 cm 两次成清晰像示意"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "f = 15 cm，倒立放大实像",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "若 f = 15 cm，则 u = 15 cm = f 不成像。"
+            },
+            {
+              "key": "B",
+              "text": "f = 12 cm，倒立等大实像",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "验算不符：1/15 + 1/30 = 1/10，故 f = 10 cm，且 L = 45 ≠ 4f = 48。"
+            },
+            {
+              "key": "C",
+              "text": "f = 10 cm，倒立缩小实像",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：v = 45 - 15 = 30 cm，由 1/f = 1/15 + 1/30 得 f = 10 cm；第一次 u=15<v=30 为放大，第二次互换为 u=30>v=15 成倒立缩小实像。"
+            },
+            {
+              "key": "D",
+              "text": "f = 7.5 cm，倒立缩小实像",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "错把 15/2 当成焦距，未代入总距 45 cm 求另一像距 30 cm。"
+            }
+          ],
+          "solutionSummary": "已知 u₁ = 15 cm，则 v₁ = 45 - 15 = 30 cm；由成像关系 1/15 + 1/30 = 3/30 = 1/10 得 f = 10 cm。根据光路可逆，另一次 u₂ = 30 cm > 2f，v₂ = 15 cm，成倒立缩小实像。",
+          "scoringPoints": [
+            "求得另一像距 v₁ = 30 cm",
+            "利用焦距验证 f = 10 cm",
+            "判断另一次 u₂ > 2f 成缩小实像"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch03_03_lens_block_virtual",
+      "subject": "physics",
+      "chapterId": 3,
+      "title": "遮挡镜片成像完整性与虚像观察条件",
+      "examTag": "八上期末/中考高频 · 选择/实验",
+      "frequency": "高频",
+      "scoreRange": "2–4分",
+      "conceptIds": [
+        "phy_lens_imaging"
+      ],
+      "examPointIds": [
+        "phy_ep_03_lens_block"
+      ],
+      "misconceptionTags": [
+        "M_LENS_HALF_BLOCK",
+        "M_LENS_VIRTUAL_UNSEEN"
+      ],
+      "triggerKeywords": [
+        "挡住一半",
+        "不透明黑纸",
+        "小飞虫",
+        "变暗",
+        "虚像",
+        "透过透镜",
+        "光屏"
+      ],
+      "modelStrategy": "光束完整性思维：物体每一点向整个镜面发出无数条光线。遮挡镜面任意一部分（如上半片、中央飞虫）只减少到达像点的光通量→像完整不变、亮度变暗！遇到 u < f 时，光屏无像≠没有像，人眼须从“光屏一侧”迎着折射光透过透镜看正立放大虚像。",
+      "commonTraps": [
+        "误认为遮住镜片上半部分会缺掉半截像",
+        "误认为镜头上的飞虫/指纹会在照片里清晰成像",
+        "把观察虚像时人眼位置错说成“在蜡烛一侧观察”"
+      ],
+      "scoringPoints": [
+        "解释未遮挡部分仍能会聚来自物体各点的光线",
+        "明确区分完整变暗与亮度减小",
+        "说明 u < f 虚像需在光屏一侧透过透镜观察"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 3,
+        "subMode": 1,
+        "labId": "ch03_convex_lens",
+        "label": "遮挡光束与虚像反向延长线",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch03_03_v1",
+          "tier": "basic",
+          "stem": "如图所示，光屏上成清晰的倒立烛焰实像时，若用一张不透明硬纸板挡住凸透镜的下半部分，光屏上的像会？",
+          "diagramSpec": {
+            "kind": "convex_lens",
+            "params": {
+              "fCm": 10,
+              "uCm": 22,
+              "halfBlocked": true,
+              "showScreen": true
+            },
+            "caption": "挡住凸透镜一半后其余光线仍会聚完整像点"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "缺掉下半部分",
+              "outcome": "fail",
+              "misconceptionTag": "M_LENS_HALF_BLOCK",
+              "diagnostic": "错把镜头当成一比一投影窗户，忽略了各点发出的光束射向整个镜面。"
+            },
+            {
+              "key": "B",
+              "text": "缺掉上半部分",
+              "outcome": "fail",
+              "misconceptionTag": "M_LENS_HALF_BLOCK",
+              "diagnostic": "同样误认为局部遮挡会截断半个像。"
+            },
+            {
+              "key": "C",
+              "text": "完全消失",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "上半部分镜片仍正常工作，像不会消失。"
+            },
+            {
+              "key": "D",
+              "text": "依然完整，只是亮度明显变暗",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：未被遮挡的上半镜片仍将物体各点光线会聚到原像点，故像完整而变暗。"
+            }
+          ],
+          "solutionSummary": "物体每一点发出的光线照亮整个透镜，遮挡下半部分仅减少约一半光通量，像的位置和完整性完全不变，只是亮度变暗。",
+          "scoringPoints": [
+            "明确像依然完整",
+            "指出亮度变暗原因"
+          ]
+        },
+        {
+          "id": "phy_pat_ch03_03_v2",
+          "tier": "medium",
+          "stem": "如图所示，用焦距 f = 10 cm 的凸透镜观察蜡烛，当物距调到 u = 7 cm 时，光屏上找不到像。此时如果想亲眼看到这个像，正确的观察位置和像的特点是？",
+          "diagramSpec": {
+            "kind": "convex_lens",
+            "params": {
+              "fCm": 10,
+              "uCm": 7,
+              "halfBlocked": false,
+              "showScreen": false
+            },
+            "caption": "u = 7 cm < f 时的虚像反向延长线观察方向"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "从光屏一侧透过凸透镜向蜡烛方向看，看到正立放大的虚像",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：u < f 成正立放大虚像，位于物体同侧，人眼需从透镜另一侧（光屏侧）迎着折射光观察。"
+            },
+            {
+              "key": "B",
+              "text": "从蜡烛一侧透过凸透镜向光屏方向看，看到倒立放大的实像",
+              "outcome": "fail",
+              "misconceptionTag": "M_LENS_VIRTUAL_UNSEEN",
+              "diagnostic": "观察方向与像性质均错误。"
+            },
+            {
+              "key": "C",
+              "text": "在光屏所在处直接盯着光屏看，就能看到微弱的正立虚像",
+              "outcome": "fail",
+              "misconceptionTag": "M_LENS_VIRTUAL_UNSEEN",
+              "diagnostic": "虚像不是实际光线会聚，光屏上不可能有像。"
+            },
+            {
+              "key": "D",
+              "text": "把蜡烛再靠近透镜，直到 u = 12 cm 才能看到虚像",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "12 cm > f = 10 cm，此时已进入成倒立放大实像的区间。"
+            }
+          ],
+          "solutionSummary": "u = 7 cm < f = 10 cm 时，折射光线发散，反向延长线交于蜡烛同侧形成正立放大虚像，人眼必须在光屏一侧迎着发散光透过透镜观察。",
+          "scoringPoints": [
+            "锁定观察方向为光屏侧透过透镜",
+            "正确指出正立放大虚像"
+          ]
+        },
+        {
+          "id": "phy_pat_ch03_03_v3",
+          "tier": "challenge",
+          "stem": "如图所示，烛焰通过凸透镜在光屏上成清晰的倒立实像。若同时进行以下两个操作：① 将凸透镜的中心圆孔部分挡住（仅留边缘环形透光）；② 把蜡烛稍微向右移动一点使之更靠近透镜（仍保持 u > f）。关于光屏上像的变化，下列说法正确的是？",
+          "diagramSpec": {
+            "kind": "convex_lens",
+            "params": {
+              "fCm": 10,
+              "uCm": 24,
+              "halfBlocked": true,
+              "showScreen": true
+            },
+            "caption": "局部遮挡与减小物距组合实验"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "像中心出现黑洞，且向靠近透镜方向移动变小",
+              "outcome": "fail",
+              "misconceptionTag": "M_LENS_HALF_BLOCK",
+              "diagnostic": "遮挡中心不会产生黑洞，且物近像远像变大。"
+            },
+            {
+              "key": "B",
+              "text": "像依然完整但变暗，需将光屏远离透镜才能再次成清晰的更大的像",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：遮挡中心仍由边缘环完整会聚（仅变暗）；物距减小（u > f）遵循物近像远像变大，需右移光屏。"
+            },
+            {
+              "key": "C",
+              "text": "像变得更模糊但亮度不变，光屏原地不动即可",
+              "outcome": "fail",
+              "misconceptionTag": "M_LENS_HALF_BLOCK",
+              "diagnostic": "遮挡减小进光量故亮度必变暗；物距改变像距必变，光屏不能不动。"
+            },
+            {
+              "key": "D",
+              "text": "像依然完整但变亮，需将光屏靠近透镜得到更小的像",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "两处变化趋势均判断相反。"
+            }
+          ],
+          "solutionSummary": "边缘环形镜片仍能把物体每一点发出的光线会聚到同一像点，故遮挡中心只使像完整变暗；蜡烛靠近透镜（u 减小且仍 > f）时遵循“物近像远像变大”。",
+          "scoringPoints": [
+            "判定中心遮挡后像仍完整但变暗",
+            "运用物近像远像变大判定光屏远离"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch03_04_lens_eye_invisible",
+      "subject": "physics",
+      "chapterId": 3,
+      "title": "照相机/投影仪/近远视眼矫正与红外紫外线应用",
+      "examTag": "八上期末/中考高频 · 选择/填空",
+      "frequency": "高频",
+      "scoreRange": "2–4分",
+      "conceptIds": [
+        "phy_lens_application",
+        "phy_opt_invisible"
+      ],
+      "examPointIds": [
+        "phy_ep_03_lens_app",
+        "phy_ep_03_invisible"
+      ],
+      "misconceptionTags": [
+        "M_LENS_VIRTUAL_UNSEEN"
+      ],
+      "triggerKeywords": [
+        "近视眼",
+        "远视眼",
+        "视网膜",
+        "凹透镜",
+        "凸透镜",
+        "照相机",
+        "投影仪",
+        "红外线",
+        "紫外线"
+      ],
+      "modelStrategy": "近视眼口诀“近前凹”（晶状体太厚→像成视网膜前→戴凹透镜发散推后）；远视眼“远后凸”（像成视网膜后→戴凸透镜会聚提前）。不可见光：红外线热效应强（遥控器/夜视/测温），紫外线荧光杀菌（验钞/消毒）。",
+      "commonTraps": [
+        "近视与远视的矫正镜片（凹/凸）记反",
+        "摘下近视眼镜后不记得把光屏“靠近”透镜重新成像",
+        "混淆红外线（热效应、夜视）与紫外线（验钞、杀菌）"
+      ],
+      "scoringPoints": [
+        "准确匹配近视-前-凹透镜、远视-后-凸透镜",
+        "掌握照相机镜头后移/前伸动态调节规律",
+        "区分红外线与紫外线的典型应用"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 3,
+        "subMode": 1,
+        "labId": "bench_111",
+        "label": "透镜应用与近远视眼矫正台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch03_04_v1",
+          "tier": "basic",
+          "stem": "关于生活中的光学应用以及红外线、紫外线，下列说法正确的是？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "电视遥控器利用紫外线传递控制信号",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "电视遥控器利用的是红外线，不是紫外线。"
+            },
+            {
+              "key": "B",
+              "text": "验钞机利用红外线使钞票上的荧光物质发光",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "使荧光物质发光并可用于验钞、杀菌的是紫外线。"
+            },
+            {
+              "key": "C",
+              "text": "投影仪利用凸透镜成正立放大的虚像",
+              "outcome": "fail",
+              "misconceptionTag": "M_LENS_VIRTUAL_UNSEEN",
+              "diagnostic": "投影仪投在屏幕上是倒立放大的实像（f < u < 2f）。"
+            },
+            {
+              "key": "D",
+              "text": "非接触式额温枪接收人体发出的红外线，消毒柜利用紫外线杀菌",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：红外线具有显著热效应（测温/夜视），紫外线能杀菌消毒、使荧光物质发光。"
+            }
+          ],
+          "solutionSummary": "红外线：热效应（额温枪、夜视仪、遥控器）；紫外线：荧光效应与化学效应（验钞机、杀菌消毒、促进钙吸收）。",
+          "scoringPoints": [
+            "准确区分红外线与紫外线应用",
+            "确认投影仪成倒立放大实像"
+          ]
+        },
+        {
+          "id": "phy_pat_ch03_04_v2",
+          "tier": "medium",
+          "stem": "如图所示，小明长时间低头看手机后看不清黑板上的字，成像位置落在视网膜前方。为了在课堂上重新看清黑板，他应佩戴哪种镜片？其对光线有何作用？",
+          "diagramSpec": {
+            "kind": "convex_lens",
+            "params": {
+              "fCm": 10,
+              "uCm": 28,
+              "halfBlocked": false,
+              "showScreen": true
+            },
+            "caption": "晶状体折光过强导致像成在视网膜前方"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "凸透镜，对光线有会聚作用",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "再戴凸透镜会聚光，像会更靠前，加重模糊。"
+            },
+            {
+              "key": "B",
+              "text": "平面镜，改变光路传播方向",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_MIRROR_SIZE",
+              "diagnostic": "平面镜无发散/会聚折射能力，不能矫正屈光不正。"
+            },
+            {
+              "key": "C",
+              "text": "凹透镜，对光线有发散作用",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：近视眼像成在视网膜前，戴凹透镜先将光适当发散，使会聚点后移到视网膜上。"
+            },
+            {
+              "key": "D",
+              "text": "凹透镜，对光线有会聚作用",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "镜片选对但光学作用说反：凹透镜起发散作用。"
+            }
+          ],
+          "solutionSummary": "像成在视网膜前方是近视眼（晶状体太厚折光过强），应佩戴凹透镜利用其发散作用使像点向后移回视网膜上。",
+          "scoringPoints": [
+            "判断为近视眼",
+            "写出凹透镜及其发散作用"
+          ]
+        },
+        {
+          "id": "phy_pat_ch03_04_v3",
+          "tier": "challenge",
+          "stem": "如图所示，在模拟近视眼矫正实验中，给凸透镜前戴上某近视眼镜后，光屏上恰好成清晰的像。现把这副近视眼镜拿走（蜡烛与透镜位置不变），若仍想在光屏上得到清晰的像，应当将光屏向哪个方向移动？如果此时改成给照相机拍近景（物体走近镜头），镜头应怎样伸缩？",
+          "diagramSpec": {
+            "kind": "convex_lens",
+            "params": {
+              "fCm": 10,
+              "uCm": 25,
+              "halfBlocked": false,
+              "showScreen": true
+            },
+            "caption": "移走发散镜片后像点前移的调节模型"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "光屏远离透镜；照相机镜头缩回（减小像距）",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "拿走凹透镜后光线会聚提前（像靠近透镜）；拍近景物近像远需伸出镜头。"
+            },
+            {
+              "key": "B",
+              "text": "光屏靠近透镜；照相机镜头缩回（减小像距）",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "第一问对，第二问错：拍近景物距减小，须增大像距即伸出镜头。"
+            },
+            {
+              "key": "C",
+              "text": "光屏靠近透镜；照相机镜头向前伸出（增大像距）",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：拿走发散的凹透镜相当于折光变强、像距变小故光屏靠近；照相机拍近景遵循物近像远，镜头应前伸。"
+            },
+            {
+              "key": "D",
+              "text": "光屏远离透镜；照相机镜头向前伸出（增大像距）",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "第一问错：没有凹透镜发散后，光会提前会聚在原光屏前方。"
+            }
+          ],
+          "solutionSummary": "拿走凹透镜失去了发散作用，光束会聚点前移，所以光屏须靠近透镜；照相机从拍远景改为拍近景，物距减小，由“物近像远像变大”知像距增大，镜头须向前伸出。",
+          "scoringPoints": [
+            "判定拿走凹透镜后像点前移→光屏靠近",
+            "运用物近像远判定镜头前伸"
+          ]
+        }
+      ]
+    }
+  ]
+}

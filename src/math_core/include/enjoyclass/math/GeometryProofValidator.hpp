@@ -34,6 +34,10 @@ struct GeometryValidationResult {
 
 class GeometryProofValidator final {
 public:
+    // Evaluate the facts, correspondence and criterion of a curriculum proof.
+    [[nodiscard]] static GeometryValidationResult CheckLessonProof(
+        std::string_view task, std::string_view submission);
+
     // Validates triangle congruence vertex correspondence.
     // expectedLeft/expectedRight are 3-letter vertex strings, e.g. "ABC", "DEF".
     // When leftFixed is true, submittedLeft must match expectedLeft and submittedRight must be exact expectedRight.

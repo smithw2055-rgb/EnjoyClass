@@ -1,69 +1,312 @@
 {
+  "schemaVersion": "2.0",
   "chapterId": 4,
   "items": [
     {
       "id": "tr_ch4_white_gas_kettle_01",
       "targetTag": "M_PHASE_WHITE_GAS",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch04_02_white_gas_evap",
+      "examPointId": "phy_ep_04_vapor_condense",
+      "diagramSpec": null,
       "prompt": "烧水时，电水壶嘴上方几厘米处冒出浓浓的“白气”，但紧贴壶嘴口那一小段反而是透明看不见的。关于“白气”的本质，说法正确的是？",
       "options": [
-        { "key": "A", "text": "“白气”是汽化产生的白色水蒸气", "outcome": "retrigger_tag", "mathGapId": "math_control_variable_rate" },
-        { "key": "B", "text": "紧贴壶嘴口处没有水蒸气，上方才有水蒸气", "outcome": "retrigger_tag", "mathGapId": "math_control_variable_rate" },
-        { "key": "C", "text": "“白气”是高温水蒸气遇冷空气液化形成的大量小水滴", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "“白气”是汽化产生的白色水蒸气",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_PHASE_WHITE_GAS",
+          "diagnostic": "典型迷思：水蒸气是无色透明气体，肉眼根本看不见。",
+          "mathGapId": "math_control_variable_rate"
+        },
+        {
+          "key": "B",
+          "text": "紧贴壶嘴口处没有水蒸气，上方才有水蒸气",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_PHASE_WHITE_GAS",
+          "diagnostic": "错误：壶嘴口温度高，水蒸气尚未遇冷液化，因此透明看不见。",
+          "mathGapId": "math_control_variable_rate"
+        },
+        {
+          "key": "C",
+          "text": "“白气”是高温水蒸气遇冷空气液化形成的大量小水滴",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：“白气”是液态小水滴散射光所致，不是气态水蒸气。"
+        },
+        {
+          "key": "D",
+          "text": "“白气”是水直接升华形成的白色烟雾",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "物态变化错误：液态变气态叫汽化，不叫升华。",
+          "mathGapId": "math_control_variable_rate"
+        }
       ],
       "explanation": "水蒸气是无色透明气体、肉眼看不见（紧贴壶嘴温度高尚未液化故透明）；飘到上方遇冷空气放热液化成大量微小液态水滴，散射光线呈现为“白气”。"
     },
     {
       "id": "tr_ch4_white_gas_popsicle_02",
       "targetTag": "M_PHASE_WHITE_GAS",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch04_02_white_gas_evap",
+      "examPointId": "phy_ep_04_vapor_condense",
+      "diagramSpec": null,
       "prompt": "炎热的夏天剥开一根冰棍，周围会冒出向下沉的“白气”。这些“白气”的水蒸气原本来自哪里？",
       "options": [
-        { "key": "A", "text": "来自周围较热的空气中，遇冷冰棍放热液化成小水滴", "outcome": "pass" },
-        { "key": "B", "text": "来自冰棍内部熔化喷出的水蒸气", "outcome": "retrigger_tag", "mathGapId": "math_control_variable_rate" },
-        { "key": "C", "text": "来自冰棍升华直接变成的白色气体", "outcome": "retrigger_tag", "mathGapId": "math_control_variable_rate" }
+        {
+          "key": "A",
+          "text": "来自周围较热的空气中，遇冷冰棍放热液化成小水滴",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：冰棍周围空气中的水蒸气遇冷液化形成小水滴，因冷空气下沉故白气向下飘。"
+        },
+        {
+          "key": "B",
+          "text": "来自冰棍内部熔化喷出的水蒸气",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_PHASE_WHITE_GAS",
+          "diagnostic": "错误：低温冰棍不可能喷出高温水蒸气。",
+          "mathGapId": "math_control_variable_rate"
+        },
+        {
+          "key": "C",
+          "text": "来自冰棍升华直接变成的白色气体",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_PHASE_WHITE_GAS",
+          "diagnostic": "双重错误：冰棍升华出的水蒸气是无色透明看不见的，白气主因是空气中水蒸气液化。",
+          "mathGapId": "math_control_variable_rate"
+        },
+        {
+          "key": "D",
+          "text": "来自冰棍内部凝华释放出的小冰晶",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "物态变化方向错误：固态冰棍不会凝华。",
+          "mathGapId": "math_control_variable_rate"
+        }
       ],
       "explanation": "冰棍温度很低，使周围空气中的水蒸气遇冷放热液化成小水滴形成“白气”；由于冰棍附近冷空气密度比周围大，因此“白气”向下沉。"
     },
     {
       "id": "tr_ch4_temp_rise_melt_01",
       "targetTag": "M_PHASE_TEMP_RISE",
-      "prompt": "标准大气压下，对 0°C 的冰水混合物持续用酒精灯缓慢加热，在冰块全部熔化之前，温度计示数和分子能量去向如何变化？",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch04_03_melt_freeze_curve",
+      "examPointId": "phy_ep_04_melting_curve",
+      "diagramSpec": {
+        "kind": "tt_curve",
+        "params": {
+          "phaseType": "melt",
+          "plateauC": 0,
+          "segments": [
+            [
+              -10,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              6
+            ],
+            [
+              0,
+              10,
+              8
+            ]
+          ],
+          "highlightSeg": 1
+        },
+        "caption": "冰的熔化 T-t 曲线与 0°C 水平平台段"
+      },
+      "prompt": "如图所示，标准大气压下，对 0°C 的冰水混合物持续用酒精灯缓慢加热，在冰块全部熔化之前，温度计示数和分子能量去向如何变化？",
       "options": [
-        { "key": "A", "text": "只要持续吸热，温度就一定会不断升高", "outcome": "retrigger_tag", "mathGapId": "math_piecewise_plateau" },
-        { "key": "B", "text": "温度保持 0°C 不变（T-t 图呈水平平台），吸收的热量用于拆散晶体规则晶格结构", "outcome": "pass" },
-        { "key": "C", "text": "因为温度不变，说明冰水混合物在这段时间没有吸收热量", "outcome": "retrigger_tag", "mathGapId": "math_piecewise_plateau" }
+        {
+          "key": "A",
+          "text": "只要持续吸热，温度就一定会不断升高",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_PHASE_TEMP_RISE",
+          "diagnostic": "忽略了晶体熔化平台期特征：吸热但温度保持熔点不变。",
+          "mathGapId": "math_piecewise_plateau"
+        },
+        {
+          "key": "B",
+          "text": "因为温度不变，说明冰水混合物在这段时间没有吸收热量",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_PHASE_TEMP_RISE",
+          "diagnostic": "错误：撤去酒精灯后冰会停止熔化，说明熔化必须持续吸热。",
+          "mathGapId": "math_piecewise_plateau"
+        },
+        {
+          "key": "C",
+          "text": "温度会先降后升，因为冰块熔化会向外放热",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "吸放热符号颠倒：熔化是吸热过程，不是放热。",
+          "mathGapId": "math_piecewise_plateau"
+        },
+        {
+          "key": "D",
+          "text": "温度保持 0°C 不变（T-t 图呈水平平台），吸收的热量用于拆散晶体规则晶格结构",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：冰是晶体，熔化阶段持续吸热但温度锁定 0°C，热量转化为势能拆散晶格。"
+        }
       ],
       "explanation": "冰是晶体，熔化阶段持续吸热但温度锁定在熔点 0°C 不变，吸收的能量用于破坏晶格结构转化为势能而非提高分子平均动能。"
     },
     {
       "id": "tr_ch4_crystal_paraffin_02",
       "targetTag": "M_PHASE_TEMP_RISE",
-      "prompt": "同时给海波和石蜡持续加热绘制 T-t 熔化曲线，下列哪一项是区分晶体（海波）与非晶体（石蜡）的关键图像特征？",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch04_03_melt_freeze_curve",
+      "examPointId": "phy_ep_04_melting_curve",
+      "diagramSpec": {
+        "kind": "tt_curve",
+        "params": {
+          "phaseType": "melt",
+          "plateauC": 48,
+          "segments": [
+            [
+              35,
+              48,
+              3
+            ],
+            [
+              48,
+              48,
+              7
+            ],
+            [
+              48,
+              60,
+              10
+            ]
+          ],
+          "highlightSeg": 1
+        },
+        "caption": "海波（晶体）熔化 T-t 曲线与 48°C 平台段"
+      },
+      "prompt": "如图所示，同时给海波和石蜡持续加热绘制 T-t 熔化曲线，下列哪一项是区分晶体（海波）与非晶体（石蜡）的关键图像特征？",
       "options": [
-        { "key": "A", "text": "海波曲线有一段吸热但温度不变的水平平台，石蜡曲线全程持续升温没有水平平台", "outcome": "pass" },
-        { "key": "B", "text": "石蜡有固定熔点平台，海波没有固定熔点", "outcome": "retrigger_tag", "mathGapId": "math_piecewise_plateau" },
-        { "key": "C", "text": "两者都有水平平台，只是石蜡熔化更快", "outcome": "retrigger_tag", "mathGapId": "math_piecewise_plateau" }
+        {
+          "key": "A",
+          "text": "海波曲线有一段吸热但温度不变的水平平台，石蜡曲线全程持续升温没有水平平台",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：有无固定熔点（T-t 图是否存在水平平台）是区分晶体与非晶体的核心特征。"
+        },
+        {
+          "key": "B",
+          "text": "石蜡有固定熔点平台，海波没有固定熔点",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_PHASE_TEMP_RISE",
+          "diagnostic": "记反了晶体与非晶体实例：海波、冰、金属是晶体，石蜡、玻璃、松香是非晶体。",
+          "mathGapId": "math_piecewise_plateau"
+        },
+        {
+          "key": "C",
+          "text": "两者都有水平平台，只是石蜡熔化更快",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_PHASE_TEMP_RISE",
+          "diagnostic": "错误：非晶体没有固定熔点，熔化曲线全程上升无平台。",
+          "mathGapId": "math_piecewise_plateau"
+        },
+        {
+          "key": "D",
+          "text": "海波熔化时不吸热，石蜡熔化时吸热",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "错误：晶体与非晶体熔化过程都需要持续吸热。",
+          "mathGapId": "math_piecewise_plateau"
+        }
       ],
       "explanation": "晶体具有固定熔点，熔化时在 T-t 图像上呈现明显的水平平台段；非晶体没有固定熔点，受热后逐渐软化熔化，温度一直上升。"
     },
     {
       "id": "tr_ch4_boil_double_cup_01",
       "targetTag": "M_PHASE_BOIL_AT_100",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch04_04_boil_sublimation",
+      "examPointId": "phy_ep_04_boiling",
+      "diagramSpec": null,
       "prompt": "标准大气压下，大烧杯中盛有正在剧烈沸腾的纯水（100°C），把一支盛有冷水的小试管浸在大烧杯水中（不接触杯底）。最终小试管中的水会怎样？",
       "options": [
-        { "key": "A", "text": "升到 100°C 后与大烧杯里的水一起剧烈沸腾", "outcome": "retrigger_tag", "mathGapId": "math_temp_diff_zero" },
-        { "key": "B", "text": "温度永远达不到 100°C", "outcome": "retrigger_tag", "mathGapId": "math_temp_diff_zero" },
-        { "key": "C", "text": "温度能达到 100°C，但因内外温差 ΔT = 0 无法继续吸热，所以不会沸腾", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "升到 100°C 后与大烧杯里的水一起剧烈沸腾",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_PHASE_BOIL_AT_100",
+          "diagnostic": "漏掉沸腾第二条件“继续吸热”：达到 100°C 后内外温差 ΔT = 0。",
+          "mathGapId": "math_temp_diff_zero"
+        },
+        {
+          "key": "B",
+          "text": "温度永远达不到 100°C",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_PHASE_BOIL_AT_100",
+          "diagnostic": "错误：只要存在温差就会持续热传递，直到内外同为 100°C。",
+          "mathGapId": "math_temp_diff_zero"
+        },
+        {
+          "key": "C",
+          "text": "温度能达到 100°C，但因内外温差 ΔT = 0 无法继续吸热，所以不会沸腾",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：沸腾需同时“达到沸点 + 继续吸热”，套杯中 ΔT = 0 净热流归零。"
+        },
+        {
+          "key": "D",
+          "text": "小试管里的水会升高到 110°C 才开始沸腾",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "错误：标准大气压下大烧杯纯水最高只能到 100°C，不可能把试管加热到 110°C。",
+          "mathGapId": "math_temp_diff_zero"
+        }
       ],
       "explanation": "液体沸腾需同时满足“达到沸点”和“继续吸热”两个条件。小试管水温达到 100°C 后与外杯沸水温差 ΔT = 0，净热流归零，无法继续吸热，因此不能沸腾。"
     },
     {
       "id": "tr_ch4_boil_pressure_02",
       "targetTag": "M_PHASE_BOIL_AT_100",
+      "difficulty": "challenge",
+      "patternId": "phy_pat_ch04_04_boil_sublimation",
+      "examPointId": "phy_ep_04_boiling",
+      "diagramSpec": null,
       "prompt": "接上题，如果不把小试管从 100°C 的大烧杯沸水中拿出，下面哪种办法能让小试管里的纯水真的沸腾起来？",
       "options": [
-        { "key": "A", "text": "调大酒精灯火焰把大烧杯纯水烧到 110°C", "outcome": "retrigger_tag", "mathGapId": "math_temp_diff_zero" },
-        { "key": "B", "text": "给小试管口密封接上针筒向外抽气降低试管内气压，降低试管内水的沸点", "outcome": "pass" },
-        { "key": "C", "text": "往小试管里加更多冷水", "outcome": "retrigger_tag", "mathGapId": "math_temp_diff_zero" }
+        {
+          "key": "A",
+          "text": "调大酒精灯火焰把大烧杯纯水烧到 110°C",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_PHASE_BOIL_AT_100",
+          "diagnostic": "错误：标准大气压下加大火力只会加快汽化，纯水沸点仍锁定 100°C。",
+          "mathGapId": "math_temp_diff_zero"
+        },
+        {
+          "key": "B",
+          "text": "给小试管口密封接上针筒向外抽气降低试管内气压，降低试管内水的沸点",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：气压降低沸点降低，管内水沸点低于 100°C 后可从外杯持续吸热而沸腾。"
+        },
+        {
+          "key": "C",
+          "text": "往小试管里加更多冷水",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_PHASE_BOIL_AT_100",
+          "diagnostic": "错误：只延长升温到 100°C 的时间，最终仍因 ΔT = 0 不能沸腾。",
+          "mathGapId": "math_temp_diff_zero"
+        },
+        {
+          "key": "D",
+          "text": "给大烧杯加盖密封并稍微增压使大烧杯水温降低",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "气压与沸点关系弄反：增压会升高大烧杯水沸点而非降低。",
+          "mathGapId": "math_temp_diff_zero"
+        }
       ],
       "explanation": "标准大气压下加大火力无法升高大烧杯纯水的沸点（仍为 100°C）；给小试管抽气降压可使管内水沸点降到 100°C 以下，从而与 100°C 外杯保持温差 ΔT > 0 持续吸热而沸腾。"
     }

@@ -102,7 +102,7 @@ void LinearFunctionEngine::ConfigureActiveTruth() {
         truth_.algebra.domainSpec = "x < -1";
         truth_.algebra.expectedSolutions = {"x < -1"};
     } else if (id == "MODEL-M07") {
-        truth_.algebra.expectedSolutions = {"2", "5"};
+        truth_.algebra.expectedSolutions = {"1.6"};
     } else if (id == "MODEL-M08") {
         // Two circles & one line on x-axis for A(4,0), B(0,3), AB=5: x in {-1, 9, -4, 7/8}
         truth_.algebra.hasLinearFormula = true;
@@ -318,7 +318,9 @@ MathCoachDispatchResult LinearFunctionEngine::DispatchAction(
             return res;
         }
         // MODEL-M07
-        const auto check = AlgebraicEquivChecker::CompareSolutionSet(action.stringValue, {"2", "5"});
+        const auto check = AlgebraicEquivChecker::CompareSolutionSet(action.stringValue,
+            action.controlId == "distance_20km" ? std::vector<std::string_view>{"1.4", "1.8", "4.75"}
+                                                : std::vector<std::string_view>{"1.6"});
         fsm_.RecordSlotSubmission(action.controlId, action.stringValue, check.allMatched, check.missingCount, check.detail, check.allMatched);
         res.accepted = check.allMatched;
         res.feedbackMessage = check.detail;

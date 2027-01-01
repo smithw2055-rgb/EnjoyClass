@@ -1,0 +1,816 @@
+{
+  "schemaVersion": "2.0",
+  "subject": "physics",
+  "grade": 8,
+  "semester": "Fall",
+  "chapterId": 4,
+  "chapterName": "物态变化",
+  "patterns": [
+    {
+      "id": "phy_pat_ch04_01_thermometer_scale",
+      "subject": "physics",
+      "chapterId": 4,
+      "title": "温度计/体温计缩口原理与零下刻度估读",
+      "examTag": "八上期中/中考高频 · 选择/填空",
+      "frequency": "高频",
+      "scoreRange": "2–3分",
+      "conceptIds": [
+        "phy_phase_temperature"
+      ],
+      "examPointIds": [
+        "phy_ep_04_thermometer"
+      ],
+      "misconceptionTags": [],
+      "triggerKeywords": [
+        "温度计",
+        "体温计",
+        "缩口",
+        "没甩",
+        "零下",
+        "分度值",
+        "热胀冷缩"
+      ],
+      "modelStrategy": "读数三步：① 认分度值（常见实验室 1 °C，体温计 0.1 °C）；② 看 0 °C 位置决定读数递增方向（液柱在 0 以下必须从 0 向下数，记负号）；③ 体温计因有“缩口”，示数只升不降（未甩时测低于原示数的体温保持原示数不变，测高于的正常上升）。",
+      "commonTraps": [
+        "零下温度误从下往上读（把 -4 °C 读成 -16 °C 或 +4 °C）",
+        "体温计未甩测低体温时误以为会降到实际体温",
+        "实验室玻璃泡碰杯底/杯壁导致测温不准"
+      ],
+      "scoringPoints": [
+        "识别零下递增方向并加负号",
+        "解释体温计缩口导致“可离体读数、未甩只升不降”",
+        "说出酒精/水银温度计利用液体热胀冷缩原理"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 4,
+        "subMode": 0,
+        "labId": "bench_113",
+        "label": "温度计刻度与体温计缩口台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch04_01_v1",
+          "tier": "basic",
+          "stem": "一只常用实验室液体温度计的量程为 -20 °C 至 100 °C，分度值为 1 °C。冬季室外测量时，发现液柱上表面恰好在 0 刻度线下方第 4 小格处，则此时的正确读数是？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "4 °C",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "漏看“0 刻度线下方”这一关键位置，漏掉负号。"
+            },
+            {
+              "key": "B",
+              "text": "-4 °C",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：零下从 0 刻度线向下计数，下方第 4 小格即 -4 °C。"
+            },
+            {
+              "key": "C",
+              "text": "-6 °C",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "误把 -10 到 0 的方向颠倒，错用 10 - 4 = 6。"
+            },
+            {
+              "key": "D",
+              "text": "-14 °C",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "误将 0 刻度看作 -10 刻度。"
+            }
+          ],
+          "solutionSummary": "分度值为 1 °C，液柱在 0 刻度线下方 4 小格，故温度低于 0 °C 为 -4 °C。",
+          "scoringPoints": [
+            "确认在 0 刻度线下方",
+            "正确计格并标负号 -4 °C"
+          ]
+        },
+        {
+          "id": "phy_pat_ch04_01_v2",
+          "tier": "medium",
+          "stem": "一支使用前示数停留在 38.5 °C 的水银体温计，医生忘记甩动就直接先后给实际体温为 37.0 °C 的甲同学和 39.2 °C 的乙同学测量体温。则两次读数分别是？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "甲 37.0 °C，乙 39.2 °C",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "忽略了体温计玻璃泡上方的“缩口”结构，未甩不能下降。"
+            },
+            {
+              "key": "B",
+              "text": "甲 38.5 °C，乙 38.5 °C",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "缩口只阻止水银回流（降温），不阻止受热膨胀上升到 39.2 °C。"
+            },
+            {
+              "key": "C",
+              "text": "甲 38.5 °C，乙 39.2 °C",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：因缩口阻挡回流，测 37.0 °C（<38.5 °C）时仍停在 38.5 °C；测 39.2 °C（>38.5 °C）时受热胀上升至 39.2 °C。"
+            },
+            {
+              "key": "D",
+              "text": "甲 37.0 °C，乙 38.5 °C",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "把“只升不降”的特性恰好记反。"
+            }
+          ],
+          "solutionSummary": "体温计有缩口，水银柱未甩时只能上升不能下降：37.0 °C < 38.5 °C 故停在 38.5 °C；39.2 °C > 38.5 °C 故上升到 39.2 °C。",
+          "scoringPoints": [
+            "掌握缩口“只升不降”机制",
+            "分别对比原示数 38.5 °C 得出两次读数"
+          ]
+        },
+        {
+          "id": "phy_pat_ch04_01_v3",
+          "tier": "challenge",
+          "stem": "一支刻度均匀但不准确的温度计，在标准大气压下的冰水混合物中示数为 4 °C，在标准大气压下的沸水中示数为 94 °C。现用它测量某杯温水的示数为 49 °C，则这杯温水的实际温度是？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "45 °C",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "仅减掉了零点误差 4 °C，未校正每小格代表的实际温度（100/90 °C）。"
+            },
+            {
+              "key": "B",
+              "text": "50 °C",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：实际 0–100 °C 对应错表 4–94 °C 共 90 格，49 °C 在 4 °C 以上占 45 格，故实际温度 = 45/90 × 100 °C = 50 °C。"
+            },
+            {
+              "key": "C",
+              "text": "53 °C",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "比例式或加减零点方向错误。"
+            },
+            {
+              "key": "D",
+              "text": "49 °C",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "错把未校准示数当实际温度。"
+            }
+          ],
+          "solutionSummary": "刻度均匀即线性对应：错表 94 - 4 = 90 格对应真实 100 °C；示数 49 °C 距离 4 °C 为 45 格，恰好占一半，故真实温度 = 100 °C × (45/90) = 50 °C。",
+          "scoringPoints": [
+            "确定 90 格对应真实 100 °C",
+            "计算 (49-4)/(94-4)×100 °C = 50 °C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch04_02_white_gas_evap",
+      "subject": "physics",
+      "chapterId": 4,
+      "title": "“白气”本质、液化放热与影响蒸发快慢因素",
+      "examTag": "八上期中/中考高频 · 选择/实验",
+      "frequency": "高频",
+      "scoreRange": "2–4分",
+      "conceptIds": [
+        "phy_phase_vapor_condense"
+      ],
+      "examPointIds": [
+        "phy_ep_04_vapor_condense"
+      ],
+      "misconceptionTags": [
+        "M_PHASE_WHITE_GAS"
+      ],
+      "triggerKeywords": [
+        "白气",
+        "水蒸气",
+        "液化",
+        "汽化",
+        "蒸发",
+        "玻璃窗",
+        "雾滴"
+      ],
+      "modelStrategy": "先破迷思：水蒸气无色透明肉眼看不见！一切能看见的“白气、哈气、晨雾”都是液态小水滴（水蒸气遇冷液化放热而成）。判断水珠结在哪一侧玻璃上：找温度更“高”（含热湿空气）的一侧！",
+      "commonTraps": [
+        "把“白气”误答成“水蒸气”",
+        "误把冬天冰棍“白气”和水壶“白气”的水蒸气来源搞混",
+        "判断冬天/夏天玻璃窗水珠在室内还是室外时颠倒"
+      ],
+      "scoringPoints": [
+        "明确“白气”是液态小水滴由液化形成",
+        "找准热湿空气所在侧判定水珠位置",
+        "控制单一变量分析蒸发快慢三因素"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 4,
+        "subMode": 1,
+        "labId": "ch04_double_cup",
+        "label": "白气微观放大镜",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch04_02_v1",
+          "tier": "basic",
+          "stem": "关于日常生活中见到的“白气”现象，下列判断正确的是？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "冬天呼出的“白气”是嘴里呼出的水蒸气液化形成的小水滴",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：口中温暖水蒸气遇到室外冷空气放热液化成微小水滴，呈现“白气”。"
+            },
+            {
+              "key": "B",
+              "text": "开水壶嘴冒出的“白气”就是透明的水蒸气",
+              "outcome": "fail",
+              "misconceptionTag": "M_PHASE_WHITE_GAS",
+              "diagnostic": "水蒸气无色透明看不见，“白气”是液态小水滴。"
+            },
+            {
+              "key": "C",
+              "text": "夏天冰棍冒的“白气”是冰块升华变成的白色气体",
+              "outcome": "fail",
+              "misconceptionTag": "M_PHASE_WHITE_GAS",
+              "diagnostic": "冰棍“白气”源于周围热空气中的水蒸气遇冷液化。"
+            },
+            {
+              "key": "D",
+              "text": "“白气”的形成需要从周围吸收大量热量",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "液化是放热过程，不是吸热过程。"
+            }
+          ],
+          "solutionSummary": "肉眼可见的“白气”全部是微小液态水滴，由高温水蒸气遇冷放热液化形成。",
+          "scoringPoints": [
+            "辨析水蒸气透明不可见",
+            "确认液化放热成小水滴"
+          ]
+        },
+        {
+          "id": "phy_pat_ch04_02_v2",
+          "tier": "medium",
+          "stem": "夏天开着空调的汽车车窗玻璃上常常起雾，冬天开着暖气的汽车车窗玻璃上也会起雾。为了清晰观察，它们分别结在玻璃的哪一侧？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "夏天在内侧，冬天在外侧",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "两季热空气所在侧恰好相反：夏天车外热，冬天车内热。"
+            },
+            {
+              "key": "B",
+              "text": "夏天和冬天都在车窗外侧",
+              "outcome": "fail",
+              "misconceptionTag": "M_PHASE_WHITE_GAS",
+              "diagnostic": "冬天车外极冷，雾珠不会在外侧液化形成。"
+            },
+            {
+              "key": "C",
+              "text": "夏天和冬天都在车窗内侧",
+              "outcome": "fail",
+              "misconceptionTag": "M_PHASE_WHITE_GAS",
+              "diagnostic": "未抓住“热湿空气遇冷液化”的温差条件。"
+            },
+            {
+              "key": "D",
+              "text": "夏天在外侧，冬天在内侧",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：水蒸气来自较热一侧——夏天车外空气遇冷玻璃液化在外侧；冬天车内空气遇冷玻璃液化在内侧。"
+            }
+          ],
+          "solutionSummary": "液化总发生在温度较高、含水蒸气较多的一侧：夏天车外热→雾在车外；冬天车内热→雾在车内。",
+          "scoringPoints": [
+            "掌握水珠结在较热一侧的规律",
+            "分别判定冬夏两季起雾面"
+          ]
+        },
+        {
+          "id": "phy_pat_ch04_02_v3",
+          "tier": "challenge",
+          "stem": "在“探究液体蒸发快慢与哪些因素有关”的实验中，小明在两块相同的玻璃板上各滴一滴等质量的酒精，甲盘摊平、乙盘保持球滴，并把它们都放在通风阴凉处。关于该实验及“被 100 °C 水蒸气烫伤比被 100 °C 开水烫伤更严重”的原因，下列说法完全正确的是？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "探究的是蒸发与温度的关系；水蒸气烫伤严重是因为它温度高于 100 °C",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "题目明确都是 100 °C，且两滴都放阴凉处改变的是液体表面积。"
+            },
+            {
+              "key": "B",
+              "text": "探究的是蒸发与空气流速的关系；水蒸气烫伤严重是因为汽化吸热",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "液化放热才导致额外烫伤，不是汽化吸热。"
+            },
+            {
+              "key": "C",
+              "text": "探究的是蒸发与液体表面积的关系；水蒸气烫伤严重是因为它液化变成 100 °C 水时还要额外放出大量热量",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：摊平改变表面积；100 °C 水蒸气先液化放热变为 100 °C 水，再降温放热，故更严重。"
+            },
+            {
+              "key": "D",
+              "text": "未控制酒精质量相等实验无效；水蒸气烫伤与开水伤害相同",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "题干已注明各滴一滴等质量酒精，变量控制规范。"
+            }
+          ],
+          "solutionSummary": "甲乙仅表面积不同，探究表面积对蒸发快慢的影响；同温水蒸气比沸水多一步“液化放热”过程，因此烫伤更严重。",
+          "scoringPoints": [
+            "准确识别单一变量为表面积",
+            "写出水蒸气液化额外放热"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch04_03_melt_freeze_curve",
+      "subject": "physics",
+      "chapterId": 4,
+      "title": "晶体与非晶体 T-t 熔化凝固曲线及能量去向",
+      "examTag": "八上期末/中考高频 · 选择/实验探究",
+      "frequency": "高频",
+      "scoreRange": "3–6分",
+      "conceptIds": [
+        "phy_phase_melting"
+      ],
+      "examPointIds": [
+        "phy_ep_04_melting_curve"
+      ],
+      "misconceptionTags": [
+        "M_PHASE_TEMP_RISE"
+      ],
+      "triggerKeywords": [
+        "熔化",
+        "凝固",
+        "晶体",
+        "非晶体",
+        "海波",
+        "石蜡",
+        "T-t 图像",
+        "水平平台"
+      ],
+      "modelStrategy": "读 T-t 曲线三要素：① 有无水平平台（有=晶体，无=非晶体）；② 平台纵坐标 = 熔点/凝固点，平台横坐标差 = 熔化/凝固持续时长；③ 平台段“状态为固液共存，持续吸热（熔化）或放热（凝固）但温度保持不变”（用于拆解/重建晶格势能）。",
+      "commonTraps": [
+        "误以为晶体在水平平台段“停止吸热”或“温度继续升高”",
+        "误把石蜡、玻璃当成晶体",
+        "把冰水混合物放在 0 °C 环境中误以为冰会继续熔化"
+      ],
+      "scoringPoints": [
+        "识别水平平台为晶体的特征",
+        "说出平台段固液共存、吸热但温度不变",
+        "正确读取熔点与熔化持续时间"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 4,
+        "subMode": 0,
+        "labId": "ch04_crystal_melt",
+        "label": "晶体熔化吸热与平台期粒子场",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch04_03_v1",
+          "tier": "basic",
+          "stem": "如图所示是某物质的熔化 T-t 曲线，AB 段升温，BC 段保持 48 °C 水平不变（第 2 min 至第 6 min），CD 段继续升温。据此判断下列说法正确的是？",
+          "diagramSpec": {
+            "kind": "tt_curve",
+            "params": {
+              "phaseType": "melt",
+              "plateauC": 48,
+              "segments": [
+                [
+                  35,
+                  48,
+                  2
+                ],
+                [
+                  48,
+                  48,
+                  6
+                ],
+                [
+                  48,
+                  62,
+                  9
+                ]
+              ],
+              "highlightSeg": 1
+            },
+            "caption": "某物质熔化 T-t 曲线（48 °C 平台持续 4 min）"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "该物质是非晶体，如石蜡",
+              "outcome": "fail",
+              "misconceptionTag": "M_PHASE_TEMP_RISE",
+              "diagnostic": "图像有明显 48 °C 水平平台，属于晶体（海波的熔点恰好为 48 °C）。"
+            },
+            {
+              "key": "B",
+              "text": "BC 段温度不变，说明物质没有吸收热量",
+              "outcome": "fail",
+              "misconceptionTag": "M_PHASE_TEMP_RISE",
+              "diagnostic": "晶体熔化过程必须持续吸热，热量用于破坏晶格结构。"
+            },
+            {
+              "key": "C",
+              "text": "该物质是晶体，熔化持续了 6 min",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "读错时间差：BC 段从第 2 min 到第 6 min，持续时长 = 6 - 2 = 4 min。"
+            },
+            {
+              "key": "D",
+              "text": "该物质是晶体，熔点为 48 °C，BC 段处于固液共存态",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：有水平平台为晶体，平台纵坐标 48 °C 为熔点，BC 段持续吸热且为固液共存态。"
+            }
+          ],
+          "solutionSummary": "曲线含 48 °C 水平平台→晶体（熔点 48 °C）；BC 段从 2 min 到 6 min 共 4 min，物质不断吸热但温度不变，处于固液共存态。",
+          "scoringPoints": [
+            "判定晶体与熔点 48 °C",
+            "确定 BC 段固液共存且持续吸热"
+          ]
+        },
+        {
+          "id": "phy_pat_ch04_03_v2",
+          "tier": "medium",
+          "stem": "如图所示是某晶体凝固过程中的 T-t 曲线，其中水平平台段对应 0 °C。如果把一盆 0 °C 的冰水混合物拿到 0 °C 的房间里静置足够长时间（不发生蒸发），盆中冰和水的质量如何变化？",
+          "diagramSpec": {
+            "kind": "tt_curve",
+            "params": {
+              "phaseType": "freeze",
+              "plateauC": 0,
+              "segments": [
+                [
+                  10,
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  0,
+                  6
+                ],
+                [
+                  0,
+                  -10,
+                  9
+                ]
+              ],
+              "highlightSeg": 1
+            },
+            "caption": "晶体凝固 0 °C 水平平台曲线"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "冰的质量减少，水的质量增多",
+              "outcome": "fail",
+              "misconceptionTag": "M_PHASE_TEMP_RISE",
+              "diagnostic": "冰熔化需要吸热，但在 0 °C 房间内外温差为 0，无法吸热。"
+            },
+            {
+              "key": "B",
+              "text": "水的质量减少，冰的质量增多",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "水凝固需要放热，温差为 0 同样无法向外界放热。"
+            },
+            {
+              "key": "C",
+              "text": "冰和水的质量都保持不变",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：内外同为 0 °C，ΔT = 0 没有热传递，冰无法吸热熔化，水也无法放热凝固。"
+            },
+            {
+              "key": "D",
+              "text": "冰先全部熔化，然后水再全部结冰",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "缺少净热流输入与输出，不可能发生净相变。"
+            }
+          ],
+          "solutionSummary": "热传递前提是存在温度差。0 °C 冰水混合物处于 0 °C 环境中，ΔT = 0 既不吸热也不放热，故冰与水的质量均不变。",
+          "scoringPoints": [
+            "利用 ΔT = 0 判定无热传递",
+            "推出质量不变结论"
+          ]
+        },
+        {
+          "id": "phy_pat_ch04_03_v3",
+          "tier": "challenge",
+          "stem": "如图所示，用同一盏酒精灯持续均匀加热，对质量相等的甲、乙两种晶体熔化实验绘制 T-t 图像（横轴时间，纵轴温度）。发现甲的水平平台高度高于乙，但甲的平台长度短于乙。下列分析正确的是？",
+          "diagramSpec": {
+            "kind": "tt_curve",
+            "params": {
+              "phaseType": "melt",
+              "plateauC": 55,
+              "segments": [
+                [
+                  25,
+                  55,
+                  3
+                ],
+                [
+                  55,
+                  55,
+                  6
+                ],
+                [
+                  55,
+                  70,
+                  9
+                ]
+              ],
+              "highlightSeg": 1
+            },
+            "caption": "甲晶体熔化平台示意"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "甲的熔点高于乙，且熔化过程甲吸收的总热量少于乙",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：平台纵坐标代表熔点（甲>乙）；同一热源加热时间代表吸热量，平台短即熔化吸热更少。"
+            },
+            {
+              "key": "B",
+              "text": "甲的熔点低于乙，且甲熔化吸热多于乙",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "纵坐标高度和平台长度的物理含义均弄反。"
+            },
+            {
+              "key": "C",
+              "text": "甲熔化温度不变说明甲没有熔化，只有乙在熔化",
+              "outcome": "fail",
+              "misconceptionTag": "M_PHASE_TEMP_RISE",
+              "diagnostic": "水平平台正是晶体熔化的标志，甲乙都在熔化。"
+            },
+            {
+              "key": "D",
+              "text": "平台越短说明酒精灯加热功率越小",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "题目已明确同一盏酒精灯均匀加热，功率相同。"
+            }
+          ],
+          "solutionSummary": "平台高度对应熔点，故 T_甲 > T_乙；同一酒精灯单位时间供热相同，平台水平长度 Δt_甲 < Δt_乙，故熔化过程吸收总热量 Q_甲 < Q_乙。",
+          "scoringPoints": [
+            "由平台纵坐标比较熔点",
+            "由平台水平长度比较熔化吸热量"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch04_04_boil_sublimation",
+      "subject": "physics",
+      "chapterId": 4,
+      "title": "沸腾双条件（套杯/气压）、升华凝华与水循环",
+      "examTag": "八上期末/中考高频 · 选择/实验探究",
+      "frequency": "高频",
+      "scoreRange": "3–5分",
+      "conceptIds": [
+        "phy_phase_boiling",
+        "phy_phase_sublimation",
+        "phy_phase_cycle"
+      ],
+      "examPointIds": [
+        "phy_ep_04_boiling",
+        "phy_ep_04_sublimation"
+      ],
+      "misconceptionTags": [
+        "M_PHASE_BOIL_AT_100",
+        "M_PHASE_WHITE_GAS"
+      ],
+      "triggerKeywords": [
+        "沸腾",
+        "套杯",
+        "气压",
+        "干冰",
+        "升华",
+        "凝华",
+        "霜",
+        "雾凇",
+        "水循环"
+      ],
+      "modelStrategy": "沸腾必查两条件：① 达到沸点；② 继续吸热（套杯 ΔT = 0 不沸腾；降压降沸点、增压升沸点）。升华（固→气，吸热）与凝华（气→固，放热）必跳过液态：干冰制冷是升华吸热，而产生的“白气”是周围水蒸气液化；霜/雾凇/窗花均是水蒸气凝华放热。",
+      "commonTraps": [
+        "误以为只要水温到达 100 °C 就一定会沸腾",
+        "误以为加大火力能升高标准大气压下沸水的温度",
+        "误把干冰周围的“白气”当作升华出的 CO₂ 气体",
+        "误判冬天窗花结在玻璃外侧（实际在较热的室内侧！）"
+      ],
+      "scoringPoints": [
+        "列出沸腾两大必要条件与气压对沸点影响",
+        "区分干冰升华吸热与周围水蒸气液化成白气",
+        "准确识别霜/雾凇/窗花为凝华放热"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 4,
+        "subMode": 1,
+        "labId": "ch04_double_cup",
+        "label": "套杯沸腾与气压调控台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch04_04_v1",
+          "tier": "basic",
+          "stem": "下列自然现象与物态变化及吸放热的对应关系中，完全正确的是？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "草叶上的露珠——液化，吸热",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "露珠是液化，但液化过程是放热而非吸热。"
+            },
+            {
+              "key": "B",
+              "text": "初冬树枝上的雾凇——凝华，放热",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：空气中的水蒸气遇极冷直接变成固态冰晶（雾凇/霜），属于凝华放热。"
+            },
+            {
+              "key": "C",
+              "text": "衣柜里的樟脑丸变小——升华，放热",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "固态直接变气态叫升华，升华是吸热过程。"
+            },
+            {
+              "key": "D",
+              "text": "冬天室外结冰的衣服晾干——熔化，吸热",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "冰未化水直接变干属于升华现象，不是熔化。"
+            }
+          ],
+          "solutionSummary": "露珠=液化（放热）；雾凇/霜/窗花=凝华（放热）；樟脑丸变小、结冰衣服变干=升华（吸热）。",
+          "scoringPoints": [
+            "准确识别凝华（气→固）",
+            "掌握六种物态变化吸放热符号"
+          ]
+        },
+        {
+          "id": "phy_pat_ch04_04_v2",
+          "tier": "medium",
+          "stem": "如图所示，在标准大气压下，大烧杯内为正在沸腾的纯水，水中悬浮着一支装有少量纯水的小试管（不碰杯底），且在另一实验中向烧杯外侧水面上方撒入少量干冰制造舞台效果。下列说法正确的是？",
+          "diagramSpec": {
+            "kind": "tt_curve",
+            "params": {
+              "phaseType": "boil",
+              "plateauC": 100,
+              "segments": [
+                [
+                  60,
+                  100,
+                  4
+                ],
+                [
+                  100,
+                  100,
+                  9
+                ]
+              ],
+              "highlightSeg": 1
+            },
+            "caption": "标准大气压下纯水沸腾 T-t 曲线（100 °C 恒温）"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "小试管内的水会达到 100 °C 并剧烈沸腾；干冰白雾是二氧化碳气体",
+              "outcome": "fail",
+              "misconceptionTag": "M_PHASE_BOIL_AT_100",
+              "diagnostic": "两问皆错：套杯温差为零不能沸腾；二氧化碳气体透明看不见。"
+            },
+            {
+              "key": "B",
+              "text": "小试管内的水会不断吸热直到沸腾；干冰升华放出热量",
+              "outcome": "fail",
+              "misconceptionTag": "M_PHASE_BOIL_AT_100",
+              "diagnostic": "忽略 ΔT = 0 阻断热流，且干冰升华是吸热而非放热。"
+            },
+            {
+              "key": "C",
+              "text": "加大酒精灯火力能让小试管沸腾；干冰升华使空气液化成白雾",
+              "outcome": "fail",
+              "misconceptionTag": "M_PHASE_WHITE_GAS",
+              "diagnostic": "大火不能提高纯水沸点；液化的是空气中的水蒸气，不是空气本身。"
+            },
+            {
+              "key": "D",
+              "text": "小试管水达到 100 °C 但不沸腾；干冰升华吸热降温使周围水蒸气液化成“白气”",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：ΔT = 0 故小试管不沸腾；舞台白雾是干冰升华吸热后，空气中的水蒸气遇冷液化而成的小水滴。"
+            }
+          ],
+          "solutionSummary": "套杯中小试管达 100 °C 后与外杯 ΔT = 0 无法继续吸热故不沸腾；干冰升华吸热降低周边温度，空气中的水蒸气液化形成白色小水滴雾气。",
+          "scoringPoints": [
+            "判定套杯中 ΔT = 0 不沸腾",
+            "写出干冰升华吸热+水蒸气液化成白雾"
+          ]
+        },
+        {
+          "id": "phy_pat_ch04_04_v3",
+          "tier": "challenge",
+          "stem": "如图所示是水在某气压下加热至沸腾的 T-t 图像，平台温度为 96 °C。据此并结合高原煮饭与冬天窗花现象，下列推理完全正确的是？",
+          "diagramSpec": {
+            "kind": "tt_curve",
+            "params": {
+              "phaseType": "boil",
+              "plateauC": 96,
+              "segments": [
+                [
+                  40,
+                  96,
+                  4
+                ],
+                [
+                  96,
+                  96,
+                  9
+                ]
+              ],
+              "highlightSeg": 1
+            },
+            "caption": "低于标准大气压时水的沸点降至 96 °C"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "当时气压低于标准大气压，高原可用高压锅增大气压提高沸点；冬天冰窗花结在玻璃室内侧",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：沸点 96 °C < 100 °C 说明气压偏低，高压锅增压可升沸点；冬天室内较暖水蒸气遇冷玻璃凝华于内侧。"
+            },
+            {
+              "key": "B",
+              "text": "当时气压高于标准大气压，高原应给锅减压；冬天冰窗花结在玻璃室外侧",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "气压与沸点关系、窗花位置均完全颠倒。"
+            },
+            {
+              "key": "C",
+              "text": "水的沸点低是因为火焰太小；冬天冰窗花是空气直接凝固在玻璃外侧",
+              "outcome": "fail",
+              "misconceptionTag": "M_PHASE_BOIL_AT_100",
+              "diagnostic": "沸点由气压决定与火力无关；窗花是水蒸气凝华在内侧。"
+            },
+            {
+              "key": "D",
+              "text": "当时气压低于标准大气压，若继续加大火力可使水温突破 96 °C 达到 100 °C；窗花结在内侧",
+              "outcome": "fail",
+              "misconceptionTag": "M_PHASE_BOIL_AT_100",
+              "diagnostic": "气压不变时液体沸腾温度锁定在当前沸点 96 °C，大火不会使其升高。"
+            }
+          ],
+          "solutionSummary": "液面气压越低沸点越低（96 °C < 100 °C → 低于标准大气压）；高压锅通过增加气压提高水的沸点；冬天室内水蒸气遇冷玻璃直接凝华成窗花结在室内侧。",
+          "scoringPoints": [
+            "由 96 °C 判断气压低于标准大气压",
+            "解释高压锅增压升沸点",
+            "判断冰窗花凝华于室内侧"
+          ]
+        }
+      ]
+    }
+  ]
+}

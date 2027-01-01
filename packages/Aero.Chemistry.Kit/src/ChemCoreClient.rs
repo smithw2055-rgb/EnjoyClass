@@ -405,7 +405,7 @@ public class ChemCoreClient
         {
             if (t == 1) { return "苏格拉底追问(1/3)：把纯碱 Na2CO3 拆成离子看，它由 Na+ 和什么阴离子构成？里面有 OH- 吗？"; }
             if (t == 2) { return "苏格拉底追问(2/3)：由金属离子与酸根离子构成的化合物，按组成属于盐还是碱？"; }
-            return "核心点拨(3/3)：纯碱水溶液虽显碱性，但由 Na+ 与 CO3²- 构成（无 OH-），严格属于盐！";
+            return "核心点拨(3/3)：纯碱水溶液虽显碱性，但由 Na+ 与 CO₃²- 构成（无 OH-），严格属于盐！";
         }
         if (tagId == "M_CHEM_METATHESIS_COND")
         {

@@ -25,7 +25,7 @@
       "chapterId": 7,
       "name": "力（人教八下第七章）",
       "sections": [
-        { "code": "7.1", "title": "力", "conceptId": "phy_force_interaction", "labId": "bench_208", "targetTags": [] },
+        { "code": "7.1", "title": "力", "conceptId": "phy_force_interaction", "labId": "bench_208", "targetTags": ["M_FORCE_BALANCE_PAIR"] },
         { "code": "7.2", "title": "弹力", "conceptId": "phy_force_elastic", "labId": "bench_205", "targetTags": [] },
         { "code": "7.3", "title": "重力", "conceptId": "phy_force_gravity", "labId": "ch07_gravity_slope", "targetTags": ["M_FORCE_GRAVITY_PERP"] }
       ],
@@ -43,7 +43,7 @@
       "chapterId": 8,
       "name": "运动和力（人教八下第八章）",
       "sections": [
-        { "code": "8.1", "title": "牛顿第一定律", "conceptId": "phy_dyn_newton1", "labId": "ch08_galileo_track", "targetTags": ["M_MOTION_FORCE_KEEP", "M_MOTION_INERTIA_FORCE"] },
+        { "code": "8.1", "title": "牛顿第一定律", "conceptId": "phy_dyn_newton1", "conceptIds": ["phy_dyn_newton1", "phy_dyn_inertia"], "labId": "ch08_galileo_track", "targetTags": ["M_MOTION_FORCE_KEEP", "M_MOTION_INERTIA_FORCE"] },
         { "code": "8.2", "title": "二力平衡", "conceptId": "phy_dyn_balance", "labId": "ch08_balance_pair", "targetTags": ["M_FORCE_BALANCE_PAIR"] },
         { "code": "8.3", "title": "摩擦力", "conceptId": "phy_force_friction", "labId": "ch07_friction_bench", "targetTags": ["M_FORCE_FRIC_RESIST", "M_FORCE_FRIC_SPEED"] },
         { "code": "8.4", "title": "同一直线上二力的合成", "conceptId": "phy_dyn_balance", "labId": "ch08_balance_pair", "targetTags": ["M_FORCE_BALANCE_PAIR"] }
@@ -62,6 +62,13 @@
           "name": "双表盘摩擦拉动台",
           "conceptIds": ["phy_force_friction"],
           "targetTags": ["M_FORCE_FRIC_RESIST", "M_FORCE_FRIC_SPEED"]
+        },
+        {
+          "experimentId": 3,
+          "code": "Ch8_Dyn_InertiaBrake",
+          "name": "同制动力惯性双控对比台",
+          "conceptIds": ["phy_dyn_inertia"],
+          "targetTags": ["M_MOTION_INERTIA_FORCE"]
         }
       ]
     },
@@ -73,7 +80,7 @@
         { "code": "9.2", "title": "液体的压强", "conceptId": "phy_pres_liquid", "labId": "ch09_liquid_vessels", "targetTags": ["M_PRES_SHAPE_WEIGHT"] },
         { "code": "9.3", "title": "大气压强", "conceptId": "phy_pres_gas", "labId": "ch09_atmos_pressure", "targetTags": ["M_PRES_ATMOS_SUCK"] },
         { "code": "9.4", "title": "跨学科实践：制作简易活塞式抽水机", "conceptId": "phy_pres_gas", "labId": "ch09_atmos_pressure", "targetTags": ["M_PRES_ATMOS_SUCK"] },
-        { "code": "9.5", "title": "流体压强与流速的关系", "conceptId": "phy_pres_gas", "labId": "ch09_atmos_pressure", "targetTags": [] }
+        { "code": "9.5", "title": "流体压强与流速的关系", "conceptId": "phy_pres_gas", "labId": "ch09_atmos_pressure#bernoulli", "targetTags": ["M_PRES_ATMOS_SUCK"] }
       ],
       "experiments": [
         {

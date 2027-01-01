@@ -95,7 +95,7 @@
     {
       "id": "M9_NOSOL_01",
       "targetTag": "M_MATH_FRAC_EQ_NO_SOL_2CASE",
-      "stem": "关于 x 的分式方程 (m x)/(x-1) - 2/(x-1) = 1（去分母化为 (m-1)x = 2-1+1 ⇒ (m-1)x = 2，或类似 (m-1)x=2）无解，则参数 m 需考虑：",
+      "stem": "关于 x 的分式方程 mx/(x-1) - 1 = 3/(x-1)（x ≠ 1）无解，则参数 m 需考虑：",
       "options": [
         { "id": "A", "text": "只需令增根 x=1 代入求 m=3 即可", "outcome": "fail", "misconceptionTag": "M_MATH_FRAC_EQ_NO_SOL_2CASE" },
         { "id": "B", "text": "双分支：① 整式方程无解 (m-1=0 ⇒ m=1)；② 产生增根 x=1 (m-1=2 ⇒ m=3)", "outcome": "pass" },

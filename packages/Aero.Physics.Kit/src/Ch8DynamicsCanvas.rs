@@ -9,14 +9,14 @@ public class Ch8DynamicsRenderer
 {
     public static void Render(DrawingContext dc, SpringLabCanvas c, float w, float h)
     {
-        uint cyan = ParseUtil.ParseColor("#FF38D9F5");
-        uint amber = ParseUtil.ParseColor("#FFFFB65E");
-        uint teal = ParseUtil.ParseColor("#FF4CDCC9");
-        uint ink = ParseUtil.ParseColor("#FFE8F4FC");
-        uint muted = ParseUtil.ParseColor("#FF9DB1C6");
-        uint red = ParseUtil.ParseColor("#FFFF6B6B");
-        uint steel = ParseUtil.ParseColor("#FF7A95AC");
-        uint panel = ParseUtil.ParseColor("#FF142434");
+        uint cyan = ParseUtil.ParseColor("#FF157A8E");
+        uint amber = ParseUtil.ParseColor("#FFD97706");
+        uint teal = ParseUtil.ParseColor("#FF0F8B6C");
+        uint ink = ParseUtil.ParseColor("#FF1F252B");
+        uint muted = ParseUtil.ParseColor("#FF5C6670");
+        uint red = ParseUtil.ParseColor("#FFC84632");
+        uint steel = ParseUtil.ParseColor("#FF6B7B8C");
+        uint panel = ParseUtil.ParseColor("#FFF9F6F0");
 
         if (c.SubMode == 0)
         {

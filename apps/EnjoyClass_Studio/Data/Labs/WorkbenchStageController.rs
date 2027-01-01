@@ -34,6 +34,19 @@ public class WorkbenchStageController
 
     public void Wire()
     {
+        if (_win.LeftInquiryFlow != null)
+        {
+            _win.LeftInquiryFlow.OnStageSelected = (int stageIdx) => {
+                InquiryLabState st = _win.ActiveState();
+                if (st == null) { return; }
+                if (stageIdx == 0) { st.StageIndex = 0; st.BeginStreamMessage("第 1 步 · 先做猜想预测，再动手调整实验条件进行验证。", "探究指引"); }
+                else if (stageIdx == 1) { st.StageIndex = st.StageIndex < 1 ? 1 : st.StageIndex; st.BeginStreamMessage("第 2 步 · 拖动画面中的 3D 线框器具或下方滑块，观察读数与曲线变化。", "探究指引"); }
+                else if (stageIdx == 2) { st.StageIndex = st.StageIndex < 2 ? 2 : st.StageIndex; st.BeginStreamMessage("第 3 步 · 对比两类控制变量，试着在下方输入框用自己的话解释因果。", "探究指引"); }
+                else if (_win.Tutor != null) { _win.Tutor.OpenTransferModal(); return; }
+                if (_win.BookMap != null) { _win.BookMap.SyncSidebarFromActiveState(); }
+                SyncAll();
+            };
+        }
         if (_win.LeftApparatusShelf != null)
         {
             _win.LeftApparatusShelf.OnItemClicked = (int idx) => {
@@ -233,19 +246,26 @@ public class WorkbenchStageController
                 _win.Ch3.Sync(false);
             }
             else if (idx == 3) { _win.Ch3.DispatchControl("auto_focus", "toggle", 1.0f, "on"); _win.Ch3.Sync(true); }
-            else
-            {
-                _win.Ch3.FCm = _win.Ch3.FCm < 9.0f ? 10.0f : (_win.Ch3.FCm < 11.0f ? 12.0f : 8.0f);
-                _win.Ch3.DispatchControl("set_focal_cm", "toggle", _win.Ch3.FCm, "");
-                _win.Ch3.Sync(true);
-            }
+            else if (idx == 4) { _win.Ch3.FCm = 8.0f; _win.Ch3.DispatchControl("set_focal_cm", "toggle", 8.0f, ""); _win.Ch3.Sync(true); }
+            else { _win.Ch3.FCm = 12.0f; _win.Ch3.DispatchControl("set_focal_cm", "toggle", 12.0f, ""); _win.Ch3.Sync(true); }
         }
         else if (r == 4)
         {
             if (idx == 0) { _win.Ch4.HeaterOn = !_win.Ch4.HeaterOn; _win.Ch4.DispatchControl("toggle_heater", "toggle", _win.Ch4.HeaterOn ? 1.0f : 0.0f, _win.Ch4.HeaterOn ? "on" : "off"); _win.Ch4.Sync(); }
+            else if (idx == 1) { _win.Ch4.SetSubMode(_win.Ch4.SubMode == 1 ? 0 : 1); }
+            else if (idx == 2) { _win.Ch4.SetSubMode(_win.Ch4.SubMode == 2 ? 0 : 2); }
             else if (idx == 3) { _win.Ch4.ShowHypoPlateau(); }
             else if (idx == 4) { _win.Ch4.SubMode = 0; _win.Ch4.Substance = 2; _win.Ch4.DispatchControl("set_substance", "toggle", 2.0f, "paraffin"); _win.Ch4.Sync(); }
             else if (idx == 5) { Ch4MicroVisible = !Ch4MicroVisible; }
+        }
+        else if (r == 5)
+        {
+            if (idx == 0) { _win.Ch5.Playing = !_win.Ch5.Playing; _win.Ch5PlayLabel = _win.Ch5.Playing ? "暂停" : "播放"; }
+            else if (idx == 1) { Ch5InclineDeg = Ch5InclineDeg < 7.0f ? 9.5f : 3.5f; _win.Ch5.InclineDeg = Ch5InclineDeg; _win.Ch5.ApplyMode(2); }
+            else if (idx == 2) { _win.Ch5.ApplyMode(2); _win.Ch5.SyncAtTime(4.0f); }
+            else if (idx == 3) { _win.Ch5.ApplyMode(3); _win.Ch5.SyncAtTime(5.0f); }
+            else if (idx == 4) { _win.Ch5.ApplyMode(0); _win.Ch5.SyncAtTime(3.0f); }
+            else { _win.Ch5.ApplyMode(1); _win.Ch5.SyncAtTime(4.0f); }
         }
         SyncAll();
     }
@@ -542,7 +562,7 @@ public class WorkbenchStageController
             _win.Ch1.StopAudioAndMicSilent();
             _win.Ch1.Sync();
         }
-        else if (r == 2) { _win.Ch2.SubMode = 1; _win.Ch2.MirrorRotDeg = 0.0f; _win.Ch2.ReflectSurfDeg = 50.0f; Ch2FoldDeg = 0.0f; _win.Ch2.PaperFolded = false; _win.Ch2.DispatchControl("incident_angle_deg", "drag_end", 40.0f, ""); _win.Ch2.Sync(); }
+        else if (r == 2) { _win.Ch2.MirrorRotDeg = 0.0f; _win.Ch2.ReflectSurfDeg = 50.0f; Ch2FoldDeg = 0.0f; _win.Ch2.PaperFolded = false; _win.Ch2.SetSubMode(1); _win.Ch2.DispatchControl("incident_angle_deg", "drag_end", 40.0f, ""); }
         else if (r == 3) { _win.Ch3.FCm = 10.0f; _win.Ch3.UCm = 25.0f; _win.Ch3.BlockUpper = false; _win.Ch3.RayOverlay = true; _win.Ch3BlockLabel = "遮挡上半透镜"; _win.Ch3RayOverlayLabel = "隐藏光路"; _win.Ch3.Sync(true); }
         else if (r == 4) { _win.Ch4.AutoPlaying = false; _win.Ch4PlayLabel = "自动加热"; _win.Ch4.PressureKpa = 101.3f; _win.Ch4.HeaterWatt = 150.0f; Ch4HeaterWatt = 150.0f; Ch4MicroVisible = true; _win.Ch4.ShowHypoPlateau(); }
         else if (r == 5) { Ch5InclineDeg = 3.5f; _win.Ch5.InclineDeg = 3.5f; _win.Ch5.Playing = false; _win.Ch5PlayLabel = "播放"; _win.Ch5.ApplyMode(2); _win.Ch5.SyncAtTime(0.0f); }
@@ -557,13 +577,9 @@ public class WorkbenchStageController
         // Default Ch2 to Reflection Law (matches design/02) and Ch4 to Hypo 48C plateau (matches design/04)
         if (route == 2 && _win.Ch2.SubMode == 0 && !_win.Ch2.VisualDone)
         {
-            _win.Ch2.SubMode = 1;
             _win.Ch2.ReflectSurfDeg = 50.0f;
             _win.Ch2.MirrorRotDeg = 0.0f;
-            _win.PredictionPromptText = "保持入射激光不动，平面镜转过 10°，反射光线会偏转多少度？";
-            _win.PredOptionALabel = "也偏转 10°";
-            _win.PredOptionBLabel = "偏转 20° (法线同步转)";
-            _win.Ch2.Sync();
+            _win.Ch2.SetSubMode(1);
         }
         if (route == 4 && _win.Ch4.SubMode == 0 && _win.Ch4.Substance == 0 && !_win.Ch4.VisualDone)
         {
@@ -579,12 +595,12 @@ public class WorkbenchStageController
             _win.Ch5.SyncAtTime(4.0f);
         }
 
-        // Toggle visible stage MotionView rig
-        if (_win.StageRigCh1 != null) { _win.StageRigCh1.Visibility = route == 1 ? Visibility.Visible : Visibility.Collapsed; }
-        if (_win.StageRigCh2 != null) { _win.StageRigCh2.Visibility = route == 2 ? Visibility.Visible : Visibility.Collapsed; }
-        if (_win.StageRigCh3 != null) { _win.StageRigCh3.Visibility = route == 3 ? Visibility.Visible : Visibility.Collapsed; }
-        if (_win.StageRigCh4 != null) { _win.StageRigCh4.Visibility = route == 4 ? Visibility.Visible : Visibility.Collapsed; }
-        if (_win.StageRigCh5 != null) { _win.StageRigCh5.Visibility = route == 5 ? Visibility.Visible : Visibility.Collapsed; }
+        // Hide legacy photorealistic AMOB sprites; unified 3D wireframe apparatus renders in StudioStageOverlay
+        if (_win.StageRigCh1 != null) { _win.StageRigCh1.Visibility = Visibility.Collapsed; }
+        if (_win.StageRigCh2 != null) { _win.StageRigCh2.Visibility = Visibility.Collapsed; }
+        if (_win.StageRigCh3 != null) { _win.StageRigCh3.Visibility = Visibility.Collapsed; }
+        if (_win.StageRigCh4 != null) { _win.StageRigCh4.Visibility = Visibility.Collapsed; }
+        if (_win.StageRigCh5 != null) { _win.StageRigCh5.Visibility = Visibility.Collapsed; }
 
         SyncAll();
     }
@@ -917,7 +933,7 @@ public class WorkbenchStageController
             {
                 if (_win.DockSliderA != null) { _win.DockSliderA.Visibility = Visibility.Visible; _win.DockSliderA.Configure("加热时刻 t", "s", 0.0f, 120.0f, 1.0f, _win.Ch4.TimeSec); }
                 if (_win.DockSliderB != null) { _win.DockSliderB.Visibility = Visibility.Visible; _win.DockSliderB.Configure("加热功率", "W", 0.0f, 250.0f, 10.0f, _win.Ch4.HeaterOn ? Ch4HeaterWatt : 0.0f); }
-                if (_win.DockSliderC != null) { _win.DockSliderC.Visibility = Visibility.Visible; _win.DockSliderC.Configure("气压 P", "kPa", 58.0f, 150.0f, 1.0f, _win.Ch4.PressureKpa); }
+                if (_win.DockSliderC != null) { _win.DockSliderC.Visibility = Visibility.Collapsed; }
                 _win.DockPrimaryLabel = Ch4MicroVisible ? "收起微观" : "微观透视";
                 _win.DockSecondaryLabel = _win.Ch4.Substance == 2 ? "切海波(晶体)" : "切石蜡(非晶)";
             }

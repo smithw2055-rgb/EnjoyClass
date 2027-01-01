@@ -117,7 +117,7 @@
       "tagId": "M_MATH_INV_LIN_4INTERVALS", "unlockStage": 10,
       "tier1": "反比例双曲线在 y 轴（x=0）处是连着的还是断开的？",
       "tier2": "用两个交点 x=-2、x=3 再加上 y 轴 x=0 三条竖线，把平面切成几个区间？",
-      "tier3": "切出四区间分别判高低，解集必须写成两段不连续区间 -2 < x < 0 或 x > 3！"
+      "tier3": "切出四区间分别判高低，解集必须写成两段不连续区间 x < -2 或 0 < x < 3！"
     },
     {
       "tagId": "M_MATH_RAD_HIDDEN_SIGN", "unlockStage": 11,

@@ -16,7 +16,7 @@ public class StudioStageBackdrop : CustomDrawElement
     {
         float w = this.ActualWidth > 200.0f ? this.ActualWidth : 840.0f;
         float h = this.ActualHeight > 160.0f ? this.ActualHeight : 440.0f;
-        BenchSurface.DrawBlueprint(dc, w, h);
+        Wireframe3DApparatus.DrawStudioBench3D(dc, 0.0f, 0.0f, w, h, h * 0.72f);
     }
 }
 
@@ -196,9 +196,9 @@ public class StudioStageOverlay : CustomDrawElement
 
     private void CalloutBadge(DrawingContext dc, string text, float x, float y, float bw, uint accent)
     {
-        dc.FillRoundedRect(x, y, bw, 24.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#DF0E1A28"));
+        dc.FillRoundedRect(x, y, bw, 24.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#F2FCFBF7"));
         dc.StrokeRoundedRect(x, y, bw, 24.0f, 6.0f, 6.0f, accent, 1.1f);
-        dc.DrawText(text, x + 7.0f, y + 4.0f, bw - 14.0f, 17.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FFE8F4FC"), HorizontalAlignment.Center, VerticalAlignment.Top);
+        dc.DrawText(text, x + 7.0f, y + 4.0f, bw - 14.0f, 17.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FF1F252B"), HorizontalAlignment.Center, VerticalAlignment.Top);
     }
 
     private void AnchorDot(DrawingContext dc, float x, float y, uint col)
@@ -394,20 +394,56 @@ public class StudioStageOverlay : CustomDrawElement
 
         if (SoundSubMode == 0)
         {
-            // Focused Experiment 1: Tuning Fork & Ping-Pong Ball (clickable directly on stage!)
-            string forkBadge = !SoundForkVibrating
-                ? "已停振 · 点击恢复"
-                : "振动中 · 点击停振";
-            CalloutBadge(dc, forkBadge, 326.0f, 14.0f, 166.0f, SoundForkVibrating ? cyan : amber);
-            dc.DrawLine(409.0f, 38.0f, 409.0f, 88.0f, ParseUtil.ParseColor("#7738D9F5"), 1.2f);
-            AnchorDot(dc, 409.0f, 88.0f, SoundForkVibrating ? cyan : amber);
+            // 3D Wireframe Resonance Box + U-Shaped Tuning Fork + Retort Stand + Swinging Ping-Pong Ball
+            float forkCx = 398.0f;
+            float boxTopY = 252.0f;
+            Wireframe3DApparatus.DrawWireBox3D(dc, forkCx - 76.0f, boxTopY, 152.0f, 62.0f, 34.0f,
+                ParseUtil.ParseColor("#FFF4E7D3"), ParseUtil.ParseColor("#FFEAD9BE"), ParseUtil.ParseColor("#FFD8C3A3"),
+                Wireframe3DApparatus.Amber(), Wireframe3DApparatus.HiddenInk());
+            // Sound-hole ellipse on resonance box front face
+            dc.FillEllipse(forkCx - 2.0f, boxTopY + 31.0f, 20.0f, 14.0f, ParseUtil.ParseColor("#33242A30"));
+            dc.StrokeEllipse(forkCx - 2.0f, boxTopY + 31.0f, 20.0f, 14.0f, Wireframe3DApparatus.Ink(), 1.4f);
 
-            // Track live ping-pong ball position (ForkAssembly offset +227: pivot (449.5, 62), arm 86px)
+            // 3D wireframe stem & U-shaped tuning fork prongs with live vibration jitter
+            float jit = SoundForkVibrating ? Math.Sinf(SoundPhaseRad) * (2.5f + 5.0f * SoundAmpNorm) : 0.0f;
+            Wireframe3DApparatus.DrawWireCylinder3D(dc, forkCx, boxTopY - 40.0f, 6.0f, 2.5f, 40.0f, 0.0f, 0u,
+                Wireframe3DApparatus.MetalFront(), Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
+            // U base crossbar
+            Wireframe3DApparatus.DrawWireBox3D(dc, forkCx - 28.0f, boxTopY - 52.0f, 56.0f, 12.0f, 8.0f,
+                Wireframe3DApparatus.MetalFront(), Wireframe3DApparatus.MetalTop(), Wireframe3DApparatus.MetalSide(),
+                Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
+            // Left & right prongs (3D extruded + vibration ghost)
+            if (SoundForkVibrating)
+            {
+                dc.PushOpacity(0.32f);
+                Wireframe3DApparatus.DrawWireBox3D(dc, forkCx - 30.0f - jit, boxTopY - 178.0f, 11.0f, 126.0f, 8.0f,
+                    0u, 0u, 0u, Wireframe3DApparatus.Teal(), Wireframe3DApparatus.TealHidden());
+                Wireframe3DApparatus.DrawWireBox3D(dc, forkCx + 19.0f + jit, boxTopY - 178.0f, 11.0f, 126.0f, 8.0f,
+                    0u, 0u, 0u, Wireframe3DApparatus.Teal(), Wireframe3DApparatus.TealHidden());
+                dc.PopOpacity();
+            }
+            Wireframe3DApparatus.DrawWireBox3D(dc, forkCx - 30.0f + jit * 0.5f, boxTopY - 178.0f, 11.0f, 126.0f, 8.0f,
+                Wireframe3DApparatus.MetalFront(), Wireframe3DApparatus.MetalTop(), Wireframe3DApparatus.MetalSide(),
+                Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
+            Wireframe3DApparatus.DrawWireBox3D(dc, forkCx + 19.0f - jit * 0.5f, boxTopY - 178.0f, 11.0f, 126.0f, 8.0f,
+                Wireframe3DApparatus.MetalFront(), Wireframe3DApparatus.MetalTop(), Wireframe3DApparatus.MetalSide(),
+                Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
+
+            // Retort stand holding suspended ping-pong ball on right
+            Wireframe3DApparatus.DrawRetortStand3D(dc, 536.0f, 326.0f, 54.0f, 62.0f, 449.5f);
             float bRad = SoundBounceDeg * 0.01745329f;
             float ballX = 449.5f + Math.Sinf(bRad) * 86.0f;
             float ballY = 62.0f + Math.Cosf(bRad) * 86.0f;
+            dc.DrawLine(449.5f, 62.0f, ballX, ballY, Wireframe3DApparatus.Ink(), 1.3f);
+            Wireframe3DApparatus.DrawWireSphere3D(dc, ballX, ballY, 13.0f,
+                ParseUtil.ParseColor("#FFFBE6C8"), Wireframe3DApparatus.Amber(), Wireframe3DApparatus.HiddenInk());
 
-            // Expanding concentric acoustic wavefront rings radiating from vibrating tuning fork
+            string forkBadge = !SoundForkVibrating ? "已停振 · 点击恢复" : "振动中 · 点击停振";
+            CalloutBadge(dc, forkBadge, 326.0f, 14.0f, 166.0f, SoundForkVibrating ? cyan : amber);
+            dc.DrawLine(409.0f, 38.0f, 409.0f, 74.0f, Wireframe3DApparatus.TealHidden(), 1.2f);
+            AnchorDot(dc, 409.0f, 74.0f, SoundForkVibrating ? cyan : amber);
+
+            // Expanding concentric acoustic wavefront rings
             if (SoundForkVibrating)
             {
                 float waveSpd = 0.72f + Math.Clampf((SoundFreqHz - 150.0f) / 850.0f, 0.0f, 1.0f) * 0.95f;
@@ -415,60 +451,75 @@ public class StudioStageOverlay : CustomDrawElement
                 while (wIdx < 4)
                 {
                     float ph = Frac01(AnimTime * waveSpd + (float)wIdx * 0.25f);
-                    float rWave = 30.0f + ph * (96.0f + 42.0f * SoundAmpNorm);
+                    float rWave = 34.0f + ph * (96.0f + 42.0f * SoundAmpNorm);
                     float alpha = (1.0f - ph) * (0.28f + 0.52f * SoundAmpNorm);
                     if (alpha > 0.03f)
                     {
                         dc.PushOpacity(alpha);
-                        dc.StrokeEllipse(409.0f, 148.0f, rWave, rWave * 0.80f, cyan, 2.4f - ph * 1.1f);
+                        dc.StrokeEllipse(forkCx, 148.0f, rWave, rWave * 0.76f, Wireframe3DApparatus.Teal(), 2.2f - ph * 1.0f);
                         dc.PopOpacity();
                     }
                     wIdx = wIdx + 1;
                 }
             }
 
-            // Crisp contact-impact ripple right at right-prong touch point (436, 148) when ball hits prong!
             if (SoundForkVibrating && SoundBounceDeg < 3.4f)
             {
-                dc.StrokeEllipse(436.0f, 148.0f, 11.0f, 11.0f, ParseUtil.ParseColor("#AA38D9F5"), 1.8f);
-                dc.FillEllipse(436.0f, 148.0f, 4.5f, 4.5f, ParseUtil.ParseColor("#E0FFF4D0"));
+                dc.StrokeEllipse(432.0f, 148.0f, 11.0f, 11.0f, Wireframe3DApparatus.Teal(), 1.8f);
+                dc.FillEllipse(432.0f, 148.0f, 4.5f, 4.5f, ParseUtil.ParseColor("#CCFFE0A8"));
             }
 
             string ballBadge = SoundForkVibrating ? "乒乓球弹开" : "贴叉静止";
-            CalloutBadge(dc, ballBadge, 524.0f, 82.0f, 108.0f, SoundForkVibrating ? teal : amber);
-            dc.DrawLine(524.0f, 96.0f, ballX + 12.0f, ballY - 4.0f, ParseUtil.ParseColor("#772DD4BF"), 1.2f);
+            CalloutBadge(dc, ballBadge, 558.0f, 82.0f, 108.0f, SoundForkVibrating ? teal : amber);
+            dc.DrawLine(558.0f, 96.0f, ballX + 12.0f, ballY - 4.0f, Wireframe3DApparatus.TealHidden(), 1.2f);
             AnchorDot(dc, ballX + 12.0f, ballY - 4.0f, SoundForkVibrating ? teal : amber);
 
-            dc.FillRoundedRect(230.0f, 386.0f, 380.0f, 28.0f, 14.0f, 14.0f, ParseUtil.ParseColor("#CC112233"));
-            dc.StrokeRoundedRect(230.0f, 386.0f, 380.0f, 28.0f, 14.0f, 14.0f, ParseUtil.ParseColor("#5538D9F5"), 1.0f);
+            dc.FillRoundedRect(230.0f, 386.0f, 380.0f, 28.0f, 14.0f, 14.0f, ParseUtil.ParseColor("#F4FEFDFB"));
+            dc.StrokeRoundedRect(230.0f, 386.0f, 380.0f, 28.0f, 14.0f, 14.0f, Wireframe3DApparatus.CardBorder(), 1.1f);
             string forkSummary = SoundForkVibrating
                 ? (LabPresetsCatalog.Fmt1(SoundFreqHz) + " Hz · 振幅 " + LabPresetsCatalog.Fmt1(SoundAmpNorm * 100.0f) + "% · " + (SoundAudioOn ? "发声中" : "已静音"))
                 : "已停振 · 振幅归零 · 静音";
-            dc.DrawText(forkSummary, 240.0f, 391.0f, 360.0f, 18.0f, "Droid Sans Fallback", 11.2f, ParseUtil.ParseColor("#FFD8EEFA"), HorizontalAlignment.Center, VerticalAlignment.Top);
+            dc.DrawText(forkSummary, 240.0f, 391.0f, 360.0f, 18.0f, "Droid Sans Fallback", 11.2f, ParseUtil.ParseColor("#FF1F252B"), HorizontalAlignment.Center, VerticalAlignment.Top);
             return;
         }
 
-        // Focused Experiment 2: Vacuum Bell Jar & Sound Transmission Medium (NO tuning fork!)
-        // Air molecules inside bell jar thin dynamically with pressure (101.3 kPa -> 0 kPa)
+        // Focused Experiment 2: 3D Wireframe Vacuum Bell Jar & Sound Transmission Medium
+        Wireframe3DApparatus.DrawGlassJar3D(dc, 286.0f, 92.0f, 208.0f, 232.0f, 0.0f, 0u, Wireframe3DApparatus.Teal(), false, false, true);
+        // Connected vacuum pump pipe & valve on right side of base plate
+        dc.DrawLine(494.0f, 314.0f, 582.0f, 314.0f, Wireframe3DApparatus.Ink(), 5.0f);
+        dc.DrawLine(494.0f, 314.0f, 582.0f, 314.0f, Wireframe3DApparatus.MetalTop(), 2.6f);
+        Wireframe3DApparatus.DrawWireBox3D(dc, 560.0f, 270.0f, 64.0f, 48.0f, 16.0f,
+            Wireframe3DApparatus.MetalFront(), Wireframe3DApparatus.MetalTop(), Wireframe3DApparatus.MetalSide(),
+            Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
+        dc.DrawText("抽气泵", 564.0f, 286.0f, 56.0f, 16.0f, "Droid Sans Fallback", 10.5f, Wireframe3DApparatus.Ink(), HorizontalAlignment.Center, VerticalAlignment.Top);
+        // Foam isolation pad + 3D electric bell inside dome
+        Wireframe3DApparatus.DrawWireBox3D(dc, 344.0f, 282.0f, 92.0f, 18.0f, 12.0f,
+            ParseUtil.ParseColor("#FFFBE6C8"), ParseUtil.ParseColor("#FFF7DCAA"), ParseUtil.ParseColor("#FFE4C58D"),
+            Wireframe3DApparatus.Amber(), Wireframe3DApparatus.HiddenInk());
+        float bellVib = SoundPressureKpa >= 0.0f ? Math.Sinf(AnimTime * 22.0f) * 1.4f : 0.0f;
+        Wireframe3DApparatus.DrawWireSphere3D(dc, 390.0f + bellVib, 224.0f, 28.0f,
+            ParseUtil.ParseColor("#44FFB65E"), Wireframe3DApparatus.Amber(), Wireframe3DApparatus.HiddenInk());
+        dc.DrawLine(390.0f, 252.0f, 390.0f, 282.0f, Wireframe3DApparatus.Ink(), 3.0f);
+        dc.DrawText("隔振棉", 356.0f, 284.0f, 68.0f, 14.0f, "Droid Sans Fallback", 9.6f, Wireframe3DApparatus.Amber(), HorizontalAlignment.Center, VerticalAlignment.Top);
+
         float pNorm = Math.Clampf(SoundPressureKpa / 101.3f, 0.0f, 1.0f);
         int activeMols = (int)(pNorm * 26.0f + 0.4f);
         int mIdx = 0;
         while (mIdx < activeMols)
         {
             float sd = (float)mIdx * 1.73f;
-            float mx = 390.0f + Math.Sinf(AnimTime * (1.8f + 0.9f * Frac01(sd)) + sd * 2.1f) * 88.0f;
-            float my = 204.0f + Math.Cosf(AnimTime * (1.6f + 0.8f * Frac01(sd * 1.3f)) + sd * 1.7f) * 86.0f;
-            float dxn = (mx - 390.0f) / 94.0f;
-            float dyn = (my - 204.0f) / 98.0f;
+            float mx = 390.0f + Math.Sinf(AnimTime * (1.8f + 0.9f * Frac01(sd)) + sd * 2.1f) * 76.0f;
+            float my = 204.0f + Math.Cosf(AnimTime * (1.6f + 0.8f * Frac01(sd * 1.3f)) + sd * 1.7f) * 70.0f;
+            float dxn = (mx - 390.0f) / 86.0f;
+            float dyn = (my - 204.0f) / 86.0f;
             if (dxn * dxn + dyn * dyn < 0.96f)
             {
-                dc.PushOpacity(0.28f + 0.50f * pNorm);
-                dc.FillEllipse(mx, my, 2.7f, 2.7f, cyan);
+                dc.PushOpacity(0.32f + 0.52f * pNorm);
+                dc.FillEllipse(mx, my, 2.8f, 2.8f, Wireframe3DApparatus.Teal());
                 dc.PopOpacity();
             }
             mIdx = mIdx + 1;
         }
-        // Propagating acoustic wavefronts emitted from bell dome, attenuating with pressure
         float vacGain = Math.Clampf(LabPresetsCatalog.ComputeBellJarDb(SoundPressureKpa, 75.0f) / 75.0f, 0.0f, 1.0f);
         if (vacGain > 0.04f)
         {
@@ -481,7 +532,7 @@ public class StudioStageOverlay : CustomDrawElement
                 if (ba > 0.03f)
                 {
                     dc.PushOpacity(ba);
-                    dc.StrokeEllipse(390.0f, 210.0f, br, br, cyan, 2.2f - bph * 1.0f);
+                    dc.StrokeEllipse(390.0f, 210.0f, br, br, Wireframe3DApparatus.Teal(), 2.2f - bph * 1.0f);
                     dc.PopOpacity();
                 }
                 bw = bw + 1;
@@ -489,19 +540,25 @@ public class StudioStageOverlay : CustomDrawElement
         }
 
         string bellText = SoundPressureKpa < 5.0f ? "近真空 · 罩外无声" : "电铃持续振动";
-        CalloutBadge(dc, bellText, 316.0f, 26.0f, 148.0f, cyan);
-        dc.DrawLine(390.0f, 50.0f, 390.0f, 82.0f, ParseUtil.ParseColor("#7738D9F5"), 1.2f);
-        AnchorDot(dc, 390.0f, 82.0f, cyan);
+        CalloutBadge(dc, bellText, 316.0f, 26.0f, 148.0f, Wireframe3DApparatus.Teal());
+        dc.DrawLine(390.0f, 50.0f, 390.0f, 82.0f, Wireframe3DApparatus.TealHidden(), 1.2f);
+        AnchorDot(dc, 390.0f, 82.0f, Wireframe3DApparatus.Teal());
 
-        // Analog vacuum gauge digital readout (shifted left by -118 px to stay centered with VacuumAssembly!)
-        dc.FillRoundedRect(545.0f, 194.0f, 70.0f, 20.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#E60B1520"));
-        dc.DrawText(LabPresetsCatalog.Fmt1(SoundPressureKpa) + " kPa", 545.0f, 197.0f, 70.0f, 16.0f, "Consolas", 10.5f, cyan, HorizontalAlignment.Center, VerticalAlignment.Top);
-        CalloutBadge(dc, "拖动调气压", 528.0f, 96.0f, 104.0f, ParseUtil.ParseColor("#FF4A6B85"));
+        // Analog wireframe vacuum pressure gauge on right
+        dc.FillEllipse(582.0f, 168.0f, 34.0f, 34.0f, ParseUtil.ParseColor("#FFFEFDFB"));
+        dc.StrokeEllipse(582.0f, 168.0f, 34.0f, 34.0f, Wireframe3DApparatus.Ink(), 1.6f);
+        float pAng = (-130.0f + pNorm * 260.0f) * 0.01745329f;
+        dc.DrawLine(582.0f, 168.0f, 582.0f + Math.Sinf(pAng) * 24.0f, 168.0f - Math.Cosf(pAng) * 24.0f, Wireframe3DApparatus.Crimson(), 2.0f);
+        dc.DrawLine(582.0f, 202.0f, 582.0f, 270.0f, Wireframe3DApparatus.Ink(), 2.0f);
+        dc.FillRoundedRect(544.0f, 208.0f, 76.0f, 22.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FFF9F6F0"));
+        dc.StrokeRoundedRect(544.0f, 208.0f, 76.0f, 22.0f, 5.0f, 5.0f, Wireframe3DApparatus.Teal(), 1.0f);
+        dc.DrawText(LabPresetsCatalog.Fmt1(SoundPressureKpa) + " kPa", 544.0f, 212.0f, 76.0f, 16.0f, "Consolas", 10.2f, Wireframe3DApparatus.Teal(), HorizontalAlignment.Center, VerticalAlignment.Top);
+        CalloutBadge(dc, "拖动调气压", 530.0f, 96.0f, 104.0f, Wireframe3DApparatus.Teal());
 
-        dc.FillRoundedRect(230.0f, 386.0f, 380.0f, 28.0f, 14.0f, 14.0f, ParseUtil.ParseColor("#CC112233"));
-        dc.StrokeRoundedRect(230.0f, 386.0f, 380.0f, 28.0f, 14.0f, 14.0f, ParseUtil.ParseColor("#5538D9F5"), 1.0f);
+        dc.FillRoundedRect(230.0f, 386.0f, 380.0f, 28.0f, 14.0f, 14.0f, ParseUtil.ParseColor("#F4FEFDFB"));
+        dc.StrokeRoundedRect(230.0f, 386.0f, 380.0f, 28.0f, 14.0f, 14.0f, Wireframe3DApparatus.CardBorder(), 1.1f);
         dc.DrawText("P = " + LabPresetsCatalog.Fmt1(SoundPressureKpa) + " kPa → " + LabPresetsCatalog.Fmt1(SoundDb) + " dB · 真空不传声",
-            240.0f, 391.0f, 360.0f, 18.0f, "Droid Sans Fallback", 11.2f, ParseUtil.ParseColor("#FFD8EEFA"), HorizontalAlignment.Center, VerticalAlignment.Top);
+            240.0f, 391.0f, 360.0f, 18.0f, "Droid Sans Fallback", 11.2f, ParseUtil.ParseColor("#FF1F252B"), HorizontalAlignment.Center, VerticalAlignment.Top);
     }
 
     private void RenderCh2Overlay(DrawingContext dc)
@@ -514,23 +571,28 @@ public class StudioStageOverlay : CustomDrawElement
         float incRad = (IncidentDeg - MirrorRotDeg) * degToRad; // angle left of vertical normal
         float refRad = (IncidentDeg + MirrorRotDeg) * degToRad; // angle right of vertical normal
 
+        // 3D Wireframe mirror slab rotated by MirrorRotDeg + left fixed & right folding paperboards
+        dc.PushTransform(cx, cy, 1.0f, 1.0f, MirrorRotDeg);
+        Wireframe3DApparatus.DrawWireBox3D(dc, -88.0f, 0.0f, 176.0f, 12.0f, 26.0f,
+            ParseUtil.ParseColor("#FFE2F4F7"), ParseUtil.ParseColor("#FFCBEBF2"), ParseUtil.ParseColor("#FFA8D0DA"),
+            Wireframe3DApparatus.Teal(), Wireframe3DApparatus.TealHidden());
+        dc.PopTransform();
+
         // Vertical glowing cyan dashed normal line (0 deg)
         float nx = cx + Math.Sinf(rotRad) * (r + 22.0f);
         float ny = cy - Math.Cosf(rotRad) * (r + 22.0f);
-        DrawDashedLine(dc, cx, cy, nx, ny, ParseUtil.ParseColor("#FF38D9F5"), 2.0f);
-        CalloutBadge(dc, "法线 (0°)", nx - 44.0f, ny - 28.0f, 88.0f, ParseUtil.ParseColor("#FF38D9F5"));
+        DrawDashedLine(dc, cx, cy, nx, ny, Wireframe3DApparatus.Teal(), 2.0f);
+        CalloutBadge(dc, "法线 (0°)", nx - 44.0f, ny - 28.0f, 88.0f, Wireframe3DApparatus.Teal());
 
-        // Foldable frosted right paperboard (2.5D foreshortened by cos(FoldDeg))
+        // Foldable 3D wireframe paperboards (left fixed, right foreshortened by cos(FoldDeg))
         float foldCos = Math.Cosf(FoldDeg * degToRad);
         float foldSin = Math.Sinf(FoldDeg * degToRad);
         float leafW = 196.0f * (0.28f + 0.72f * foldCos);
         float skewY = foldSin * 28.0f;
-        // Left fixed half-board
-        dc.FillRoundedRect(cx - 202.0f, 118.0f, 200.0f, 210.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#1A5589AD"));
-        dc.StrokeRoundedRect(cx - 202.0f, 118.0f, 200.0f, 210.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#5588BFE0"), 1.0f);
-        // Right hinged leaf (perspective foreshortened polygon via path)
-        string rightLeaf = "M " + cx + " 118 L " + (cx + leafW) + " " + (118.0f + skewY) + " L " + (cx + leafW) + " " + (328.0f - skewY * 0.35f) + " L " + cx + " 328 Z";
-        dc.DrawPath(rightLeaf, 0.0f, 0.0f, 840.0f, 440.0f, ParseUtil.ParseColor("#265AA2C9"), ParseUtil.ParseColor("#AA88D4F5"), 1.5f);
+        Wireframe3DApparatus.DrawWirePlane3D(dc, cx - 202.0f, 328.0f, cx - 2.0f, 328.0f, 210.0f, -6.0f, -5.0f,
+            ParseUtil.ParseColor("#38FAF6EE"), Wireframe3DApparatus.Teal());
+        Wireframe3DApparatus.DrawWirePlane3D(dc, cx, 328.0f, cx + leafW, 328.0f - skewY * 0.35f, 210.0f, 6.0f, -5.0f,
+            ParseUtil.ParseColor("#44DCEEF4"), Wireframe3DApparatus.Teal());
         // Cyan circular drag handle on right paperboard leaf
         float hdlX = cx + leafW * 0.78f;
         float hdlY = 175.0f + skewY * 0.5f;
@@ -607,11 +669,11 @@ public class StudioStageOverlay : CustomDrawElement
             step = step + 1;
         }
 
-        // Bottom takeaway pill
-        dc.FillRoundedRect(240.0f, 392.0f, 360.0f, 28.0f, 14.0f, 14.0f, ParseUtil.ParseColor("#CC112233"));
-        dc.StrokeRoundedRect(240.0f, 392.0f, 360.0f, 28.0f, 14.0f, 14.0f, ParseUtil.ParseColor("#5538D9F5"), 1.0f);
+        // Bottom takeaway pill (warm-paper aligned)
+        dc.FillRoundedRect(240.0f, 392.0f, 360.0f, 28.0f, 14.0f, 14.0f, ParseUtil.ParseColor("#F4FEFDFB"));
+        dc.StrokeRoundedRect(240.0f, 392.0f, 360.0f, 28.0f, 14.0f, 14.0f, Wireframe3DApparatus.CardBorder(), 1.1f);
         dc.DrawText("拖动激光或纸板 · i = r = " + LabPresetsCatalog.Fmt1(IncidentDeg) + "°",
-            250.0f, 397.0f, 340.0f, 18.0f, "Droid Sans Fallback", 11.2f, ParseUtil.ParseColor("#FFD8EEFA"), HorizontalAlignment.Center, VerticalAlignment.Top);
+            250.0f, 397.0f, 340.0f, 18.0f, "Droid Sans Fallback", 11.2f, ParseUtil.ParseColor("#FF1F252B"), HorizontalAlignment.Center, VerticalAlignment.Top);
     }
 
     private void RenderCh3Overlay(DrawingContext dc)
@@ -630,16 +692,50 @@ public class StudioStageOverlay : CustomDrawElement
         float imgX = lensX + imgDistCm * pxPerCm;
         float imgTipY = axisY - 46.0f * mag;
 
+        // 3D Wireframe Optical Bench Rail + Pedestals + Candle + Convex Lens + Screen
+        Wireframe3DApparatus.DrawWireBox3D(dc, 36.0f, 342.0f, 768.0f, 14.0f, 28.0f,
+            Wireframe3DApparatus.MetalFront(), Wireframe3DApparatus.MetalTop(), Wireframe3DApparatus.MetalSide(),
+            Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
+        // Candle on 3D holder
+        Wireframe3DApparatus.DrawWireBox3D(dc, objX - 16.0f, 326.0f, 32.0f, 16.0f, 12.0f,
+            Wireframe3DApparatus.MetalFront(), Wireframe3DApparatus.MetalTop(), Wireframe3DApparatus.MetalSide(),
+            Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
+        Wireframe3DApparatus.DrawWireCylinder3D(dc, objX, axisY - 12.0f, 6.5f, 2.5f, 326.0f - (axisY - 12.0f), 0.0f, 0u,
+            ParseUtil.ParseColor("#FFF4E4CA"), Wireframe3DApparatus.Amber(), Wireframe3DApparatus.HiddenInk());
+        Wireframe3DApparatus.DrawFlame3D(dc, objX, axisY - 16.0f, 0.92f, ParseUtil.ParseColor("#FFEFA038"), ParseUtil.ParseColor("#FFFFF3B0"), AnimTime);
+        // 3D Wireframe Biconvex Lens & mount
+        Wireframe3DApparatus.DrawWireBox3D(dc, lensX - 18.0f, 324.0f, 36.0f, 18.0f, 14.0f,
+            Wireframe3DApparatus.MetalFront(), Wireframe3DApparatus.MetalTop(), Wireframe3DApparatus.MetalSide(),
+            Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
+        dc.FillEllipse(lensX, axisY, 17.0f, 92.0f, ParseUtil.ParseColor("#2E5CA8D4"));
+        dc.StrokeEllipse(lensX, axisY, 17.0f, 92.0f, Wireframe3DApparatus.Teal(), 1.9f);
+        dc.StrokeEllipse(lensX, axisY, 5.5f, 92.0f, Wireframe3DApparatus.TealHidden(), 1.0f);
+        dc.DrawLine(lensX - 17.0f, axisY, lensX + 17.0f, axisY, Wireframe3DApparatus.TealHidden(), 0.9f);
+        dc.DrawLine(lensX, axisY + 92.0f, lensX, 324.0f, Wireframe3DApparatus.Ink(), 3.2f);
+        // Optional upper-half black paper occluder
+        if (BlockUpper)
+        {
+            Wireframe3DApparatus.DrawWireBox3D(dc, lensX - 36.0f, axisY - 94.0f, 14.0f, 94.0f, 14.0f,
+                ParseUtil.ParseColor("#DD2D353E"), ParseUtil.ParseColor("#DD4A545E"), ParseUtil.ParseColor("#DD1E242B"),
+                Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
+        }
+        // 3D Wireframe Projection Screen
+        Wireframe3DApparatus.DrawWireBox3D(dc, screenX - 14.0f, 326.0f, 28.0f, 16.0f, 14.0f,
+            Wireframe3DApparatus.MetalFront(), Wireframe3DApparatus.MetalTop(), Wireframe3DApparatus.MetalSide(),
+            Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
+        Wireframe3DApparatus.DrawWirePlane3D(dc, screenX - 4.0f, 326.0f, screenX + 4.0f, 326.0f, 210.0f, 22.0f, -14.0f,
+            ParseUtil.ParseColor("#88FEFDFB"), Wireframe3DApparatus.Ink());
+
         // Principal optical axis
-        DrawDashedLine(dc, 36.0f, axisY, 804.0f, axisY, ParseUtil.ParseColor("#6688B4D0"), 1.2f);
+        DrawDashedLine(dc, 36.0f, axisY, 804.0f, axisY, ParseUtil.ParseColor("#665C6670"), 1.2f);
 
         // Metric ruler ticks & focal-zone brackets (0..80 cm)
         int cm = -40;
         while (cm <= 40)
         {
             float tx = lensX + (float)cm * pxPerCm;
-            dc.DrawLine(tx, 356.0f, tx, 366.0f, ParseUtil.ParseColor("#FF9CB6C8"), 1.2f);
-            dc.DrawText("" + (cm + 40), tx - 10.0f, 367.0f, 22.0f, 14.0f, "Consolas", 9.5f, ParseUtil.ParseColor("#FF9CB6C8"), HorizontalAlignment.Center, VerticalAlignment.Top);
+            dc.DrawLine(tx, 356.0f, tx, 366.0f, ParseUtil.ParseColor("#FF5C6670"), 1.2f);
+            dc.DrawText("" + (cm + 40), tx - 10.0f, 367.0f, 22.0f, 14.0f, "Consolas", 9.5f, ParseUtil.ParseColor("#FF5C6670"), HorizontalAlignment.Center, VerticalAlignment.Top);
             cm = cm + 10;
         }
         float fPx = FocalCm * pxPerCm;
@@ -795,19 +891,24 @@ public class StudioStageOverlay : CustomDrawElement
 
     private void RenderCh4Overlay(DrawingContext dc)
     {
-        uint cyan = ParseUtil.ParseColor("#FF38D9F5");
-        uint amber = ParseUtil.ParseColor("#FFF59E38");
+        uint cyan = Wireframe3DApparatus.Teal();
+        uint amber = Wireframe3DApparatus.Amber();
 
-        // Thermometer live temperature readout badge (tracks actual mercury top!)
-        float mercScale = Math.Clampf((TempC + 10.0f) / 80.0f, 0.06f, 1.0f);
-        float mercTopY = 248.0f - 176.0f * mercScale;
-        float badgeY = Math.Clampf(mercTopY - 26.0f, 36.0f, 220.0f);
-        dc.DrawLine(244.0f, mercTopY, 292.0f, badgeY + 12.0f, ParseUtil.ParseColor("#8838D9F5"), 1.2f);
-        AnchorDot(dc, 244.0f, mercTopY, cyan);
-        CalloutBadge(dc, "T = " + LabPresetsCatalog.Fmt1(TempC) + " °C", 292.0f, badgeY, 108.0f, cyan);
+        // Unified Cross-Disciplinary 3D Wireframe Thermal Rig (identical to Chemistry!)
+        Wireframe3DApparatus.DrawMetalTray3D(dc, 118.0f, 344.0f, 224.0f, 46.0f);
+        Wireframe3DApparatus.DrawRetortStand3D(dc, 134.0f, 362.0f, 64.0f, 128.0f, 228.0f);
+        Wireframe3DApparatus.DrawAlcoholLamp3D(dc, 228.0f, 360.0f, 1.05f, HeaterOn, false, AnimTime);
+        Wireframe3DApparatus.DrawBeaker3D(dc, 174.0f, 180.0f, 108.0f, 104.0f, 0.70f, ParseUtil.ParseColor("#5538BDF8"), Wireframe3DApparatus.Teal(), true);
+        uint subCol = Substance == 0 ? ParseUtil.ParseColor("#669CE6F8") : (Substance == 1 ? ParseUtil.ParseColor("#66E8B060") : ParseUtil.ParseColor("#66D8A068"));
+        Wireframe3DApparatus.DrawTestTube3D(dc, 214.0f, 126.0f, 28.0f, 138.0f, 0.52f, subCol, Wireframe3DApparatus.Ink(), false, false);
+        float tHeat = Math.Clampf((TempC + 10.0f) / 80.0f, 0.06f, 1.0f);
+        Wireframe3DApparatus.DrawThermometer3D(dc, 260.0f, 92.0f, 262.0f, tHeat, TempC);
+
+        // Thermometer live temperature readout badge
+        CalloutBadge(dc, "T = " + LabPresetsCatalog.Fmt1(TempC) + " °C", 296.0f, 90.0f, 108.0f, cyan);
 
         string flameLbl = HeaterOn ? "酒精灯 · 持续加热 (点击开关)" : "酒精灯 · 已熄火 (点击点燃)";
-        CalloutBadge(dc, flameLbl, 106.0f, 408.0f, 196.0f, HeaterOn ? amber : ParseUtil.ParseColor("#FF64748B"));
+        CalloutBadge(dc, flameLbl, 106.0f, 408.0f, 196.0f, HeaterOn ? amber : Wireframe3DApparatus.Muted());
 
         // Physically grounded warm water-bath animation (stage_ch4.svg beaker x:168..290, y:176..286)
         float bpC = LabPresetsCatalog.ComputeBoilingPointC(Ch4PressureKpa);
@@ -900,22 +1001,19 @@ public class StudioStageOverlay : CustomDrawElement
 
         if (!MicroVisible) { return; }
 
-        // Large Metallic-Bezel Circular Microscopic Crystal-Lattice Magnifier on Right
+        // Warm-paper 3D Wireframe Circular Microscopic Crystal-Lattice Magnifier (matches Chemistry MicroLens!)
         float lx = 602.0f;
         float ly = 212.0f;
         float lr = 136.0f;
 
         // Translucent zoom-cone beam connecting test tube crystal (238, 250) to magnifier
-        string cone = "M 244 240 L 496 112 L 496 312 L 244 264 Z";
-        dc.DrawPath(cone, 0.0f, 0.0f, 840.0f, 440.0f, ParseUtil.ParseColor("#1A38D9F5"), ParseUtil.ParseColor("#5538D9F5"), 1.1f);
+        dc.DrawLine(242.0f, 224.0f, lx - lr * 0.78f, ly - lr * 0.62f, Wireframe3DApparatus.Teal(), 1.2f);
+        dc.DrawLine(242.0f, 254.0f, lx - lr * 0.78f, ly + lr * 0.62f, Wireframe3DApparatus.Teal(), 1.2f);
 
-        // Magnifier handle & metallic bezel
-        dc.DrawLine(lx + lr * 0.68f, ly + lr * 0.68f, lx + lr * 1.18f, ly + lr * 1.18f, ParseUtil.ParseColor("#FF0B141E"), 24.0f);
-        dc.DrawLine(lx + lr * 0.68f, ly + lr * 0.68f, lx + lr * 1.18f, ly + lr * 1.18f, ParseUtil.ParseColor("#FF435B6E"), 17.0f);
-        dc.DrawLine(lx + lr * 0.72f, ly + lr * 0.66f, lx + lr * 1.18f, ly + lr * 1.14f, ParseUtil.ParseColor("#FF9EB8C9"), 3.0f);
-        dc.FillEllipse(lx, ly + 6.0f, lr + 11.0f, lr + 11.0f, ParseUtil.ParseColor("#A8040A12"));
-        dc.FillEllipse(lx, ly, lr + 8.0f, lr + 8.0f, _lensMetal);
-        dc.FillEllipse(lx, ly, lr - 3.0f, lr - 3.0f, _lensGlass);
+        // Clean warm-paper magnifier bezel (matches Chemistry MicroLens!)
+        dc.FillEllipse(lx, ly + 5.0f, lr + 4.0f, lr + 4.0f, Wireframe3DApparatus.ShadowCol());
+        dc.FillEllipse(lx, ly, lr, lr, ParseUtil.ParseColor("#FFEBF5FA"));
+        dc.FillEllipse(lx + lr * 0.16f, ly + lr * 0.06f, lr * 0.66f, lr * 0.74f, ParseUtil.ParseColor("#3A74CBE8"));
 
         // Undulating liquid wave region on the right side of the magnifier
         float meltFrontX = lx + (0.5f - LatticeRatio) * lr * 1.35f;
@@ -1016,6 +1114,42 @@ public class StudioStageOverlay : CustomDrawElement
         float cartX = 740.0f + localX * cosA - localY * sinA;
         float cartY = 344.0f + localX * sinA + localY * cosA;
 
+        // 3D Wireframe Inclined Ramp + Wedge Support + Photogates A/B/C + Wheeled Dynamics Cart
+        float xStart = 740.0f + (-584.0f) * cosA;
+        float yStart = 344.0f + (-584.0f) * sinA;
+        float xEnd = 740.0f + (-136.0f) * cosA;
+        float yEnd = 344.0f + (-136.0f) * sinA;
+        // Support wedge block on left
+        Wireframe3DApparatus.DrawWireBox3D(dc, xStart - 22.0f, yStart + 8.0f, 44.0f, Math.Maxf(14.0f, 344.0f - yStart), 20.0f,
+            ParseUtil.ParseColor("#FFEADBC4"), ParseUtil.ParseColor("#FFF5EAD6"), ParseUtil.ParseColor("#FFD6C2A5"),
+            Wireframe3DApparatus.Amber(), Wireframe3DApparatus.HiddenInk());
+        // Tilted ramp rail (3D thick wireframe beam)
+        dc.PushTransform(740.0f, 344.0f, 1.0f, 1.0f, InclineDeg);
+        Wireframe3DApparatus.DrawWireBox3D(dc, -616.0f, -14.0f, 512.0f, 16.0f, 26.0f,
+            Wireframe3DApparatus.MetalFront(), Wireframe3DApparatus.MetalTop(), Wireframe3DApparatus.MetalSide(),
+            Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
+        // 3 photogates along the rail
+        int pg = 0;
+        while (pg < 3)
+        {
+            float pxGate = -584.0f + (float)pg * 224.0f;
+            Wireframe3DApparatus.DrawWireBox3D(dc, pxGate - 5.0f, -110.0f, 10.0f, 96.0f, 14.0f,
+                ParseUtil.ParseColor("#331D9CB5"), ParseUtil.ParseColor("#221D9CB5"), ParseUtil.ParseColor("#441D9CB5"),
+                Wireframe3DApparatus.Teal(), Wireframe3DApparatus.TealHidden());
+            dc.DrawLine(pxGate, -92.0f, pxGate, -16.0f, Wireframe3DApparatus.Crimson(), 1.2f);
+            pg = pg + 1;
+        }
+        // 3D Wireframe Wheeled Dynamics Cart
+        float cLocalX = -584.0f + Math.Clampf(CartNorm, 0.0f, 1.0f) * 448.0f;
+        Wireframe3DApparatus.DrawWireBox3D(dc, cLocalX - 30.0f, -52.0f, 60.0f, 26.0f, 20.0f,
+            ParseUtil.ParseColor("#CCE2F4F7"), ParseUtil.ParseColor("#FFF4FAFC"), ParseUtil.ParseColor("#FFBBDCE6"),
+            Wireframe3DApparatus.Teal(), Wireframe3DApparatus.TealHidden());
+        Wireframe3DApparatus.DrawWireSphere3D(dc, cLocalX - 18.0f, -22.0f, 8.5f,
+            Wireframe3DApparatus.MetalFront(), Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
+        Wireframe3DApparatus.DrawWireSphere3D(dc, cLocalX + 18.0f, -22.0f, 8.5f,
+            Wireframe3DApparatus.MetalFront(), Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
+        dc.PopTransform();
+
         // Stroboscopic equal-time-interval trail along the track behind the cart (reveals accel vs uniform!)
         int si = 0;
         while (si < _ch5StrobeCount)
@@ -1086,47 +1220,47 @@ public class StudioStageOverlay : CustomDrawElement
         float gbY = 344.0f + (-360.0f) * sinA + (-122.0f) * cosA;
         float gcX = 740.0f + (-136.0f) * cosA - (-122.0f) * sinA;
         float gcY = 344.0f + (-136.0f) * sinA + (-122.0f) * cosA;
-        dc.DrawText("A 0m", gaX - 30.0f, gaY - 12.0f, 60.0f, 15.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF9EB6CA"), HorizontalAlignment.Center, VerticalAlignment.Top);
-        dc.DrawText("B 12.5m", gbX - 34.0f, gbY - 16.0f, 68.0f, 15.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF9EB6CA"), HorizontalAlignment.Center, VerticalAlignment.Top);
-        dc.DrawText("C 25m", gcX - 30.0f, gcY - 12.0f, 60.0f, 15.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF9EB6CA"), HorizontalAlignment.Center, VerticalAlignment.Top);
+        dc.DrawText("A 0m", gaX - 30.0f, gaY - 12.0f, 60.0f, 15.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF5C6670"), HorizontalAlignment.Center, VerticalAlignment.Top);
+        dc.DrawText("B 12.5m", gbX - 34.0f, gbY - 16.0f, 68.0f, 15.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF5C6670"), HorizontalAlignment.Center, VerticalAlignment.Top);
+        dc.DrawText("C 25m", gcX - 30.0f, gcY - 12.0f, 60.0f, 15.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF5C6670"), HorizontalAlignment.Center, VerticalAlignment.Top);
 
-        // Floating Dark LCD Digital Timer Panel (top-right, synced with Ch5MotionController!)
+        // Floating Warm Paper Digital Timer Panel (top-right, synced with Ch5MotionController!)
         float px = 524.0f;
         float py = 20.0f;
         float pw = 290.0f;
         float ph = 98.0f;
-        dc.FillRoundedRect(px, py + 4.0f, pw, ph, 10.0f, 10.0f, ParseUtil.ParseColor("#88030810"));
-        dc.FillRoundedRect(px, py, pw, ph, 10.0f, 10.0f, ParseUtil.ParseColor("#F0101D2B"));
-        dc.StrokeRoundedRect(px, py, pw, ph, 10.0f, 10.0f, ParseUtil.ParseColor("#FF3B5A73"), 1.6f);
-        dc.DrawText("光电门计时 (25m)", px + 12.0f, py + 8.0f, pw - 24.0f, 16.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FF8DA6BC"));
-        dc.FillRoundedRect(px + 10.0f, py + 28.0f, pw - 20.0f, 60.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF070F18"));
-        dc.StrokeRoundedRect(px + 10.0f, py + 28.0f, pw - 20.0f, 60.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF1D3448"), 1.0f);
+        dc.FillRoundedRect(px, py + 4.0f, pw, ph, 10.0f, 10.0f, ParseUtil.ParseColor("#18201E1A"));
+        dc.FillRoundedRect(px, py, pw, ph, 10.0f, 10.0f, ParseUtil.ParseColor("#F5FCFBF7"));
+        dc.StrokeRoundedRect(px, py, pw, ph, 10.0f, 10.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.4f);
+        dc.DrawText("光电门计时 (25m)", px + 12.0f, py + 8.0f, pw - 24.0f, 16.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FF5C6670"));
+        dc.FillRoundedRect(px + 10.0f, py + 28.0f, pw - 20.0f, 60.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FFF9F6F0"));
+        dc.StrokeRoundedRect(px + 10.0f, py + 28.0f, pw - 20.0f, 60.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FFE4DDD0"), 1.0f);
 
         string t1Str = TimerT1 > 0.0f ? (LabPresetsCatalog.Fmt1(TimerT1) + " s") : "--";
         string t2Str = TimerT2 > 0.0f ? (LabPresetsCatalog.Fmt1(TimerT2) + " s") : "--";
         string ttStr = TimerTotal > 0.0f ? (LabPresetsCatalog.Fmt1(TimerTotal) + " s") : "--";
-        dc.DrawText("t1", px + 22.0f, py + 34.0f, 36.0f, 14.0f, "Consolas", 10.5f, ParseUtil.ParseColor("#FF7FA4BD"));
-        dc.DrawText(t1Str, px + 16.0f, py + 52.0f, 78.0f, 24.0f, "Consolas", 17.0f, cyan);
-        dc.DrawText("t2", px + 108.0f, py + 34.0f, 36.0f, 14.0f, "Consolas", 10.5f, ParseUtil.ParseColor("#FF7FA4BD"));
-        dc.DrawText(t2Str, px + 102.0f, py + 52.0f, 78.0f, 24.0f, "Consolas", 17.0f, cyan);
-        dc.DrawLine(px + 190.0f, py + 34.0f, px + 190.0f, py + 82.0f, ParseUtil.ParseColor("#FF243B50"), 1.2f);
-        dc.DrawText("t总", px + 202.0f, py + 34.0f, 36.0f, 14.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF9EB3C8"));
-        dc.DrawText(ttStr, px + 196.0f, py + 52.0f, 82.0f, 24.0f, "Consolas", 17.0f, ParseUtil.ParseColor("#FFEFFFFF"));
+        dc.DrawText("t1", px + 22.0f, py + 34.0f, 36.0f, 14.0f, "Consolas", 10.5f, ParseUtil.ParseColor("#FF5C6670"));
+        dc.DrawText(t1Str, px + 16.0f, py + 52.0f, 78.0f, 24.0f, "Consolas", 17.0f, ParseUtil.ParseColor("#FF157A8E"));
+        dc.DrawText("t2", px + 108.0f, py + 34.0f, 36.0f, 14.0f, "Consolas", 10.5f, ParseUtil.ParseColor("#FF5C6670"));
+        dc.DrawText(t2Str, px + 102.0f, py + 52.0f, 78.0f, 24.0f, "Consolas", 17.0f, ParseUtil.ParseColor("#FF157A8E"));
+        dc.DrawLine(px + 190.0f, py + 34.0f, px + 190.0f, py + 82.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.2f);
+        dc.DrawText("t总", px + 202.0f, py + 34.0f, 36.0f, 14.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF5C6670"));
+        dc.DrawText(ttStr, px + 196.0f, py + 52.0f, 82.0f, 24.0f, "Consolas", 17.0f, ParseUtil.ParseColor("#FF1F252B"));
 
         // Bottom 3-Column Stage Comparison Card
         float cy = 388.0f;
-        dc.FillRoundedRect(54.0f, cy, 732.0f, 36.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#DF101E2E"));
-        dc.StrokeRoundedRect(54.0f, cy, 732.0f, 36.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FF29425A"), 1.1f);
+        dc.FillRoundedRect(54.0f, cy, 732.0f, 36.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#F5FCFBF7"));
+        dc.StrokeRoundedRect(54.0f, cy, 732.0f, 36.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.1f);
         if (TimerTotal > 0.0f)
         {
-            dc.DrawText("v1 = " + LabPresetsCatalog.Fmt1(V1Ms) + " m/s", 80.0f, cy + 9.0f, 160.0f, 18.0f, "Droid Sans Fallback", 12.0f, cyan);
-            dc.DrawText("v2 = " + LabPresetsCatalog.Fmt1(V2Ms) + " m/s", 296.0f, cy + 9.0f, 160.0f, 18.0f, "Droid Sans Fallback", 12.0f, amber);
+            dc.DrawText("v1 = " + LabPresetsCatalog.Fmt1(V1Ms) + " m/s", 80.0f, cy + 9.0f, 160.0f, 18.0f, "Droid Sans Fallback", 12.0f, ParseUtil.ParseColor("#FF157A8E"));
+            dc.DrawText("v2 = " + LabPresetsCatalog.Fmt1(V2Ms) + " m/s", 296.0f, cy + 9.0f, 160.0f, 18.0f, "Droid Sans Fallback", 12.0f, ParseUtil.ParseColor("#FF9A5A12"));
             string rel = Math.Absf(V1Ms - V2Ms) > 0.1f ? " ≠ (v1+v2)/2" : " (匀速)";
-            dc.DrawText("v均 = " + LabPresetsCatalog.Fmt1(VAvgMs) + " m/s" + rel, 504.0f, cy + 9.0f, 260.0f, 18.0f, "Droid Sans Fallback", 12.0f, ParseUtil.ParseColor("#FF2DD4BF"));
+            dc.DrawText("v均 = " + LabPresetsCatalog.Fmt1(VAvgMs) + " m/s" + rel, 504.0f, cy + 9.0f, 260.0f, 18.0f, "Droid Sans Fallback", 12.0f, ParseUtil.ParseColor("#FF0F8B6C"));
         }
         else
         {
-            dc.DrawText("拖动小车或切换模式，观察右侧双图", 90.0f, cy + 9.0f, 660.0f, 18.0f, "Droid Sans Fallback", 12.0f, ParseUtil.ParseColor("#FF2DD4BF"), HorizontalAlignment.Center, VerticalAlignment.Top);
+            dc.DrawText("拖动小车或切换模式，观察右侧双图", 90.0f, cy + 9.0f, 660.0f, 18.0f, "Droid Sans Fallback", 12.0f, ParseUtil.ParseColor("#FF0F8B6C"), HorizontalAlignment.Center, VerticalAlignment.Top);
         }
     }
 

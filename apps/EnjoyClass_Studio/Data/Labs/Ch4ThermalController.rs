@@ -225,6 +225,12 @@ public class Ch4ThermalController
             _win.Ch4ActionALabel = "常压 101.3 kPa";
             _win.Ch4ActionBLabel = "抽气 58 kPa (复沸)";
             _win.Ch4ActionCLabel = "加压 150 kPa";
+            if (_win.ActiveRoute == 4)
+            {
+                _win.PredictionPromptText = "常压下大烧杯里的水正在 100°C 沸腾，内部试管里的水也能沸腾吗？";
+                _win.PredOptionALabel = "也能沸腾(同达100°C)";
+                _win.PredOptionBLabel = "不能沸腾(无温差吸热)";
+            }
             DispatchCore("inspect_heat_flux", "toggle", 1.0f, "on");
         }
         else
@@ -232,6 +238,12 @@ public class Ch4ThermalController
             _win.Ch4ActionALabel = "开水壶嘴场景";
             _win.Ch4ActionBLabel = "夏日冰棍场景";
             _win.Ch4ActionCLabel = "切换 A/B 放大区";
+            if (_win.ActiveRoute == 4)
+            {
+                _win.PredictionPromptText = "开水壶嘴冒出的白色“白气”究竟是什么物态？";
+                _win.PredOptionALabel = "气态水蒸气";
+                _win.PredOptionBLabel = "液化的小水滴";
+            }
             DispatchCore("magnifier_zone", "toggle", (float)MagZone, MagZone == 0 ? "zone_a_gap" : "zone_b_cloud");
         }
         if (_win.Tutor != null && _win.Tutor.CoreClient != null)

@@ -163,15 +163,15 @@ public class StudioOscilloscopeCanvas : CustomDrawElement
     public StudioOscilloscopeCanvas() : base()
     {
         this.Focusable = true;
-        _colScopeBg = ParseUtil.ParseColor("#FF0A111A");
-        _colScopeGrid = ParseUtil.ParseColor("#FF18283B");
-        _colScopeAxis = ParseUtil.ParseColor("#FF47607A");
-        _colActiveWave = ParseUtil.ParseColor("#FF38D9F5");
-        _colActiveGlow = ParseUtil.ParseColor("#4438D9F5");
-        _colRefWave = ParseUtil.ParseColor("#FFF59E38");
-        _colRefGlow = ParseUtil.ParseColor("#40F59E38");
-        _colTextMuted = ParseUtil.ParseColor("#FF94AEC7");
-        _colTeal = ParseUtil.ParseColor("#FF2DD4BF");
+        _colScopeBg = ParseUtil.ParseColor("#FFFEFDFB");
+        _colScopeGrid = ParseUtil.ParseColor("#FFEDE8DF");
+        _colScopeAxis = ParseUtil.ParseColor("#FF9CA6B0");
+        _colActiveWave = ParseUtil.ParseColor("#FF157A8E");
+        _colActiveGlow = ParseUtil.ParseColor("#331D9CB5");
+        _colRefWave = ParseUtil.ParseColor("#FFD97706");
+        _colRefGlow = ParseUtil.ParseColor("#33D97706");
+        _colTextMuted = ParseUtil.ParseColor("#FF5C6670");
+        _colTeal = ParseUtil.ParseColor("#FF0F8B6C");
 
         _liveWave = new float[0];
         _slotAWave = new float[0];
@@ -304,7 +304,7 @@ public class StudioOscilloscopeCanvas : CustomDrawElement
         if (innerW <= 40.0f || innerH <= 40.0f) { return; }
 
         dc.FillRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, _colScopeBg);
-        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF22364C"), 1.2f);
+        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.2f);
 
         // Top header bar with live mode & playback status badge
         string headerTitle = "示波器 · 10 ms";
@@ -320,7 +320,7 @@ public class StudioOscilloscopeCanvas : CustomDrawElement
         {
             headerTitle = "钢尺衰减振动 · 10 ms";
         }
-        dc.DrawText(headerTitle, 18.0f, 12.0f, w - 340.0f, 20.0f, "Droid Sans Fallback", 13.5f, ParseUtil.ParseColor("#FFE8F4FC"));
+        dc.DrawText(headerTitle, 18.0f, 12.0f, w - 340.0f, 20.0f, "Droid Sans Fallback", 13.5f, ParseUtil.ParseColor("#FF1F252B"));
 
         // Compact animated clamped steel-ruler visual (shows strong-to-weak damping!)
         if (CompareMode == 0 && TimbreKind == 3)
@@ -329,8 +329,8 @@ public class StudioOscilloscopeCanvas : CustomDrawElement
             float ry = 10.0f;
             float env = Math.Clampf(RulerEnv, 0.0f, 1.0f);
             float bend = Math.Sinf(PhaseRad * 0.65f) * env * 8.5f;
-            dc.FillRoundedRect(rx, ry, 146.0f, 24.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF102030"));
-            dc.StrokeRoundedRect(rx, ry, 146.0f, 24.0f, 6.0f, 6.0f, env > 0.02f ? _colActiveWave : ParseUtil.ParseColor("#FF334B61"), 1.0f);
+            dc.FillRoundedRect(rx, ry, 146.0f, 24.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FFF9F6F0"));
+            dc.StrokeRoundedRect(rx, ry, 146.0f, 24.0f, 6.0f, 6.0f, env > 0.02f ? _colActiveWave : ParseUtil.ParseColor("#FFD8D1C4"), 1.0f);
             // Desk edge clamp on left
             dc.FillRoundedRect(rx + 6.0f, ry + 7.0f, 20.0f, 10.0f, 2.0f, 2.0f, ParseUtil.ParseColor("#FF6E5338"));
             // Clamped steel ruler blade bending from strong -> weak
@@ -343,19 +343,20 @@ public class StudioOscilloscopeCanvas : CustomDrawElement
             }
             dc.DrawPath(blade, 0.0f, 0.0f, w, h, 0u, ParseUtil.ParseColor("#FFC8E2EE"), 2.0f);
             int pct = (int)(env * 100.0f + 0.5f);
-            dc.DrawText(env > 0.01f ? ("" + pct + "%") : "静止", rx + 92.0f, ry + 5.0f, 48.0f, 15.0f, "Consolas", 10.5f, env > 0.01f ? _colActiveWave : _colTextMuted, HorizontalAlignment.Right, VerticalAlignment.Top);
+            dc.DrawText(env > 0.01f ? ("" + pct + "%") : "静止", rx + 92.0f, ry + 5.0f, 48.0f, 15.0f, "Droid Sans Fallback", 10.5f, env > 0.01f ? _colActiveWave : _colTextMuted, HorizontalAlignment.Right, VerticalAlignment.Top);
         }
 
-        // Status pill on top right
+        // Status pill on top right (warm-paper high contrast)
         string pillTxt = MicLive ? "● 采集中" : (TimbreKind == 3 ? (RulerDecaying ? "● 衰减中" : "● 点钢尺重拨") : (AudioPlaying ? "● 发声中" : "● 待机"));
         uint pillCol = MicLive ? _colTeal : ((AudioPlaying || RulerDecaying) ? _colRefWave : _colActiveWave);
-        dc.FillRoundedRect(w - 186.0f, 10.0f, 168.0f, 24.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF112233"));
-        dc.StrokeRoundedRect(w - 186.0f, 10.0f, 168.0f, 24.0f, 6.0f, 6.0f, pillCol, 1.1f);
+        dc.FillRoundedRect(w - 186.0f, 10.0f, 168.0f, 24.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FFF9F6F0"));
+        dc.StrokeRoundedRect(w - 186.0f, 10.0f, 168.0f, 24.0f, 6.0f, 6.0f, pillCol, 1.2f);
         dc.DrawText(pillTxt, w - 180.0f, 14.0f, 156.0f, 17.0f, "Droid Sans Fallback", 11.0f, pillCol, HorizontalAlignment.Center, VerticalAlignment.Top);
 
-        // Oscilloscope screen bezel
-        dc.FillRoundedRect(padL, padT, innerW, innerH, 8.0f, 8.0f, ParseUtil.ParseColor("#FF0D1724"));
-        dc.StrokeRoundedRect(padL, padT, innerW, innerH, 8.0f, 8.0f, ParseUtil.ParseColor("#FF243B54"), 1.2f);
+        // 3D Wireframe Oscilloscope screen bezel (warm-paper aligned)
+        Wireframe3DApparatus.DrawWireBox3D(dc, padL, padT, innerW, innerH, 10.0f,
+            ParseUtil.ParseColor("#FFFAF8F3"), ParseUtil.ParseColor("#FFECE6DB"), ParseUtil.ParseColor("#FFE0D8CA"),
+            Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
 
         // 10 ms time grid (1 ms per division) + 6 amplitude divisions
         int gx = 1;
@@ -446,7 +447,7 @@ public class StudioOscilloscopeCanvas : CustomDrawElement
             string abLegend = "槽A(青): " + (HasSlotA ? (LabPresetsCatalog.Fmt1(SlotAPitchHz) + "Hz " + LabPresetsCatalog.Fmt1(SlotARmsPct) + "%") : "未录")
                 + "   |   槽B(橙): " + (HasSlotB ? (LabPresetsCatalog.Fmt1(SlotBPitchHz) + "Hz " + LabPresetsCatalog.Fmt1(SlotBRmsPct) + "%") : "未录")
                 + (CompareSummary != "" ? ("   |   " + CompareSummary) : "");
-            dc.DrawText(abLegend, padL, h - 28.0f, innerW, 20.0f, "Droid Sans Fallback", 12.0f, ParseUtil.ParseColor("#FFE8F4FC"), HorizontalAlignment.Center, VerticalAlignment.Top);
+            dc.DrawText(abLegend, padL, h - 28.0f, innerW, 20.0f, "Droid Sans Fallback", 12.0f, ParseUtil.ParseColor("#FF1F252B"), HorizontalAlignment.Center, VerticalAlignment.Top);
             return;
         }
 

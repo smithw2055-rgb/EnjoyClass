@@ -1,0 +1,753 @@
+{
+  "schemaVersion": "2.0",
+  "subject": "physics",
+  "grade": 8,
+  "semester": "Spring",
+  "chapterId": 6,
+  "chapterName": "物质的物理属性",
+  "patterns": [
+    {
+      "id": "phy_pat_ch06_01_mass_balance",
+      "subject": "physics",
+      "chapterId": 6,
+      "title": "质量固有属性与托盘天平规范读数",
+      "examTag": "八下期中高频 · 选择/填空/实验",
+      "frequency": "高频",
+      "scoreRange": "2–4分",
+      "conceptIds": [
+        "phy_prop_mass"
+      ],
+      "examPointIds": [
+        "phy_ep_06_mass_balance"
+      ],
+      "misconceptionTags": [
+        "M_PROP_MASS_INVARIANT"
+      ],
+      "triggerKeywords": [
+        "质量",
+        "月球",
+        "失重",
+        "熔化",
+        "捏成",
+        "左码右物",
+        "游码",
+        "砝码磨损"
+      ],
+      "modelStrategy": "先定性判断质量是否改变（只看所含物质多少，不随形状、物态、位置变化）；天平读数一律用左盘质量 = 右盘质量 + 游码左端刻度，左码右物时反解 m_物 = m_码 − m_游；砝码磨损使实际质量变小，读数偏大。",
+      "commonTraps": [
+        "把太空失重或月球重力减小当成质量减小或归零",
+        "读游码时误读右侧边缘刻度而非左侧边缘刻度",
+        "左码右物时仍直接把砝码与游码相加",
+        "混淆砝码生锈（实际变重→读数偏小）与砝码磨损（实际变轻→读数偏大）"
+      ],
+      "scoringPoints": [
+        "明确质量不随形状、物态和位置改变",
+        "写出左盘质量 = 右盘质量 + 游码示数的平衡等式",
+        "准确区分质量单位 kg/g 与重力单位 N"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 6,
+        "subMode": 0,
+        "labId": "ch06_balance_measure",
+        "label": "6.1 托盘天平与地月质量不变性对照台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch06_01_v1",
+          "tier": "basic",
+          "stem": "宇航员把一块质量为 6 kg 的岩石从地球带到月球（取地球 g = 10 N/kg，月球表面引力约为地球的 1/6），下列说法正确的是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "质量变成 1 kg，重力变成 10 N",
+              "outcome": "fail",
+              "misconceptionTag": "M_PROP_MASS_INVARIANT",
+              "diagnostic": "错将重力减为 1/6 当成质量也减为 1/6；质量是物体所含物质的多少，不随位置改变。"
+            },
+            {
+              "key": "B",
+              "text": "质量仍为 6 kg，重力仍为 60 N",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "漏读月球引力约为地球 1/6 的条件，重力与引力环境有关，会减小到约 10 N。"
+            },
+            {
+              "key": "C",
+              "text": "质量仍为 6 kg，重力减小到约 10 N",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：质量固有不变仍为 6 kg；地球重力 G_地 = 6 × 10 = 60 N，月球重力约 60/6 = 10 N。"
+            },
+            {
+              "key": "D",
+              "text": "质量变成 0 kg，重力变成 10 N",
+              "outcome": "fail",
+              "misconceptionTag": "M_PROP_MASS_INVARIANT",
+              "diagnostic": "误以为离开地球就没有质量，物体只要由物质组成，质量就不可能为 0。"
+            }
+          ],
+          "solutionSummary": "质量是物体的固有属性，从地球移到月球仍为 6 kg；重力 G = mg，地球上为 60 N，月球上约 1/6 即 10 N。",
+          "scoringPoints": [
+            "质量保持 6 kg 不变（1分）",
+            "算出地球重力 60 N 及月球重力约 10 N（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch06_01_v2",
+          "tier": "medium",
+          "stem": "小明用已调平的托盘天平测石块质量时，误将石块放在右盘、砝码放在左盘。平衡时左盘有 50 g、20 g、5 g 砝码各一个，游码左端对准 2.4 g 刻度（游码宽占 0.2 g），则石块的真实质量是？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "72.6 g",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：由左盘 = 右盘 + 游码得 75 = m_物 + 2.4，故 m_物 = 75 − 2.4 = 72.6 g。"
+            },
+            {
+              "key": "B",
+              "text": "77.6 g",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "既弄反了左码右物加减符号，又误读了游码右端刻度 2.6 g。"
+            },
+            {
+              "key": "C",
+              "text": "77.4 g",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "按正常“左物右码”直接相加 75 + 2.4 = 77.4 g，忽略了游码相当于加在右盘石块一侧。"
+            },
+            {
+              "key": "D",
+              "text": "72.4 g",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "游码应读左侧边缘 2.4 g，误读成右侧边缘 2.6 g 导致 75 − 2.6 = 72.4 g。"
+            }
+          ],
+          "solutionSummary": "左码右物时仍满足天平平衡关系 m_左 = m_右 + m_游，即 50 + 20 + 5 = m_物 + 2.4，解得 m_物 = 72.6 g。",
+          "scoringPoints": [
+            "列出 75 g = m_物 + 2.4 g（1分）",
+            "游码读左端 2.4 g 并得出 72.6 g（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch06_01_v3",
+          "tier": "challenge",
+          "stem": "一架调平的托盘天平配套有一个标称 50 g 但磨损缺失 2 g 金属的砝码（实际质量 48 g）。小明按“左物右码”用该砝码和游码测一金属块，平衡时游码左端在 3.0 g 处，则该金属块的实际质量与小明读出值相比如何？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "实际质量 51.0 g，读数准确无误差",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "忽略了实验者只能看到砝码表面标注的“50 g”，因此读出值为 53.0 g 存在 2.0 g 偏差。"
+            },
+            {
+              "key": "B",
+              "text": "实际质量 53.0 g，读数偏小 2.0 g",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "把“砝码磨损”当成“砝码生锈”，误以为实际质量比标称值重。"
+            },
+            {
+              "key": "C",
+              "text": "实际质量 45.0 g，读数偏大 8.0 g",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "错误地用 48 − 3.0 计算，左物右码时游码应与砝码质量相加。"
+            },
+            {
+              "key": "D",
+              "text": "实际质量 51.0 g，读数偏大 2.0 g",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：实际平衡 m_物 = 48 + 3.0 = 51.0 g，而小明按标称值读作 50 + 3.0 = 53.0 g，偏大 2.0 g。"
+            }
+          ],
+          "solutionSummary": "磨损后砝码实际仅 48 g，故物块实际质量 m_真 = 48 g + 3.0 g = 51.0 g；但读数仍按标称 50 g 计为 53.0 g，偏大 2.0 g。",
+          "scoringPoints": [
+            "算出真实质量 48 + 3.0 = 51.0 g（2分）",
+            "算出读出值 53.0 g 并判断偏大 2.0 g（1分）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch06_02_density_mv",
+      "subject": "physics",
+      "chapterId": 6,
+      "title": "m-V 图像斜率辨析、容器截距与气体密度",
+      "examTag": "八下期中必考 · 图像/计算",
+      "frequency": "高频",
+      "scoreRange": "4–6分",
+      "conceptIds": [
+        "phy_prop_density"
+      ],
+      "examPointIds": [
+        "phy_ep_06_density_mv"
+      ],
+      "misconceptionTags": [
+        "M_PROP_DENSITY_FORMULA"
+      ],
+      "triggerKeywords": [
+        "m-V",
+        "图像",
+        "斜率",
+        "容器质量",
+        "截距",
+        "钢瓶",
+        "氧气",
+        "切半"
+      ],
+      "modelStrategy": "先看纵轴截距：过原点时斜率 k = m/V = ρ；不过原点时截距 m₀ 为空杯质量，密度必须用 Δm/ΔV 计算！固体切半 m、V 同变密度不变；钢瓶气体放气 V 不变密度按质量比例减小。",
+      "commonTraps": [
+        "忽略 m-V 图像纵轴截距（空容器质量），直接用某一点的 m/V 算液体密度",
+        "把气体放出一半误当成固体切半，错判密度不变",
+        "混淆 g/cm³ 与 kg/m³ 的换算倍率（1 g/cm³ = 10³ kg/m³）"
+      ],
+      "scoringPoints": [
+        "准确读取图像坐标点及纵轴截距 m₀",
+        "列出 ρ = Δm / ΔV 并完成 g/cm³ 与 kg/m³ 换算",
+        "判断气体质量变化时先锁定容积 V 是否恒定"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 6,
+        "subMode": 1,
+        "labId": "ch06_density_cut",
+        "label": "6.2 激光切割与 m-V 斜率点阵台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch06_02_v1",
+          "tier": "basic",
+          "stem": "如图所示是甲、乙两种实心物质的 m-V 图像。当体积均为 20 cm³ 时，甲的质量为 40 g，乙的质量为 10 g。关于甲、乙密度的说法正确的是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": {
+            "kind": "mv_plot",
+            "params": {
+              "vMax": 30,
+              "mMax": 60,
+              "series": [
+                {
+                  "name": "甲",
+                  "slope": 2.0,
+                  "color": "#38bdf8"
+                },
+                {
+                  "name": "乙",
+                  "slope": 0.5,
+                  "color": "#f59e0b"
+                }
+              ],
+              "dashedPoint": {
+                "v": 20,
+                "mA": 40,
+                "mB": 10
+              }
+            },
+            "caption": "甲、乙两种物质的 m-V 图像（V=20 cm³ 时 m甲=40 g、m乙=10 g）"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "ρ_甲 = 2.0 kg/m³，且 ρ_甲 : ρ_乙 = 4 : 1",
+              "outcome": "fail",
+              "misconceptionTag": "UNIT_ERROR",
+              "diagnostic": "未将 g/cm³ 换算成 kg/m³，漏乘换算系数 10³。"
+            },
+            {
+              "key": "B",
+              "text": "ρ_甲 = 2.0×10³ kg/m³，且 ρ_甲 : ρ_乙 = 4 : 1",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：ρ_甲 = 40/20 = 2.0 g/cm³ = 2.0×10³ kg/m³，ρ_乙 = 10/20 = 0.5 g/cm³，比值 4 : 1。"
+            },
+            {
+              "key": "C",
+              "text": "ρ_甲 = 0.5×10³ kg/m³，且 ρ_甲 : ρ_乙 = 1 : 4",
+              "outcome": "fail",
+              "misconceptionTag": "M_PROP_DENSITY_FORMULA",
+              "diagnostic": "错把公式当成 V/m，导致斜率越大反而算出密度越小。"
+            },
+            {
+              "key": "D",
+              "text": "甲、乙密度都随体积增大而增大",
+              "outcome": "fail",
+              "misconceptionTag": "M_PROP_DENSITY_FORMULA",
+              "diagnostic": "过原点的直线斜率恒定，说明同种物质的密度不随体积改变。"
+            }
+          ],
+          "solutionSummary": "ρ_甲 = 40 g / 20 cm³ = 2.0 g/cm³ = 2.0×10³ kg/m³；ρ_乙 = 10 g / 20 cm³ = 0.5 g/cm³，故 ρ_甲 : ρ_乙 = 4 : 1。",
+          "scoringPoints": [
+            "分别算出 ρ_甲 = 2.0 g/cm³ 与 ρ_乙 = 0.5 g/cm³（1分）",
+            "正确换算 2.0×10³ kg/m³ 并求出 4:1（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch06_02_v2",
+          "tier": "medium",
+          "stem": "用量杯盛装某未知液体，测得液体与量杯的总质量 m 与液体体积 V 的关系如图所示（过 (20 cm³, 44 g) 和 (50 cm³, 80 g) 两点），则量杯质量 m₀ 和液体密度 ρ_液 分别是？",
+          "explicitG": "",
+          "diagramSpec": {
+            "kind": "mv_plot",
+            "params": {
+              "vMax": 60,
+              "mMax": 100,
+              "series": [
+                {
+                  "name": "液体+量杯",
+                  "slope": 1.2,
+                  "intercept": 20,
+                  "color": "#22c55e"
+                }
+              ],
+              "dashedPoint": {
+                "v": 50,
+                "mA": 80,
+                "v0": 20,
+                "m0": 44
+              }
+            },
+            "caption": "液体与量杯总质量 m 随液体体积 V 变化图像"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "m₀ = 20 g，ρ_液 = 2.2 g/cm³",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "直接用 44/20 = 2.2 g/cm³ 算密度，误把量杯质量 20 g 也算进了液体质量。"
+            },
+            {
+              "key": "B",
+              "text": "m₀ = 0 g，ρ_液 = 1.6 g/cm³",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "忽略图像纵轴截距不为 0，错误用 80/50 = 1.6 g/cm³ 求解。"
+            },
+            {
+              "key": "C",
+              "text": "m₀ = 24 g，ρ_液 = 1.0 g/cm³",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "Δm = 80 − 44 = 36 g，ΔV = 50 − 20 = 30 cm³，误算斜率导致截距也出错。"
+            },
+            {
+              "key": "D",
+              "text": "m₀ = 20 g，ρ_液 = 1.2 g/cm³",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：ρ_液 = (80−44)/(50−20) = 36/30 = 1.2 g/cm³；m₀ = 44 − 1.2×20 = 20 g。"
+            }
+          ],
+          "solutionSummary": "利用两点增量求斜率：ρ_液 = Δm/ΔV = (80−44)/(50−20) = 36/30 = 1.2 g/cm³；代入 (20, 44) 得 m₀ = 44 − 20×1.2 = 20 g。",
+          "scoringPoints": [
+            "写出 ρ = (m₂−m₁)/(V₂−V₁) = 1.2 g/cm³（2分）",
+            "代回求空杯质量 m₀ = 20 g（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch06_02_v3",
+          "tier": "challenge",
+          "stem": "一个钢瓶内充有密度为 6 kg/m³ 的氧气。若先在抢救中用去了瓶内氧气的 2/3 质量，随后又将瓶中剩余氧气全部压缩转移至另一个容积仅为原钢瓶 1/2 的小钢瓶中，则此时小钢瓶内氧气的密度是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "6 kg/m³",
+              "outcome": "fail",
+              "misconceptionTag": "M_PROP_DENSITY_FORMULA",
+              "diagnostic": "误套用“同种物质密度永不改变”的结论，忽略气体可以压缩且充满整个容器。"
+            },
+            {
+              "key": "B",
+              "text": "2 kg/m³",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "只算了第一步用去 2/3 质量后的密度 2 kg/m³，漏做了第二步压缩至原容积 1/2。"
+            },
+            {
+              "key": "C",
+              "text": "4 kg/m³",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：剩余质量 m' = m/3，体积变为 V' = V/2，故 ρ'' = (m/3)/(V/2) = (2/3)ρ = 4 kg/m³。"
+            },
+            {
+              "key": "D",
+              "text": "1 kg/m³",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "把体积缩小为 1/2 错当成密度也再除以 2，实际 V 在分母上应使密度翻倍。"
+            }
+          ],
+          "solutionSummary": "第一步用去 2/3 后质量剩 m/3、原容积 V 不变，ρ' = 2 kg/m³；第二步转移进容积 V/2 的小瓶，气体充满小瓶故 ρ'' = (m/3)/(V/2) = 4 kg/m³。",
+          "scoringPoints": [
+            "求出剩余质量为 m/3（1分）",
+            "代入新容积 V/2 得 ρ'' = 4 kg/m³（2分）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch06_03_density_error",
+      "subject": "physics",
+      "chapterId": 6,
+      "title": "测固/液体密度实验步骤与误差方向分析",
+      "examTag": "八下期末实验必考 · 选择/探究",
+      "frequency": "高频",
+      "scoreRange": "4–6分",
+      "conceptIds": [
+        "phy_prop_density_app"
+      ],
+      "examPointIds": [
+        "phy_ep_06_density_error"
+      ],
+      "misconceptionTags": [
+        "M_PROP_DENSITY_ERROR"
+      ],
+      "triggerKeywords": [
+        "水膜",
+        "气泡",
+        "残液",
+        "杯壁",
+        "吸水",
+        "先排后称",
+        "偏大",
+        "偏小"
+      ],
+      "modelStrategy": "所有密度误差题一律写死 ρ_测 = m_测 / V_测：逐项排查哪一个量有误差及方向，分子 m_测 偏大或分母 V_测 偏小均使 ρ_测 偏大；反之均使 ρ_测 偏小。",
+      "commonTraps": [
+        "凭感觉认为“石块湿了密度就小”而未分析 m_测 处于分子",
+        "测盐水时混淆“先测空杯再倒出”与“倒出前后总质量差”两种方案",
+        "忽视吸水石块吸走部分水会导致排水/溢水体积读数 V_测 偏小"
+      ],
+      "scoringPoints": [
+        "指出偏差落在分子 m_测 还是分母 V_测",
+        "准确判定偏大或偏小并给出改进方案（如先称后排、倒出前后作差）"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 6,
+        "subMode": 2,
+        "labId": "ch06_density_error",
+        "label": "6.3 测密度顺序颠倒水膜误差显微台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch06_03_v1",
+          "tier": "basic",
+          "stem": "小明测小石块密度时，先用排水法测出体积 V，再捞出表面附有水膜的石块直接放到天平上称出质量 m，则算出的石块密度与真值相比？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "偏大，因为水膜使分子 m_测 偏大",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：V_测 准确，表面水膜使 m_测 > m_真，故 ρ_测 = m_测 / V_测 偏大。"
+            },
+            {
+              "key": "B",
+              "text": "完全准确，水膜质量可忽略",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "水膜附着量在实验室小石块测量中可达 1–2 g，会引入数个百分点的系统偏大误差。"
+            },
+            {
+              "key": "C",
+              "text": "偏小，因为石块变湿密度变小",
+              "outcome": "fail",
+              "misconceptionTag": "M_PROP_DENSITY_ERROR",
+              "diagnostic": "石块本身密度不变，水膜额外增加的是称量出的质量 m_测，它在公式分子上。"
+            },
+            {
+              "key": "D",
+              "text": "偏小，因为捞出时带走水使 V_测 偏大",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "测体积在捞出之前已经完成读数，捞出水膜不影响先前的 V_测。"
+            }
+          ],
+          "solutionSummary": "体积先测准确，后捞出称重时水膜使质量测量值偏大，由 ρ = m/V 可知结果偏大；改进方案为先称干石块质量再排水测体积。",
+          "scoringPoints": [
+            "说明 m_测 偏大且 V_测 不变（1分）",
+            "判定密度偏大（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch06_03_v2",
+          "tier": "medium",
+          "stem": "小明测盐水密度（已知盐水真实密度 1.1 g/cm³）：先测空烧杯质量 40 g，倒入盐水后总质量 106 g，再将盐水尽量倒入量筒读体积为 55 cm³（杯壁残留少量盐水）。则小明算出的盐水密度及偏差是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "1.0 g/cm³，结果偏小",
+              "outcome": "fail",
+              "misconceptionTag": "M_PROP_DENSITY_ERROR",
+              "diagnostic": "误以为杯壁挂水让质量偏小，实际质量 m_液 是倒出前测的总质量差，未扣除杯壁残留。"
+            },
+            {
+              "key": "B",
+              "text": "1.2 g/cm³，结果偏大",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：代入 m_液 = 106 − 40 = 66 g，V_测 = 55 cm³，得 ρ_测 = 66/55 = 1.2 g/cm³ > 1.1 g/cm³（偏大）。"
+            },
+            {
+              "key": "C",
+              "text": "1.1 g/cm³，刚好准确",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "杯壁残留 5 cm³ 未进入量筒，忽略残留量直接套用了真实密度值。"
+            },
+            {
+              "key": "D",
+              "text": "1.93 g/cm³，结果偏大",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "计算时忘了减去空烧杯质量 40 g，误用 106/55 ≈ 1.93 g/cm³。"
+            }
+          ],
+          "solutionSummary": "m_液 = 106 g − 40 g = 66 g，V_测 = 55 cm³，故 ρ_测 = 66/55 = 1.2 g/cm³，比真值 1.1 g/cm³ 偏大；改进方法为倒出部分盐水后立即测剩余杯总质量。",
+          "scoringPoints": [
+            "正确算得 m_液 = 66 g（1分）",
+            "计算 66/55 = 1.2 g/cm³ 并判断偏大（2分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch06_03_v3",
+          "tier": "challenge",
+          "stem": "用天平和装满水的溢水杯测一块干燥多孔石块的密度（石块放入水中体积不变，但会吸收 4 cm³ 的水）。已知石块干重 50 g、真实几何体积 24 cm³，则由溢出的水体积算出的石块密度是多少、与真实密度相比如何？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "2.08 g/cm³，结果准确",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "直接用干重除以真实体积 50/24 ≈ 2.08 g/cm³，忽略了吸水会使溢出水体积少 4 cm³。"
+            },
+            {
+              "key": "B",
+              "text": "2.5 g/cm³，结果偏大",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：实际溢出水 V_溢 = 24 − 4 = 20 cm³，ρ_测 = 50/20 = 2.5 g/cm³，大于真值 2.08 g/cm³（偏大）。"
+            },
+            {
+              "key": "C",
+              "text": "1.79 g/cm³，结果偏小",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "把吸水体积错误地加到了 24 cm³ 上（50/28 ≈ 1.79），实际吸水使溢出杯外的水减少。"
+            },
+            {
+              "key": "D",
+              "text": "2.7 g/cm³，结果偏大",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "方向判断正确（偏大），但算错 50/20 的商值（正确结果为 2.5 g/cm³）。"
+            }
+          ],
+          "solutionSummary": "石块吸水 4 cm³ 后，排出溢水杯的水量 V_测 = 24 − 4 = 20 cm³（分母偏小），故 ρ_测 = 50 / 20 = 2.5 g/cm³ > ρ_真 ≈ 2.08 g/cm³，结果偏大。",
+          "scoringPoints": [
+            "求得实际溢水体积 V_溢 = 20 cm³（1分）",
+            "算出 ρ_测 = 2.5 g/cm³（1分）",
+            "对比真值判定偏大（1分）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch06_04_density_attr",
+      "subject": "physics",
+      "chapterId": 6,
+      "title": "物理属性工程选材与空心/混合密度计算",
+      "examTag": "八下期中高频 · 选择/计算",
+      "frequency": "中频",
+      "scoreRange": "2–4分",
+      "conceptIds": [
+        "phy_prop_attributes",
+        "phy_prop_density_app"
+      ],
+      "examPointIds": [
+        "phy_ep_06_density_attr"
+      ],
+      "misconceptionTags": [
+        "M_PROP_DENSITY_FORMULA"
+      ],
+      "triggerKeywords": [
+        "物理属性",
+        "空心",
+        "实心",
+        "注满水",
+        "等体积混合",
+        "等质量混合"
+      ],
+      "modelStrategy": "工程选材按需求矩阵逐项匹配（密度/硬度/弹性/导电/导热/磁性）；判断空心一律比较 V_物 与 V_实 = m/ρ；等体积混合 ρ = (ρ₁+ρ₂)/2，等质量混合 ρ = 2ρ₁ρ₂/(ρ₁+ρ₂)（调和平均小于算术平均）。",
+      "commonTraps": [
+        "空心注满液体时忘记加注水质量 ρ_水·V_空",
+        "等质量混合液体时误用算术平均值 (ρ₁+ρ₂)/2",
+        "把“铝合金外壳密度小”误当成“质量一定小”（未说明等体积）"
+      ],
+      "scoringPoints": [
+        "空心题准确算出 V_实 = m/ρ 与 V_空 = V_总 − V_实",
+        "混合密度题先设等体积 V 或等质量 m 再写总质量 ÷ 总体积"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 6,
+        "subMode": 3,
+        "labId": "bench_204",
+        "label": "6.4 物质的物理属性选材台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch06_04_v1",
+          "tier": "basic",
+          "stem": "下列工程用材选择与其所利用的物理属性对应完全正确的一组是？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "电线芯用铜——利用铜的绝缘性",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "电线芯利用的是铜优良的导电性，外皮塑料才利用绝缘性。"
+            },
+            {
+              "key": "B",
+              "text": "航空机身用铝合金——利用铝合金密度大",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "航空器减重需在同等体积下质量更小，利用的是铝合金密度小的属性。"
+            },
+            {
+              "key": "C",
+              "text": "玻璃刀刀头用金刚石——利用金刚石弹性好",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "玻璃刀切割玻璃利用的是金刚石自然界中极高的硬度。"
+            },
+            {
+              "key": "D",
+              "text": "高压锅手柄用胶木——利用胶木导热性差",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：胶木导热性差（隔热），可防止拿锅时烫伤手。"
+            }
+          ],
+          "solutionSummary": "胶木导热差防烫手；电线芯用铜导电；金刚石硬度高；航空铝合金密度小且强度高。",
+          "scoringPoints": [
+            "准确对应胶木隔热（导热性差）属性（2分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch06_04_v2",
+          "tier": "medium",
+          "stem": "一个铜球的质量为 178 g，体积为 30 cm³（已知 ρ_铜 = 8.9 g/cm³，ρ_水 = 1.0 g/cm³）。下列说法正确的是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "该铜球是实心的，平均密度 8.9 g/cm³",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "实心铜体积仅 V_实 = 178 / 8.9 = 20 cm³ < 30 cm³，故必为空心。"
+            },
+            {
+              "key": "B",
+              "text": "空心部分体积为 20 cm³，注满水后总质量为 198 g",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "混淆了实心铜体积 V_实 = 20 cm³ 与空心体积 V_空 = 10 cm³。"
+            },
+            {
+              "key": "C",
+              "text": "空心部分体积为 10 cm³，注满水后总质量为 188 g",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：V_空 = 30 − 20 = 10 cm³，m_水 = 1.0 × 10 = 10 g，总质量 = 178 + 10 = 188 g。"
+            },
+            {
+              "key": "D",
+              "text": "空心部分体积为 10 cm³，注满水后总质量为 178 g",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "漏加了注入空腔内的 10 g 水的质量。"
+            }
+          ],
+          "solutionSummary": "V_实 = 178 g / 8.9 g/cm³ = 20 cm³ < 30 cm³，所以为空心，V_空 = 10 cm³；注满水后 m_总 = 178 + 10×1.0 = 188 g。",
+          "scoringPoints": [
+            "算出 V_实 = 20 cm³ 判空心（1分）",
+            "算出 V_空 = 10 cm³ 与 m_总 = 188 g（2分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch06_04_v3",
+          "tier": "challenge",
+          "stem": "将密度为 ρ_A = 0.8 g/cm³ 的液体 A 与密度为 ρ_B = 1.2 g/cm³ 的液体 B 分别进行“等体积混合”和“等质量混合”（忽略混合前后总体积变化），则两次混合液的密度 ρ₁（等体积）和 ρ₂（等质量）分别为？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "ρ₁ = 1.0 g/cm³，ρ₂ = 0.96 g/cm³",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：等体积 ρ₁ = (0.8+1.2)/2 = 1.0 g/cm³；等质量 ρ₂ = 2m/(m/0.8+m/1.2) = 1.92/2.0 = 0.96 g/cm³。"
+            },
+            {
+              "key": "B",
+              "text": "ρ₁ = 0.96 g/cm³，ρ₂ = 1.0 g/cm³",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "算对了两个数值但把等体积与等质量对应的结果写反了。"
+            },
+            {
+              "key": "C",
+              "text": "ρ₁ = 1.0 g/cm³，ρ₂ = 1.04 g/cm³",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "ρ₂ = 2ρ_A ρ_B / (ρ_A + ρ_B) = 1.92 / 2.0 = 0.96 g/cm³，计算出错且违背 ρ₂ < ρ₁ 规律。"
+            },
+            {
+              "key": "D",
+              "text": "ρ₁ = 1.0 g/cm³，ρ₂ = 1.0 g/cm³",
+              "outcome": "fail",
+              "misconceptionTag": "M_PROP_DENSITY_FORMULA",
+              "diagnostic": "等质量混合时密度较小的液体 A 占更大体积，不能用算术平均值 (0.8+1.2)/2。"
+            }
+          ],
+          "solutionSummary": "设等体积均为 V：ρ₁ = (0.8V+1.2V)/(2V) = 1.0 g/cm³；设等质量均为 m：ρ₂ = 2m / (m/0.8 + m/1.2) = 2 / (1.25 + 0.8333) = 0.96 g/cm³。",
+          "scoringPoints": [
+            "求出等体积 ρ₁ = 1.0 g/cm³（1分）",
+            "列等质量公式求出 ρ₂ = 0.96 g/cm³（2分）"
+          ]
+        }
+      ]
+    }
+  ]
+}

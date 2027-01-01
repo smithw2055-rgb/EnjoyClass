@@ -170,8 +170,8 @@ public class BenchSurface
     }
     public static void Draw(DrawingContext dc, float w, float h)
     {
-        dc.FillRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, ParseUtil.ParseColor("#FF101E2D"));
-        uint grid = ParseUtil.ParseColor("#30345268");
+        dc.FillRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, ParseUtil.ParseColor("#FFFEFDFB"));
+        uint grid = ParseUtil.ParseColor("#FFEDE8DF");
         float x = 24.0f;
         while (x < w - 4.0f)
         {
@@ -184,13 +184,14 @@ public class BenchSurface
             dc.DrawLine(4.0f, y, w - 4.0f, y, grid, 1.0f);
             y = y + 36.0f;
         }
+        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.0f);
     }
 
     public static void DrawBlueprint(DrawingContext dc, float w, float h)
     {
-        dc.FillRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF0A111A"));
-        uint majorCol = ParseUtil.ParseColor("#2234526E");
-        uint dotCol = ParseUtil.ParseColor("#384B6E8F");
+        dc.FillRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FFFEFDFB"));
+        uint majorCol = ParseUtil.ParseColor("#FFEDE8DF");
+        uint dotCol = ParseUtil.ParseColor("#FFD5CCC0");
         float step = 40.0f;
         float x = step;
         while (x < w - 4.0f)
@@ -215,7 +216,7 @@ public class BenchSurface
             }
             gx = gx + step;
         }
-        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF22364C"), 1.2f);
+        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.2f);
     }
 }
 

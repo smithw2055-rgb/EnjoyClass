@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "2.0",
   "grade": 8,
   "semester": "Fall",
   "concepts": [
@@ -7,8 +7,12 @@
       "id": "phy_sound_pitch_loudness",
       "name": "音调、响度与音色",
       "domain": "声与光",
-      "stdCodes": ["MOE2022:2.3.2"],
-      "misconceptionTags": ["M_SOUND_PITCH_LOUDNESS"],
+      "stdCodes": [
+        "MOE2022:2.3.2"
+      ],
+      "misconceptionTags": [
+        "M_SOUND_PITCH_LOUDNESS"
+      ],
       "mathLinks": [
         {
           "id": "math_wave_axes",
@@ -21,8 +25,13 @@
       "id": "phy_sound_propagation",
       "name": "声音的产生与传播",
       "domain": "声与光",
-      "stdCodes": ["MOE2022:2.3.1"],
-      "misconceptionTags": ["M_SOUND_SPEED_LOUDNESS", "M_SOUND_STOP_VIBRATION"],
+      "stdCodes": [
+        "MOE2022:2.3.1"
+      ],
+      "misconceptionTags": [
+        "M_SOUND_SPEED_LOUDNESS",
+        "M_SOUND_STOP_VIBRATION"
+      ],
       "mathLinks": [
         {
           "id": "math_ratio_svt",
@@ -35,8 +44,12 @@
       "id": "phy_opt_rectilinear",
       "name": "光的直线传播与小孔成像",
       "domain": "声与光",
-      "stdCodes": ["MOE2022:2.3.3"],
-      "misconceptionTags": ["M_OPT_SHADOW_IMAGE"],
+      "stdCodes": [
+        "MOE2022:2.3.3"
+      ],
+      "misconceptionTags": [
+        "M_OPT_SHADOW_IMAGE"
+      ],
       "mathLinks": [
         {
           "id": "math_similar_triangle",
@@ -49,8 +62,12 @@
       "id": "phy_opt_reflection",
       "name": "光的反射定律",
       "domain": "声与光",
-      "stdCodes": ["MOE2022:2.3.3"],
-      "misconceptionTags": ["M_OPT_REFLECT_ANGLE"],
+      "stdCodes": [
+        "MOE2022:2.3.3"
+      ],
+      "misconceptionTags": [
+        "M_OPT_REFLECT_ANGLE"
+      ],
       "mathLinks": [
         {
           "id": "math_complementary_angle",
@@ -63,8 +80,12 @@
       "id": "phy_opt_plane_mirror",
       "name": "平面镜成像特点",
       "domain": "声与光",
-      "stdCodes": ["MOE2022:2.3.4"],
-      "misconceptionTags": ["M_OPT_MIRROR_SIZE"],
+      "stdCodes": [
+        "MOE2022:2.3.4"
+      ],
+      "misconceptionTags": [
+        "M_OPT_MIRROR_SIZE"
+      ],
       "mathLinks": [
         {
           "id": "math_symmetry_visual_angle",
@@ -77,8 +98,12 @@
       "id": "phy_opt_dispersion",
       "name": "光的色散与物体的颜色",
       "domain": "声与光",
-      "stdCodes": ["MOE2022:2.3.6"],
-      "misconceptionTags": ["M_OPT_COLOR_DISPERSION"],
+      "stdCodes": [
+        "MOE2022:2.3.6"
+      ],
+      "misconceptionTags": [
+        "M_OPT_COLOR_DISPERSION"
+      ],
       "mathLinks": [
         {
           "id": "math_rgb_set_filter",
@@ -91,8 +116,12 @@
       "id": "phy_opt_refraction",
       "name": "光的折射规律",
       "domain": "声与光",
-      "stdCodes": ["MOE2022:2.3.3"],
-      "misconceptionTags": ["M_OPT_REFRACT_ALWAYS_NORMAL"],
+      "stdCodes": [
+        "MOE2022:2.3.3"
+      ],
+      "misconceptionTags": [
+        "M_OPT_REFRACT_ALWAYS_NORMAL"
+      ],
       "mathLinks": [
         {
           "id": "math_angle_inequality",
@@ -105,8 +134,13 @@
       "id": "phy_lens_imaging",
       "name": "凸透镜成像规律",
       "domain": "声与光",
-      "stdCodes": ["MOE2022:2.3.5"],
-      "misconceptionTags": ["M_LENS_HALF_BLOCK", "M_LENS_VIRTUAL_UNSEEN"],
+      "stdCodes": [
+        "MOE2022:2.3.5"
+      ],
+      "misconceptionTags": [
+        "M_LENS_HALF_BLOCK",
+        "M_LENS_VIRTUAL_UNSEEN"
+      ],
       "mathLinks": [
         {
           "id": "math_ray_bundle",
@@ -124,8 +158,12 @@
       "id": "phy_phase_vapor_condense",
       "name": "汽化与液化",
       "domain": "物质的形态和变化",
-      "stdCodes": ["MOE2022:1.1.3"],
-      "misconceptionTags": ["M_PHASE_WHITE_GAS"],
+      "stdCodes": [
+        "MOE2022:1.1.3"
+      ],
+      "misconceptionTags": [
+        "M_PHASE_WHITE_GAS"
+      ],
       "mathLinks": [
         {
           "id": "math_control_variable_rate",
@@ -138,8 +176,12 @@
       "id": "phy_phase_melting",
       "name": "晶体熔化与凝固图像",
       "domain": "物质的形态和变化",
-      "stdCodes": ["MOE2022:1.1.3"],
-      "misconceptionTags": ["M_PHASE_TEMP_RISE"],
+      "stdCodes": [
+        "MOE2022:1.1.3"
+      ],
+      "misconceptionTags": [
+        "M_PHASE_TEMP_RISE"
+      ],
       "mathLinks": [
         {
           "id": "math_piecewise_plateau",
@@ -152,8 +194,12 @@
       "id": "phy_phase_boiling",
       "name": "液体沸腾条件",
       "domain": "物质的形态和变化",
-      "stdCodes": ["MOE2022:1.1.3"],
-      "misconceptionTags": ["M_PHASE_BOIL_AT_100"],
+      "stdCodes": [
+        "MOE2022:1.1.3"
+      ],
+      "misconceptionTags": [
+        "M_PHASE_BOIL_AT_100"
+      ],
       "mathLinks": [
         {
           "id": "math_temp_diff_zero",
@@ -166,8 +212,12 @@
       "id": "phy_motion_avg_speed",
       "name": "速度与平均速度",
       "domain": "机械运动",
-      "stdCodes": ["MOE2022:2.2.2"],
-      "misconceptionTags": ["M_MOTION_AVG_SPEED"],
+      "stdCodes": [
+        "MOE2022:2.2.2"
+      ],
+      "misconceptionTags": [
+        "M_MOTION_AVG_SPEED"
+      ],
       "mathLinks": [
         {
           "id": "math_weighted_ratio",
@@ -180,8 +230,12 @@
       "id": "phy_motion_st_vt_graph",
       "name": "s-t 与 v-t 运动图像",
       "domain": "机械运动",
-      "stdCodes": ["MOE2022:2.2.2"],
-      "misconceptionTags": ["M_MOTION_GRAPH_CONFUSE"],
+      "stdCodes": [
+        "MOE2022:2.2.2"
+      ],
+      "misconceptionTags": [
+        "M_MOTION_GRAPH_CONFUSE"
+      ],
       "mathLinks": [
         {
           "id": "math_coord_slope",
@@ -194,7 +248,9 @@
       "id": "phy_sound_noise",
       "name": "噪声及其控制",
       "domain": "声与光",
-      "stdCodes": ["MOE2022:2.3.2"],
+      "stdCodes": [
+        "MOE2022:2.3.2"
+      ],
       "misconceptionTags": [],
       "mathLinks": [
         {
@@ -208,7 +264,9 @@
       "id": "phy_sound_spectrum",
       "name": "人耳听不到的声音",
       "domain": "声与光",
-      "stdCodes": ["MOE2022:2.3.2"],
+      "stdCodes": [
+        "MOE2022:2.3.2"
+      ],
       "misconceptionTags": [],
       "mathLinks": [
         {
@@ -222,7 +280,9 @@
       "id": "phy_lens_types",
       "name": "透镜",
       "domain": "声与光",
-      "stdCodes": ["MOE2022:2.3.5"],
+      "stdCodes": [
+        "MOE2022:2.3.5"
+      ],
       "misconceptionTags": [],
       "mathLinks": [
         {
@@ -236,7 +296,9 @@
       "id": "phy_lens_application",
       "name": "透镜的应用",
       "domain": "声与光",
-      "stdCodes": ["MOE2022:2.3.5"],
+      "stdCodes": [
+        "MOE2022:2.3.5"
+      ],
       "misconceptionTags": [],
       "mathLinks": [
         {
@@ -250,7 +312,9 @@
       "id": "phy_opt_invisible",
       "name": "人眼看不见的光",
       "domain": "声与光",
-      "stdCodes": ["MOE2022:2.3.6"],
+      "stdCodes": [
+        "MOE2022:2.3.6"
+      ],
       "misconceptionTags": [],
       "mathLinks": [
         {
@@ -264,7 +328,10 @@
       "id": "phy_phase_temperature",
       "name": "物质的三态与温度测量",
       "domain": "物质的形态和变化",
-      "stdCodes": ["MOE2022:1.1.1", "MOE2022:1.1.2"],
+      "stdCodes": [
+        "MOE2022:1.1.1",
+        "MOE2022:1.1.2"
+      ],
       "misconceptionTags": [],
       "mathLinks": [
         {
@@ -278,7 +345,9 @@
       "id": "phy_phase_sublimation",
       "name": "升华和凝华",
       "domain": "物质的形态和变化",
-      "stdCodes": ["MOE2022:1.1.3"],
+      "stdCodes": [
+        "MOE2022:1.1.3"
+      ],
       "misconceptionTags": [],
       "mathLinks": [
         {
@@ -292,7 +361,9 @@
       "id": "phy_phase_cycle",
       "name": "水循环",
       "domain": "物质的形态和变化",
-      "stdCodes": ["MOE2022:1.1.4"],
+      "stdCodes": [
+        "MOE2022:1.1.4"
+      ],
       "misconceptionTags": [],
       "mathLinks": [
         {
@@ -306,7 +377,9 @@
       "id": "phy_motion_measure",
       "name": "长度与时间的测量",
       "domain": "机械运动",
-      "stdCodes": ["MOE2022:2.2.1"],
+      "stdCodes": [
+        "MOE2022:2.2.1"
+      ],
       "misconceptionTags": [],
       "mathLinks": [
         {
@@ -320,7 +393,9 @@
       "id": "phy_motion_relative",
       "name": "运动的相对性",
       "domain": "机械运动",
-      "stdCodes": ["MOE2022:2.2.2"],
+      "stdCodes": [
+        "MOE2022:2.2.2"
+      ],
       "misconceptionTags": [],
       "mathLinks": [
         {
@@ -332,38 +407,887 @@
     }
   ],
   "edges": [
-    { "from": "phy_sound_propagation", "to": "phy_sound_noise", "strength": "soft" },
-    { "from": "phy_sound_pitch_loudness", "to": "phy_sound_noise", "strength": "soft" },
-    { "from": "phy_sound_pitch_loudness", "to": "phy_sound_spectrum", "strength": "soft" },
-    { "from": "phy_opt_rectilinear", "to": "phy_opt_refraction", "strength": "soft" },
-    { "from": "phy_opt_refraction", "to": "phy_lens_types", "strength": "soft" },
-    { "from": "phy_lens_types", "to": "phy_lens_imaging", "strength": "hard" },
-    { "from": "phy_lens_imaging", "to": "phy_lens_application", "strength": "hard" },
-    { "from": "phy_opt_plane_mirror", "to": "phy_lens_application", "strength": "soft" },
-    { "from": "phy_opt_dispersion", "to": "phy_opt_invisible", "strength": "soft" },
-    { "from": "phy_phase_temperature", "to": "phy_phase_vapor_condense", "strength": "soft" },
-    { "from": "phy_phase_temperature", "to": "phy_phase_melting", "strength": "soft" },
-    { "from": "phy_phase_temperature", "to": "phy_phase_sublimation", "strength": "soft" },
-    { "from": "phy_phase_vapor_condense", "to": "phy_phase_cycle", "strength": "soft" },
-    { "from": "phy_phase_boiling", "to": "phy_phase_cycle", "strength": "soft" },
-    { "from": "phy_phase_melting", "to": "phy_phase_cycle", "strength": "soft" },
-    { "from": "phy_phase_sublimation", "to": "phy_phase_cycle", "strength": "soft" },
-    { "from": "phy_motion_measure", "to": "phy_motion_avg_speed", "strength": "soft" },
-    { "from": "phy_motion_measure", "to": "phy_phase_temperature", "strength": "soft" },
-    { "from": "phy_motion_measure", "to": "phy_sound_propagation", "strength": "soft" },
-    { "from": "phy_motion_measure", "to": "phy_opt_plane_mirror", "strength": "soft" },
-    { "from": "phy_motion_measure", "to": "phy_lens_imaging", "strength": "soft" },
-    { "from": "phy_motion_avg_speed", "to": "phy_motion_relative", "strength": "soft" },
-    { "from": "phy_motion_avg_speed", "to": "phy_sound_propagation", "strength": "soft" },
-    { "from": "phy_sound_spectrum", "to": "phy_opt_invisible", "strength": "soft" },
-    { "from": "phy_sound_propagation", "to": "phy_sound_pitch_loudness", "strength": "soft" },
-    { "from": "phy_opt_rectilinear", "to": "phy_opt_reflection", "strength": "hard" },
-    { "from": "phy_opt_reflection", "to": "phy_opt_plane_mirror", "strength": "hard" },
-    { "from": "phy_opt_reflection", "to": "phy_opt_refraction", "strength": "hard" },
-    { "from": "phy_opt_refraction", "to": "phy_opt_dispersion", "strength": "soft" },
-    { "from": "phy_opt_refraction", "to": "phy_lens_imaging", "strength": "hard" },
-    { "from": "phy_phase_melting", "to": "phy_phase_boiling", "strength": "soft" },
-    { "from": "phy_phase_vapor_condense", "to": "phy_phase_boiling", "strength": "hard" },
-    { "from": "phy_motion_avg_speed", "to": "phy_motion_st_vt_graph", "strength": "hard" }
+    {
+      "from": "phy_sound_propagation",
+      "to": "phy_sound_noise",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_sound_pitch_loudness",
+      "to": "phy_sound_noise",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_sound_pitch_loudness",
+      "to": "phy_sound_spectrum",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_opt_rectilinear",
+      "to": "phy_opt_refraction",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_opt_refraction",
+      "to": "phy_lens_types",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_lens_types",
+      "to": "phy_lens_imaging",
+      "strength": "hard"
+    },
+    {
+      "from": "phy_lens_imaging",
+      "to": "phy_lens_application",
+      "strength": "hard"
+    },
+    {
+      "from": "phy_opt_plane_mirror",
+      "to": "phy_lens_application",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_opt_dispersion",
+      "to": "phy_opt_invisible",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_phase_temperature",
+      "to": "phy_phase_vapor_condense",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_phase_temperature",
+      "to": "phy_phase_melting",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_phase_temperature",
+      "to": "phy_phase_sublimation",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_phase_vapor_condense",
+      "to": "phy_phase_cycle",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_phase_boiling",
+      "to": "phy_phase_cycle",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_phase_melting",
+      "to": "phy_phase_cycle",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_phase_sublimation",
+      "to": "phy_phase_cycle",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_motion_measure",
+      "to": "phy_motion_avg_speed",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_motion_measure",
+      "to": "phy_phase_temperature",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_motion_measure",
+      "to": "phy_sound_propagation",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_motion_measure",
+      "to": "phy_opt_plane_mirror",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_motion_measure",
+      "to": "phy_lens_imaging",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_motion_avg_speed",
+      "to": "phy_motion_relative",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_motion_avg_speed",
+      "to": "phy_sound_propagation",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_sound_spectrum",
+      "to": "phy_opt_invisible",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_sound_propagation",
+      "to": "phy_sound_pitch_loudness",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_opt_rectilinear",
+      "to": "phy_opt_reflection",
+      "strength": "hard"
+    },
+    {
+      "from": "phy_opt_reflection",
+      "to": "phy_opt_plane_mirror",
+      "strength": "hard"
+    },
+    {
+      "from": "phy_opt_reflection",
+      "to": "phy_opt_refraction",
+      "strength": "hard"
+    },
+    {
+      "from": "phy_opt_refraction",
+      "to": "phy_opt_dispersion",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_opt_refraction",
+      "to": "phy_lens_imaging",
+      "strength": "hard"
+    },
+    {
+      "from": "phy_phase_melting",
+      "to": "phy_phase_boiling",
+      "strength": "soft"
+    },
+    {
+      "from": "phy_phase_vapor_condense",
+      "to": "phy_phase_boiling",
+      "strength": "hard"
+    },
+    {
+      "from": "phy_motion_avg_speed",
+      "to": "phy_motion_st_vt_graph",
+      "strength": "hard"
+    }
+  ],
+  "subject": "physics",
+  "examPoints": [
+    {
+      "id": "phy_ep_01_sound_chars",
+      "conceptId": "phy_sound_pitch_loudness",
+      "name": "示波器波形与音调、响度、音色辨析",
+      "examWeight": 5,
+      "frequency": "高频",
+      "scoreShare": "2–4分",
+      "testTypes": [
+        "选择",
+        "填空",
+        "实验探究"
+      ],
+      "misconceptionTags": [
+        "M_SOUND_PITCH_LOUDNESS"
+      ],
+      "labBindings": [
+        {
+          "labId": "ch01_oscilloscope",
+          "subMode": 0,
+          "sceneLabel": "双通道示波器波形对比"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch01_01_wave_features"
+      ]
+    },
+    {
+      "id": "phy_ep_01_sound_prop",
+      "conceptId": "phy_sound_propagation",
+      "name": "声音的产生、停振延续与真空罩推理",
+      "examWeight": 5,
+      "frequency": "高频",
+      "scoreShare": "2–3分",
+      "testTypes": [
+        "选择",
+        "填空",
+        "实验探究"
+      ],
+      "misconceptionTags": [
+        "M_SOUND_STOP_VIBRATION"
+      ],
+      "labBindings": [
+        {
+          "labId": "ch01_echo_vacuum",
+          "subMode": 1,
+          "sceneLabel": "真空罩抽气与停振观测"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch01_02_prop_speed"
+      ]
+    },
+    {
+      "id": "phy_ep_01_sound_speed",
+      "conceptId": "phy_sound_propagation",
+      "name": "声速决定因素与固液气传声对比",
+      "examWeight": 4,
+      "frequency": "高频",
+      "scoreShare": "2–3分",
+      "testTypes": [
+        "选择",
+        "填空"
+      ],
+      "misconceptionTags": [
+        "M_SOUND_SPEED_LOUDNESS"
+      ],
+      "labBindings": [
+        {
+          "labId": "ch01_echo_vacuum",
+          "subMode": 1,
+          "sceneLabel": "340 m 长管赛跑"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch01_02_prop_speed"
+      ]
+    },
+    {
+      "id": "phy_ep_01_echo_spectrum",
+      "conceptId": "phy_sound_spectrum",
+      "name": "声呐回声测距与超/次声波频段应用",
+      "examWeight": 4,
+      "frequency": "高频",
+      "scoreShare": "2–4分",
+      "testTypes": [
+        "选择",
+        "填空",
+        "计算"
+      ],
+      "misconceptionTags": [
+        "M_SOUND_SPEED_LOUDNESS"
+      ],
+      "labBindings": [
+        {
+          "labId": "bench_103",
+          "subMode": 1,
+          "sceneLabel": "超声/次声频段与回声测距"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch01_03_echo_ranging"
+      ]
+    },
+    {
+      "id": "phy_ep_01_noise_control",
+      "conceptId": "phy_sound_noise",
+      "name": "噪声危害与控制三环节识别",
+      "examWeight": 3,
+      "frequency": "中频",
+      "scoreShare": "2分",
+      "testTypes": [
+        "选择",
+        "填空"
+      ],
+      "misconceptionTags": [
+        "M_SOUND_STOP_VIBRATION"
+      ],
+      "labBindings": [
+        {
+          "labId": "bench_102",
+          "subMode": 0,
+          "sceneLabel": "声源/路径/接收端隔音对比"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch01_04_noise_control"
+      ]
+    },
+    {
+      "id": "phy_ep_02_pinhole",
+      "conceptId": "phy_opt_rectilinear",
+      "name": "光的直线传播、影子与小孔成像比例",
+      "examWeight": 4,
+      "frequency": "高频",
+      "scoreShare": "2–4分",
+      "testTypes": [
+        "选择",
+        "填空",
+        "实验探究"
+      ],
+      "misconceptionTags": [
+        "M_OPT_SHADOW_IMAGE"
+      ],
+      "labBindings": [
+        {
+          "labId": "ch02_pinhole_shadow",
+          "subMode": 2,
+          "sceneLabel": "小孔孔径渐变与影子对比"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch02_01_pinhole_shadow"
+      ]
+    },
+    {
+      "id": "phy_ep_02_reflection",
+      "conceptId": "phy_opt_reflection",
+      "name": "光的反射定律、法线互余与镜面旋转",
+      "examWeight": 5,
+      "frequency": "高频",
+      "scoreShare": "2–4分",
+      "testTypes": [
+        "选择",
+        "填空",
+        "作图"
+      ],
+      "misconceptionTags": [
+        "M_OPT_REFLECT_ANGLE"
+      ],
+      "labBindings": [
+        {
+          "labId": "ch02_reflection_protractor",
+          "subMode": 1,
+          "sceneLabel": "反射量角器与法线高亮仪"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch02_02_reflection_rotate"
+      ]
+    },
+    {
+      "id": "phy_ep_02_plane_mirror",
+      "conceptId": "phy_opt_plane_mirror",
+      "name": "平面镜轴对称成像、等大不变与视角",
+      "examWeight": 5,
+      "frequency": "高频",
+      "scoreShare": "3–6分",
+      "testTypes": [
+        "选择",
+        "填空",
+        "作图",
+        "实验探究"
+      ],
+      "misconceptionTags": [
+        "M_OPT_MIRROR_SIZE"
+      ],
+      "labBindings": [
+        {
+          "labId": "ch02_plane_mirror",
+          "subMode": 0,
+          "sceneLabel": "双视角平面镜成像沙箱"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch02_03_plane_mirror"
+      ]
+    },
+    {
+      "id": "phy_ep_02_color",
+      "conceptId": "phy_opt_dispersion",
+      "name": "光的色散、透明滤光与物体颜色判定",
+      "examWeight": 3,
+      "frequency": "中频",
+      "scoreShare": "2分",
+      "testTypes": [
+        "选择",
+        "填空"
+      ],
+      "misconceptionTags": [
+        "M_OPT_COLOR_DISPERSION"
+      ],
+      "labBindings": [
+        {
+          "labId": "ch02_dispersion_color",
+          "subMode": 3,
+          "sceneLabel": "色散与物体颜色滤光沙箱"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch02_04_color_dispersion"
+      ]
+    },
+    {
+      "id": "phy_ep_03_refraction",
+      "conceptId": "phy_opt_refraction",
+      "name": "光的折射规律、光路可逆与视深错觉",
+      "examWeight": 5,
+      "frequency": "高频",
+      "scoreShare": "2–4分",
+      "testTypes": [
+        "选择",
+        "填空",
+        "作图"
+      ],
+      "misconceptionTags": [
+        "M_OPT_REFRACT_ALWAYS_NORMAL"
+      ],
+      "labBindings": [
+        {
+          "labId": "bench_108",
+          "subMode": 0,
+          "sceneLabel": "空气-水可逆折射光路台"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch03_01_refraction_law"
+      ]
+    },
+    {
+      "id": "phy_ep_03_lens_law",
+      "conceptId": "phy_lens_imaging",
+      "name": "凸透镜成像区间规律与动态移屏",
+      "examWeight": 5,
+      "frequency": "高频",
+      "scoreShare": "4–8分",
+      "testTypes": [
+        "选择",
+        "填空",
+        "实验探究"
+      ],
+      "misconceptionTags": [
+        "M_LENS_VIRTUAL_UNSEEN"
+      ],
+      "labBindings": [
+        {
+          "labId": "ch03_convex_lens",
+          "subMode": 1,
+          "sceneLabel": "凸透镜动态光路追踪台"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch03_02_lens_intervals"
+      ]
+    },
+    {
+      "id": "phy_ep_03_lens_block",
+      "conceptId": "phy_lens_imaging",
+      "name": "遮挡镜片成像完整性与虚像观察条件",
+      "examWeight": 5,
+      "frequency": "高频",
+      "scoreShare": "2–4分",
+      "testTypes": [
+        "选择",
+        "实验探究"
+      ],
+      "misconceptionTags": [
+        "M_LENS_HALF_BLOCK",
+        "M_LENS_VIRTUAL_UNSEEN"
+      ],
+      "labBindings": [
+        {
+          "labId": "ch03_convex_lens",
+          "subMode": 1,
+          "sceneLabel": "遮挡光束与虚像反向延长线"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch03_03_lens_block_virtual"
+      ]
+    },
+    {
+      "id": "phy_ep_03_lens_app",
+      "conceptId": "phy_lens_application",
+      "name": "照相机/投影仪成像应用与近远视眼矫正",
+      "examWeight": 5,
+      "frequency": "高频",
+      "scoreShare": "2–4分",
+      "testTypes": [
+        "选择",
+        "填空",
+        "实验探究"
+      ],
+      "misconceptionTags": [
+        "M_LENS_VIRTUAL_UNSEEN"
+      ],
+      "labBindings": [
+        {
+          "labId": "bench_111",
+          "subMode": 1,
+          "sceneLabel": "眼睛成像与凹凸透镜矫正"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch03_04_lens_eye_invisible"
+      ]
+    },
+    {
+      "id": "phy_ep_03_invisible",
+      "conceptId": "phy_opt_invisible",
+      "name": "红外线与紫外线特性及生活应用",
+      "examWeight": 2,
+      "frequency": "中频",
+      "scoreShare": "1–2分",
+      "testTypes": [
+        "选择",
+        "填空"
+      ],
+      "misconceptionTags": [],
+      "labBindings": [
+        {
+          "labId": "bench_112",
+          "subMode": 0,
+          "sceneLabel": "不可见光光谱与探测器"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch03_04_lens_eye_invisible"
+      ]
+    },
+    {
+      "id": "phy_ep_04_thermometer",
+      "conceptId": "phy_phase_temperature",
+      "name": "温度计零下刻度读数与体温计缩口原理",
+      "examWeight": 4,
+      "frequency": "高频",
+      "scoreShare": "2–3分",
+      "testTypes": [
+        "选择",
+        "填空",
+        "实验探究"
+      ],
+      "misconceptionTags": [],
+      "labBindings": [
+        {
+          "labId": "bench_113",
+          "subMode": 0,
+          "sceneLabel": "温度计刻度与体温计缩口"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch04_01_thermometer_scale"
+      ]
+    },
+    {
+      "id": "phy_ep_04_vapor_condense",
+      "conceptId": "phy_phase_vapor_condense",
+      "name": "汽化吸热与“白气”液化本质辨析",
+      "examWeight": 5,
+      "frequency": "高频",
+      "scoreShare": "2–4分",
+      "testTypes": [
+        "选择",
+        "填空",
+        "实验探究"
+      ],
+      "misconceptionTags": [
+        "M_PHASE_WHITE_GAS"
+      ],
+      "labBindings": [
+        {
+          "labId": "ch04_double_cup",
+          "subMode": 1,
+          "sceneLabel": "白气微观放大镜"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch04_02_white_gas_evap"
+      ]
+    },
+    {
+      "id": "phy_ep_04_melting_curve",
+      "conceptId": "phy_phase_melting",
+      "name": "晶体与非晶体 T-t 熔化凝固曲线及能量去向",
+      "examWeight": 5,
+      "frequency": "高频",
+      "scoreShare": "3–6分",
+      "testTypes": [
+        "选择",
+        "填空",
+        "实验探究"
+      ],
+      "misconceptionTags": [
+        "M_PHASE_TEMP_RISE"
+      ],
+      "labBindings": [
+        {
+          "labId": "ch04_crystal_melt",
+          "subMode": 0,
+          "sceneLabel": "晶体熔化吸热平台期粒子场"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch04_03_melt_freeze_curve"
+      ]
+    },
+    {
+      "id": "phy_ep_04_boiling",
+      "conceptId": "phy_phase_boiling",
+      "name": "沸腾双条件、套杯阻热与气压对沸点影响",
+      "examWeight": 5,
+      "frequency": "高频",
+      "scoreShare": "3–5分",
+      "testTypes": [
+        "选择",
+        "填空",
+        "实验探究"
+      ],
+      "misconceptionTags": [
+        "M_PHASE_BOIL_AT_100"
+      ],
+      "labBindings": [
+        {
+          "labId": "ch04_double_cup",
+          "subMode": 1,
+          "sceneLabel": "套杯沸腾与气压调控"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch04_04_boil_sublimation"
+      ]
+    },
+    {
+      "id": "phy_ep_04_sublimation",
+      "conceptId": "phy_phase_sublimation",
+      "name": "升华凝华现象识别与自然水循环吸放热",
+      "examWeight": 4,
+      "frequency": "高频",
+      "scoreShare": "2–3分",
+      "testTypes": [
+        "选择",
+        "填空"
+      ],
+      "misconceptionTags": [
+        "M_PHASE_WHITE_GAS"
+      ],
+      "labBindings": [
+        {
+          "labId": "bench_116",
+          "subMode": 0,
+          "sceneLabel": "干冰升华与霜雾凇三态路径"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch04_04_boil_sublimation"
+      ]
+    },
+    {
+      "id": "phy_ep_05_measure",
+      "conceptId": "phy_motion_measure",
+      "name": "刻度尺估读、非零起点差值与机械停表读数",
+      "examWeight": 5,
+      "frequency": "高频",
+      "scoreShare": "2–4分",
+      "testTypes": [
+        "选择",
+        "填空",
+        "实验探究"
+      ],
+      "misconceptionTags": [],
+      "labBindings": [
+        {
+          "labId": "bench_118",
+          "subMode": 0,
+          "sceneLabel": "刻度尺估读与停表双盘台"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch05_01_measure_error"
+      ]
+    },
+    {
+      "id": "phy_ep_05_avg_speed",
+      "conceptId": "phy_motion_avg_speed",
+      "name": "分段/往返/停留全程平均速度计算",
+      "examWeight": 5,
+      "frequency": "高频",
+      "scoreShare": "3–6分",
+      "testTypes": [
+        "选择",
+        "填空",
+        "计算"
+      ],
+      "misconceptionTags": [
+        "M_MOTION_AVG_SPEED"
+      ],
+      "labBindings": [
+        {
+          "labId": "ch05_avg_speed_race",
+          "subMode": 1,
+          "sceneLabel": "100 m 极值赛道与平均速度"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch05_02_avg_speed"
+      ]
+    },
+    {
+      "id": "phy_ep_05_st_vt",
+      "conceptId": "phy_motion_st_vt_graph",
+      "name": "s-t 与 v-t 双图识别、斜率比较与分段求速",
+      "examWeight": 5,
+      "frequency": "高频",
+      "scoreShare": "3–6分",
+      "testTypes": [
+        "选择",
+        "填空",
+        "计算"
+      ],
+      "misconceptionTags": [
+        "M_MOTION_GRAPH_CONFUSE"
+      ],
+      "labBindings": [
+        {
+          "labId": "ch05_dual_graph",
+          "subMode": 0,
+          "sceneLabel": "小车运动双图联动槽"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch05_03_st_vt_graph"
+      ]
+    },
+    {
+      "id": "phy_ep_05_relative",
+      "conceptId": "phy_motion_relative",
+      "name": "参照物选取、相对速度与火车过桥问题",
+      "examWeight": 4,
+      "frequency": "高频",
+      "scoreShare": "2–5分",
+      "testTypes": [
+        "选择",
+        "填空",
+        "计算"
+      ],
+      "misconceptionTags": [
+        "M_MOTION_AVG_SPEED"
+      ],
+      "labBindings": [
+        {
+          "labId": "bench_121",
+          "subMode": 0,
+          "sceneLabel": "参照系切换与相对运动"
+        }
+      ],
+      "patternIds": [
+        "phy_pat_ch05_04_relative_motion"
+      ]
+    }
+  ],
+  "synthesisNodes": [
+    {
+      "id": "phy_syn_g8a_echo_motion",
+      "title": "声学回声测距与运动物体追及综合",
+      "chapterIds": [
+        1,
+        5
+      ],
+      "conceptIds": [
+        "phy_sound_propagation",
+        "phy_sound_spectrum",
+        "phy_motion_avg_speed",
+        "phy_motion_relative"
+      ],
+      "examPointIds": [
+        "phy_ep_01_sound_speed",
+        "phy_ep_01_echo_spectrum",
+        "phy_ep_05_avg_speed",
+        "phy_ep_05_relative"
+      ],
+      "patternIds": [
+        "phy_pat_ch01_02_prop_speed",
+        "phy_pat_ch01_03_echo_ranging",
+        "phy_pat_ch05_02_avg_speed",
+        "phy_pat_ch05_04_relative_motion"
+      ],
+      "zhongkaoModelIds": [],
+      "gradeBoundary": "G8_SYNC"
+    },
+    {
+      "id": "phy_syn_g8a_optics_imaging",
+      "title": "光路作图与三大成像规律综合辨析",
+      "chapterIds": [
+        2,
+        3
+      ],
+      "conceptIds": [
+        "phy_opt_rectilinear",
+        "phy_opt_reflection",
+        "phy_opt_plane_mirror",
+        "phy_opt_refraction",
+        "phy_lens_imaging",
+        "phy_lens_application"
+      ],
+      "examPointIds": [
+        "phy_ep_02_pinhole",
+        "phy_ep_02_reflection",
+        "phy_ep_02_plane_mirror",
+        "phy_ep_03_refraction",
+        "phy_ep_03_lens_law",
+        "phy_ep_03_lens_block",
+        "phy_ep_03_lens_app"
+      ],
+      "patternIds": [
+        "phy_pat_ch02_01_pinhole_shadow",
+        "phy_pat_ch02_02_reflection_rotate",
+        "phy_pat_ch02_03_plane_mirror",
+        "phy_pat_ch03_01_refraction_law",
+        "phy_pat_ch03_02_lens_intervals",
+        "phy_pat_ch03_03_lens_block_virtual",
+        "phy_pat_ch03_04_lens_eye_invisible"
+      ],
+      "zhongkaoModelIds": [],
+      "gradeBoundary": "G8_SYNC"
+    },
+    {
+      "id": "phy_syn_g8a_phase_energy_bridge",
+      "title": "物态变化吸放热、T-t 曲线与九年级内能衔接枢纽",
+      "chapterIds": [
+        4
+      ],
+      "conceptIds": [
+        "phy_phase_temperature",
+        "phy_phase_vapor_condense",
+        "phy_phase_melting",
+        "phy_phase_boiling",
+        "phy_phase_sublimation"
+      ],
+      "examPointIds": [
+        "phy_ep_04_thermometer",
+        "phy_ep_04_vapor_condense",
+        "phy_ep_04_melting_curve",
+        "phy_ep_04_boiling",
+        "phy_ep_04_sublimation"
+      ],
+      "patternIds": [
+        "phy_pat_ch04_01_thermometer_scale",
+        "phy_pat_ch04_02_white_gas_evap",
+        "phy_pat_ch04_03_melt_freeze_curve",
+        "phy_pat_ch04_04_boil_sublimation"
+      ],
+      "zhongkaoModelIds": [
+        "ZK-P08"
+      ],
+      "gradeBoundary": "G9_SPECIAL"
+    },
+    {
+      "id": "phy_syn_g8a_measurement_graphs",
+      "title": "精密测量误差分析与双轴图像读图通法",
+      "chapterIds": [
+        1,
+        4,
+        5
+      ],
+      "conceptIds": [
+        "phy_sound_pitch_loudness",
+        "phy_phase_melting",
+        "phy_motion_measure",
+        "phy_motion_st_vt_graph"
+      ],
+      "examPointIds": [
+        "phy_ep_01_sound_chars",
+        "phy_ep_04_melting_curve",
+        "phy_ep_05_measure",
+        "phy_ep_05_st_vt"
+      ],
+      "patternIds": [
+        "phy_pat_ch01_01_wave_features",
+        "phy_pat_ch04_03_melt_freeze_curve",
+        "phy_pat_ch05_01_measure_error",
+        "phy_pat_ch05_03_st_vt_graph"
+      ],
+      "zhongkaoModelIds": [],
+      "gradeBoundary": "G8_SYNC"
+    }
   ]
 }

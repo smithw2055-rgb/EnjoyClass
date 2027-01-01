@@ -1,102 +1,400 @@
 {
+  "schemaVersion": "2.0",
   "chapterId": 10,
   "items": [
     {
       "id": "tr_ch10_dust_mol_01",
       "targetTag": "M_ATOM_DUST_MOLECULE",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch10_01_molecule_diff",
+      "examPointId": "phy_ep_10_molecule_diff",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "阳光斜射进房间时看到无数灰尘在空中飞舞。这一现象属于？",
       "options": [
-        { "key": "A", "text": "分子的无规则热运动", "outcome": "retrigger_tag", "mathGapId": "math_scientific_notation" },
-        { "key": "B", "text": "空气流动推动的宏观微粒机械运动", "outcome": "pass" },
-        { "key": "C", "text": "电子绕核高速运动", "outcome": "retrigger_tag", "mathGapId": "math_scientific_notation" }
+        {
+          "key": "A",
+          "text": "分子的无规则热运动",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_scientific_notation",
+          "misconceptionTag": "M_ATOM_DUST_MOLECULE",
+          "diagnostic": "单个分子直径约 10⁻¹⁰ m 肉眼不可见，灰尘是宏观颗粒。"
+        },
+        {
+          "key": "B",
+          "text": "电子绕核高速运动",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_scientific_notation",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "电子运动位于原子尺度（~10⁻¹⁰ m），肉眼绝对无法观察。"
+        },
+        {
+          "key": "C",
+          "text": "空气流动推动的宏观微粒机械运动",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：灰尘由气流推动做机械运动，关闭气流后会慢慢沉降。"
+        },
+        {
+          "key": "D",
+          "text": "太阳光线推动分子发光",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_scientific_notation",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "阳光只是照亮灰尘散射光让人看见，不是驱动发光。"
+        }
       ],
       "explanation": "肉眼可见的灰尘比单个分子大 4–5 个数量级，飞舞是由气流引起的机械运动。"
     },
     {
       "id": "tr_ch10_dust_mol_02",
       "targetTag": "M_ATOM_DUST_MOLECULE",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch10_01_molecule_diff",
+      "examPointId": "phy_ep_10_molecule_diff",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "下列哪一种现象真正能够说明分子在永不停息地做无规则运动？",
       "options": [
-        { "key": "A", "text": "桂花盛开时远处能闻到花香", "outcome": "pass" },
-        { "key": "B", "text": "大风吹起路边树叶与尘土", "outcome": "retrigger_tag", "mathGapId": "math_scientific_notation" },
-        { "key": "C", "text": "扫地时阳光下尘埃翻滚", "outcome": "retrigger_tag", "mathGapId": "math_scientific_notation" }
+        {
+          "key": "A",
+          "text": "桂花盛开时远处能闻到花香",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：花香是芳香分子扩散现象，直接体现分子无规则热运动。"
+        },
+        {
+          "key": "B",
+          "text": "大风吹起路边树叶与尘土",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_scientific_notation",
+          "misconceptionTag": "M_ATOM_DUST_MOLECULE",
+          "diagnostic": "树叶和尘土均为宏观物体，属机械运动。"
+        },
+        {
+          "key": "C",
+          "text": "扫地时阳光下尘埃翻滚",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_scientific_notation",
+          "misconceptionTag": "M_ATOM_DUST_MOLECULE",
+          "diagnostic": "扬尘是外力搅动气流导致的宏观微粒机械运动。"
+        },
+        {
+          "key": "D",
+          "text": "春天柳絮随风漫天飞舞",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_scientific_notation",
+          "misconceptionTag": "M_ATOM_DUST_MOLECULE",
+          "diagnostic": "柳絮肉眼清晰可见，属于风吹机械运动而非分子运动。"
+        }
       ],
       "explanation": "花香传播是芳香分子在空气中的扩散现象，直接反映了分子的无规则热运动。"
     },
     {
       "id": "tr_ch10_dust_mol_03",
       "targetTag": "M_ATOM_DUST_MOLECULE",
+      "difficulty": "challenge",
+      "patternId": "phy_pat_ch10_01_molecule_diff",
+      "examPointId": "phy_ep_10_molecule_diff",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "典型灰尘直径约为 10⁻⁵ m，水分子直径约为 10⁻¹⁰ m。两者尺寸相差大约多少倍？",
       "options": [
-        { "key": "A", "text": "约 10 倍", "outcome": "retrigger_tag", "mathGapId": "math_scientific_notation" },
-        { "key": "B", "text": "约 100 倍", "outcome": "retrigger_tag", "mathGapId": "math_scientific_notation" },
-        { "key": "C", "text": "约 10⁵ 倍（十万倍）", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "约 10 倍",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_scientific_notation",
+          "misconceptionTag": "UNIT_ERROR",
+          "diagnostic": "只算错数量级差：10⁻⁵ ÷ 10⁻¹⁰ = 10⁵，并非 10¹。"
+        },
+        {
+          "key": "B",
+          "text": "约 100 倍",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_scientific_notation",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "指数相除应做减法 (−5) − (−10) = 5，而非 2。"
+        },
+        {
+          "key": "C",
+          "text": "约 10⁻¹⁵ 倍",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_scientific_notation",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "错把指数相加得 −15，且灰尘比分子大得多。"
+        },
+        {
+          "key": "D",
+          "text": "约 10⁵ 倍（十万倍）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：10⁻⁵ / 10⁻¹⁰ = 10⁵ = 100000 倍。"
+        }
       ],
       "explanation": "10⁻⁵ / 10⁻¹⁰ = 10⁵，肉眼无法直接看到单个分子。"
     },
     {
       "id": "tr_ch10_fric_create_01",
       "targetTag": "M_ATOM_FRIC_CREATE",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch10_02_fric_transfer",
+      "examPointId": "phy_ep_10_fric_transfer",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "用丝绸摩擦玻璃棒后，玻璃棒带正电、丝绸带负电。这是因为？",
       "options": [
-        { "key": "A", "text": "摩擦创造了新的正负电荷", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" },
-        { "key": "B", "text": "玻璃棒上的部分电子转移到了丝绸上", "outcome": "pass" },
-        { "key": "C", "text": "丝绸上的质子跳到了玻璃棒上", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" }
+        {
+          "key": "A",
+          "text": "摩擦创造了新的正负电荷",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_charge_conservation",
+          "misconceptionTag": "M_ATOM_FRIC_CREATE",
+          "diagnostic": "电荷不会凭空创造，只发生转移。"
+        },
+        {
+          "key": "B",
+          "text": "玻璃棒上的部分电子转移到了丝绸上",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：失去电子带正电，得到等量电子带负电。"
+        },
+        {
+          "key": "C",
+          "text": "丝绸上的质子跳到了玻璃棒上",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_charge_conservation",
+          "misconceptionTag": "M_ATOM_FRIC_CREATE",
+          "diagnostic": "质子深居原子核内，摩擦中不会自由转移。"
+        },
+        {
+          "key": "D",
+          "text": "空气中的负电荷全部附着到了丝绸上",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_charge_conservation",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "电子是在相互摩擦的丝绸与玻璃棒之间直接转移的。"
+        }
       ],
       "explanation": "摩擦起电的本质是电子转移：失去电子的玻璃棒带正电，得到电子的丝绸带等量负电。"
     },
     {
       "id": "tr_ch10_fric_create_02",
       "targetTag": "M_ATOM_FRIC_CREATE",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch10_02_fric_transfer",
+      "examPointId": "phy_ep_10_fric_transfer",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "若摩擦过程中玻璃棒丢失了 1000 个电子，丝绸得到电子数以及系统总电荷变化分别是？",
       "options": [
-        { "key": "A", "text": "丝绸得 1000 个电子，总电荷仍为 0", "outcome": "pass" },
-        { "key": "B", "text": "丝绸得 500 个电子，总电荷增加", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" },
-        { "key": "C", "text": "丝绸得 1000 个质子，总电荷变为正", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" }
+        {
+          "key": "A",
+          "text": "丝绸得 2000 个电子，总电荷为负",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_charge_conservation",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "所得电子数必严格等于玻璃棒失去的 1000 个。"
+        },
+        {
+          "key": "B",
+          "text": "丝绸得 500 个电子，总电荷增加",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_charge_conservation",
+          "misconceptionTag": "M_ATOM_FRIC_CREATE",
+          "diagnostic": "违背电荷守恒，不会凭空多出净电荷或少掉电子。"
+        },
+        {
+          "key": "C",
+          "text": "丝绸得 1000 个质子，总电荷变为正",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_charge_conservation",
+          "misconceptionTag": "M_ATOM_FRIC_CREATE",
+          "diagnostic": "转移的微粒是电子而非质子。"
+        },
+        {
+          "key": "D",
+          "text": "丝绸得 1000 个电子，总电荷仍为 0",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：电荷守恒，一失一得代数和恒为 0。"
+        }
       ],
       "explanation": "电荷守恒：总质子数与总电子数不变，一失一得代数和恒为 0。"
     },
     {
       "id": "tr_ch10_fric_create_03",
       "targetTag": "M_ATOM_FRIC_CREATE",
+      "difficulty": "challenge",
+      "patternId": "phy_pat_ch10_02_fric_transfer",
+      "examPointId": "phy_ep_10_fric_transfer",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "带负电的橡胶棒与金属验电器金属球接触后，金属箔片张开，原因是什么？",
       "options": [
-        { "key": "A", "text": "验电器凭空生出新电荷", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" },
-        { "key": "B", "text": "正电荷从箔片跑到了橡胶棒上", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" },
-        { "key": "C", "text": "橡胶棒上多余电子转移至两片箔片，同种负电荷互相排斥", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "验电器凭空生出新电荷",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_charge_conservation",
+          "misconceptionTag": "M_ATOM_FRIC_CREATE",
+          "diagnostic": "电荷只能转移不能凭空生成。"
+        },
+        {
+          "key": "B",
+          "text": "正电荷从箔片跑到了橡胶棒上",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_charge_conservation",
+          "misconceptionTag": "M_ATOM_FRIC_CREATE",
+          "diagnostic": "金属导体内移动的是自由电子而非正电荷。"
+        },
+        {
+          "key": "C",
+          "text": "橡胶棒上多余电子转移至两片箔片，同种负电荷互相排斥",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：多余电子传到两箔片，同种电荷相斥使箔片张开。"
+        },
+        {
+          "key": "D",
+          "text": "两片箔片带异种电荷互相吸引",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_charge_conservation",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "金属杆相连的两片箔片必带同种电荷，是相互排斥张开。"
+        }
       ],
       "explanation": "导体内可自由移动的是电子；多余电子沿金属杆传到两片箔片后，同种电荷相斥张开。"
     },
     {
       "id": "tr_ch10_attract_opp_01",
       "targetTag": "M_ATOM_ATTRACT_OPPOSITE",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch10_03_charge_logic",
+      "examPointId": "phy_ep_10_charge_logic",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "甲、乙两个轻小物体相互吸引，关于它们的带电情况，下列说法正确的是？",
       "options": [
-        { "key": "A", "text": "一定都带电且为异种电荷", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" },
-        { "key": "B", "text": "可能带异种电荷，也可能一个带电、另一个不带电", "outcome": "pass" },
-        { "key": "C", "text": "一定都不带电", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" }
+        {
+          "key": "A",
+          "text": "可能带异种电荷，也可能一个带电、另一个不带电",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：仅凭吸引无法断定两者都带电。"
+        },
+        {
+          "key": "B",
+          "text": "一定都带电且为异种电荷",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_charge_conservation",
+          "misconceptionTag": "M_ATOM_ATTRACT_OPPOSITE",
+          "diagnostic": "漏掉了“带电体能吸引轻小的电中性物体”的情形。"
+        },
+        {
+          "key": "C",
+          "text": "一定都不带电",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_charge_conservation",
+          "misconceptionTag": "M_ATOM_ATTRACT_OPPOSITE",
+          "diagnostic": "均不带电不会发生静电吸引。"
+        },
+        {
+          "key": "D",
+          "text": "一定带同种电荷",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_charge_conservation",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "同种电荷相互排斥而非吸引。"
+        }
       ],
       "explanation": "带电体能吸引轻小的电中性物体（静电感应），因此仅凭“相吸”不能断定两者都带电。"
     },
     {
       "id": "tr_ch10_attract_opp_02",
       "targetTag": "M_ATOM_ATTRACT_OPPOSITE",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch10_03_charge_logic",
+      "examPointId": "phy_ep_10_charge_logic",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "用丝绸摩擦过的正电玻璃棒靠近不带电的细小纸屑，纸屑被吸过去时近端聚集了什么电荷？",
       "options": [
-        { "key": "A", "text": "负电荷（被正电棒吸引到近端）", "outcome": "pass" },
-        { "key": "B", "text": "正电荷", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" },
-        { "key": "C", "text": "纸屑整体变成纯正电", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" }
+        {
+          "key": "A",
+          "text": "正电荷",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_charge_conservation",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "正电棒吸引异种负电荷到近端，排斥正电荷到远端。"
+        },
+        {
+          "key": "B",
+          "text": "负电荷（被正电棒吸引到近端）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：静电感应使近端聚异种负电、远端留正电，产生净吸引。"
+        },
+        {
+          "key": "C",
+          "text": "纸屑整体变成纯正电",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_charge_conservation",
+          "misconceptionTag": "M_ATOM_FRIC_CREATE",
+          "diagnostic": "未接触前无电荷转移，纸屑整体保持电中性。"
+        },
+        {
+          "key": "D",
+          "text": "近端不聚集任何电荷",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_charge_conservation",
+          "misconceptionTag": "M_ATOM_ATTRACT_OPPOSITE",
+          "diagnostic": "正是因为发生电荷重新分布（极化）才产生净吸引力。"
+        }
       ],
       "explanation": "静电感应使纸屑近端聚负电荷、远端留正电荷；近端引力大于远端斥力而相吸。"
     },
     {
       "id": "tr_ch10_attract_opp_03",
       "targetTag": "M_ATOM_ATTRACT_OPPOSITE",
+      "difficulty": "challenge",
+      "patternId": "phy_pat_ch10_03_charge_logic",
+      "examPointId": "phy_ep_10_charge_logic",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "甲、乙、丙三个轻小小球，已知甲带正电。若甲吸引乙、乙排斥丙，则丙带什么电？",
       "options": [
-        { "key": "A", "text": "一定不带电", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" },
-        { "key": "B", "text": "一定带正电", "outcome": "retrigger_tag", "mathGapId": "math_charge_conservation" },
-        { "key": "C", "text": "一定带负电（先由排斥确定乙丙带同种电，再由甲吸引乙得乙带负电）", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "一定不带电",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_charge_conservation",
+          "misconceptionTag": "M_ATOM_ATTRACT_OPPOSITE",
+          "diagnostic": "乙丙相互排斥说明它们必然都带电。"
+        },
+        {
+          "key": "B",
+          "text": "一定带负电（先由排斥确定乙丙带同种电，再由甲吸引乙得乙带负电）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：排斥锁定乙、丙同号且均带电，甲(+)吸乙推出乙、丙均带负电。"
+        },
+        {
+          "key": "C",
+          "text": "一定带正电",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_charge_conservation",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "甲(+)吸引已带电的乙，故乙必带负电，丙与乙同号也带负电。"
+        },
+        {
+          "key": "D",
+          "text": "可能带负电，也可能不带电",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_charge_conservation",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "丙与乙是“排斥”关系而非“吸引”，排除了不带电的可能。"
+        }
       ],
       "explanation": "相互排斥的一定带同种电荷，所以乙和丙必带电且同号；乙又被带正电的甲吸引，故乙和丙均带负电。"
     }

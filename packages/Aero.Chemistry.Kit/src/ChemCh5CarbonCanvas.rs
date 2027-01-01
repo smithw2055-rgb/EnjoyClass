@@ -14,14 +14,14 @@ public class ChemCh5CarbonRenderer
 {
     public static void Render(DrawingContext dc, ChemLabCanvas c, float w, float h)
     {
-        uint cyan = ParseUtil.ParseColor("#FF38E2FF");
-        uint amber = ParseUtil.ParseColor("#FFFFB65E");
+        uint cyan = ParseUtil.ParseColor("#FF157A8E");
+        uint amber = ParseUtil.ParseColor("#FFB86B14");
         uint violet = ParseUtil.ParseColor("#FFB26BFF");
-        uint teal = ParseUtil.ParseColor("#FF3FE0C0");
-        uint red = ParseUtil.ParseColor("#FFEF6D6D");
-        uint ink = ParseUtil.ParseColor("#FFEAF6FF");
-        uint muted = ParseUtil.ParseColor("#FF95AFC6");
-        uint panel = ParseUtil.ParseColor("#FF102234");
+        uint teal = ParseUtil.ParseColor("#FF1A845C");
+        uint red = ParseUtil.ParseColor("#FFB63B32");
+        uint ink = ParseUtil.ParseColor("#FF1F252B");
+        uint muted = ParseUtil.ParseColor("#FF68707A");
+        uint panel = ParseUtil.ParseColor("#FFFEFDFB");
 
         if (c.SubMode == 1)
         {

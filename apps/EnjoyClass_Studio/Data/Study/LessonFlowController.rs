@@ -23,21 +23,21 @@ public class LessonFlowController
 
     public void Wire()
     {
-        _win.ChapterTab0.Click += (object sender, RoutedEventArgs args) => { OpenLesson(0); };
+        _win.ChapterTab0.Click += (object sender, RoutedEventArgs args) => { _win.PreserveCatalogOnNextNav(); OpenLesson(0); };
         _win.StartCourse0.Click += (object sender, RoutedEventArgs args) => { OpenLesson(0); };
-        _win.SectionTab0.Click += (object sender, RoutedEventArgs args) => { OpenLesson(_store.ChapterStart + 0); };
-        _win.ChapterTab1.Click += (object sender, RoutedEventArgs args) => { OpenLesson(4); };
+        _win.SectionTab0.Click += (object sender, RoutedEventArgs args) => { _win.CloseAllLessonOverlays(); OpenLesson(_store.ChapterStart + 0); };
+        _win.ChapterTab1.Click += (object sender, RoutedEventArgs args) => { _win.PreserveCatalogOnNextNav(); OpenLesson(4); };
         _win.StartCourse1.Click += (object sender, RoutedEventArgs args) => { OpenLesson(4); };
-        _win.SectionTab1.Click += (object sender, RoutedEventArgs args) => { OpenLesson(_store.ChapterStart + 1); };
-        _win.ChapterTab2.Click += (object sender, RoutedEventArgs args) => { OpenLesson(8); };
+        _win.SectionTab1.Click += (object sender, RoutedEventArgs args) => { _win.CloseAllLessonOverlays(); OpenLesson(_store.ChapterStart + 1); };
+        _win.ChapterTab2.Click += (object sender, RoutedEventArgs args) => { _win.PreserveCatalogOnNextNav(); OpenLesson(8); };
         _win.StartCourse2.Click += (object sender, RoutedEventArgs args) => { OpenLesson(8); };
-        _win.SectionTab2.Click += (object sender, RoutedEventArgs args) => { OpenLesson(_store.ChapterStart + 2); };
-        _win.ChapterTab3.Click += (object sender, RoutedEventArgs args) => { OpenLesson(13); };
+        _win.SectionTab2.Click += (object sender, RoutedEventArgs args) => { _win.CloseAllLessonOverlays(); OpenLesson(_store.ChapterStart + 2); };
+        _win.ChapterTab3.Click += (object sender, RoutedEventArgs args) => { _win.PreserveCatalogOnNextNav(); OpenLesson(13); };
         _win.StartCourse3.Click += (object sender, RoutedEventArgs args) => { OpenLesson(13); };
-        _win.SectionTab3.Click += (object sender, RoutedEventArgs args) => { OpenLesson(_store.ChapterStart + 3); };
-        _win.ChapterTab4.Click += (object sender, RoutedEventArgs args) => { OpenLesson(18); };
+        _win.SectionTab3.Click += (object sender, RoutedEventArgs args) => { _win.CloseAllLessonOverlays(); OpenLesson(_store.ChapterStart + 3); };
+        _win.ChapterTab4.Click += (object sender, RoutedEventArgs args) => { _win.PreserveCatalogOnNextNav(); OpenLesson(18); };
         _win.StartCourse4.Click += (object sender, RoutedEventArgs args) => { OpenLesson(18); };
-        _win.SectionTab4.Click += (object sender, RoutedEventArgs args) => { OpenLesson(_store.ChapterStart + 4); };
+        _win.SectionTab4.Click += (object sender, RoutedEventArgs args) => { _win.CloseAllLessonOverlays(); OpenLesson(_store.ChapterStart + 4); };
         _win.CaseTab0.Click += (object sender, RoutedEventArgs args) => { Observe(0); };
         _win.StudyChoice0.Click += (object sender, RoutedEventArgs args) => { AnswerLesson(0); };
         _win.CaseTab1.Click += (object sender, RoutedEventArgs args) => { Observe(1); };
@@ -46,7 +46,6 @@ public class LessonFlowController
         _win.StudyChoice2.Click += (object sender, RoutedEventArgs args) => { AnswerLesson(2); };
         _win.BtnStudy.Click += (object sender, RoutedEventArgs args) => { OpenLesson(_store.Section); };
         _win.BtnStudyResume.Click += (object sender, RoutedEventArgs args) => { OpenLesson(_store.Section); };
-        _win.BtnStudyLab.Click += (object sender, RoutedEventArgs args) => { GoToLessonLab(); };
         if (_win.BtnLessonCapstone != null)
         {
             _win.BtnLessonCapstone.Click += (object sender, RoutedEventArgs args) => {
@@ -70,7 +69,6 @@ public class LessonFlowController
         if (_win.BtnLessonQaChip0 != null) { _win.BtnLessonQaChip0.Click += (object s, RoutedEventArgs e) => { AnswerQaChip(0); }; }
         if (_win.BtnLessonQaChip1 != null) { _win.BtnLessonQaChip1.Click += (object s, RoutedEventArgs e) => { AnswerQaChip(1); }; }
         if (_win.BtnLessonQaChip2 != null) { _win.BtnLessonQaChip2.Click += (object s, RoutedEventArgs e) => { AnswerQaChip(2); }; }
-        if (_win.BtnLessonQaOpenLab != null) { _win.BtnLessonQaOpenLab.Click += (object s, RoutedEventArgs e) => { GoToLessonLab(); }; }
     }
 
     public void SetRightTab(int tab)
@@ -97,7 +95,17 @@ public class LessonFlowController
     public void StudySummary()
     {
         int count = _store.PassedCount();
-        _win.StudyProgress.Text = "累计通过  " + count + " / 22 节";
+        int sec = _store.Section;
+        int cs = sec < 4 ? 0 : (sec < 8 ? 4 : (sec < 13 ? 8 : (sec < 18 ? 13 : 18)));
+        int chTotal = sec < 4 ? 4 : (sec < 8 ? 4 : (sec < 13 ? 5 : (sec < 18 ? 5 : 4)));
+        int chDone = 0;
+        int i = 0;
+        while (i < chTotal)
+        {
+            if (_store.Phase[cs + i] == 3) { chDone = chDone + 1; }
+            i = i + 1;
+        }
+        _win.StudyProgress.Text = "本章已通关：" + chDone + "/" + chTotal + " 节";
         _win.CourseCount.Text = "累计通过  " + count + " / 22 节";
         _win.TopProgressPillText = "八上 " + count + "/22 节";
     }
@@ -143,11 +151,11 @@ public class LessonFlowController
         _store.CurrentLesson = FallLesson.At(index);
         _win.SetSemesterSilent(0);
         _win.SwitchRoute(8);
-        if (index < 4) { _store.ChapterStart = 0; _win.StudyChapter.Text = "第一章 · 声现象"; }
-        else if (index < 8) { _store.ChapterStart = 4; _win.StudyChapter.Text = "第二章 · 光现象"; }
-        else if (index < 13) { _store.ChapterStart = 8; _win.StudyChapter.Text = "第三章 · 折射与透镜"; }
-        else if (index < 18) { _store.ChapterStart = 13; _win.StudyChapter.Text = "第四章 · 物态变化"; }
-        else if (index < 22) { _store.ChapterStart = 18; _win.StudyChapter.Text = "第五章 · 物体的运动"; }
+        if (index < 4) { _store.ChapterStart = 0; _win.StudyChapter.Text = "第 1 章 · 声现象"; }
+        else if (index < 8) { _store.ChapterStart = 4; _win.StudyChapter.Text = "第 2 章 · 光现象"; }
+        else if (index < 13) { _store.ChapterStart = 8; _win.StudyChapter.Text = "第 3 章 · 光的折射与透镜"; }
+        else if (index < 18) { _store.ChapterStart = 13; _win.StudyChapter.Text = "第 4 章 · 物态变化"; }
+        else if (index < 22) { _store.ChapterStart = 18; _win.StudyChapter.Text = "第 5 章 · 物体的运动"; }
         _win.SectionLabel0 = _store.SectionDisplayTitle(0);
         _win.SectionLabel1 = _store.SectionDisplayTitle(1);
         _win.SectionLabel2 = _store.SectionDisplayTitle(2);
@@ -172,12 +180,19 @@ public class LessonFlowController
         ShowSolution = false;
         DisplaySolution();
         SetRightTab(0);
-        _win.BtnStudyLab.Visibility = Visibility.Visible;
         _win.StudyLabLabel = "进入互动实验 →";
+        if (_win.BtnPhyPrevLesson != null) { _win.BtnPhyPrevLesson.IsEnabled = index > 0; _win.BtnPhyPrevLesson.Opacity = index > 0 ? 1.0f : 0.4f; }
+        if (_win.BtnPhyNextLesson != null) { _win.BtnPhyNextLesson.IsEnabled = index < 21; _win.BtnPhyNextLesson.Opacity = index < 21 ? 1.0f : 0.4f; }
         StudySummary();
         Observe(_store.LastCase[index]);
         ShowCheck();
         _win.SyncUnifiedChrome();
+    }
+
+    public void StepLesson(int delta)
+    {
+        int next = _store.Section + delta;
+        if (next >= 0 && next < 22) { OpenLesson(next); }
     }
 
     public void Observe(int which)
@@ -246,7 +261,10 @@ public class LessonFlowController
             _win.StudyReasonInput.IsReadOnly = phase > 1;
             _win.BtnStudyReason.Visibility = phase == 1 ? Visibility.Visible : Visibility.Collapsed;
         }
-        _win.StudySaveStatus.Text = "正常退出后，可在这台设备续学。";
+        if (_win.StudySaveStatus != null) { _win.StudySaveStatus.Text = ""; }
+        _win.PhyQuizPillLabel = phase == 3 ? "随堂快检 · ✓ 已通关"
+            : (phase == 2 ? "随堂快检 · 2/2 迁移"
+            : (phase == 1 ? "随堂快检 · 1/2 进行中" : "随堂快检 · 未完成"));
         _win.BtnStudyAdvance.Visibility = Visibility.Collapsed;
         if (phase == 1)
         {
@@ -259,7 +277,7 @@ public class LessonFlowController
         if (phase == 3)
         {
             _win.StudyFeedback.Text = "本节已通过。 " + lesson.Transfer[5] + (_store.Misses[sec] > 0 ? " 本轮曾答错，可稍后再练。" : "");
-            _win.StudyAdvanceLabel = sec == 21 ? "返回物理知识树" : "学习下一节 →";
+            _win.StudyAdvanceLabel = sec == 21 ? "返回物理课本" : "学习下一节 →";
             _win.BtnStudyAdvance.Visibility = Visibility.Visible;
         }
         BindingEngine.Flush();
@@ -298,7 +316,9 @@ public class LessonFlowController
         }
         else if (_store.Phase[sec] == 3)
         {
+            _win.CloseAllLessonOverlays();
             if (sec < 21) { OpenLesson(sec + 1); }
+            else if (_win.Catalog != null) { _win.Catalog.ReturnFromL4ToBook(); }
             else { _win.SwitchRoute(11); }
         }
     }

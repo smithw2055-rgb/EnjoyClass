@@ -108,8 +108,10 @@ MathCoachDispatchResult StatsProbEngine::DispatchAction(const MathActionEvent& a
     }
     if (action.eventType == "submit_slot") {
         if (id == "math_ch06_stat_survey") {
-            // Reject unit suffix like "200名"
-            if (action.stringValue.find("名") != std::string::npos || action.stringValue.find("人") != std::string::npos) {
+            // Reject unit suffixes like "200名/人/个/户/支/分"
+            if (action.stringValue.find("名") != std::string::npos || action.stringValue.find("人") != std::string::npos ||
+                action.stringValue.find("个") != std::string::npos || action.stringValue.find("户") != std::string::npos ||
+                action.stringValue.find("支") != std::string::npos || action.stringValue.find("分") != std::string::npos) {
                 TriggerTag(misconceptions, res, MathMisconceptionTag::M_MATH_STAT_SAMPLE_SIZE, MathTriggerSource::StepSlotValidator, action.timestampMs);
                 ObserveVisual(fsm_, misconceptions, "stat_sample_capacity_card", action.timestampMs);
                 res.accepted = false;
@@ -120,6 +122,27 @@ MathCoachDispatchResult StatsProbEngine::DispatchAction(const MathActionEvent& a
             fsm_.RecordSlotSubmission(action.controlId, action.stringValue, check.allMatched, check.missingCount, check.detail, check.allMatched);
             res.accepted = check.allMatched;
             res.feedbackMessage = check.allMatched ? "正确！样本容量为纯数字 200。" : check.detail;
+            return res;
+        }
+        if (id == "math_ch06_stat_charts" || id == "math_ch06_stat_freq") {
+            const auto check = AlgebraicEquivChecker::CompareSolutionSet(action.stringValue, {"90"});
+            fsm_.RecordSlotSubmission(action.controlId, action.stringValue, check.allMatched, check.missingCount, check.detail, check.allMatched);
+            res.accepted = check.allMatched;
+            res.feedbackMessage = check.detail;
+            return res;
+        }
+        if (id == "math_ch07_prob_events") {
+            const auto check = AlgebraicEquivChecker::CompareSolutionSet(action.stringValue, {"0"});
+            fsm_.RecordSlotSubmission(action.controlId, action.stringValue, check.allMatched, check.missingCount, check.detail, check.allMatched);
+            res.accepted = check.allMatched;
+            res.feedbackMessage = check.detail;
+            return res;
+        }
+        if (id == "math_ch07_prob_chance") {
+            const auto check = AlgebraicEquivChecker::CompareSolutionSet(action.stringValue, {"3/10"});
+            fsm_.RecordSlotSubmission(action.controlId, action.stringValue, check.allMatched, check.missingCount, check.detail, check.allMatched);
+            res.accepted = check.allMatched;
+            res.feedbackMessage = check.detail;
             return res;
         }
         if (id == "math_ch07_prob_freq") {

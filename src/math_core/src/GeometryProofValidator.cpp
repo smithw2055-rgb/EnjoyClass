@@ -4,6 +4,8 @@
 #include <cctype>
 #include <cmath>
 #include <sstream>
+#include <set>
+#include "enjoyclass/math/AlgebraicEquivChecker.hpp"
 
 namespace enjoyclass::math {
 
@@ -43,7 +45,171 @@ std::vector<double> DeduplicateApprox(const std::vector<double>& input, double e
     return out;
 }
 
+GeometryValidationResult Verdict(bool valid, std::string message) {
+    GeometryValidationResult result;
+    result.valid = valid;
+    result.code = valid ? GeometryCheckCode::Valid : GeometryCheckCode::InvalidFormat;
+    result.detail = std::move(message);
+    return result;
+}
+
+std::string ProofText(std::string_view input) {
+    std::string text;
+    for (unsigned char c : input) {
+        if (c == ' ' || c == '\t' || c == '\r') continue;
+        text += c >= 'a' && c <= 'z' ? static_cast<char>(c - 'a' + 'A') : static_cast<char>(c);
+    }
+    for (const auto& pair : std::vector<std::pair<std::string, std::string>>{
+            {"，", ","}, {"；", ";"}, {"、", ","}, {"\n", ";"}, {"＝", "="},
+            {"≌", "="}, {"≅", "="}, {"∽", "~"}, {"∼", "~"}, {"∥", "//"}, {"⊥", "#"},
+            {"△", ""}, {"Δ", ""}, {"∠", "@"}, {"°", ""}}) {
+        std::size_t pos = 0;
+        while ((pos = text.find(pair.first, pos)) != std::string::npos) {
+            text.replace(pos, pair.first.size(), pair.second);
+            pos += pair.second.size();
+        }
+    }
+    return text;
+}
+
+// Segment orientation and angle ray order are immaterial, but the middle vertex is not.
+std::string CanonicalQuantity(std::string value) {
+    if (value.size() == 2 && value[0] > value[1]) std::swap(value[0], value[1]);
+    if (value.size() == 4 && value[0] == '@' && value[1] > value[3]) std::swap(value[1], value[3]);
+    return value;
+}
+
+std::string Equality(std::string fact) {
+    const auto i = fact.find('=');
+    if (i == std::string::npos) return fact;
+    auto a = CanonicalQuantity(fact.substr(0, i)), b = CanonicalQuantity(fact.substr(i + 1));
+    return a < b ? a + "=" + b : b + "=" + a;
+}
+
+// Compare unoriented lines without treating a parallel claim as perpendicular.
+bool LineRelation(std::string_view fact, std::string_view op, std::string expected) {
+    return fact.size() == 4 + op.size() && fact.substr(2, op.size()) == op &&
+        Equality(std::string(fact.substr(0, 2)) + "=" + std::string(fact.substr(2 + op.size()))) == expected;
+}
+
+struct ProofSpec {
+    const char* task;
+    const char* left;
+    const char* right;
+    const char* criterion;
+    std::vector<std::string> facts;
+};
+
 } // namespace
+
+GeometryValidationResult GeometryProofValidator::CheckLessonProof(
+    std::string_view task, std::string_view submission) {
+    if (submission.empty() || submission.size() > 512)
+        return Verdict(false, "请输入本步的已知条件、对应关系和判定依据。");
+    const auto text = ProofText(submission);
+    if (task == "tangent" || task == "midpoint") {
+        std::istringstream fields(text);
+        std::string first, second, conclusion;
+        std::getline(fields, first, ';');
+        std::getline(fields, second, ';');
+        std::getline(fields, conclusion);
+        if (task == "tangent") {
+            if (Equality(first) != Equality("@ODA=@CAD"))
+                return Verdict(false, "先用等腰三角形与角平分线推出一对内错角相等。");
+            if (!LineRelation(second, "//", "AC=DO"))
+                return Verdict(false, "由内错角相等推出半径与 AC 的位置关系。");
+            bool ok = LineRelation(conclusion, "#", "DE=DO");
+            return Verdict(ok, ok ? "D 在圆上，且半径 OD 垂直 DE，切线成立。" : "由 DE 垂直 AC 推出切点处半径与 DE 的关系。");
+        }
+        bool opposite = LineRelation(first, "//", "EF=GH") && Equality(second) == "EF=GH";
+        opposite |= LineRelation(first, "//", "EH=FG") && Equality(second) == "EH=FG";
+        if (!opposite) return Verdict(false, "中位线定理应当导出同一组对边平行且等长。");
+        bool ok = conclusion == "AC+BD" || conclusion == "BD+AC";
+        return Verdict(ok, ok ? "一组对边平行且相等，周长为两条原对角线长度之和。" : "再用中位线长为对应对角线的一半计算周长。");
+    }
+    if (task == "order") {
+        if (text.size() == 3 && CleanUpperAlpha(text) == text)
+            return CheckCongruenceOrder("ABC", "ADE", "ABC", text);
+        if (text.size() != 7 || text[3] != '=') return Verdict(false, "请填写右端三个顶点或完整全等式。");
+        return CheckCongruenceOrder("ABC", "ADE", text.substr(0, 3), text.substr(4), true);
+    }
+    if (task == "right-criterion") {
+        if (CleanUpperAlpha(text) != text) return Verdict(false, "请填写判定依据的字母缩写。");
+        return CheckCongruenceCriterion(text, false, true, "HL");
+    }
+    if (task == "parallel") {
+        bool ok = text.size() == 6 && text.substr(2, 2) == "//" &&
+                  Equality(text.substr(0, 2) + "=" + text.substr(4)) == "AB=CD";
+        return Verdict(ok, ok ? "同一组对边平行且相等。" : "平行和相等必须落在同一组对边上。");
+    }
+    if (task == "bisect") {
+        bool ok = text == "平分" || text == "互相平分" || text == "相互平分";
+        return Verdict(ok, ok ? "两条对角线互相平分且垂直。" : "只有垂直还可能是筝形，请检查两个中点。");
+    }
+    if (task == "iso" || task == "right-sides") {
+        bool parseError = false, unsimplified = false;
+        const auto parsed = AlgebraicEquivChecker::ParseSolutionList(submission, &unsimplified, &parseError);
+        if (parseError || unsimplified || parsed.empty()) return Verdict(false, "请用整数或最简根式列出所有解。");
+        std::vector<double> values;
+        for (const auto& v : parsed) values.push_back(v.ToDouble());
+        if (task == "iso") return ValidateIsoscelesPerimeters(3, 7, values);
+        const auto cases = ValidateRightTriangleThirdSides(3, 4, values);
+        if (!cases.valid) return cases;
+        const auto exact = AlgebraicEquivChecker::CompareSolutionSet(submission, {"5", "sqrt(7)"});
+        return Verdict(exact.allMatched, exact.detail);
+    }
+
+    // Conditions are specific to each construction, not facts supplied by the student
+    // as unchecked assumptions. AA is a similarity criterion, never congruence.
+    static const ProofSpec tasks[] = {
+        {"included", "ABC", "DEF", "SAS", {"AB=DE", "AC=DF", "@BAC=@EDF"}},
+        {"fold", "ABC", "AEC", "SAS", {"AB=AE", "AC=AC", "@BAC=@EAC"}},
+        {"cut", "ABD", "AED", "SAS", {"AB=AE", "AD=AD", "@BAD=@EAD"}},
+        {"mirror", "AHP", "XHP", "SAS", {"AH=XH", "HP=HP", "@AHP=@XHP"}},
+        {"median", "ACD", "EBD", "SAS", {"AD=ED", "CD=BD", "@ADC=@EDB"}},
+        {"rotation", "OAC", "OBD", "SAS", {"OA=OB", "OC=OD", "@AOC=@BOD"}},
+        {"perpendicular", "ADC", "CEB", "AAS", {"@ADC=@CEB", "@CAD=@BCE", "AC=CB"}},
+        {"altitude", "ADC", "CDB", "AA", {"@ADC=@CDB", "@ACD=@CBD"}},
+        {"inversion", "OPQ", "OBP", "SAS", {"OP/OB=OQ/OP", "@POQ=@BOP"}},
+    };
+    for (const auto& spec : tasks) {
+        if (task != spec.task) continue;
+        const auto first = text.find(';'), last = text.rfind(';');
+        if (first == last || text.find(';', first + 1) != last)
+            return Verdict(false, "分三段填写：条件等式（逗号分隔）；三角形关系；判定依据。");
+        const auto criterion = text.substr(last + 1);
+        const auto relation = text.substr(first + 1, last - first - 1);
+        const bool similar = task == "altitude" || task == "inversion";
+        if (relation.size() != 7 || relation[3] != (similar ? '~' : '='))
+            return Verdict(false, similar ? "请用 ∽ 或 ~ 写相似三角形。" : "请用 ≌ 或 = 写全等三角形。");
+        auto order = CheckCongruenceOrder(spec.left, spec.right, relation.substr(0, 3), relation.substr(4), false);
+        if (!order.valid) {
+            if (similar) order.detail = "相似三角形对应顶点顺序有误，先对齐相等的角。";
+            return order;
+        }
+        if (criterion != spec.criterion) {
+            if (similar || CleanUpperAlpha(criterion) != criterion)
+                return Verdict(false, "判定依据与已知边角不符，请检查比例或相等的角。");
+            return CheckCongruenceCriterion(criterion, true, false, spec.criterion);
+        }
+        std::set<std::string> remaining;
+        for (const auto& fact : spec.facts) remaining.insert(Equality(fact));
+        std::istringstream fields(text.substr(0, first));
+        std::string fact;
+        while (std::getline(fields, fact, ',')) {
+            if (task == "included" && (fact == "@A=@D" || fact == "@D=@A")) fact = "@BAC=@EDF";
+            if (!remaining.erase(Equality(fact))) {
+                if (!similar && criterion == "SAS" && fact.find('@') != std::string::npos)
+                    return CheckCongruenceCriterion("SAS", false, false);
+                return Verdict(false, "条件重复或与本题构造不符，请核对 " + fact + "。");
+            }
+        }
+        if (!remaining.empty() || first == 0 || text[first - 1] == ',')
+            return Verdict(false, "证明缺少独立条件，请逐项核对对应边和对应角。");
+        return Verdict(true, similar ? "相似证明成立，顶点顺序和判定依据正确。" : "全等证明成立，已核对对应边角及判定依据。");
+    }
+    return Verdict(false, "当前题目没有对应的证明规则。");
+}
 
 GeometryValidationResult GeometryProofValidator::CheckCongruenceOrder(
     std::string_view expectedLeft,

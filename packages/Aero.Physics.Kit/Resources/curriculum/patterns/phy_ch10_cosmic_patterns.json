@@ -1,0 +1,697 @@
+{
+  "schemaVersion": "2.0",
+  "subject": "physics",
+  "grade": 8,
+  "semester": "Spring",
+  "chapterId": 10,
+  "chapterName": "从粒子到宇宙",
+  "patterns": [
+    {
+      "id": "phy_pat_ch10_01_molecule_diff",
+      "subject": "physics",
+      "chapterId": 10,
+      "title": "分子无规则热运动扩散与宏观灰尘数量级辨析",
+      "examTag": "八下期末高频 · 选择/填空",
+      "frequency": "高频",
+      "scoreRange": "2分",
+      "conceptIds": [
+        "phy_atom_molecule"
+      ],
+      "examPointIds": [
+        "phy_ep_10_molecule_diff"
+      ],
+      "misconceptionTags": [
+        "M_ATOM_DUST_MOLECULE"
+      ],
+      "triggerKeywords": [
+        "灰尘",
+        "分子",
+        "扩散",
+        "花香",
+        "温度",
+        "引力和斥力",
+        "数量级"
+      ],
+      "modelStrategy": "凡是肉眼直接看得见颗粒的运动（灰尘、烟尘、柳絮、水滴）均属宏观机械运动，不是分子热运动；真正分子热运动看扩散（花香、墨水、腌咸蛋），且温度越高扩散越快；分子直径约 10⁻¹⁰ m，比灰尘（~10⁻⁵ m）小约 10⁵ 倍。",
+      "commonTraps": [
+        "把阳光下飞舞的灰尘当成肉眼可见的分子热运动",
+        "误认为液体混合后总体积变小证明“分子变小了”（实际是分子间有空隙）",
+        "忽略分子间引力与斥力是同时存在的"
+      ],
+      "scoringPoints": [
+        "准确区分肉眼可见颗粒的机械运动与分子扩散热运动",
+        "掌握 10⁻⁵ m 与 10⁻¹⁰ m 相差 10⁵ 倍的数量级对比"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 10,
+        "subMode": 0,
+        "labId": "ch10_molecule_zoom",
+        "label": "10.1 灰尘到分子六级尺规缩放台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch10_01_v1",
+          "tier": "basic",
+          "stem": "阳光斜射进室内时看到无数灰尘在空中不停飞舞。下列关于该现象的判断正确的是？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "这就是分子的无规则热运动，说明分子肉眼可见",
+              "outcome": "fail",
+              "misconceptionTag": "M_ATOM_DUST_MOLECULE",
+              "diagnostic": "单个分子直径约 10⁻¹⁰ m，肉眼完全无法看见；灰尘是由无数分子构成的宏观微粒。"
+            },
+            {
+              "key": "B",
+              "text": "这是空气流动推动宏观微粒做机械运动，关闭气流后灰尘会逐渐沉落",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：灰尘飞舞属于气流驱动的宏观机械运动，而非分子热运动。"
+            },
+            {
+              "key": "C",
+              "text": "这是灰尘分子之间的斥力导致的运动",
+              "outcome": "fail",
+              "misconceptionTag": "M_ATOM_DUST_MOLECULE",
+              "diagnostic": "不存在所谓“灰尘分子”，宏观颗粒间的距离远大于分子作用力有效范围。"
+            },
+            {
+              "key": "D",
+              "text": "这说明温度越高灰尘本身质量变得越轻",
+              "outcome": "fail",
+              "misconceptionTag": "M_PROP_MASS_INVARIANT",
+              "diagnostic": "质量是固有属性，不随温度升高而变轻。"
+            }
+          ],
+          "solutionSummary": "肉眼可见的灰尘直径约 10⁻⁵ m，远大于分子（10⁻¹⁰ m），其在阳光下飞舞是由气流推动的宏观机械运动。",
+          "scoringPoints": [
+            "明确灰尘飞舞是机械运动而非分子热运动（2分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch10_01_v2",
+          "tier": "medium",
+          "stem": "典型灰尘直径约为 10⁻⁵ m，水分子直径约为 10⁻¹⁰ m；将等量红墨水分别滴入 20 °C 冷水和 80 °C 热水中，热水先整杯变红。下列说法正确的是？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "灰尘与水分子尺度相当，扩散快慢与温度无关",
+              "outcome": "fail",
+              "misconceptionTag": "M_ATOM_DUST_MOLECULE",
+              "diagnostic": "灰尘与水分子相差十万倍，且温度越高扩散越快。"
+            },
+            {
+              "key": "B",
+              "text": "灰尘约是水分子直径的 100 倍，热水密度大所以扩散快",
+              "outcome": "fail",
+              "misconceptionTag": "UNIT_ERROR",
+              "diagnostic": "指数差为 (−5) − (−10) = 5 即 10⁵ 倍，且热水扩散快与温度升高分子动能增大有关。"
+            },
+            {
+              "key": "C",
+              "text": "灰尘约是水分子直径的 10¹⁵ 倍，低温下分子停止运动",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "指数相除应相减而非相加；且一切温度下分子都在永不停息地做无规则运动。"
+            },
+            {
+              "key": "D",
+              "text": "灰尘约是水分子直径的 10⁵ 倍，温度越高分子热运动越剧烈",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：10⁻⁵ / 10⁻¹⁰ = 10⁵；热水扩散更快直接证明温度越高分子热运动越剧烈。"
+            }
+          ],
+          "solutionSummary": "尺寸比值 10⁻⁵ / 10⁻¹⁰ = 10⁵ 倍；热水中红墨水扩散更快，说明温度越高分子无规则热运动越剧烈。",
+          "scoringPoints": [
+            "算对数量级比值 10⁵ 倍（1分）",
+            "说明温度越高分子热运动越剧烈（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch10_01_v3",
+          "tier": "challenge",
+          "stem": "关于分子动理论的以下实验现象与微观解释，对应完全正确的是？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "50 mL 水与 50 mL 酒精混合后总体积小于 100 mL——说明酒精分子被压缩变小了",
+              "outcome": "fail",
+              "misconceptionTag": "M_ATOM_DUST_MOLECULE",
+              "diagnostic": "混合后体积减小是因为分子间存在空隙，水分子与酒精分子互相穿插进入了空隙。"
+            },
+            {
+              "key": "B",
+              "text": "两个底面削平的铅柱紧压后能吊起钩码——说明分子间只有引力没有斥力",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "分子间的引力与斥力总是同时存在的，此时只是引力表现大于斥力。"
+            },
+            {
+              "key": "C",
+              "text": "封闭针筒里的水很难被压缩——说明液体分子间存在相互作用的斥力",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：压缩液体时分子间距变小，斥力显著大于引力而表现出抵抗压缩。"
+            },
+            {
+              "key": "D",
+              "text": "扫地时灰尘四处扬起——说明分子在永不停息做无规则运动",
+              "outcome": "fail",
+              "misconceptionTag": "M_ATOM_DUST_MOLECULE",
+              "diagnostic": "灰尘是宏观微粒，扫地扬尘是外力与气流导致的机械运动。"
+            }
+          ],
+          "solutionSummary": "水难以被压缩体现分子斥力；水与酒精混合体积变小体现分子间空隙；铅柱粘合体现引力（但引力斥力始终同时存在）。",
+          "scoringPoints": [
+            "准确对应分子斥力、引力与分子间隙现象（2分）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch10_02_fric_transfer",
+      "subject": "physics",
+      "chapterId": 10,
+      "title": "摩擦起电电子转移守恒与验电器工作原理",
+      "examTag": "八下期末高频 · 选择/填空",
+      "frequency": "高频",
+      "scoreRange": "2–3分",
+      "conceptIds": [
+        "phy_atom_electrostatic"
+      ],
+      "examPointIds": [
+        "phy_ep_10_fric_transfer"
+      ],
+      "misconceptionTags": [
+        "M_ATOM_FRIC_CREATE"
+      ],
+      "triggerKeywords": [
+        "摩擦起电",
+        "电子转移",
+        "验电器",
+        "丝绸",
+        "玻璃棒",
+        "毛皮",
+        "橡胶棒"
+      ],
+      "modelStrategy": "摩擦起电不创造也不消灭电荷，本质是电子转移（质子不动！）：失去电子带正电，得到电子带等量负电，系统总电荷始终守恒。验电器利用同种电荷相互排斥张开金属箔。",
+      "commonTraps": [
+        "误说“摩擦创造了新的正负电荷”",
+        "误以为带正电是因为“正电荷或质子发生了转移”",
+        "把毛皮摩擦橡胶棒（橡胶棒得电子带负电）与丝绸摩擦玻璃棒（玻璃棒失电子带正电）记反"
+      ],
+      "scoringPoints": [
+        "明确移动的微粒是自由电子（而非质子）",
+        "说明电荷总量守恒及验电器同种电荷相斥原理"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 10,
+        "subMode": 1,
+        "labId": "ch10_electrostatic",
+        "label": "10.2 电子转移守恒账本台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch10_02_v1",
+          "tier": "basic",
+          "stem": "用丝绸摩擦玻璃棒后，玻璃棒带正电、丝绸带负电。关于这一过程的本质，下列说法正确的是？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "玻璃棒上的部分电子转移到了丝绸上",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：玻璃棒束缚电子能力较弱，失去电子带正电，丝绸得到电子带等量负电。"
+            },
+            {
+              "key": "B",
+              "text": "丝绸上的部分质子转移到了玻璃棒上",
+              "outcome": "fail",
+              "misconceptionTag": "M_ATOM_FRIC_CREATE",
+              "diagnostic": "质子位于原子核内部受强束缚，在摩擦过程中不能自由移动。"
+            },
+            {
+              "key": "C",
+              "text": "摩擦创造了新的正电荷和负电荷",
+              "outcome": "fail",
+              "misconceptionTag": "M_ATOM_FRIC_CREATE",
+              "diagnostic": "电荷既不能凭空产生也不能凭空消灭，摩擦只是使电子发生转移。"
+            },
+            {
+              "key": "D",
+              "text": "丝绸上的部分电子转移到了玻璃棒上",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "得到电子的物体带负电，若丝绸把电子给玻璃棒，玻璃棒反而会带负电。"
+            }
+          ],
+          "solutionSummary": "丝绸摩擦玻璃棒时，玻璃棒失去电子带正电，丝绸得到等量电子带负电，实质是电子转移。",
+          "scoringPoints": [
+            "指明电子从玻璃棒转移到丝绸（2分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch10_02_v2",
+          "tier": "medium",
+          "stem": "原来均呈电中性的丝绸与玻璃棒相互摩擦后，若玻璃棒共失去了 1000 个电子。关于丝绸所得电子数及两者系统总电荷量代数和，正确的是？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "丝绸得到 500 个电子，总电荷为正",
+              "outcome": "fail",
+              "misconceptionTag": "M_ATOM_FRIC_CREATE",
+              "diagnostic": "电子不会凭空消失一半，一失一得必然严格相等（1000 个）。"
+            },
+            {
+              "key": "B",
+              "text": "丝绸得到 1000 个电子，总电荷仍为 0",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：电荷守恒，玻璃棒净带 +1000e、丝绸净带 −1000e，代数和恒为 0。"
+            },
+            {
+              "key": "C",
+              "text": "丝绸失去 1000 个电子，总电荷为负",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "玻璃棒已失去电子，丝绸只能是接收这 1000 个电子而非同时失去。"
+            },
+            {
+              "key": "D",
+              "text": "丝绸得到 1000 个质子，总电荷为正",
+              "outcome": "fail",
+              "misconceptionTag": "M_ATOM_FRIC_CREATE",
+              "diagnostic": "转移的微粒是核外电子而非原子核内的质子。"
+            }
+          ],
+          "solutionSummary": "依据电荷守恒，玻璃棒失去 1000 个电子则丝绸得到 1000 个电子，两者净电荷等量异号，总电荷代数和仍为 0。",
+          "scoringPoints": [
+            "得出丝绸得到 1000 个电子且总电荷守恒为 0（2分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch10_02_v3",
+          "tier": "challenge",
+          "stem": "将一根用丝绸摩擦过（带正电）的玻璃棒接触原来不带电的金属验电器金属球，发现两片金属箔片张开。这一瞬间电子的移动方向和箔片张开原理分别是？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "正电荷从玻璃棒移到箔片；同种电荷相互吸引",
+              "outcome": "fail",
+              "misconceptionTag": "M_ATOM_FRIC_CREATE",
+              "diagnostic": "金属导体内可移动的是负电子而非正电荷，且验电器利用同种电荷相互排斥。"
+            },
+            {
+              "key": "B",
+              "text": "电子从箔片移到玻璃棒；同种电荷相互排斥",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：验电器部分自由电子移向缺电子的正电玻璃棒，两箔片均带正电而同斥张开。"
+            },
+            {
+              "key": "C",
+              "text": "电子从箔片移到玻璃棒；异种电荷相互排斥",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "电子移动方向判断正确，但两片箔片带的是同种正电荷，因同种电荷相互排斥张开。"
+            },
+            {
+              "key": "D",
+              "text": "电子从玻璃棒移到箔片；异种电荷相互排斥",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "玻璃棒缺乏电子（带正电），只会吸引验电器的电子过来，且同种电荷才相斥。"
+            }
+          ],
+          "solutionSummary": "带正电玻璃棒接触不带电验电器时，金属导体中的自由电子从箔片向玻璃棒转移，使两片箔片均带正电，因同种电荷相互排斥而张开。",
+          "scoringPoints": [
+            "判定电子从箔片移向玻璃棒（1分）",
+            "说明两箔片带同种正电荷相互排斥（2分）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch10_03_charge_logic",
+      "subject": "physics",
+      "chapterId": 10,
+      "title": "轻小物体吸引/排斥推理与静电感应极化判定",
+      "examTag": "八下期末必考 · 选择/填空",
+      "frequency": "高频",
+      "scoreRange": "2–3分",
+      "conceptIds": [
+        "phy_atom_electrostatic"
+      ],
+      "examPointIds": [
+        "phy_ep_10_charge_logic"
+      ],
+      "misconceptionTags": [
+        "M_ATOM_ATTRACT_OPPOSITE"
+      ],
+      "triggerKeywords": [
+        "轻小物体",
+        "相互吸引",
+        "相互排斥",
+        "纸屑",
+        "静电感应",
+        "甲乙丙"
+      ],
+      "modelStrategy": "电荷推理题突破口永远先找“相互排斥”（必同时带电且同号）！仅凭“相互吸引”无法判断对方是否带电（带电体能吸引电中性轻小物体，原理是静电感应极化使近端聚集异种电荷，近端引力大于远端斥力）。",
+      "commonTraps": [
+        "一看到“甲吸引乙”就武断判定甲、乙都带异种电荷",
+        "以为纸屑被吸引是因为纸屑整体变成了带电体（其实仍整体电中性，仅电荷重新分布）",
+        "连环推理甲乙丙丁时漏写末尾被吸引物体的“可能不带电”分支"
+      ],
+      "scoringPoints": [
+        "优先锁定“排斥”条件确定两物带同种电荷",
+        "对“吸引”情况列出“异种电荷或一者不带电”两种可能"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 10,
+        "subMode": 1,
+        "labId": "ch10_electrostatic",
+        "label": "10.2 静电感应与轻小物体吸引台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch10_03_v1",
+          "tier": "basic",
+          "stem": "有两个轻小物体甲和乙，悬挂靠近时发现它们相互吸引。关于甲、乙的带电情况，下列说法一定正确的是？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "甲、乙一定都带电，且为异种电荷",
+              "outcome": "fail",
+              "misconceptionTag": "M_ATOM_ATTRACT_OPPOSITE",
+              "diagnostic": "漏掉了“带电体能够吸引不带电的轻小物体”这一核心性质。"
+            },
+            {
+              "key": "B",
+              "text": "甲、乙一定都不带电",
+              "outcome": "fail",
+              "misconceptionTag": "M_ATOM_ATTRACT_OPPOSITE",
+              "diagnostic": "两个完全不带电的物体间不会产生明显静电吸引。"
+            },
+            {
+              "key": "C",
+              "text": "甲、乙一定带同种电荷",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "同种电荷相互排斥，不会相互吸引。"
+            },
+            {
+              "key": "D",
+              "text": "至少有一个物体带电（可能带异种电荷，也可能一个带电一个不带电）",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：相吸有两种可能——①异种电荷相吸；②带电体吸引轻小的电中性物体。"
+            }
+          ],
+          "solutionSummary": "相互吸引有两种可能：异种电荷相吸，或一个带电、另一个不带电。因此唯一确定的结论是至少有一个带电。",
+          "scoringPoints": [
+            "完整列出“异种电荷”与“一者带电一者中性”两种情况（2分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch10_03_v2",
+          "tier": "medium",
+          "stem": "把一根用丝绸摩擦过的正电玻璃棒靠近不带电的细小纸屑，纸屑被吸了过去。纸屑刚靠近玻璃棒尚未接触时，关于纸屑电性分布与受力说法正确的是？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "纸屑整体变成带负电，所以被吸过去",
+              "outcome": "fail",
+              "misconceptionTag": "M_ATOM_FRIC_CREATE",
+              "diagnostic": "未接触前没有电子在棒与纸屑间转移，纸屑整体总电荷仍为 0（电中性）。"
+            },
+            {
+              "key": "B",
+              "text": "纸屑近端聚正电、远端留负电",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "近端应被正电棒吸引而聚集异种负电荷，而非同种正电荷。"
+            },
+            {
+              "key": "C",
+              "text": "静电感应使纸屑近端聚负电、远端留正电，近端引力大于远端斥力",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：正电棒吸引近端负电并排斥远端正电，由于近端更近、引力更强，合效应表现为吸引。"
+            },
+            {
+              "key": "D",
+              "text": "纸屑受到玻璃棒正电荷的排斥先弹开再吸回",
+              "outcome": "fail",
+              "misconceptionTag": "M_ATOM_ATTRACT_OPPOSITE",
+              "diagnostic": "未接触时净力直接表现为吸引；只有接触后纸屑带上同种正电才会发生排斥弹开。"
+            }
+          ],
+          "solutionSummary": "未接触时发生静电感应：纸屑仍整体电中性，但近端聚负电、远端留正电；因近端距棒更近，吸引力大于远端排斥力而相吸。",
+          "scoringPoints": [
+            "说明整体仍电中性、近端聚负远端留正（1分）",
+            "指出近端引力大于远端斥力（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch10_03_v3",
+          "tier": "challenge",
+          "stem": "甲、乙、丙、丁四个轻小泡沫球，已知甲带正电。若观察到：甲吸引乙，乙排斥丙，丙吸引丁。则乙、丙、丁三个小球的带电情况是？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "乙带负电，丙带负电，丁可能带正电也可能不带电",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：先由乙斥丙定乙丙均带电且同号；再由甲(+)吸乙定乙、丙均带负电；最后丙(−)吸丁则丁带正电或不带电。"
+            },
+            {
+              "key": "B",
+              "text": "乙带负电，丙带正电，丁可能带负电或不带电",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "乙和丙相互排斥，必然带同种电荷，不可能一负一正。"
+            },
+            {
+              "key": "C",
+              "text": "乙可能不带电，丙带负电，丁带正电",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "乙和丙既然能相互排斥，就证明乙、丙一定都带电，排除乙不带电的可能。"
+            },
+            {
+              "key": "D",
+              "text": "乙带负电，丙带负电，丁一定带正电",
+              "outcome": "fail",
+              "misconceptionTag": "M_ATOM_ATTRACT_OPPOSITE",
+              "diagnostic": "乙丙正确，但末尾“丙吸引丁”不能断定丁一定带正电，丁还可能不带电。"
+            }
+          ],
+          "solutionSummary": "突破口在“乙排斥丙”：乙、丙必带同种电荷；又甲(+)吸引乙，故乙、丙必带负电；丙(−)吸引丁，则丁带正电或不带电。",
+          "scoringPoints": [
+            "由排斥突破锁定乙、丙带负电（2分）",
+            "指出丁可能带正电或不带电（1分）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch10_04_micro_cosmic",
+      "subject": "physics",
+      "chapterId": 10,
+      "title": "原子核式结构微粒电性、日心说与光年宏观尺规",
+      "examTag": "八下期末常考 · 选择/填空",
+      "frequency": "中频",
+      "scoreRange": "2分",
+      "conceptIds": [
+        "phy_atom_structure",
+        "phy_cosmic_solar",
+        "phy_cosmic_universe"
+      ],
+      "examPointIds": [
+        "phy_ep_10_micro_cosmic",
+        "phy_ep_10_cosmic_solar",
+        "phy_ep_10_cosmic_scale"
+      ],
+      "misconceptionTags": [],
+      "triggerKeywords": [
+        "原子核",
+        "质子",
+        "中子",
+        "夸克",
+        "太阳系",
+        "日心说",
+        "光年",
+        "尺度排序"
+      ],
+      "modelStrategy": "微观层级：分子 > 原子（~10⁻¹⁰ m）> 原子核（~10⁻¹⁵ m）> 质子/中子 > 夸克；电性：质子(+)、中子(0)、电子(−)。宏观层级：地球 < 太阳系 < 银河系 < 宇宙；牢记“光年是长度单位”！",
+      "commonTraps": [
+        "误认为光年是时间单位",
+        "把原子核半径与原子半径混为一谈（实际相差约 10⁵ 倍）",
+        "误以为电子和质子一起位于原子核内"
+      ],
+      "scoringPoints": [
+        "准确区分微观粒子层级与电性",
+        "准确判断光年属于长度单位及宇宙天体层级"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 10,
+        "subMode": 2,
+        "labId": "bench_219",
+        "label": "10.3 原子核与电子层级台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch10_04_v1",
+          "tier": "basic",
+          "stem": "关于原子的核式结构及组成微粒的带电情况，下列说法正确的是？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "原子核由质子和电子组成，整体带正电",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "原子核由质子和中子组成，电子位于原子核外空间绕核运动。"
+            },
+            {
+              "key": "B",
+              "text": "中子带负电，电子带正电，质子不带电",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "电性完全记反：质子带正电，中子不带电，电子带负电。"
+            },
+            {
+              "key": "C",
+              "text": "质子带正电、中子不带电、核外电子带负电，正常原子整体呈电中性",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：核内质子与核外电子数量相等、带等量异种电荷，对外不显电性。"
+            },
+            {
+              "key": "D",
+              "text": "原子中几乎全部质量集中在核外高速运动的电子上",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "原子几乎全部质量集中于极小的原子核（质子、中子）内。"
+            }
+          ],
+          "solutionSummary": "原子核由带正电的质子和不带电的中子构成（集中了原子几乎全部质量），核外有带负电的电子，电中性原子中质子数等于电子数。",
+          "scoringPoints": [
+            "准确对应质子(+)、中子(0)、电子(−)与电中性条件（2分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch10_04_v2",
+          "tier": "medium",
+          "stem": "下列将微观粒子与宏观天体系统按尺度“从大到小”排序，完全正确的一组是？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "银河系 > 太阳系 > 地球 > 分子 > 原子核 > 夸克",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：天体层级银河系 > 太阳系 > 地球；微观层级分子 > 原子 > 原子核 > 质子/中子 > 夸克。"
+            },
+            {
+              "key": "B",
+              "text": "太阳系 > 银河系 > 地球 > 原子 > 分子 > 夸克",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "太阳系是银河系中的一小部分，且分子由原子构成（分子 > 原子）。"
+            },
+            {
+              "key": "C",
+              "text": "银河系 > 太阳系 > 原子核 > 分子 > 夸克",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "原子核直径约 10⁻¹⁵ m，远小于分子（约 10⁻¹⁰ m）。"
+            },
+            {
+              "key": "D",
+              "text": "银河系 > 地球 > 太阳系 > 分子 > 夸克 > 原子核",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "太阳系包含地球，原子核由质子中子构成而夸克比质子中子更小。"
+            }
+          ],
+          "solutionSummary": "从宏观到微观严格顺序：银河系 > 太阳系 > 地球 > 分子 > 原子 > 原子核 > 质子/中子 > 夸克。",
+          "scoringPoints": [
+            "正确排列宏观与微观层级顺序（2分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch10_04_v3",
+          "tier": "challenge",
+          "stem": "关于日心说、太阳系特征以及天文单位“光年”，下列说法正确的是？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "“1 光年”表示光在真空中 1 年走过的距离，属于时间单位",
+              "outcome": "fail",
+              "misconceptionTag": "UNIT_ERROR",
+              "diagnostic": "光年描述的是距离（≈ 9.46×10¹⁵ m），属于长度单位而非时间单位。"
+            },
+            {
+              "key": "B",
+              "text": "哥白尼提出日心说，太阳处于宇宙的绝对静止中心",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "太阳是太阳系的中心，但并非整个宇宙的中心，太阳本身也在绕银河系中心公转。"
+            },
+            {
+              "key": "C",
+              "text": "宇宙大爆炸理论认为宇宙在不断膨胀，且所有星系都在相互靠近",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "星系红移观测说明宇宙膨胀时遥远星系是在相互远离（退行）而非靠近。"
+            },
+            {
+              "key": "D",
+              "text": "光年是长度单位（约 9.46×10¹⁵ m）；太阳系八大行星绕太阳公转，木星体积最大",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：光年为长度单位，日地距离约 1.5×10¹¹ m，八大行星中水星离日最近、木星体积质量最大。"
+            }
+          ],
+          "solutionSummary": "1 光年 = c × 1年 ≈ 9.46×10¹⁵ m（长度单位）；太阳系是银河系中的一部分，八大行星绕太阳公转，木星体积最大。",
+          "scoringPoints": [
+            "明确光年是长度单位（1分）",
+            "判对太阳系与宇宙膨胀基本常识（1分）"
+          ]
+        }
+      ]
+    }
+  ]
+}

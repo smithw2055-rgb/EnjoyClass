@@ -44,224 +44,60 @@ public class ChemApparatusGfx
         dc.DrawLine(x1, y1, x1 - ux * head - px * (head * 0.48f), y1 - uy * head - py * (head * 0.48f), col, thick);
     }
 
-    // 3D-shaded translucent particle sphere with soft outer halo & top-left specular dot
+    // 3D wireframe translucent particle sphere with equator & meridian ribs
     public static void DrawSphere3D(DrawingContext dc, float cx, float cy, float r, uint mainCol, uint haloCol)
     {
-        dc.FillEllipse(cx, cy, r + 3.2f, r + 3.2f, haloCol);
-        dc.FillEllipse(cx, cy, r, r, mainCol);
-        dc.FillEllipse(cx - r * 0.30f, cy - r * 0.30f, r * 0.28f, r * 0.24f, ParseUtil.ParseColor("#99FFFFFF"));
+        Wireframe3DApparatus.DrawWireSphere3D(dc, cx, cy, r, mainCol, Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
     }
 
-    // Multi-layered realistic flickering burner flame anchored at (cx, baseY)
+    // Multi-layered flickering burner flame anchored at (cx, baseY)
     public static void DrawFlame(DrawingContext dc, float cx, float baseY, float scale, uint outerCol, uint innerCol, float animClock)
     {
-        float wob = Math.Sinf(animClock * 9.5f) * 2.4f * scale;
-        float fw = 20.0f * scale;
-        float fh = 32.0f * scale + Math.Cosf(animClock * 7.2f) * 2.5f * scale;
-        dc.FillEllipse(cx, baseY - fh * 0.42f, fw * 0.72f, fh * 0.56f, ParseUtil.ParseColor("#26FFB65E"));
-        dc.DrawPath("M 50 0 L 82 48 L 96 78 L 76 100 L 24 100 L 4 78 L 18 48 Z",
-            cx - fw * 0.5f + wob * 0.35f, baseY - fh, fw, fh, outerCol, ParseUtil.ParseColor("#00000000"), 0.0f);
-        float iw = fw * 0.52f;
-        float ih = fh * 0.58f;
-        dc.DrawPath("M 50 0 L 85 58 L 74 100 L 26 100 L 15 58 Z",
-            cx - iw * 0.5f + wob * 0.20f, baseY - ih, iw, ih, innerCol, ParseUtil.ParseColor("#00000000"), 0.0f);
-        dc.FillEllipse(cx, baseY - ih * 0.22f, iw * 0.24f, ih * 0.22f, ParseUtil.ParseColor("#BB38E2FF"));
+        Wireframe3DApparatus.DrawFlame3D(dc, cx, baseY, scale, outerCol, innerCol, animClock);
     }
 
-    // Realistic alcohol lamp (glass body + liquid + wick collar + optional 3-zone flame or blow-out flashback)
+    // Unified 3D wireframe alcohol lamp (shared with Physics)
     public static void DrawAlcoholLamp(DrawingContext dc, float cx, float baseY, float scale, bool lit, bool dangerBlow, float animClock)
     {
-        float w = 54.0f * scale;
-        float h = 42.0f * scale;
-        uint glassFill = ParseUtil.ParseColor("#2A7CC9E8");
-        uint glassEdge = ParseUtil.ParseColor("#CC7ADDF7");
-        uint liqCol = ParseUtil.ParseColor("#5538E2FF");
-        uint steel = ParseUtil.ParseColor("#FF6C879B");
-        uint amber = ParseUtil.ParseColor("#FFFFB65E");
-        uint red = ParseUtil.ParseColor("#FFEF6D6D");
-
-        // Lamp base shadow & glass trapezoidal body
-        dc.FillEllipse(cx, baseY + 2.0f, w * 0.54f, 4.5f * scale, ParseUtil.ParseColor("#66040A12"));
-        dc.DrawPath("M 26 0 L 74 0 L 96 86 L 88 100 L 12 100 L 4 86 Z",
-            cx - w * 0.5f, baseY - h, w, h, glassFill, glassEdge, 1.5f);
-        // Alcohol liquid inside lower 58%
-        dc.DrawPath("M 18 42 L 82 42 L 94 86 L 86 98 L 14 98 L 6 86 Z",
-            cx - w * 0.5f, baseY - h, w, h, liqCol, ParseUtil.ParseColor("#00000000"), 0.0f);
-        // Glass specular highlight streak
-        dc.DrawLine(cx - w * 0.28f, baseY - h * 0.82f, cx - w * 0.36f, baseY - h * 0.18f, ParseUtil.ParseColor("#77FFFFFF"), 1.8f);
-        // Ceramic collar & cotton wick
-        dc.FillRoundedRect(cx - 8.0f * scale, baseY - h - 7.0f * scale, 16.0f * scale, 8.0f * scale, 2.5f, 2.5f, steel);
-        dc.DrawLine(cx, baseY - h - 13.0f * scale, cx, baseY - h * 0.18f, ParseUtil.ParseColor("#FFD8E6F2"), 2.2f);
-
-        if (dangerBlow)
-        {
-            DrawFlame(dc, cx, baseY - h - 10.0f * scale, scale * 1.25f, red, amber, animClock * 1.5f);
-            // Flashback glow inside lamp neck
-            dc.FillEllipse(cx, baseY - h + 6.0f * scale, 10.0f * scale, 7.0f * scale, ParseUtil.ParseColor("#88EF6D6D"));
-        }
-        else if (lit)
-        {
-            DrawFlame(dc, cx, baseY - h - 11.0f * scale, scale * 0.88f, amber, ParseUtil.ParseColor("#FFFFF3B0"), animClock);
-        }
+        Wireframe3DApparatus.DrawAlcoholLamp3D(dc, cx, baseY, scale, lit, dangerBlow, animClock);
     }
 
-    // Dark-metal laboratory retort stand with horizontal clamp arm
+    // Unified 3D wireframe retort stand with bosshead & clamp arm (shared with Physics)
     public static void DrawRetortStand(DrawingContext dc, float poleX, float baseY, float topY, float clampY, float clampTargetX)
     {
-        uint steelDark = ParseUtil.ParseColor("#FF2A3E52");
-        uint steelMid = ParseUtil.ParseColor("#FF5C778E");
-        uint steelHi = ParseUtil.ParseColor("#FF95AFC6");
-        float dir = clampTargetX >= poleX ? 1.0f : -1.0f;
-        // Heavy stand base plate
-        dc.FillRoundedRect(poleX - (dir > 0.0f ? 18.0f : 72.0f), baseY - 8.0f, 90.0f, 10.0f, 3.0f, 3.0f, steelDark);
-        dc.StrokeRoundedRect(poleX - (dir > 0.0f ? 18.0f : 72.0f), baseY - 8.0f, 90.0f, 10.0f, 3.0f, 3.0f, steelMid, 1.2f);
-        // Vertical iron rod with highlight
-        dc.FillRoundedRect(poleX - 3.0f, topY, 6.0f, baseY - topY - 6.0f, 2.0f, 2.0f, steelMid);
-        dc.DrawLine(poleX - 1.2f, topY + 2.0f, poleX - 1.2f, baseY - 8.0f, steelHi, 1.0f);
-        // Bosshead + horizontal clamp arm + jaws
-        dc.FillRoundedRect(poleX - 6.5f, clampY - 5.5f, 13.0f, 11.0f, 2.5f, 2.5f, steelDark);
-        dc.StrokeRoundedRect(poleX - 6.5f, clampY - 5.5f, 13.0f, 11.0f, 2.5f, 2.5f, steelHi, 1.0f);
-        dc.DrawLine(poleX, clampY, clampTargetX, clampY, steelHi, 3.2f);
-        dc.FillEllipse(clampTargetX, clampY, 4.5f, 4.5f, steelHi);
+        Wireframe3DApparatus.DrawRetortStand3D(dc, poleX, baseY, topY, clampY, clampTargetX);
     }
 
-    // Borosilicate glass beaker with spout, meniscus, ticks, and specular glass streaks
+    // Unified 3D wireframe borosilicate beaker (shared with Physics)
     public static void DrawBeaker(DrawingContext dc, float x, float y, float w, float h, float fillFrac, uint liqCol, uint edgeCol)
     {
-        uint glassFill = ParseUtil.ParseColor("#1E60B8E8");
-        float clamped = Math.Clampf(fillFrac, 0.0f, 0.90f);
-        // Base shadow
-        dc.FillEllipse(x + w * 0.5f, y + h + 2.0f, w * 0.48f, 4.5f, ParseUtil.ParseColor("#55040A12"));
-        // Glass silhouette with subtle left pouring lip
-        dc.DrawPath("M 0 3 L 8 0 L 96 0 L 96 92 L 88 100 L 12 100 L 4 92 L 4 10 Z",
-            x, y, w, h, glassFill, edgeCol, 1.8f);
-        if (clamped > 0.02f)
-        {
-            float liqH = (h - 8.0f) * clamped;
-            float ly = y + h - 4.0f - liqH;
-            dc.FillRoundedRect(x + 5.0f, ly, w - 10.0f, liqH, 4.0f, 4.0f, liqCol);
-            dc.FillEllipse(x + w * 0.5f, ly, (w - 10.0f) * 0.5f, 4.5f, ParseUtil.ParseColor("#44FFFFFF"));
-            dc.StrokeEllipse(x + w * 0.5f, ly, (w - 10.0f) * 0.5f, 4.5f, edgeCol, 1.0f);
-        }
-        // Graduated volume ticks on right inner wall
-        int ti = 1;
-        while (ti <= 4)
-        {
-            float ty = y + h - 10.0f - (h - 24.0f) * ((float)ti * 0.22f);
-            dc.DrawLine(x + w - (ti % 2 == 0 ? 18.0f : 13.0f), ty, x + w - 6.0f, ty, ParseUtil.ParseColor("#88EAF6FF"), 1.0f);
-            ti = ti + 1;
-        }
-        // Left vertical borosilicate specular reflection
-        dc.DrawLine(x + 11.0f, y + 10.0f, x + 11.0f, y + h - 12.0f, ParseUtil.ParseColor("#55FFFFFF"), 2.4f);
+        Wireframe3DApparatus.DrawBeaker3D(dc, x, y, w, h, fillFrac, liqCol, edgeCol, true);
     }
 
-    // Authentic trapezoidal Erlenmeyer conical flask with flared rim, liquid clipped to taper & specular sheen
+    // Unified 3D wireframe Erlenmeyer conical flask (shared with Physics)
     public static void DrawConicalFlask(DrawingContext dc, float cx, float topY, float w, float h, float fillFrac, uint liqCol, uint edgeCol)
     {
-        float x = cx - w * 0.5f;
-        uint glassFill = ParseUtil.ParseColor("#2068C2EE");
-        float clamped = Math.Clampf(fillFrac, 0.0f, 0.68f);
-
-        dc.FillEllipse(cx, topY + h + 2.0f, w * 0.48f, 4.5f, ParseUtil.ParseColor("#55040A12"));
-        // Liquid fills trapezoidal lower chamber cleanly (from y=34% neck base down to 98%)
-        if (clamped > 0.02f)
-        {
-            float topPct = 96.0f - clamped * 86.0f; // 96 down to ~37
-            float neckRatio = (topPct - 30.0f) / 66.0f;
-            if (neckRatio < 0.0f) { neckRatio = 0.0f; }
-            float halfW = 16.0f + neckRatio * 31.0f; // 16 at neck -> 47 at bottom
-            float lx0 = 50.0f - halfW;
-            float lx1 = 50.0f + halfW;
-            string liqPath = "M " + (int)lx0 + " " + (int)topPct + " L " + (int)lx1 + " " + (int)topPct + " L 95 92 L 88 98 L 12 98 L 5 92 Z";
-            dc.DrawPath(liqPath, x, topY, w, h, liqCol, ParseUtil.ParseColor("#00000000"), 0.0f);
-            float menY = topY + h * (topPct / 100.0f);
-            float menRx = w * (halfW / 100.0f);
-            dc.FillEllipse(cx, menY, menRx, 3.8f, ParseUtil.ParseColor("#44FFFFFF"));
-            dc.StrokeEllipse(cx, menY, menRx, 3.8f, edgeCol, 0.9f);
-        }
-        // Conical flask glass outline
-        dc.DrawPath("M 32 0 L 68 0 L 65 7 L 65 30 L 96 90 L 89 100 L 11 100 L 4 90 L 35 30 L 35 7 Z",
-            x, topY, w, h, glassFill, edgeCol, 1.8f);
-        // Rim ellipse + left wall highlight
-        dc.StrokeEllipse(cx, topY + 2.0f, w * 0.17f, 2.8f, edgeCol, 1.2f);
-        dc.DrawLine(x + w * 0.36f, topY + h * 0.34f, x + w * 0.15f, topY + h * 0.88f, ParseUtil.ParseColor("#55FFFFFF"), 2.2f);
+        Wireframe3DApparatus.DrawConicalFlask3D(dc, cx, topY, w, h, fillFrac, liqCol, edgeCol);
     }
 
-    // Wide-mouth borosilicate gas collection jar with optional rubber stopper and 5 equal volume ticks
+    // Unified 3D wireframe gas collection jar (shared with Physics)
     public static void DrawGasJar(DrawingContext dc, float x, float y, float w, float h, float fillFrac, uint liqCol, uint edgeCol, bool hasStopper, bool showFifths)
     {
-        uint glassFill = ParseUtil.ParseColor("#1E64BEEB");
-        float clamped = Math.Clampf(fillFrac, 0.0f, 0.92f);
-        float bodyTop = y + h * 0.13f;
-        float bodyH = h * 0.87f;
-
-        dc.FillEllipse(x + w * 0.5f, y + h + 2.0f, w * 0.46f, 4.5f, ParseUtil.ParseColor("#55040A12"));
-        // Liquid inside jar body
-        if (clamped > 0.01f)
-        {
-            float liqH = (bodyH - 6.0f) * clamped;
-            float ly = y + h - 3.0f - liqH;
-            dc.FillRoundedRect(x + 6.0f, ly, w - 12.0f, liqH, 4.0f, 4.0f, liqCol);
-            dc.FillEllipse(x + w * 0.5f, ly, (w - 12.0f) * 0.5f, 4.2f, ParseUtil.ParseColor("#55FFFFFF"));
-            dc.StrokeEllipse(x + w * 0.5f, ly, (w - 12.0f) * 0.5f, 4.2f, ParseUtil.ParseColor("#CC3FE0C0"), 1.2f);
-        }
-        // Wide-mouth bottle silhouette (neck + shoulders + body)
-        dc.DrawPath("M 22 0 L 78 0 L 74 12 L 95 22 L 96 93 L 88 100 L 12 100 L 4 93 L 5 22 L 26 12 Z",
-            x, y, w, h, glassFill, edgeCol, 1.9f);
-        // Optional rubber stopper plugged into neck
-        if (hasStopper)
-        {
-            dc.DrawPath("M 22 0 L 78 0 L 72 100 L 28 100 Z",
-                x + w * 0.18f, y - 9.0f, w * 0.64f, 19.0f, ParseUtil.ParseColor("#FF2D3C4E"), ParseUtil.ParseColor("#FF7A95AC"), 1.3f);
-            dc.FillEllipse(x + w * 0.5f, y - 9.0f, w * 0.18f, 3.0f, ParseUtil.ParseColor("#FF475C72"));
-        }
-        // Specular vertical highlight on left shoulder & wall
-        dc.DrawLine(x + 12.0f, bodyTop + 14.0f, x + 12.0f, y + h - 12.0f, ParseUtil.ParseColor("#55FFFFFF"), 2.4f);
-
-        if (showFifths)
-        {
-            uint teal = ParseUtil.ParseColor("#FF3FE0C0");
-            uint muted = ParseUtil.ParseColor("#AA95AFC6");
-            int d = 1;
-            while (d <= 5)
-            {
-                float dy = y + h - 4.0f - (bodyH - 12.0f) * ((float)d * 0.20f);
-                dc.DrawLine(x + w - (d == 1 ? 24.0f : 18.0f), dy, x + w - 6.0f, dy, d == 1 ? teal : muted, d == 1 ? 2.0f : 1.1f);
-                dc.DrawText(d + "/5", x + w - 42.0f, dy - 6.5f, 24.0f, 13.0f, "Consolas", 8.8f, d == 1 ? teal : muted);
-                d = d + 1;
-            }
-        }
+        Wireframe3DApparatus.DrawGlassJar3D(dc, x, y, w, h, fillFrac, liqCol, edgeCol, hasStopper, showFifths, false);
     }
 
-    // Properly inclined test tube (mouth slightly tilted downward for safe solid heating!)
+    // Unified 3D wireframe inclined test tube (shared with Physics)
     public static void DrawTiltedTestTube(DrawingContext dc, float x, float y, float w, float h, uint powderCol, bool hasCotton, uint edgeCol)
     {
-        uint glassFill = ParseUtil.ParseColor("#2268C2EE");
-        // Tube slopes downward from closed left end (y+6%) toward right open mouth (y+28%), ~8 deg safe tilt
-        dc.DrawPath("M 6 6 L 96 24 L 94 74 L 6 56 L 0 42 L 0 18 Z",
-            x, y, w, h, glassFill, edgeCol, 1.8f);
-        // Solid reagent powder settled in closed bottom-left end
-        dc.DrawPath("M 7 32 L 42 40 L 40 60 L 8 54 L 3 44 Z",
-            x, y, w, h, powderCol, ParseUtil.ParseColor("#00000000"), 0.0f);
-        // Optional white cotton plug near mouth to stop KMnO4 dust
-        if (hasCotton)
-        {
-            dc.FillEllipse(x + w * 0.84f, y + h * 0.46f, 6.5f, 10.5f, ParseUtil.ParseColor("#DDEAF6FF"));
-            dc.StrokeEllipse(x + w * 0.84f, y + h * 0.46f, 6.5f, 10.5f, ParseUtil.ParseColor("#FF95AFC6"), 1.0f);
-        }
-        // Rubber stopper on mouth
-        dc.DrawPath("M 0 0 L 100 10 L 100 90 L 0 100 Z",
-            x + w * 0.92f, y + h * 0.24f, 12.0f, h * 0.50f, ParseUtil.ParseColor("#FF2E3E50"), ParseUtil.ParseColor("#FF7A95AC"), 1.2f);
-        // Specular highlight along top edge
-        dc.DrawLine(x + w * 0.10f, y + h * 0.14f, x + w * 0.78f, y + h * 0.28f, ParseUtil.ParseColor("#66FFFFFF"), 1.8f);
+        Wireframe3DApparatus.DrawTestTube3D(dc, x, y, w, h, 0.45f, powderCol, edgeCol, true, hasCotton);
     }
 
     // Graduated burette with cyan stopcock valve and falling droplet animation
     public static void DrawBurette(DrawingContext dc, float cx, float topY, float h, float fillFrac, bool dripping, float animClock)
     {
         uint glassFill = ParseUtil.ParseColor("#2268C2EE");
-        uint cyan = ParseUtil.ParseColor("#FF38E2FF");
-        uint ink = ParseUtil.ParseColor("#FFEAF6FF");
+        uint cyan = ParseUtil.ParseColor("#FF157A8E");
+        uint ink = ParseUtil.ParseColor("#FF1F252B");
         float bw = 18.0f;
         float bodyH = h * 0.74f;
         float clamped = Math.Clampf(fillFrac, 0.08f, 0.94f);

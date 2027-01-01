@@ -2,6 +2,49 @@ module Aero.Physics.Kit;
 
 // Persistent progress & evidence store for the 22 Grade-8 Fall lessons and 9 capstones.
 // Owns the `enjoyclass-g8a-v1` atomic serialization format used by StudyPersistence.
+// Schema v2.0 backward-compatible extension: optional trailing `B\t...` (G8A book states)
+// and `W\t...` (4-state wrong/variant notebook entries) rows.
+public class WrongVariantEntry
+{
+    public string ItemId { get; set; } = "";
+    public string PatternId { get; set; } = "";
+    public string ConceptId { get; set; } = "";
+    public string MisconceptionTag { get; set; } = "";
+    public string LabLink { get; set; } = ""; // packed "term:chapterId:subMode"
+    public string WrongChoice { get; set; } = "";
+    public int State { get; set; } = 0; // 0=待补学, 1=已回实验/反例, 2=待同源变式复测, 3=已攻克
+    public int Attempts { get; set; } = 1;
+
+    public string StateLabelCn()
+    {
+        if (State == 1) { return "已回实验"; }
+        if (State == 2) { return "待变式复测"; }
+        if (State == 3) { return "已攻克"; }
+        return "待补学";
+    }
+
+    public int LabTerm()
+    {
+        string[] p = LabLink.Split(":");
+        if (p.Length >= 1) { return StudyStateStore.ParseBoundedInt(p[0], 2, 0); }
+        return 0;
+    }
+
+    public int LabChapter()
+    {
+        string[] p = LabLink.Split(":");
+        if (p.Length >= 2) { return StudyStateStore.ParseBoundedInt(p[1], 10, 1); }
+        return 1;
+    }
+
+    public int LabSubMode()
+    {
+        string[] p = LabLink.Split(":");
+        if (p.Length >= 3) { return StudyStateStore.ParseBoundedInt(p[2], 9, 0); }
+        return 0;
+    }
+}
+
 public class StudyStateStore
 {
     public int Section { get; set; } = 0;
@@ -19,6 +62,12 @@ public class StudyStateStore
     public string[] PairKey { get; private set; }
     public string[] Reason { get; private set; }
     public string[] CapstoneEvidence { get; private set; }
+
+    public WrongVariantEntry[] WrongItems { get; private set; }
+    public string[] SavedBookTags { get; private set; }
+    public string[] SavedBookStates { get; private set; }
+    public int[] SavedBookTriggers { get; private set; }
+    public int[] SavedBookRelapses { get; private set; }
 
     public bool Dirty { get; set; } = false;
     public string Serialized { get; set; } = "";
@@ -56,6 +105,90 @@ public class StudyStateStore
             CapstoneEvidence.Push("");
             j = j + 1;
         }
+        WrongItems = new WrongVariantEntry[0];
+        SavedBookTags = new string[0];
+        SavedBookStates = new string[0];
+        SavedBookTriggers = new int[0];
+        SavedBookRelapses = new int[0];
+    }
+
+    public WrongVariantEntry FindWrongItem(string itemId)
+    {
+        int i = 0;
+        while (i < WrongItems.Length)
+        {
+            if (WrongItems[i].ItemId == itemId) { return WrongItems[i]; }
+            i = i + 1;
+        }
+        return null;
+    }
+
+    public WrongVariantEntry UpsertWrongItem(
+        string itemId, string patternId, string conceptId, string tag,
+        string labLink, string wrongChoice, int state, bool bumpAttempt)
+    {
+        if (itemId == null || itemId == "") { return null; }
+        WrongVariantEntry existing = FindWrongItem(itemId);
+        if (existing != null)
+        {
+            if (patternId != "") { existing.PatternId = patternId; }
+            if (conceptId != "") { existing.ConceptId = conceptId; }
+            if (tag != "") { existing.MisconceptionTag = tag; }
+            if (labLink != "") { existing.LabLink = labLink; }
+            if (wrongChoice != "") { existing.WrongChoice = wrongChoice; }
+            existing.State = state;
+            if (bumpAttempt) { existing.Attempts = existing.Attempts + 1; }
+            MarkDirty();
+            return existing;
+        }
+        if (WrongItems.Length >= 200) { return null; }
+        WrongVariantEntry e = new WrongVariantEntry();
+        e.ItemId = itemId;
+        e.PatternId = patternId != null ? patternId : "";
+        e.ConceptId = conceptId != null ? conceptId : "";
+        e.MisconceptionTag = tag != null ? tag : "";
+        e.LabLink = labLink != null ? labLink : "0:1:0";
+        e.WrongChoice = wrongChoice != null ? wrongChoice : "";
+        e.State = state;
+        e.Attempts = 1;
+        WrongItems.Push(e);
+        MarkDirty();
+        return e;
+    }
+
+    public int WrongCountByState(int state)
+    {
+        int c = 0;
+        int i = 0;
+        while (i < WrongItems.Length)
+        {
+            if (WrongItems[i].State == state) { c = c + 1; }
+            i = i + 1;
+        }
+        return c;
+    }
+
+    public void SaveBookState(string tagId, string state, int triggers, int relapses)
+    {
+        if (tagId == null || tagId == "") { return; }
+        int i = 0;
+        while (i < SavedBookTags.Length)
+        {
+            if (SavedBookTags[i] == tagId)
+            {
+                SavedBookStates[i] = state;
+                SavedBookTriggers[i] = triggers;
+                SavedBookRelapses[i] = relapses;
+                MarkDirty();
+                return;
+            }
+            i = i + 1;
+        }
+        SavedBookTags.Push(tagId);
+        SavedBookStates.Push(state);
+        SavedBookTriggers.Push(triggers);
+        SavedBookRelapses.Push(relapses);
+        MarkDirty();
     }
 
     public void MarkDirty() { Dirty = true; }
@@ -100,6 +233,24 @@ public class StudyStateStore
         }
         int j = 0;
         while (j < 9) { state = state + "\n" + EncodeField(CapstoneEvidence[j]); j = j + 1; }
+        int b = 0;
+        while (b < SavedBookTags.Length)
+        {
+            state = state + "\nB\t" + EncodeField(SavedBookTags[b]) + "\t" + EncodeField(SavedBookStates[b])
+                + "\t" + (SavedBookTriggers[b] > 999 ? 999 : SavedBookTriggers[b])
+                + "\t" + (SavedBookRelapses[b] > 999 ? 999 : SavedBookRelapses[b]);
+            b = b + 1;
+        }
+        int w = 0;
+        while (w < WrongItems.Length)
+        {
+            WrongVariantEntry e = WrongItems[w];
+            state = state + "\nW\t" + EncodeField(e.ItemId) + "\t" + EncodeField(e.PatternId)
+                + "\t" + EncodeField(e.ConceptId) + "\t" + EncodeField(e.MisconceptionTag)
+                + "\t" + EncodeField(e.LabLink) + "\t" + EncodeField(e.WrongChoice)
+                + "\t" + e.State + "\t" + (e.Attempts > 999 ? 999 : e.Attempts);
+            w = w + 1;
+        }
         Serialized = state;
         Dirty = false;
         return state;
@@ -107,9 +258,9 @@ public class StudyStateStore
 
     public bool ImportState(string state)
     {
-        if (state == null || state == "" || state.Length > 65536) { return false; }
+        if (state == null || state == "" || state.Length > 196608) { return false; }
         var rows = state.Split("\n");
-        if (rows.Length != 23 && rows.Length != 32) { return false; }
+        if (rows.Length != 23 && rows.Length < 32) { return false; }
         var header = rows[0].Split("\t");
         if (header.Length != 2 || header[0] != "enjoyclass-g8a-v1") { return false; }
         int i = 0;
@@ -137,7 +288,7 @@ public class StudyStateStore
             }
             i = i + 1;
         }
-        if (rows.Length == 32)
+        if (rows.Length >= 32)
         {
             int j = 0;
             while (j < 9)
@@ -149,6 +300,41 @@ public class StudyStateStore
                 }
                 j = j + 1;
             }
+        }
+        WrongItems = new WrongVariantEntry[0];
+        SavedBookTags = new string[0];
+        SavedBookStates = new string[0];
+        SavedBookTriggers = new int[0];
+        SavedBookRelapses = new int[0];
+        int r = 32;
+        while (r < rows.Length)
+        {
+            string line = rows[r];
+            if (line.Length > 2)
+            {
+                string[] cols = line.Split("\t");
+                if (cols.Length == 5 && cols[0] == "B")
+                {
+                    SavedBookTags.Push(DecodeField(cols[1]));
+                    SavedBookStates.Push(DecodeField(cols[2]));
+                    SavedBookTriggers.Push(ParseBoundedInt(cols[3], 999, 0));
+                    SavedBookRelapses.Push(ParseBoundedInt(cols[4], 999, 0));
+                }
+                else if (cols.Length == 9 && cols[0] == "W" && WrongItems.Length < 200)
+                {
+                    WrongVariantEntry we = new WrongVariantEntry();
+                    we.ItemId = DecodeField(cols[1]);
+                    we.PatternId = DecodeField(cols[2]);
+                    we.ConceptId = DecodeField(cols[3]);
+                    we.MisconceptionTag = DecodeField(cols[4]);
+                    we.LabLink = DecodeField(cols[5]);
+                    we.WrongChoice = DecodeField(cols[6]);
+                    we.State = ParseBoundedInt(cols[7], 3, 0);
+                    we.Attempts = ParseBoundedInt(cols[8], 999, 1);
+                    if (we.ItemId != "") { WrongItems.Push(we); }
+                }
+            }
+            r = r + 1;
         }
         Section = ParseBoundedInt(header[1], 21, 0);
         Serialized = state;

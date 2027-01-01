@@ -262,7 +262,8 @@ MathCoachDispatchResult RealNumberEngine::DispatchAction(
             return res;
         }
         if (id == "MODEL-M04") {
-            const auto check = AlgebraicEquivChecker::CompareSolutionSet(action.stringValue, {"2sqrt(2)", "-2sqrt(2)"}, true);
+            // SuKe 2024 G8A teaches square roots before G8B Ch11 radical simplification: accept both ±√8 and ±2√2!
+            const auto check = AlgebraicEquivChecker::CompareSolutionSet(action.stringValue, {"2sqrt(2)", "-2sqrt(2)"}, false);
             fsm_.RecordSlotSubmission(action.controlId, action.stringValue, check.allMatched, check.missingCount, check.detail, check.allMatched);
             if (!check.allMatched) {
                 TriggerTag(misconceptions, res, MathMisconceptionTag::M_MATH_SQRT_ARITH_CONFUSE, MathTriggerSource::StepSlotValidator, action.timestampMs);

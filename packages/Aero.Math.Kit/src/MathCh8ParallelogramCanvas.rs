@@ -4,19 +4,19 @@ import Aero.Native;
 import Aero.UI;
 import RealScript.Math;
 
-// G8B Chapter 8 (中心对称图形——平行四边形, Stage 8) per-section MTSDF vector renderer.
-// SubMode: 0=8.1 Rotation Angle, 1=8.2 Central Symmetry Matrix, 2=8.3 Parallelogram vs Trapezoid, 3=8.4★ Kite/Trapezoid Hard Gate, 4=8.5 Midline
+// G8B Chapter 8 (中心对称图形——平行四边形, Stage 8) 精确几何 + 2D 旋转 vs 3D 掀页升级版
+// 8.1 精确 Rt△ABC 连续旋转 · 8.2 中心对称 2D 旋转 vs 轴对称 3D 掀页 · 8.3 圆规摆腰反例 · 8.4★ 四边形演化族谱 · 8.5 动态中位线
 public class MathCh8ParallelogramRenderer
 {
     public static void Render(DrawingContext dc, MathDiagramStage s, float w, float h)
     {
-        uint royal = ParseUtil.ParseColor("#FF438BFF");
-        uint cyan = ParseUtil.ParseColor("#FF38E2FF");
-        uint teal = ParseUtil.ParseColor("#FF3FE0C0");
-        uint amber = ParseUtil.ParseColor("#FFFFB65E");
-        uint red = ParseUtil.ParseColor("#FFEF6D6D");
-        uint ink = ParseUtil.ParseColor("#FFEAF6FF");
-        uint muted = ParseUtil.ParseColor("#FF8DA8C4");
+        uint cyan = MathPaperTheme.TealDark();
+        uint teal = MathPaperTheme.Emerald();
+        uint amber = MathPaperTheme.Amber();
+        uint red = MathPaperTheme.CoralText();
+        uint violet = MathPaperTheme.Violet();
+        uint ink = MathPaperTheme.Ink();
+        uint muted = MathPaperTheme.Muted();
 
         float pose = Math.Clampf(s.PoseParam, 0.0f, 1.0f);
         float topY = s.CounterExampleOn ? 78.0f : 52.0f;
@@ -24,125 +24,219 @@ public class MathCh8ParallelogramRenderer
 
         if (s.SubMode == 0)
         {
-            // 8.1 Rotation Angle = ∠BAD = 35° + 25° = 60° (NOT gap angle 25°!)
-            s.DrawBackdrop(dc, w, h, "8.1 图形的旋转 · 旋转角 = 对应边夹角 ∠BAD=60°（绝非缝隙角 25°！）");
-            float ox = 110.0f; float oy = topY + panelH - 30.0f;
-            dc.DrawLine(ox, oy, ox + 170.0f, oy, cyan, 2.6f);          // AB
-            dc.DrawLine(ox, oy, ox + 138.0f, oy - 96.0f, cyan, 2.6f);  // AC (35 deg)
-            dc.DrawLine(ox + 170.0f, oy, ox + 138.0f, oy - 96.0f, cyan, 2.0f);
-            // Rotated △ADE by 60°: AD at 60 deg (gap ∠CAD = 25 deg), AE at 95 deg
-            float dx = ox + 85.0f; float dy = oy - 146.0f;
-            float ex = ox - 14.0f; float ey = oy - 166.0f;
-            dc.DrawLine(ox, oy, dx, dy, teal, 2.6f);
-            dc.DrawLine(ox, oy, ex, ey, teal, 2.6f);
-            dc.DrawLine(dx, dy, ex, ey, teal, 2.0f);
-            dc.FillEllipse(ox, oy, 5.0f, 5.0f, amber);
-            dc.DrawText("A(中心)", ox - 44.0f, oy + 6.0f, 60.0f, 16.0f, "Droid Sans Fallback", 10.4f, amber);
-            dc.DrawText("B", ox + 174.0f, oy - 8.0f, 18.0f, 16.0f, "Consolas", 11.2f, cyan);
-            dc.DrawText("C(35°)", ox + 142.0f, oy - 104.0f, 54.0f, 16.0f, "Consolas", 10.6f, cyan);
-            dc.DrawText("D(旋转60°)", dx + 8.0f, dy - 12.0f, 82.0f, 16.0f, "Droid Sans Fallback", 10.6f, teal);
-            dc.DrawText("缝隙25°", ox + 78.0f, oy - 90.0f, 58.0f, 16.0f, "Droid Sans Fallback", 10.2f, s.CounterExampleOn ? red : amber);
+            // 8.1 EXACT Rt△ABC (∠ACB=90°, ∠BAC=35°), continuous rotation 0°→60°!
+            s.DrawBackdrop(dc, w, h, "8.1 图形的旋转 · 精确 Rt△ABC 连续旋转与对应边夹角 ∠BAD=60°");
+            float ox = 148.0f; float oy = topY + panelH - 32.0f;
+            float hyp = 132.0f; // AB = 132
+            float deg35 = 0.610865f;
+            // Base AB along +x; C at ∠BAC=35° with |AC|=hyp*cos(35°)=108.1 => ∠ACB = 90.00° EXACT!
+            float bx = ox + hyp; float by = oy;
+            float ac = hyp * Math.Cosf(deg35);
+            float cx = ox + ac * Math.Cosf(deg35); float cy = oy - ac * Math.Sinf(deg35);
 
-            float rx = w * 0.54f; float rw = w * 0.42f;
-            dc.FillRoundedRect(rx, topY + 10.0f, rw, panelH - 20.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FF0F233B"));
-            dc.StrokeRoundedRect(rx, topY + 10.0f, rw, panelH - 20.0f, 10.0f, 10.0f, s.CounterExampleOn ? red : teal, 1.3f);
-            dc.DrawText("旋转角真身识别", rx + 12.0f, topY + 20.0f, rw - 24.0f, 20.0f, "Droid Sans Fallback", 12.2f, cyan);
-            dc.DrawText("• AB 旋转后对应落到 AD\n• 旋转角 = ∠BAD = ∠BAC + ∠CAD\n         = 35° + 25° = 60° ✓\n• ✘ 切莫把两图缝隙 ∠CAD=25° 当旋转角！", rx + 12.0f, topY + 52.0f, rw - 24.0f, 118.0f, "Droid Sans Fallback", 11.4f, ink);
-            StepReasoningPanel.Render(dc, 14.0f, h - 48.0f, w - 28.0f, 36.0f, 8, s.CurrentStage, "旋转角 = 对应点连中心夹角 ∠BAD = 60°", !s.CounterExampleOn, "旋转角 60° ✓");
+            MathGeomGfx.DrawTri(dc, ox, oy, bx, by, cx, cy, ParseUtil.ParseColor("#161D9CB5"), cyan, 2.3f);
+            MathGeomGfx.DrawRightAngleMark(dc, cx, cy, ox - cx, oy - cy, bx - cx, by - cy, 9.0f, cyan);
+
+            // Continuous CCW rotation angle theta = pose * 60° (default show 60° if pose == 0 and !HasCustomDrag)
+            float rotDeg = (s.HasCustomDrag || pose > 0.01f) ? (pose * 60.0f) : 60.0f;
+            float rot = rotDeg * 0.017453f;
+            float ca = Math.Cosf(rot); float sa = Math.Sinf(rot);
+            float dx = ox + hyp * ca; float dy = oy - hyp * sa;
+            float ex = ox + (cx - ox) * ca + (cy - oy) * sa;
+            float ey = oy - (cx - ox) * sa + (cy - oy) * ca;
+
+            // Concentric rotation arc from B -> D
+            MathGeomGfx.DrawAngleArc(dc, ox, oy, hyp * 0.55f, -rot, 0.0f, teal, 1.8f, "θ=" + (int)(rotDeg + 0.5f) + "°");
+            MathGeomGfx.DrawAngleArc(dc, ox, oy, hyp * 0.34f, -deg35, 0.0f, amber, 1.5f, "35°");
+            MathGeomGfx.DrawTri(dc, ox, oy, dx, dy, ex, ey, ParseUtil.ParseColor("#1C2AC784"), teal, 2.4f);
+            MathGeomGfx.DrawRightAngleMark(dc, ex, ey, ox - ex, oy - ey, dx - ex, dy - ey, 9.0f, teal);
+            MathGeomGfx.DrawEndpointDot(dc, ox, oy, 4.8f, amber, true);
+            dc.DrawText("A", ox - 14.0f, oy + 4.0f, 14.0f, 14.0f, "Consolas", 10.5f, amber);
+            dc.DrawText("B", bx + 4.0f, by + 2.0f, 14.0f, 14.0f, "Consolas", 10.5f, cyan);
+            dc.DrawText("C", cx + 4.0f, cy - 12.0f, 14.0f, 14.0f, "Consolas", 10.5f, cyan);
+            dc.DrawText("D", dx + 4.0f, dy - 12.0f, 14.0f, 14.0f, "Consolas", 10.5f, teal);
+            dc.DrawText("E", ex - 12.0f, ey - 14.0f, 14.0f, 14.0f, "Consolas", 10.5f, teal);
+
+            MathGeomGfx.DrawMiniCard(dc, w * 0.55f, topY + 8.0f, w * 0.41f, panelH - 16.0f, s.CounterExampleOn ? red : teal,
+                "精确直角旋转角识别",
+                "• ∠ACB = 90°（严格直角标）\n• ∠BAC = 35°，旋转角 θ = " + (int)(rotDeg + 0.5f) + "°\n• AB 旋至 AD ⇒ 旋转角 = ∠BAD = 60°\n• ✘ 缝隙 ∠CAD = 25° 绝非旋转角！");
+            StepReasoningPanel.Render(dc, 14.0f, h - 48.0f, w - 28.0f, 36.0f, 8, s.CurrentStage, "旋转角 = 对应边夹角 ∠BAD = 60°（拖动滑块看同心弧）", !s.CounterExampleOn, "θ=" + (int)(rotDeg + 0.5f) + "° ✓");
             return;
         }
 
         if (s.SubMode == 1)
         {
-            // 8.2 Central Symmetry (180° rotation) vs Axis Symmetry Matrix
-            s.DrawBackdrop(dc, w, h, "8.2 中心对称图形 · 180° 旋转重合与常见几何图形对称性辨析谱");
-            float cw = (w - 84.0f) / 3.0f; float by = topY + 14.0f; float bh = panelH - 28.0f;
-            dc.FillRoundedRect(26.0f, by, cw, bh, 10.0f, 10.0f, ParseUtil.ParseColor("#FF102438"));
-            dc.StrokeRoundedRect(26.0f, by, cw, bh, 10.0f, 10.0f, amber, 1.4f);
-            dc.DrawText("仅轴对称（非中心对称）", 38.0f, by + 12.0f, cw - 24.0f, 20.0f, "Droid Sans Fallback", 11.8f, amber);
-            dc.DrawText("• 等边三角形（转180°倒立）\n• 等腰梯形\n• 角、一般等腰三角形", 38.0f, by + 44.0f, cw - 24.0f, bh - 52.0f, "Droid Sans Fallback", 11.2f, ink);
-
-            float x2 = 26.0f + cw + 16.0f;
-            dc.FillRoundedRect(x2, by, cw, bh, 10.0f, 10.0f, ParseUtil.ParseColor("#FF10243C"));
-            dc.StrokeRoundedRect(x2, by, cw, bh, 10.0f, 10.0f, cyan, 1.4f);
-            dc.DrawText("仅中心对称（非轴对称）", x2 + 12.0f, by + 12.0f, cw - 24.0f, 20.0f, "Droid Sans Fallback", 11.8f, cyan);
-            dc.DrawText("• 一般平行四边形\n  （绕对角线交点转 180° 重合）\n• 对称中心平分对称点连线", x2 + 12.0f, by + 44.0f, cw - 24.0f, bh - 52.0f, "Droid Sans Fallback", 11.2f, ink);
-
-            float x3 = x2 + cw + 16.0f;
-            dc.FillRoundedRect(x3, by, cw, bh, 10.0f, 10.0f, ParseUtil.ParseColor("#FF0F2638"));
-            dc.StrokeRoundedRect(x3, by, cw, bh, 10.0f, 10.0f, teal, 1.6f);
-            dc.DrawText("双料对称（轴 + 中心）", x3 + 12.0f, by + 12.0f, cw - 24.0f, 20.0f, "Droid Sans Fallback", 11.8f, teal);
-            dc.DrawText("• 矩形、菱形、正方形\n• 线段、圆\n• 正偶数边形（正六边形等）", x3 + 12.0f, by + 44.0f, cw - 24.0f, bh - 52.0f, "Droid Sans Fallback", 11.2f, ink);
-            StepReasoningPanel.Render(dc, 14.0f, h - 48.0f, w - 28.0f, 36.0f, 8, s.CurrentStage, "中心对称 = 旋转 180° 重合 · 菱形/矩形/正方形双料皆是", true, "对称族谱 ✓");
+            // 8.2 FLAGSHIP COMPARISON: 2D Central Symmetry (180° planar spin) vs 3D Axial Symmetry (180° out-of-plane flip)!
+            bool isAxial3D = s.CaseIndex == 1;
+            bool isEquiTri = s.CounterExampleOn;
+            s.DrawBackdrop(dc, w, h, isAxial3D
+                ? "8.2 轴对称 3D 立体掀页翻转 (0°→180°) · 对照中心对称"
+                : "8.2 中心对称 2D 平面旋转 (0°→180°) · 对照轴对称");
+            float ang = pose * 3.141593f;
+            float cx = w * 0.30f; float cy = topY + panelH * 0.52f;
+            if (!isAxial3D)
+            {
+                // 2D Planar Rotation around center O
+                float[] bx = new float[4]; float[] by = new float[4]; int n = isEquiTri ? 3 : 4;
+                if (isEquiTri) { bx[0] = -64.0f; by[0] = 44.0f; bx[1] = 64.0f; by[1] = 44.0f; bx[2] = 0.0f; by[2] = -64.0f; }
+                else { bx[0] = -78.0f; by[0] = 36.0f; bx[1] = 44.0f; by[1] = 36.0f; bx[2] = 78.0f; by[2] = -36.0f; bx[3] = -44.0f; by[3] = -36.0f; }
+                float[] ox = new float[4]; float[] oy = new float[4];
+                float[] rx = new float[4]; float[] ry = new float[4];
+                float ca = Math.Cosf(ang); float sa = Math.Sinf(ang);
+                int i = 0;
+                while (i < n)
+                {
+                    ox[i] = cx + bx[i]; oy[i] = cy + by[i];
+                    rx[i] = cx + bx[i] * ca - by[i] * sa; ry[i] = cy + bx[i] * sa + by[i] * ca;
+                    i = i + 1;
+                }
+                MathGeomGfx.DrawPoly(dc, ox, oy, n, ParseUtil.ParseColor("#18394048"), muted, 1.3f);
+                bool ok = !isEquiTri;
+                MathGeomGfx.DrawPoly(dc, rx, ry, n, ok ? ParseUtil.ParseColor("#302AC784") : ParseUtil.ParseColor("#30C8745B"), ok ? teal : red, 2.3f);
+                MathGeomGfx.DrawEndpointDot(dc, cx, cy, 4.5f, amber, true);
+                dc.DrawText("平面旋转 " + (int)(pose * 180.0f + 0.5f) + "°", cx - 50.0f, cy + 72.0f, 108.0f, 15.0f, "Droid Sans Fallback", 10.2f, ok ? teal : red, HorizontalAlignment.Center, VerticalAlignment.Top);
+            }
+            else
+            {
+                // 3D Axial Flip around vertical symmetry axis
+                float[] px = new float[4]; float[] py = new float[4]; int n = isEquiTri ? 3 : 4;
+                if (isEquiTri) { px[0] = -0.9f; py[0] = -0.65f; px[1] = 0.9f; py[1] = -0.65f; px[2] = 0.0f; py[2] = 0.9f; }
+                else { px[0] = -1.0f; py[0] = -0.5f; px[1] = 0.6f; py[1] = -0.5f; px[2] = 1.0f; py[2] = 0.5f; px[3] = -0.6f; py[3] = 0.5f; }
+                Math3DWireframe.DrawMirrorFlip3D(dc, px, py, n, cx, cy, 80.0f, s.OrbitYaw, s.OrbitPitch, 0.0f, -1.25f, 0.0f, 1.25f, pose, true);
+                Math3DWireframe.DrawOrbitHint(dc, 16.0f, topY + panelH - 12.0f, w * 0.52f);
+            }
+            MathGeomGfx.DrawMiniCard(dc, w * 0.57f, topY + 8.0f, w * 0.39f, panelH - 16.0f, teal,
+                isEquiTri ? "当前：等边三角形（仅轴对称）" : "当前：平行四边形（仅中心对称）",
+                "• 中心对称(构型①)：贴平面内转 180° 重合\n  平行四边形 ✓   等边三角形 ✘\n• 轴对称(构型②)：沿轴 3D 掀页 180° 重合\n  等边三角形 ✓   一般平行四边形 ✘\n• 双料皆是：矩形、菱形、正方形、圆！\n（开「反例」切换等边三角形对照）");
+            StepReasoningPanel.Render(dc, 14.0f, h - 48.0f, w - 28.0f, 36.0f, 8, s.CurrentStage, "中心对称 = 2D 转 180° · 轴对称 = 3D 掀页 180°", true, isAxial3D ? "3D 轴对称掀页" : "2D 中心旋转");
             return;
         }
 
         if (s.SubMode == 2)
         {
-            // 8.3 Parallelogram Criteria vs Isosceles Trapezoid Swing Counter-Example
-            s.DrawBackdrop(dc, w, h, "8.3 平行四边形判定 · 等腰梯形摆臂反例（证伪“一组平行另一组相等”）");
-            bool trap = s.CounterExampleOn || s.CaseIndex == 1 || pose >= 0.45f;
-            float bx = 74.0f; float by = topY + panelH - 34.0f; float topL = topY + 34.0f;
-            dc.DrawLine(bx, by, bx + 200.0f, by, cyan, 2.8f); // Bottom base CD
-            float shiftTop = trap ? 34.0f : 44.0f;
-            float topR = trap ? (bx + 200.0f - 34.0f) : (bx + 200.0f + 44.0f);
-            dc.DrawLine(bx + shiftTop, topL, topR, topL, cyan, 2.8f); // Top AB ∥ CD
-            dc.DrawLine(bx, by, bx + shiftTop, topL, amber, 2.6f);    // Left leg AD
-            dc.DrawLine(bx + 200.0f, by, topR, topL, trap ? red : teal, 2.8f); // Right leg BC
-            dc.DrawText(trap ? "✘ 斜腰内摆成等腰梯形（AB∥CD 且 AD=BC）" : "✓ 同一组对边平行且相等（AB∥CD 且 AB=CD）", bx - 20.0f, topL - 22.0f, 310.0f, 18.0f, "Droid Sans Fallback", 11.4f, trap ? red : teal);
+            // 8.3 Fixed-radius compass arc swinging leg BC around C between Parallelogram & Isosceles Trapezoid!
+            s.DrawBackdrop(dc, w, h, "8.3 平行四边形判定 · 等半径圆规摆腰反例（证伪“一组平行另一组相等”）");
+            float bx = 58.0f; float by = topY + panelH - 34.0f; float topYLine = topY + 46.0f;
+            float baseLen = 190.0f;
+            float legH = by - topYLine;
+            float dxShift = 38.0f; // AD goes from (bx, by) to (bx+dxShift, topYLine)
+            float legR = Math.Sqrtf(dxShift * dxShift + legH * legH);
+            float cx0 = bx + baseLen; // C bottom right
+            // Two intersections on top line y=topYLine: x = cx0 ± dxShift!
+            float bPara = cx0 + dxShift;  // parallelogram vertex
+            float bTrap = cx0 - dxShift;  // isosceles trapezoid vertex
+            float curTopX = bPara + (bTrap - bPara) * (s.CounterExampleOn ? 1.0f : (1.0f - MathGeomGfx.DragT(s, bTrap, bPara, 1.0f - pose)));
+            bool isTrap = curTopX < cx0;
 
-            float rx = w * 0.54f; float rw = w * 0.42f;
-            dc.FillRoundedRect(rx, topY + 10.0f, rw, panelH - 20.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FF0F233B"));
-            dc.StrokeRoundedRect(rx, topY + 10.0f, rw, panelH - 20.0f, 10.0f, 10.0f, trap ? red : royal, 1.3f);
-            dc.DrawText("平行四边形五大合法判定", rx + 12.0f, topY + 18.0f, rw - 24.0f, 20.0f, "Droid Sans Fallback", 12.0f, cyan);
-            dc.DrawText("1. 两组对边分别平行\n2. 两组对边分别相等\n3. 同一组对边平行且相等 ✓\n4. 两组对角分别相等\n5. 对角线互相平分", rx + 12.0f, topY + 46.0f, rw - 24.0f, 124.0f, "Droid Sans Fallback", 11.2f, ink);
-            StepReasoningPanel.Render(dc, 14.0f, h - 48.0f, w - 28.0f, 36.0f, 8, s.CurrentStage, "一组对边平行且相等须为同一组 · 严防等腰梯形反例", !trap, trap ? "梯形反例证伪" : "平行四边形 ✓");
+            MathGeomGfx.DrawAngleArc(dc, cx0, by, legR, -2.15f, -0.98f, ParseUtil.ParseColor("#66B54D35"), 1.3f, "");
+            dc.DrawLine(bx, by, cx0, by, cyan, 2.6f); // CD
+            dc.DrawLine(bx, by, bx + dxShift, topYLine, amber, 2.5f); // AD
+            dc.DrawLine(bx + dxShift, topYLine, curTopX, topYLine, cyan, 2.5f); // AB ∥ CD
+            dc.DrawLine(cx0, by, curTopX, topYLine, isTrap ? red : teal, 2.8f); // swinging BC
+            MathGeomGfx.DrawTickMarks(dc, bx, by, bx + dxShift, topYLine, 1, amber);
+            MathGeomGfx.DrawTickMarks(dc, cx0, by, curTopX, topYLine, 1, isTrap ? red : teal);
+            dc.DrawText("A", bx + dxShift - 12.0f, topYLine - 16.0f, 14.0f, 14.0f, "Consolas", 10.2f, ink);
+            dc.DrawText("B", curTopX + 4.0f, topYLine - 16.0f, 14.0f, 14.0f, "Consolas", 10.2f, isTrap ? red : teal);
+            dc.DrawText("C", cx0 + 4.0f, by + 3.0f, 14.0f, 14.0f, "Consolas", 10.2f, ink);
+            dc.DrawText("D", bx - 12.0f, by + 3.0f, 14.0f, 14.0f, "Consolas", 10.2f, ink);
+            MathGeomGfx.DrawMiniCard(dc, w * 0.55f, topY + 8.0f, w * 0.41f, panelH - 16.0f, isTrap ? red : teal,
+                isTrap ? "✘ 摆成等腰梯形（反例！）" : "✓ 平行四边形（同一组对边）",
+                "• 保持 AD = BC = 等半径圆弧\n• 拖动滑块将腰 BC 向左摆过圆弧\n• 一组平行(AB∥CD)另一组相等(AD=BC)\n  会产出等腰梯形，不能判平行四边形！\n• 必须是同一组对边平行且相等！");
+            StepReasoningPanel.Render(dc, 14.0f, h - 48.0f, w - 28.0f, 36.0f, 8, s.CurrentStage, "一组对边平行且相等须为同一组 · 等腰梯形为经典反例", !isTrap, isTrap ? "等腰梯形反例" : "平行四边形 ✓");
             return;
         }
 
         if (s.SubMode == 3)
         {
-            // 8.4 ★ Hard Gate: Kite (perp diags, NOT rhombus) & Isosceles Trapezoid (equal diags, NOT rectangle)
-            s.DrawBackdrop(dc, w, h, "8.4 ★ 矩形、菱形、正方形 · 筝形与等腰梯形双反例（必先证平行四边形！）");
-            bool showCounter = s.CounterExampleOn || pose >= 0.45f;
-            float cw = (w - 64.0f) * 0.48f; float lx = 24.0f; float cy = topY + panelH * 0.54f;
-            dc.FillRoundedRect(lx, topY + 6.0f, cw, panelH - 12.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FF112036"));
-            dc.StrokeRoundedRect(lx, topY + 6.0f, cw, panelH - 12.0f, 10.0f, 10.0f, showCounter ? red : royal, 1.6f);
-            dc.DrawText("反例①：普通筝形（对角线垂直 ≠ 菱形）", lx + 12.0f, topY + 14.0f, cw - 24.0f, 20.0f, "Droid Sans Fallback", 11.8f, red);
-            float kx = lx + cw * 0.5f; float ky = cy - 16.0f;
-            dc.DrawLine(kx, ky - 40.0f, kx + 58.0f, ky, red, 2.4f); dc.DrawLine(kx + 58.0f, ky, kx, ky + 78.0f, red, 2.4f);
-            dc.DrawLine(kx, ky + 78.0f, kx - 58.0f, ky, red, 2.4f); dc.DrawLine(kx - 58.0f, ky, kx, ky - 40.0f, red, 2.4f);
-            dc.DrawLine(kx, ky - 40.0f, kx, ky + 78.0f, amber, 1.8f); dc.DrawLine(kx - 58.0f, ky, kx + 58.0f, ky, amber, 1.8f);
-            dc.DrawText("垂直但不互相平分！", kx - 60.0f, topY + panelH - 30.0f, 140.0f, 16.0f, "Droid Sans Fallback", 10.8f, amber);
+            // 8.4 ★ Hard Gate: Special Quadrilateral Morphing Lattice + non-spoiler Counterexamples!
+            bool showCounter = s.CounterExampleOn;
+            s.DrawBackdrop(dc, w, h, showCounter
+                ? "8.4 ★ 特殊平行四边形 · 筝形/等腰梯形反例证伪（必先证平行四边形！）"
+                : "8.4 ★ 矩形、菱形、正方形 · 交互式四边形演化族谱");
+            if (showCounter)
+            {
+                float cw = (w - 64.0f) * 0.48f; float lx = 24.0f; float rx = lx + cw + 16.0f; float cy = topY + panelH * 0.52f;
+                MathGeomGfx.DrawMiniCard(dc, lx, topY + 6.0f, cw, panelH - 12.0f, red, "反例①：筝形（对角线垂直 ≠ 菱形）", "");
+                float kx = lx + cw * 0.5f; float ky = cy - 10.0f;
+                MathGeomGfx.DrawQuad(dc, kx, ky - 36.0f, kx + 52.0f, ky, kx, ky + 68.0f, kx - 52.0f, ky, ParseUtil.ParseColor("#20C8745B"), red, 2.3f);
+                dc.DrawLine(kx, ky - 36.0f, kx, ky + 68.0f, amber, 1.6f);
+                dc.DrawLine(kx - 52.0f, ky, kx + 52.0f, ky, amber, 1.6f);
+                MathGeomGfx.DrawRightAngleMark(dc, kx, ky, 1.0f, 0.0f, 0.0f, 1.0f, 8.0f, amber);
+                dc.DrawText("垂直但未互相平分!", kx - 56.0f, topY + panelH - 26.0f, 118.0f, 14.0f, "Droid Sans Fallback", 9.8f, red, HorizontalAlignment.Center, VerticalAlignment.Top);
 
-            float rx = lx + cw + 16.0f;
-            dc.FillRoundedRect(rx, topY + 6.0f, cw, panelH - 12.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FF102438"));
-            dc.StrokeRoundedRect(rx, topY + 6.0f, cw, panelH - 12.0f, 10.0f, 10.0f, showCounter ? amber : teal, 1.6f);
-            dc.DrawText("反例②：等腰梯形（对角线相等 ≠ 矩形）", rx + 12.0f, topY + 14.0f, cw - 24.0f, 20.0f, "Droid Sans Fallback", 11.8f, amber);
-            float tx = rx + cw * 0.5f; float tTop = cy - 42.0f; float tBot = cy + 46.0f;
-            dc.DrawLine(tx - 44.0f, tTop, tx + 44.0f, tTop, cyan, 2.4f); dc.DrawLine(tx - 82.0f, tBot, tx + 82.0f, tBot, cyan, 2.4f);
-            dc.DrawLine(tx - 44.0f, tTop, tx - 82.0f, tBot, cyan, 2.4f); dc.DrawLine(tx + 44.0f, tTop, tx + 82.0f, tBot, cyan, 2.4f);
-            dc.DrawLine(tx - 44.0f, tTop, tx + 82.0f, tBot, teal, 1.8f); dc.DrawLine(tx + 44.0f, tTop, tx - 82.0f, tBot, teal, 1.8f);
-            dc.DrawText("相等但不是平行四边形！", tx - 72.0f, topY + panelH - 30.0f, 156.0f, 16.0f, "Droid Sans Fallback", 10.8f, teal);
-            StepReasoningPanel.Render(dc, 14.0f, h - 48.0f, w - 28.0f, 36.0f, 8, s.CurrentStage, "先证平行四边形（对角线互相平分）再加垂直/相等", showCounter, showCounter ? "双反例已取证" : "硬门禁演练");
+                MathGeomGfx.DrawMiniCard(dc, rx, topY + 6.0f, cw, panelH - 12.0f, amber, "反例②：等腰梯形（对角线相等 ≠ 矩形）", "");
+                float tx = rx + cw * 0.5f; float tt = cy - 36.0f; float tb = cy + 44.0f;
+                MathGeomGfx.DrawQuad(dc, tx - 40.0f, tt, tx + 40.0f, tt, tx + 74.0f, tb, tx - 74.0f, tb, ParseUtil.ParseColor("#20F2993A"), cyan, 2.3f);
+                dc.DrawLine(tx - 40.0f, tt, tx + 74.0f, tb, teal, 1.6f);
+                dc.DrawLine(tx + 40.0f, tt, tx - 74.0f, tb, teal, 1.6f);
+                dc.DrawText("相等但不是平行四边形!", tx - 64.0f, topY + panelH - 26.0f, 134.0f, 14.0f, "Droid Sans Fallback", 9.8f, amber, HorizontalAlignment.Center, VerticalAlignment.Top);
+            }
+            else
+            {
+                // Morphing parallelogram -> rectangle / rhombus -> square driven by pose!
+                float morph = pose; // 0=parallelogram, 0.5=rectangle or rhombus, 1=square
+                float cx0 = w * 0.28f; float cy0 = topY + panelH * 0.50f;
+                float shear = (1.0f - morph) * 44.0f;
+                float hw = 78.0f - (s.CaseIndex == 1 ? morph * 18.0f : 0.0f);
+                float hh = 46.0f + (s.CaseIndex == 1 ? morph * 14.0f : morph * 10.0f);
+                MathGeomGfx.DrawQuad(dc, cx0 - hw + shear, cy0 - hh, cx0 + hw + shear, cy0 - hh,
+                                         cx0 + hw - shear, cy0 + hh, cx0 - hw - shear, cy0 + hh,
+                                         ParseUtil.ParseColor("#221D9CB5"), teal, 2.5f);
+                MathPaperTheme.DrawDashedLine(dc, cx0 - hw + shear, cy0 - hh, cx0 + hw - shear, cy0 + hh, amber, 1.5f, 5.0f);
+                MathPaperTheme.DrawDashedLine(dc, cx0 + hw + shear, cy0 - hh, cx0 - hw - shear, cy0 + hh, amber, 1.5f, 5.0f);
+                string stageName = morph < 0.25f ? "一般平行四边形" : (morph < 0.85f ? (s.CaseIndex == 1 ? "菱形（邻边相等/对角线垂直）" : "矩形（直角/对角线相等）") : "正方形（全能终极形态）");
+                MathGeomGfx.DrawMiniCard(dc, w * 0.56f, topY + 8.0f, w * 0.40f, panelH - 16.0f, teal,
+                    stageName,
+                    "演化路线（先证平行四边形！）：\n• +一角90° 或 对角线相等 → 矩形\n• +邻边相等 或 对角线垂直 → 菱形\n• 双重条件叠加 → 正方形\n（开「反例」揭秘筝形与等腰梯形陷阱！）");
+            }
+            StepReasoningPanel.Render(dc, 14.0f, h - 48.0f, w - 28.0f, 36.0f, 8, s.CurrentStage, "先证平行四边形（对角线互相平分）再加垂直/相等", !showCounter, showCounter ? "双反例证伪 ✓" : "演化族谱");
             return;
         }
 
-        // 8.5 Triangle Midline & Midpoint Quad
-        s.DrawBackdrop(dc, w, h, "8.5 三角形的中位线 · 双中点平行折半（DE ∥ BC, DE=½BC）与中点四边形");
-        float ox5 = 90.0f; float by5 = topY + panelH - 34.0f; float ax5 = 180.0f; float ay5 = topY + 26.0f; float cx5 = 310.0f;
-        dc.DrawLine(ox5, by5, cx5, by5, cyan, 2.6f); dc.DrawLine(ox5, by5, ax5, ay5, royal, 2.4f); dc.DrawLine(cx5, by5, ax5, ay5, royal, 2.4f);
-        float dx5 = (ox5 + ax5) * 0.5f; float dy5 = (by5 + ay5) * 0.5f; float ex5 = (cx5 + ax5) * 0.5f; float ey5 = (by5 + ay5) * 0.5f;
-        dc.DrawLine(dx5, dy5, ex5, ey5, teal, 3.0f);
-        dc.FillEllipse(dx5, dy5, 4.5f, 4.5f, amber); dc.FillEllipse(ex5, ey5, 4.5f, 4.5f, amber);
-        dc.DrawText("中位线 DE = ½ BC = 5", ex5 + 10.0f, dy5 - 8.0f, 150.0f, 18.0f, "Droid Sans Fallback", 11.4f, teal);
-        dc.DrawText("底边 BC = 10", ox5 + 70.0f, by5 + 6.0f, 110.0f, 16.0f, "Droid Sans Fallback", 11.0f, cyan);
-
-        float cardX = w * 0.56f; float cardW = w * 0.40f;
-        dc.FillRoundedRect(cardX, topY + 12.0f, cardW, panelH - 24.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FF0F233B"));
-        dc.StrokeRoundedRect(cardX, topY + 12.0f, cardW, panelH - 24.0f, 10.0f, 10.0f, royal, 1.3f);
-        dc.DrawText("中点四边形速断口诀", cardX + 12.0f, topY + 22.0f, cardW - 24.0f, 20.0f, "Droid Sans Fallback", 12.2f, cyan);
-        dc.DrawText("• 任意四边形 → 平行四边形\n• 原对角线相等 → 菱形\n• 原对角线垂直 → 矩形\n• 垂直且相等 → 正方形\n• 周长恒等于 AC + BD", cardX + 12.0f, topY + 52.0f, cardW - 24.0f, 122.0f, "Droid Sans Fallback", 11.4f, ink);
-        StepReasoningPanel.Render(dc, 14.0f, h - 48.0f, w - 28.0f, 36.0f, 8, s.CurrentStage, "中位线 DE ∥ BC 且 DE=½BC · 中点四边形看原对角线", !s.CounterExampleOn, "中位线 ✓");
+        // 8.5 Triangle Midline with draggable apex A & Case 1 Midpoint Quad morphing!
+        s.DrawBackdrop(dc, w, h, s.CaseIndex == 1
+            ? "8.5 中点四边形 · 跟随原四边形对角线关系秒变矩/菱/正"
+            : "8.5 三角形的中位线 · 拖动顶点验证 DE ∥ BC 且 DE = ½BC");
+        if (s.CaseIndex == 1)
+        {
+            float cx0 = w * 0.27f; float cy0 = topY + panelH * 0.52f;
+            bool isPerp = pose < 0.5f;
+            float ax = cx0 - 20.0f; float ay = cy0 - 68.0f;
+            float bx = cx0 - 82.0f; float by = cy0 + 8.0f;
+            float cx1 = cx0 + 18.0f; float cy1 = cy0 + 66.0f;
+            float dx = cx0 + 86.0f; float dy = cy0 - 12.0f;
+            if (!isPerp) { ay = cy0 - 64.0f; by = cy0 + 10.0f; cy1 = cy0 + 64.0f; dy = cy0 - 10.0f; ax = cx0 - 62.0f; dx = cx0 + 62.0f; bx = cx0 - 62.0f; cx1 = cx0 + 62.0f; }
+            MathGeomGfx.DrawQuad(dc, ax, ay, bx, by, cx1, cy1, dx, dy, ParseUtil.ParseColor("#12394048"), muted, 1.5f);
+            MathPaperTheme.DrawDashedLine(dc, ax, ay, cx1, cy1, amber, 1.5f, 5.0f);
+            MathPaperTheme.DrawDashedLine(dc, bx, by, dx, dy, amber, 1.5f, 5.0f);
+            // Midpoints
+            MathGeomGfx.DrawQuad(dc, (ax + bx) * 0.5f, (ay + by) * 0.5f, (bx + cx1) * 0.5f, (by + cy1) * 0.5f,
+                                     (cx1 + dx) * 0.5f, (cy1 + dy) * 0.5f, (dx + ax) * 0.5f, (dy + ay) * 0.5f,
+                                     ParseUtil.ParseColor("#2E2AC784"), teal, 2.4f);
+            MathGeomGfx.DrawMiniCard(dc, w * 0.55f, topY + 8.0f, w * 0.41f, panelH - 16.0f, teal,
+                isPerp ? "原对角线近似垂直 → 中点矩形" : "原对角线相等 → 中点菱形",
+                "• 任意四边形 → 平行四边形\n• 原对角线相等 → 菱形\n• 原对角线垂直 → 矩形\n• 垂直且相等 → 正方形\n• 周长恒等于 AC + BD");
+        }
+        else
+        {
+            float ox5 = 68.0f; float by5 = topY + panelH - 34.0f; float cx5 = 296.0f;
+            float ax5 = 90.0f + MathGeomGfx.DragT(s, 90.0f, 280.0f, pose) * 190.0f; float ay5 = topY + 26.0f;
+            MathGeomGfx.DrawTri(dc, ox5, by5, cx5, by5, ax5, ay5, ParseUtil.ParseColor("#161D9CB5"), cyan, 2.2f);
+            float dx5 = (ox5 + ax5) * 0.5f; float dy5 = (by5 + ay5) * 0.5f;
+            float ex5 = (cx5 + ax5) * 0.5f; float ey5 = (by5 + ay5) * 0.5f;
+            dc.DrawLine(dx5, dy5, ex5, ey5, teal, 3.0f);
+            MathGeomGfx.DrawEndpointDot(dc, dx5, dy5, 4.5f, amber, true);
+            MathGeomGfx.DrawEndpointDot(dc, ex5, ey5, 4.5f, amber, true);
+            dc.DrawText("A", ax5 - 4.0f, ay5 - 16.0f, 14.0f, 14.0f, "Consolas", 10.2f, ink);
+            dc.DrawText("B", ox5 - 12.0f, by5 + 4.0f, 14.0f, 14.0f, "Consolas", 10.2f, ink);
+            dc.DrawText("C", cx5 + 4.0f, by5 + 4.0f, 14.0f, 14.0f, "Consolas", 10.2f, ink);
+            dc.DrawText("D", dx5 - 14.0f, dy5 - 6.0f, 14.0f, 14.0f, "Consolas", 10.2f, amber);
+            dc.DrawText("E", ex5 + 5.0f, ey5 - 6.0f, 14.0f, 14.0f, "Consolas", 10.2f, amber);
+            dc.DrawText("DE = ½BC = 5 (恒定)", (dx5 + ex5) * 0.5f - 54.0f, dy5 - 18.0f, 120.0f, 14.0f, "Droid Sans Fallback", 9.8f, teal, HorizontalAlignment.Center, VerticalAlignment.Top);
+            MathGeomGfx.DrawMiniCard(dc, w * 0.55f, topY + 8.0f, w * 0.41f, panelH - 16.0f, teal,
+                "三角形中位线不变量",
+                "• 拖动滑块横移顶点 A\n• D、E 始终平分 AB、AC\n• 无论形状怎么变：DE ∥ BC 且 DE = ½BC = 5\n（切「构型②」看中点四边形）");
+        }
+        StepReasoningPanel.Render(dc, 14.0f, h - 48.0f, w - 28.0f, 36.0f, 8, s.CurrentStage, "中位线 DE ∥ BC 且 DE=½BC · 中点四边形看原对角线", true, "中位线 ✓");
     }
 }

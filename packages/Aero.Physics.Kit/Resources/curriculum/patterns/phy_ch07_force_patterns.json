@@ -1,0 +1,848 @@
+{
+  "schemaVersion": "2.0",
+  "subject": "physics",
+  "grade": 8,
+  "semester": "Spring",
+  "chapterId": 7,
+  "chapterName": "力",
+  "patterns": [
+    {
+      "id": "phy_pat_ch07_01_elastic_spring",
+      "subject": "physics",
+      "chapterId": 7,
+      "title": "弹力、胡克线性区间与测力计双端/倒置读数",
+      "examTag": "八下期中高频 · 选择/填空/实验",
+      "frequency": "高频",
+      "scoreRange": "2–4分",
+      "conceptIds": [
+        "phy_force_elastic"
+      ],
+      "examPointIds": [
+        "phy_ep_07_elastic_spring"
+      ],
+      "misconceptionTags": [],
+      "triggerKeywords": [
+        "弹簧",
+        "原长",
+        "伸长量",
+        "弹性限度",
+        "两端各拉",
+        "倒置",
+        "测力计"
+      ],
+      "modelStrategy": "先扣除原长 L₀ 求伸长量 Δx = L − L₀，弹性限度内 Δx 与拉力 F 成正比；双端等力对拉时一端等价固定墙，示数等于单端拉力；测力计倒置时弹簧多承受外壳重力，示数 = G_物 + G_壳。",
+      "commonTraps": [
+        "把弹簧总长 L 当作伸长量 Δx 直接成正比计算",
+        "双端各拉 5 N 时错把示数算成 10 N 或 0 N",
+        "测力计倒置时漏加外壳重力导致判错偏大/偏小方向"
+      ],
+      "scoringPoints": [
+        "正确写出 Δx = L − L₀ 并求比例系数",
+        "指出测力计示数反映挂钩端受力大小",
+        "分析倒置测量时的附加外壳重力"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 7,
+        "subMode": 0,
+        "labId": "bench_205",
+        "label": "7.1 弹簧测力计与双端对拉台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch07_01_v1",
+          "tier": "basic",
+          "stem": "一根弹簧原长为 10 cm，在弹性限度内挂上 2 N 的钩码后弹簧总长变为 14 cm。若改挂 5 N 的钩码（仍在弹性限度内），此时弹簧的总长度是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "35 cm",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "错将总长 14 cm 直接按比例 14 × (5/2) = 35 cm 计算，未扣除原长 10 cm。"
+            },
+            {
+              "key": "B",
+              "text": "10 cm",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "只求出了伸长量 Δx = 10 cm，忘了加回弹簧原长 10 cm。"
+            },
+            {
+              "key": "C",
+              "text": "20 cm",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：2 N 伸长 4 cm（即 2 cm/N），5 N 伸长 10 cm，总长 L = 10 + 10 = 20 cm。"
+            },
+            {
+              "key": "D",
+              "text": "17 cm",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "误把每牛顿伸长量算成 1.4 cm/N 或把 14 + 3 错误相加。"
+            }
+          ],
+          "solutionSummary": "挂 2 N 时伸长量 Δx₁ = 14 − 10 = 4 cm，故每 1 N 伸长 2 cm；挂 5 N 时 Δx₂ = 10 cm，总长 L = 10 + 10 = 20 cm。",
+          "scoringPoints": [
+            "求得伸长量 Δx₁ = 4 cm（1分）",
+            "算出 5 N 下总长 20 cm（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch07_01_v2",
+          "tier": "medium",
+          "stem": "将一只轻质弹簧测力计水平放置（调零完好），左、右两位同学各用 6 N 的水平拉力同时向相反方向拉测力计的拉环和挂钩，使测力计保持静止。此时测力计的示数为？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "6 N",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：一端固定作用等效于另一人拉住，挂钩端受力 6 N，故示数为 6 N。"
+            },
+            {
+              "key": "B",
+              "text": "12 N（两个拉力相加）",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "测力计示数只反映单端挂钩受力；左端 6 N 相当于墙面提供的固定反向拉力。"
+            },
+            {
+              "key": "C",
+              "text": "0 N（两个力相互抵消了）",
+              "outcome": "fail",
+              "misconceptionTag": "M_FORCE_BALANCE_PAIR",
+              "diagnostic": "合力为 0 只说明测力计保持静止，内部弹簧仍处于受 6 N 拉力拉伸状态，示数不为 0。"
+            },
+            {
+              "key": "D",
+              "text": "3 N",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "误把 6 N 平均分配到两端，实际上弹簧每一处张力均等于 6 N。"
+            }
+          ],
+          "solutionSummary": "静止时测力计两端受力等大反向均为 6 N，弹簧内张力为 6 N，测力计示数等于挂钩端拉力即 6 N。",
+          "scoringPoints": [
+            "明确挂钩端拉力等效于墙面固定拉 6 N（2分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch07_01_v3",
+          "tier": "challenge",
+          "stem": "小明把一只外壳重 1.0 N 的弹簧测力计（在正立状态下已准确调零）倒置过来：把挂钩挂在铁架台上，再在下面的拉环上挂一个质量为 0.4 kg 的物体（取 g = 10 N/kg）。此时测力计的示数是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "3.0 N（读数偏小）",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "外壳重力和物体重力方向都是竖直向下，倒置后两者同向叠加而非相减。"
+            },
+            {
+              "key": "B",
+              "text": "4.0 N（读数准确）",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "忽略了外壳本身重 1.0 N 也吊在弹簧下方，拉动弹簧使其多伸长。"
+            },
+            {
+              "key": "C",
+              "text": "4.5 N（读数偏大）",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "方向正确（偏大），但把 1.0 N 外壳重力误取了一半。"
+            },
+            {
+              "key": "D",
+              "text": "5.0 N（读数偏大）",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：G_物 = 0.4×10 = 4.0 N，倒置后弹簧同时承担物体和外壳总重 4.0 + 1.0 = 5.0 N。"
+            }
+          ],
+          "solutionSummary": "物体重力 G_物 = mg = 0.4 × 10 = 4.0 N；倒置时外壳重力 1.0 N 与物体重力共同拉弹簧，故示数 F = 4.0 + 1.0 = 5.0 N（偏大）。",
+          "scoringPoints": [
+            "算出物体重力 G_物 = 4.0 N（1分）",
+            "叠加外壳重力 1.0 N 得示数 5.0 N（2分）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch07_02_gravity_slope",
+      "subject": "physics",
+      "chapterId": 7,
+      "title": "重力 G=mg 计算与斜面/重锤线方向辨析",
+      "examTag": "八下期中必考 · 选择/作图/计算",
+      "frequency": "高频",
+      "scoreRange": "2–4分",
+      "conceptIds": [
+        "phy_force_gravity"
+      ],
+      "examPointIds": [
+        "phy_ep_07_gravity_slope"
+      ],
+      "misconceptionTags": [
+        "M_FORCE_GRAVITY_PERP"
+      ],
+      "triggerKeywords": [
+        "重力方向",
+        "斜面",
+        "重锤线",
+        "铅垂线",
+        "竖直向下",
+        "G=mg"
+      ],
+      "modelStrategy": "重力方向永远竖直向下（垂直于水平面，与斜面法向夹角等于斜面倾角 θ），作用点在重心，大小 G = mg（注意显式标注的 g = 10 N/kg 或 9.8 N/kg）。",
+      "commonTraps": [
+        "画斜面木块重力时错画成垂直斜面向下",
+        "把重力说成“垂直向下”（未指明垂直于水平面）",
+        "忽略 g 的取值或忘记将质量单位 g 换算成 kg"
+      ],
+      "scoringPoints": [
+        "明确重力方向竖直向下且与斜面法向夹角为 θ",
+        "统一质量单位为 kg 并正确代入 G = mg"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 7,
+        "subMode": 1,
+        "labId": "ch07_gravity_slope",
+        "label": "7.2 斜面倾角与铅垂线重力方向对照台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch07_02_v1",
+          "tier": "basic",
+          "stem": "如图所示，一个质量为 2.5 kg 的木块静止在倾角为 30° 的斜面上（取 g = 10 N/kg）。关于木块所受重力的大小和方向，正确的是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": {
+            "kind": "force_slope",
+            "params": {
+              "slopeDeg": 30,
+              "showGravity": true,
+              "showNormal": true,
+              "showFriction": false,
+              "showPlumb": true
+            },
+            "caption": "30° 斜面上静止木块的重力与法向虚线示意"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "大小为 25 N，方向垂直于斜面向下",
+              "outcome": "fail",
+              "misconceptionTag": "M_FORCE_GRAVITY_PERP",
+              "diagnostic": "混淆了重力方向与木块对斜面的压力方向；重力与斜面法向夹角为 30°。"
+            },
+            {
+              "key": "B",
+              "text": "大小为 25 N，方向竖直向下",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：G = mg = 2.5 × 10 = 25 N，无论接触面是否倾斜，重力方向始终竖直向下。"
+            },
+            {
+              "key": "C",
+              "text": "大小为 2.5 N，方向竖直向下",
+              "outcome": "fail",
+              "misconceptionTag": "UNIT_ERROR",
+              "diagnostic": "把质量数值 2.5 kg 直接当成重力大小，漏乘 g = 10 N/kg。"
+            },
+            {
+              "key": "D",
+              "text": "大小为 25 N，方向沿斜面向下",
+              "outcome": "fail",
+              "misconceptionTag": "M_FORCE_GRAVITY_PERP",
+              "diagnostic": "沿斜面向下的只是重力产生下滑趋势的分力，并非重力本身方向。"
+            }
+          ],
+          "solutionSummary": "G = mg = 2.5 × 10 = 25 N；地球附近物体所受重力方向始终竖直向下（垂直于水平面）。",
+          "scoringPoints": [
+            "算出 G = 25 N（1分）",
+            "判定方向竖直向下（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch07_02_v2",
+          "tier": "medium",
+          "stem": "如图所示，在倾角为 37° 的斜面上方悬挂一根重锤线（木块质量 4 kg，取 g = 10 N/kg）。下列关于重锤线和重力示意的描述正确的是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": {
+            "kind": "force_slope",
+            "params": {
+              "slopeDeg": 37,
+              "showGravity": true,
+              "showNormal": true,
+              "showFriction": true,
+              "showPlumb": true
+            },
+            "caption": "37° 斜面、木块受力法向与重锤线对照图"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "重锤线与斜面垂直，重力大小为 40 N",
+              "outcome": "fail",
+              "misconceptionTag": "M_FORCE_GRAVITY_PERP",
+              "diagnostic": "重锤线沿竖直方向，与斜面法向夹角恰为斜面倾角 37°，并非与斜面垂直。"
+            },
+            {
+              "key": "B",
+              "text": "重锤线与斜面夹角为 37°，重力大小为 40 N",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "几何关系算错：重锤线与水平面成 90°，斜面与水平面成 37°，故重锤线与斜面夹角为 53°。"
+            },
+            {
+              "key": "C",
+              "text": "重锤线与斜面法向夹角为 53°，重力大小为 39.2 N",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "题干明确取 g = 10 N/kg 而非 9.8 N/kg，且把法向夹角与斜面夹角说反。"
+            },
+            {
+              "key": "D",
+              "text": "重锤线与斜面法向夹角为 37°，与斜面夹角为 53°，重力大小为 40 N",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：G = 4 × 10 = 40 N；竖直线与水平面垂直，故与斜面法向夹 37°、与斜面夹 90°−37°=53°。"
+            }
+          ],
+          "solutionSummary": "G = mg = 4 × 10 = 40 N；竖直重锤线与斜面法向的夹角等于斜面倾角 37°，与斜面的夹角为 90° − 37° = 53°。",
+          "scoringPoints": [
+            "算出 G = 40 N（1分）",
+            "正确得出法向夹角 37° 与斜面夹角 53°（2分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch07_02_v3",
+          "tier": "challenge",
+          "stem": "一名质量为 60 kg 的宇航员在地球表面（取 g_地 = 10 N/kg）站立，随后登陆月球（已知月球表面 g_月 = g_地 / 6）并在月球表面搭建一座水平实验室。关于他在月球上悬挂重锤线与所受重力的说法正确的是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "质量 60 kg，重力 600 N，重锤线因引力弱会倾斜",
+              "outcome": "fail",
+              "misconceptionTag": "M_FORCE_GRAVITY_PERP",
+              "diagnostic": "重锤线方向仅取决于当地重力方向，引力变小只影响绳中拉力大小，不影响竖直方向。"
+            },
+            {
+              "key": "B",
+              "text": "质量 10 kg，重力 100 N，重锤线指向地球方向",
+              "outcome": "fail",
+              "misconceptionTag": "M_PROP_MASS_INVARIANT",
+              "diagnostic": "误将质量减小为 1/6，且在月球表面主要引力来源是月球而非地球。"
+            },
+            {
+              "key": "C",
+              "text": "质量 60 kg，重力 100 N，重锤线仍垂直于月球水平面（指向月球中心）",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：质量不变 60 kg；G_月 = 60 × (10/6) = 100 N；重锤线依然沿当地竖直方向（指向月心）。"
+            },
+            {
+              "key": "D",
+              "text": "质量 60 kg，重力 100 N，重锤线无法垂下会飘浮",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "月球表面并非完全失重，仍有约 1/6 地球重力，重锤线依然绷直竖直向下。"
+            }
+          ],
+          "solutionSummary": "质量恒为 60 kg，G_月 = m g_月 = 60 × (10/6) = 100 N；月球表面仍有引力，重锤线沿当地竖直方向指向月球中心。",
+          "scoringPoints": [
+            "质量保持 60 kg、算出 G_月 = 100 N（2分）",
+            "指出重锤线指向月球中心（垂直月球水平面）（1分）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch07_03_friction_dir",
+      "subject": "physics",
+      "chapterId": 7,
+      "title": "静/滑动摩擦力方向判据（动力 vs 阻力辨析）",
+      "examTag": "八下期中必考 · 选择/作图",
+      "frequency": "高频",
+      "scoreRange": "2–4分",
+      "conceptIds": [
+        "phy_force_friction"
+      ],
+      "examPointIds": [
+        "phy_ep_07_friction_dir"
+      ],
+      "misconceptionTags": [
+        "M_FORCE_FRIC_RESIST"
+      ],
+      "triggerKeywords": [
+        "摩擦力方向",
+        "相对运动",
+        "蹬地",
+        "传送带",
+        "动力",
+        "竖直墙面"
+      ],
+      "modelStrategy": "摩擦力方向一律看“相对运动或相对运动趋势的方向”（与之相反），绝非看“相对地面的运动方向”！当摩擦力与运动方向相同时即充当动力；竖直压墙静止时 f_静 = G 与压力大小无关。",
+      "commonTraps": [
+        "误以为摩擦力总是与物体前进方向相反（都是阻力）",
+        "认为水平传送带匀速载物时仍受向前的摩擦力",
+        "竖直压墙静止时错用增大水平推力来判静摩擦力增大"
+      ],
+      "scoringPoints": [
+        "明确判断相对运动（或相对趋势）方向",
+        "区分静摩擦平衡条件与压力无关（竖直压墙静止 f = G）"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 7,
+        "subMode": 2,
+        "labId": "ch07_friction_bench",
+        "label": "7.3 双表盘摩擦拉动与鞋底蹬地台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch07_03_v1",
+          "tier": "basic",
+          "stem": "如图所示，人向右正常步行、后脚鞋底用力向后蹬地瞬间（鞋底未打滑），地面对后脚鞋底的摩擦力方向及作用是？",
+          "explicitG": "",
+          "diagramSpec": {
+            "kind": "force_body",
+            "params": {
+              "surface": "horizontal",
+              "forces": [
+                {
+                  "dir": "right",
+                  "label": "f_静",
+                  "mag": 1.0
+                },
+                {
+                  "dir": "down",
+                  "label": "G",
+                  "mag": 1.2
+                },
+                {
+                  "dir": "up",
+                  "label": "N",
+                  "mag": 1.2
+                }
+              ]
+            },
+            "caption": "后脚蹬地瞬间鞋底受力分析（未打滑）"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "向右，是推动人前进的动力",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：鞋底相对地面有向左（向后）滑的趋势，静摩擦力向右（向前）充当动力。"
+            },
+            {
+              "key": "B",
+              "text": "向左，阻碍人向右前进",
+              "outcome": "fail",
+              "misconceptionTag": "M_FORCE_FRIC_RESIST",
+              "diagnostic": "错把运动方向当成相对趋势方向；蹬地时鞋底有相对地面向左滑动的趋势。"
+            },
+            {
+              "key": "C",
+              "text": "为 0，因为鞋底没有滑动",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "未打滑说明不存在滑动摩擦，但只要存在相对滑动趋势就有静摩擦力。"
+            },
+            {
+              "key": "D",
+              "text": "竖直向上，托起人体",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "竖直向上托起人体的是支持力，摩擦力必沿着接触面切线（水平方向）。"
+            }
+          ],
+          "solutionSummary": "后脚蹬地时鞋底相对地面有向后（左）滑的趋势，地面给鞋底向前（右）的静摩擦力，这正是人前进的动力。",
+          "scoringPoints": [
+            "判定鞋底向后滑动趋势（1分）",
+            "写出静摩擦力向前（右）且为动力（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch07_03_v2",
+          "tier": "medium",
+          "stem": "如图所示，一个箱子放在水平传送带上，先随传送带从静止一起向右匀加速启动（无相对滑动），随后一起向右做匀速直线运动。两个阶段箱子受到的摩擦力分别是？",
+          "explicitG": "",
+          "diagramSpec": {
+            "kind": "force_body",
+            "params": {
+              "surface": "conveyor",
+              "forces": [
+                {
+                  "dir": "right",
+                  "label": "f(加速)",
+                  "mag": 0.9
+                },
+                {
+                  "dir": "down",
+                  "label": "G",
+                  "mag": 1.1
+                },
+                {
+                  "dir": "up",
+                  "label": "N",
+                  "mag": 1.1
+                }
+              ]
+            },
+            "caption": "水平传送带上随带加速阶段的箱子受力示意图"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "加速时向左，匀速时向左",
+              "outcome": "fail",
+              "misconceptionTag": "M_FORCE_FRIC_RESIST",
+              "diagnostic": "若匀速时仍受向左的力且无其他水平力，箱子合力向左无法保持匀速。"
+            },
+            {
+              "key": "B",
+              "text": "加速时向右，匀速时为 0",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：加速时靠向右的静摩擦力提供动力；匀速时水平方向合力为 0，摩擦力消失。"
+            },
+            {
+              "key": "C",
+              "text": "加速时向右，匀速时向右",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_FORCE_KEEP",
+              "diagnostic": "匀速阶段无需水平力来维持运动，因此摩擦力为 0。"
+            },
+            {
+              "key": "D",
+              "text": "加速时为 0，匀速时向右",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "把改变运动状态（加速）与维持匀速运动所需受力情况完全颠倒。"
+            }
+          ],
+          "solutionSummary": "加速启动时箱子相对传送带有向左滑趋势，受向右静摩擦力（动力）；匀速时水平方向不受其他外力，由二力平衡知摩擦力为 0。",
+          "scoringPoints": [
+            "判对加速阶段向右静摩擦力（1分）",
+            "判对匀速阶段摩擦力为 0（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch07_03_v3",
+          "tier": "challenge",
+          "stem": "如图所示，一个质量为 2 kg 的木块（取 g = 10 N/kg）被 50 N 的水平力按在竖直墙壁上保持静止。若将水平按压力增大到 80 N，木块仍保持静止。此时墙壁对木块的摩擦力方向和大小变化是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": {
+            "kind": "force_body",
+            "params": {
+              "surface": "vertical_wall",
+              "massKg": 2,
+              "forces": [
+                {
+                  "dir": "right",
+                  "label": "F压=80N",
+                  "mag": 1.4
+                },
+                {
+                  "dir": "left",
+                  "label": "N=80N",
+                  "mag": 1.4
+                },
+                {
+                  "dir": "down",
+                  "label": "G=20N",
+                  "mag": 0.9
+                },
+                {
+                  "dir": "up",
+                  "label": "f_静=?",
+                  "mag": 0.9
+                }
+              ]
+            },
+            "caption": "水平力按压在竖直墙面上静止的木块受力图"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "竖直向上，由 20 N 增大到 32 N",
+              "outcome": "fail",
+              "misconceptionTag": "M_FORCE_FRIC_SPEED",
+              "diagnostic": "误套用滑动摩擦力 f = μN，把静止时的静摩擦力算成随压力等比例增大。"
+            },
+            {
+              "key": "B",
+              "text": "竖直向上，保持 20 N 不变",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：G = 2×10 = 20 N，始终静止故竖直方向二力平衡 f_静 = G = 20 N（最大静摩擦增大但实际静摩擦不变）。"
+            },
+            {
+              "key": "C",
+              "text": "竖直向上，保持 50 N 不变",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "竖直方向平衡对象是重力 G = 20 N，与水平推力 50 N 无关。"
+            },
+            {
+              "key": "D",
+              "text": "竖直向下，保持 20 N 不变",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "木块有向下滑的趋势，静摩擦力应竖直向上以平衡重力。"
+            }
+          ],
+          "solutionSummary": "木块在竖直方向受重力 G = 20 N 与静摩擦力平衡，故 f_静 = 20 N 竖直向上；增大水平推力仅增大最大静摩擦力，只要木块静止，实际静摩擦力仍为 20 N。",
+          "scoringPoints": [
+            "算出 G = 20 N 并指出竖直平衡（1分）",
+            "判定压力增至 80 N 时实际静摩擦力仍保持 20 N（2分）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch07_04_friction_curve",
+      "subject": "physics",
+      "chapterId": 7,
+      "title": "滑动摩擦力控制变量、分段 f-F 与拉木板改进台",
+      "examTag": "八下期中必考 · 实验探究/计算",
+      "frequency": "高频",
+      "scoreRange": "4–6分",
+      "conceptIds": [
+        "phy_force_friction"
+      ],
+      "examPointIds": [
+        "phy_ep_07_friction_curve"
+      ],
+      "misconceptionTags": [
+        "M_FORCE_FRIC_SPEED"
+      ],
+      "triggerKeywords": [
+        "加速拉",
+        "速度",
+        "拉木板",
+        "固定测力计",
+        "粗糙程度",
+        "滑动摩擦力"
+      ],
+      "modelStrategy": "滑动摩擦力 f = μN 只看压力与接触面粗糙度，与速度、接触面积、外加拉力大小无关。未滑动时 f_静 = F_拉；滑动后锁定 f_滑 = f_匀速。固定测力计拉下方木板可使木块相对桌面静止，无需匀速拉动也能准确读数。",
+      "commonTraps": [
+        "加速拉动时把测力计示数直接当成滑动摩擦力",
+        "误以为拉动速度越快滑动摩擦力越大",
+        "在“固定测力计拉木板”装置中判反木块受到的摩擦力方向"
+      ],
+      "scoringPoints": [
+        "写出“压力与接触面粗糙度不变，滑动摩擦力不变”",
+        "说明拉木板改进实验免匀速拉动且读数更稳定的原因"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 7,
+        "subMode": 2,
+        "labId": "ch07_friction_bench",
+        "label": "7.3 固定测力计拉木板改进台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch07_04_v1",
+          "tier": "basic",
+          "stem": "如图所示，某木块放在水平桌面上，最大静摩擦力与滑动摩擦力均为 6 N（取 g = 10 N/kg）。先用 4 N 水平力拉木块未拉动，再用 9 N 水平力拉木块加速前进，则两种情况下木块受到的摩擦力分别是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": {
+            "kind": "force_body",
+            "params": {
+              "surface": "horizontal",
+              "forces": [
+                {
+                  "dir": "right",
+                  "label": "F拉=9N",
+                  "mag": 1.4
+                },
+                {
+                  "dir": "left",
+                  "label": "f滑=?",
+                  "mag": 0.9
+                },
+                {
+                  "dir": "down",
+                  "label": "G",
+                  "mag": 1.1
+                },
+                {
+                  "dir": "up",
+                  "label": "N",
+                  "mag": 1.1
+                }
+              ]
+            },
+            "caption": "水平加速拉动木块时的拉力与摩擦力对比"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "6 N 和 9 N",
+              "outcome": "fail",
+              "misconceptionTag": "M_FORCE_FRIC_SPEED",
+              "diagnostic": "未拉动时静摩擦力等于拉力 4 N；加速拉动时滑动摩擦力仍锁定 6 N，不等于 9 N。"
+            },
+            {
+              "key": "B",
+              "text": "0 N 和 6 N",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "用 4 N 拉没拉动说明有 4 N 静摩擦力与拉力平衡，并非没有摩擦。"
+            },
+            {
+              "key": "C",
+              "text": "4 N 和 9 N",
+              "outcome": "fail",
+              "misconceptionTag": "M_FORCE_FRIC_SPEED",
+              "diagnostic": "误把加速拉力 9 N 当作滑动摩擦力，忽略合力为 9 − 6 = 3 N。"
+            },
+            {
+              "key": "D",
+              "text": "4 N 和 6 N",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：静止平衡 f_静 = 4 N；压力与粗糙度不变，加速滑行时 f_滑 = 6 N（多出 3 N 使木块加速）。"
+            }
+          ],
+          "solutionSummary": "未拉动时受力平衡 f_静 = 4 N；滑动后 f_滑 仅由压力和粗糙度决定，保持 6 N 不变。",
+          "scoringPoints": [
+            "判定未动时静摩擦力 4 N（1分）",
+            "判定加速时滑动摩擦力仍为 6 N（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch07_04_v2",
+          "tier": "medium",
+          "stem": "小明探究滑动摩擦力影响因素：同一木块在同一水平木板上先后以 0.3 m/s 和 0.9 m/s 匀速拉动，测得摩擦力为 f₁、f₂；再在木块上叠放一块完全相同的木块以 0.3 m/s 匀速拉动（滑动摩擦力与压力成正比），测得摩擦力为 f₃。则三者大小关系为？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "f₂ = 3 f₁，f₃ = 2 f₁",
+              "outcome": "fail",
+              "misconceptionTag": "M_FORCE_FRIC_SPEED",
+              "diagnostic": "误以为滑动摩擦力与速度成正比；实际速度变化不影响滑动摩擦力。"
+            },
+            {
+              "key": "B",
+              "text": "f₂ > f₁，f₃ > f₂",
+              "outcome": "fail",
+              "misconceptionTag": "M_FORCE_FRIC_SPEED",
+              "diagnostic": "仍然错误认为 0.9 m/s 拉动时摩擦力大于 0.3 m/s 时。"
+            },
+            {
+              "key": "C",
+              "text": "f₁ = f₂，f₃ = 2 f₁",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：速度无关故 f₁ = f₂；叠放相同木块使压力加倍，故 f₃ = 2 f₁。"
+            },
+            {
+              "key": "D",
+              "text": "f₁ = f₂ = f₃",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "忽略叠放后压力增大为原来的 2 倍，滑动摩擦力会随之加倍。"
+            }
+          ],
+          "solutionSummary": "滑动摩擦力与速度无关，故 f₁ = f₂；同一接触面上压力加倍，故 f₃ = 2 f₁。",
+          "scoringPoints": [
+            "判定 f₁ = f₂（1分）",
+            "判定 f₃ = 2 f₁（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch07_04_v3",
+          "tier": "challenge",
+          "stem": "如图所示，在改进版测滑动摩擦力实验中，弹簧测力计一端固定在右侧墙上，另一端水平挂住木块，小明用手拉住下方木板向左做变速抽出，过程中测力计示数稳定为 3.2 N。则下列说法正确的是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": {
+            "kind": "force_body",
+            "params": {
+              "surface": "moving_plank",
+              "forces": [
+                {
+                  "dir": "right",
+                  "label": "F测=3.2N",
+                  "mag": 1.0
+                },
+                {
+                  "dir": "left",
+                  "label": "f滑=?",
+                  "mag": 1.0
+                },
+                {
+                  "dir": "down",
+                  "label": "G",
+                  "mag": 1.0
+                },
+                {
+                  "dir": "up",
+                  "label": "N",
+                  "mag": 1.0
+                }
+              ]
+            },
+            "caption": "固定测力计拉动下方木板改进实验装置示意"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "无需匀速拉木板，木块受到向左的滑动摩擦力，大小为 3.2 N",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：木块相对桌面静止、相对木板向右滑，受向左的滑动摩擦力与向右 3.2 N 拉力二力平衡。"
+            },
+            {
+              "key": "B",
+              "text": "木块受到向右的滑动摩擦力，大小等于 3.2 N",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "木板向左抽，木块相对木板向右滑，故木块受向左的滑动摩擦力（与右侧测力计拉力平衡）。"
+            },
+            {
+              "key": "C",
+              "text": "木块相对桌面静止，受到向左 3.2 N 的静摩擦力",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "木块虽相对桌面静止，但与下方木板有相对滑动，因此两者间是滑动摩擦力。"
+            },
+            {
+              "key": "D",
+              "text": "必须匀速向左拉动木板，示数才等于滑动摩擦力",
+              "outcome": "fail",
+              "misconceptionTag": "M_FORCE_FRIC_SPEED",
+              "diagnostic": "改进实验的最大优点就是无需匀速拉木板，只要发生相对滑动木块就处于静止平衡。"
+            }
+          ],
+          "solutionSummary": "木板向左运动时，木块相对木板向右滑动，受向左的滑动摩擦力；因木块相对桌面静止，故 f_滑 = F_测 = 3.2 N，且与木板是否匀速无关。",
+          "scoringPoints": [
+            "说明无需匀速拉动木板（1分）",
+            "判定木块受向左 3.2 N 滑动摩擦力（2分）"
+          ]
+        }
+      ]
+    }
+  ]
+}

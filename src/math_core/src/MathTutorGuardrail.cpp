@@ -218,7 +218,7 @@ bool MathTutorGuardrail::ValidateSyllabusAndStageScope(
         return false;
     }
 
-    // Strict unlockStage (1..5) cross-chapter lock
+    // Strict unlockStage (1..12) cross-chapter locks
     if (unlockStage < 3u && ContainsAny(replyText, {"勾股定理", "a²+b²=c²", "a^2+b^2=c^2", "赵爽弦图"}, &hit)) {
         if (crossChapterOut) *crossChapterOut = true;
         if (violationDetail) *violationDetail = "当前处于第 " + std::to_string(unlockStage) + " 章，尚未解锁勾股定理：" + hit;
@@ -232,6 +232,16 @@ bool MathTutorGuardrail::ValidateSyllabusAndStageScope(
     if (unlockStage < 5u && ContainsAny(replyText, {"一次函数解析式", "待定系数法求解析式", "斜截式"}, &hit)) {
         if (crossChapterOut) *crossChapterOut = true;
         if (violationDetail) *violationDetail = "当前处于第 " + std::to_string(unlockStage) + " 章，尚未解锁一次函数：" + hit;
+        return false;
+    }
+    if (unlockStage < 10u && ContainsAny(replyText, {"反比例函数", "双曲线", "反比例面积"}, &hit)) {
+        if (crossChapterOut) *crossChapterOut = true;
+        if (violationDetail) *violationDetail = "当前处于第 " + std::to_string(unlockStage) + " 章，尚未解锁反比例函数：" + hit;
+        return false;
+    }
+    if (unlockStage < 11u && ContainsAny(replyText, {"分母有理化", "共轭二次根式", "同类二次根式"}, &hit)) {
+        if (crossChapterOut) *crossChapterOut = true;
+        if (violationDetail) *violationDetail = "当前处于第 " + std::to_string(unlockStage) + " 章，尚未解锁二次根式化简：" + hit;
         return false;
     }
 
@@ -393,10 +403,12 @@ MathGuardrailReport MathTutorGuardrail::Sanitize(
         report.blockedCrossChapterSpoiler = crossChap;
         report.reason = outGrade ? "blocked_out_of_scope_syllabus" : "blocked_cross_chapter_spoiler";
         report.detail = scopeDetail;
+        const std::string stageLabel = unlockStage <= 5u ? "当前八上阶段"
+            : (unlockStage <= 11u ? "当前八下阶段" : "当前九年级压轴阶段");
         output.replyText = SocraticRedirectForTag(
             activeTag,
             socraticTier,
-            "当前八上阶段严禁使用超纲或未解锁章节的定理，请用本节已学工具箱（如全等/中垂线/等腰/当前章定理）一步步推导！");
+            stageLabel + "严禁使用超纲或未解锁章节的定理，请用本节已学工具箱（如全等/中垂线/等腰/当前章定理）一步步推导！");
     }
 
     // 3. Snapshot truth & multi-solution completeness check

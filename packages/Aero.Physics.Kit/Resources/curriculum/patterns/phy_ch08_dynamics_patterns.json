@@ -1,0 +1,803 @@
+{
+  "schemaVersion": "2.0",
+  "subject": "physics",
+  "grade": 8,
+  "semester": "Spring",
+  "chapterId": 8,
+  "chapterName": "力与运动",
+  "patterns": [
+    {
+      "id": "phy_pat_ch08_01_balance_pair",
+      "subject": "physics",
+      "chapterId": 8,
+      "title": "二力平衡四条件与相互作用力分离辨析",
+      "examTag": "八下期中必考 · 选择/实验/填空",
+      "frequency": "高频",
+      "scoreRange": "2–4分",
+      "conceptIds": [
+        "phy_dyn_balance",
+        "phy_force_interaction"
+      ],
+      "examPointIds": [
+        "phy_ep_08_balance_pair",
+        "phy_ep_07_interaction"
+      ],
+      "misconceptionTags": [
+        "M_FORCE_BALANCE_PAIR"
+      ],
+      "triggerKeywords": [
+        "平衡力",
+        "相互作用力",
+        "同体",
+        "异体",
+        "撤掉桌子",
+        "叠放",
+        "匀速吊起"
+      ],
+      "modelStrategy": "辨析等大反向共线的一对力：一看受力对象（同一物体=平衡力，两个不同物体=相互作用力）；二看施力消失时是否同步消失（同步生灭=相互作用力）；叠放体先做整体/隔离受力分析。",
+      "commonTraps": [
+        "把“书对桌面的压力”与“桌面对书的支持力”错判为平衡力",
+        "认为物体匀速下降时拉力小于重力",
+        "叠放问题中误把下层物体的重力与地面对下层物体的支持力当作平衡力"
+      ],
+      "scoringPoints": [
+        "逐一指出每个力的受力物体并判断是否同体",
+        "利用“撤除支持面”判定是否同时消失"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 8,
+        "subMode": 0,
+        "labId": "ch08_balance_pair",
+        "label": "8.1 平衡力与相互作用力分离器",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch08_01_v1",
+          "tier": "basic",
+          "stem": "如图所示，一本书静止放在水平桌面上。下列哪一对力属于平衡力？",
+          "explicitG": "",
+          "diagramSpec": {
+            "kind": "force_body",
+            "params": {
+              "surface": "horizontal",
+              "forces": [
+                {
+                  "dir": "down",
+                  "label": "G书",
+                  "mag": 1.0
+                },
+                {
+                  "dir": "up",
+                  "label": "N桌→书",
+                  "mag": 1.0
+                }
+              ]
+            },
+            "caption": "静止在水平桌面上的书本受力示意"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "书对桌面的压力和桌面对书的支持力",
+              "outcome": "fail",
+              "misconceptionTag": "M_FORCE_BALANCE_PAIR",
+              "diagnostic": "受力对象分别是桌面和书（异体），属相互作用力。"
+            },
+            {
+              "key": "B",
+              "text": "书受到的重力和书对桌面的压力",
+              "outcome": "fail",
+              "misconceptionTag": "M_FORCE_BALANCE_PAIR",
+              "diagnostic": "两力方向均竖直向下且分别作用在书和桌面上，既不同体也不反向。"
+            },
+            {
+              "key": "C",
+              "text": "书受到的重力和桌面对书的支持力",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：两力均作用在书上（同体），且等大、反向、共线。"
+            },
+            {
+              "key": "D",
+              "text": "书受到的重力和桌面受到的重力",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "施力物体都是地球但受力对象不同、方向也相同，不满足平衡条件。"
+            }
+          ],
+          "solutionSummary": "平衡力必须作用在同一物体上：书受的重力与桌面对书的支持力同体、等大、反向、共线。",
+          "scoringPoints": [
+            "明确两个力均作用在书本上（2分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch08_01_v2",
+          "tier": "medium",
+          "stem": "一台起重机吊着质量为 500 kg 的集装箱（取 g = 10 N/kg）：先以 1 m/s 匀速竖直上升，再以 2 m/s 匀速竖直下降。则上升和下降两个阶段钢丝绳的拉力 F₁、F₂ 分别是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "F₁ = 5000 N，F₂ = 5000 N",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：两种情形都是匀速直线运动，处于平衡态，钢丝绳拉力都等于重力 G = 500×10 = 5000 N。"
+            },
+            {
+              "key": "B",
+              "text": "F₁ > 5000 N，F₂ < 5000 N",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_FORCE_KEEP",
+              "diagnostic": "把“上升/下降”误当成“加速/减速”，只要是匀速运动合力必为 0。"
+            },
+            {
+              "key": "C",
+              "text": "F₁ = 5000 N，F₂ = 10000 N",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "误以为下降速度翻倍拉力也会翻倍，匀速直线运动时拉力与速度大小无关。"
+            },
+            {
+              "key": "D",
+              "text": "F₁ = 500 N，F₂ = 500 N",
+              "outcome": "fail",
+              "misconceptionTag": "UNIT_ERROR",
+              "diagnostic": "漏乘重力加速度 g = 10 N/kg，把质量 500 kg 当作重力。"
+            }
+          ],
+          "solutionSummary": "G = mg = 500 × 10 = 5000 N；无论匀速上升还是匀速下降，集装箱均处于平衡态，故 F₁ = F₂ = G = 5000 N。",
+          "scoringPoints": [
+            "算出 G = 5000 N（1分）",
+            "判定匀速升降拉力均等于重力（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch08_01_v3",
+          "tier": "challenge",
+          "stem": "如图所示，物块 A（质量 2 kg）叠放在物块 B（质量 3 kg）上方，共同静止在水平桌面上（取 g = 10 N/kg）。下列判断正确的是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": {
+            "kind": "force_body",
+            "params": {
+              "surface": "stacked",
+              "forces": [
+                {
+                  "dir": "down",
+                  "label": "G_A=20N",
+                  "mag": 0.7
+                },
+                {
+                  "dir": "down",
+                  "label": "G_B=30N",
+                  "mag": 1.0
+                },
+                {
+                  "dir": "up",
+                  "label": "N桌→B=50N",
+                  "mag": 1.5
+                }
+              ]
+            },
+            "caption": "叠放静止的物块 A（2 kg）与物块 B（3 kg）"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "B 受到的重力和桌面对 B 的支持力是一对平衡力",
+              "outcome": "fail",
+              "misconceptionTag": "M_FORCE_BALANCE_PAIR",
+              "diagnostic": "B 的重力仅 30 N，而桌面对 B 的支持力为总重 50 N，大小不相等。"
+            },
+            {
+              "key": "B",
+              "text": "A 受到的重力和 A 对 B 的压力是一对相互作用力",
+              "outcome": "fail",
+              "misconceptionTag": "M_FORCE_BALANCE_PAIR",
+              "diagnostic": "两力方向均竖直向下且性质不同（引力与弹力），不是相互作用力。"
+            },
+            {
+              "key": "C",
+              "text": "若瞬间抽走桌面，B 对 A 的支持力消失，但 A 对 B 的压力仍存在",
+              "outcome": "fail",
+              "misconceptionTag": "M_FORCE_BALANCE_PAIR",
+              "diagnostic": "B 对 A 的支持力与 A 对 B 的压力是一对相互作用力，必然同时产生、同时消失。"
+            },
+            {
+              "key": "D",
+              "text": "桌面对 B 的支持力为 50 N，大小等于 G_B 与 A 对 B 的压力之和",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：隔离 B 受力分析，向上的 N = 50 N 与向下的 G_B(30 N) + F_A→B(20 N) 平衡。"
+            }
+          ],
+          "solutionSummary": "整体分析得桌面对 B 的支持力 N = (2+3)×10 = 50 N；隔离 B 可知 N = G_B + F_A→B = 30 + 20 = 50 N。",
+          "scoringPoints": [
+            "算出总重/支持力 50 N（1分）",
+            "隔离 B 写明 N = G_B + F_A→B（2分）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch08_02_newton1_track",
+      "subject": "physics",
+      "chapterId": 8,
+      "title": "牛顿第一定律阻力外推与撤力瞬时状态判断",
+      "examTag": "八下期中必考 · 选择/实验探究",
+      "frequency": "高频",
+      "scoreRange": "2–4分",
+      "conceptIds": [
+        "phy_dyn_newton1"
+      ],
+      "examPointIds": [
+        "phy_ep_08_newton1_track"
+      ],
+      "misconceptionTags": [
+        "M_MOTION_FORCE_KEEP"
+      ],
+      "triggerKeywords": [
+        "牛顿第一定律",
+        "外力消失",
+        "同一高度释放",
+        "毛巾",
+        "棉布",
+        "最高点",
+        "最低点"
+      ],
+      "modelStrategy": "伽利略实验控制“同一高度静止释放”以保证到达水平面初速度相同，外推零阻力得恒速直线运动。判“一切外力突然消失”只看那一瞬间的速度 v：v = 0 则保持静止，v ≠ 0 则沿该瞬时速度方向做匀速直线运动！",
+      "commonTraps": [
+        "认为牛顿第一定律可以直接用实验室实验完全验证",
+        "把单摆最高点瞬间（v=0）外力消失错判成继续沿弧线或斜下飞出",
+        "把踢出去的足球停下归因于“没有力维持”或“惯性用完”"
+      ],
+      "scoringPoints": [
+        "说明同一高度释放目的：控制小车到达水平面初速度相同",
+        "结合瞬间速度 v 是否为 0 判断外力消失后的运动状态"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 8,
+        "subMode": 1,
+        "labId": "ch08_galileo_track",
+        "label": "8.2 伽利略无摩擦轨道外推台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch08_02_v1",
+          "tier": "basic",
+          "stem": "探究阻力对物体运动的影响时，让小车从斜面同一高度由静止滑下，先后在毛巾、棉布和木板表面滑行。实验结果及科学推理正确的是？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "同一高度释放是为了让小车每次滑行距离相同",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "控制变量目的是让小车到达水平面时的初速度相同，从而只比较阻力对滑行距离的影响。"
+            },
+            {
+              "key": "B",
+              "text": "表面越光滑阻力越小、速度减小越慢，推理零阻力时做匀速直线运动",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：阻力趋近 0 时速度衰减率趋近 0，外推得不受外力时保持匀速直线运动。"
+            },
+            {
+              "key": "C",
+              "text": "木板最光滑阻力最小，可直接用实验验证牛顿第一定律",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_FORCE_KEEP",
+              "diagnostic": "现实中无法彻底消除阻力，牛顿第一定律是在实验基础上经科学推理得出的。"
+            },
+            {
+              "key": "D",
+              "text": "小车最终停下说明物体的运动必须靠力来维持",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_FORCE_KEEP",
+              "diagnostic": "恰恰相反，停下是因为阻力改变了运动状态，力不是维持运动的原因。"
+            }
+          ],
+          "solutionSummary": "控制同一高度保证初速相同；阻力越小减速越慢滑得越远；外推得零阻力下小车做匀速直线运动。",
+          "scoringPoints": [
+            "明确阻力越小减速越慢（1分）",
+            "写出科学推理得匀速直线运动（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch08_02_v2",
+          "tier": "medium",
+          "stem": "斜向上踢出的足球运动到空中最高点瞬间，竖直分速度为 0、水平向右分速度为 6 m/s。若此时足球所受的一切外力突然全部消失，足球将？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "立刻竖直下落",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "重力已突然消失，不可能继续下落。"
+            },
+            {
+              "key": "B",
+              "text": "停在最高点静止不动",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_FORCE_KEEP",
+              "diagnostic": "误以为最高点总速度为 0；实际上斜抛最高点仍有水平向右 6 m/s 的速度。"
+            },
+            {
+              "key": "C",
+              "text": "沿原抛物线继续斜向下飞",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_FORCE_KEEP",
+              "diagnostic": "抛物线轨迹需要重力持续偏折速度方向；无外力时速度方向保持水平不变。"
+            },
+            {
+              "key": "D",
+              "text": "以 6 m/s 的速度水平向右做匀速直线运动",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：由牛顿第一定律，外力消失后保持该瞬时的速度（6 m/s 水平向右）做匀速直线运动。"
+            }
+          ],
+          "solutionSummary": "最高点瞬时合速度为 6 m/s 水平向右（不为 0）；一切外力消失时物体保持原有瞬时速度做匀速直线运动。",
+          "scoringPoints": [
+            "指出最高点瞬时速度为 6 m/s 水平向右（1分）",
+            "推得做匀速直线运动（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch08_02_v3",
+          "tier": "challenge",
+          "stem": "一个单摆小球在竖直平面内来回摆动。分别在“摆到右侧最高点（瞬时速度 v = 0）”和“摆到最低点（瞬时速度水平向左）”这两个瞬间，假设细线断裂且一切外力同时消失，小球的运动状态分别是？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "最高点和最低点都会立刻静止",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_FORCE_KEEP",
+              "diagnostic": "忽略了最低点速度不为 0，物体具有保持原有运动状态的性质。"
+            },
+            {
+              "key": "B",
+              "text": "最高点沿切线向下摆；最低点继续沿圆弧向上摆",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_FORCE_KEEP",
+              "diagnostic": "圆弧运动与加速下落均需要外力；无外力时只能静止或匀速直线运动。"
+            },
+            {
+              "key": "C",
+              "text": "最高点保持静止；最低点水平向左做匀速直线运动",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：依据外力消失瞬间速度判据，v=0 保持静止，v≠0 沿水平向左匀速直线运动。"
+            },
+            {
+              "key": "D",
+              "text": "最高点竖直下落；最低点沿斜向上飞出",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "忽略了“一切外力同时消失”（含重力），且最低点切线方向是水平而非斜向上。"
+            }
+          ],
+          "solutionSummary": "判断外力消失后状态只看该瞬间速度：右最高点 v = 0 故保持静止；最低点速度水平向左故做水平向左匀速直线运动。",
+          "scoringPoints": [
+            "准确判断最高点 v=0 静止（1分）",
+            "准确判断最低点水平向左匀速直线运动（2分）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch08_03_inertia_prop",
+      "subject": "physics",
+      "chapterId": 8,
+      "title": "惯性属性辨析、质量唯一量度与制动对比",
+      "examTag": "八下期中必考 · 选择/填空/简答",
+      "frequency": "高频",
+      "scoreRange": "2–3分",
+      "conceptIds": [
+        "phy_dyn_inertia"
+      ],
+      "examPointIds": [
+        "phy_ep_08_inertia_prop"
+      ],
+      "misconceptionTags": [
+        "M_MOTION_INERTIA_FORCE"
+      ],
+      "triggerKeywords": [
+        "惯性力",
+        "受到惯性",
+        "速度越大",
+        "急刹车",
+        "追尾",
+        "安全带",
+        "头枕"
+      ],
+      "modelStrategy": "惯性是固有属性不是力（见“受到惯性/惯性力”直接判错）；惯性大小只由质量决定，与速度无关；车速增大增大的是动能与刹车距离。",
+      "commonTraps": [
+        "误说“由于受到惯性/惯性力的作用”",
+        "误认为车速越快惯性越大",
+        "混淆安全带（防急刹前倾）与头枕（防追尾后仰）"
+      ],
+      "scoringPoints": [
+        "规范表述“物体具有惯性，要保持原有运动状态”",
+        "区分惯性大小（仅看质量）与刹车距离（随速度平方增大）"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 8,
+        "subMode": 2,
+        "labId": "ch08_inertia_brake",
+        "label": "8.3 同制动力惯性双控对比台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch08_03_v1",
+          "tier": "basic",
+          "stem": "关于汽车急刹车与追尾事故中的物理防护，下列描述严谨且正确的是？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "急刹车时乘客因具有惯性上半身保持前冲，安全带可提供向后拉阻力",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：准确用“具有惯性”表述，安全带保护乘客不因前倾受伤。"
+            },
+            {
+              "key": "B",
+              "text": "汽车行驶速度越大，惯性就越大，越难刹住",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_INERTIA_FORCE",
+              "diagnostic": "质量不变时惯性不变；速度大导致刹车距离长，并非惯性变大。"
+            },
+            {
+              "key": "C",
+              "text": "急刹车时乘客受到向前的惯性力而前倾，需系安全带",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_INERTIA_FORCE",
+              "diagnostic": "惯性是属性不是力，不能说“受到惯性力”，找不到任何施力物体。"
+            },
+            {
+              "key": "D",
+              "text": "车辆静止时没有惯性，只有被追尾启动瞬间才产生惯性",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_INERTIA_FORCE",
+              "diagnostic": "一切物体在任何运动状态下都具有惯性，静止物体保持静止也是惯性的表现。"
+            }
+          ],
+          "solutionSummary": "惯性是物体的固有属性而非力，只与质量有关；急刹车时安全带防前倾，追尾时头枕防后仰。",
+          "scoringPoints": [
+            "识别并排除“惯性力”“速度决定惯性”错项（2分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch08_03_v2",
+          "tier": "medium",
+          "stem": "两辆汽车用相同的水平制动力 F = 2000 N 刹车：甲车质量 1000 kg、初速度 20 m/s；乙车质量 2000 kg、初速度 10 m/s（已知刹车距离 s = mv₀²/(2F)）。比较两车的惯性与刹车距离，正确的是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "甲车惯性更大，甲车刹车距离更长（100 m）",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_INERTIA_FORCE",
+              "diagnostic": "刹车距离确实甲车更长，但惯性只看质量，乙车 2000 kg > 甲车 1000 kg。"
+            },
+            {
+              "key": "B",
+              "text": "乙车惯性更大，甲车刹车距离更长（甲 100 m，乙 50 m）",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：m_乙 > m_甲 故乙车惯性大；s_甲 = 1000×400/4000 = 100 m，s_乙 = 2000×100/4000 = 50 m。"
+            },
+            {
+              "key": "C",
+              "text": "两车惯性相等，因为质量与速度乘积相同",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "惯性不是 mv 的乘积，质量是惯性大小的唯一量度。"
+            },
+            {
+              "key": "D",
+              "text": "乙车惯性更大，所以乙车刹车距离也更长",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "未代入刹车距离公式，速度平方对刹车距离影响更显著（甲 100 m > 乙 50 m）。"
+            }
+          ],
+          "solutionSummary": "质量决定惯性，故乙车惯性大于甲车；由 s = mv₀²/(2F) 得 s_甲 = 100 m，s_乙 = 50 m，故甲车刹车距离更长。",
+          "scoringPoints": [
+            "判定乙车惯性更大（1分）",
+            "计算 s_甲 = 100 m、s_乙 = 50 m（2分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch08_03_v3",
+          "tier": "challenge",
+          "stem": "平直轨道上一列向右高速匀速行驶的列车车厢顶部，每隔相同时间滴下一滴水（忽略车厢内空气阻力）。若列车突然紧急向右刹车减速，则正在下落过程中的水滴会落在车厢地板正下方的哪一侧？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "仍严格落在滴水点正下方",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "只有列车持续匀速时水滴才会落在正下方；车厢减速而水滴未减速。"
+            },
+            {
+              "key": "B",
+              "text": "落在正下方偏右（车头方向）",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：水滴脱落后因惯性保持原大水平速度向右运动，车厢减速较慢，故水滴相对车厢落向偏右（车头）。"
+            },
+            {
+              "key": "C",
+              "text": "受到向前的惯性力被甩向车尾",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_INERTIA_FORCE",
+              "diagnostic": "同时犯了“惯性力”表述错误与方向颠倒两个错误。"
+            },
+            {
+              "key": "D",
+              "text": "落在正下方偏左（车尾方向）",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "刹车时车厢减速变慢，水滴保持原大速度向前飞，应落向车头（右）侧。"
+            }
+          ],
+          "solutionSummary": "水滴离顶瞬间与列车有相同的向右水平速度；列车刹车减速，而水滴在水平方向不受力，因惯性维持原速，故落点相对车厢地板偏右（车头方向）。",
+          "scoringPoints": [
+            "明确水滴脱落后水平速度不变（1分）",
+            "对比车厢减速推得落点偏右/车头（2分）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch08_04_net_force_motion",
+      "subject": "physics",
+      "chapterId": 8,
+      "title": "同直线二力合成与力-运动状态综合判定",
+      "examTag": "八下期末压轴 · 选择/计算",
+      "frequency": "压轴",
+      "scoreRange": "3–5分",
+      "conceptIds": [
+        "phy_dyn_balance",
+        "phy_dyn_newton1"
+      ],
+      "examPointIds": [
+        "phy_ep_08_net_force_motion"
+      ],
+      "misconceptionTags": [
+        "M_FORCE_FRIC_SPEED",
+        "M_MOTION_FORCE_KEEP"
+      ],
+      "triggerKeywords": [
+        "合力",
+        "同一直线",
+        "跳伞",
+        "减速下降",
+        "撤去拉力"
+      ],
+      "modelStrategy": "同向二力相加、反向二力大减小且合力方向随大力。判断物体加速还是减速只看“合力方向与当前速度方向是否一致”：同向加速、反向减速、合力为 0 保持静止或匀速！",
+      "commonTraps": [
+        "看到跳伞员受向上合力大于重力，误以为跳伞员会立刻向上升",
+        "忘记“阻力 > 重力”时物体仍在向下运动，只是速度越来越小",
+        "撤去拉力后忘记物体仍受反方向滑动摩擦力作用"
+      ],
+      "scoringPoints": [
+        "写出同一直线合力公式及方向",
+        "结合当前速度方向区分加速/减速/匀速"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 8,
+        "subMode": 0,
+        "labId": "ch08_balance_pair",
+        "label": "8.1 合力与运动状态对照台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch08_04_v1",
+          "tier": "basic",
+          "stem": "如图所示，一个木块在光滑水平面上同时受到向左 6 N 和向右 10 N 两个共线水平力的作用。木块所受合力大小和方向是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": {
+            "kind": "force_body",
+            "params": {
+              "surface": "horizontal",
+              "forces": [
+                {
+                  "dir": "left",
+                  "label": "F1=6N",
+                  "mag": 0.8
+                },
+                {
+                  "dir": "right",
+                  "label": "F2=10N",
+                  "mag": 1.3
+                }
+              ]
+            },
+            "caption": "同一直线上反方向二力合成示意图"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "16 N，方向向右",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "方向相反的二力合成应相减而非相加。"
+            },
+            {
+              "key": "B",
+              "text": "4 N，方向向左",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "合力方向应与较大的那个力（10 N 向右）方向一致。"
+            },
+            {
+              "key": "C",
+              "text": "6 N，方向向左",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "未做二力相减，直接取了较小的那个力。"
+            },
+            {
+              "key": "D",
+              "text": "4 N，方向向右",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：F_合 = 10 − 6 = 4 N，方向与较大力一致即向右。"
+            }
+          ],
+          "solutionSummary": "同一直线反方向二力合成：F_合 = |F₂ − F₁| = 10 − 6 = 4 N，方向随大力向右。",
+          "scoringPoints": [
+            "求得 F_合 = 4 N 且方向向右（2分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch08_04_v2",
+          "tier": "medium",
+          "stem": "如图所示，总质量为 50 kg 的跳伞员在竖直下落过程中打开降落伞（取 g = 10 N/kg）。刚开伞瞬间受到竖直向上的空气阻力 f = 800 N，此时跳伞员所受合力及运动状态变化是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": {
+            "kind": "force_body",
+            "params": {
+              "surface": "airborne",
+              "massKg": 50,
+              "forces": [
+                {
+                  "dir": "up",
+                  "label": "f=800N",
+                  "mag": 1.4
+                },
+                {
+                  "dir": "down",
+                  "label": "G=500N",
+                  "mag": 0.9
+                }
+              ]
+            },
+            "caption": "刚开伞瞬间跳伞员受力示意图"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "合力 300 N 向上，跳伞员立刻向上飞升",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_FORCE_KEEP",
+              "diagnostic": "忽略了跳伞员原有向下的速度；向上的合力只让他向下减速，不会立即倒飞。"
+            },
+            {
+              "key": "B",
+              "text": "合力 1300 N 向上，跳伞员减速下降",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "误将反方向的阻力 800 N 与重力 500 N 相加。"
+            },
+            {
+              "key": "C",
+              "text": "合力 300 N 向上，跳伞员做减速下降运动",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：G = 500 N，F_合 = 800 − 500 = 300 N 竖直向上，与下落速度反向，故减速下降。"
+            },
+            {
+              "key": "D",
+              "text": "合力 0 N，跳伞员立即匀速下降",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "只有减速至阻力降回 500 N 时合力才归 0 并进入匀速下降。"
+            }
+          ],
+          "solutionSummary": "总重 G = mg = 50 × 10 = 500 N；刚开伞瞬间 F_合 = 800 − 500 = 300 N 竖直向上，与运动方向（向下）相反，故跳伞员减速下降。",
+          "scoringPoints": [
+            "算出 G = 500 N、F_合 = 300 N 向上（2分）",
+            "判定运动状态为减速下降（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch08_04_v3",
+          "tier": "challenge",
+          "stem": "如图所示，质量为 2 kg 的物块（取 g = 10 N/kg）在水平地面向右做匀速直线运动时，需施加向右 4 N 的水平拉力。现改用向右 10 N 的水平拉力拉动 2 s 后突然撤去拉力，在刚撤去拉力瞬间物块所受合力大小与方向是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": {
+            "kind": "force_body",
+            "params": {
+              "surface": "horizontal",
+              "massKg": 2,
+              "forces": [
+                {
+                  "dir": "left",
+                  "label": "f滑=4N",
+                  "mag": 0.9
+                },
+                {
+                  "dir": "down",
+                  "label": "G=20N",
+                  "mag": 1.2
+                },
+                {
+                  "dir": "up",
+                  "label": "N=20N",
+                  "mag": 1.2
+                }
+              ]
+            },
+            "caption": "撤去水平拉力瞬间继续向右滑行的物块受力示意"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "4 N，方向向左（减速滑行）",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：撤力瞬间物块惯性仍向右滑，水平方向仅受向左 4 N 滑动摩擦力，故合力 4 N 向左。"
+            },
+            {
+              "key": "B",
+              "text": "10 N，方向向左",
+              "outcome": "fail",
+              "misconceptionTag": "M_FORCE_FRIC_SPEED",
+              "diagnostic": "滑动摩擦力不随拉力 10 N 改变，仍保持匀速拉动时的 4 N。"
+            },
+            {
+              "key": "C",
+              "text": "6 N，方向向右",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "误求成了撤去拉力前（10 − 4 = 6 N 加速阶段）的合力。"
+            },
+            {
+              "key": "D",
+              "text": "0 N，因为拉力撤去了",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_FORCE_KEEP",
+              "diagnostic": "撤去拉力后物块仍在向右滑行，地面仍给它向左的滑动摩擦力 4 N。"
+            }
+          ],
+          "solutionSummary": "由匀速直线运动知滑动摩擦力 f = 4 N；撤力后压力与粗糙度不变故 f 仍为 4 N 向左，竖直方向 G=N=20 N 平衡，所以合力 4 N 向左，物块向右减速。",
+          "scoringPoints": [
+            "求得滑动摩擦力 f = 4 N（1分）",
+            "判定撤力瞬间水平方向仅受向左 4 N 摩擦力即合力 4 N 向左（2分）"
+          ]
+        }
+      ]
+    }
+  ]
+}

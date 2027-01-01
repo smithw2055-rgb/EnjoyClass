@@ -29,14 +29,14 @@ public class Ch7ForceRenderer
 
     public static void Render(DrawingContext dc, SpringLabCanvas c, float w, float h)
     {
-        uint cyan = ParseUtil.ParseColor("#FF38D9F5");
-        uint amber = ParseUtil.ParseColor("#FFFFB65E");
-        uint teal = ParseUtil.ParseColor("#FF4CDCC9");
-        uint ink = ParseUtil.ParseColor("#FFE8F4FC");
-        uint muted = ParseUtil.ParseColor("#FF9DB1C6");
-        uint red = ParseUtil.ParseColor("#FFFF6B6B");
-        uint steel = ParseUtil.ParseColor("#FF7A95AC");
-        uint panel = ParseUtil.ParseColor("#FF142434");
+        uint cyan = ParseUtil.ParseColor("#FF157A8E");
+        uint amber = ParseUtil.ParseColor("#FFD97706");
+        uint teal = ParseUtil.ParseColor("#FF0F8B6C");
+        uint ink = ParseUtil.ParseColor("#FF1F252B");
+        uint muted = ParseUtil.ParseColor("#FF5C6670");
+        uint red = ParseUtil.ParseColor("#FFC84632");
+        uint steel = ParseUtil.ParseColor("#FF6B7B8C");
+        uint panel = ParseUtil.ParseColor("#FFF9F6F0");
 
         if (c.SubMode == 0)
         {
@@ -80,7 +80,7 @@ public class Ch7ForceRenderer
 
                 dc.FillRoundedRect(w * 0.16f, h * 0.68f, w * 0.68f, 64.0f, 8.0f, 8.0f, panel);
                 dc.StrokeRoundedRect(w * 0.16f, h * 0.68f, w * 0.68f, 64.0f, 8.0f, 8.0f, over ? red : teal, 1.2f);
-                dc.DrawText("弹簧内部张力 / 示数 = " + LabPresetsCatalog.Fmt1(readN) + " N" + (over ? "  (⚠ 超出 10 N 量程!)" : "  (不是 " + LabPresetsCatalog.Fmt1(pull * 2.0f) + " N)"),
+                dc.DrawText("弹簧内部张力 / 示数 = " + LabPresetsCatalog.Fmt1(readN) + " N" + (over ? "  (注意 超出 10 N 量程!)" : "  (不是 " + LabPresetsCatalog.Fmt1(pull * 2.0f) + " N)"),
                     w * 0.18f, h * 0.70f, w * 0.64f, 22.0f, "Droid Sans Fallback", 14.5f, over ? red : teal);
                 dc.DrawText("解释：左端拉 " + LabPresetsCatalog.Fmt1(pull) + " N 等效于墙面拉住拉环保持平衡，挂钩受力仍为 " + LabPresetsCatalog.Fmt1(pull) + " N。",
                     w * 0.18f, h * 0.78f, w * 0.64f, 22.0f, "Droid Sans Fallback", 12.2f, muted);
@@ -119,16 +119,16 @@ public class Ch7ForceRenderer
             // Pointer arm crossing onto scale + hanging weight
             dc.DrawLine(sx, endY, sx + 40.0f, endY, over ? red : amber, 2.6f);
             dc.FillRoundedRect(sx - 22.0f, endY + 4.0f, 44.0f, 34.0f, 5.0f, 5.0f, amber);
-            dc.DrawText(LabPresetsCatalog.Fmt1(pull) + "N", sx - 18.0f, endY + 13.0f, 36.0f, 16.0f, "Consolas", 11.5f, ParseUtil.ParseColor("#FF091522"), HorizontalAlignment.Center, VerticalAlignment.Top);
+            dc.DrawText(LabPresetsCatalog.Fmt1(pull) + "N", sx - 18.0f, endY + 13.0f, 36.0f, 16.0f, "Consolas", 11.5f, ParseUtil.ParseColor("#FFFFFFFF"), HorizontalAlignment.Center, VerticalAlignment.Top);
 
             float rx = w * 0.54f;
             float rw = w - rx - 24.0f;
             dc.FillRoundedRect(rx, 76.0f, rw, h - 126.0f, 10.0f, 10.0f, panel);
-            dc.StrokeRoundedRect(rx, 76.0f, rw, h - 126.0f, 10.0f, 10.0f, over ? red : ParseUtil.ParseColor("#FF29435C"), 1.2f);
+            dc.StrokeRoundedRect(rx, 76.0f, rw, h - 126.0f, 10.0f, 10.0f, over ? red : ParseUtil.ParseColor("#FFD8D1C4"), 1.2f);
             dc.DrawText("施加外力 F_外 = " + LabPresetsCatalog.Fmt1(pull) + " N", rx + 16.0f, 98.0f, rw - 32.0f, 22.0f, "Droid Sans Fallback", 15.0f, ink);
             dc.DrawText("测力计示数 = " + LabPresetsCatalog.Fmt1(readN) + " N" + (over ? " (满偏!)" : ""), rx + 16.0f, 134.0f, rw - 32.0f, 24.0f, "Droid Sans Fallback", 15.5f, over ? red : cyan);
             dc.DrawText("伸长量 Δx = " + LabPresetsCatalog.Fmt1(readN) + " cm", rx + 16.0f, 170.0f, rw - 32.0f, 22.0f, "Droid Sans Fallback", 15.0f, amber);
-            dc.DrawText(over ? "⚠ 外力 " + LabPresetsCatalog.Fmt1(pull) + " N 超出弹性限度 (10 N)，\n弹簧发生塑性变形，读数不再线性！" : "线性关系：F = k · Δx (k = 100 N/m)\n伸长量 Δx 与拉力成正比，非总长成正比。",
+            dc.DrawText(over ? "注意 外力 " + LabPresetsCatalog.Fmt1(pull) + " N 超出弹性限度 (10 N)，\n弹簧发生塑性变形，读数不再线性！" : "线性关系：F = k · Δx (k = 100 N/m)\n伸长量 Δx 与拉力成正比，非总长成正比。",
                 rx + 16.0f, 212.0f, rw - 32.0f, 54.0f, "Droid Sans Fallback", 12.5f, over ? red : teal);
             return;
         }
@@ -185,7 +185,7 @@ public class Ch7ForceRenderer
             float rx = w * 0.62f;
             float rw = w - rx - 22.0f;
             dc.FillRoundedRect(rx, 76.0f, rw, h - 126.0f, 10.0f, 10.0f, panel);
-            dc.StrokeRoundedRect(rx, 76.0f, rw, h - 126.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FF29435C"), 1.0f);
+            dc.StrokeRoundedRect(rx, 76.0f, rw, h - 126.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.0f);
             dc.DrawText("斜面倾角 θ = " + LabPresetsCatalog.Fmt1(deg) + "°", rx + 14.0f, 96.0f, rw - 28.0f, 22.0f, "Droid Sans Fallback", 15.0f, cyan);
             dc.DrawText("重力与法向夹角 = " + LabPresetsCatalog.Fmt1(deg) + "°", rx + 14.0f, 132.0f, rw - 28.0f, 22.0f, "Droid Sans Fallback", 14.5f, ink);
             dc.DrawText("垂直斜面压力 G cosθ = " + LabPresetsCatalog.Fmt1(nVal) + " N", rx + 14.0f, 168.0f, rw - 28.0f, 22.0f, "Droid Sans Fallback", 13.5f, teal);
@@ -218,12 +218,12 @@ public class Ch7ForceRenderer
                 {
                     // Icy glint streaks + slipping sneaker wobble
                     float slip = Math.Sinf(c.AnimClock * 6.0f) * 14.0f;
-                    dc.DrawPath("M 0 60 L 16 14 L 48 14 L 68 48 L 100 58 L 100 92 L 0 92 Z", sx + slip, ty - 28.0f, 118.0f, 58.0f, ParseUtil.ParseColor("#FF2A4A66"), red, 1.8f);
+                    dc.DrawPath("M 0 60 L 16 14 L 48 14 L 68 48 L 100 58 L 100 92 L 0 92 Z", sx + slip, ty - 28.0f, 118.0f, 58.0f, ParseUtil.ParseColor("#FFDCEEF3"), red, 1.8f);
                     dc.DrawText("光滑冰面 μ=0：鞋底打滑，无法获得向前静摩擦力！", 54.0f, 92.0f, w - 108.0f, 24.0f, "Droid Sans Fallback", 15.0f, red);
                 }
                 else
                 {
-                    dc.DrawPath("M 0 60 L 16 14 L 48 14 L 68 48 L 100 58 L 100 92 L 0 92 Z", sx, ty - 28.0f, 118.0f, 58.0f, ParseUtil.ParseColor("#FF2A4A66"), cyan, 1.8f);
+                    dc.DrawPath("M 0 60 L 16 14 L 48 14 L 68 48 L 100 58 L 100 92 L 0 92 Z", sx, ty - 28.0f, 118.0f, 58.0f, ParseUtil.ParseColor("#FFDCEEF3"), cyan, 1.8f);
                     DrawDashed(dc, sx + 26.0f, ty + 24.0f, sx - 42.0f, ty + 24.0f, muted, 2.0f);
                     dc.DrawText("← 向后蹬趋势", sx - 68.0f, ty + 42.0f, 100.0f, 16.0f, "Droid Sans Fallback", 11.0f, muted);
                     float fwd = 96.0f + Math.Absf(Math.Sinf(c.AnimClock * 3.5f)) * 12.0f;
@@ -249,7 +249,7 @@ public class Ch7ForceRenderer
 
                 // Thick moving wooden board underneath block (scrolling grain!)
                 float boardY = ty + 30.0f;
-                dc.FillRoundedRect(w * 0.24f, boardY, w * 0.56f, 22.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FF7A4B26"));
+                dc.FillRoundedRect(w * 0.24f, boardY, w * 0.56f, 22.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FFDFC19E"));
                 dc.StrokeRoundedRect(w * 0.24f, boardY, w * 0.56f, 22.0f, 4.0f, 4.0f, amber, 1.4f);
                 float shift = (c.AnimClock * 64.0f) - (float)((int)(c.AnimClock * 64.0f / 34.0f)) * 34.0f;
                 float gx = w * 0.25f + shift;
@@ -292,7 +292,7 @@ public class Ch7ForceRenderer
             c.DrawArrow(dc, tx + 20.0f, ty + 26.0f, tx + 20.0f - fActual * 13.0f, ty + 26.0f, amber, 3.4f);
             dc.DrawText("拉力 F = " + LabPresetsCatalog.Fmt1(pull) + " N", 64.0f, 84.0f, 220.0f, 22.0f, "Droid Sans Fallback", 15.0f, cyan);
             dc.DrawText("接触面实际摩擦 f = " + LabPresetsCatalog.Fmt1(fActual) + " N (μN = " + LabPresetsCatalog.Fmt1(fMax) + " N)", 64.0f, 116.0f, 380.0f, 22.0f, "Droid Sans Fallback", 14.5f, amber);
-            dc.DrawText((sliding ? "状态：滑动加速 a = " : "状态：静止平衡 a = ") + LabPresetsCatalog.Fmt2(accel) + " m/s^2" + (sliding ? " (多余拉力产生加速，f 锁死!)" : ""), 64.0f, 148.0f, 440.0f, 22.0f, "Droid Sans Fallback", 13.5f, sliding ? teal : muted);
+            dc.DrawText((sliding ? "状态：滑动加速 a = " : "状态：静止平衡 a = ") + LabPresetsCatalog.Fmt2(accel) + " m/s²" + (sliding ? " (多余拉力产生加速，f 锁死!)" : ""), 64.0f, 148.0f, 440.0f, 22.0f, "Droid Sans Fallback", 13.5f, sliding ? teal : muted);
             return;
         }
 

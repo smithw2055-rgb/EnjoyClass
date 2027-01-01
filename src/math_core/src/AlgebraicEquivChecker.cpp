@@ -1,6 +1,7 @@
 #include "enjoyclass/math/AlgebraicEquivChecker.hpp"
 
 #include <algorithm>
+#include <algorithm>
 #include <cctype>
 #include <cmath>
 #include <cstdlib>
@@ -609,31 +610,95 @@ InequalityCheckResult AlgebraicEquivChecker::CompareInequality(
         return res;
     }
 
-    // Canonicalize single comparison "a < x" into "x > a" when applicable
+    // Canonicalize single comparison "a < x" into "x > a" and chained "a <= x < b" -> sorted conjunction
     auto canonicalizeSingle = [](const std::string& clause) -> std::string {
-        // Handle simple "val < x" -> "x > val"
-        for (const std::string op : {"<=", ">=", "<", ">"}) {
+        auto flipOp = [](const std::string& op) -> std::string {
+            if (op == "<") return ">";
+            if (op == ">") return "<";
+            if (op == "<=") return ">=";
+            if (op == ">=") return "<=";
+            return op;
+        };
+        // Chained inequality FIRST: val1 op1 var op2 val2 -> two sorted single clauses joined by 且
+        auto findOpAt = [](const std::string& s, std::size_t start, std::size_t& outLen) -> std::size_t {
+            for (std::size_t i = start; i < s.size(); ++i) {
+                if (i + 1 < s.size() && ((s[i] == '<' && s[i + 1] == '=') || (s[i] == '>' && s[i + 1] == '='))) {
+                    outLen = 2; return i;
+                }
+                if (s[i] == '<' || s[i] == '>') { outLen = 1; return i; }
+            }
+            outLen = 0; return std::string::npos;
+        };
+        std::size_t l1 = 0, l2 = 0, l3 = 0;
+        const std::size_t p1 = findOpAt(clause, 0, l1);
+        if (p1 != std::string::npos) {
+            const std::size_t p2 = findOpAt(clause, p1 + l1, l2);
+            if (p2 != std::string::npos && findOpAt(clause, p2 + l2, l3) == std::string::npos) {
+                const std::string v1 = clause.substr(0, p1);
+                const std::string op1 = clause.substr(p1, l1);
+                const std::string mid = clause.substr(p1 + l1, p2 - (p1 + l1));
+                const std::string op2 = clause.substr(p2, l2);
+                const std::string v2 = clause.substr(p2 + l2);
+                std::string c1 = mid + flipOp(op1) + v1;
+                std::string c2 = mid + op2 + v2;
+                if (c2 < c1) std::swap(c1, c2);
+                return c1 + "且" + c2;
+            }
+        }
+        // Single comparison: "val op var" -> "var flipOp val"
+        for (const std::string op : {"<=", ">=", "<", ">", "!="}) {
             const std::size_t idx = clause.find(op);
             if (idx != std::string::npos && clause.find(op, idx + op.size()) == std::string::npos) {
                 const std::string lhs = clause.substr(0, idx);
                 const std::string rhs = clause.substr(idx + op.size());
-                // Check if lhs is a number and rhs is a variable
                 if (!lhs.empty() && (std::isdigit(static_cast<unsigned char>(lhs[0])) || lhs[0] == '-') &&
                     !rhs.empty() && std::isalpha(static_cast<unsigned char>(rhs[0]))) {
-                    std::string flipped = op;
-                    if (op == "<") flipped = ">";
-                    else if (op == ">") flipped = "<";
-                    else if (op == "<=") flipped = ">=";
-                    else if (op == ">=") flipped = "<=";
-                    return rhs + flipped + lhs;
+                    return rhs + flipOp(op) + lhs;
                 }
             }
         }
         return clause;
     };
 
-    const std::string subCanon = canonicalizeSingle(sub);
-    const std::string expCanon = canonicalizeSingle(exp);
+    auto canonicalizeCompound = [&](const std::string& exprIn) -> std::string {
+        // Split on "或" first (OR branches), then "且" (AND clauses), sort canonically
+        auto splitBy = [](const std::string& text, const std::string& delim) {
+            std::vector<std::string> parts;
+            std::size_t start = 0;
+            while (start <= text.size()) {
+                const std::size_t pos = text.find(delim, start);
+                if (pos == std::string::npos) {
+                    parts.push_back(text.substr(start));
+                    break;
+                }
+                parts.push_back(text.substr(start, pos - start));
+                start = pos + delim.size();
+            }
+            return parts;
+        };
+        std::vector<std::string> orParts = splitBy(ReplaceAll(exprIn, "or", "或"), "或");
+        for (std::string& br : orParts) {
+            std::vector<std::string> andParts = splitBy(br, "且");
+            for (std::string& cl : andParts) cl = canonicalizeSingle(cl);
+            std::sort(andParts.begin(), andParts.end());
+            std::string joined;
+            for (std::size_t i = 0; i < andParts.size(); ++i) {
+                if (i > 0) joined += "且";
+                joined += andParts[i];
+            }
+            br = joined;
+        }
+        std::sort(orParts.begin(), orParts.end());
+        std::string out;
+        for (std::size_t i = 0; i < orParts.size(); ++i) {
+            if (i > 0) out += "或";
+            out += orParts[i];
+        }
+        return out;
+    };
+
+    const std::string subCanon = canonicalizeCompound(sub);
+    const std::string expCanon = canonicalizeCompound(exp);
 
     if (subCanon == expCanon) {
         res.matched = true;

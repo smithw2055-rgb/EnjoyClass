@@ -1,0 +1,139 @@
+module Aero.@subject@.Kit;
+
+import Aero.Native;
+import Aero.UI;
+import RealScript.Math;
+
+// A single measured layout for inline indices, charges, powers and stacked fractions.
+// Literal Unicode indices are handled by the same font fallback as TextBlock.
+public class FormulaDraw
+{
+    // TextBlock cannot draw positioned spans. Keep numeric indices as Unicode,
+    // and enclose named indices so that e.g. a label is never read as a factor.
+    public static string Plain(string text)
+    {
+        if (!text.Contains("_")) { return text; }
+        string result = "";
+        int i = 0;
+        while (i < text.Length)
+        {
+            string ch = text.Substring(i, 1);
+            i = i + 1;
+            if (ch != "_" || i == text.Length) { result = result + ch; continue; }
+            string label = text.Substring(i, 1);
+            if (i + 3 <= text.Length)
+            {
+                string word = text.Substring(i, 3);
+                if (word == "max" || word == "min" || word == "熟石灰") { label = word; }
+            }
+            if (i + 2 <= text.Length)
+            {
+                string pair = text.Substring(i, 2);
+                if (pair == "电驱" || pair == "化水" || pair == "饱和" || pair == "H₂" || pair == "H2") { label = pair; }
+            }
+            i = i + label.Length;
+            if (label == "0") { result = result + "₀"; }
+            else if (label == "1") { result = result + "₁"; }
+            else if (label == "2") { result = result + "₂"; }
+            else if (label == "x") { result = result + "ₓ"; }
+            else { result = result + "(" + label.Replace("H2", "H₂") + ")"; }
+        }
+        return result;
+    }
+
+    public static void Fraction(DrawingContext dc, float x, float y, float width, string numerator, string denominator, uint ink)
+    {
+        Text(dc, numerator, x, y, width, 18.0f, "Droid Sans Fallback", 11.5f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
+        dc.DrawLine(x, y + 20.0f, x + width, y + 20.0f, ink, 1.2f);
+        Text(dc, denominator, x, y + 22.0f, width, 18.0f, "Droid Sans Fallback", 11.5f, ink, HorizontalAlignment.Center, VerticalAlignment.Center);
+    }
+
+    public static void Text(DrawingContext dc, string text, float x, float y, float w, float h,
+        string face, float size, uint ink, HorizontalAlignment align = HorizontalAlignment.Left,
+        VerticalAlignment vertical = VerticalAlignment.Top)
+    {
+        if (w <= 0.0f || h <= 0.0f || text == null || text == "") { return; }
+        if (!text.Contains("_") && !text.Contains("^"))
+        {
+            dc.DrawText(text, x, y, w, h, face, size, ink, align, vertical);
+            return;
+        }
+        string[] lines = text.Split("\n");
+        float lineH = size * 1.48f;
+        float top = y;
+        if (vertical == VerticalAlignment.Center) { top = y + Math.Maxf(0.0f, (h - lineH * (float)lines.Length) * 0.5f); }
+        int n = 0;
+        while (n < lines.Length && top < y + h)
+        {
+            Line(dc, lines[n], x, top, w, face, size, ink, align);
+            top = top + lineH;
+            n = n + 1;
+        }
+    }
+
+    private static void Line(DrawingContext dc, string line, float x, float y, float w, string face, float em, uint ink, HorizontalAlignment align)
+    {
+        string[] runs = new string[0];
+        float[] shifts = new float[0];
+        float[] widths = new float[0];
+        int start = 0;
+        int i = 0;
+        while (i < line.Length)
+        {
+            string op = line.Substring(i, 1);
+            i = i + 1;
+            if ((op == "_" || op == "^") && i < line.Length)
+            {
+                int left = i;
+                int right = i + 1;
+                if (line.Substring(i, 1) == "{")
+                {
+                    left = left + 1;
+                    right = left;
+                    while (right < line.Length && line.Substring(right, 1) != "}") { right = right + 1; }
+                    if (right >= line.Length || right == left) { continue; }
+                    i = right + 1;
+                }
+                else
+                {
+                    if (i + 3 <= line.Length && (line.Substring(i, 3) == "min" || line.Substring(i, 3) == "max")) { right = i + 3; }
+                    else if (line.Substring(i, 1) == "_" || line.Substring(i, 1) == " ") { continue; }
+                    if (op == "^" && "-+0123456789".Contains(line.Substring(i, 1)))
+                    {
+                        while (right < line.Length && ".0123456789".Contains(line.Substring(right, 1))) { right = right + 1; }
+                    }
+                    i = right;
+                }
+                int stop = left - 1;
+                if (line.Substring(stop, 1) == "{") { stop = stop - 1; }
+                if (stop > start) { runs.Push(line.Substring(start, stop - start)); shifts.Push(0.0f); }
+                runs.Push(line.Substring(left, right - left));
+                shifts.Push(op == "_" ? 0.27f : -0.27f);
+                start = i;
+            }
+        }
+        if (start < line.Length) { runs.Push(line.Substring(start, line.Length - start)); shifts.Push(0.0f); }
+        float width = 0.0f;
+        int r = 0;
+        while (r < runs.Length)
+        {
+            float font = shifts[r] == 0.0f ? em : em * 0.76f;
+            float advance = Visual_MeasureText(runs[r], face, font, 10000.0f, 0, 0);
+            widths.Push(advance);
+            width = width + advance;
+            r = r + 1;
+        }
+        if (width <= 0.0f) { return; }
+        float scale = Math.Minf(1.0f, w / width);
+        if (align == HorizontalAlignment.Center) { x = x + (w - width * scale) * 0.5f; }
+        if (align == HorizontalAlignment.Right) { x = x + w - width * scale; }
+        r = 0;
+        while (r < runs.Length)
+        {
+            float font = (shifts[r] == 0.0f ? em : em * 0.76f) * scale;
+            dc.DrawText(runs[r], x, y + em * shifts[r], widths[r] * scale + 2.0f, em * 1.48f, face, font, ink, HorizontalAlignment.Left, VerticalAlignment.Center);
+            x = x + widths[r] * scale;
+            r = r + 1;
+        }
+    }
+}

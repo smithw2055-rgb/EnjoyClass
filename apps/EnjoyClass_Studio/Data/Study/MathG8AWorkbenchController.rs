@@ -37,7 +37,14 @@ public class MathG8AWorkbenchController
     private int _hintTier = 0;
     private MathTransferItem _activeTransfer;
     private string _lastTransferId = "";
-    private string[] _g9Notes;
+    public string[] Grade9Notes;
+    public string PendingSet = "";
+    private bool _proofInput = false;
+    private string _pendingTask = "";
+    private int _submittedId = 0;
+    private string _submittedRaw = "";
+    private int[] _grade9Predictions;
+    private string[] _grade9Evidence;
 
     public MathG8AWorkbenchController(MainWindow win)
     {
@@ -47,13 +54,16 @@ public class MathG8AWorkbenchController
         Book = new MathMisconceptionBook();
         BookB = MathMisconceptionBook.CreateGrade8SpringCatalog();
         CoreClient = new MathCoreClient();
-        _g9Notes = new string[0];
+        Grade9Notes = new string[0];
+        _grade9Predictions = new int[8];
+        _grade9Evidence = new string[8];
         int gi = 0;
-        while (gi < 8) { _g9Notes.Push(""); gi = gi + 1; }
+        while (gi < 8) { Grade9Notes.Push(""); _grade9Evidence[gi] = ""; gi = gi + 1; }
     }
 
     private void SyncTermLabels()
     {
+        _win.MathCapBackLessonsCaption = MathTermMode == 2 ? "← 返回压轴册" : "← 同步课";
         bool rj = (MathEditionMode == 1);
         _win.MathEditionHeading = rj ? "初中数学 · 2024 人教版(南通)" : "初中数学 · 2024 苏科版";
         _win.MathEditionSwitchLabel = rj ? "人教 | 切苏科" : "苏科 | 切人教";
@@ -79,7 +89,7 @@ public class MathG8AWorkbenchController
         if (MathTermMode == 1)
         {
             _win.MathTermSwitchLabel = "八下 | 切八上";
-            _win.MathChTabLabel0 = rj ? "20/七下  数据收集与描述" : "06  数据的收集、整理、描述";
+            _win.MathChTabLabel0 = rj ? "10/七下  数据收集与描述" : "06  数据的收集、整理、描述";
             _win.MathChTabLabel1 = rj ? "25/九上  认识概率初步" : "07  认识概率";
             _win.MathChTabLabel2 = rj ? "18/23  平行四边形与旋转" : "08  平行四边形";
             _win.MathChTabLabel3 = rj ? "18/八上  分式与分式方程" : "09  分式";
@@ -128,53 +138,42 @@ public class MathG8AWorkbenchController
         }
     }
 
+    private void AppendSymbol(string symbol)
+    {
+        if (_win.TxtMathSlotAnswer != null) { _win.TxtMathSlotAnswer.Text = _win.TxtMathSlotAnswer.Text + symbol; }
+    }
+
     public void Wire()
     {
-        if (_win.BtnMathTermSwitch != null) { _win.BtnMathTermSwitch.Click += (object s, RoutedEventArgs e) => { ToggleMathSemester(); }; }
-        if (_win.BtnMathEditionSwitch != null) { _win.BtnMathEditionSwitch.Click += (object s, RoutedEventArgs e) => { ToggleMathEdition(); }; }
+        _win.BtnMathProof.Click += (object s, RoutedEventArgs e) => { SubmitGeometry(true); };
+        _win.BtnMathSymbol0.Click += (object s, RoutedEventArgs e) => { AppendSymbol("√"); };
+        _win.BtnMathSymbol1.Click += (object s, RoutedEventArgs e) => { AppendSymbol("±"); };
+        _win.BtnMathSymbol2.Click += (object s, RoutedEventArgs e) => { AppendSymbol("≤"); };
+        _win.BtnMathSymbol3.Click += (object s, RoutedEventArgs e) => { AppendSymbol("≥"); };
+        _win.BtnMathSymbol4.Click += (object s, RoutedEventArgs e) => { AppendSymbol("≠"); };
+        _win.BtnMathSymbol5.Click += (object s, RoutedEventArgs e) => { AppendSymbol("∥"); };
+        _win.BtnMathSymbol6.Click += (object s, RoutedEventArgs e) => { AppendSymbol("⊥"); };
+        _win.BtnMathSymbol7.Click += (object s, RoutedEventArgs e) => { AppendSymbol("°"); };
+
+        if (_win.BtnMathTermSwitch != null) { _win.BtnMathTermSwitch.Click += (object s, RoutedEventArgs e) => { _win.PreserveCatalogOnNextNav(); ToggleMathSemester(); }; }
+        if (_win.BtnMathEditionSwitch != null) { _win.BtnMathEditionSwitch.Click += (object s, RoutedEventArgs e) => { _win.PreserveCatalogOnNextNav(); ToggleMathEdition(); }; }
         if (_win.BtnMathZhongkao != null) { _win.BtnMathZhongkao.Click += (object s, RoutedEventArgs e) => { OpenGrade9Capstone(0); }; }
         if (_win.BtnMathCapZhongkao != null) { _win.BtnMathCapZhongkao.Click += (object s, RoutedEventArgs e) => { OpenGrade9Capstone(0); }; }
 
-        // Math Full-Curriculum Knowledge Map buttons
-        if (_win.BtnMathMapEdition != null) { _win.BtnMathMapEdition.Click += (object s, RoutedEventArgs e) => { ToggleMathEdition(); OpenKnowledgeMap(); }; }
-        if (_win.BtnMathMapBook != null) { _win.BtnMathMapBook.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(9); }; }
-        if (_win.BtnMathMapResume != null) { _win.BtnMathMapResume.Click += (object s, RoutedEventArgs e) => { OpenCurrentLesson(); }; }
-        if (_win.BtnMapMathA0 != null) { _win.BtnMapMathA0.Click += (object s, RoutedEventArgs e) => { OpenLesson(0); }; }
-        if (_win.BtnMapMathA1 != null) { _win.BtnMapMathA1.Click += (object s, RoutedEventArgs e) => { OpenLesson(5); }; }
-        if (_win.BtnMapMathA2 != null) { _win.BtnMapMathA2.Click += (object s, RoutedEventArgs e) => { OpenLesson(9); }; }
-        if (_win.BtnMapMathA3 != null) { _win.BtnMapMathA3.Click += (object s, RoutedEventArgs e) => { OpenLesson(12); }; }
-        if (_win.BtnMapMathA4 != null) { _win.BtnMapMathA4.Click += (object s, RoutedEventArgs e) => { OpenLesson(14); }; }
-        if (_win.BtnMapMathACap != null) { _win.BtnMapMathACap.Click += (object s, RoutedEventArgs e) => { OpenCapstone(0); }; }
-        if (_win.BtnMapMathB0 != null) { _win.BtnMapMathB0.Click += (object s, RoutedEventArgs e) => { OpenSpringLesson(0); }; }
-        if (_win.BtnMapMathB1 != null) { _win.BtnMapMathB1.Click += (object s, RoutedEventArgs e) => { OpenSpringLesson(4); }; }
-        if (_win.BtnMapMathB2 != null) { _win.BtnMapMathB2.Click += (object s, RoutedEventArgs e) => { OpenSpringLesson(7); }; }
-        if (_win.BtnMapMathB3 != null) { _win.BtnMapMathB3.Click += (object s, RoutedEventArgs e) => { OpenSpringLesson(12); }; }
-        if (_win.BtnMapMathB4 != null) { _win.BtnMapMathB4.Click += (object s, RoutedEventArgs e) => { OpenSpringLesson(17); }; }
-        if (_win.BtnMapMathB5 != null) { _win.BtnMapMathB5.Click += (object s, RoutedEventArgs e) => { OpenSpringLesson(20); }; }
-        if (_win.BtnMapMathBCap != null) { _win.BtnMapMathBCap.Click += (object s, RoutedEventArgs e) => { OpenSpringCapstone(0); }; }
-        if (_win.BtnMapMathZ0 != null) { _win.BtnMapMathZ0.Click += (object s, RoutedEventArgs e) => { OpenGrade9Capstone(0); }; }
-        if (_win.BtnMapMathZ1 != null) { _win.BtnMapMathZ1.Click += (object s, RoutedEventArgs e) => { OpenGrade9Capstone(1); }; }
-        if (_win.BtnMapMathZ2 != null) { _win.BtnMapMathZ2.Click += (object s, RoutedEventArgs e) => { OpenGrade9Capstone(2); }; }
-        if (_win.BtnMapMathZ3 != null) { _win.BtnMapMathZ3.Click += (object s, RoutedEventArgs e) => { OpenGrade9Capstone(3); }; }
-        if (_win.BtnMapMathZ4 != null) { _win.BtnMapMathZ4.Click += (object s, RoutedEventArgs e) => { OpenGrade9Capstone(4); }; }
-        if (_win.BtnMapMathZ5 != null) { _win.BtnMapMathZ5.Click += (object s, RoutedEventArgs e) => { OpenGrade9Capstone(5); }; }
-        if (_win.BtnMapMathZ6 != null) { _win.BtnMapMathZ6.Click += (object s, RoutedEventArgs e) => { OpenGrade9Capstone(6); }; }
-        if (_win.BtnMapMathZ7 != null) { _win.BtnMapMathZ7.Click += (object s, RoutedEventArgs e) => { OpenGrade9Capstone(7); }; }
-
         // Chapter tabs (G8A: 5 chapters; G8B: 6 chapters)
-        if (_win.MathChTab0 != null) { _win.MathChTab0.Click += (object s, RoutedEventArgs e) => { if (MathTermMode == 1) { OpenSpringLesson(0); } else { OpenLesson(0); } }; }
-        if (_win.MathChTab1 != null) { _win.MathChTab1.Click += (object s, RoutedEventArgs e) => { if (MathTermMode == 1) { OpenSpringLesson(4); } else { OpenLesson(5); } }; }
-        if (_win.MathChTab2 != null) { _win.MathChTab2.Click += (object s, RoutedEventArgs e) => { if (MathTermMode == 1) { OpenSpringLesson(7); } else { OpenLesson(9); } }; }
-        if (_win.MathChTab3 != null) { _win.MathChTab3.Click += (object s, RoutedEventArgs e) => { if (MathTermMode == 1) { OpenSpringLesson(12); } else { OpenLesson(12); } }; }
-        if (_win.MathChTab4 != null) { _win.MathChTab4.Click += (object s, RoutedEventArgs e) => { if (MathTermMode == 1) { OpenSpringLesson(17); } else { OpenLesson(14); } }; }
-        if (_win.MathChTab5 != null) { _win.MathChTab5.Click += (object s, RoutedEventArgs e) => { OpenSpringLesson(20); }; }
+        if (_win.MathChTab0 != null) { _win.MathChTab0.Click += (object s, RoutedEventArgs e) => { _win.PreserveCatalogOnNextNav(); if (MathTermMode == 1) { OpenSpringLesson(0); } else { OpenLesson(0); } }; }
+        if (_win.MathChTab1 != null) { _win.MathChTab1.Click += (object s, RoutedEventArgs e) => { _win.PreserveCatalogOnNextNav(); if (MathTermMode == 1) { OpenSpringLesson(4); } else { OpenLesson(5); } }; }
+        if (_win.MathChTab2 != null) { _win.MathChTab2.Click += (object s, RoutedEventArgs e) => { _win.PreserveCatalogOnNextNav(); if (MathTermMode == 1) { OpenSpringLesson(7); } else { OpenLesson(9); } }; }
+        if (_win.MathChTab3 != null) { _win.MathChTab3.Click += (object s, RoutedEventArgs e) => { _win.PreserveCatalogOnNextNav(); if (MathTermMode == 1) { OpenSpringLesson(12); } else { OpenLesson(12); } }; }
+        if (_win.MathChTab4 != null) { _win.MathChTab4.Click += (object s, RoutedEventArgs e) => { _win.PreserveCatalogOnNextNav(); if (MathTermMode == 1) { OpenSpringLesson(17); } else { OpenLesson(14); } }; }
+        if (_win.MathChTab5 != null) { _win.MathChTab5.Click += (object s, RoutedEventArgs e) => { _win.PreserveCatalogOnNextNav(); OpenSpringLesson(20); }; }
 
         // Section tabs (up to 5 sections per chapter)
-        if (_win.MathSecTab0 != null) { _win.MathSecTab0.Click += (object s, RoutedEventArgs e) => { OpenTermSectionOffset(0); }; }
-        if (_win.MathSecTab1 != null) { _win.MathSecTab1.Click += (object s, RoutedEventArgs e) => { OpenTermSectionOffset(1); }; }
-        if (_win.MathSecTab2 != null) { _win.MathSecTab2.Click += (object s, RoutedEventArgs e) => { OpenTermSectionOffset(2); }; }
-        if (_win.MathSecTab3 != null) { _win.MathSecTab3.Click += (object s, RoutedEventArgs e) => { OpenTermSectionOffset(3); }; }
-        if (_win.MathSecTab4 != null) { _win.MathSecTab4.Click += (object s, RoutedEventArgs e) => { OpenTermSectionOffset(4); }; }
+        if (_win.MathSecTab0 != null) { _win.MathSecTab0.Click += (object s, RoutedEventArgs e) => { _win.CloseAllLessonOverlays(); OpenTermSectionOffset(0); }; }
+        if (_win.MathSecTab1 != null) { _win.MathSecTab1.Click += (object s, RoutedEventArgs e) => { _win.CloseAllLessonOverlays(); OpenTermSectionOffset(1); }; }
+        if (_win.MathSecTab2 != null) { _win.MathSecTab2.Click += (object s, RoutedEventArgs e) => { _win.CloseAllLessonOverlays(); OpenTermSectionOffset(2); }; }
+        if (_win.MathSecTab3 != null) { _win.MathSecTab3.Click += (object s, RoutedEventArgs e) => { _win.CloseAllLessonOverlays(); OpenTermSectionOffset(3); }; }
+        if (_win.MathSecTab4 != null) { _win.MathSecTab4.Click += (object s, RoutedEventArgs e) => { _win.CloseAllLessonOverlays(); OpenTermSectionOffset(4); }; }
 
         // 3 Observation cases
         if (_win.MathCase0 != null) { _win.MathCase0.Click += (object s, RoutedEventArgs e) => { SelectLessonCase(0); }; }
@@ -182,7 +181,6 @@ public class MathG8AWorkbenchController
         if (_win.MathCase2 != null) { _win.MathCase2.Click += (object s, RoutedEventArgs e) => { SelectLessonCase(2); }; }
 
         // Lesson actions
-        if (_win.BtnMathLessonCoach != null) { _win.BtnMathLessonCoach.Click += (object s, RoutedEventArgs e) => { OpenCurrentCoach(); }; }
         if (_win.BtnMathLessonCapstone != null)
         {
             _win.BtnMathLessonCapstone.Click += (object s, RoutedEventArgs e) => {
@@ -207,7 +205,7 @@ public class MathG8AWorkbenchController
 
         // Capstone buttons (0..8 for G8A, 0..5 for G8B) + 4-stage analysis tabs + interactive diagram + quiz
         if (_win.BtnMathCapTermSwitch != null) { _win.BtnMathCapTermSwitch.Click += (object s, RoutedEventArgs e) => { ToggleCapstoneSemester(); }; }
-        if (_win.BtnMathCapBackLessons != null) { _win.BtnMathCapBackLessons.Click += (object s, RoutedEventArgs e) => { OpenCurrentLesson(); }; }
+        if (_win.BtnMathCapBackLessons != null) { _win.BtnMathCapBackLessons.Click += (object s, RoutedEventArgs e) => { if (MathTermMode == 2) { OpenKnowledgeMap(); } else { OpenCurrentLesson(); } }; }
         if (_win.BtnMathCap0 != null) { _win.BtnMathCap0.Click += (object s, RoutedEventArgs e) => { OpenActiveCapstone(0); }; }
         if (_win.BtnMathCap1 != null) { _win.BtnMathCap1.Click += (object s, RoutedEventArgs e) => { OpenActiveCapstone(1); }; }
         if (_win.BtnMathCap2 != null) { _win.BtnMathCap2.Click += (object s, RoutedEventArgs e) => { OpenActiveCapstone(2); }; }
@@ -249,6 +247,47 @@ public class MathG8AWorkbenchController
         if (_win.BtnMathSendInput != null) { _win.BtnMathSendInput.Click += (object s, RoutedEventArgs e) => { SendStudentQuestion(); }; }
         if (_win.BtnMathCoachTransfer != null) { _win.BtnMathCoachTransfer.Click += (object s, RoutedEventArgs e) => { OpenTransferModal(); }; }
         if (_win.BtnMathCrossPhysics != null) { _win.BtnMathCrossPhysics.Click += (object s, RoutedEventArgs e) => { JumpCrossPhysics(); }; }
+
+        // Wire unified warm-paper MathDiagramStage workbench callbacks
+        if (_win.MathCanvas != null)
+        {
+            _win.MathCanvas.OnPredictToggled = (int idx) => {
+                bool any = _win.MathCanvas.HasAnyPrediction();
+                if (MathTermMode == 1) { StoreB.Predictions[StoreB.Section] = any ? 1 : 0; StoreB.MarkDirty(); }
+                else if (MathTermMode == 0) { Store.Predictions[Store.Section] = any ? 1 : 0; Store.MarkDirty(); }
+            };
+            _win.MathCanvas.OnInteractiveActivity = () => {
+                if (MathTermMode == 1)
+                {
+                    int secB = StoreB.Section;
+                    string tagB = "drag:" + MathCoreClient.Fmt2(_win.MathCanvas.DragNormX) + "," + MathCoreClient.Fmt2(_win.MathCanvas.DragNormY);
+                    if (StoreB.RecordA[secB] == "") { StoreB.RecordA[secB] = tagB; }
+                    else if (StoreB.RecordA[secB] != tagB) { StoreB.RecordB[secB] = tagB; }
+                    StoreB.MarkDirty();
+                }
+                else if (MathTermMode == 0)
+                {
+                    int secA = Store.Section;
+                    string tagA = "drag:" + MathCoreClient.Fmt2(_win.MathCanvas.DragNormX) + "," + MathCoreClient.Fmt2(_win.MathCanvas.DragNormY);
+                    if (Store.RecordA[secA] == "") { Store.RecordA[secA] = tagA; }
+                    else if (Store.RecordA[secA] != tagA) { Store.RecordB[secA] = tagA; }
+                    Store.MarkDirty();
+                }
+                _win.SyncUnifiedChrome();
+            };
+            _win.MathCanvas.OnDecodeClue = () => { StepDecodeClue(); };
+            _win.MathCanvas.OnToggleAux = () => { ToggleAuxStrategy(); };
+            _win.MathCanvas.OnToggleCounter = () => { ToggleCounterExample(); };
+            _win.MathCanvas.OnToggleCase = () => { ToggleCasePose(); };
+            _win.MathCanvas.OnPoseChanged = (float p) => { PoseParam = p; SyncCanvas(); };
+            _win.MathCanvas.OnResetClicked = () => {
+                _win.MathCanvas.ResetDefaultsForCurrent();
+                PoseParam = 0.0f; AuxLineReveal = false; CounterExampleOn = false; CaseIndex = 0;
+                SyncCanvas();
+            };
+            _win.MathCanvas.OnOpenTransfer = () => { OpenTransferModal(); };
+            _win.MathCanvas.OnToggleAiDrawer = () => { _win.ToggleActiveAiDrawer(); };
+        }
     }
 
     private void OpenTermSectionOffset(int offset)
@@ -282,28 +321,32 @@ public class MathG8AWorkbenchController
     {
         MathEditionMode = MathEditionMode == 0 ? 1 : 0;
         SyncTermLabels();
+        if (_win.PanelCourseBookshelf != null && _win.PanelCourseBookshelf.Visibility == Visibility.Visible && _win.Catalog != null)
+        {
+            _win.Catalog.RefreshActiveView();
+            _win.SyncUnifiedChrome();
+            BindingEngine.Flush();
+            return;
+        }
+        if (_win.PanelMathG8ALessons != null && _win.PanelMathG8ALessons.Visibility == Visibility.Visible)
+        {
+            if (MathTermMode == 1) { RefreshSpringLessonView(); } else { RefreshLessonView(); }
+        }
         _win.SyncUnifiedChrome();
         BindingEngine.Flush();
     }
 
     public void OpenKnowledgeMap()
     {
-        _win.SubjectMode = 2;
-        SyncTermLabels();
-        _win.HideAllPanels();
-        if (_win.PanelMathKnowledgeMap != null) { _win.PanelMathKnowledgeMap.Visibility = Visibility.Visible; }
-        if (_win.MathMapSummaryText != null)
-        {
-            string edLabel = MathEditionMode == 1 ? "2024 人教版（南通）" : "2024 苏科版（江苏）";
-            int openTags = Book.OpenCount() + BookB.OpenCount();
-            _win.MathMapSummaryText.Text = "当前教材：" + edLabel + " · 八上 " + Store.PassedCount() + "/19 节 · 八下 " + StoreB.PassedCount() + "/23 节 · 压轴专题 23 项（含九年级中考 8 项） · 待攻克迷思 " + openTags + " 项";
-        }
-        _win.SyncUnifiedChrome();
-        BindingEngine.Flush();
+        if (_win.Catalog != null) { _win.Catalog.OpenSubjectShelf(2); }
     }
 
     private void StepCoachSection(int delta)
     {
+        if (MathTermMode == 2)
+        {
+            OpenGrade9CoachForCapstone(_capIdx + delta); return;
+        }
         if (MathTermMode == 1)
         {
             int next = StoreB.Section + delta;
@@ -331,14 +374,47 @@ public class MathG8AWorkbenchController
 
     public void OpenCurrentLesson()
     {
+        if (MathTermMode == 2)
+        {
+            OpenGrade9Capstone(_capIdx); return;
+        }
         if (MathTermMode == 1) { OpenSpringLesson(StoreB.Section); }
         else { OpenLesson(Store.Section); }
     }
 
     public void OpenCurrentCoach()
     {
+        if (MathTermMode == 2)
+        {
+            OpenGrade9CoachForCapstone(_capIdx); return;
+        }
         if (MathTermMode == 1) { OpenSpringCoachForSection(StoreB.Section); }
         else { OpenCoachForSection(Store.Section); }
+        var stage = _win.MathLessonStage;
+        if (stage != null && _win.MathCanvas != null && stage.Chapter == Chapter && stage.SubMode == SubMode)
+        {
+            stage.AutoPlay = false;
+            CaseIndex = stage.CaseIndex;
+            PoseParam = stage.PoseParam;
+            AuxLineReveal = stage.AuxLineReveal;
+            _win.MathCanvas.AutoPlay = false;
+            _win.MathCanvas.HasCustomDrag = false;
+            SyncCanvas();
+        }
+    }
+
+    public void StepLesson(int delta)
+    {
+        if (MathTermMode == 1)
+        {
+            int nextB = StoreB.Section + delta;
+            if (nextB >= 0 && nextB < 23) { OpenSpringLesson(nextB); }
+        }
+        else
+        {
+            int nextA = Store.Section + delta;
+            if (nextA >= 0 && nextA < 19) { OpenLesson(nextA); }
+        }
     }
 
     public void OpenLesson(int sec)
@@ -349,6 +425,7 @@ public class MathG8AWorkbenchController
         Store.SelectSection(sec);
         _win.HideAllPanels();
         if (_win.PanelMathG8ALessons != null) { _win.PanelMathG8ALessons.Visibility = Visibility.Visible; }
+        if (_win.MathStudyFeedback != null) { _win.MathStudyFeedback.Text = "选择上方任一选项即可检验理解并查看解析。"; }
         RefreshLessonView();
         _win.SyncUnifiedChrome();
         BindingEngine.Flush();
@@ -362,6 +439,7 @@ public class MathG8AWorkbenchController
         StoreB.SelectSection(sec);
         _win.HideAllPanels();
         if (_win.PanelMathG8ALessons != null) { _win.PanelMathG8ALessons.Visibility = Visibility.Visible; }
+        if (_win.MathStudyFeedback != null) { _win.MathStudyFeedback.Text = "选择上方任一选项即可检验理解并查看解析。"; }
         RefreshSpringLessonView();
         _win.SyncUnifiedChrome();
         BindingEngine.Flush();
@@ -409,6 +487,15 @@ public class MathG8AWorkbenchController
     {
         if (m == null) { return; }
         if (_win.MathCapTitle != null) { _win.MathCapTitle.Text = m.Title; }
+        if (_win.BtnMathCap0 != null) { _win.BtnMathCap0.Opacity = _capIdx == 0 ? 1.0f : 0.68f; }
+        if (_win.BtnMathCap1 != null) { _win.BtnMathCap1.Opacity = _capIdx == 1 ? 1.0f : 0.68f; }
+        if (_win.BtnMathCap2 != null) { _win.BtnMathCap2.Opacity = _capIdx == 2 ? 1.0f : 0.68f; }
+        if (_win.BtnMathCap3 != null) { _win.BtnMathCap3.Opacity = _capIdx == 3 ? 1.0f : 0.68f; }
+        if (_win.BtnMathCap4 != null) { _win.BtnMathCap4.Opacity = _capIdx == 4 ? 1.0f : 0.68f; }
+        if (_win.BtnMathCap5 != null) { _win.BtnMathCap5.Opacity = _capIdx == 5 ? 1.0f : 0.68f; }
+        if (_win.BtnMathCap6 != null) { _win.BtnMathCap6.Opacity = _capIdx == 6 ? 1.0f : 0.68f; }
+        if (_win.BtnMathCap7 != null) { _win.BtnMathCap7.Opacity = _capIdx == 7 ? 1.0f : 0.68f; }
+        if (_win.BtnMathCap8 != null) { _win.BtnMathCap8.Opacity = _capIdx == 8 ? 1.0f : 0.68f; }
         if (_win.MathCapExamTag != null) { _win.MathCapExamTag.Text = m.ExamTag; }
         if (_win.MathCapTask != null) { _win.MathCapTask.Text = m.ProblemStem; }
         if (_win.MathCapCrossLink != null) { _win.MathCapCrossLink.Text = "知识脉络与跨科联动：" + m.CrossLink; }
@@ -443,6 +530,10 @@ public class MathG8AWorkbenchController
     {
         if (step < 0 || step > 3) { step = 0; }
         _capStep = step;
+        if (_win.BtnMathCapStep0 != null) { _win.BtnMathCapStep0.Opacity = step == 0 ? 1.0f : 0.68f; }
+        if (_win.BtnMathCapStep1 != null) { _win.BtnMathCapStep1.Opacity = step == 1 ? 1.0f : 0.68f; }
+        if (_win.BtnMathCapStep2 != null) { _win.BtnMathCapStep2.Opacity = step == 2 ? 1.0f : 0.68f; }
+        if (_win.BtnMathCapStep3 != null) { _win.BtnMathCapStep3.Opacity = step == 3 ? 1.0f : 0.68f; }
         MathCapstoneModel m = ActiveCapstoneId > 0 ? MathCapstoneModel.ById(ActiveCapstoneId) : MathCapstoneModel.ForFall(_capIdx);
         if (_win.MathCapAnalysisText != null && m != null)
         {
@@ -516,7 +607,7 @@ public class MathG8AWorkbenchController
         MathCapstoneModel m = MathCapstoneModel.ForGrade9(idx);
         _win.HideAllPanels();
         if (_win.PanelMathG8ACapstone != null) { _win.PanelMathG8ACapstone.Visibility = Visibility.Visible; }
-        PopulateCapstoneView(m, _g9Notes[idx], "九年级中考压轴四维自评：审题译码 → 辅助线/轨迹构造 → 中考满分步骤 → 分类与定义域安检", "已存档九年级中考压轴笔记 ✓", "待记录中考压轴解题复盘");
+        PopulateCapstoneView(m, Grade9Notes[idx], "九年级中考压轴四维自评：审题译码 → 辅助线/轨迹构造 → 中考满分步骤 → 分类与定义域安检", "已存档九年级中考压轴笔记", "待记录中考压轴解题复盘");
         _win.SyncUnifiedChrome();
         BindingEngine.Flush();
     }
@@ -535,7 +626,7 @@ public class MathG8AWorkbenchController
         ResetCoachInteractiveState();
         AuxLineReveal = true;
         CoreClient.SwitchCoach(m.CoachId, 12);
-        ActiveTag = "M_MATH_INEQ_GRAPH_ABOVE_X";
+        ActiveTag = m.CoachId;
         ShowCoachPanel();
         if (_win.MathTutorMsg != null) { _win.MathTutorMsg.Text = m.StepDecode; }
         BindingEngine.Flush();
@@ -546,7 +637,7 @@ public class MathG8AWorkbenchController
         string text = _win.MathCapInput != null ? _win.MathCapInput.Text : "";
         if (MathTermMode == 2)
         {
-            _g9Notes[_capIdx] = text;
+            Grade9Notes[_capIdx] = text;
             if (_win.MathCapStatus != null) { _win.MathCapStatus.Text = "已保存九年级中考压轴复盘笔记 ✓"; }
         }
         else if (MathTermMode == 1)
@@ -628,6 +719,14 @@ public class MathG8AWorkbenchController
         _win.SubjectMode = 2;
         Chapter = ch < 1 ? 1 : (ch > 5 ? 5 : ch);
         SubMode = sub < 0 ? 0 : sub;
+        int sec = 0;
+        while (sec < 19)
+        {
+            MathFallLesson fl = MathFallLesson.At(sec);
+            if (fl != null && fl.Chapter == Chapter) { int idx = sec + SubMode; if (idx < 19 && MathFallLesson.At(idx).Chapter == Chapter) { sec = idx; } break; }
+            sec = sec + 1;
+        }
+        Store.SelectSection(sec);
         ActiveCapstoneId = 0;
         ResetCoachInteractiveState();
         string cid = Store.CurrentLesson != null ? Store.CurrentLesson.CoachId : "math_ch01_tri_seg_angle";
@@ -642,6 +741,14 @@ public class MathG8AWorkbenchController
         _win.SubjectMode = 2;
         Chapter = ch < 6 ? 6 : (ch > 11 ? 11 : ch);
         SubMode = sub < 0 ? 0 : sub;
+        int sec = 0;
+        while (sec < 23)
+        {
+            MathSpringLesson sl = MathSpringLesson.At(sec);
+            if (sl != null && sl.Chapter == Chapter) { int idx = sec + SubMode; if (idx < 23 && MathSpringLesson.At(idx).Chapter == Chapter) { sec = idx; } break; }
+            sec = sec + 1;
+        }
+        StoreB.SelectSection(sec);
         ActiveCapstoneId = 0;
         ResetCoachInteractiveState();
         string cid = StoreB.CurrentLesson != null ? StoreB.CurrentLesson.CoachId : "math_ch06_stat_survey";
@@ -652,6 +759,8 @@ public class MathG8AWorkbenchController
 
     private void ResetCoachInteractiveState()
     {
+        PendingSet = "";
+        if (_win.TxtMathSlotAnswer != null) { _win.TxtMathSlotAnswer.Text = ""; }
         CurrentStage = 1;
         PoseParam = 0.0f;
         AuxLineReveal = false;
@@ -662,8 +771,37 @@ public class MathG8AWorkbenchController
 
     private void ShowCoachPanel()
     {
+        string task = ProofTask();
+        _win.MathProofPanel.Visibility = task == "" ? Visibility.Collapsed : Visibility.Visible;
+        _win.MathProofInput.Text = "";
+        _win.MathProofFeedback.Text = "";
+        _win.MathProofFormat.Text = "格式  条件等式（逗号分隔）；顶点关系；判定依据。角用 ∠ 或 @，全等用 =，相似用 ~。";
+        if (task == "fold") { _win.MathProofTask.Text = "在射线 AD 上取 AE=AB，用公共边 AC 和角平分线证明 BC=EC。"; }
+        if (task == "cut") { _win.MathProofTask.Text = "截长补短，在 AC 上取 AE=AB，利用公共边 AD 证明 BD=ED。"; }
+        if (task == "mirror") { _win.MathProofTask.Text = "X 是 A 的镜像，AX 交镜面于 H。利用公共边 HP 和直角证明 AP=XP。"; }
+        if (task == "midpoint")
+        {
+            _win.MathProofTask.Text = "用中位线定理证明 EFGH 是平行四边形，并写出周长。";
+            _win.MathProofFormat.Text = "格式  对边平行式（用 //）；同组对边等式；周长表达式。";
+        }
+        if (task == "tangent")
+        {
+            _win.MathProofTask.Text = "D 在圆上，利用等腰 △AOD 与角平分线证明 DE 为切线。";
+            _win.MathProofFormat.Text = "格式  内错角等式（角用 @）；平行式（用 //）；垂直式（用 # 或 ⊥）。";
+        }
+        if (task == "included") { _win.MathProofTask.Text = "补一对夹角，写出两个三角形全等的三项条件与证明。"; }
+        if (task == "median") { _win.MathProofTask.Text = "倍长中线至 E，证明含 AC 和 EB 的两个三角形全等。推进姿态可练习翻折。"; }
+        if (task == "rotation") { _win.MathProofTask.Text = "手拉手构型，利用公共顶点 O 证明 AC 与 BD 所在三角形全等。"; }
+        if (task == "perpendicular") { _win.MathProofTask.Text = "一线三垂直，写出 D、E 处直角相等、A 处锐角对应关系与等长斜边。"; }
+        if (task == "altitude") { _win.MathProofTask.Text = "射影定理，写出 D 处两直角及 ∠ACD 的对应角，证明两个小三角形相似。"; }
+        if (task == "inversion") { _win.MathProofTask.Text = "阿氏圆，在 OB 上取 Q，利用 OP/OB 与夹角证明两个三角形相似。"; }
+        _win.MathBackLessonCaption = MathTermMode == 2 ? "返回当前专题" : "返回本节课程";
+        _win.MathSubPrevCaption = MathTermMode == 2 ? "← 上一题" : "← 上一课";
+        _win.MathSubNextCaption = MathTermMode == 2 ? "下一题 →" : "下一课 →";
+        _win.MathCoachTransferCaption = MathTermMode == 2 ? "进入本专题变式自测 →" : "同源变式题库验收（消解迷思）→";
         _win.HideAllPanels();
         if (_win.PanelMathG8ACoach != null) { _win.PanelMathG8ACoach.Visibility = Visibility.Visible; }
+        if (_win.MathAiDrawerPanel != null) { _win.MathAiDrawerPanel.Visibility = Visibility.Collapsed; }
         SyncCoachChrome();
         SyncCanvas();
         _win.SyncUnifiedChrome();
@@ -703,23 +841,27 @@ public class MathG8AWorkbenchController
 
     private string PrimaryTagForSpring(int ch, int sub)
     {
-        if (ch == 6) { return sub == 3 ? "M_MATH_STAT_HIST_BOUND" : "M_MATH_STAT_SAMPLE_SIZE"; }
-        if (ch == 7) { return "M_MATH_PROB_SMALL_TRIAL"; }
+        if (ch == 6) { return sub == 3 ? "M_MATH_STAT_HIST_BOUND" : (sub == 0 ? "M_MATH_STAT_SAMPLE_SIZE" : ""); }
+        if (ch == 7) { return sub == 2 ? "M_MATH_PROB_SMALL_TRIAL" : ""; }
         if (ch == 8)
         {
             if (sub == 0) { return "M_MATH_ROT_ANGLE_MISIDENT"; }
             if (sub == 2) { return "M_MATH_PARA_DIAG_CRIT"; }
             if (sub == 3) { return "M_MATH_RECT_RHOMB_PREM"; }
-            return "M_MATH_MIDLINE_AUX_MISS";
+            if (sub == 4) { return "M_MATH_MIDLINE_AUX_MISS"; }
+            return "";
         }
         if (ch == 9)
         {
             if (sub == 0) { return "M_MATH_FRAC_ZERO_DENOM"; }
             if (sub == 2) { return "M_MATH_FRAC_DROP_DENOM"; }
-            return "M_MATH_FRAC_EQ_NO_SOL_2CASE";
+            if (sub == 4) { return "M_MATH_FRAC_EQ_NO_SOL_2CASE"; }
+            return "";
         }
-        if (ch == 10) { return "M_MATH_INV_LIN_4INTERVALS"; }
-        return sub == 0 ? "M_MATH_RAD_HIDDEN_SIGN" : "M_MATH_RAD_ADD_UNDER_ROOT";
+        if (ch == 10) { return sub == 1 ? "M_MATH_INV_LIN_4INTERVALS" : ""; }
+        if (sub == 0) { return "M_MATH_RAD_HIDDEN_SIGN"; }
+        if (sub == 2) { return "M_MATH_RAD_ADD_UNDER_ROOT"; }
+        return "";
     }
 
     private MathMisconceptionBook ActiveBook()
@@ -739,7 +881,6 @@ public class MathG8AWorkbenchController
         MathLessonCoachSpec spec = ActiveCoachSpec();
         if (_win.MathCoachProblemStem != null && spec != null) { _win.MathCoachProblemStem.Text = spec.ProblemStem; }
         if (_win.MathCoachSlotPrompt != null && spec != null) { _win.MathCoachSlotPrompt.Text = spec.SlotPrompt; }
-        if (_win.TxtMathSlotAnswer != null) { _win.TxtMathSlotAnswer.Text = ""; }
 
         if (ActiveCapstoneId > 0)
         {
@@ -774,15 +915,16 @@ public class MathG8AWorkbenchController
                 int stage = MathCoreClient.UnlockStageForChapter(Chapter);
                 if (stage == 1) { _win.MathTheoremToolbox.Text = "【已解锁 Stage 1】三边不等式 · 内外角 · 全等五判定(禁SSA) · 中垂线/角平分线 · 等腰三线合一\n【锁定】勾股定理(第3章) · 坐标系(第4章) · 一次函数(第5章)"; }
                 else if (stage == 2) { _win.MathTheoremToolbox.Text = "【已解锁 Stage 1-2】三角形全等 + 平方根/算术平方根 · 立方根 · 实数数轴 · 近似值"; }
-                else if (stage == 3) { _win.MathTheoremToolbox.Text = "【已解锁 Stage 1-3】三角形 + 实数 + 勾股定理/逆定理/弦图/折叠方程"; }
+                else if (stage == 3) { _win.MathTheoremToolbox.Text = "【已解锁 1–3 章】三角形 + 实数 + 勾股定理/逆定理/弦图/折叠方程"; }
                 else if (stage == 4) { _win.MathTheoremToolbox.Text = "【已解锁 Stage 1-4】三角形 + 实数 + 勾股 + 平面直角坐标系/对称平移/外接矩形割补"; }
                 else { _win.MathTheoremToolbox.Text = "【已解锁 Stage 1-5】八上全册定理箱：全等 · 实数 · 勾股 · 坐标 · 一次函数与两圆一线"; }
             }
         }
         MathMisconceptionEntry entry = ActiveBook().Find(ActiveTag);
-        if (_win.MathTagBadge != null)
+        if (_win.MathTagBadge != null && ActiveCapstoneId == 0)
         {
-            _win.MathTagBadge.Text = entry != null ? (entry.ShortTitle + " · " + entry.Status) : "四阶拆解教练";
+            string stCn = entry != null ? (entry.Status == "CLEARED" ? "已掌握" : (entry.Status == "ACTIVE" ? "待攻克" : (entry.Status == "COUNTER_EVIDENCE_OBSERVED" ? "待验收" : (entry.Status == "RELAPSED" ? "复发" : "探索中")))) : "探索中";
+            _win.MathTagBadge.Text = entry != null ? (entry.ShortTitle + " · " + stCn) : "四阶拆解教练";
         }
         if (_win.BtnMathCrossPhysics != null)
         {
@@ -794,6 +936,7 @@ public class MathG8AWorkbenchController
 
     private void SyncPredictionPrompt()
     {
+        if (ActiveCapstoneId > 0) { return; }
         if (MathTermMode == 1)
         {
             if (StoreB.Section == 10)
@@ -869,6 +1012,7 @@ public class MathG8AWorkbenchController
     public void SyncCanvas()
     {
         if (_win.MathCanvas == null) { return; }
+        _win.MathCanvas.WorkbenchMode = true;
         _win.MathCanvas.Chapter = Chapter;
         _win.MathCanvas.SubMode = SubMode;
         _win.MathCanvas.CapstoneId = ActiveCapstoneId;
@@ -878,6 +1022,22 @@ public class MathG8AWorkbenchController
         _win.MathCanvas.AuxLineReveal = AuxLineReveal;
         _win.MathCanvas.CounterExampleOn = CounterExampleOn;
         _win.MathCanvas.CaseIndex = CaseIndex;
+        if (MathTermMode == 2)
+        {
+            MathCapstoneModel gm = MathCapstoneModel.ForGrade9(_capIdx);
+            _win.MathCanvas.LessonTitle = gm != null ? gm.Title : "中考压轴专题";
+            _win.MathCanvas.LessonSubtitle = "九年级中考压轴 · 互动探索画板";
+        }
+        else if (MathTermMode == 1)
+        {
+            _win.MathCanvas.LessonTitle = StoreB.CurrentLesson != null ? EditionTitle(StoreB.CurrentLesson.CoachId, StoreB.CurrentLesson.Title) : "八下数学";
+            _win.MathCanvas.LessonSubtitle = "八年级下册 · 参数与几何直操";
+        }
+        else
+        {
+            _win.MathCanvas.LessonTitle = Store.CurrentLesson != null ? EditionTitle(Store.CurrentLesson.CoachId, Store.CurrentLesson.Title) : "八上数学";
+            _win.MathCanvas.LessonSubtitle = "八年级上册 · 参数与几何直操";
+        }
         _win.MathCanvas.CounterExampleLabel = CounterExampleOn
             ? (ActiveCapstoneId > 0 ? "压轴避坑反例层：请核对典型漏解、超纲或死胡同构造！" : ("已触发 " + ActiveTag + " 反例证伪层，请对照配图修正策略！"))
             : "";
@@ -915,9 +1075,9 @@ public class MathG8AWorkbenchController
         MathLessonCoachSpec spec = ActiveCoachSpec();
         if (CounterExampleOn)
         {
-            ActiveBook().Trigger(ActiveTag);
-            ActiveBook().MarkVisualObserved(ActiveTag);
-            CoreClient.DispatchAction(CoreClient.ActiveCoachId, Chapter, "counter_ex", "select_strategy", 0.0f, "add_ssa");
+            if (ActiveTag != "") { ActiveBook().Trigger(ActiveTag); ActiveBook().MarkVisualObserved(ActiveTag); }
+            string counterToken = (Chapter == 1 && SubMode == 2 && ActiveCapstoneId == 0) ? "add_ssa" : ("counter_ch" + Chapter + "_" + SubMode);
+            CoreClient.DispatchAction(CoreClient.ActiveCoachId, Chapter, "counter_ex", "select_strategy", 0.0f, counterToken);
             if (_win.MathTutorMsg != null && spec != null) { _win.MathTutorMsg.Text = spec.PitfallCue; }
         }
         else if (_win.MathTutorMsg != null)
@@ -926,6 +1086,62 @@ public class MathG8AWorkbenchController
         }
         SyncCoachChrome();
         SyncCanvas();
+        BindingEngine.Flush();
+    }
+
+    private string ProofTask()
+    {
+        if (ActiveCapstoneId == 1) { return CaseIndex == 1 ? "cut" : (PoseParam >= 0.5f ? "fold" : "median"); }
+        if (CaseIndex == 1 && ActiveCapstoneId == 3) { return "mirror"; }
+        if (CaseIndex == 1 && ActiveCapstoneId == 11) { return "midpoint"; }
+        if (CaseIndex == 1 && ActiveCapstoneId == 17) { return "tangent"; }
+        if (ActiveCapstoneId == 2) { return CaseIndex == 0 ? "rotation" : "perpendicular"; }
+        if (ActiveCapstoneId == 19) { return "altitude"; }
+        if (ActiveCapstoneId == 23 && CaseIndex == 1) { return "inversion"; }
+        if (ActiveCapstoneId == 0 && Chapter == 1 && SubMode == 2) { return "included"; }
+        return "";
+    }
+
+    private string GeometrySlot()
+    {
+        if (ActiveCapstoneId != 0) { return ""; }
+        if (Chapter == 1 && SubMode == 1) { return "order"; }
+        if (Chapter == 1 && SubMode == 2) { return "right-criterion"; }
+        if (Chapter == 1 && SubMode == 4) { return "iso"; }
+        if (Chapter == 3 && SubMode == 0) { return "right-sides"; }
+        if (Chapter == 8 && SubMode == 2) { return "parallel"; }
+        if (Chapter == 8 && SubMode == 3) { return "bisect"; }
+        return "";
+    }
+
+    public void SubmitGeometry(bool proof)
+    {
+        _pendingTask = proof ? ProofTask() : GeometrySlot();
+        if (_pendingTask == "") { return; }
+        _proofInput = proof;
+        _submittedId = ActiveCapstoneId;
+        _submittedRaw = proof ? _win.MathProofInput.Text : _win.TxtMathSlotAnswer.Text;
+        PendingSet = "proof:" + _pendingTask + "\t" + _submittedRaw.Replace("，", ",").Replace("或", ",").Replace("；", ";");
+    }
+
+    public void ApplyGeometryResult(bool passed, string message)
+    {
+        if (_submittedId != ActiveCapstoneId) { return; }
+        if (_proofInput)
+        {
+            if (ProofTask() != _pendingTask || _win.MathProofInput.Text != _submittedRaw) { return; }
+            _win.MathProofFeedback.Text = (passed ? "证明通过。 " : "请修正。 ") + message;
+            CounterExampleOn = !passed;
+            AuxLineReveal = true;
+            if (passed && CurrentStage < 3) { CurrentStage = 3; }
+            SyncCanvas();
+        }
+        else
+        {
+            if (_win.TxtMathSlotAnswer.Text != _submittedRaw || GeometrySlot() != _pendingTask) { return; }
+            ApplySlotResult(ActiveCoachSpec(), _submittedRaw, passed);
+            if (!passed) { _win.MathTutorMsg.Text = message; }
+        }
         BindingEngine.Flush();
     }
 
@@ -940,7 +1156,37 @@ public class MathG8AWorkbenchController
             BindingEngine.Flush();
             return;
         }
-        if (spec.CheckAnswer(raw))
+        PendingSet = "";
+        if (GeometrySlot() != "") { SubmitGeometry(false); return; }
+        int id = ActiveCapstoneId;
+        if ((id == 4 || id == 5 || id == 7 || id == 8 || id == 11 || id == 12 || id == 14 || id == 17 || id == 18 || id == 20 || id == 23) && raw.Length < 100)
+        {
+            _submittedId = id;
+            _submittedRaw = raw;
+            string exp0 = id == 4 ? "2sqrt(2),-2sqrt(2)" : spec.Accepted[0].Split("|")[0];
+            PendingSet = exp0 + "\t" + raw.Replace("，", ",").Replace("或", ",").Replace("°", "").Replace("±2√2", "2sqrt(2),-2sqrt(2)").Replace("±√8", "sqrt(8),-sqrt(8)");
+            return;
+        }
+        if (id == 0 && ((Chapter == 5 && SubMode == 4) || (Chapter == 10 && SubMode == 1)) && raw.Length < 60 && raw.Contains("x"))
+        {
+            _submittedId = id;
+            _submittedRaw = raw;
+            string expIneq = Chapter == 5 ? "x<-1" : "x<-2或0<x<3";
+            PendingSet = "ineq:" + expIneq + "\t" + raw;
+            return;
+        }
+        ApplySlotResult(spec, raw, spec.CheckAnswer(raw));
+    }
+
+    public void ApplySetResult(bool passed)
+    {
+        if (ActiveCapstoneId != _submittedId || _win.TxtMathSlotAnswer.Text != _submittedRaw) { return; }
+        ApplySlotResult(ActiveCoachSpec(), _submittedRaw, passed);
+    }
+
+    private void ApplySlotResult(MathLessonCoachSpec spec, string raw, bool passed)
+    {
+        if (passed)
         {
             CurrentStage = 4;
             CounterExampleOn = false;
@@ -964,7 +1210,9 @@ public class MathG8AWorkbenchController
 
     public void StepPose(float delta)
     {
+        string previousTask = ProofTask();
         PoseParam = Math.Clampf(PoseParam + delta, 0.0f, 1.0f);
+        if (ProofTask() != previousTask) { ShowCoachPanel(); }
         CoreClient.DispatchAction(CoreClient.ActiveCoachId, Chapter, "pose", "pose_param", PoseParam, "");
         if (PoseParam >= 0.5f) { ActiveBook().MarkVisualObserved(ActiveTag); }
         SyncCanvas();
@@ -975,6 +1223,7 @@ public class MathG8AWorkbenchController
     {
         CaseIndex = CaseIndex == 0 ? 1 : 0;
         PoseParam = CaseIndex == 1 ? 0.8f : 0.2f;
+        if (ActiveCapstoneId == 1 || ActiveCapstoneId == 2 || ActiveCapstoneId == 3 || ActiveCapstoneId == 11 || ActiveCapstoneId == 17 || ActiveCapstoneId == 23) { ShowCoachPanel(); }
         CoreClient.DispatchAction(CoreClient.ActiveCoachId, Chapter, "case_pose", "pose_param", PoseParam, "");
         ActiveBook().MarkVisualObserved(ActiveTag);
         SyncCanvas();
@@ -983,6 +1232,10 @@ public class MathG8AWorkbenchController
 
     public void LockPrediction(int choice)
     {
+        if (MathTermMode == 2)
+        {
+            _grade9Predictions[_capIdx] = choice; if (_win.MathTutorMsg != null) { _win.MathTutorMsg.Text = choice == 1 ? "已记录直觉预判，请用反例检验。" : "已记录分步策略，请构造辅助线。"; } return;
+        }
         if (MathTermMode == 1)
         {
             StoreB.Predictions[StoreB.Section] = choice;
@@ -1008,20 +1261,31 @@ public class MathG8AWorkbenchController
 
     public void RecordCoachEvidence()
     {
+        if (MathTermMode == 2)
+        {
+            string record = "姿态 " + MathCoreClient.Fmt1(PoseParam) + " / 情形 " + CaseIndex;
+            if (_grade9Evidence[_capIdx] == "") { _grade9Evidence[_capIdx] = record; }
+            else if (_grade9Evidence[_capIdx] != record) { CurrentStage = 4; }
+            if (_win.MathTutorMsg != null) { _win.MathTutorMsg.Text = "已记录：" + _grade9Evidence[_capIdx] + "。本次：" + record; }
+            SyncCanvas();
+            return;
+        }
         if (MathTermMode == 1)
         {
             int sec = StoreB.Section;
-            if (StoreB.Predictions[sec] == 0) { StoreB.Predictions[sec] = 2; }
-            if (StoreB.RecordA[sec] == "") { StoreB.RecordA[sec] = CoreClient.ActiveCoachId + ":pose=" + MathCoreClient.Fmt1(PoseParam); }
-            else { StoreB.RecordB[sec] = CoreClient.ActiveCoachId + ":case=" + CaseIndex; CurrentStage = 4; ActiveBook().MarkVisualObserved(ActiveTag); }
+            string ev = CoreClient.ActiveCoachId + ":p=" + MathCoreClient.Fmt2(PoseParam) + ":c=" + CaseIndex + ":x=" + (CounterExampleOn ? "1" : "0") + ":a=" + (AuxLineReveal ? "1" : "0");
+            if (StoreB.RecordA[sec] == "") { StoreB.RecordA[sec] = ev; }
+            else if (StoreB.RecordA[sec] != ev) { StoreB.RecordB[sec] = ev; CurrentStage = 4; if (ActiveTag != "") { ActiveBook().MarkVisualObserved(ActiveTag); } }
+            else if (_win.MathTutorMsg != null) { _win.MathTutorMsg.Text = "两组证据状态完全相同！请先切换姿态滑块、辅助线或反例状态，再记录第 2 组证据。"; SyncCanvas(); BindingEngine.Flush(); return; }
             StoreB.MarkDirty();
         }
         else
         {
             int sec = Store.Section;
-            if (Store.Predictions[sec] == 0) { Store.Predictions[sec] = 2; }
-            if (Store.RecordA[sec] == "") { Store.RecordA[sec] = CoreClient.ActiveCoachId + ":pose=" + MathCoreClient.Fmt1(PoseParam); }
-            else { Store.RecordB[sec] = CoreClient.ActiveCoachId + ":case=" + CaseIndex; CurrentStage = 4; ActiveBook().MarkVisualObserved(ActiveTag); }
+            string ev = CoreClient.ActiveCoachId + ":p=" + MathCoreClient.Fmt2(PoseParam) + ":c=" + CaseIndex + ":x=" + (CounterExampleOn ? "1" : "0") + ":a=" + (AuxLineReveal ? "1" : "0");
+            if (Store.RecordA[sec] == "") { Store.RecordA[sec] = ev; }
+            else if (Store.RecordA[sec] != ev) { Store.RecordB[sec] = ev; CurrentStage = 4; if (ActiveTag != "") { ActiveBook().MarkVisualObserved(ActiveTag); } }
+            else if (_win.MathTutorMsg != null) { _win.MathTutorMsg.Text = "两组证据状态完全相同！请先切换姿态滑块、辅助线或反例状态，再记录第 2 组证据。"; SyncCanvas(); BindingEngine.Flush(); return; }
             Store.MarkDirty();
         }
         if (_win.MathTutorMsg != null) { _win.MathTutorMsg.Text = CurrentStage >= 4 ? "两组取证证据已齐全！返回本节课程提交防错判据即可解锁变式过关。" : "已记录第 1 组证据，请切换姿态或辅助线再记第 2 组证据。"; }
@@ -1070,6 +1334,10 @@ public class MathG8AWorkbenchController
     // Isomorphic 40-tag transfer verification modal (integrated with shared PanelTransferModal)
     public void OpenTransferModal()
     {
+        if (MathTermMode == 2)
+        {
+            OpenGrade9Capstone(_capIdx); return;
+        }
         string tag = ActiveTag;
         if (MathTermMode == 1 && StoreB.CurrentLesson != null)
         {
@@ -1149,24 +1417,117 @@ public class MathG8AWorkbenchController
     }
 
     // G8A Lesson View Sync
+    // Section numbers follow Resources/curriculum/editions/renjiao_2024_math_g8{a,b}.json.
+    public string EditionTitle(string coach, string original)
+    {
+        if (MathEditionMode == 0) { return original; }
+        if (coach == "math_ch01_tri_seg_angle") { return "人教 13.1-13.3  三角形的边、中线、高与内外角"; }
+        if (coach == "math_ch01_cong_corresp") { return "人教 14.1  全等三角形"; }
+        if (coach == "math_ch01_cong_criteria") { return "人教 14.2  三角形全等的判定"; }
+        if (coach == "math_ch01_bisectors") { return "人教 14.3  角的平分线的性质"; }
+        if (coach == "math_ch01_isosceles") { return "人教 15.1-15.3  等腰三角形与最短路径"; }
+        if (coach == "math_ch02_sqrt") { return "人教 8.1  平方根"; }
+        if (coach == "math_ch02_cbrt") { return "人教 8.2  立方根"; }
+        if (coach == "math_ch02_real_number_line") { return "人教 8.3  实数"; }
+        if (coach == "math_ch02_approx_precision") { return "人教 7上 2.3  近似数（跨册衔接）"; }
+        if (coach == "math_ch04_coord_quadrant") { return "人教 9.1  用坐标描述平面内点的位置"; }
+        if (coach == "math_ch04_coord_transform") { return "人教 9.2  坐标方法的简单应用（对称与平移）"; }
+        if (coach == "math_ch03_pyth_explore") { return "人教 17.1  勾股定理"; }
+        if (coach == "math_ch03_pyth_converse") { return "人教 17.2  勾股定理的逆定理"; }
+        if (coach == "math_ch03_pyth_fold_app") { return "人教 17.3  勾股定理的综合应用"; }
+        if (coach == "math_ch05_func_domain") { return "人教 19.1  函数"; }
+        if (coach == "math_ch05_linear_param") { return "人教 19.2.1  一次函数的概念"; }
+        if (coach == "math_ch05_linear_kb_graph") { return "人教 19.2.2  一次函数的图象与性质"; }
+        if (coach == "math_ch05_linear_piecewise") { return "人教 19.2.3  一次函数与实际分段建模"; }
+        if (coach == "math_ch05_linear_eq_ineq") { return "人教 19.2.4  一次函数与方程、不等式"; }
+        if (coach == "math_ch11_rad_def") { return "人教 16.1  二次根式"; }
+        if (coach == "math_ch11_rad_mul_div") { return "人教 16.2  二次根式的乘除"; }
+        if (coach == "math_ch11_rad_add_sub") { return "人教 16.3  二次根式的加减"; }
+        if (coach == "math_ch08_rotation") { return "人教 23.1  图形的旋转"; }
+        if (coach == "math_ch08_central_sym") { return "人教 23.2  中心对称"; }
+        if (coach == "math_ch08_parallelogram") { return "人教 18.1  平行四边形"; }
+        if (coach == "math_ch08_special_quad") { return "人教 18.2  特殊的平行四边形"; }
+        if (coach == "math_ch08_midline") { return "人教 18.1.2  三角形的中位线"; }
+        if (coach == "math_ch09_frac_zero") { return "人教 15.1.1  分式"; }
+        if (coach == "math_ch09_frac_prop") { return "人教 15.1.2  分式的基本性质"; }
+        if (coach == "math_ch09_frac_add_sub") { return "人教 15.2.2  分式的加减"; }
+        if (coach == "math_ch09_frac_mul_div") { return "人教 15.2.1  分式的乘除"; }
+        if (coach == "math_ch09_frac_eq") { return "人教 15.3  分式方程"; }
+        if (coach == "math_ch10_inv_def") { return "人教 26.1.1  反比例函数"; }
+        if (coach == "math_ch10_inv_graph") { return "人教 26.1.2  反比例函数的图象和性质"; }
+        if (coach == "math_ch10_inv_model") { return "人教 26.2  实际问题与反比例函数"; }
+        if (coach == "math_ch06_stat_survey") { return "人教 10.1  统计调查"; }
+        if (coach == "math_ch06_stat_charts") { return "人教 10.1.2  统计图选用"; }
+        if (coach == "math_ch06_stat_freq") { return "人教 10.2.1  频数与频率"; }
+        if (coach == "math_ch06_stat_hist") { return "人教 10.2.2  直方图"; }
+        if (coach == "math_ch07_prob_events") { return "人教 25.1  随机事件"; }
+        if (coach == "math_ch07_prob_chance") { return "人教 25.1.2  概率"; }
+        if (coach == "math_ch07_prob_freq") { return "人教 25.3  用频率估计概率"; }
+        return original;
+    }
+
+    private void SetMathPairVis(Border a, Border b, bool active)
+    {
+        Visibility v = active ? Visibility.Visible : Visibility.Collapsed;
+        if (a != null) { a.Visibility = v; }
+        if (b != null) { b.Visibility = v; }
+    }
+
+    private void SyncCatalogHighlights(int chIdx, int secOff)
+    {
+        if (_win.MathChSel0 != null) { _win.MathChSel0.Visibility = chIdx == 0 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.MathChSel1 != null) { _win.MathChSel1.Visibility = chIdx == 1 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.MathChSel2 != null) { _win.MathChSel2.Visibility = chIdx == 2 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.MathChSel3 != null) { _win.MathChSel3.Visibility = chIdx == 3 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.MathChSel4 != null) { _win.MathChSel4.Visibility = chIdx == 4 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.MathChSel5 != null) { _win.MathChSel5.Visibility = (MathTermMode == 1 && chIdx == 5) ? Visibility.Visible : Visibility.Collapsed; }
+        SetMathPairVis(_win.MathSecSel0, _win.MathSecBar0, secOff == 0);
+        SetMathPairVis(_win.MathSecSel1, _win.MathSecBar1, secOff == 1);
+        SetMathPairVis(_win.MathSecSel2, _win.MathSecBar2, secOff == 2);
+        SetMathPairVis(_win.MathSecSel3, _win.MathSecBar3, secOff == 3);
+        SetMathPairVis(_win.MathSecSel4, _win.MathSecBar4, secOff == 4);
+    }
+
+    private string CurrentChapterTitle(int chapter)
+    {
+        bool rj = (MathEditionMode == 1);
+        if (chapter == 1) { return rj ? "13-15 · 三角形/全等/轴对称" : "第 1 章 · 三角形"; }
+        if (chapter == 2) { return rj ? "08/七下 · 实数前置巩固" : "第 2 章 · 实数的初步认识"; }
+        if (chapter == 3) { return rj ? "17/八下 · 勾股定理培优" : "第 3 章 · 勾股定理"; }
+        if (chapter == 4) { return rj ? "09/七下 · 平面直角坐标系" : "第 4 章 · 平面直角坐标系"; }
+        if (chapter == 5) { return rj ? "19/八下 · 一次函数培优" : "第 5 章 · 一次函数"; }
+        if (chapter == 6) { return rj ? "10/七下 · 数据收集与描述" : "第 6 章 · 数据的收集、整理、描述"; }
+        if (chapter == 7) { return rj ? "25/九上 · 认识概率初步" : "第 7 章 · 认识概率"; }
+        if (chapter == 8) { return rj ? "18/23 · 平行四边形与旋转" : "第 8 章 · 平行四边形"; }
+        if (chapter == 9) { return rj ? "18/八上 · 分式与分式方程" : "第 9 章 · 分式"; }
+        if (chapter == 10) { return rj ? "26/九下 · 反比例函数" : "第 10 章 · 反比例函数"; }
+        return rj ? "16/八下 · 二次根式" : "第 11 章 · 二次根式";
+    }
+
     private void RefreshLessonView()
     {
         MathFallLesson l = Store.CurrentLesson;
         if (l == null) { return; }
-        if (_win.MathStudyProgress != null) { _win.MathStudyProgress.Text = "苏科八上已通关：" + Store.PassedCount() + "/19 节 · 5 项硬门禁"; }
-
         int start = Store.ChapterStart;
         int count = Store.ChapterSectionCount(l.Chapter);
-        _win.MathSecLabel0 = count > 0 ? MathFallLesson.At(start + 0).Title : "";
-        _win.MathSecLabel1 = count > 1 ? MathFallLesson.At(start + 1).Title : "";
-        _win.MathSecLabel2 = count > 2 ? MathFallLesson.At(start + 2).Title : "";
-        _win.MathSecLabel3 = count > 3 ? MathFallLesson.At(start + 3).Title : "";
-        _win.MathSecLabel4 = count > 4 ? MathFallLesson.At(start + 4).Title : "";
+        if (_win.MathCurrentChapterHeading != null) { _win.MathCurrentChapterHeading.Text = CurrentChapterTitle(l.Chapter); }
+        if (_win.MathStudyProgress != null) { _win.MathStudyProgress.Text = "本章已通关：" + Store.ChapterPassedCount(l.Chapter) + "/" + count + " 节"; }
+        _win.MathSecLabel0 = count > 0 ? EditionTitle(MathFallLesson.At(start + 0).CoachId, MathFallLesson.At(start + 0).Title) : "";
+        SyncCatalogHighlights(l.Chapter - 1, Store.Section - start);
+        if (_win.MathSecTab0 != null) { _win.MathSecTab0.Opacity = Store.Section - start == 0 ? 1.0f : 0.85f; }
+        if (_win.MathSecTab1 != null) { _win.MathSecTab1.Opacity = Store.Section - start == 1 ? 1.0f : 0.85f; }
+        if (_win.MathSecTab2 != null) { _win.MathSecTab2.Opacity = Store.Section - start == 2 ? 1.0f : 0.85f; }
+        if (_win.MathSecTab3 != null) { _win.MathSecTab3.Opacity = Store.Section - start == 3 ? 1.0f : 0.85f; }
+        if (_win.MathSecTab4 != null) { _win.MathSecTab4.Opacity = Store.Section - start == 4 ? 1.0f : 0.85f; }
+        _win.MathSecLabel1 = count > 1 ? EditionTitle(MathFallLesson.At(start + 1).CoachId, MathFallLesson.At(start + 1).Title) : "";
+        _win.MathSecLabel2 = count > 2 ? EditionTitle(MathFallLesson.At(start + 2).CoachId, MathFallLesson.At(start + 2).Title) : "";
+        _win.MathSecLabel3 = count > 3 ? EditionTitle(MathFallLesson.At(start + 3).CoachId, MathFallLesson.At(start + 3).Title) : "";
+        _win.MathSecLabel4 = count > 4 ? EditionTitle(MathFallLesson.At(start + 4).CoachId, MathFallLesson.At(start + 4).Title) : "";
         if (_win.MathSecTab2 != null) { _win.MathSecTab2.Visibility = count > 2 ? Visibility.Visible : Visibility.Collapsed; }
         if (_win.MathSecTab3 != null) { _win.MathSecTab3.Visibility = count > 3 ? Visibility.Visible : Visibility.Collapsed; }
         if (_win.MathSecTab4 != null) { _win.MathSecTab4.Visibility = count > 4 ? Visibility.Visible : Visibility.Collapsed; }
 
-        if (_win.MathLessonTitle != null) { _win.MathLessonTitle.Text = l.Title; }
+        if (_win.MathLessonTitle != null) { _win.MathLessonTitle.Text = EditionTitle(l.CoachId, l.Title); }
         if (_win.MathLessonGoal != null) { _win.MathLessonGoal.Text = l.Goal; }
         if (_win.MathLessonRule != null) { _win.MathLessonRule.Text = "核心定理与防错铁律：" + l.Rule; }
         if (_win.MathLessonPractice != null) { _win.MathLessonPractice.Text = "教练台拆解任务：" + (l.Practice.Length > 0 ? l.Practice[0] : ""); }
@@ -1182,6 +1543,9 @@ public class MathG8AWorkbenchController
             _win.MathLessonStage.SubMode = Store.Section - Store.ChapterStartFor(Store.Section);
             _win.MathLessonStage.CapstoneId = 0;
             _win.MathLessonStage.CurrentStage = Store.Phase[Store.Section] + 1;
+            _win.MathLessonStage.HasCustomDrag = false;
+            _win.MathLessonStage.DragLocalX = -1.0f;
+            _win.MathLessonStage.DragLocalY = -1.0f;
             _win.MathLessonStage.InvalidateDraw();
         }
         RefreshQuizPanel();
@@ -1192,20 +1556,33 @@ public class MathG8AWorkbenchController
     {
         MathSpringLesson l = StoreB.CurrentLesson;
         if (l == null) { return; }
-        if (_win.MathStudyProgress != null) { _win.MathStudyProgress.Text = "苏科八下已通关：" + StoreB.PassedCount() + "/23 节 · 4 项硬门禁"; }
-
         int start = StoreB.ChapterStart;
         int count = StoreB.ChapterSectionCount(l.Chapter);
-        _win.MathSecLabel0 = count > 0 ? MathSpringLesson.At(start + 0).Title : "";
-        _win.MathSecLabel1 = count > 1 ? MathSpringLesson.At(start + 1).Title : "";
-        _win.MathSecLabel2 = count > 2 ? MathSpringLesson.At(start + 2).Title : "";
-        _win.MathSecLabel3 = count > 3 ? MathSpringLesson.At(start + 3).Title : "";
-        _win.MathSecLabel4 = count > 4 ? MathSpringLesson.At(start + 4).Title : "";
+        int chPassed = 0;
+        int pi = 0;
+        while (pi < count)
+        {
+            if (StoreB.Phase[start + pi] == 3) { chPassed = chPassed + 1; }
+            pi = pi + 1;
+        }
+        if (_win.MathCurrentChapterHeading != null) { _win.MathCurrentChapterHeading.Text = CurrentChapterTitle(l.Chapter); }
+        if (_win.MathStudyProgress != null) { _win.MathStudyProgress.Text = "本章已通关：" + chPassed + "/" + count + " 节"; }
+        _win.MathSecLabel0 = count > 0 ? EditionTitle(MathSpringLesson.At(start + 0).CoachId, MathSpringLesson.At(start + 0).Title) : "";
+        SyncCatalogHighlights(l.Chapter - 6, StoreB.Section - start);
+        if (_win.MathSecTab0 != null) { _win.MathSecTab0.Opacity = StoreB.Section - start == 0 ? 1.0f : 0.85f; }
+        if (_win.MathSecTab1 != null) { _win.MathSecTab1.Opacity = StoreB.Section - start == 1 ? 1.0f : 0.85f; }
+        if (_win.MathSecTab2 != null) { _win.MathSecTab2.Opacity = StoreB.Section - start == 2 ? 1.0f : 0.85f; }
+        if (_win.MathSecTab3 != null) { _win.MathSecTab3.Opacity = StoreB.Section - start == 3 ? 1.0f : 0.85f; }
+        if (_win.MathSecTab4 != null) { _win.MathSecTab4.Opacity = StoreB.Section - start == 4 ? 1.0f : 0.85f; }
+        _win.MathSecLabel1 = count > 1 ? EditionTitle(MathSpringLesson.At(start + 1).CoachId, MathSpringLesson.At(start + 1).Title) : "";
+        _win.MathSecLabel2 = count > 2 ? EditionTitle(MathSpringLesson.At(start + 2).CoachId, MathSpringLesson.At(start + 2).Title) : "";
+        _win.MathSecLabel3 = count > 3 ? EditionTitle(MathSpringLesson.At(start + 3).CoachId, MathSpringLesson.At(start + 3).Title) : "";
+        _win.MathSecLabel4 = count > 4 ? EditionTitle(MathSpringLesson.At(start + 4).CoachId, MathSpringLesson.At(start + 4).Title) : "";
         if (_win.MathSecTab2 != null) { _win.MathSecTab2.Visibility = count > 2 ? Visibility.Visible : Visibility.Collapsed; }
         if (_win.MathSecTab3 != null) { _win.MathSecTab3.Visibility = count > 3 ? Visibility.Visible : Visibility.Collapsed; }
         if (_win.MathSecTab4 != null) { _win.MathSecTab4.Visibility = count > 4 ? Visibility.Visible : Visibility.Collapsed; }
 
-        if (_win.MathLessonTitle != null) { _win.MathLessonTitle.Text = l.Title; }
+        if (_win.MathLessonTitle != null) { _win.MathLessonTitle.Text = EditionTitle(l.CoachId, l.Title); }
         if (_win.MathLessonGoal != null) { _win.MathLessonGoal.Text = l.Goal; }
         if (_win.MathLessonRule != null) { _win.MathLessonRule.Text = "核心定理与防错铁律：" + l.Rule; }
         if (_win.MathLessonPractice != null) { _win.MathLessonPractice.Text = "教练台拆解任务：" + (l.Practice.Length > 0 ? l.Practice[0] : ""); }
@@ -1221,6 +1598,9 @@ public class MathG8AWorkbenchController
             _win.MathLessonStage.SubMode = StoreB.Section - StoreB.ChapterStartFor(StoreB.Section);
             _win.MathLessonStage.CapstoneId = 0;
             _win.MathLessonStage.CurrentStage = StoreB.Phase[StoreB.Section] + 1;
+            _win.MathLessonStage.HasCustomDrag = false;
+            _win.MathLessonStage.DragLocalX = -1.0f;
+            _win.MathLessonStage.DragLocalY = -1.0f;
             _win.MathLessonStage.InvalidateDraw();
         }
         RefreshQuizPanel();
@@ -1233,6 +1613,9 @@ public class MathG8AWorkbenchController
         bool reqEv = MathTermMode == 1 ? StoreB.RequiresEvidence() : Store.RequiresEvidence();
         if (MathTermMode == 1) { StoreB.LastCase[StoreB.Section] = idx; }
         else { Store.LastCase[Store.Section] = idx; }
+        if (_win.MathCaseSel0 != null) { _win.MathCaseSel0.Visibility = idx == 0 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.MathCaseSel1 != null) { _win.MathCaseSel1.Visibility = idx == 1 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.MathCaseSel2 != null) { _win.MathCaseSel2.Visibility = idx == 2 ? Visibility.Visible : Visibility.Collapsed; }
 
         if (_win.MathCaseDetail != null)
         {
@@ -1241,10 +1624,28 @@ public class MathG8AWorkbenchController
         }
         if (_win.MathLessonStage != null)
         {
-            _win.MathLessonStage.CaseIndex = idx == 1 ? 1 : 0;
-            _win.MathLessonStage.PoseParam = idx == 0 ? 0.2f : (idx == 1 ? 0.75f : 0.95f);
+            bool triangle = MathTermMode == 0 && Store.Section == 0;
+            _win.MathLessonStage.AutoPlay = false;
+            _win.MathLessonStage.CaseIndex = idx == (triangle ? 0 : 1) ? 1 : 0;
+            _win.MathLessonStage.PoseParam = triangle ? (idx == 0 ? 0.5f : (idx == 1 ? 0.15f : 0.70f))
+                : (idx == 0 ? 0.2f : (idx == 1 ? 0.75f : 0.95f));
+            if (MathTermMode == 0 && Store.Section == 5)
+            {
+                _win.MathLessonStage.PoseParam = idx == 0 ? 1.0f : (idx == 1 ? 0.45f : 0.65f);
+            }
+            if (MathTermMode == 0 && Store.Section == 12)
+            {
+                _win.MathLessonStage.PoseParam = idx == 0 ? 0.2f : (idx == 1 ? 0.5f : 0.8f);
+            }
+            if (MathTermMode == 0 && Store.Section == 14)
+            {
+                _win.MathLessonStage.PoseParam = idx == 0 ? 5.0f / 5.2f : (idx == 1 ? 0.4f : 0.95f);
+            }
             _win.MathLessonStage.AuxLineReveal = idx == 2;
-            _win.MathLessonStage.CounterExampleOn = idx == 1 && reqEv;
+            _win.MathLessonStage.CounterExampleOn = false;
+            _win.MathLessonStage.HasCustomDrag = false;
+            _win.MathLessonStage.DragLocalX = -1.0f;
+            _win.MathLessonStage.DragLocalY = -1.0f;
             _win.MathLessonStage.InvalidateDraw();
         }
         BindingEngine.Flush();
@@ -1277,30 +1678,55 @@ public class MathG8AWorkbenchController
         if (_win.MathReasonInput != null) { _win.MathReasonInput.Text = MathTermMode == 1 ? StoreB.Reason[StoreB.Section] : Store.Reason[Store.Section]; }
         if (_win.MathEvidenceStatus != null)
         {
-            if (!reqEv) { _win.MathEvidenceStatus.Text = "同步课：可随时进入教练台进行四阶母题拆解。"; }
-            else if (hasEv && hasExp) { _win.MathEvidenceStatus.Text = "★ 硬门禁已解除：预判、反例取证与防错铁律均已达标 ✓"; }
-            else { _win.MathEvidenceStatus.Text = "★ " + (MathTermMode == 1 ? StoreB.EvidenceInstructions() : Store.EvidenceInstructions()); }
+            if (!reqEv)
+            {
+                _win.MathEvidenceStatus.Text = "";
+                _win.MathEvidenceStatus.Visibility = Visibility.Collapsed;
+            }
+            else if (hasEv && hasExp)
+            {
+                _win.MathEvidenceStatus.Visibility = Visibility.Visible;
+                _win.MathEvidenceStatus.Text = "★ 探索记录已齐备：预判、反例取证与防错铁律均已达标 ✓";
+            }
+            else
+            {
+                _win.MathEvidenceStatus.Visibility = Visibility.Visible;
+                _win.MathEvidenceStatus.Text = "★ 硬门禁协议：请先在教练台锁定预判、切换姿态/反例记录两组不同证据，并填写防错铁律。";
+            }
         }
+        if (_win.MathStudyFeedback != null && (_win.MathStudyFeedback.Text == null || _win.MathStudyFeedback.Text == ""))
+        {
+            _win.MathStudyFeedback.Text = "选择上方任一选项即可检验理解并查看解析。";
+        }
+        _win.MathQuizPillLabel = ph >= 3 ? "随堂快检 · ✓ 已通关"
+            : (ph == 2 ? "随堂快检 · 2/2 变式"
+            : (ph == 1 ? "随堂快检 · 1/2 进行中" : "随堂快检 · 未完成"));
+        int curSec = MathTermMode == 1 ? StoreB.Section : Store.Section;
+        int maxSec = MathTermMode == 1 ? 22 : 18;
+        if (_win.BtnMathPrevLesson != null) { _win.BtnMathPrevLesson.IsEnabled = curSec > 0; _win.BtnMathPrevLesson.Opacity = curSec > 0 ? 1.0f : 0.4f; }
+        if (_win.BtnMathNextLesson != null) { _win.BtnMathNextLesson.IsEnabled = curSec < maxSec; _win.BtnMathNextLesson.Opacity = curSec < maxSec ? 1.0f : 0.4f; }
     }
 
     private void AnswerQuizChoice(int idx)
     {
         int ph = MathTermMode == 1 ? StoreB.Phase[StoreB.Section] : Store.Phase[Store.Section];
-        bool reqEv = MathTermMode == 1 ? StoreB.RequiresEvidence() : Store.RequiresEvidence();
-        bool hasEv = MathTermMode == 1 ? StoreB.HasLessonEvidence() : Store.HasLessonEvidence();
-        bool hasExp = MathTermMode == 1 ? StoreB.HasLessonExplanation() : Store.HasLessonExplanation();
-        if (ph >= 2 && reqEv && (!hasEv || !hasExp))
-        {
-            if (_win.MathStudyFeedback != null) { _win.MathStudyFeedback.Text = "硬门禁锁定中：请先在教练台完成直觉预判、反例取证并提交防错铁律！"; }
-            BindingEngine.Flush();
-            return;
-        }
         string[] q = MathTermMode == 1
             ? (ph >= 2 ? StoreB.CurrentLesson.Transfer : StoreB.CurrentLesson.Check)
             : (ph >= 2 ? Store.CurrentLesson.Transfer : Store.CurrentLesson.Check);
         int passIdx = q.Length >= 5 ? (q[4] == "0" ? 0 : (q[4] == "1" ? 1 : 2)) : 0;
         if (idx == passIdx)
         {
+            bool reqEv = MathTermMode == 1 ? StoreB.RequiresEvidence() : Store.RequiresEvidence();
+            bool hasEv = MathTermMode == 1 ? StoreB.HasLessonEvidence() : Store.HasLessonEvidence();
+            if (reqEv && !hasEv && ph >= 2)
+            {
+                if (_win.MathStudyFeedback != null)
+                {
+                    _win.MathStudyFeedback.Text = "答对了！本节为硬门禁课，请先前往「四阶教练台」完成预判与两组不同状态反例取证，即可正式通关。";
+                }
+                BindingEngine.Flush();
+                return;
+            }
             if (MathTermMode == 1) { StoreB.Phase[StoreB.Section] = ph < 2 ? 2 : 3; StoreB.MarkDirty(); }
             else { Store.Phase[Store.Section] = ph < 2 ? 2 : 3; Store.MarkDirty(); }
             if (_win.MathStudyFeedback != null) { _win.MathStudyFeedback.Text = "答对了 ✓ " + (q.Length >= 6 ? q[5] : ""); }
@@ -1346,12 +1772,12 @@ public class MathG8AWorkbenchController
     {
         if (MathTermMode == 1)
         {
-            if (StoreB.Phase[StoreB.Section] >= 3) { OpenSpringLesson(StoreB.Section < 22 ? StoreB.Section + 1 : 0); return; }
+            if (StoreB.Phase[StoreB.Section] >= 3) { _win.CloseAllLessonOverlays(); OpenSpringLesson(StoreB.Section < 22 ? StoreB.Section + 1 : 0); return; }
             OpenSpringCoachForSection(StoreB.Section);
         }
         else
         {
-            if (Store.Phase[Store.Section] >= 3) { OpenLesson(Store.Section < 18 ? Store.Section + 1 : 0); return; }
+            if (Store.Phase[Store.Section] >= 3) { _win.CloseAllLessonOverlays(); OpenLesson(Store.Section < 18 ? Store.Section + 1 : 0); return; }
             OpenCoachForSection(Store.Section);
         }
     }

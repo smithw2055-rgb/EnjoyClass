@@ -74,37 +74,40 @@ public class SpringLessonDiagram : CustomDrawElement
         float cy = y + sh * 0.54f;
         int k = _caseIdx;
 
-        // 6.1 质量及其测量
+        // 6.1 质量及其测量 (Unified 3D Wireframe Balance shared with Chemistry!)
         if (_section == 0)
         {
-            float by = y + sh * 0.52f;
-            dc.FillRoundedRect(cx - 7.0f, by, 14.0f, sh * 0.34f, 3.0f, 3.0f, steel);
-            dc.FillRoundedRect(cx - 48.0f, by + sh * 0.32f, 96.0f, 10.0f, 3.0f, 3.0f, ParseUtil.ParseColor("#FF243A50"));
-            float sway = Math.Sinf(AnimClock * 2.0f) * 2.0f;
-            dc.DrawLine(cx - 88.0f, by - sway, cx + 88.0f, by + sway, ink, 3.5f);
-            // Left pan & clay / water
-            dc.DrawLine(cx - 88.0f, by - sway, cx - 108.0f, by + 26.0f - sway, muted, 1.2f);
-            dc.DrawLine(cx - 88.0f, by - sway, cx - 68.0f, by + 26.0f - sway, muted, 1.2f);
-            dc.FillRoundedRect(cx - 114.0f, by + 26.0f - sway, 52.0f, 6.0f, 2.0f, 2.0f, cyan);
-            if (k == 0) { dc.FillRoundedRect(cx - 106.0f, by + 12.0f - sway, 36.0f, 14.0f, 6.0f, 6.0f, amber); }
-            else if (k == 1) { dc.FillRoundedRect(cx - 104.0f, by + 4.0f - sway, 32.0f, 22.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#9938BDF8")); }
-            else { dc.FillEllipse(cx - 88.0f, by + 13.0f - sway, 14.0f, 12.0f, amber); }
-            // Right pan & weights
-            dc.DrawLine(cx + 88.0f, by + sway, cx + 68.0f, by + 26.0f + sway, muted, 1.2f);
-            dc.DrawLine(cx + 88.0f, by + sway, cx + 108.0f, by + 26.0f + sway, muted, 1.2f);
-            dc.FillRoundedRect(cx + 62.0f, by + 26.0f + sway, 52.0f, 6.0f, 2.0f, 2.0f, cyan);
-            dc.FillRoundedRect(cx + 76.0f, by + 6.0f + sway, 24.0f, 20.0f, 3.0f, 3.0f, steel);
-            if (k == 2)
+            float baseY = y + sh - 18.0f;
+            float sway = Math.Sinf(AnimClock * 1.6f) * 0.8f;
+            Wireframe3DApparatus.DrawBalance3D(dc, cx, baseY, 0.86f, sway,
+                k == 0 ? "橡皮泥" : (k == 1 ? "冰/水" : "月球石块"), "178.0 g", true, 0.36f);
+            float rad = sway * 0.01745329252f;
+            float lx = cx - Math.Cosf(rad) * 104.0f * 0.86f;
+            float lPanY = (baseY - 22.0f * 0.86f - 98.0f * 0.86f - Math.Sinf(rad) * 104.0f * 0.86f) - 22.0f * 0.86f;
+            float rx = cx + Math.Cosf(rad) * 104.0f * 0.86f;
+            float rPanY = (baseY - 22.0f * 0.86f - 98.0f * 0.86f + Math.Sinf(rad) * 104.0f * 0.86f) - 22.0f * 0.86f;
+            if (k == 0)
             {
-                // Moon crescent badge
-                dc.FillEllipse(x + sw - 34.0f, y + 32.0f, 14.0f, 14.0f, amber);
-                dc.FillEllipse(x + sw - 28.0f, y + 29.0f, 12.0f, 12.0f, ParseUtil.ParseColor("#FF091522"));
-                dc.DrawText("月球 g≈1/6：天平仍平，重力减 5/6", x + 12.0f, y + 10.0f, sw - 64.0f, 18.0f, "Droid Sans Fallback", 11.0f, amber);
+                Wireframe3DApparatus.DrawWireBox3D(dc, lx - 16.0f, lPanY - 14.0f, 32.0f, 12.0f, 12.0f,
+                    ParseUtil.ParseColor("#66D98A2B"), ParseUtil.ParseColor("#44D98A2B"), ParseUtil.ParseColor("#88A9641B"), amber, Wireframe3DApparatus.HiddenInk());
+            }
+            else if (k == 1)
+            {
+                Wireframe3DApparatus.DrawBeaker3D(dc, lx - 18.0f, lPanY - 34.0f, 36.0f, 34.0f, 0.58f,
+                    ParseUtil.ParseColor("#5538BDF8"), cyan, false);
             }
             else
             {
-                dc.DrawText(k == 0 ? "捏扁改形：天平读数 178.0 g 不变" : "冰化成水：质量 180.0 g 不变，体积变小", x + 12.0f, y + 10.0f, sw - 24.0f, 18.0f, "Droid Sans Fallback", 11.0f, teal);
+                Wireframe3DApparatus.DrawWireSphere3D(dc, lx, lPanY - 12.0f, 11.0f,
+                    ParseUtil.ParseColor("#66D98A2B"), amber, Wireframe3DApparatus.HiddenInk());
+                // Moon crescent badge on warm paper
+                dc.FillEllipse(x + sw - 34.0f, y + 32.0f, 13.0f, 13.0f, amber);
+                dc.FillEllipse(x + sw - 28.0f, y + 29.0f, 11.0f, 11.0f, ParseUtil.ParseColor("#FFFDFBF6"));
             }
+            Wireframe3DApparatus.DrawWeight3D(dc, rx - 8.0f, rPanY - 1.0f, 18.0f, 18.0f, "100g", ink);
+            Wireframe3DApparatus.DrawWeight3D(dc, rx + 14.0f, rPanY - 1.0f, 14.0f, 14.0f, "50g", ink);
+            dc.DrawText(k == 2 ? "月球 g≈1/6：天平仍平，重力减 5/6" : (k == 0 ? "捏扁改形：天平读数 178.0 g 不变" : "冰化成水：质量 180.0 g 不变，体积变小"),
+                x + 12.0f, y + 8.0f, sw - 54.0f, 18.0f, "Droid Sans Fallback", 11.0f, k == 2 ? amber : teal);
             return;
         }
 
@@ -113,8 +116,9 @@ public class SpringLessonDiagram : CustomDrawElement
         {
             float bw = k == 0 ? 74.0f : (k == 1 ? 52.0f : 36.0f);
             float bh = k == 0 ? 52.0f : (k == 1 ? 38.0f : 28.0f);
-            dc.FillRoundedRect(x + 26.0f, cy - bh * 0.5f, bw, bh, 5.0f, 5.0f, ParseUtil.ParseColor("#FFC07A3B"));
-            dc.StrokeRoundedRect(x + 26.0f, cy - bh * 0.5f, bw, bh, 5.0f, 5.0f, amber, 1.4f);
+            // 3D wireframe copper block
+            Wireframe3DApparatus.DrawWireBox3D(dc, x + 26.0f, cy - bh * 0.5f, bw, bh, 18.0f,
+                ParseUtil.ParseColor("#99C07A3B"), ParseUtil.ParseColor("#66E8A66A"), ParseUtil.ParseColor("#AA9B5D28"), amber, Wireframe3DApparatus.HiddenInk());
             if (k > 0) { Dashed(dc, x + 26.0f + bw + 8.0f, cy - 36.0f, x + 26.0f + bw + 8.0f, cy + 36.0f, red, 1.6f); }
             dc.DrawText(k == 0 ? "整块 178g" : (k == 1 ? "切半 89g" : "1/4块 44.5g"), x + 20.0f, cy + 36.0f, 96.0f, 16.0f, "Droid Sans Fallback", 10.5f, amber);
 
@@ -153,13 +157,12 @@ public class SpringLessonDiagram : CustomDrawElement
             {
                 dc.DrawText("标准顺序：先称干石块，再排水测 V", x + 14.0f, y + 10.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, teal);
             }
-            // Right graduated cylinder visual
+            // Right 3D graduated cylinder visual
             float gx = x + sw * 0.74f;
-            float gy = y + sh - 24.0f;
-            float fillH = k == 2 ? 78.0f : 68.0f;
-            dc.FillRoundedRect(gx - 22.0f, gy - fillH, 44.0f, fillH, 4.0f, 4.0f, ParseUtil.ParseColor("#6638BDF8"));
-            dc.StrokeRoundedRect(gx - 22.0f, y + 42.0f, 44.0f, gy - y - 42.0f, 4.0f, 4.0f, cyan, 1.6f);
-            dc.DrawText(k == 0 ? "ρ = 2.70" : (k == 1 ? "ρ = 2.79 ↑" : "ρ = 2.45 ↓"), gx - 32.0f, gy + 4.0f, 76.0f, 16.0f, "Consolas", 11.0f, k == 0 ? teal : (k == 1 ? red : amber));
+            float gy = y + sh - 22.0f;
+            Wireframe3DApparatus.DrawGraduatedCylinder3D(dc, gx, y + 40.0f, 40.0f, gy - y - 40.0f,
+                k == 2 ? 0.62f : 0.50f, ParseUtil.ParseColor("#6638BDF8"), cyan);
+            dc.DrawText(k == 0 ? "ρ = 2.70" : (k == 1 ? "ρ = 2.79 ↑" : "ρ = 2.45 ↓"), gx - 32.0f, gy + 4.0f, 76.0f, 16.0f, "Droid Sans Fallback", 11.0f, k == 0 ? teal : (k == 1 ? red : amber));
             return;
         }
 
@@ -201,7 +204,7 @@ public class SpringLessonDiagram : CustomDrawElement
                 // U-magnet attracting iron nails + clear glass pane
                 float mx = x + sw * 0.28f;
                 dc.StrokeRoundedRect(mx - 24.0f, cy - 30.0f, 48.0f, 54.0f, 20.0f, 20.0f, red, 6.0f);
-                dc.FillRect(mx - 28.0f, cy + 10.0f, 56.0f, 24.0f, ParseUtil.ParseColor("#FF091522"));
+                dc.FillRect(mx - 28.0f, cy + 10.0f, 56.0f, 24.0f, ParseUtil.ParseColor("#FFFDFBF6"));
                 dc.FillRect(mx - 28.0f, cy + 4.0f, 10.0f, 12.0f, cyan);
                 dc.FillRect(mx + 18.0f, cy + 4.0f, 10.0f, 12.0f, amber);
                 dc.DrawLine(mx - 23.0f, cy + 18.0f, mx - 23.0f, cy + 36.0f, steel, 3.0f);
@@ -256,7 +259,7 @@ public class SpringLessonDiagram : CustomDrawElement
             dc.DrawLine(x0, y0, x1, y1, steel, 5.0f);
             float bx = (x0 + x1) * 0.52f;
             float by = (y0 + y1) * 0.52f - 14.0f;
-            dc.FillRoundedRect(bx - 16.0f, by - 11.0f, 32.0f, 22.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FF26445E"));
+            dc.FillRoundedRect(bx - 16.0f, by - 11.0f, 32.0f, 22.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FFDCEEF3"));
             dc.StrokeRoundedRect(bx - 16.0f, by - 11.0f, 32.0f, 22.0f, 4.0f, 4.0f, ink, 1.4f);
             // Plumb line / Gravity strictly vertical downward!
             Arrow(dc, bx, by, bx, by + 64.0f, amber, 3.2f);
@@ -278,7 +281,7 @@ public class SpringLessonDiagram : CustomDrawElement
             if (k < 2)
             {
                 float bx = cx - 44.0f;
-                dc.FillRoundedRect(bx, ty - 42.0f, 76.0f, 42.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FF28425B"));
+                dc.FillRoundedRect(bx, ty - 42.0f, 76.0f, 42.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FFF5EFE4"));
                 dc.StrokeRoundedRect(bx, ty - 42.0f, 76.0f, 42.0f, 5.0f, 5.0f, amber, 1.4f);
                 float pullLen = k == 0 ? 44.0f : 96.0f;
                 float fricLen = k == 0 ? 44.0f : 64.0f;
@@ -290,7 +293,7 @@ public class SpringLessonDiagram : CustomDrawElement
             {
                 // Sneaker sole pushing off ground -> forward static friction!
                 float sx = cx - 48.0f;
-                dc.DrawPath("M 0 60 L 16 15 L 48 15 L 68 48 L 100 58 L 100 92 L 0 92 Z", sx, ty - 52.0f, 94.0f, 52.0f, ParseUtil.ParseColor("#FF2A4A66"), cyan, 1.5f);
+                dc.DrawPath("M 0 60 L 16 15 L 48 15 L 68 48 L 100 58 L 100 92 L 0 92 Z", sx, ty - 52.0f, 94.0f, 52.0f, ParseUtil.ParseColor("#FFDCEEF3"), cyan, 1.5f);
                 Arrow(dc, sx + 22.0f, ty - 4.0f, sx + 128.0f, ty - 4.0f, teal, 3.2f);
                 dc.DrawText("鞋底向后蹬 → 静摩擦力向前作动力!", x + 14.0f, y + 12.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, teal);
             }
@@ -303,9 +306,9 @@ public class SpringLessonDiagram : CustomDrawElement
             float lx = x + 28.0f;
             float rx = x + sw - 102.0f;
             float fLen = k == 1 ? 66.0f : 44.0f;
-            dc.FillRoundedRect(lx, cy - 22.0f, 74.0f, 44.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF19354D"));
+            dc.FillRoundedRect(lx, cy - 22.0f, 74.0f, 44.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FFE6F3F8"));
             dc.StrokeRoundedRect(lx, cy - 22.0f, 74.0f, 44.0f, 6.0f, 6.0f, cyan, 1.5f);
-            dc.FillRoundedRect(rx, cy - 22.0f, 74.0f, 44.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF382918"));
+            dc.FillRoundedRect(rx, cy - 22.0f, 74.0f, 44.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FFFBF1E3"));
             dc.StrokeRoundedRect(rx, cy - 22.0f, 74.0f, 44.0f, 6.0f, 6.0f, amber, 1.5f);
             Arrow(dc, lx + 74.0f, cy, lx + 74.0f + fLen, cy, cyan, 3.0f);
             Arrow(dc, rx, cy, rx - fLen, cy, amber, 3.0f);
@@ -322,7 +325,7 @@ public class SpringLessonDiagram : CustomDrawElement
             if (k < 2)
             {
                 dc.FillRoundedRect(cx - 88.0f, by + 22.0f, 176.0f, 12.0f, 3.0f, 3.0f, steel);
-                dc.FillRoundedRect(cx - 38.0f, by - 16.0f, 76.0f, 38.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FF1D3B56"));
+                dc.FillRoundedRect(cx - 38.0f, by - 16.0f, 76.0f, 38.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FFE6F3F8"));
                 dc.StrokeRoundedRect(cx - 38.0f, by - 16.0f, 76.0f, 38.0f, 5.0f, 5.0f, k == 0 ? cyan : amber, 1.6f);
                 dc.DrawText("书本", cx - 16.0f, by - 5.0f, 36.0f, 16.0f, "Droid Sans Fallback", 11.0f, ink);
                 Arrow(dc, cx, by - 16.0f, cx, by - 62.0f, cyan, 2.8f);
@@ -333,7 +336,7 @@ public class SpringLessonDiagram : CustomDrawElement
             else
             {
                 float drop = Frac01(AnimClock * 0.45f) * 26.0f;
-                dc.FillRoundedRect(cx - 38.0f, by - 16.0f + drop, 76.0f, 38.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FF1D3B56"));
+                dc.FillRoundedRect(cx - 38.0f, by - 16.0f + drop, 76.0f, 38.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FFE6F3F8"));
                 Arrow(dc, cx, by + 6.0f + drop, cx, by + 54.0f + drop, amber, 3.0f);
                 dc.DrawText("撤桌瞬间：支持力消失，重力 G 仍在！", x + 14.0f, y + 10.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, red);
             }
@@ -367,14 +370,14 @@ public class SpringLessonDiagram : CustomDrawElement
                 float w2 = k == 0 ? (maxW * 0.85f) : (maxW * 0.42f);
                 dc.FillRoundedRect(bx, y + 60.0f, w1, 24.0f, 5.0f, 5.0f, teal);
                 dc.FillRoundedRect(bx, y + 102.0f, w2, 24.0f, 5.0f, 5.0f, amber);
-                dc.DrawText(k == 0 ? "1kg(4m/s) |a|=10" : "1kg(4m/s) |a|=10", bx + 8.0f, y + 64.0f, 150.0f, 16.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF091522"));
-                dc.DrawText(k == 0 ? "1kg(8m/s) |a|=10" : "2kg(4m/s) |a|=5", bx + 8.0f, y + 106.0f, 150.0f, 16.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF091522"));
+                dc.DrawText(k == 0 ? "1kg(4m/s) |a|=10" : "1kg(4m/s) |a|=10", bx + 8.0f, y + 64.0f, 150.0f, 16.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FFFEFDFB"));
+                dc.DrawText(k == 0 ? "1kg(8m/s) |a|=10" : "2kg(4m/s) |a|=5", bx + 8.0f, y + 106.0f, 150.0f, 16.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FFFEFDFB"));
                 dc.DrawText(k == 0 ? "同质量改速度：减速度相等 → 惯性与速度无关" : "同速度改质量：质量翻倍减速度减半 → 惯性只看质量", x + 14.0f, y + 14.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, cyan);
             }
             else
             {
                 // Car sudden brake silhouette showing seatbelt + headrest
-                dc.FillRoundedRect(cx - 72.0f, cy - 20.0f, 144.0f, 44.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FF1C344C"));
+                dc.FillRoundedRect(cx - 72.0f, cy - 20.0f, 144.0f, 44.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FFE6F3F8"));
                 dc.StrokeRoundedRect(cx - 72.0f, cy - 20.0f, 144.0f, 44.0f, 10.0f, 10.0f, cyan, 1.5f);
                 dc.FillEllipse(cx - 38.0f, cy + 26.0f, 11.0f, 11.0f, steel);
                 dc.FillEllipse(cx + 38.0f, cy + 26.0f, 11.0f, 11.0f, steel);
@@ -458,7 +461,7 @@ public class SpringLessonDiagram : CustomDrawElement
             {
                 // True cambered airplane airfoil + fast upper streamlines / slow lower streamlines + upward lift!
                 dc.DrawPath("M 0 62 C 18 8 60 6 100 58 C 72 72 28 74 0 62 Z",
-                    cx - 76.0f, cy - 16.0f, 152.0f, 44.0f, ParseUtil.ParseColor("#FF264866"), cyan, 1.8f);
+                    cx - 76.0f, cy - 16.0f, 152.0f, 44.0f, ParseUtil.ParseColor("#FFDCEEF3"), cyan, 1.8f);
                 float fFast = Frac01(AnimClock * 1.3f);
                 float fSlow = Frac01(AnimClock * 0.65f);
                 dc.DrawLine(x + 22.0f, cy - 26.0f, x + sw - 22.0f, cy - 26.0f, cyan, 1.5f);
@@ -550,12 +553,12 @@ public class SpringLessonDiagram : CustomDrawElement
             }
             else if (k == 1)
             {
-                // Twin beakers: 20 C slow diffusion vs 80 C rapid diffusion
+                // Twin 3D wireframe beakers: 20 C slow diffusion vs 80 C rapid diffusion
                 float b1 = x + sw * 0.28f;
                 float b2 = x + sw * 0.72f;
                 float bB = y + sh - 24.0f;
-                dc.StrokeRoundedRect(b1 - 38.0f, y + 44.0f, 76.0f, bB - y - 44.0f, 5.0f, 5.0f, cyan, 1.5f);
-                dc.StrokeRoundedRect(b2 - 38.0f, y + 44.0f, 76.0f, bB - y - 44.0f, 5.0f, 5.0f, amber, 1.5f);
+                Wireframe3DApparatus.DrawBeaker3D(dc, b1 - 40.0f, y + 40.0f, 80.0f, bB - y - 40.0f, 0.72f, ParseUtil.ParseColor("#3338BDF8"), cyan, false);
+                Wireframe3DApparatus.DrawBeaker3D(dc, b2 - 40.0f, y + 40.0f, 80.0f, bB - y - 40.0f, 0.72f, ParseUtil.ParseColor("#33D98A2B"), amber, false);
                 dc.FillEllipse(b1, cy + 8.0f, 16.0f, 14.0f, ParseUtil.ParseColor("#66FF5E5E"));
                 dc.FillEllipse(b2, cy + 4.0f, 32.0f, 34.0f, ParseUtil.ParseColor("#88FF5E5E"));
                 dc.DrawText("20°C 慢扩散", b1 - 34.0f, bB + 3.0f, 74.0f, 15.0f, "Droid Sans Fallback", 10.0f, cyan);
@@ -585,9 +588,9 @@ public class SpringLessonDiagram : CustomDrawElement
             if (k < 2)
             {
                 dc.FillRoundedRect(x + 28.0f, cy - 12.0f, 96.0f, 24.0f, 10.0f, 10.0f, amber);
-                dc.DrawText("玻璃棒 +500e", x + 36.0f, cy - 7.0f, 82.0f, 16.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF091522"));
+                dc.DrawText("玻璃棒 +500e", x + 36.0f, cy - 7.0f, 82.0f, 16.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FFFEFDFB"));
                 dc.FillRoundedRect(x + sw - 124.0f, cy - 12.0f, 96.0f, 24.0f, 10.0f, 10.0f, cyan);
-                dc.DrawText("丝绸 -500e", x + sw - 114.0f, cy - 7.0f, 82.0f, 16.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF091522"));
+                dc.DrawText("丝绸 -500e", x + sw - 114.0f, cy - 7.0f, 82.0f, 16.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FFFEFDFB"));
                 float ep = Frac01(AnimClock * 0.8f);
                 dc.FillEllipse(x + 128.0f + ep * (sw - 256.0f), cy, 4.5f, 4.5f, teal);
                 dc.DrawText(k == 0 ? "摩擦转移电子：总质子 = 总电子 = 10000 守恒" : "同种电荷相斥 · 异种电荷相吸", x + 14.0f, y + 10.0f, sw - 28.0f, 18.0f, "Droid Sans Fallback", 11.0f, teal);
@@ -596,9 +599,9 @@ public class SpringLessonDiagram : CustomDrawElement
             {
                 // Positive rod inducing negative near-end on neutral paper scrap
                 dc.FillRoundedRect(x + 28.0f, cy - 12.0f, 108.0f, 24.0f, 10.0f, 10.0f, amber);
-                dc.DrawText("+ + + 玻璃棒", x + 40.0f, cy - 7.0f, 88.0f, 16.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF091522"));
+                dc.DrawText("+ + + 玻璃棒", x + 40.0f, cy - 7.0f, 88.0f, 16.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FFFEFDFB"));
                 float px = x + sw * 0.62f;
-                dc.FillRoundedRect(px, cy - 18.0f, 68.0f, 36.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF20384E"));
+                dc.FillRoundedRect(px, cy - 18.0f, 68.0f, 36.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FFF2ECE0"));
                 dc.StrokeRoundedRect(px, cy - 18.0f, 68.0f, 36.0f, 6.0f, 6.0f, ink, 1.3f);
                 dc.DrawText("- -", px + 8.0f, cy - 8.0f, 26.0f, 16.0f, "Consolas", 13.0f, cyan);
                 dc.DrawText("+ +", px + 38.0f, cy - 8.0f, 26.0f, 16.0f, "Consolas", 13.0f, red);
@@ -661,29 +664,44 @@ public class SpringLessonDiagram : CustomDrawElement
 
     public override void OnRender(DrawingContext dc)
     {
-        float w = this.ActualWidth > 160.0f ? this.ActualWidth : 640.0f;
-        float h = this.ActualHeight > 120.0f ? this.ActualHeight : 210.0f;
+        float aw = this.ActualWidth > 160.0f ? this.ActualWidth : 640.0f;
+        float ah = this.ActualHeight > 120.0f ? this.ActualHeight : 210.0f;
 
-        uint cyan = ParseUtil.ParseColor("#FF38D9F5");
-        uint amber = ParseUtil.ParseColor("#FFFFB65E");
-        uint teal = ParseUtil.ParseColor("#FF4CDCC9");
-        uint ink = ParseUtil.ParseColor("#FFE8F4FC");
-        uint muted = ParseUtil.ParseColor("#FF9DB1C6");
-        uint red = ParseUtil.ParseColor("#FFFF6B6B");
-        uint steel = ParseUtil.ParseColor("#FF89A4B8");
+        uint cyan = ParseUtil.ParseColor("#FF157A8E");
+        uint amber = ParseUtil.ParseColor("#FF9A5A12");
+        uint teal = ParseUtil.ParseColor("#FF1A845C");
+        uint ink = ParseUtil.ParseColor("#FF1F252B");
+        uint muted = ParseUtil.ParseColor("#FF5C6670");
+        uint red = ParseUtil.ParseColor("#FFB63B32");
+        uint steel = ParseUtil.ParseColor("#FF6B7C8C");
 
-        // Deep blueprint background + subtle 36 px grid
-        dc.FillRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF091522"));
-        uint g = ParseUtil.ParseColor("#1A3B5C7A");
+        // Warm-paper drafting background + subtle 36 px grid
+        dc.FillRoundedRect(0.0f, 0.0f, aw, ah, 10.0f, 10.0f, ParseUtil.ParseColor("#FFFDFBF6"));
+        uint g = ParseUtil.ParseColor("#FFECE5D7");
         float gx = 36.0f;
-        while (gx < w - 8.0f) { dc.DrawLine(gx, 6.0f, gx, h - 6.0f, g, 1.0f); gx = gx + 36.0f; }
+        while (gx < aw - 8.0f) { dc.DrawLine(gx, 6.0f, gx, ah - 6.0f, g, 0.8f); gx = gx + 36.0f; }
         float gy = 36.0f;
-        while (gy < h - 8.0f) { dc.DrawLine(6.0f, gy, w - 6.0f, gy, g, 1.0f); gy = gy + 36.0f; }
-        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF21384F"), 1.2f);
+        while (gy < ah - 8.0f) { dc.DrawLine(6.0f, gy, aw - 6.0f, gy, g, 0.8f); gy = gy + 36.0f; }
+        dc.StrokeRoundedRect(0.5f, 0.5f, aw - 1.0f, ah - 1.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.2f);
 
         SpringLesson lesson = SpringLesson.At(_section);
         if (lesson == null) { return; }
 
+        float refW = 680.0f;
+        float refH = 215.0f;
+        float sx = (aw - 24.0f) / refW;
+        float sy = (ah - 18.0f) / refH;
+        float s = sx < sy ? sx : sy;
+        if (s < 0.5f) { s = 0.5f; }
+        float tx = (aw - refW * s) * 0.5f;
+        float ty = (ah - refH * s) * 0.5f;
+        dc.PushTransform(tx, ty, s, s, 0.0f);
+        RenderSpringBody(dc, refW, refH, lesson, cyan, amber, teal, ink, muted, red, steel);
+        dc.PopTransform();
+    }
+
+    private void RenderSpringBody(DrawingContext dc, float w, float h, SpringLesson lesson, uint cyan, uint amber, uint teal, uint ink, uint muted, uint red, uint steel)
+    {
         // Left 66%: Spacious animated physics illustration
         float sceneW = w * 0.65f;
         RenderScene(dc, 10.0f, 8.0f, sceneW - 14.0f, h - 16.0f, cyan, amber, teal, ink, muted, red, steel);
@@ -691,21 +709,24 @@ public class SpringLessonDiagram : CustomDrawElement
         // Right 32%: Clean, calm active-condition summary card (zero redundant 3-card clutter)
         float rx = sceneW + 6.0f;
         float rw = w - rx - 12.0f;
-        dc.FillRoundedRect(rx, 12.0f, rw, h - 24.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#E00D1E2E"));
-        dc.StrokeRoundedRect(rx, 12.0f, rw, h - 24.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FF24405A"), 1.1f);
+        dc.FillRoundedRect(rx, 12.0f, rw, h - 24.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FFF9F6F0"));
+        dc.StrokeRoundedRect(rx, 12.0f, rw, h - 24.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.1f);
 
         string condTitle = "条件 " + (_caseIdx + 1) + " · " + lesson.Cases[_caseIdx * 2];
-        dc.FillRoundedRect(rx + 10.0f, 22.0f, rw - 20.0f, 24.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF162E44"));
+        dc.FillRoundedRect(rx + 10.0f, 22.0f, rw - 20.0f, 24.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FFFBF1E3"));
         dc.DrawText(condTitle, rx + 16.0f, 26.0f, rw - 32.0f, 17.0f, "Droid Sans Fallback", 11.5f, amber);
 
         string ev = lesson.Cases[_caseIdx * 2 + 1];
-        string[] parts = ev.Split("，");
-        int pi = 0;
-        while (pi < parts.Length && pi < 4)
+        // Wrap the complete observation, including text after the fourth comma.
+        int pos = 0;
+        int row = 0;
+        while (pos < ev.Length)
         {
-            string ln = pi < parts.Length - 1 ? (parts[pi] + "，") : parts[pi];
-            dc.DrawText(ln, rx + 12.0f, 56.0f + (float)pi * 24.0f, rw - 24.0f, 22.0f, "Droid Sans Fallback", 11.0f, ink);
-            pi = pi + 1;
+            int count = ev.Length - pos;
+            if (count > 17) { count = 17; }
+            dc.DrawText(ev.Substring(pos, count), rx + 12.0f, 54.0f + (float)row * 18.0f, rw - 24.0f, 18.0f, "Droid Sans Fallback", 11.0f, ink);
+            pos = pos + count;
+            row = row + 1;
         }
 
         // Subtle 3-dot condition progress indicator at bottom of card
@@ -713,7 +734,7 @@ public class SpringLessonDiagram : CustomDrawElement
         while (di < 3)
         {
             float dx = rx + rw * 0.5f + ((float)di - 1.0f) * 18.0f;
-            dc.FillEllipse(dx, h - 24.0f, di == _caseIdx ? 4.5f : 3.0f, di == _caseIdx ? 4.5f : 3.0f, di == _caseIdx ? cyan : ParseUtil.ParseColor("#FF334E68"));
+            dc.FillEllipse(dx, h - 24.0f, di == _caseIdx ? 4.5f : 3.0f, di == _caseIdx ? 4.5f : 3.0f, di == _caseIdx ? cyan : ParseUtil.ParseColor("#FFD8D1C4"));
             di = di + 1;
         }
     }

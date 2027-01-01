@@ -11,14 +11,14 @@ public class ChemCh1IntroRenderer
 {
     public static void Render(DrawingContext dc, ChemLabCanvas c, float w, float h)
     {
-        uint cyan = ParseUtil.ParseColor("#FF38E2FF");
-        uint amber = ParseUtil.ParseColor("#FFFFB65E");
-        uint teal = ParseUtil.ParseColor("#FF3FE0C0");
-        uint violet = ParseUtil.ParseColor("#FFD4A8FF");
-        uint red = ParseUtil.ParseColor("#FFEF6D6D");
-        uint ink = ParseUtil.ParseColor("#FFEAF6FF");
-        uint muted = ParseUtil.ParseColor("#FF95AFC6");
-        uint panel = ParseUtil.ParseColor("#FF102234");
+        uint cyan = ParseUtil.ParseColor("#FF157A8E");
+        uint amber = ParseUtil.ParseColor("#FFB86B14");
+        uint teal = ParseUtil.ParseColor("#FF1A845C");
+        uint violet = ParseUtil.ParseColor("#FF6847C4");
+        uint red = ParseUtil.ParseColor("#FFB63B32");
+        uint ink = ParseUtil.ParseColor("#FF1F252B");
+        uint muted = ParseUtil.ParseColor("#FF68707A");
+        uint panel = ParseUtil.ParseColor("#FFFEFDFB");
 
         if (c.SubMode == 2)
         {
@@ -117,7 +117,7 @@ public class ChemCh1IntroRenderer
                 float qy = 88.0f + (float)(qi / 2) * (ch + 12.0f);
                 bool active = (qi == sel);
                 uint acc = qi == 0 ? cyan : (qi == 1 ? amber : (qi == 2 ? violet : teal));
-                dc.FillRoundedRect(qx, qy, cw, ch, 10.0f, 10.0f, active ? ParseUtil.ParseColor("#FF162C42") : panel);
+                dc.FillRoundedRect(qx, qy, cw, ch, 10.0f, 10.0f, active ? ParseUtil.ParseColor("#FFF4EFE5") : panel);
                 dc.StrokeRoundedRect(qx, qy, cw, ch, 10.0f, 10.0f, active ? acc : ParseUtil.ParseColor("#FF284662"), active ? 2.0f : 1.1f);
                 ChemApparatusGfx.DrawSphere3D(dc, qx + 26.0f, qy + 30.0f, 9.0f, acc, ParseUtil.ParseColor("#3338E2FF"));
                 dc.DrawText(titles[qi], qx + 46.0f, qy + 18.0f, cw - 58.0f, 22.0f, "Droid Sans Fallback", 13.5f, acc);

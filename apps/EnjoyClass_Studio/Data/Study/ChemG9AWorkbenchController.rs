@@ -97,6 +97,11 @@ public class ChemG9AWorkbenchController
         }
     }
 
+    public void OpenKnowledgeMap()
+    {
+        if (_win.Catalog != null) { _win.Catalog.OpenSubjectShelf(1); }
+    }
+
     public void OpenCurrentLesson()
     {
         if (ChemTermMode == 1) { OpenSpringLesson(StoreB.Section); }
@@ -154,10 +159,16 @@ public class ChemG9AWorkbenchController
         _socraticTier = 1;
         int sec = SpringSectionForLab(Chapter, SubMode);
         StoreB.SelectSection(sec);
+        if (_win.ChemCanvas != null)
+        {
+            _win.ChemCanvas.ResetInteractive();
+            _win.ChemCanvas.ChallengeCompleted = StoreB.LabDone[sec] == 1;
+        }
         ActiveTag = SpringTagFor(Chapter, SubMode);
         CoreClient.SwitchLab(StoreB.CurrentLesson.LabId, Chapter);
         _win.HideAllPanels();
         if (_win.PanelChemG9AWorkbench != null) { _win.PanelChemG9AWorkbench.Visibility = Visibility.Visible; }
+        if (_win.ChemAiDrawerPanel != null) { _win.ChemAiDrawerPanel.Visibility = Visibility.Collapsed; }
         if (_win.ChemTutorMsg != null) { _win.ChemTutorMsg.Text = CoreClient.GetSocraticReply(ActiveTag, 1); }
         SyncCanvas();
         _win.SyncUnifiedChrome();
@@ -185,11 +196,58 @@ public class ChemG9AWorkbenchController
         BindingEngine.Flush();
     }
 
+    private void SetChemPairVis(Border a, Border b, bool active)
+    {
+        Visibility v = active ? Visibility.Visible : Visibility.Collapsed;
+        if (a != null) { a.Visibility = v; }
+        if (b != null) { b.Visibility = v; }
+    }
+
+    private void SyncLessonCatalogAndCaseHighlights(int chIdx, int secOff, int activeCase)
+    {
+        if (_win.ChemChSel0 != null) { _win.ChemChSel0.Visibility = chIdx == 0 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.ChemChSel1 != null) { _win.ChemChSel1.Visibility = chIdx == 1 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.ChemChSel2 != null) { _win.ChemChSel2.Visibility = chIdx == 2 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.ChemChSel3 != null) { _win.ChemChSel3.Visibility = chIdx == 3 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.ChemChSel4 != null) { _win.ChemChSel4.Visibility = chIdx == 4 ? Visibility.Visible : Visibility.Collapsed; }
+        SetChemPairVis(_win.ChemSecSel0, _win.ChemSecBar0, secOff == 0);
+        SetChemPairVis(_win.ChemSecSel1, _win.ChemSecBar1, secOff == 1);
+        SetChemPairVis(_win.ChemSecSel2, _win.ChemSecBar2, secOff == 2);
+        SetChemPairVis(_win.ChemSecSel3, _win.ChemSecBar3, secOff == 3);
+        if (_win.ChemCaseSel0 != null) { _win.ChemCaseSel0.Visibility = activeCase == 0 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.ChemCaseSel1 != null) { _win.ChemCaseSel1.Visibility = activeCase == 1 ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.ChemCaseSel2 != null) { _win.ChemCaseSel2.Visibility = activeCase == 2 ? Visibility.Visible : Visibility.Collapsed; }
+    }
+
+    private string CurrentChapterTitle(int chapter)
+    {
+        if (chapter == 1) { return "第 1 章 · 开启化学之门"; }
+        if (chapter == 2) { return "第 2 章 · 空气与水资源"; }
+        if (chapter == 3) { return "第 3 章 · 物质构成的奥秘"; }
+        if (chapter == 4) { return "第 4 章 · 认识化学反应"; }
+        if (chapter == 5) { return "第 5 章 · 奇妙的二氧化碳"; }
+        if (chapter == 6) { return "第 6 章 · 金属资源综合利用"; }
+        if (chapter == 7) { return "第 7 章 · 溶液"; }
+        if (chapter == 8) { return "第 8 章 · 常见的酸、碱、盐"; }
+        return "第 9 章 · 化学与社会发展";
+    }
+
     private void RefreshSpringLessonView()
     {
         ChemSpringLesson l = StoreB.CurrentLesson;
         int sec = StoreB.Section;
-        if (_win.ChemStudyProgress != null) { _win.ChemStudyProgress.Text = "九下化学进度：" + StoreB.PassedCount() + " / 13 节 · 迷思已攻克 " + BookB.ResolvedCount() + "/16"; }
+        int cs = StoreB.ChapterStart;
+        int cnt = StoreB.ChapterSectionCount(l.Chapter);
+        int chDone = 0;
+        int pi = 0;
+        while (pi < cnt)
+        {
+            if (StoreB.Phase[cs + pi] == 3) { chDone = chDone + 1; }
+            pi = pi + 1;
+        }
+        if (_win.ChemCurrentChapterHeading != null) { _win.ChemCurrentChapterHeading.Text = CurrentChapterTitle(l.Chapter); }
+        if (_win.ChemStudyProgress != null) { _win.ChemStudyProgress.Text = "本章已通关：" + chDone + "/" + cnt + " 节"; }
+        if (_win.ChemStudyFeedback != null && _win.ChemStudyFeedback.Text == "") { _win.ChemStudyFeedback.Text = "选择上方任一选项即可查看解析提示。"; }
         if (_win.ChemLessonTitle != null) { _win.ChemLessonTitle.Text = l.Title; }
         if (_win.ChemLessonGoal != null) { _win.ChemLessonGoal.Text = l.Goal; }
         if (_win.ChemLessonRule != null) { _win.ChemLessonRule.Text = l.Rule; }
@@ -202,8 +260,6 @@ public class ChemG9AWorkbenchController
             _win.ChemDiagram.InvalidateDraw();
         }
 
-        int cs = StoreB.ChapterStart;
-        int cnt = StoreB.ChapterSectionCount(l.Chapter);
         _win.ChemSecLabel0 = ChemSpringLesson.At(cs + 0).Title;
         _win.ChemSecLabel1 = ChemSpringLesson.At(cs + 1).Title;
         _win.ChemSecLabel2 = ChemSpringLesson.At(cs + 2).Title;
@@ -214,6 +270,7 @@ public class ChemG9AWorkbenchController
         _win.ChemCaseLabel1 = l.Cases.Length > 2 ? l.Cases[2] : "对照 2";
         _win.ChemCaseLabel2 = l.Cases.Length > 4 ? l.Cases[4] : "对照 3";
         int ac = StoreB.LastCase[sec];
+        SyncLessonCatalogAndCaseHighlights(l.Chapter - 6, sec - cs, ac);
         if (_win.ChemCaseDetail != null && l.Cases.Length > ac * 2 + 1)
         {
             _win.ChemCaseDetail.Text = l.Cases[ac * 2 + 1];
@@ -238,15 +295,23 @@ public class ChemG9AWorkbenchController
             {
                 bool hasEv = StoreB.HasLessonEvidence();
                 bool hasEx = StoreB.HasLessonExplanation();
+                _win.ChemEvidenceStatus.Visibility = Visibility.Visible;
                 _win.ChemEvidenceStatus.Text = (hasEv && hasEx)
-                    ? "硬门禁已就绪 ✓（已锁定预测、两组实验证据与解释）"
-                    : "★ 硬门禁未放行：" + StoreB.EvidenceInstructions();
+                    ? "探索记录已就绪 ✓（已锁定预测、两组实验证据与解释）"
+                    : "宽松探索模式：可自由实验与作答，推荐记录两组对照证据强化理解。";
             }
             else
             {
-                _win.ChemEvidenceStatus.Text = "普通探究节 · 可直接完成概念判断与变式迁移。";
+                _win.ChemEvidenceStatus.Text = "";
+                _win.ChemEvidenceStatus.Visibility = Visibility.Collapsed;
             }
         }
+        int phB = StoreB.Phase[sec];
+        _win.ChemQuizPillLabel = phB >= 3 ? "随堂快检 · ✓ 已通关"
+            : (phB == 2 ? "随堂快检 · 2/2 迁移"
+            : (phB == 1 ? "随堂快检 · 1/2 进行中" : "随堂快检 · 未完成"));
+        if (_win.BtnChemPrevLesson != null) { _win.BtnChemPrevLesson.IsEnabled = sec > 0; _win.BtnChemPrevLesson.Opacity = sec > 0 ? 1.0f : 0.4f; }
+        if (_win.BtnChemNextLesson != null) { _win.BtnChemNextLesson.IsEnabled = sec < 12; _win.BtnChemNextLesson.Opacity = sec < 12 ? 1.0f : 0.4f; }
         if (_win.ChemReasonPanel != null)
         {
             _win.ChemReasonPanel.Visibility = StoreB.RequiresEvidence() ? Visibility.Visible : Visibility.Collapsed;
@@ -322,18 +387,43 @@ public class ChemG9AWorkbenchController
 
     public void Wire()
     {
-        // Lesson chapter & section tabs + G9A/G9B semester switch
-        if (_win.BtnChemTermSwitch != null) { _win.BtnChemTermSwitch.Click += (object s, RoutedEventArgs e) => { ToggleChemSemester(); }; }
-        if (_win.ChemChTab0 != null) { _win.ChemChTab0.Click += (object s, RoutedEventArgs e) => { if (ChemTermMode == 1) { OpenSpringLesson(0); } else { OpenLesson(0); } }; }
-        if (_win.ChemChTab1 != null) { _win.ChemChTab1.Click += (object s, RoutedEventArgs e) => { if (ChemTermMode == 1) { OpenSpringLesson(3); } else { OpenLesson(3); } }; }
-        if (_win.ChemChTab2 != null) { _win.ChemChTab2.Click += (object s, RoutedEventArgs e) => { if (ChemTermMode == 1) { OpenSpringLesson(6); } else { OpenLesson(7); } }; }
-        if (_win.ChemChTab3 != null) { _win.ChemChTab3.Click += (object s, RoutedEventArgs e) => { if (ChemTermMode == 1) { OpenSpringLesson(9); } else { OpenLesson(10); } }; }
-        if (_win.ChemChTab4 != null) { _win.ChemChTab4.Click += (object s, RoutedEventArgs e) => { if (ChemTermMode == 0) { OpenLesson(13); } }; }
+        // Wire unified warm-paper ChemLabCanvas callbacks
+        if (_win.ChemCanvas != null)
+        {
+            _win.ChemCanvas.OnPredictToggled = (int idx) => { SaveLabChallenge(); };
+            _win.ChemCanvas.OnProgressChanged = (float p) => {
+                ParamA = _win.ChemCanvas.ParamA;
+                ToggleA = _win.ChemCanvas.ToggleA;
+                ModeTag = _win.ChemCanvas.ModeTag;
+                SaveLabChallenge();
+            };
+            _win.ChemCanvas.OnMicroToggled = (bool on) => {
+                MicroLensOn = on;
+                DispatchCore("toggle_micro_lens", on ? 1.0f : 0.0f, "");
+                SyncCanvas();
+            };
+            _win.ChemCanvas.OnResetClicked = () => {
+                if (ChemTermMode == 1) { OpenSpringLab(Chapter, SubMode); }
+                else { OpenLab(Chapter, SubMode); }
+            };
+            _win.ChemCanvas.OnStepPrev = () => { CycleSubMode(-1); };
+            _win.ChemCanvas.OnStepNext = () => { CycleSubMode(1); };
+            _win.ChemCanvas.OnOpenTransfer = () => { OpenCurrentLesson(); };
+            _win.ChemCanvas.OnToggleAiDrawer = () => { _win.ToggleActiveAiDrawer(); };
+        }
 
-        if (_win.ChemSecTab0 != null) { _win.ChemSecTab0.Click += (object s, RoutedEventArgs e) => { if (ChemTermMode == 1) { OpenSpringLesson(StoreB.ChapterStart + 0); } else { OpenLesson(Store.ChapterStart + 0); } }; }
-        if (_win.ChemSecTab1 != null) { _win.ChemSecTab1.Click += (object s, RoutedEventArgs e) => { if (ChemTermMode == 1) { OpenSpringLesson(StoreB.ChapterStart + 1); } else { OpenLesson(Store.ChapterStart + 1); } }; }
-        if (_win.ChemSecTab2 != null) { _win.ChemSecTab2.Click += (object s, RoutedEventArgs e) => { if (ChemTermMode == 1) { OpenSpringLesson(StoreB.ChapterStart + 2); } else { OpenLesson(Store.ChapterStart + 2); } }; }
-        if (_win.ChemSecTab3 != null) { _win.ChemSecTab3.Click += (object s, RoutedEventArgs e) => { if (ChemTermMode == 1) { if (StoreB.ChapterStart == 9) { OpenSpringLesson(12); } } else { if (Store.ChapterStart == 3) { OpenLesson(6); } } }; }
+        // Lesson chapter & section tabs + G9A/G9B semester switch
+        if (_win.BtnChemTermSwitch != null) { _win.BtnChemTermSwitch.Click += (object s, RoutedEventArgs e) => { _win.PreserveCatalogOnNextNav(); ToggleChemSemester(); }; }
+        if (_win.ChemChTab0 != null) { _win.ChemChTab0.Click += (object s, RoutedEventArgs e) => { _win.PreserveCatalogOnNextNav(); if (ChemTermMode == 1) { OpenSpringLesson(0); } else { OpenLesson(0); } }; }
+        if (_win.ChemChTab1 != null) { _win.ChemChTab1.Click += (object s, RoutedEventArgs e) => { _win.PreserveCatalogOnNextNav(); if (ChemTermMode == 1) { OpenSpringLesson(3); } else { OpenLesson(3); } }; }
+        if (_win.ChemChTab2 != null) { _win.ChemChTab2.Click += (object s, RoutedEventArgs e) => { _win.PreserveCatalogOnNextNav(); if (ChemTermMode == 1) { OpenSpringLesson(6); } else { OpenLesson(7); } }; }
+        if (_win.ChemChTab3 != null) { _win.ChemChTab3.Click += (object s, RoutedEventArgs e) => { _win.PreserveCatalogOnNextNav(); if (ChemTermMode == 1) { OpenSpringLesson(9); } else { OpenLesson(10); } }; }
+        if (_win.ChemChTab4 != null) { _win.ChemChTab4.Click += (object s, RoutedEventArgs e) => { _win.PreserveCatalogOnNextNav(); if (ChemTermMode == 0) { OpenLesson(13); } }; }
+
+        if (_win.ChemSecTab0 != null) { _win.ChemSecTab0.Click += (object s, RoutedEventArgs e) => { _win.CloseAllLessonOverlays(); if (ChemTermMode == 1) { OpenSpringLesson(StoreB.ChapterStart + 0); } else { OpenLesson(Store.ChapterStart + 0); } }; }
+        if (_win.ChemSecTab1 != null) { _win.ChemSecTab1.Click += (object s, RoutedEventArgs e) => { _win.CloseAllLessonOverlays(); if (ChemTermMode == 1) { OpenSpringLesson(StoreB.ChapterStart + 1); } else { OpenLesson(Store.ChapterStart + 1); } }; }
+        if (_win.ChemSecTab2 != null) { _win.ChemSecTab2.Click += (object s, RoutedEventArgs e) => { _win.CloseAllLessonOverlays(); if (ChemTermMode == 1) { OpenSpringLesson(StoreB.ChapterStart + 2); } else { OpenLesson(Store.ChapterStart + 2); } }; }
+        if (_win.ChemSecTab3 != null) { _win.ChemSecTab3.Click += (object s, RoutedEventArgs e) => { _win.CloseAllLessonOverlays(); if (ChemTermMode == 1) { if (StoreB.ChapterStart == 9) { OpenSpringLesson(12); } } else { if (Store.ChapterStart == 3) { OpenLesson(6); } } }; }
 
         if (_win.ChemCase0 != null) { _win.ChemCase0.Click += (object s, RoutedEventArgs e) => { ObserveCase(0); }; }
         if (_win.ChemCase1 != null) { _win.ChemCase1.Click += (object s, RoutedEventArgs e) => { ObserveCase(1); }; }
@@ -343,7 +433,6 @@ public class ChemG9AWorkbenchController
         if (_win.ChemChoice1 != null) { _win.ChemChoice1.Click += (object s, RoutedEventArgs e) => { AnswerLesson(1); }; }
         if (_win.ChemChoice2 != null) { _win.ChemChoice2.Click += (object s, RoutedEventArgs e) => { AnswerLesson(2); }; }
 
-        if (_win.BtnChemLessonLab != null) { _win.BtnChemLessonLab.Click += (object s, RoutedEventArgs e) => { OpenCurrentLab(); }; }
         if (_win.BtnChemLessonCapstone != null) { _win.BtnChemLessonCapstone.Click += (object s, RoutedEventArgs e) => { if (ChemTermMode == 1) { OpenSpringCapstone(SpringCapstoneForSection(StoreB.Section)); } else { OpenCapstone(CapstoneForSection(Store.Section)); } }; }
         if (_win.BtnChemAdvance != null) { _win.BtnChemAdvance.Click += (object s, RoutedEventArgs e) => { AdvanceLesson(); }; }
         if (_win.BtnChemReason != null) { _win.BtnChemReason.Click += (object s, RoutedEventArgs e) => { SaveReason(); }; }
@@ -445,6 +534,20 @@ public class ChemG9AWorkbenchController
         return 5;
     }
 
+    public void StepLesson(int delta)
+    {
+        if (ChemTermMode == 1)
+        {
+            int nextB = StoreB.Section + delta;
+            if (nextB >= 0 && nextB < 13) { OpenSpringLesson(nextB); }
+        }
+        else
+        {
+            int nextA = Store.Section + delta;
+            if (nextA >= 0 && nextA < 16) { OpenLesson(nextA); }
+        }
+    }
+
     public void OpenLesson(int sec)
     {
         ChemTermMode = 0;
@@ -484,11 +587,17 @@ public class ChemG9AWorkbenchController
         _socraticTier = 1;
         int sec = SectionForLab(Chapter, SubMode);
         Store.SelectSection(sec);
+        if (_win.ChemCanvas != null)
+        {
+            _win.ChemCanvas.ResetInteractive();
+            _win.ChemCanvas.ChallengeCompleted = Store.LabDone[sec] == 1;
+        }
         ActiveTag = PrimaryTagFor(Chapter, SubMode);
         CoreClient.SwitchLab(Store.CurrentLesson.LabId, Chapter);
 
         _win.HideAllPanels();
         if (_win.PanelChemG9AWorkbench != null) { _win.PanelChemG9AWorkbench.Visibility = Visibility.Visible; }
+        if (_win.ChemAiDrawerPanel != null) { _win.ChemAiDrawerPanel.Visibility = Visibility.Collapsed; }
         if (_win.ChemTutorMsg != null) { _win.ChemTutorMsg.Text = CoreClient.GetSocraticReply(ActiveTag, 1); }
         SyncCanvas();
         _win.SyncUnifiedChrome();
@@ -562,7 +671,18 @@ public class ChemG9AWorkbenchController
     {
         ChemFallLesson l = Store.CurrentLesson;
         int sec = Store.Section;
-        if (_win.ChemStudyProgress != null) { _win.ChemStudyProgress.Text = "九上化学进度：" + Store.PassedCount() + " / 16 节 · 迷思已攻克 " + Book.ResolvedCount() + "/21"; }
+        int cs = Store.ChapterStart;
+        int cnt = Store.ChapterSectionCount(l.Chapter);
+        int chDone = 0;
+        int pi = 0;
+        while (pi < cnt)
+        {
+            if (Store.Phase[cs + pi] == 3) { chDone = chDone + 1; }
+            pi = pi + 1;
+        }
+        if (_win.ChemCurrentChapterHeading != null) { _win.ChemCurrentChapterHeading.Text = CurrentChapterTitle(l.Chapter); }
+        if (_win.ChemStudyProgress != null) { _win.ChemStudyProgress.Text = "本章已通关：" + chDone + "/" + cnt + " 节"; }
+        if (_win.ChemStudyFeedback != null && _win.ChemStudyFeedback.Text == "") { _win.ChemStudyFeedback.Text = "选择上方任一选项即可查看解析提示。"; }
         if (_win.ChemLessonTitle != null) { _win.ChemLessonTitle.Text = l.Title; }
         if (_win.ChemLessonGoal != null) { _win.ChemLessonGoal.Text = l.Goal; }
         if (_win.ChemLessonRule != null) { _win.ChemLessonRule.Text = l.Rule; }
@@ -575,8 +695,6 @@ public class ChemG9AWorkbenchController
             _win.ChemDiagram.InvalidateDraw();
         }
 
-        int cs = Store.ChapterStart;
-        int cnt = Store.ChapterSectionCount(l.Chapter);
         _win.ChemSecLabel0 = ChemFallLesson.At(cs + 0).Title;
         _win.ChemSecLabel1 = ChemFallLesson.At(cs + 1).Title;
         _win.ChemSecLabel2 = ChemFallLesson.At(cs + 2).Title;
@@ -587,6 +705,7 @@ public class ChemG9AWorkbenchController
         _win.ChemCaseLabel1 = l.Cases.Length > 2 ? l.Cases[2] : "对照 2";
         _win.ChemCaseLabel2 = l.Cases.Length > 4 ? l.Cases[4] : "对照 3";
         int ac = Store.LastCase[sec];
+        SyncLessonCatalogAndCaseHighlights(l.Chapter - 1, sec - cs, ac);
         if (_win.ChemCaseDetail != null && l.Cases.Length > ac * 2 + 1)
         {
             _win.ChemCaseDetail.Text = l.Cases[ac * 2 + 1];
@@ -611,15 +730,23 @@ public class ChemG9AWorkbenchController
             {
                 bool hasEv = Store.HasLessonEvidence();
                 bool hasEx = Store.HasLessonExplanation();
+                _win.ChemEvidenceStatus.Visibility = Visibility.Visible;
                 _win.ChemEvidenceStatus.Text = (hasEv && hasEx)
-                    ? "硬门禁已就绪 ✓（已锁定预测、两组实验证据与解释）"
-                    : "★ 硬门禁未放行：" + Store.EvidenceInstructions();
+                    ? "探索记录已就绪 ✓（已锁定预测、两组实验证据与解释）"
+                    : "宽松探索模式：可自由实验与作答，推荐记录两组对照证据强化理解。";
             }
             else
             {
-                _win.ChemEvidenceStatus.Text = "普通探究节 · 可直接完成概念判断与变式迁移。";
+                _win.ChemEvidenceStatus.Text = "";
+                _win.ChemEvidenceStatus.Visibility = Visibility.Collapsed;
             }
         }
+        int phA = Store.Phase[sec];
+        _win.ChemQuizPillLabel = phA >= 3 ? "随堂快检 · ✓ 已通关"
+            : (phA == 2 ? "随堂快检 · 2/2 迁移"
+            : (phA == 1 ? "随堂快检 · 1/2 进行中" : "随堂快检 · 未完成"));
+        if (_win.BtnChemPrevLesson != null) { _win.BtnChemPrevLesson.IsEnabled = sec > 0; _win.BtnChemPrevLesson.Opacity = sec > 0 ? 1.0f : 0.4f; }
+        if (_win.BtnChemNextLesson != null) { _win.BtnChemNextLesson.IsEnabled = sec < 15; _win.BtnChemNextLesson.Opacity = sec < 15 ? 1.0f : 0.4f; }
         if (_win.ChemReasonPanel != null)
         {
             _win.ChemReasonPanel.Visibility = Store.RequiresEvidence() ? Visibility.Visible : Visibility.Collapsed;
@@ -658,12 +785,6 @@ public class ChemG9AWorkbenchController
             int secB = StoreB.Section;
             ChemSpringLesson lb = StoreB.CurrentLesson;
             bool inTransferB = StoreB.Phase[secB] >= 2;
-            if (inTransferB && StoreB.RequiresEvidence() && (!StoreB.HasLessonEvidence() || !StoreB.HasLessonExplanation()))
-            {
-                if (_win.ChemStudyFeedback != null) { _win.ChemStudyFeedback.Text = "请先在对应九下实验台完成预测+两组取证并提交解释，再解锁迁移题！"; }
-                BindingEngine.Flush();
-                return;
-            }
             string[] qb = inTransferB ? lb.Transfer : lb.Check;
             int correctB = qb[4] == "0" ? 0 : (qb[4] == "1" ? 1 : 2);
             string tagB = SpringTagFor(lb.Chapter, secB - StoreB.ChapterStart);
@@ -693,12 +814,6 @@ public class ChemG9AWorkbenchController
         int sec = Store.Section;
         ChemFallLesson l = Store.CurrentLesson;
         bool inTransfer = Store.Phase[sec] >= 2;
-        if (inTransfer && Store.RequiresEvidence() && (!Store.HasLessonEvidence() || !Store.HasLessonExplanation()))
-        {
-            if (_win.ChemStudyFeedback != null) { _win.ChemStudyFeedback.Text = "请先在对应实验台完成预测+两组取证并提交解释，再解锁迁移题！"; }
-            BindingEngine.Flush();
-            return;
-        }
         string[] q = inTransfer ? l.Transfer : l.Check;
         int correct = q[4] == "0" ? 0 : (q[4] == "1" ? 1 : 2);
         if (choice == correct)
@@ -730,18 +845,13 @@ public class ChemG9AWorkbenchController
             int secB = StoreB.Section;
             if (StoreB.Phase[secB] == 1)
             {
-                if (StoreB.RequiresEvidence() && (!StoreB.HasLessonEvidence() || !StoreB.HasLessonExplanation()))
-                {
-                    if (_win.ChemStudyFeedback != null) { _win.ChemStudyFeedback.Text = "硬门禁：请先点击「进入互动实验台 →」完成预测与两组取证并提交解释。"; }
-                    BindingEngine.Flush();
-                    return;
-                }
                 StoreB.Phase[secB] = 2;
                 StoreB.MarkDirty();
                 RefreshSpringLessonView();
             }
             else if (StoreB.Phase[secB] == 3 && secB < 12)
             {
+                _win.CloseAllLessonOverlays();
                 OpenSpringLesson(secB + 1);
             }
             BindingEngine.Flush();
@@ -751,18 +861,13 @@ public class ChemG9AWorkbenchController
         int sec = Store.Section;
         if (Store.Phase[sec] == 1)
         {
-            if (Store.RequiresEvidence() && (!Store.HasLessonEvidence() || !Store.HasLessonExplanation()))
-            {
-                if (_win.ChemStudyFeedback != null) { _win.ChemStudyFeedback.Text = "硬门禁：请先点击「进入互动实验台 →」完成预测与两组取证并提交解释。"; }
-                BindingEngine.Flush();
-                return;
-            }
             Store.Phase[sec] = 2;
             Store.MarkDirty();
             RefreshLessonView();
         }
         else if (Store.Phase[sec] == 3 && sec < 15)
         {
+            _win.CloseAllLessonOverlays();
             OpenLesson(sec + 1);
         }
         BindingEngine.Flush();
@@ -785,6 +890,17 @@ public class ChemG9AWorkbenchController
         Store.MarkDirty();
         RefreshLessonView();
         BindingEngine.Flush();
+    }
+
+    // The experiment badge is independent of the lesson quiz and evidence pairs.
+    private void SaveLabChallenge()
+    {
+        if (!_win.ChemCanvas.ChallengeCompleted) { return; }
+        if (ChemTermMode == 1)
+        {
+            if (StoreB.LabDone[StoreB.Section] == 0) { StoreB.LabDone[StoreB.Section] = 1; StoreB.MarkDirty(); }
+        }
+        else if (Store.LabDone[Store.Section] == 0) { Store.LabDone[Store.Section] = 1; Store.MarkDirty(); }
     }
 
     private void CycleSubMode(int delta)
@@ -1270,6 +1386,9 @@ public class ChemG9AWorkbenchController
             _win.ChemCanvas.ModeTag = ModeTag;
             _win.ChemCanvas.MicroLensOn = MicroLensOn;
             _win.ChemCanvas.FaultState = ComputeFaultLabel();
+            _win.ChemCanvas.LessonTitle = ChemTermMode == 1 ? StoreB.CurrentLesson.Title : Store.CurrentLesson.Title;
+            _win.ChemCanvas.LessonSubtitle = ChemTermMode == 1 ? "沪教版九下 · 宏—微—符 三重表征" : "沪教版九上 · 宏—微—符 三重表征";
+            _win.ChemCanvas.SyncChallengeState();
             _win.ChemCanvas.InvalidateDraw();
         }
         if (_win.ChemLabHeader != null)
@@ -1277,14 +1396,17 @@ public class ChemG9AWorkbenchController
             _win.ChemLabHeader.Text = ChemTermMode == 1 ? StoreB.CurrentLesson.Title : Store.CurrentLesson.Title;
         }
         ChemMisconceptionEntry e = ChemTermMode == 1 ? BookB.Find(ActiveTag) : Book.Find(ActiveTag);
-        if (_win.ChemTagBadge != null && e != null) { _win.ChemTagBadge.Text = e.ShortTitle + " · " + e.Status; }
+        if (_win.ChemTagBadge != null && e != null)
+        {
+            string stCn = e.Status == "RESOLVED" ? "已掌握" : (e.Status == "ACTIVE" ? "待攻克" : (e.Status == "VERIFYING" ? "待验收" : (e.Status == "RELAPSED" ? "复发" : "探索中")));
+            _win.ChemTagBadge.Text = e.ShortTitle + " · " + stCn;
+        }
         if (_win.BtnChemCrossPhysics != null)
         {
             bool hasPhy = e != null && e.PhysicsLinkId != "";
             _win.BtnChemCrossPhysics.Visibility = hasPhy ? Visibility.Visible : Visibility.Collapsed;
         }
-        int st = ChemCoreClient.UnlockStageForChapter(Chapter);
-        _win.ChemMicroLensLabel = st < 2 ? "微观透视镜 (第3章解锁)" : (MicroLensOn ? "收起微观透视镜" : "开启微观透视镜");
+        _win.ChemMicroLensLabel = MicroLensOn ? "收起微观透视镜" : "开启微观透视镜";
         SyncLabControlMetadata();
         BindingEngine.Flush();
     }

@@ -68,7 +68,7 @@
       "stem": "一次函数 y1 = ax+b 与反比例 y2 = k/x 交于 A(-2, 3) 和 B(3, -2)，则 y1 > y2 的解集是：",
       "options": [
         { "id": "A", "text": "x > -2（漏掉 y 轴 x=0 渐近分界线！）", "outcome": "fail", "misconceptionTag": "M_MATH_INV_LIN_4INTERVALS" },
-        { "id": "B", "text": "-2 < x < 0 或 x > 3（双交点 + x=0 切分四区间，不连续两段）", "outcome": "pass" },
+        { "id": "B", "text": "x < -2 或 0 < x < 3（双交点 + x=0 切分四区间，不连续两段）", "outcome": "pass" },
         { "id": "C", "text": "-2 < x < 3", "outcome": "fail", "misconceptionTag": "M_MATH_INV_LIN_4INTERVALS" }
       ]
     },

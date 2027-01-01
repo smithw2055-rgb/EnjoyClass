@@ -1092,38 +1092,40 @@ public class ChapterMasteryGauge : CustomDrawElement
     {
         float w = this.ActualWidth;
         float h = this.ActualHeight;
-        if (w < 60.0f || h < 60.0f) { return; }
+        if (w < 36.0f || h < 36.0f) { return; }
         float cx = w * 0.50f;
         float cy = h * 0.50f;
-        float r = Math.Minf(w, h) * 0.39f;
+        float minD = w < h ? w : h;
+        float r = minD * 0.42f;
 
-        uint accent = AccentKind == 3 ? ParseUtil.ParseColor("#FF2BE0B8")
-            : (AccentKind == 4 ? ParseUtil.ParseColor("#FFA876FF") : ParseUtil.ParseColor("#FF38E2FF"));
-        uint soft = AccentKind == 3 ? ParseUtil.ParseColor("#332BE0B8")
-            : (AccentKind == 4 ? ParseUtil.ParseColor("#33A876FF") : ParseUtil.ParseColor("#3338E2FF"));
-        RadialGradientBrush bloom = AccentKind == 3 ? _bloomMint : (AccentKind == 4 ? _bloomViolet : _bloomCyan);
-        uint track = ParseUtil.ParseColor("#FF1A334A");
-        uint ink = ParseUtil.ParseColor("#FFEAF6FF");
-        uint muted = ParseUtil.ParseColor("#FF95AFC6");
+        uint accent = AccentKind == 3 ? ParseUtil.ParseColor("#FF1A8A60")
+            : (AccentKind == 4 ? ParseUtil.ParseColor("#FF6847C4")
+            : (AccentKind == 2 ? ParseUtil.ParseColor("#FFB86B1A")
+            : (AccentKind == 5 ? ParseUtil.ParseColor("#FFB87A1E") : ParseUtil.ParseColor("#FF1D9CB5"))));
+        uint track = ParseUtil.ParseColor("#FFE4DDD0");
+        uint ink = ParseUtil.ParseColor("#FF1F252B");
 
-        dc.FillEllipse(cx, cy, r + 18.0f, r + 18.0f, bloom);
-        float trackW = 10.5f;
+        float trackW = minD < 80.0f ? 5.5f : 9.0f;
         float rCenter = r - trackW * 0.5f;
         dc.StrokeEllipse(cx, cy, r, r, track, trackW);
 
         float frac = (float)Percent / 100.0f;
         if (Percent >= 100)
         {
-            dc.StrokeEllipse(cx, cy, r + 2.5f, r + 2.5f, soft, 16.0f);
             dc.StrokeEllipse(cx, cy, r, r, accent, trackW);
         }
         else if (frac > 0.005f)
         {
-            DrawSmoothArc(dc, cx, cy, rCenter, frac, soft, 16.0f);
             DrawSmoothArc(dc, cx, cy, rCenter, frac, accent, trackW);
         }
 
-        dc.DrawText(Percent + "%", cx - r, cy - 22.0f, r * 2.0f, 34.0f, "Consolas", 28.0f, ink, HorizontalAlignment.Center, VerticalAlignment.Top);
-        dc.DrawText("掌握度", cx - r, cy + 14.0f, r * 2.0f, 20.0f, "Droid Sans Fallback", 12.0f, muted, HorizontalAlignment.Center, VerticalAlignment.Top);
+        float fontSize = minD < 80.0f ? 13.5f : 24.0f;
+        float ty = cy - fontSize * 0.62f;
+        dc.DrawText(Percent + "%", cx - r, ty, r * 2.0f, fontSize * 1.4f, "Consolas", fontSize, ink, HorizontalAlignment.Center, VerticalAlignment.Top);
+        if (minD >= 90.0f)
+        {
+            uint muted = ParseUtil.ParseColor("#FF68707A");
+            dc.DrawText("掌握度", cx - r, cy + 12.0f, r * 2.0f, 18.0f, "Droid Sans Fallback", 11.5f, muted, HorizontalAlignment.Center, VerticalAlignment.Top);
+        }
     }
 }

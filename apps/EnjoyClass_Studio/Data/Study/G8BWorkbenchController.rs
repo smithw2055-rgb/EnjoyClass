@@ -72,23 +72,22 @@ public class G8BWorkbenchController
         if (_win.BtnG8BMapBook != null) { _win.BtnG8BMapBook.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(9); }; }
 
         // Lesson reader buttons
-        if (_win.G8BChTab0 != null) { _win.G8BChTab0.Click += (object s, RoutedEventArgs e) => { OpenLesson(0); }; }
-        if (_win.G8BChTab1 != null) { _win.G8BChTab1.Click += (object s, RoutedEventArgs e) => { OpenLesson(4); }; }
-        if (_win.G8BChTab2 != null) { _win.G8BChTab2.Click += (object s, RoutedEventArgs e) => { OpenLesson(8); }; }
-        if (_win.G8BChTab3 != null) { _win.G8BChTab3.Click += (object s, RoutedEventArgs e) => { OpenLesson(11); }; }
-        if (_win.G8BChTab4 != null) { _win.G8BChTab4.Click += (object s, RoutedEventArgs e) => { OpenLesson(16); }; }
-        if (_win.G8BSecTab0 != null) { _win.G8BSecTab0.Click += (object s, RoutedEventArgs e) => { OpenLesson(Store.ChapterStart + 0); }; }
-        if (_win.G8BSecTab1 != null) { _win.G8BSecTab1.Click += (object s, RoutedEventArgs e) => { OpenLesson(Store.ChapterStart + 1); }; }
-        if (_win.G8BSecTab2 != null) { _win.G8BSecTab2.Click += (object s, RoutedEventArgs e) => { OpenLesson(Store.ChapterStart + 2); }; }
-        if (_win.G8BSecTab3 != null) { _win.G8BSecTab3.Click += (object s, RoutedEventArgs e) => { OpenLesson(Store.ChapterStart + 3); }; }
-        if (_win.G8BSecTab4 != null) { _win.G8BSecTab4.Click += (object s, RoutedEventArgs e) => { OpenLesson(Store.ChapterStart + 4); }; }
+        if (_win.G8BChTab0 != null) { _win.G8BChTab0.Click += (object s, RoutedEventArgs e) => { _win.PreserveCatalogOnNextNav(); OpenLesson(0); }; }
+        if (_win.G8BChTab1 != null) { _win.G8BChTab1.Click += (object s, RoutedEventArgs e) => { _win.PreserveCatalogOnNextNav(); OpenLesson(4); }; }
+        if (_win.G8BChTab2 != null) { _win.G8BChTab2.Click += (object s, RoutedEventArgs e) => { _win.PreserveCatalogOnNextNav(); OpenLesson(8); }; }
+        if (_win.G8BChTab3 != null) { _win.G8BChTab3.Click += (object s, RoutedEventArgs e) => { _win.PreserveCatalogOnNextNav(); OpenLesson(11); }; }
+        if (_win.G8BChTab4 != null) { _win.G8BChTab4.Click += (object s, RoutedEventArgs e) => { _win.PreserveCatalogOnNextNav(); OpenLesson(16); }; }
+        if (_win.G8BSecTab0 != null) { _win.G8BSecTab0.Click += (object s, RoutedEventArgs e) => { _win.CloseAllLessonOverlays(); OpenLesson(Store.ChapterStart + 0); }; }
+        if (_win.G8BSecTab1 != null) { _win.G8BSecTab1.Click += (object s, RoutedEventArgs e) => { _win.CloseAllLessonOverlays(); OpenLesson(Store.ChapterStart + 1); }; }
+        if (_win.G8BSecTab2 != null) { _win.G8BSecTab2.Click += (object s, RoutedEventArgs e) => { _win.CloseAllLessonOverlays(); OpenLesson(Store.ChapterStart + 2); }; }
+        if (_win.G8BSecTab3 != null) { _win.G8BSecTab3.Click += (object s, RoutedEventArgs e) => { _win.CloseAllLessonOverlays(); OpenLesson(Store.ChapterStart + 3); }; }
+        if (_win.G8BSecTab4 != null) { _win.G8BSecTab4.Click += (object s, RoutedEventArgs e) => { _win.CloseAllLessonOverlays(); OpenLesson(Store.ChapterStart + 4); }; }
         if (_win.G8BCase0 != null) { _win.G8BCase0.Click += (object s, RoutedEventArgs e) => { Observe(0); }; }
         if (_win.G8BCase1 != null) { _win.G8BCase1.Click += (object s, RoutedEventArgs e) => { Observe(1); }; }
         if (_win.G8BCase2 != null) { _win.G8BCase2.Click += (object s, RoutedEventArgs e) => { Observe(2); }; }
         if (_win.G8BChoice0 != null) { _win.G8BChoice0.Click += (object s, RoutedEventArgs e) => { AnswerLesson(0); }; }
         if (_win.G8BChoice1 != null) { _win.G8BChoice1.Click += (object s, RoutedEventArgs e) => { AnswerLesson(1); }; }
         if (_win.G8BChoice2 != null) { _win.G8BChoice2.Click += (object s, RoutedEventArgs e) => { AnswerLesson(2); }; }
-        if (_win.BtnG8BLessonLab != null) { _win.BtnG8BLessonLab.Click += (object s, RoutedEventArgs e) => { OpenLabForLesson(Store.Section); }; }
         if (_win.BtnG8BLessonCapstone != null) { _win.BtnG8BLessonCapstone.Click += (object s, RoutedEventArgs e) => { OpenCapstone(LessonQaCatalog.SpringCapstoneForSection(Store.Section)); }; }
         if (_win.BtnG8BSolution != null) { _win.BtnG8BSolution.Click += (object s, RoutedEventArgs e) => { ShowSolution = !ShowSolution; RefreshSolution(); }; }
         if (_win.BtnG8BAdvance != null) { _win.BtnG8BAdvance.Click += (object s, RoutedEventArgs e) => { AdvanceLesson(); }; }
@@ -101,7 +100,6 @@ public class G8BWorkbenchController
         if (_win.BtnG8BQaChip0 != null) { _win.BtnG8BQaChip0.Click += (object s, RoutedEventArgs e) => { AnswerLessonQaChip(0); }; }
         if (_win.BtnG8BQaChip1 != null) { _win.BtnG8BQaChip1.Click += (object s, RoutedEventArgs e) => { AnswerLessonQaChip(1); }; }
         if (_win.BtnG8BQaChip2 != null) { _win.BtnG8BQaChip2.Click += (object s, RoutedEventArgs e) => { AnswerLessonQaChip(2); }; }
-        if (_win.BtnG8BQaOpenLab != null) { _win.BtnG8BQaOpenLab.Click += (object s, RoutedEventArgs e) => { OpenLabForLesson(Store.Section); }; }
 
         // Capstone buttons
         if (_win.BtnG8BCap0 != null) { _win.BtnG8BCap0.Click += (object s, RoutedEventArgs e) => { OpenCapstone(0); }; }
@@ -246,6 +244,23 @@ public class G8BWorkbenchController
         BindingEngine.Flush();
     }
 
+    private string CurrentChapterTitle(int sec)
+    {
+        if (sec < 4) { return "第 6 章 · 物质的物理属性"; }
+        if (sec < 8) { return "第 7 章 · 力"; }
+        if (sec < 11) { return "第 8 章 · 力与运动"; }
+        if (sec < 16) { return "第 9 章 · 压强和浮力"; }
+        return "第 10 章 · 从粒子到宇宙";
+    }
+
+    private void UpdateChapterCatalogHeader(int sec)
+    {
+        int ch = sec < 4 ? 6 : (sec < 8 ? 7 : (sec < 11 ? 8 : (sec < 16 ? 9 : 10)));
+        int chCount = sec < 4 ? 4 : (sec < 8 ? 4 : (sec < 11 ? 3 : (sec < 16 ? 5 : 5)));
+        if (_win.G8BCurrentChapterHeading != null) { _win.G8BCurrentChapterHeading.Text = CurrentChapterTitle(sec); }
+        if (_win.G8BStudyProgress != null) { _win.G8BStudyProgress.Text = "本章已通关：" + Store.ChapterPassedCount(ch) + "/" + chCount + " 节"; }
+    }
+
     public void OpenLesson(int index)
     {
         if (index < 0 || index >= 21) { return; }
@@ -267,7 +282,7 @@ public class G8BWorkbenchController
 
         int done = Store.PassedCount();
         _win.TopProgressPillText = "八下 " + done + "/21 节";
-        if (_win.G8BStudyProgress != null) { _win.G8BStudyProgress.Text = "累计通过 " + done + " / 21 节"; }
+        UpdateChapterCatalogHeader(index);
         _win.G8BSecLabel0 = Store.SectionDisplayTitle(0);
         _win.G8BSecLabel1 = Store.SectionDisplayTitle(1);
         _win.G8BSecLabel2 = Store.SectionDisplayTitle(2);
@@ -295,9 +310,18 @@ public class G8BWorkbenchController
         ShowSolution = false;
         RefreshSolution();
         SetLessonRightTab(0);
+        if (_win.G8BStudyFeedback != null) { _win.G8BStudyFeedback.Text = "选择一个答案并结合左侧观察解释；遇卡壳可切上方「迷思答疑」。"; }
+        if (_win.BtnG8BPrevLesson != null) { _win.BtnG8BPrevLesson.IsEnabled = index > 0; _win.BtnG8BPrevLesson.Opacity = index > 0 ? 1.0f : 0.4f; }
+        if (_win.BtnG8BNextLesson != null) { _win.BtnG8BNextLesson.IsEnabled = index < 20; _win.BtnG8BNextLesson.Opacity = index < 20 ? 1.0f : 0.4f; }
         Observe(Store.LastCase[index]);
         RefreshCheck();
         _win.SyncUnifiedChrome();
+    }
+
+    public void StepLesson(int delta)
+    {
+        int next = Store.Section + delta;
+        if (next >= 0 && next < 21) { OpenLesson(next); }
     }
 
     private void RefreshSolution()
@@ -369,10 +393,18 @@ public class G8BWorkbenchController
             _win.G8BReasonInput.IsReadOnly = phase > 1;
         }
         if (showReason && _win.BtnG8BReason != null) { _win.BtnG8BReason.Visibility = phase == 1 ? Visibility.Visible : Visibility.Collapsed; }
-        _win.G8BAdvanceLabel = phase == 3 ? (sec == 20 ? "返回物理知识树" : "学习下一节 →") : (phase == 1 ? "做迁移题 →" : "完成观察并作答");
+        if (_win.G8BStudyFeedback != null && (_win.G8BStudyFeedback.Text == null || _win.G8BStudyFeedback.Text == ""))
+        {
+            _win.G8BStudyFeedback.Text = "选择一个答案并结合左侧观察解释；遇卡壳可切上方「迷思答疑」。";
+        }
+        _win.G8BQuizPillLabel = phase == 3 ? "随堂快检 · ✓ 已通关"
+            : (phase == 2 ? "随堂快检 · 2/2 迁移"
+            : (phase == 1 ? "随堂快检 · 1/2 进行中" : "随堂快检 · 未完成"));
+        _win.G8BAdvanceLabel = phase == 3 ? (sec == 20 ? "返回物理课本" : "学习下一节 →") : (phase == 1 ? "做迁移题 →" : "完成观察并作答");
         if (_win.BtnG8BAdvance != null)
         {
-            _win.BtnG8BAdvance.IsEnabled = (phase == 1 || phase == 3);
+            _win.BtnG8BAdvance.Visibility = (phase == 1 || phase == 3) ? Visibility.Visible : Visibility.Collapsed;
+            _win.BtnG8BAdvance.IsEnabled = true;
         }
         BindingEngine.Flush();
     }
@@ -392,7 +424,7 @@ public class G8BWorkbenchController
             Store.MarkDirty();
             int done = Store.PassedCount();
             _win.TopProgressPillText = "八下 " + done + "/21 节";
-            if (_win.G8BStudyProgress != null) { _win.G8BStudyProgress.Text = "累计通过 " + done + " / 21 节"; }
+            UpdateChapterCatalogHeader(sec);
             if (_win.G8BStudyFeedback != null)
             {
                 string extra = (phase == 0 && Store.Observed[sec] != 7) ? " 请看完左侧三组观察再进入迁移题。" : "";
@@ -450,7 +482,9 @@ public class G8BWorkbenchController
         }
         else if (phase == 3)
         {
+            _win.CloseAllLessonOverlays();
             if (sec < 20) { OpenLesson(sec + 1); }
+            else if (_win.Catalog != null) { _win.Catalog.ReturnFromL4ToBook(); }
             else { _win.SwitchRoute(11); }
         }
     }
@@ -470,7 +504,8 @@ public class G8BWorkbenchController
         if (_win.G8BCapSubmit != null) { _win.G8BCapSubmit.Text = card[3]; }
         if (_win.G8BCapInput != null) { _win.G8BCapInput.Text = Store.CapstoneEvidence[index]; }
         if (_win.G8BCapRef != null) { _win.G8BCapRef.Text = ""; }
-        if (_win.G8BCapStatus != null) { _win.G8BCapStatus.Text = Store.CapstoneEvidence[index] == "" ? "未记录" : "已记录；可查看参考自评。"; }
+        if (_win.BtnG8BCapRef != null) { _win.BtnG8BCapRef.IsEnabled = Store.CapstoneEvidence[index] != ""; }
+        if (_win.G8BCapStatus != null) { _win.G8BCapStatus.Text = Store.CapstoneEvidence[index] == "" ? "未记录（先填写观察与结论再保存）" : "已记录；可查看参考自评。"; }
         _win.SyncUnifiedChrome();
         BindingEngine.Flush();
     }
@@ -483,17 +518,23 @@ public class G8BWorkbenchController
         if (idx == 3) { OpenLab(8, 1); return; }
         if (idx == 4) { OpenLab(9, 4); return; }
         if (idx == 5) { OpenLab(10, 1); return; }
-        if (idx == 6) { OpenLab(9, 4); ModeTag = 2; SyncCanvas(); return; }
+        if (idx == 6) { OpenLab(9, 4); ModeTag = 2; DispatchModeCycleCore(); SyncCanvas(); return; }
         if (idx == 7) { OpenLab(8, 2); return; }
-        OpenLab(9, 4);
+        OpenLab(9, 4); ToggleA = true; DispatchToggleACore(); SyncCanvas();
     }
 
     private void SaveCapstone()
     {
         string txt = _win.G8BCapInput != null ? _win.G8BCapInput.Text : "";
-        if (txt == null || txt.Trim().Length == 0) { return; }
+        if (txt == null || txt.Trim().Length == 0)
+        {
+            if (_win.G8BCapStatus != null) { _win.G8BCapStatus.Text = "请先填写你的观察证据与结论，再点击保存。"; }
+            BindingEngine.Flush();
+            return;
+        }
         Store.CapstoneEvidence[_capIdx] = txt.Length > 800 ? txt.Substring(0, 800) : txt;
         Store.MarkDirty();
+        if (_win.BtnG8BCapRef != null) { _win.BtnG8BCapRef.IsEnabled = true; }
         if (_win.G8BCapStatus != null) { _win.G8BCapStatus.Text = "已记录；可查看参考进行自评。"; }
         BindingEngine.Flush();
     }
@@ -545,7 +586,7 @@ public class G8BWorkbenchController
     private void RefreshTutorUi()
     {
         string[] spec = LessonQaCatalog.G8BPredictionSpec(ActiveTag);
-        if (spec != null && spec.Length >= 6)
+        if (spec != null && spec.Length >= 5)
         {
             _win.G8BPredPromptText = spec[0];
             _win.G8BPredALabel = spec[1];
@@ -564,7 +605,7 @@ public class G8BWorkbenchController
         }
         if (_win.G8BTutorMsg != null && !_reverseErrorMode)
         {
-            if (spec == null || spec.Length < 6)
+            if (spec == null || spec.Length < 5)
             {
                 _win.G8BTutorMsg.Text = "已进入 " + CurrentLabTitle() + "。" + BuildControlHint();
             }
@@ -574,7 +615,7 @@ public class G8BWorkbenchController
             }
             else if (_socraticTier == 1) { _win.G8BTutorMsg.Text = spec[3]; }
             else if (_socraticTier == 2) { _win.G8BTutorMsg.Text = spec[4]; }
-            else { _win.G8BTutorMsg.Text = spec[5]; }
+            else { _win.G8BTutorMsg.Text = spec.Length >= 6 ? spec[5] : (spec[4] + " 证据已充分，点击「迁移验收」巩固吧！"); }
         }
     }
 
@@ -597,7 +638,7 @@ public class G8BWorkbenchController
 
     private void HandleFreeInput()
     {
-        string text = _win.G8BStudentInputText;
+        string text = (_win.TxtG8BStudentInput != null && _win.TxtG8BStudentInput.Text != "") ? _win.TxtG8BStudentInput.Text : _win.G8BStudentInputText;
         if (_win.Tutor != null && _win.Tutor.CoreClient != null && text != null && text != "")
         {
             _win.Tutor.CoreClient.RecordNativeTutorOutput(_win.Tutor.CoreClient.BuildTutorInputJson(text, "free_text", _reverseErrorMode));
@@ -615,6 +656,7 @@ public class G8BWorkbenchController
         }
         if (_win.G8BTutorMsg != null) { _win.G8BTutorMsg.Text = msg; }
         _win.G8BStudentInputText = "";
+        if (_win.TxtG8BStudentInput != null) { _win.TxtG8BStudentInput.Text = ""; }
         SyncCanvas();
     }
 
@@ -874,9 +916,20 @@ public class G8BWorkbenchController
             BindingEngine.Flush();
             return;
         }
-        if (Store.Predictions[sec] == 0) { Store.Predictions[sec] = 1; }
+        if (Store.Predictions[sec] == 0)
+        {
+            if (_win.G8BTutorMsg != null) { _win.G8BTutorMsg.Text = "请先在上方完成「课前盲猜」，再点击记录对照证据！"; }
+            BindingEngine.Flush();
+            return;
+        }
         string tag = "A=" + LabPresetsCatalog.Fmt1(ParamA) + ",B=" + LabPresetsCatalog.Fmt1(ParamB) + ",T=" + (ToggleA ? "1" : "0");
         if (Store.RecordA[sec] == "") { Store.RecordA[sec] = tag; }
+        else if (Store.RecordA[sec] == tag)
+        {
+            if (_win.G8BTutorMsg != null) { _win.G8BTutorMsg.Text = "这组参数与第 1 组证据完全相同！请先切换对照条件或调整参数再记录第 2 组。"; }
+            BindingEngine.Flush();
+            return;
+        }
         else { Store.RecordB[sec] = tag; }
         Store.MarkDirty();
         _socraticTier = 3;
@@ -918,6 +971,16 @@ public class G8BWorkbenchController
 
     public void SyncCanvas()
     {
+        // Contextual control visibility (hide dead unused controls per chapter/submode)
+        bool balance = Chapter == 8 && SubMode == 0;
+        bool hasParamA = !balance && !((Chapter == 6 && (SubMode == 1 || SubMode == 3)) || (Chapter == 8 && SubMode == 1) || (Chapter == 9 && SubMode == 4) || (Chapter == 10 && SubMode >= 2));
+        bool hasParamB = !balance && ((Chapter == 6 && SubMode == 2) || (Chapter == 7 && SubMode == 2) || (Chapter == 8 && SubMode == 2) || (Chapter == 9 && SubMode <= 4) || (Chapter == 10 && SubMode == 1));
+        if (_win.G8BAdjustA != null) { _win.G8BAdjustA.Visibility = hasParamA ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.G8BParamALabel != null) { _win.G8BParamALabel.Visibility = hasParamA ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.G8BAdjustB != null) { _win.G8BAdjustB.Visibility = hasParamB ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.G8BParamBLabel != null) { _win.G8BParamBLabel.Visibility = hasParamB ? Visibility.Visible : Visibility.Collapsed; }
+        bool hasToggleB = !((Chapter == 6 && SubMode == 3) || (Chapter == 7 && SubMode == 1) || (Chapter == 8 && SubMode == 1) || (Chapter == 9 && SubMode == 4) || (Chapter == 10 && SubMode >= 2));
+        if (_win.BtnG8BToggleB != null) { _win.BtnG8BToggleB.Visibility = hasToggleB ? Visibility.Visible : Visibility.Collapsed; }
         string prevTag = ActiveTag;
         ActiveTag = CurrentTagForLab();
         if (prevTag != ActiveTag)
@@ -968,12 +1031,12 @@ public class G8BWorkbenchController
         if (_win.G8BParamBLabel != null)
         {
             string lblB = "参数 B：";
-            if (Chapter == 6 && SubMode == 2) { lblB = ToggleB ? "杯壁残液 (mL)：" : "粘附气泡 (cm^3)："; }
+            if (Chapter == 6 && SubMode == 2) { lblB = ToggleB ? "杯壁残液 (mL)：" : "粘附气泡 (cm³)："; }
             else if (Chapter == 7 && SubMode == 2) { lblB = "摩擦因数 μ："; }
             else if (Chapter == 8 && SubMode == 2) { lblB = "初速度 (m/s)："; }
             else if (Chapter == 9 && SubMode == 0) { lblB = "斜面倾角 (°)："; }
             else if (Chapter == 8 && SubMode == 1) { lblB = "参考初速 (m/s)："; }
-            else if (Chapter == 9 && (SubMode == 1 || SubMode == 3 || SubMode == 4)) { lblB = "液密度 (kg/m^3)："; }
+            else if (Chapter == 9 && (SubMode == 1 || SubMode == 3 || SubMode == 4)) { lblB = "液密度 (kg/m³)："; }
             else if (Chapter == 10 && SubMode == 1) { lblB = "棒屑距离 (cm)："; }
             _win.G8BParamBLabel.Text = lblB + (Chapter == 7 && SubMode == 2 ? LabPresetsCatalog.Fmt2(ParamB) : LabPresetsCatalog.Fmt1(ParamB));
         }
@@ -1050,13 +1113,31 @@ public class G8BWorkbenchController
         TransferActive = true;
         _activeQuiz = SpringTransferCatalog.NextSpringTransferItem(ActiveTag, _lastQuizId);
         _lastQuizId = _activeQuiz.ItemId;
-        _win.TransferModalTitle = "八下变式迁移验收 · " + LessonQaCatalog.G8BTagShortCn(ActiveTag);
-        _win.TransferPromptText = _activeQuiz.Prompt;
-        _win.TransferOptALabel = _activeQuiz.OptionA;
-        _win.TransferOptBLabel = _activeQuiz.OptionB;
-        _win.TransferOptCLabel = _activeQuiz.OptionC;
-        _win.TransferFeedbackText = "选择一个选项提交验收：答对消解迷思，答错将提示关联数学前置并轮换变式题。";
+        if (_win.Tutor != null)
+        {
+            _win.Tutor.BindTransferItemToModal(_activeQuiz,
+                "八下变式迁移验收 · " + LessonQaCatalog.G8BTagShortCn(ActiveTag),
+                "请选择 A/B/C/D 提交验收：答对消解迷思，答错显示本项错因并记入四态错题本（可原地重试或换题）。");
+        }
+        else
+        {
+            _win.TransferModalTitle = "八下变式迁移验收 · " + LessonQaCatalog.G8BTagShortCn(ActiveTag);
+            _win.TransferPromptText = _activeQuiz.Prompt;
+            _win.TransferOptALabel = _activeQuiz.OptionA;
+            _win.TransferOptBLabel = _activeQuiz.OptionB;
+            _win.TransferOptCLabel = _activeQuiz.OptionC;
+            _win.TransferOptDLabel = _activeQuiz.OptionD;
+            _win.TransferFeedbackText = "选择一个选项提交验收：答对消解迷思，答错将提示关联数学前置并轮换变式题。";
+        }
         if (_win.PanelTransferModal != null) { _win.PanelTransferModal.Visibility = Visibility.Visible; }
+        BindingEngine.Flush();
+    }
+
+    public void RetryTransferChoice()
+    {
+        if (_win.Tutor != null) { _win.Tutor.SetTransferOptionsEnabled(true); }
+        if (_win.BtnTransferRetry != null) { _win.BtnTransferRetry.Visibility = Visibility.Collapsed; }
+        _win.TransferFeedbackText = "请重新选择正确选项（也可点击「换一道同源题」继续练习）。";
         BindingEngine.Flush();
     }
 
@@ -1067,8 +1148,14 @@ public class G8BWorkbenchController
         if (idx == _activeQuiz.CorrectIndex)
         {
             if (e != null) { e.State = "RESOLVED"; }
-            _win.TransferFeedbackText = "✓ 通过验收！" + _activeQuiz.Explanation;
+            Store.SyncFromBook(Book);
+            WrongVariantEntry selfW = _win.Study.FindWrongItem(_activeQuiz.ItemId);
+            if (selfW != null) { selfW.State = 3; _win.Study.MarkDirty(); }
+            string diagOk = _activeQuiz.DiagnosticFor(idx);
+            _win.TransferFeedbackText = "✓ 通过验收！" + (diagOk != "" ? (diagOk + " ｜ ") : "") + _activeQuiz.Explanation;
             if (_win.G8BTutorMsg != null) { _win.G8BTutorMsg.Text = "恭喜攻克「" + LessonQaCatalog.G8BTagShortCn(_activeQuiz.TargetTag) + "」！已归档至八下迷思本。"; }
+            if (_win.Tutor != null) { _win.Tutor.SetTransferOptionsEnabled(false); }
+            if (_win.BtnTransferRetry != null) { _win.BtnTransferRetry.Visibility = Visibility.Collapsed; }
         }
         else
         {
@@ -1078,8 +1165,17 @@ public class G8BWorkbenchController
                 else { e.State = "ACTIVE"; }
                 e.TriggerCount = e.TriggerCount + 1;
             }
-            _win.TransferFeedbackText = "× 未通过，数学前置提示：" + _activeQuiz.MathProbeCue + " ｜ " + _activeQuiz.Explanation;
-            if (_win.G8BTutorMsg != null) { _win.G8BTutorMsg.Text = "这题踩坑了，记住数学提示：" + _activeQuiz.MathProbeCue + "，回实验台再验证一次！"; }
+            Store.SyncFromBook(Book);
+            string chKey = idx == 0 ? "A" : (idx == 1 ? "B" : (idx == 2 ? "C" : "D"));
+            _win.Study.UpsertWrongItem(_activeQuiz.ItemId, _activeQuiz.PatternId, _activeQuiz.ConceptId,
+                _activeQuiz.TargetTag, "1:" + Chapter + ":" + SubMode, chKey, 0, true);
+            string diagErr = _activeQuiz.DiagnosticFor(idx);
+            // UX-03: do NOT spoil full explanation on wrong choice; allow in-place retry & rotation
+            _win.TransferFeedbackText = "× 未通过（已记入错题本「待补学」）！"
+                + (diagErr != "" ? ("\n【本题错因】" + diagErr) : "")
+                + "\n【提示】" + _activeQuiz.MathProbeCue + "（可点击「原地再试」或「换一道同源题」）";
+            if (_win.G8BTutorMsg != null) { _win.G8BTutorMsg.Text = "这题踩坑了，记住提示：" + _activeQuiz.MathProbeCue + "，回实验台再验证一次！"; }
+            if (_win.BtnTransferRetry != null) { _win.BtnTransferRetry.Visibility = Visibility.Visible; }
         }
         SyncCanvas();
         BindingEngine.Flush();

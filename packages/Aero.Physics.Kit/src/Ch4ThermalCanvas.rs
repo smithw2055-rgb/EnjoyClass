@@ -62,17 +62,17 @@ public class StudioThermalPhaseCanvas : CustomDrawElement
         _colBubbleRim = ParseUtil.ParseColor("#C8D8F7FF");
         _colBubbleCore = ParseUtil.ParseColor("#4084DCF5");
         _colGlint = ParseUtil.ParseColor("#E6FFFFFF");
-        _colCyan = ParseUtil.ParseColor("#FF38D9F5");
-        _colAmber = ParseUtil.ParseColor("#FFF59E38");
-        _colTeal = ParseUtil.ParseColor("#FF2DD4BF");
+        _colCyan = ParseUtil.ParseColor("#FF157A8E");
+        _colAmber = ParseUtil.ParseColor("#FFD97706");
+        _colTeal = ParseUtil.ParseColor("#FF0F8B6C");
         _colFlameOuter = ParseUtil.ParseColor("#E8FF7B24");
         _colFlameInner = ParseUtil.ParseColor("#FFF5C84B");
         _colFlameCore = ParseUtil.ParseColor("#E65CD2FF");
         _colHalo = ParseUtil.ParseColor("#42FF8C2B");
-        _colInk = ParseUtil.ParseColor("#FFE4F4FC");
-        _colMuted = ParseUtil.ParseColor("#FF8DA6BC");
-        _colCardBg = ParseUtil.ParseColor("#DF0E1A28");
-        _colCardBorder = ParseUtil.ParseColor("#FF29425A");
+        _colInk = ParseUtil.ParseColor("#FF1F252B");
+        _colMuted = ParseUtil.ParseColor("#FF5C6670");
+        _colCardBg = ParseUtil.ParseColor("#F2FCFBF7");
+        _colCardBorder = ParseUtil.ParseColor("#FFD8D1C4");
 
         _beadSolid = new RadialGradientBrush(0.46f, 0.46f, 0.30f, 0.27f, 0.70f, 0.70f);
         _beadSolid.AddStop(ParseUtil.ParseColor("#FFE3F7FB"), 0.0f);

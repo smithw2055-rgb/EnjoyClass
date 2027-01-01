@@ -1,102 +1,419 @@
 {
+  "schemaVersion": "2.0",
   "chapterId": 6,
   "items": [
     {
       "id": "tr_ch6_mass_inv_01",
       "targetTag": "M_PROP_MASS_INVARIANT",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch06_01_mass_balance",
+      "examPointId": "phy_ep_06_mass_balance",
+      "explicitG": "g = 10 N/kg",
+      "diagramSpec": null,
       "prompt": "一块质量为 200 g 的橡皮泥被捏成小船形状，又带到太空站失重环境中。此时它的质量是多少？",
       "options": [
-        { "key": "A", "text": "200 g（质量不随形状和位置改变）", "outcome": "pass" },
-        { "key": "B", "text": "0 g（失重后没有质量）", "outcome": "retrigger_tag", "mathGapId": "math_mass_unit_scale" },
-        { "key": "C", "text": "约 100 g（形状变薄质量减小）", "outcome": "retrigger_tag", "mathGapId": "math_mass_unit_scale" }
+        {
+          "key": "A",
+          "text": "0 g（失重后没有质量）",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_mass_unit_scale",
+          "misconceptionTag": "M_PROP_MASS_INVARIANT",
+          "diagnostic": "失重使重力效应消失，但橡皮泥所含物质多少不变，质量绝不为 0。"
+        },
+        {
+          "key": "B",
+          "text": "200 g（质量不随形状和位置改变）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：质量是物体所含物质的多少，不随形状、物态或空间位置改变。"
+        },
+        {
+          "key": "C",
+          "text": "约 100 g（形状变薄质量减小）",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_mass_unit_scale",
+          "misconceptionTag": "M_PROP_MASS_INVARIANT",
+          "diagnostic": "改变形状仅改变外部形态，不会减少内部物质总量。"
+        },
+        {
+          "key": "D",
+          "text": "400 g（空心船形状质量增大）",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_mass_unit_scale",
+          "misconceptionTag": "M_PROP_MASS_INVARIANT",
+          "diagnostic": "捏成船形增大了排水能力但没有增添物质，质量保持 200 g。"
+        }
       ],
       "explanation": "质量是物体所含物质的多少，不随形状、物态或空间位置改变，在太空站仍为 200 g。"
     },
     {
       "id": "tr_ch6_mass_inv_02",
       "targetTag": "M_PROP_MASS_INVARIANT",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch06_01_mass_balance",
+      "examPointId": "phy_ep_06_mass_balance",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "将 1 kg 的冰块完全熔化成水（无蒸发损耗），它的质量与体积如何变化？",
       "options": [
-        { "key": "A", "text": "质量变小，体积变大", "outcome": "retrigger_tag", "mathGapId": "math_mass_unit_scale" },
-        { "key": "B", "text": "质量不变（仍为 1 kg），体积变小", "outcome": "pass" },
-        { "key": "C", "text": "质量和体积都变小", "outcome": "retrigger_tag", "mathGapId": "math_mass_unit_scale" }
+        {
+          "key": "A",
+          "text": "质量变小，体积变大",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_mass_unit_scale",
+          "misconceptionTag": "M_PROP_MASS_INVARIANT",
+          "diagnostic": "冰化水属于物态变化，质量不变；且 ρ_水 > ρ_冰 故体积变小。"
+        },
+        {
+          "key": "B",
+          "text": "质量不变，体积变大",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_mass_unit_scale",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "水结冰体积膨胀，反过来冰熔化成水时体积应当缩小。"
+        },
+        {
+          "key": "C",
+          "text": "质量和体积都变小",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_mass_unit_scale",
+          "misconceptionTag": "M_PROP_MASS_INVARIANT",
+          "diagnostic": "无蒸发损耗时水分子总数不变，质量仍为 1 kg。"
+        },
+        {
+          "key": "D",
+          "text": "质量不变（仍为 1 kg），体积变小",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：质量不随物态改变，水的密度大于冰，故 V = m/ρ 减小。"
+        }
       ],
       "explanation": "物态变化不改变物质多少，因此质量仍为 1 kg；水的密度大于冰，所以体积变小。"
     },
     {
       "id": "tr_ch6_mass_inv_03",
       "targetTag": "M_PROP_MASS_INVARIANT",
-      "prompt": "宇航员把一块 6 kg 的岩石从地球带到月球（月球重力约为地球的 1/6，g 取 10 N/kg）。关于岩石的说法正确的是？",
+      "difficulty": "challenge",
+      "patternId": "phy_pat_ch06_01_mass_balance",
+      "examPointId": "phy_ep_06_mass_balance",
+      "explicitG": "g = 10 N/kg",
+      "diagramSpec": null,
+      "prompt": "宇航员把一块 6 kg 的岩石从地球带到月球（月球重力约为地球的 1/6，取地球 g = 10 N/kg）。关于岩石的说法正确的是？",
       "options": [
-        { "key": "A", "text": "质量变成 1 kg，重力变成 10 N", "outcome": "retrigger_tag", "mathGapId": "math_mass_unit_scale" },
-        { "key": "B", "text": "质量和重力都不变", "outcome": "retrigger_tag", "mathGapId": "math_mass_unit_scale" },
-        { "key": "C", "text": "质量仍为 6 kg，重力减小到约 10 N", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "质量变成 1 kg，重力变成 10 N",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_mass_unit_scale",
+          "misconceptionTag": "M_PROP_MASS_INVARIANT",
+          "diagnostic": "重力减为 1/6，但质量作为固有属性不会跟着减为 1/6。"
+        },
+        {
+          "key": "B",
+          "text": "质量和重力都不变",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_mass_unit_scale",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "忽视了月球表面引力仅为地球 1/6，岩石重力会大幅减小。"
+        },
+        {
+          "key": "C",
+          "text": "质量仍为 6 kg，重力减小到约 10 N",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：质量不变仍为 6 kg；地球重力 60 N，月球重力约 60/6 = 10 N。"
+        },
+        {
+          "key": "D",
+          "text": "质量变成 36 kg，重力变成 60 N",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_mass_unit_scale",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "误将 6 kg 乘以 6 计算，质量不变且重力应变小而非不变。"
+        }
       ],
       "explanation": "质量是固有属性，在月球仍为 6 kg；月球引力约为地球的 1/6，故重力由 60 N 减至约 10 N。"
     },
     {
       "id": "tr_ch6_density_cut_01",
       "targetTag": "M_PROP_DENSITY_FORMULA",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch06_02_density_mv",
+      "examPointId": "phy_ep_06_density_mv",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "一根均匀铁棒密度为 7.9 g/cm³，用锯子将其均分为两段后，每小段铁棒的密度是多少？",
       "options": [
-        { "key": "A", "text": "3.95 g/cm³", "outcome": "retrigger_tag", "mathGapId": "math_linear_slope_density" },
-        { "key": "B", "text": "7.9 g/cm³", "outcome": "pass" },
-        { "key": "C", "text": "15.8 g/cm³", "outcome": "retrigger_tag", "mathGapId": "math_linear_slope_density" }
+        {
+          "key": "A",
+          "text": "7.9 g/cm³",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：均分后 m 和 V 同比例减半，比值 m/V 不变。"
+        },
+        {
+          "key": "B",
+          "text": "3.95 g/cm³",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_linear_slope_density",
+          "misconceptionTag": "M_PROP_DENSITY_FORMULA",
+          "diagnostic": "只看到质量减半，忽略了体积也同时减半。"
+        },
+        {
+          "key": "C",
+          "text": "15.8 g/cm³",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_linear_slope_density",
+          "misconceptionTag": "M_PROP_DENSITY_FORMULA",
+          "diagnostic": "只看到体积减半放在分母，忽略质量分子也同步减半。"
+        },
+        {
+          "key": "D",
+          "text": "7.9 kg/m³",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_linear_slope_density",
+          "misconceptionTag": "UNIT_ERROR",
+          "diagnostic": "单位混淆：7.9 g/cm³ = 7.9×10³ kg/m³，并非 7.9 kg/m³。"
+        }
       ],
       "explanation": "均分后质量减半、体积同时减半，比值 m/V 保持不变，仍为 7.9 g/cm³。"
     },
     {
       "id": "tr_ch6_density_cut_02",
       "targetTag": "M_PROP_DENSITY_FORMULA",
-      "prompt": "在 m-V 图像中，甲物质图线斜率大于乙物质。下列说法正确的是？",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch06_02_density_mv",
+      "examPointId": "phy_ep_06_density_mv",
+      "explicitG": "",
+      "diagramSpec": {
+        "kind": "mv_plot",
+        "params": {
+          "vMax": 30,
+          "mMax": 60,
+          "series": [
+            {
+              "name": "甲",
+              "slope": 2.0,
+              "color": "#38bdf8"
+            },
+            {
+              "name": "乙",
+              "slope": 0.8,
+              "color": "#f59e0b"
+            }
+          ]
+        },
+        "caption": "甲、乙两种物质的 m-V 图像（甲斜率大于乙）"
+      },
+      "prompt": "如图所示，在 m-V 图像中，甲物质图线斜率大于乙物质。下列说法正确的是？",
       "options": [
-        { "key": "A", "text": "甲的密度大于乙的密度", "outcome": "pass" },
-        { "key": "B", "text": "乙的密度一定大于甲", "outcome": "retrigger_tag", "mathGapId": "math_linear_slope_density" },
-        { "key": "C", "text": "质量越大密度就一定越大", "outcome": "retrigger_tag", "mathGapId": "math_linear_slope_density" }
+        {
+          "key": "A",
+          "text": "乙的密度一定大于甲",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_linear_slope_density",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "误将斜率当成 V/m，把 ρ_甲 与 ρ_乙 的大小关系写反。"
+        },
+        {
+          "key": "B",
+          "text": "甲的密度大于乙的密度",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：过原点的 m-V 图线斜率 k = m/V = ρ，故 ρ_甲 > ρ_乙。"
+        },
+        {
+          "key": "C",
+          "text": "质量越大密度就一定越大",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_linear_slope_density",
+          "misconceptionTag": "M_PROP_DENSITY_FORMULA",
+          "diagnostic": "同种物质质量增大时体积同比增大，密度保持恒定。"
+        },
+        {
+          "key": "D",
+          "text": "体积相同时乙的质量更大",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_linear_slope_density",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "读图错位：在横轴取同一体积画竖线，甲图线在上方故甲的质量更大。"
+        }
       ],
       "explanation": "同物质 m-V 图线过原点，斜率 k = m/V = ρ，故斜率越大的甲物质密度越大。"
     },
     {
       "id": "tr_ch6_density_cut_03",
       "targetTag": "M_PROP_DENSITY_FORMULA",
+      "difficulty": "challenge",
+      "patternId": "phy_pat_ch06_02_density_mv",
+      "examPointId": "phy_ep_06_density_mv",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "一瓶氧气用去一半后，瓶内剩余氧气的密度如何变化？",
       "options": [
-        { "key": "A", "text": "不变，因为密度永不改变", "outcome": "retrigger_tag", "mathGapId": "math_linear_slope_density" },
-        { "key": "B", "text": "变为原来的 2 倍", "outcome": "retrigger_tag", "mathGapId": "math_linear_slope_density" },
-        { "key": "C", "text": "变为原来的一半（气体仍充满整个钢瓶，体积不变）", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "不变，因为密度永不改变",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_linear_slope_density",
+          "misconceptionTag": "M_PROP_DENSITY_FORMULA",
+          "diagnostic": "忽略气体能扩散充满整个钢瓶，用去一半时体积 V 仍等于钢瓶容积。"
+        },
+        {
+          "key": "B",
+          "text": "变为原来的一半（气体仍充满整个钢瓶，体积不变）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：m 变为 m/2 而 V 锁死为钢瓶容积，故 ρ = m/V 减半。"
+        },
+        {
+          "key": "C",
+          "text": "变为原来的 2 倍",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_linear_slope_density",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "质量分子减半而体积不变，密度应减半而非加倍。"
+        },
+        {
+          "key": "D",
+          "text": "变为原来的 1/4",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_linear_slope_density",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "错把体积也当成变化了 2 倍，导致密度缩成 1/4。"
+        }
       ],
       "explanation": "固液体切半时 m 与 V 同比例减小；但瓶内气体用去一半后质量减半而体积仍等于钢瓶容积，因此 ρ 减半。"
     },
     {
       "id": "tr_ch6_density_err_01",
       "targetTag": "M_PROP_DENSITY_ERROR",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch06_03_density_error",
+      "examPointId": "phy_ep_06_density_error",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "小明测小石块密度时先用排水法测出体积 V，再捞出带水膜的石块直接放到天平上称出质量 m。算出的密度会怎样？",
       "options": [
-        { "key": "A", "text": "偏小，因为石块变湿", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" },
-        { "key": "B", "text": "偏大，因为水膜使测得质量 m 偏大", "outcome": "pass" },
-        { "key": "C", "text": "完全准确，没有影响", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" }
+        {
+          "key": "A",
+          "text": "偏小，因为石块变湿",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_fraction_error_dir",
+          "misconceptionTag": "M_PROP_DENSITY_ERROR",
+          "diagnostic": "水膜增加的是分子 m_测，分子偏大会使商 ρ 偏大。"
+        },
+        {
+          "key": "B",
+          "text": "偏小，因为捞出带水使 V_测 偏大",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_fraction_error_dir",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "体积是在捞出之前读取的，不受捞出带水的影响。"
+        },
+        {
+          "key": "C",
+          "text": "完全准确，没有影响",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_fraction_error_dir",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "附着水膜质量不可忽略，会造成系统性偏大误差。"
+        },
+        {
+          "key": "D",
+          "text": "偏大，因为水膜使测得质量 m 偏大",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：V_测 准确，表面附着水膜使分子 m_测 偏大，故 ρ_测 偏大。"
+        }
       ],
       "explanation": "先排水再称重时表面附着水使分子 m_测 偏大，而体积 V_测 准确，故 ρ_测 = m_测 / V_测 偏大。"
     },
     {
       "id": "tr_ch6_density_err_02",
       "targetTag": "M_PROP_DENSITY_ERROR",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch06_03_density_error",
+      "examPointId": "phy_ep_06_density_error",
+      "explicitG": "g = 10 N/kg",
+      "diagramSpec": null,
       "prompt": "如果石块质量准确测出为 54 g，但在排水法测体积时有气泡粘在石块表面，量筒测得体积偏大。算出的密度会？",
       "options": [
-        { "key": "A", "text": "偏大", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" },
-        { "key": "B", "text": "不受影响", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" },
-        { "key": "C", "text": "偏小（分母 V 偏大导致商变小）", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "偏大",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_fraction_error_dir",
+          "misconceptionTag": "M_PROP_DENSITY_ERROR",
+          "diagnostic": "混淆了分子分母方向：气泡使分母 V_测 偏大，商 ρ 应偏小。"
+        },
+        {
+          "key": "B",
+          "text": "不受影响",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_fraction_error_dir",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "气泡占据水下额外体积，会直接抬高量筒液面读数。"
+        },
+        {
+          "key": "C",
+          "text": "偏小（分母 V 偏大导致商变小）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：分子 m 准确，分母 V_测 偏大，故 ρ_测 = m / V_测 偏小。"
+        },
+        {
+          "key": "D",
+          "text": "先偏大后偏小",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_fraction_error_dir",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "只要读数时气泡仍在石块表面，误差方向确定为单向偏小。"
+        }
       ],
       "explanation": "气泡占据额外空间使读数 V_测 偏大，分子 m 不变时，ρ_测 = m / V_测 偏小。"
     },
     {
       "id": "tr_ch6_density_err_03",
       "targetTag": "M_PROP_DENSITY_ERROR",
+      "difficulty": "challenge",
+      "patternId": "phy_pat_ch06_03_density_error",
+      "examPointId": "phy_ep_06_density_error",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "测量盐水密度时，先测出空烧杯质量，倒盐水测总质量，再把盐水全部倒入量筒读体积。杯壁残留了少量盐水，则结果如何？",
       "options": [
-        { "key": "A", "text": "偏大（倒出的体积 V 偏小）", "outcome": "pass" },
-        { "key": "B", "text": "偏小（残留盐水导致质量偏小）", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" },
-        { "key": "C", "text": "刚好准确", "outcome": "retrigger_tag", "mathGapId": "math_fraction_error_dir" }
+        {
+          "key": "A",
+          "text": "偏大（倒出的体积 V 偏小）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：分子 m 为倒出前的总盐水质量，而量筒 V_测 少了杯壁残液，故 ρ_测 偏大。"
+        },
+        {
+          "key": "B",
+          "text": "偏小（残留盐水导致质量偏小）",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_fraction_error_dir",
+          "misconceptionTag": "M_PROP_DENSITY_ERROR",
+          "diagnostic": "质量是在倒出前称量的并未变少，变少的是进入量筒的体积 V_测。"
+        },
+        {
+          "key": "C",
+          "text": "刚好准确",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_fraction_error_dir",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "杯壁残留盐水会造成系统性分母偏小，无法相互抵消。"
+        },
+        {
+          "key": "D",
+          "text": "偏小（杯壁残液让密度计沉更深）",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_fraction_error_dir",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "本题使用烧杯与量筒法，不涉及密度计测量原理。"
+        }
       ],
       "explanation": "倒入量筒的盐水少了一部分，分母 V_测 偏小而分子仍为总盐水质量，因此算出的密度偏大。"
     }

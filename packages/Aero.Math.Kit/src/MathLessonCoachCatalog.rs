@@ -50,6 +50,7 @@ public class MathLessonCoachSpec
         t = t.Replace("°", "").Replace("cm", "").Replace("m²", "").Replace("℃", "");
         t = t.Replace("SQRT", "sqrt").Replace("√", "sqrt");
         t = t.Replace("≤", "<=").Replace("≥", ">=").Replace("≠", "!=");
+        t = t.Replace("+-", "±").Replace("+/-", "±").Replace("−", "-");
         t = t.Replace("（", "(").Replace("）", ")");
         return t;
     }
@@ -469,33 +470,34 @@ public class MathLessonCoachSpec
         MathCapstoneModel m = MathCapstoneModel.ById(capstoneId);
         string prompt = "③ 压轴终值/关键解核验";
         string acc = "1";
-        if (capstoneId == 1) { prompt = "③ 核验倍长中线 AD 范围（如 2<AD<7）"; acc = "2<AD<7|2<ad<7"; }
+        if (capstoneId == 1) { prompt = "③ 核验倍长中线 AD 范围"; acc = "2<AD<7|2<ad<7"; }
         else if (capstoneId == 2) { prompt = "③ 核验穿线异侧 DE（AD=7,BE=3，填纯数字）"; acc = "4"; }
         else if (capstoneId == 3) { prompt = "③ 核验角内双对称 △PAB 最小周长（∠MON=30°,OP=6）"; acc = "6"; }
-        else if (capstoneId == 4) { prompt = "③ 核验双向夹逼 x+y=8 的平方根（如 ±2√2）"; acc = "±2√2|±2sqrt(2)|+2√2,-2√2|2√2,-2√2"; }
-        else if (capstoneId == 5) { prompt = "③ 核验矩形对角折叠折痕 EF 长（AB=4,BC=8，如 2√5）"; acc = "2√5|2sqrt(5)|10"; }
-        else if (capstoneId == 6) { prompt = "③ 核验顺时针 K 字旋转点 C 坐标（如 (6,3)）"; acc = "(6,3)|6,3|12"; }
-        else if (capstoneId == 7) { prompt = "③ 核验双车途中相遇时刻 t（小时，如 1.6）"; acc = "1.6|8/5|4.75"; }
-        else if (capstoneId == 8) { prompt = "③ 核验两圆一线 x 轴 4 个横坐标（如 -1,9,-4,7/8）"; acc = "-1,9,-4,7/8|-4,-1,7/8,9|7/8"; }
-        else if (capstoneId == 9) { prompt = "③ 核验失准温度计准确不动点温度（℃ 纯数字）"; acc = "40|30"; }
-        else if (capstoneId == 10) { prompt = "③ 核验统计双图样本容量 n 或估总体人数（90 或 1140）"; acc = "90|1140"; }
-        else if (capstoneId == 11) { prompt = "③ 核验菱形对称最值 AE 长（边长4, 60°，如 2√3）"; acc = "2√3|2sqrt(3)"; }
-        else if (capstoneId == 12) { prompt = "③ 核验含参分式方程无解双分支 m 值（如 1,3）"; acc = "1,3|3,1|1或3|3或1"; }
-        else if (capstoneId == 13) { prompt = "③ 核验第二象限反比例 k 值（S△=3，填带符号数）"; acc = "-6|3"; }
-        else if (capstoneId == 14) { prompt = "③ 核验拆 y 轴所得 S△AOB 精确值（如 5/2 或 2.5）"; acc = "5/2|2.5"; }
-        else if (capstoneId == 15) { prompt = "③ 核验移项平方整体代换终值（x²-2√3x+5，填纯数字）"; acc = "4|-√(-a)|-sqrt(-a)"; }
-        else if (capstoneId == 16) { prompt = "③ 核验韦达定理 x1²+x2² 或 x1²+3x2（填 7 或 8）"; acc = "7|8|m<=1"; }
-        else if (capstoneId == 17) { prompt = "③ 核验同弦圆周角优劣弧双解（如 40,140）"; acc = "40,140|140,40|40或140|140或40|8"; }
-        else if (capstoneId == 18) { prompt = "③ 核验隐圆一箭穿心 CP 最小值（如 √5-1）"; acc = "√5-1|sqrt(5)-1"; }
-        else if (capstoneId == 19) { prompt = "③ 核验双垂直射影 CD 长（AD=4,BD=9，填纯数字）"; acc = "6|4/3"; }
-        else if (capstoneId == 20) { prompt = "③ 核验母子型双直角塔高精确值（如 20√3）"; acc = "20√3|20sqrt(3)"; }
-        else if (capstoneId == 21) { prompt = "③ 核验抛物线铅锤高 △PAB 最大面积（填纯数字）"; acc = "8|(2,6)"; }
+        else if (capstoneId == 4) { prompt = "③ 核验双向夹逼 x+y=8 的平方根"; acc = "±2√2|±2sqrt(2)|+2√2,-2√2|2√2,-2√2"; }
+        else if (capstoneId == 5) { prompt = "③ 核验矩形对角折叠折痕 EF 长（AB=4,BC=8）"; acc = "2√5|2sqrt(5)"; }
+        else if (capstoneId == 6) { prompt = "③ 核验顺时针 K 字旋转点 C 坐标"; acc = "(6,3)|6,3"; }
+        else if (capstoneId == 7) { prompt = "③ 核验双车途中相遇时刻 t（小时）"; acc = "1.6|8/5"; }
+        else if (capstoneId == 8) { prompt = "③ 核验两圆一线 x 轴 4 个横坐标（用逗号分隔）"; acc = "-1,9,-4,7/8"; }
+        else if (capstoneId == 9) { prompt = "③ 核验失准温度计准确不动点温度（℃ 纯数字）"; acc = "40"; }
+        else if (capstoneId == 10) { prompt = "③ 核验统计双图样本容量 n 或估总体人数"; acc = "90|1140"; }
+        else if (capstoneId == 11) { prompt = "③ 核验菱形对称最值 AE 长（边长4, 60°）"; acc = "2√3|2sqrt(3)"; }
+        else if (capstoneId == 12) { prompt = "③ 核验含参分式方程无解双分支 m 值"; acc = "1,3|3,1|1或3|3或1"; }
+        else if (capstoneId == 13) { prompt = "③ 核验第二象限反比例 k 值（S△=3，填带符号数）"; acc = "-6"; }
+        else if (capstoneId == 14) { prompt = "③ 核验拆 y 轴所得 S△AOB 精确值"; acc = "5/2|2.5"; }
+        else if (capstoneId == 15) { prompt = "③ 核验移项平方整体代换终值（x²-2√3x+5，填纯数字）"; acc = "4"; }
+        else if (capstoneId == 16) { prompt = "③ 核验韦达定理 x1²+x2² 或 x1²+3x2"; acc = "7|8"; }
+        else if (capstoneId == 17) { prompt = "③ 核验同弦圆周角优劣弧双解"; acc = "40,140|140,40|40或140|140或40"; }
+        else if (capstoneId == 18) { prompt = "③ 核验隐圆一箭穿心 CP 最小值"; acc = "√5-1|sqrt(5)-1"; }
+        else if (capstoneId == 19) { prompt = "③ 核验双垂直射影 CD 长（AD=4,BD=9，填纯数字）"; acc = "6"; }
+        else if (capstoneId == 20) { prompt = "③ 核验同侧观测的塔高精确值"; acc = "20√3|20sqrt(3)"; }
+        else if (capstoneId == 21) { prompt = "③ 核验抛物线铅锤高 △PAB 最大面积（填纯数字）"; acc = "8"; }
         else if (capstoneId == 22) { prompt = "③ 核验平行四边形无序四点存在性解数（或 D1 坐标）"; acc = "3|(2,-3)|(-4,3)|(4,3)"; }
-        else { prompt = "③ 核验胡不归 PA+½PB 最小值（AB=4,∠=60°，如 2√3）"; acc = "2√3|2sqrt(3)|1"; }
+        else { prompt = "③ 核验胡不归 PA+½PB 最小值（AB=4,∠ABC=30°）"; acc = "2√3|2sqrt(3)"; }
 
+        string hint3 = "第 3 级脚手架：检查所有等量关系/隐含约束是否都已代入，再按 " + prompt + " 的格式独立算出最终结果（已防剧透，不直接给出答案）。";
         return new MathLessonCoachSpec(
             m.ProblemStem, m.StepDecode, m.StepStrategy, m.StepPitfall,
             prompt, acc, m.StepSolution,
-            m.StepDecode + "|" + m.StepStrategy + "|" + m.StepSolution);
+            m.StepDecode + "|" + m.StepStrategy + "|" + hint3);
     }
 }

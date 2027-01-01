@@ -318,19 +318,19 @@ public class MisconceptionBookCanvas : CustomDrawElement
     {
         this.Focusable = true;
         _entries = new MisconceptionBookEntry[0];
-        _colBg = ParseUtil.ParseColor("#FF0F1A29");
-        _colCard = ParseUtil.ParseColor("#FF182535");
-        _colTrack = ParseUtil.ParseColor("#FF132234");
-        _colThumb = ParseUtil.ParseColor("#FF4A6B82");
-        _colInk = ParseUtil.ParseColor("#FFEDF5FF");
-        _colMuted = ParseUtil.ParseColor("#FFB7C7D9");
-        _colBtnFill = ParseUtil.ParseColor("#FF1B3A4E");
-        _colBtnStroke = ParseUtil.ParseColor("#FF53DFED");
-        _colRelapsed = ParseUtil.ParseColor("#FFFB7185");
-        _colActive = ParseUtil.ParseColor("#FFFFB65E");
-        _colVerifying = ParseUtil.ParseColor("#FF53DFED");
-        _colResolved = ParseUtil.ParseColor("#FF4CDCC9");
-        _colUnseen = ParseUtil.ParseColor("#FF3A5066");
+        _colBg = ParseUtil.ParseColor("#FFF6F2E9");
+        _colCard = ParseUtil.ParseColor("#FFFEFDFB");
+        _colTrack = ParseUtil.ParseColor("#FFEAE3D5");
+        _colThumb = ParseUtil.ParseColor("#FFB7B0A4");
+        _colInk = ParseUtil.ParseColor("#FF1F252B");
+        _colMuted = ParseUtil.ParseColor("#FF5C6670");
+        _colBtnFill = ParseUtil.ParseColor("#FFE2F4F7");
+        _colBtnStroke = ParseUtil.ParseColor("#FF157A8E");
+        _colRelapsed = ParseUtil.ParseColor("#FFB63B32");
+        _colActive = ParseUtil.ParseColor("#FFD47E1E");
+        _colVerifying = ParseUtil.ParseColor("#FF1D9CB5");
+        _colResolved = ParseUtil.ParseColor("#FF1EA872");
+        _colUnseen = ParseUtil.ParseColor("#FF4A5560");
     }
 
     public override string GetTypeName()
@@ -520,11 +520,11 @@ public class MisconceptionBookCanvas : CustomDrawElement
         ClampScroll();
 
         dc.FillRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, _colBg);
-        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, ParseUtil.ParseColor("#FF293E54"), 1.0f);
+        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 8.0f, 8.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.0f);
 
         if (_entries.Length == 0)
         {
-            dc.DrawText("当前筛选条件下暂无迷思卡片，可切换「全部 15 项」查看八上完整诊断档案。", 24.0f, 36.0f, w - 48.0f, 24.0f, "Droid Sans Fallback", 13.5f, _colMuted);
+            dc.DrawText("当前筛选条件下暂无迷思卡片，可切换「全部」查看完整诊断档案。", 24.0f, 36.0f, w - 48.0f, 24.0f, "Droid Sans Fallback", 13.5f, _colMuted);
             return;
         }
 
@@ -558,13 +558,13 @@ public class MisconceptionBookCanvas : CustomDrawElement
 
                 // Status pill on top right
                 float pillW = 74.0f;
-                dc.FillRoundedRect(cx + cardW - pillW - 10.0f, cy + 8.0f, pillW, 20.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FF102031"));
+                dc.FillRoundedRect(cx + cardW - pillW - 10.0f, cy + 8.0f, pillW, 20.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FFF4EFE5"));
                 dc.StrokeRoundedRect(cx + cardW - pillW - 10.0f, cy + 8.0f, pillW, 20.0f, 5.0f, 5.0f, accent, 1.0f);
                 dc.DrawText(item.StateLabelCn(), cx + cardW - pillW - 2.0f, cy + 11.0f, pillW - 8.0f, 16.0f, "Droid Sans Fallback", 10.5f, accent);
 
-                // Tag code + counters
-                string meta = item.TagId + " | 触发 " + ("" + item.TriggerCount) + " · 复发 " + ("" + item.RelapseCount);
-                dc.DrawText(meta, cx + 12.0f, cy + 34.0f, cardW - 24.0f, 17.0f, "Droid Sans Fallback", 10.5f, _colInk);
+                // Counters (hide raw internal M_* tag ID from student view)
+                string meta = "触发 " + ("" + item.TriggerCount) + " 次 · 复发 " + ("" + item.RelapseCount) + " 次";
+                dc.DrawText(meta, cx + 12.0f, cy + 34.0f, cardW - 24.0f, 17.0f, "Droid Sans Fallback", 10.5f, _colMuted);
 
                 // Math / physics probe cue (split safely on Chinese punctuation so UTF-8 never breaks and cards never clip)
                 string cuePrefix = item.MathLinkId != "" ? "前置：" : "要点：";
@@ -617,7 +617,7 @@ public class MisconceptionBookCanvas : CustomDrawElement
         }
         else
         {
-            dc.FillRoundedRect(trackX + 1.0f, trackY + 2.0f, 8.0f, trackH - 4.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FF253A4E"));
+            dc.FillRoundedRect(trackX + 1.0f, trackY + 2.0f, 8.0f, trackH - 4.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FFD6CEC0"));
         }
     }
 }

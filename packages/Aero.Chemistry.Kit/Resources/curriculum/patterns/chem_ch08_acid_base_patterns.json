@@ -1,0 +1,776 @@
+{
+  "schemaVersion": "2.0",
+  "subject": "chem",
+  "grade": 9,
+  "semester": "Spring",
+  "chapterId": 8,
+  "chapterName": "常见的酸、碱、盐",
+  "patterns": [
+    {
+      "id": "chem_pat_ch08_01_ph_dilution",
+      "subject": "chem",
+      "chapterId": 8,
+      "title": "pH 标尺测定、湿润试纸误差与浓硫酸稀释安全红线",
+      "examTag": "沪教九下/江苏中考基础必考 · 选择/实验",
+      "frequency": "高频",
+      "scoreRange": "2–4分",
+      "conceptIds": ["chem_acid_ph"],
+      "examPointIds": ["chem_ep_08_ph_dilution"],
+      "misconceptionTags": ["M_CHEM_PH_ACID_STRENGTH", "M_CHEM_CONC_H2SO4_DILUTE"],
+      "triggerKeywords": ["pH 试纸", "润湿", "标准比色卡", "浓硫酸稀释", "敞口久置", "溶质质量分数"],
+      "modelStrategy": "pH < 7 显酸性（越小酸性越强），pH > 7 显碱性（越大碱性越强）；广泛 pH 试纸干燥使用读整数，先润湿相当于稀释待测液（酸偏大、碱偏小、中性不变）；稀释浓硫酸严守“酸入水、沿器壁、慢慢倒、不断搅”。",
+      "commonTraps": [
+        "误认为 pH 数值越大酸性越强，或把中性润湿误判为偏大/偏小",
+        "广泛 pH 试纸读出小数（如 3.5）或直接整张浸入待测液污染试剂",
+        "混淆浓盐酸（挥发性，m↓、w↓）与浓硫酸（吸水性，m↑、w↓）敞口放置变化"
+      ],
+      "scoringPoints": [
+        "明确湿润试纸稀释效应：测酸偏大、测碱偏小、测中性不变（2分）",
+        "写出“浓硫酸沿烧杯壁慢慢注入水中并用玻璃棒不断搅拌”规范表述（1分）",
+        "准确区分挥发性与吸水性对质量及 w 的影响（1分）"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 8,
+        "subMode": 0,
+        "labId": "chem_ch08_ph_indicator",
+        "label": "返回九下 8.1 pH 试纸与浓硫酸稀释实验台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "chem_pat_ch08_01_v1",
+          "tier": "basic",
+          "stem": "室温下用蒸馏水润湿的广泛 pH 试纸分别测定稀盐酸（pH = 2）和氢氧化钠溶液（pH = 12）的 pH，测得结果分别为：",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "测稀盐酸偏大（> 2），测氢氧化钠偏小（< 12）",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！润湿试纸相当于加水稀释：酸性减弱 pH 变大趋近 7；碱性减弱 pH 变小趋近 7。"
+            },
+            {
+              "key": "B",
+              "text": "两者测得结果都偏小",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_PH_ACID_STRENGTH",
+              "diagnostic": "误把稀释等同于 pH 减小！稀释酸时酸性变弱，pH 是增大而不是减小。"
+            },
+            {
+              "key": "C",
+              "text": "测稀盐酸偏小（< 2），测氢氧化钠偏大（> 12）",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "方向完全写反！加水稀释只会让酸碱性变弱向中性 7 靠拢，不会变得更酸或更碱。"
+            },
+            {
+              "key": "D",
+              "text": "润湿试纸对酸碱测量结果完全没有影响",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_PH_ACID_STRENGTH",
+              "diagnostic": "只有测中性溶液（pH = 7）时润湿无影响；测酸或碱必然产生稀释误差。"
+            }
+          ],
+          "solutionSummary": "润湿试纸即加水稀释：稀盐酸被稀释后酸性减弱、pH 偏大（仍 < 7）；NaOH 被稀释后碱性减弱、pH 偏小（仍 > 7）。",
+          "scoringPoints": ["指出润湿相当于稀释（1分）", "正确判断酸偏大、碱偏小（1分）"]
+        },
+        {
+          "id": "chem_pat_ch08_01_v2",
+          "tier": "medium",
+          "stem": "如图所示为实验室稀释浓硫酸的操作装置图。下列关于稀释浓硫酸与测定 pH 的说法，完全正确的是：",
+          "diagramSpec": {
+            "kind": "chem_apparatus",
+            "params": {
+              "setup": "dilution",
+              "labels": ["浓硫酸沿烧杯壁慢慢注入水中", "玻璃棒不断搅拌散热", "严禁水入酸", "严禁量筒稀释"]
+            },
+            "caption": "浓硫酸稀释规范操作装置图（酸入水、沿器壁、不断搅拌）"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "将水沿烧杯壁慢慢倒入浓硫酸中并用玻璃棒搅拌",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_CONC_H2SO4_DILUTE",
+              "diagnostic": "绝对安全红线错误！浓硫酸密度大于水且溶水强放热，水入酸会让水浮于表面局部沸腾飞溅伤人。"
+            },
+            {
+              "key": "B",
+              "text": "在量筒内先加适量水再倒入浓硫酸，以节省烧杯清洗",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_CONC_H2SO4_DILUTE",
+              "diagnostic": "量筒只能用于量取液体体积，绝不能作稀释或反应容器，受热易破裂且破坏刻度精度。"
+            },
+            {
+              "key": "C",
+              "text": "将浓硫酸沿烧杯壁慢慢注入水中，并用玻璃棒不断搅拌加速散热",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！“酸入水、沿器壁、慢慢倒、不断搅”利用水的比热容大并及时散去溶解热，防止沸腾飞溅。"
+            },
+            {
+              "key": "D",
+              "text": "用洁净干燥玻璃棒蘸取稀释后溶液滴到干燥广泛 pH 试纸上，读出 pH = 1.5",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_PH_ACID_STRENGTH",
+              "diagnostic": "前半句操作规范，但广泛 pH 试纸只能与标准比色卡对照读出整数，绝不能读出 1.5 这类小数！"
+            }
+          ],
+          "solutionSummary": "稀释浓硫酸必须将浓硫酸沿烧杯壁慢慢注入水中并不断搅拌，严禁水入酸或在量筒中稀释；广泛 pH 试纸读数为整数。",
+          "scoringPoints": ["明确酸入水与不断搅拌散热（2分）", "识别量筒禁稀释与广泛 pH 试纸读整数（1分）"]
+        },
+        {
+          "id": "chem_pat_ch08_01_v3",
+          "tier": "challenge",
+          "stem": "将浓盐酸与浓硫酸两瓶试剂分别敞口久置于空气中，关于它们溶液质量、溶质质量与溶质质量分数的变化趋势，判断正确的是：",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "两者溶液质量均增大，溶质质量分数均变小",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_CONC_H2SO4_DILUTE",
+              "diagnostic": "混淆了挥发与吸水！浓盐酸敞口挥发出 HCl 气体产生白雾，溶液总质量是减小的。"
+            },
+            {
+              "key": "B",
+              "text": "浓盐酸溶质减少（质量减小、w 减小）；浓硫酸吸水溶剂增多（质量增大、w 增大）",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "浓硫酸吸水使分母（溶剂）增大而分子（溶质）不变，溶质质量分数 w 必然减小而非增大！"
+            },
+            {
+              "key": "C",
+              "text": "两者溶质质量分数均不变，只是体积发生改变",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_CONC_H2SO4_DILUTE",
+              "diagnostic": "均会变小：浓盐酸是“溶质减小、溶剂不变”，浓硫酸是“溶质不变、溶剂增多”，两者均导致 w 减小。"
+            },
+            {
+              "key": "D",
+              "text": "浓盐酸因挥发致溶液质量与 w 均减小；浓硫酸因吸水致溶液质量增大而 w 减小",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！浓盐酸挥发性（分子减小→质量↓、w↓）；浓硫酸吸水性（分母增大→质量↑、w↓）。"
+            }
+          ],
+          "solutionSummary": "浓盐酸具挥发性（m_质↓、m_液↓、w↓），浓硫酸具吸水性（m_剂↑、m_液↑、w↓），故敞口久置两者溶质质量分数均变小，须密封保存。",
+          "scoringPoints": ["浓盐酸挥发：m_质↓、m_液↓、w↓（2分）", "浓硫酸吸水：m_剂↑、m_液↑、w↓（2分）"]
+        }
+      ]
+    },
+    {
+      "id": "chem_pat_ch08_02_neutralization_curve",
+      "subject": "chem",
+      "chapterId": 8,
+      "title": "中和反应数字化 pH/温度曲线取证与过量溶质判定",
+      "examTag": "江苏中考实验与图像压轴 · 选择/探究",
+      "frequency": "压轴",
+      "scoreRange": "4–6分",
+      "conceptIds": ["chem_acid_base_neutral"],
+      "examPointIds": ["chem_ep_08_neutralization_curve"],
+      "misconceptionTags": ["M_CHEM_NEUTRAL_NO_SIGN"],
+      "triggerKeywords": ["pH 曲线", "温度曲线", "无明显现象", "中和反应", "恰好完全反应", "过量溶质"],
+      "modelStrategy": "读酸碱滴定曲线四步法：先看起点 pH（<7 为向酸滴碱，>7 为向碱滴酸）→ 锁拐点 pH = 7（恰好完全中和，与放热温度最高峰对齐）→ 写微观实质 H⁺ + OH⁻ == H₂O → 按左右区间判定溶质（绝不同时存在酸和碱）。",
+      "commonTraps": [
+        "看到“生成盐和水”就武断判定是中和反应（忽略 CO₂+NaOH、Fe₂O₃+HCl 等反例）",
+        "把中和反应误判为吸热反应，或看反滴加方向",
+        "过量阶段只写生成物 NaCl 而漏写过量的反应物 HCl 或 NaOH"
+      ],
+      "scoringPoints": [
+        "由起点 pH 判定滴加顺序并对齐温度最高峰 pH = 7（2分）",
+        "准确写出中和反应微观实质 H⁺ + OH⁻ == H₂O（1分）",
+        "正确写出过量区间溶质组成并配平化学方程式（2分）"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 8,
+        "subMode": 1,
+        "labId": "chem_ch08_neutralization",
+        "label": "返回九下 8.2 中和滴定数字化传感实验台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "chem_pat_ch08_02_v1",
+          "tier": "basic",
+          "stem": "“凡是生成盐和水的反应一定是中和反应。”下列关于该说法的判断及反例完全正确的是：",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "不正确，例如 CO₂ + 2NaOH == Na₂CO₃ + H₂O 或 Fe₂O₃ + 6HCl == 2FeCl₃ + 3H₂O 均非酸与碱作用",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！中和反应严格限定为“酸与碱作用生成盐和水”；非金属氧化物+碱、金属氧化物+酸虽生成盐和水但不属中和反应。"
+            },
+            {
+              "key": "B",
+              "text": "完全正确，盐和水是中和反应的唯一判定标志",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_NEUTRAL_NO_SIGN",
+              "diagnostic": "以偏概全！定义要求反应物必须是“酸和碱”，只看生成物会误纳氧化物与酸/碱的反应。"
+            },
+            {
+              "key": "C",
+              "text": "不正确，因为中和反应只生成盐不生成水",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_NEUTRAL_NO_SIGN",
+              "diagnostic": "中和反应的微观实质正是 H⁺ 与 OH⁻ 结合成水分子（H⁺ + OH⁻ == H₂O），必然生成水。"
+            },
+            {
+              "key": "D",
+              "text": "不正确，例如 CaCO₃ + 2HCl == CaCl₂ + H₂O + CO₂↑ 是中和反应",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_NA2CO3_ALKALI",
+              "diagnostic": "CaCO₃ 是盐不是碱，且产生了 CO₂ 气体；它属于复分解反应中的盐+酸反应，并非中和反应。"
+            }
+          ],
+          "solutionSummary": "中和反应特指酸与碱作用生成盐和水的反应。CO₂ + 2NaOH == Na₂CO₃ + H₂O 与 Fe₂O₃ + 6HCl == 2FeCl₃ + 3H₂O 均生成盐和水但不属中和反应。",
+          "scoringPoints": ["否定命题（1分）", "给出正确反例并配平（1分）"]
+        },
+        {
+          "id": "chem_pat_ch08_02_v2",
+          "tier": "medium",
+          "stem": "如图所示，向 40 g 溶质质量分数为 10% 的氢氧化钠溶液（滴有酚酞）中逐滴加入溶质质量分数为 7.3% 的稀盐酸，用传感器监测 pH 与温度变化曲线（NaOH + HCl == NaCl + H₂O；Na-23, O-16, H-1, Cl-35.5）。关于图中恰好完全中和点 M 的判断正确的是：",
+          "diagramSpec": {
+            "kind": "chem_curve",
+            "params": {
+              "curveType": "ph_temp_titration",
+              "xLabel": "加入 7.3% 稀盐酸质量 / g",
+              "yLabel": "pH / 温度(℃)",
+              "series": [
+                { "name": "pH", "start": 13.5, "mid": 7.0, "end": 1.8 },
+                { "name": "温度", "start": 25.0, "peak": 29.8, "end": 27.2 }
+              ],
+              "keyPoints": [{ "label": "M(50g, pH=7.0, 温度峰值)", "x": 50, "y": 7.0 }]
+            },
+            "caption": "向 40 g 10% NaOH 溶液中逐滴加入 7.3% 稀盐酸的 pH 与温度双传感曲线"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "恰好完全反应时加入稀盐酸 40 g，此时温度最低",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "未按质量比计算！40 g 10% NaOH 含溶质 4.0 g，按 40:36.5 需 HCl 3.65 g，对应 7.3% 稀盐酸 50 g；且中和放热应为温度最高点。"
+            },
+            {
+              "key": "B",
+              "text": "加入稀盐酸 50 g 时 pH = 7、酚酞由红褪无色、温度达最高峰，此时溶质仅有 NaCl",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！4.0 g NaOH 恰好消耗 3.65 g HCl（即 50 g 7.3% 稀盐酸），恰好中和时 pH=7、温度达峰值，微观实质 H⁺ + OH⁻ == H₂O。"
+            },
+            {
+              "key": "C",
+              "text": "加入稀盐酸 60 g 时溶液呈红色，溶质为 NaCl、NaOH 和 HCl",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_NEUTRAL_NO_SIGN",
+              "diagnostic": "酸碱不能共存！60 g 稀盐酸已过量（>50 g），溶液显酸性（酚酞无色），溶质只能为 NaCl 和 HCl。"
+            },
+            {
+              "key": "D",
+              "text": "整个反应过程中溶液温度持续下降，证明中和反应吸热",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "中和反应是放热反应！温度先升至恰好中和点 M 达峰值，之后过量冷酸稀释散热才缓缓回落。"
+            }
+          ],
+          "solutionSummary": "m(NaOH) = 40 g × 10% = 4.0 g；由 NaOH(40) + HCl(36.5) == NaCl(58.5) + H₂O(18) 得需 m(HCl) = 3.65 g，需稀盐酸质量 = 3.65 g / 7.3% = 50 g。此时 pH = 7，温度达峰值，溶质仅 NaCl。",
+          "scoringPoints": ["算出 m(NaOH)=4.0 g 及所需稀盐酸 50 g（2分）", "确认温度最高峰对齐 pH=7 且溶质仅 NaCl（1分）"]
+        },
+        {
+          "id": "chem_pat_ch08_02_v3",
+          "tier": "challenge",
+          "stem": "沿用上题（40 g 10% NaOH 溶液 + 7.3% 稀盐酸），当加入稀盐酸达到 50 g 恰好完全反应时所得溶液中 NaCl 的溶质质量分数，以及继续加至 60 g 时溶液中的溶质成分分别是：",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "6.5%；溶质为 NaCl 和 NaOH",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "质量分数 6.5% 计算正确，但 60 g > 50 g 时稀盐酸过量（不是 NaOH 过量），溶质应为 NaCl 和 HCl！"
+            },
+            {
+              "key": "B",
+              "text": "5.85%；溶质为 NaCl 和 HCl",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "把生成 NaCl 的质量 5.85 g 当作质量分数，忘记除以反应后总溶液质量 40 g + 50 g = 90 g！"
+            },
+            {
+              "key": "C",
+              "text": "6.5%；溶质为 NaCl 和 HCl",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！m(NaCl) = 5.85 g，总溶液质量 = 40 + 50 = 90 g，w = 5.85/90 × 100% = 6.5%；加至 60 g 时 HCl 过量，溶质为 NaCl 和 HCl。"
+            },
+            {
+              "key": "D",
+              "text": "11.7%；溶质为 NaCl",
+              "outcome": "fail",
+              "misconceptionTag": "UNIT_ERROR",
+              "diagnostic": "分母漏加 40 g NaOH 溶液质量（错算成 5.85/50 = 11.7%），且 60 g 时漏写了过量的 HCl。"
+            }
+          ],
+          "solutionSummary": "恰好反应时 m(NaCl) = 5.85 g，m_液 = 40 g + 50 g = 90 g，故 w(NaCl) = 5.85/90 × 100% = 6.5%。加入 60 g 稀盐酸时 HCl 过量，溶液中溶质为 NaCl 和 HCl。",
+          "scoringPoints": ["算出 m(NaCl)=5.85 g 与总质量 90 g（2分）", "求出 w(NaCl)=6.5%（1分）", "准确给出 60 g 过量态溶质 NaCl、HCl（1分）"]
+        }
+      ]
+    },
+    {
+      "id": "chem_pat_ch08_03_soda_classification",
+      "subject": "chem",
+      "chapterId": 8,
+      "title": "常见酸碱盐俗名、化学式与物质类别辨析（纯碱非碱）",
+      "examTag": "沪教九下/江苏中考选择高频 · 易混概念",
+      "frequency": "高频",
+      "scoreRange": "2–4分",
+      "conceptIds": ["chem_salt_metathesis"],
+      "examPointIds": ["chem_ep_08_soda_classification"],
+      "misconceptionTags": ["M_CHEM_NA2CO3_ALKALI"],
+      "triggerKeywords": ["纯碱", "烧碱", "熟石灰", "小苏打", "水溶液显碱性", "物质类别"],
+      "modelStrategy": "按“离子组成”而非“俗名/酸碱性”分类：碱电离出的阴离子全部为 OH⁻（NaOH、Ca(OH)₂）；盐由金属离子（或 NH₄⁺）和酸根离子构成（Na₂CO₃、NaHCO₃ 虽显碱性仍严格属盐）。",
+      "commonTraps": [
+        "因纯碱名字带“碱”且酚酞变红而误归为碱类",
+        "混淆烧碱（NaOH）、纯碱/苏打（Na₂CO₃）、小苏打（NaHCO₃）与熟石灰（Ca(OH)₂）",
+        "误认为酸碱盐反应后溶液呈碱性就一定是碱过量（可能是 Na₂CO₃）"
+      ],
+      "scoringPoints": [
+        "准确区分 NaOH（烧碱/碱）、Na₂CO₃（纯碱/盐）、NaHCO₃（小苏打/盐）（2分）",
+        "能从离子组成解释纯碱显碱性但属盐非碱（1分）"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 8,
+        "subMode": 2,
+        "labId": "chem_ch08_metathesis_purify",
+        "label": "返回九下 8.3 盐类性质与除杂实验台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "chem_pat_ch08_03_v1",
+          "tier": "basic",
+          "stem": "下列常见物质的俗名、化学式与物质类别完全匹配的一组是：",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "纯碱 — NaOH — 碱",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_NA2CO3_ALKALI",
+              "diagnostic": "俗名与化学式错位！NaOH 的俗名是烧碱/火碱/苛性钠，纯碱是 Na₂CO₃。"
+            },
+            {
+              "key": "B",
+              "text": "熟石灰 — Ca(OH)₂ — 碱；纯碱 — Na₂CO₃ — 盐",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！熟石灰 Ca(OH)₂ 含 OH⁻ 属碱；纯碱 Na₂CO₃ 由 Na⁺ 与 CO₃²⁻ 构成，属盐非碱。"
+            },
+            {
+              "key": "C",
+              "text": "烧碱 — Na₂CO₃ — 碱",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_NA2CO3_ALKALI",
+              "diagnostic": "双重错误：Na₂CO₃ 俗名纯碱而非烧碱，类别为盐而非碱。"
+            },
+            {
+              "key": "D",
+              "text": "小苏打 — NaHCO₃ — 碱",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_NA2CO3_ALKALI",
+              "diagnostic": "化学式与俗名对应正确，但 NaHCO₃ 由 Na⁺ 和 HCO₃⁻ 构成，属于盐类而非碱类。"
+            }
+          ],
+          "solutionSummary": "烧碱=NaOH（碱），熟石灰=Ca(OH)₂（碱），纯碱/苏打=Na₂CO₃（盐），小苏打=NaHCO₃（盐）。",
+          "scoringPoints": ["准确对应俗名与化学式（1分）", "纯碱/小苏打归为盐（1分）"]
+        },
+        {
+          "id": "chem_pat_ch08_03_v2",
+          "tier": "medium",
+          "stem": "纯碱（Na₂CO₃）水溶液能使无色酚酞溶液变红，关于纯碱性质与用途的说法正确的是：",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "能使酚酞变红说明纯碱溶液 pH < 7，按组成属于碱",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_NA2CO3_ALKALI",
+              "diagnostic": "双重错误：酚酞变红说明 pH > 7（显碱性），且 Na₂CO₃ 由 Na⁺ 和 CO₃²⁻ 构成，属于盐。"
+            },
+            {
+              "key": "B",
+              "text": "纯碱与稀盐酸反应只生成 NaCl 和 H₂O，属于中和反应",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_NEUTRAL_NO_SIGN",
+              "diagnostic": "漏掉了气体产物！方程式为 Na₂CO₃ + 2HCl == 2NaCl + H₂O + CO₂↑，且纯碱是盐不是碱，不属中和反应。"
+            },
+            {
+              "key": "C",
+              "text": "纯碱可代替熟石灰，直接与铵态氮肥 NH₄Cl 混合施用以提高肥效",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "错误！显碱性的 Na₂CO₃ 或 Ca(OH)₂ 与铵态氮肥混施均会放出 NH₃ 导致氮元素流失、肥效下降。"
+            },
+            {
+              "key": "D",
+              "text": "能使酚酞变红且 pH > 7，但由 Na⁺ 和 CO₃²⁻ 构成，属于显碱性的盐",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！“水溶液显碱性”范围广（含碱和部分盐），而“碱”要求电离出的阴离子全部为 OH⁻。"
+            }
+          ],
+          "solutionSummary": "纯碱水溶液 pH > 7 使酚酞变红，但按组成属盐非碱；与稀盐酸反应产生 CO₂↑；不可与铵态氮肥混施。",
+          "scoringPoints": ["明确纯碱为显碱性的盐（1分）", "掌握与稀盐酸反应产 CO₂↑（1分）"]
+        },
+        {
+          "id": "chem_pat_ch08_03_v3",
+          "tier": "challenge",
+          "stem": "下列关于“溶液显碱性、碱、中和反应与铵盐”四个易混概念的逻辑推理，完全正确的是：",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "某溶液能使酚酞变红，则该溶液中一定含有 NaOH 或 Ca(OH)₂",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_NA2CO3_ALKALI",
+              "diagnostic": "推理过于绝对！纯碱 Na₂CO₃ 等显碱性的盐溶液同样能使无色酚酞溶液变红。"
+            },
+            {
+              "key": "B",
+              "text": "某化肥与熟石灰混合研磨放出刺激性氨气，则该化肥一定属于铵态氮肥",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！如 2NH₄Cl + Ca(OH)₂ ==(△)== CaCl₂ + 2H₂O + 2NH₃↑，NH₄⁺ 遇 OH⁻ 放出的 NH₃ 是铵态氮肥的专属检验判据。"
+            },
+            {
+              "key": "C",
+              "text": "碱的溶液都能使酚酞变红，所以所有碱（如 Cu(OH)₂）都能使酚酞变红",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "忽略了溶解性前提！Cu(OH)₂、Fe(OH)₃、Mg(OH)₂ 等难溶性碱在水中不电离出足够 OH⁻，不能使酚酞变红。"
+            },
+            {
+              "key": "D",
+              "text": "酸与盐反应一定放出气体，碱与盐反应一定生成沉淀",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_METATHESIS_COND",
+              "diagnostic": "反例：BaCl₂ + H₂SO₄ == BaSO₄↓ + 2HCl 生成的是沉淀而非气体；NaOH + NH₄Cl 加热生成的是气体而非沉淀。"
+            }
+          ],
+          "solutionSummary": "判断逻辑推理题必找反例：显碱性≠碱（反例 Na₂CO₃）；碱≠全可溶（反例 Cu(OH)₂）；NH₄⁺ 与熟石灰研磨放刺激性气味 NH₃ 可确证铵态氮肥。",
+          "scoringPoints": ["识别 Na₂CO₃ 与难溶碱反例（2分）", "掌握 NH₄⁺ + 熟石灰放 NH₃ 的检验判据（2分）"]
+        }
+      ]
+    },
+    {
+      "id": "chem_pat_ch08_04_metathesis_purify",
+      "subject": "chem",
+      "chapterId": 8,
+      "title": "复分解反应条件、离子共存与除杂三红线",
+      "examTag": "江苏中考核心高频 · 选择/填空",
+      "frequency": "高频",
+      "scoreRange": "3–6分",
+      "conceptIds": ["chem_salt_metathesis"],
+      "examPointIds": ["chem_ep_08_metathesis_purify"],
+      "misconceptionTags": ["M_CHEM_METATHESIS_COND", "M_CHEM_PURIFY_NEW_IMPURITY"],
+      "triggerKeywords": ["复分解反应", "沉淀/气体/水", "离子共存", "除去少量杂质", "不增不减易分离"],
+      "modelStrategy": "复分解反应发生必须满足“生成沉淀 ↓、气体 ↑ 或水 H₂O 之一”（交换离子后自由离子数减少）；除杂严格遵守三红线：不增新杂、不减主成分、易分离复原。",
+      "commonTraps": [
+        "认为任意两种盐溶液混在一起都能交换离子发生复分解反应（如 NaCl + KNO₃ 不反应）",
+        "除 NaCl 中 Na₂CO₃ 误选稀硫酸（引新杂 Na₂SO₄）或 AgNO₃（耗主料 NaCl）",
+        "漏判 BaSO₄ 和 AgCl 不溶于稀硝酸、其余常见沉淀（CaCO₃/BaCO₃/Cu(OH)₂/Mg(OH)₂）均溶于稀酸"
+      ],
+      "scoringPoints": [
+        "正确写出沉淀 ↓ 或气体 ↑ 符号并配平复分解方程式（2分）",
+        "用“不增、不减、易分离”三条原则逐项筛除错误除杂试剂（2分）"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 8,
+        "subMode": 2,
+        "labId": "chem_ch08_metathesis_purify",
+        "label": "返回九下 8.3 复分解矩阵与除杂红线台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "chem_pat_ch08_04_v1",
+          "tier": "basic",
+          "stem": "下列各组物质在溶液中混合，能够发生复分解反应且生成蓝色絮状沉淀的是：",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "NaCl 溶液和 KNO₃ 溶液",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_METATHESIS_COND",
+              "diagnostic": "假设交换离子得 KCl 和 NaNO₃，二者均可溶且无气体或水生成，不满足复分解条件，不反应。"
+            },
+            {
+              "key": "B",
+              "text": "Cu(OH)₂ 和 Na₂SO₄ 溶液",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_METATHESIS_COND",
+              "diagnostic": "Cu(OH)₂ 是难溶性碱，不能与可溶性盐 Na₂SO₄ 发生复分解反应（逆反应不成立）。"
+            },
+            {
+              "key": "C",
+              "text": "2NaOH + CuSO₄ == Cu(OH)₂↓ + Na₂SO₄（NaOH 溶液与 CuSO₄ 溶液）",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！反应物均可溶，交换离子生成难溶性蓝色絮状沉淀 Cu(OH)₂↓，严格配平！"
+            },
+            {
+              "key": "D",
+              "text": "BaCl₂ 溶液和 Na₂SO₄ 溶液",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "能发生复分解反应（BaCl₂ + Na₂SO₄ == BaSO₄↓ + 2NaCl），但生成的是白色沉淀而非题目要求的蓝色沉淀！"
+            }
+          ],
+          "solutionSummary": "复分解反应要求有沉淀 ↓、气体 ↑ 或水生成：2NaOH + CuSO₄ == Cu(OH)₂↓（蓝色絮状沉淀）+ Na₂SO₄。",
+          "scoringPoints": ["确认反应物均可溶（1分）", "准确识别 Cu(OH)₂↓ 蓝色沉淀并配平（1分）"]
+        },
+        {
+          "id": "chem_pat_ch08_04_v2",
+          "tier": "medium",
+          "stem": "除去 NaCl 溶液中混有的少量 Na₂CO₃ 杂质，既满足“不增新杂”又满足“不减主料”的最佳除杂试剂是：",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "过量稀硫酸（H₂SO₄）",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_PURIFY_NEW_IMPURITY",
+              "diagnostic": "违反“不增”红线！Na₂CO₃ + H₂SO₄ == Na₂SO₄ + H₂O + CO₂↑，引入了难以除去的新杂质 Na₂SO₄。"
+            },
+            {
+              "key": "B",
+              "text": "适量硝酸银溶液（AgNO₃）",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_PURIFY_NEW_IMPURITY",
+              "diagnostic": "违反“不减”与“不增”双红线！AgNO₃ 会与主成分 NaCl 反应生成 AgCl↓ 并引入新杂质 NaNO₃。"
+            },
+            {
+              "key": "C",
+              "text": "适量氢氧化钙溶液（Ca(OH)₂）",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_PURIFY_NEW_IMPURITY",
+              "diagnostic": "违反“不增”红线！Na₂CO₃ + Ca(OH)₂ == CaCO₃↓ + 2NaOH，引入了新杂质 NaOH！"
+            },
+            {
+              "key": "D",
+              "text": "适量稀盐酸（HCl）",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！Na₂CO₃ + 2HCl == 2NaCl + H₂O + CO₂↑，杂质直接转化为目标物 NaCl、水和逸出气体 CO₂，不增不减！"
+            }
+          ],
+          "solutionSummary": "除 NaCl(Na₂CO₃) 选适量稀盐酸：Na₂CO₃ + 2HCl == 2NaCl + H₂O + CO₂↑，产物仅目标溶质、水与气体，无新杂质残留。",
+          "scoringPoints": ["写出正确方程式与 CO₂↑（1分）", "用不增不减原则排除其余三项（2分）"]
+        },
+        {
+          "id": "chem_pat_ch08_04_v3",
+          "tier": "challenge",
+          "stem": "欲在 pH = 1 的强酸性无色溶液中同时存在下列某组离子，能够大量共存且满足“无色 + 强酸”双条件的一组是：",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "Na⁺、K⁺、SO₄²⁻、NO₃⁻",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！四者均无色，相互间及与强酸中的 H⁺ 均不生成沉淀 ↓、气体 ↑ 或水，可大量共存！"
+            },
+            {
+              "key": "B",
+              "text": "Na⁺、K⁺、CO₃²⁻、Cl⁻",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_METATHESIS_COND",
+              "diagnostic": "漏看隐含条件“pH = 1 含大量 H⁺”！CO₃²⁻ 与 H⁺ 反应放出 CO₂↑ 气体，不能共存。"
+            },
+            {
+              "key": "C",
+              "text": "Cu²⁺、Mg²⁺、Cl⁻、NO₃⁻",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "离子间不反应，但漏看了“无色”隐含条件！Cu²⁺ 在溶液中显蓝色。"
+            },
+            {
+              "key": "D",
+              "text": "Ba²⁺、Na⁺、SO₄²⁻、Cl⁻",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_METATHESIS_COND",
+              "diagnostic": "Ba²⁺ 与 SO₄²⁻ 结合生成不溶于稀酸的白色沉淀 BaSO₄↓，无法共存。"
+            }
+          ],
+          "solutionSummary": "强酸性(含 H⁺)+无色双门槛：CO₃²⁻ 与 H⁺ 反应产气，Cu²⁺ 呈蓝色，Ba²⁺ 与 SO₄²⁻ 生成 BaSO₄↓；仅 Na⁺、K⁺、SO₄²⁻、NO₃⁻ 无色且无沉淀/气体/水生成。",
+          "scoringPoints": ["识别 pH=1 隐含大量 H⁺（1分）", "识别无色条件淘汰 Cu²⁺（1分）", "筛除 CO₃²⁻ 与 Ba²⁺+SO₄²⁻ 组合（2分）"]
+        }
+      ]
+    },
+    {
+      "id": "chem_pat_ch08_05_naoh_spoilage",
+      "subject": "chem",
+      "chapterId": 8,
+      "title": "NaOH 变质程度双步检验与除杂辨析压轴模型",
+      "examTag": "江苏中考科学探究压轴 · 必考大题",
+      "frequency": "压轴",
+      "scoreRange": "6–8分",
+      "conceptIds": ["chem_salt_metathesis", "chem_acid_base_neutral"],
+      "examPointIds": ["chem_ep_08_naoh_spoilage"],
+      "misconceptionTags": ["M_CHEM_NA2CO3_ALKALI", "M_CHEM_PURIFY_NEW_IMPURITY"],
+      "triggerKeywords": ["久置 NaOH", "部分变质", "完全变质", "干扰离子屏蔽", "过量 CaCl₂", "除杂与检验"],
+      "modelStrategy": "NaOH 与变质产物 Na₂CO₃ 均显碱性，验证“部分变质”须严格双步屏蔽：① 加过量中性盐 CaCl₂/BaCl₂ 溶液（检验并除尽 CO₃²⁻ 且绝不引入 OH⁻）；② 取上层清液滴酚酞变红（确证仍含 NaOH）。若是“除杂”则反过来用适量 Ca(OH)₂。",
+      "commonTraps": [
+        "直接滴酚酞变红就下结论含 NaOH（忽略 Na₂CO₃ 也显碱性）",
+        "第一步漏写“过量/足量”，导致残余 CO₃²⁻ 干扰第二步检验",
+        "混淆“检验部分变质（用过量 CaCl₂）”与“除去 NaOH 中 Na₂CO₃ 杂质（用适量 Ca(OH)₂）”"
+      ],
+      "scoringPoints": [
+        "说明 Na₂CO₃ 显碱性干扰酚酞检验（1分）",
+        "写明“过量/足量” CaCl₂（或 BaCl₂）检验并除尽 CO₃²⁻（2分）",
+        "取上层清液滴酚酞变红证明含 NaOH（2分）",
+        "配平 CaCl₂ + Na₂CO₃ == CaCO₃↓ + 2NaCl（1分）"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 8,
+        "subMode": 2,
+        "labId": "chem_ch08_metathesis_purify",
+        "label": "进入中考 ZK-C06 NaOH 变质探究专题",
+        "gradeBoundary": "G9_SPECIAL"
+      },
+      "variants": [
+        {
+          "id": "chem_pat_ch08_05_v1",
+          "tier": "basic",
+          "stem": "久置的 NaOH 固体暴露在空气中易发生变质，其变质的化学方程式以及不能直接滴酚酞判断仍含 NaOH 的原因分别是：",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "2NaOH + CO₂ == Na₂CO₃ + H₂O；生成的 Na₂CO₃ 溶液也显碱性同样使酚酞变红",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！Na₂CO₃ 是显碱性的盐，即便 NaOH 完全变质只剩 Na₂CO₃，滴酚酞仍会变红，造成假阳性干扰。"
+            },
+            {
+              "key": "B",
+              "text": "NaOH + CO₂ == NaHCO₃；酚酞遇 NaOH 不变色",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "方程式应为 2NaOH + CO₂ == Na₂CO₃ + H₂O，且酚酞遇碱变红而非不变色。"
+            },
+            {
+              "key": "C",
+              "text": "2NaOH + CO₂ == Na₂CO₃ + H₂O；生成的 Na₂CO₃ 呈酸性使酚酞褪色",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_NA2CO3_ALKALI",
+              "diagnostic": "纯碱 Na₂CO₃ 水溶液 pH > 7 显碱性，不是酸性。"
+            },
+            {
+              "key": "D",
+              "text": "NaOH 变质是因为吸收了空气中的氧气",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "NaOH 不与 O₂ 反应，变质是由于吸收了空气中的 CO₂。"
+            }
+          ],
+          "solutionSummary": "变质反应为 2NaOH + CO₂ == Na₂CO₃ + H₂O；因 Na₂CO₃ 水溶液同样显碱性使酚酞变红，故不可直接用酚酞判断是否含 NaOH。",
+          "scoringPoints": ["正确写出变质方程式（1分）", "点明 Na₂CO₃ 显碱性造成干扰（1分）"]
+        },
+        {
+          "id": "chem_pat_ch08_05_v2",
+          "tier": "medium",
+          "stem": "如图所示，某同学按两步法检验一瓶久置 NaOH 溶液为“部分变质”：步骤①加试剂 X 至不再产生沉淀并静置；步骤②取上层清液滴酚酞变红。下列试剂 X 的选择**完全正确**的是：",
+          "diagramSpec": {
+            "kind": "chem_apparatus",
+            "params": {
+              "setup": "test_tubes_2step",
+              "labels": ["步骤①: 加过量试剂X除尽CO3^2-", "静置产生白色沉淀", "步骤②: 取上层清液滴酚酞变红"]
+            },
+            "caption": "NaOH 部分变质双步检验流程图（先除尽 CO₃²⁻ 再验 OH⁻）"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "过量澄清石灰水 Ca(OH)₂",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_PURIFY_NEW_IMPURITY",
+              "diagnostic": "致命干扰！Na₂CO₃ + Ca(OH)₂ == CaCO₃↓ + 2NaOH 凭空生成了 NaOH，且过量石灰水本身显碱性，完全变质也会使酚酞变红。"
+            },
+            {
+              "key": "B",
+              "text": "过量稀盐酸 HCl",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_NEUTRAL_NO_SIGN",
+              "diagnostic": "过量稀盐酸不仅除掉了 CO₃²⁻，还会同时中和掉原本要检验的 NaOH，导致步骤②一定不变红。"
+            },
+            {
+              "key": "C",
+              "text": "过量氯化钙溶液 CaCl₂",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！CaCl₂ 为中性盐，既能产生 CaCO₃↓ 白色沉淀检验并除尽 CO₃²⁻，副产物 NaCl 又呈中性零干扰！"
+            },
+            {
+              "key": "D",
+              "text": "少量氯化钡溶液 BaCl₂",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "试剂种类对了，但“少量”漏写了“过量/足量”！残余的 Na₂CO₃ 仍会使步骤②的酚酞变红，在中考评分中必扣 1 分！"
+            }
+          ],
+          "solutionSummary": "检验部分变质必须加入过量中性盐（CaCl₂/BaCl₂/Ca(NO₃)₂/Ba(NO₃)₂），确保彻底除尽 CO₃²⁻ 且不引入或消耗 OH⁻。",
+          "scoringPoints": ["选中中性盐 CaCl₂ 并注明过量（2分）", "识别 Ca(OH)₂ 引入 OH⁻ 干扰与少量残余风险（1分）"]
+        },
+        {
+          "id": "chem_pat_ch08_05_v3",
+          "tier": "challenge",
+          "stem": "对比以下两个任务：① 检验某 NaOH 样品是否“部分变质”；② 除去 NaOH 溶液中混有的少量 Na₂CO₃ 杂质以得到纯净 NaOH 溶液。两者选用的试剂组合应分别为：",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "① 过量 Ca(OH)₂；② 适量 CaCl₂",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "正好把检验和除杂试剂对调了！Ca(OH)₂ 会干扰检验，CaCl₂ 会在除杂中引入新杂质 NaCl。"
+            },
+            {
+              "key": "B",
+              "text": "① 过量 CaCl₂；② 适量 Ca(OH)₂ 并过滤",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确！① 检验部分变质用过量中性 CaCl₂（不引 OH⁻）；② 除杂用适量 Ca(OH)₂（Na₂CO₃ + Ca(OH)₂ == CaCO₃↓ + 2NaOH，过滤去沉淀，零新杂！）。"
+            },
+            {
+              "key": "C",
+              "text": "两者均选用过量 CaCl₂ 溶液并过滤",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_PURIFY_NEW_IMPURITY",
+              "diagnostic": "任务②若用过量 CaCl₂ 会引入 NaCl 和剩余 CaCl₂ 新杂质，违背除杂“不增”原则。"
+            },
+            {
+              "key": "D",
+              "text": "两者均选用适量稀盐酸",
+              "outcome": "fail",
+              "misconceptionTag": "M_CHEM_PURIFY_NEW_IMPURITY",
+              "diagnostic": "稀盐酸会消耗主成分 NaOH（违背“不减”），且同时使检验失败。"
+            }
+          ],
+          "solutionSummary": "检验重“零干扰”（过量中性 CaCl₂/BaCl₂），除杂重“不增不减”（适量 Ca(OH)₂/Ba(OH)₂ 生成目标 NaOH 与可滤除沉淀 CaCO₃↓/BaCO₃↓）。",
+          "scoringPoints": ["任务①选过量 CaCl₂（2分）", "任务②选适量 Ca(OH)₂ 并过滤（2分）"]
+        }
+      ]
+    }
+  ]
+}

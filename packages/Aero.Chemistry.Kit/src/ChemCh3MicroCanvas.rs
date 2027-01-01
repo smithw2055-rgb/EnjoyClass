@@ -46,14 +46,14 @@ public class ChemCh3MicroRenderer
 
     public static void Render(DrawingContext dc, ChemLabCanvas c, float w, float h)
     {
-        uint cyan = ParseUtil.ParseColor("#FF38E2FF");
-        uint amber = ParseUtil.ParseColor("#FFFFB65E");
-        uint violet = ParseUtil.ParseColor("#FFD4A8FF");
-        uint teal = ParseUtil.ParseColor("#FF3FE0C0");
-        uint red = ParseUtil.ParseColor("#FFEF6D6D");
-        uint ink = ParseUtil.ParseColor("#FFEAF6FF");
-        uint muted = ParseUtil.ParseColor("#FF95AFC6");
-        uint panel = ParseUtil.ParseColor("#FF102234");
+        uint cyan = ParseUtil.ParseColor("#FF157A8E");
+        uint amber = ParseUtil.ParseColor("#FFB86B14");
+        uint violet = ParseUtil.ParseColor("#FF6847C4");
+        uint teal = ParseUtil.ParseColor("#FF1A845C");
+        uint red = ParseUtil.ParseColor("#FFB63B32");
+        uint ink = ParseUtil.ParseColor("#FF1F252B");
+        uint muted = ParseUtil.ParseColor("#FF68707A");
+        uint panel = ParseUtil.ParseColor("#FFFEFDFB");
 
         if (c.SubMode == 1)
         {
@@ -74,7 +74,7 @@ public class ChemCh3MicroRenderer
             if (s2 > 0) { dc.StrokeEllipse(cx, cy, 56.0f, 56.0f, ParseUtil.ParseColor("#AA38E2FF"), 1.7f); }
             if (s1 > 0) { dc.StrokeEllipse(cx, cy, 28.0f, 28.0f, cyan, 1.7f); }
             ChemApparatusGfx.DrawSphere3D(dc, cx, cy, 18.0f, amber, ParseUtil.ParseColor("#38FFB65E"));
-            dc.DrawText("+" + p, cx - 16.0f, cy - 9.0f, 32.0f, 18.0f, "Consolas", 12.0f, ParseUtil.ParseColor("#FF081420"), HorizontalAlignment.Center, VerticalAlignment.Center);
+            dc.DrawText("+" + p, cx - 16.0f, cy - 9.0f, 32.0f, 18.0f, "Consolas", 12.0f, ParseUtil.ParseColor("#FF1F252B"), HorizontalAlignment.Center, VerticalAlignment.Center);
 
             int k = 0;
             while (k < s1)
@@ -151,7 +151,7 @@ public class ChemCh3MicroRenderer
             {
                 float bh = (float)catVal * unitH;
                 dc.FillRoundedRect(bx, botY - (float)(ia + 1) * bh + 2.0f, 62.0f, bh - 4.0f, 4.0f, 4.0f, amber);
-                dc.DrawText(catSym + " +" + catVal, bx + 4.0f, botY - (float)(ia + 1) * bh + bh * 0.30f, 54.0f, 16.0f, "Consolas", 10.5f, ParseUtil.ParseColor("#FF081420"), HorizontalAlignment.Center, VerticalAlignment.Center);
+                dc.DrawText(catSym + " +" + catVal, bx + 4.0f, botY - (float)(ia + 1) * bh + bh * 0.30f, 54.0f, 16.0f, "Consolas", 10.5f, ParseUtil.ParseColor("#FF1F252B"), HorizontalAlignment.Center, VerticalAlignment.Center);
                 ia = ia + 1;
             }
             int io = 0;
@@ -159,7 +159,7 @@ public class ChemCh3MicroRenderer
             {
                 float bh = (float)anVal * unitH;
                 dc.FillRoundedRect(bx + 76.0f, botY - (float)(io + 1) * bh + 2.0f, 62.0f, bh - 4.0f, 4.0f, 4.0f, cyan);
-                dc.DrawText(anSym + " -" + anVal, bx + 80.0f, botY - (float)(io + 1) * bh + bh * 0.22f, 54.0f, 14.0f, "Consolas", 9.6f, ParseUtil.ParseColor("#FF081420"), HorizontalAlignment.Center, VerticalAlignment.Center);
+                dc.DrawText(anSym + " -" + anVal, bx + 80.0f, botY - (float)(io + 1) * bh + bh * 0.22f, 54.0f, 14.0f, "Consolas", 9.6f, ParseUtil.ParseColor("#FF1F252B"), HorizontalAlignment.Center, VerticalAlignment.Center);
                 io = io + 1;
             }
             if (ok)
@@ -171,7 +171,7 @@ public class ChemCh3MicroRenderer
             string anPart = (anSym == "(OH)" && subA == 1) ? "OH" : (anSym + (subA > 1 ? ("" + subA) : ""));
             string formula = catSym + (subC > 1 ? ("" + subC) : "") + anPart;
             float rx2 = 224.0f;
-            dc.DrawText("当前拼装化学式：" + formula, rx2, 108.0f, w - rx2 - 44.0f, 32.0f, "Consolas", 22.0f, ok ? teal : red);
+            dc.DrawText("当前拼装化学式：" + formula, rx2, 108.0f, w - rx2 - 44.0f, 32.0f, "Droid Sans Fallback", 22.0f, ok ? teal : red);
             string diag = ok ? "化合价代数和 = 0 且为最简整数比 ✓"
                 : (sum == 0 ? "代数和为 0，但下标需化为最简整数比！" : ("代数和 = +" + posTot + " − " + negTot + " = " + (sum > 0 ? "+" : "") + sum + "（积木未齐平，请调下标）"));
             dc.DrawText(diag, rx2, 156.0f, w - rx2 - 44.0f, 26.0f, "Droid Sans Fallback", 12.2f, ok ? teal : red);
@@ -213,7 +213,7 @@ public class ChemCh3MicroRenderer
             dc.StrokeRoundedRect(bx0 - 24.0f, 102.0f, 48.0f, 92.0f, 6.0f, 6.0f, cyan, 1.8f);
             dc.FillRoundedRect(bx0 - 21.0f, 118.0f, 42.0f, 73.0f, 3.0f, 3.0f, ParseUtil.ParseColor("#663FE0C0"));
             ChemApparatusGfx.DrawDashedLine(dc, bx0 - 34.0f, 110.0f, bx0 + 34.0f, 110.0f, red, 1.4f);
-            dc.DrawText("100 mL 线", bx0 + 34.0f, 104.0f, 62.0f, 14.0f, "Consolas", 9.2f, red);
+            dc.DrawText("100 mL 线", bx0 + 34.0f, 104.0f, 62.0f, 14.0f, "Droid Sans Fallback", 9.2f, red);
             dc.DrawText("96.4 mL", bx0 + 34.0f, 122.0f, 58.0f, 14.0f, "Consolas", 9.8f, teal);
         }
         else

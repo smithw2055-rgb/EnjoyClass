@@ -54,8 +54,10 @@ void FractionEqEngine::ConfigureActiveTruth() {
         // (x^2 - 4) / (x - 2) = 0 -> x = -2 only (x = 2 makes denom 0)
         truth_.algebra.expectedSolutions = {"-2"};
         truth_.algebra.rejectedSolutions = {{"2", "分母 x-2=0 无意义，须舍去"}};
-    } else if (id == "math_ch09_frac_eq" || id == "MODEL-M11") {
+    } else if (id == "math_ch09_frac_eq") {
         // Parametric no-solution: (m-1)x = 2 where x=1 is extraneous -> m=1 (0*x=2) OR m=3 (x=1 extraneous)
+        truth_.algebra.expectedSolutions = {"1", "3"};
+    } else if (id == "MODEL-M11") {
         truth_.algebra.expectedSolutions = {"1", "3"};
         truth_.algebra.domainSpec = "m > 1 且 m != 3";
     } else {

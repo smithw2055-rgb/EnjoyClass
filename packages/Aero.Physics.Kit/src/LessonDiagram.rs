@@ -41,7 +41,7 @@ public class LessonDiagram : CustomDrawElement
 
     private void Pill(DrawingContext dc, string text, float x, float y, float pw, uint borderCol, uint textCol)
     {
-        dc.FillRoundedRect(x, y, pw, 22.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#E00E1E2E"));
+        dc.FillRoundedRect(x, y, pw, 22.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#F4FEFDFB"));
         dc.StrokeRoundedRect(x, y, pw, 22.0f, 6.0f, 6.0f, borderCol, 1.1f);
         dc.DrawText(text, x + 6.0f, y + 3.0f, pw - 12.0f, 16.0f, "Droid Sans Fallback", 10.5f, textCol, HorizontalAlignment.Center, VerticalAlignment.Top);
     }
@@ -124,40 +124,56 @@ public class LessonDiagram : CustomDrawElement
 
     private void DrawBackdrop(DrawingContext dc, float w, float h)
     {
-        dc.FillRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF091522"));
-        uint g = ParseUtil.ParseColor("#1C3B5C7A");
+        dc.FillRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FFFDFBF6"));
+        uint g = ParseUtil.ParseColor("#FFECE5D7");
         float gx = 36.0f;
         while (gx < w - 8.0f)
         {
-            dc.DrawLine(gx, 6.0f, gx, h - 6.0f, g, 1.0f);
+            dc.DrawLine(gx, 6.0f, gx, h - 6.0f, g, 0.8f);
             gx = gx + 36.0f;
         }
         float gy = 36.0f;
         while (gy < h - 8.0f)
         {
-            dc.DrawLine(6.0f, gy, w - 6.0f, gy, g, 1.0f);
+            dc.DrawLine(6.0f, gy, w - 6.0f, gy, g, 0.8f);
             gy = gy + 36.0f;
         }
-        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, ParseUtil.ParseColor("#FF21384F"), 1.2f);
+        dc.StrokeRoundedRect(0.5f, 0.5f, w - 1.0f, h - 1.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.2f);
     }
 
     public override void OnRender(DrawingContext dc)
     {
-        float w = this.ActualWidth > 160.0f ? this.ActualWidth : 640.0f;
-        float h = this.ActualHeight > 120.0f ? this.ActualHeight : 210.0f;
+        float aw = this.ActualWidth > 160.0f ? this.ActualWidth : 640.0f;
+        float ah = this.ActualHeight > 120.0f ? this.ActualHeight : 210.0f;
+        DrawBackdrop(dc, aw, ah);
+
+        float refW = 680.0f;
+        float refH = 220.0f;
+        float sx = (aw - 24.0f) / refW;
+        float sy = (ah - 18.0f) / refH;
+        float s = sx < sy ? sx : sy;
+        if (s < 0.5f) { s = 0.5f; }
+        float tx = (aw - refW * s) * 0.5f;
+        float ty = (ah - refH * s) * 0.5f;
+        dc.PushTransform(tx, ty, s, s, 0.0f);
+        RenderTopic(dc, refW, refH);
+        dc.PopTransform();
+    }
+
+    private void RenderTopic(DrawingContext dc, float w, float h)
+    {
         float mid = w * 0.5f;
         float cy = h * 0.52f;
 
-        uint cyan = ParseUtil.ParseColor("#FF38D9F5");
-        uint amber = ParseUtil.ParseColor("#FFFFB65E");
-        uint teal = ParseUtil.ParseColor("#FF4CDCC9");
-        uint ink = ParseUtil.ParseColor("#FFE6F3FC");
-        uint muted = ParseUtil.ParseColor("#FF8DA6BC");
-        uint red = ParseUtil.ParseColor("#FFFF6B6B");
-        uint steel = ParseUtil.ParseColor("#FF89A4B8");
-        uint grid = ParseUtil.ParseColor("#FF28425B");
+        uint cyan = ParseUtil.ParseColor("#FF157A8E");
+        uint amber = ParseUtil.ParseColor("#FF9A5A12");
+        uint teal = ParseUtil.ParseColor("#FF1A845C");
+        uint ink = ParseUtil.ParseColor("#FF1F252B");
+        uint muted = ParseUtil.ParseColor("#FF5C6670");
+        uint red = ParseUtil.ParseColor("#FFB63B32");
+        uint steel = ParseUtil.ParseColor("#FF6B7C8C");
+        uint grid = ParseUtil.ParseColor("#FFCFC7B8");
 
-        DrawBackdrop(dc, w, h);
         int k = example;
 
         // 1.1 声音是什么
@@ -167,10 +183,10 @@ public class LessonDiagram : CustomDrawElement
             {
                 float fx = w * 0.28f;
                 float baseY = h - 38.0f;
-                // Wooden resonance box
-                dc.FillRoundedRect(fx - 38.0f, baseY - 22.0f, 76.0f, 24.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FF8B582E"));
-                dc.StrokeRoundedRect(fx - 38.0f, baseY - 22.0f, 76.0f, 24.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FFD49F6A"), 1.0f);
-                dc.FillRoundedRect(fx - 26.0f, baseY - 15.0f, 52.0f, 12.0f, 2.0f, 2.0f, ParseUtil.ParseColor("#FF2E190B"));
+                // 3D Wireframe Resonance Box
+                Wireframe3DApparatus.DrawWireBox3D(dc, fx - 38.0f, baseY - 22.0f, 76.0f, 22.0f, 18.0f,
+                    ParseUtil.ParseColor("#FFDFC19E"), ParseUtil.ParseColor("#FFEED8BD"), ParseUtil.ParseColor("#FFC49E72"), amber, Wireframe3DApparatus.HiddenInk());
+                dc.FillRoundedRect(fx - 26.0f, baseY - 15.0f, 52.0f, 11.0f, 2.0f, 2.0f, ParseUtil.ParseColor("#FF4A3525"));
                 // Tuning fork
                 dc.DrawLine(fx, baseY - 22.0f, fx, baseY - 48.0f, steel, 5.0f);
                 float vib = k == 0 ? (Math.Sinf(AnimClock * 26.0f) * 3.8f) : 0.0f;
@@ -206,7 +222,7 @@ public class LessonDiagram : CustomDrawElement
                 {
                     // Hand/clamp pinching prongs
                     dc.FillRoundedRect(fx - 26.0f, baseY - 94.0f, 52.0f, 14.0f, 5.0f, 5.0f, amber);
-                    dc.DrawText("按住停振", fx - 24.0f, baseY - 94.0f, 48.0f, 14.0f, "Droid Sans Fallback", 9.5f, ParseUtil.ParseColor("#FF091522"), HorizontalAlignment.Center, VerticalAlignment.Top);
+                    dc.DrawText("按住停振", fx - 24.0f, baseY - 94.0f, 48.0f, 14.0f, "Droid Sans Fallback", 9.5f, ParseUtil.ParseColor("#FFFEFDFB"), HorizontalAlignment.Center, VerticalAlignment.Top);
                     // Previously emitted wave packet still moving rightward!
                     float wp = Frac01(AnimClock * 0.45f);
                     float wx = fx + 96.0f + wp * (w * 0.40f);
@@ -218,16 +234,17 @@ public class LessonDiagram : CustomDrawElement
             }
             else
             {
-                // Domed glass vacuum bell jar + vibrating brass electric bell
-                float jx = w * 0.34f;
+                // 3D Wireframe Domed Vacuum Bell Jar + Foam Pad + Connected Pump Pipe & Box
+                float jx = w * 0.31f;
                 float jy = h - 34.0f;
-                dc.FillRoundedRect(jx - 82.0f, jy - 10.0f, 164.0f, 14.0f, 4.0f, 4.0f, steel);
-                dc.FillRoundedRect(jx - 68.0f, 34.0f, 136.0f, jy - 44.0f, 58.0f, 58.0f, ParseUtil.ParseColor("#2049B8E6"));
-                dc.StrokeRoundedRect(jx - 68.0f, 34.0f, 136.0f, jy - 44.0f, 58.0f, 58.0f, cyan, 2.0f);
-                dc.FillEllipse(jx, 26.0f, 13.0f, 8.0f, ParseUtil.ParseColor("#669BE7FA"));
+                Wireframe3DApparatus.DrawGlassJar3D(dc, jx - 70.0f, 34.0f, 140.0f, jy - 34.0f,
+                    0.0f, 0u, cyan, false, false, true);
+                // Foam isolation pad inside jar
+                Wireframe3DApparatus.DrawWireBox3D(dc, jx - 36.0f, jy - 24.0f, 72.0f, 10.0f, 12.0f,
+                    ParseUtil.ParseColor("#FFDFD7C8"), ParseUtil.ParseColor("#FFEAE3D5"), ParseUtil.ParseColor("#FFC8BFAF"), muted, Wireframe3DApparatus.HiddenInk());
                 // Bell dome + oscillating striker
                 float hm = Math.Sinf(AnimClock * 24.0f) * 7.0f;
-                dc.FillEllipse(jx - 6.0f, jy - 62.0f, 20.0f, 20.0f, amber);
+                Wireframe3DApparatus.DrawWireSphere3D(dc, jx - 6.0f, jy - 62.0f, 18.0f, ParseUtil.ParseColor("#66D98A2B"), amber, Wireframe3DApparatus.HiddenInk());
                 dc.DrawLine(jx + 20.0f, jy - 26.0f, jx + 20.0f + hm, jy - 62.0f, ink, 2.5f);
                 dc.FillEllipse(jx + 20.0f + hm, jy - 62.0f, 5.5f, 5.5f, red);
                 // Sparse air molecules thinning out
@@ -236,15 +253,20 @@ public class LessonDiagram : CustomDrawElement
                 {
                     float mx = jx - 42.0f + (float)(mi % 3) * 40.0f + Math.Sinf(AnimClock * 3.0f + (float)mi) * 6.0f;
                     float my = 62.0f + (float)(mi / 3) * 46.0f + Math.Cosf(AnimClock * 2.5f + (float)mi) * 5.0f;
-                    dc.FillEllipse(mx, my, 2.4f, 2.4f, ParseUtil.ParseColor("#7738D9F5"));
+                    dc.FillEllipse(mx, my, 2.4f, 2.4f, ParseUtil.ParseColor("#88157A8E"));
                     mi = mi + 1;
                 }
-                // Pump pipe & arrow
-                dc.DrawLine(jx + 68.0f, jy - 18.0f, jx + 128.0f, jy - 18.0f, steel, 5.0f);
-                Vector(dc, jx + 86.0f, jy - 34.0f, jx + 132.0f, jy - 34.0f, cyan);
+                // Connected pump exhaust pipe + mini 3D vacuum pump box
+                dc.DrawLine(jx + 68.0f, jy - 10.0f, jx + 116.0f, jy - 10.0f, steel, 5.0f);
+                dc.DrawLine(jx + 68.0f, jy - 11.5f, jx + 116.0f, jy - 11.5f, ParseUtil.ParseColor("#88FFFFFF"), 1.5f);
+                Wireframe3DApparatus.DrawWireBox3D(dc, jx + 114.0f, jy - 34.0f, 50.0f, 32.0f, 14.0f,
+                    Wireframe3DApparatus.MetalFront(), Wireframe3DApparatus.MetalTop(), Wireframe3DApparatus.MetalSide(), ink, Wireframe3DApparatus.HiddenInk());
+                dc.FillEllipse(jx + 139.0f, jy - 18.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FFFEFDFB"));
+                dc.StrokeEllipse(jx + 139.0f, jy - 18.0f, 8.0f, 8.0f, cyan, 1.2f);
+                Vector(dc, jx + 76.0f, jy - 28.0f, jx + 110.0f, jy - 28.0f, cyan);
                 Pill(dc, "抽气减压：电铃仍在振 · 罩外渐近无声", w * 0.56f, 40.0f, w * 0.40f, cyan, ink);
                 Caption(dc, "实验事实 + 科学推理 → 真空不能传声", w * 0.56f, 80.0f, amber);
-                Caption(dc, "空气越稀薄，外传声级单调下降", w * 0.56f, 108.0f, muted);
+                Caption(dc, "空气越稀薄，罩外听到的声音越弱", w * 0.56f, 108.0f, muted);
             }
             return;
         }
@@ -257,7 +279,7 @@ public class LessonDiagram : CustomDrawElement
             float gyTop = 40.0f;
             float gh = h - 76.0f;
             float midY = gyTop + gh * 0.5f;
-            dc.FillRoundedRect(gx, gyTop, gw, gh, 6.0f, 6.0f, ParseUtil.ParseColor("#FF0B1826"));
+            dc.FillRoundedRect(gx, gyTop, gw, gh, 6.0f, 6.0f, ParseUtil.ParseColor("#FFFAF8F3"));
             dc.StrokeRoundedRect(gx, gyTop, gw, gh, 6.0f, 6.0f, grid, 1.0f);
             dc.DrawLine(gx, midY, gx + gw, midY, grid, 1.2f);
             int cycles = k == 1 ? 8 : 4;
@@ -289,7 +311,7 @@ public class LessonDiagram : CustomDrawElement
                 // Mini knock vs blow water bottle comparison on right
                 float bx = gx + gw + 18.0f;
                 float bw = w - bx - 16.0f;
-                dc.FillRoundedRect(bx, gyTop, bw, gh, 7.0f, 7.0f, ParseUtil.ParseColor("#FF102234"));
+                dc.FillRoundedRect(bx, gyTop, bw, gh, 7.0f, 7.0f, ParseUtil.ParseColor("#FFF5F0E6"));
                 dc.StrokeRoundedRect(bx, gyTop, bw, gh, 7.0f, 7.0f, teal, 1.1f);
                 dc.DrawText("水瓶音调对比", bx + 8.0f, gyTop + 6.0f, bw - 16.0f, 16.0f, "Droid Sans Fallback", 11.0f, teal);
                 int bi = 0;
@@ -318,11 +340,11 @@ public class LessonDiagram : CustomDrawElement
 
             // Left: Machine + damping pad (k==0 highlighted)
             float jiggle = k == 0 ? (Math.Sinf(AnimClock * 14.0f) * 1.0f) : (Math.Sinf(AnimClock * 26.0f) * 2.8f);
-            dc.FillRoundedRect(sx - 34.0f, floorY - 58.0f + jiggle, 68.0f, 46.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF334E68"));
+            dc.FillRoundedRect(sx - 34.0f, floorY - 58.0f + jiggle, 68.0f, 46.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FFD4D8DC"));
             dc.StrokeRoundedRect(sx - 34.0f, floorY - 58.0f + jiggle, 68.0f, 46.0f, 6.0f, 6.0f, k == 0 ? teal : steel, k == 0 ? 2.2f : 1.2f);
             dc.FillEllipse(sx, floorY - 35.0f + jiggle, 11.0f, 11.0f, amber);
             // Rubber pad under machine
-            dc.FillRoundedRect(sx - 40.0f, floorY - 11.0f, 80.0f, 11.0f, 3.0f, 3.0f, k == 0 ? teal : ParseUtil.ParseColor("#FF1F3042"));
+            dc.FillRoundedRect(sx - 40.0f, floorY - 11.0f, 80.0f, 11.0f, 3.0f, 3.0f, k == 0 ? teal : ParseUtil.ParseColor("#FFDFD7C8"));
             Caption(dc, k == 0 ? "声源减振 (-6 dB)" : "噪声源 85 dB", sx - 44.0f, floorY + 6.0f, k == 0 ? teal : muted);
 
             // Sound waves propagating left -> right
@@ -356,8 +378,8 @@ public class LessonDiagram : CustomDrawElement
             dc.StrokeEllipse(wx2, floorY - 38.0f, 5.0f, postAmp, k == 1 ? cyan : (k == 0 ? teal : amber), 1.6f);
 
             // Right: Student wearing earmuffs + outdoor dB meter next to them!
-            dc.FillEllipse(rx, floorY - 62.0f, 16.0f, 16.0f, ParseUtil.ParseColor("#FF4A6B88"));
-            dc.FillRoundedRect(rx - 14.0f, floorY - 44.0f, 28.0f, 44.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FF2A4560"));
+            dc.FillEllipse(rx, floorY - 62.0f, 16.0f, 16.0f, ParseUtil.ParseColor("#FFD4E4EE"));
+            dc.FillRoundedRect(rx - 14.0f, floorY - 44.0f, 28.0f, 44.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FFE8EFF4"));
             if (k == 2)
             {
                 dc.StrokeEllipse(rx, floorY - 64.0f, 20.0f, 18.0f, amber, 2.4f);
@@ -379,9 +401,9 @@ public class LessonDiagram : CustomDrawElement
             float x0 = 26.0f;
             float bw = w - 52.0f;
             float seg = bw / 3.0f;
-            dc.FillRoundedRect(x0, barY, seg - 4.0f, 34.0f, 6.0f, 6.0f, k == 0 ? ParseUtil.ParseColor("#FF2A4E6E") : ParseUtil.ParseColor("#FF142536"));
-            dc.FillRoundedRect(x0 + seg, barY, seg - 4.0f, 34.0f, 6.0f, 6.0f, k == 1 ? ParseUtil.ParseColor("#FF185852") : ParseUtil.ParseColor("#FF142536"));
-            dc.FillRoundedRect(x0 + seg * 2.0f, barY, seg, 34.0f, 6.0f, 6.0f, k == 2 ? ParseUtil.ParseColor("#FF5C421C") : ParseUtil.ParseColor("#FF142536"));
+            dc.FillRoundedRect(x0, barY, seg - 4.0f, 34.0f, 6.0f, 6.0f, k == 0 ? ParseUtil.ParseColor("#FFDCEEF3") : ParseUtil.ParseColor("#FFF2ECE0"));
+            dc.FillRoundedRect(x0 + seg, barY, seg - 4.0f, 34.0f, 6.0f, 6.0f, k == 1 ? ParseUtil.ParseColor("#FFDDF2E9") : ParseUtil.ParseColor("#FFF2ECE0"));
+            dc.FillRoundedRect(x0 + seg * 2.0f, barY, seg, 34.0f, 6.0f, 6.0f, k == 2 ? ParseUtil.ParseColor("#FFFBF1E3") : ParseUtil.ParseColor("#FFF2ECE0"));
             dc.StrokeRoundedRect(x0 + seg * (float)k, barY, seg - (k < 2 ? 4.0f : 0.0f), 34.0f, 6.0f, 6.0f, k == 2 ? amber : (k == 1 ? teal : cyan), 2.2f);
             dc.DrawText("次声波 (<20 Hz)", x0 + 8.0f, barY + 9.0f, seg - 16.0f, 18.0f, "Droid Sans Fallback", 11.5f, k == 0 ? cyan : muted, HorizontalAlignment.Center, VerticalAlignment.Top);
             dc.DrawText("人耳可听 (20–20k Hz)", x0 + seg + 4.0f, barY + 9.0f, seg - 12.0f, 18.0f, "Droid Sans Fallback", 11.5f, k == 1 ? teal : muted, HorizontalAlignment.Center, VerticalAlignment.Top);
@@ -411,8 +433,8 @@ public class LessonDiagram : CustomDrawElement
         // 2.1 光的色彩
         if (topic == 4)
         {
-            uint beam = k == 0 ? ParseUtil.ParseColor("#FFF5F8FF") : (k == 1 ? ParseUtil.ParseColor("#FF46E394") : ParseUtil.ParseColor("#FFFF5C5C"));
-            uint whiteCard = k == 0 ? ParseUtil.ParseColor("#FFEFF6FF") : (k == 1 ? ParseUtil.ParseColor("#FF46E394") : ParseUtil.ParseColor("#FFFF6B6B"));
+            uint beam = k == 0 ? ParseUtil.ParseColor("#FF9A9284") : (k == 1 ? ParseUtil.ParseColor("#FF1A845C") : ParseUtil.ParseColor("#FFD93838"));
+            uint whiteCard = k == 0 ? ParseUtil.ParseColor("#FFFEFDFB") : (k == 1 ? ParseUtil.ParseColor("#FFC8F2DF") : ParseUtil.ParseColor("#FFFAD1D1"));
             uint redDress = k == 1 ? ParseUtil.ParseColor("#FF151E2A") : ParseUtil.ParseColor("#FFE5484D");
 
             // Flashlight on left
@@ -439,9 +461,10 @@ public class LessonDiagram : CustomDrawElement
 
             if (k == 0)
             {
-                // Mini glass prism dispersion inset on right
+                // Mini 3D wireframe glass prism dispersion inset on right
                 float px = w * 0.78f;
-                dc.DrawPath("M 50 0 L 100 100 L 0 100 Z", px - 28.0f, cy - 28.0f, 56.0f, 56.0f, ParseUtil.ParseColor("#3338D9F5"), cyan, 1.5f);
+                Wireframe3DApparatus.DrawWirePrism3D(dc, px, cy, 54.0f, 52.0f, 20.0f,
+                    ParseUtil.ParseColor("#2E38D9F5"), cyan, Wireframe3DApparatus.HiddenInk());
                 dc.DrawLine(px - 54.0f, cy + 2.0f, px - 12.0f, cy + 2.0f, ink, 2.2f);
                 dc.DrawLine(px + 12.0f, cy, px + 56.0f, cy - 16.0f, red, 2.0f);
                 dc.DrawLine(px + 12.0f, cy + 4.0f, px + 56.0f, cy + 4.0f, ParseUtil.ParseColor("#FF46E394"), 2.0f);
@@ -458,34 +481,37 @@ public class LessonDiagram : CustomDrawElement
             float cx = w * 0.16f;
             float bx = w * 0.48f;
             float sx = w * 0.80f;
-            float baseY = h - 38.0f;
+            float baseY = cy + 36.0f;
 
-            DrawCandle(dc, cx, baseY, 52.0f, false, AnimClock);
-            float flameY = baseY - 64.0f;
+            DrawCandle(dc, cx, baseY, 48.0f, false, AnimClock);
+            float flameY = baseY - 60.0f;
             float gap = k == 2 ? 22.0f : 5.0f;
 
             // Pinhole board
-            dc.FillRoundedRect(bx - 5.0f, 34.0f, 10.0f, cy - gap - 34.0f, 2.0f, 2.0f, steel);
-            dc.FillRoundedRect(bx - 5.0f, cy + gap, 10.0f, baseY - (cy + gap), 2.0f, 2.0f, steel);
+            dc.FillRoundedRect(bx - 5.0f, 32.0f, 10.0f, cy - gap - 32.0f, 2.0f, 2.0f, steel);
+            dc.FillRoundedRect(bx - 5.0f, cy + gap, 10.0f, (h - 32.0f) - (cy + gap), 2.0f, 2.0f, steel);
             // Face-on aperture inset at top of board
-            dc.FillRoundedRect(bx - 22.0f, 10.0f, 44.0f, 26.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FF152638"));
+            dc.FillRoundedRect(bx - 22.0f, 10.0f, 44.0f, 26.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FFF2ECE0"));
             dc.StrokeRoundedRect(bx - 22.0f, 10.0f, 44.0f, 26.0f, 5.0f, 5.0f, cyan, 1.0f);
             if (k == 0) { dc.FillEllipse(bx, 23.0f, 4.5f, 4.5f, amber); }
             else if (k == 1) { dc.DrawPath("M 50 0 L 100 100 L 0 100 Z", bx - 6.0f, 17.0f, 12.0f, 12.0f, amber, 0u, 0.0f); }
             else { dc.FillEllipse(bx, 23.0f, 10.0f, 10.0f, amber); }
 
-            // Straight crossing rays + photons
-            dc.DrawLine(cx, flameY, sx, cy + 44.0f, amber, 1.7f);
-            dc.DrawLine(cx, baseY - 6.0f, sx, cy - 42.0f, cyan, 1.7f);
+            // Exact straight crossing rays passing mathematically through pinhole center (bx, cy)
+            float ratio = (sx - bx) / (bx - cx);
+            float imgFlameY = cy + (cy - flameY) * ratio;
+            float imgBaseY = cy - ((baseY - 6.0f) - cy) * ratio;
+            dc.DrawLine(cx, flameY, sx, imgFlameY, amber, 1.7f);
+            dc.DrawLine(cx, baseY - 6.0f, sx, imgBaseY, cyan, 1.7f);
             float pt = Frac01(AnimClock * 0.72f);
-            DrawPhoton(dc, cx, flameY, sx, cy + 44.0f, pt, amber);
-            DrawPhoton(dc, cx, baseY - 6.0f, sx, cy - 42.0f, Frac01(pt + 0.35f), cyan);
+            DrawPhoton(dc, cx, flameY, sx, imgFlameY, pt, amber);
+            DrawPhoton(dc, cx, baseY - 6.0f, sx, imgBaseY, Frac01(pt + 0.35f), cyan);
 
             // Screen + resulting inverted candle image or blurry bright spot
-            dc.FillRoundedRect(sx - 4.0f, 38.0f, 10.0f, baseY - 38.0f, 2.0f, 2.0f, ink);
+            dc.FillRoundedRect(sx - 4.0f, 34.0f, 10.0f, (h - 32.0f) - 34.0f, 2.0f, 2.0f, ink);
             if (k < 2)
             {
-                DrawCandle(dc, sx + 22.0f, cy - 28.0f, 38.0f, true, AnimClock);
+                DrawCandle(dc, sx + 22.0f, imgBaseY, 42.0f, true, AnimClock);
                 Caption(dc, k == 0 ? "圆小孔 → 清晰倒立烛焰" : "三角小孔 → 仍是倒立烛焰!", sx - 58.0f, h - 24.0f, teal);
             }
             else
@@ -749,7 +775,7 @@ public class LessonDiagram : CustomDrawElement
                 dc.FillRoundedRect(tx - 4.0f, axisY - 36.0f, 8.0f, 36.0f, 2.0f, 2.0f, ParseUtil.ParseColor("#FF8B5A34"));
                 dc.FillEllipse(tx, axisY - 48.0f, 20.0f, 22.0f, ParseUtil.ParseColor("#FF2FA87A"));
                 float cx = w * 0.56f;
-                dc.FillRoundedRect(cx, axisY - 46.0f, 118.0f, 92.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FF1B2F44"));
+                dc.FillRoundedRect(cx, axisY - 46.0f, 118.0f, 92.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FFEAE4D8"));
                 dc.StrokeRoundedRect(cx, axisY - 46.0f, 118.0f, 92.0f, 8.0f, 8.0f, steel, 1.6f);
                 dc.FillEllipse(cx, axisY, 10.0f, 32.0f, ParseUtil.ParseColor("#6638D9F5"));
                 dc.StrokeEllipse(cx, axisY, 10.0f, 32.0f, cyan, 1.6f);
@@ -781,7 +807,7 @@ public class LessonDiagram : CustomDrawElement
                 float corrX = ex - 88.0f;
                 dc.DrawPath("M 0 0 L 100 0 C 66 36 66 64 100 100 L 0 100 C 34 64 34 36 0 0 Z",
                     corrX - 10.0f, axisY - 36.0f, 20.0f, 72.0f, ParseUtil.ParseColor("#5538D9F5"), cyan, 1.6f);
-                dc.FillEllipse(ex, axisY, 54.0f, 46.0f, ParseUtil.ParseColor("#FF162B40"));
+                dc.FillEllipse(ex, axisY, 54.0f, 46.0f, ParseUtil.ParseColor("#FFEBF4F8"));
                 dc.StrokeEllipse(ex, axisY, 54.0f, 46.0f, steel, 2.0f);
                 // Eye crystalline lens
                 dc.FillEllipse(ex - 42.0f, axisY, 7.0f, 22.0f, ParseUtil.ParseColor("#884CDCC9"));
@@ -840,15 +866,16 @@ public class LessonDiagram : CustomDrawElement
                 float bx = w * 0.34f;
                 float bTop = 64.0f;
                 float bH = h - 98.0f;
-                // Beaker & hot water
-                dc.FillRoundedRect(bx - 64.0f, bTop + 22.0f, 128.0f, bH - 22.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#4438BDF8"));
-                dc.StrokeRoundedRect(bx - 64.0f, bTop, 128.0f, bH, 6.0f, 6.0f, cyan, 1.8f);
+                // 3D Wireframe Beaker & hot water
+                Wireframe3DApparatus.DrawBeaker3D(dc, bx - 64.0f, bTop, 128.0f, bH, 0.80f,
+                    ParseUtil.ParseColor("#4438BDF8"), cyan, true);
                 // Hot baseplate glow
                 dc.FillRoundedRect(bx - 72.0f, bTop + bH, 144.0f, 9.0f, 3.0f, 3.0f, ParseUtil.ParseColor("#AAFF7A38"));
 
                 // Thermometer: k==0 touches hot bottom (46 C), k==1 suspended cleanly mid-water (40 C)
                 float bulbY = k == 0 ? (bTop + bH - 7.0f) : (bTop + bH - 34.0f);
-                dc.FillRoundedRect(bx - 4.5f, 22.0f, 9.0f, bulbY - 22.0f, 4.0f, 4.0f, ink);
+                dc.FillRoundedRect(bx - 4.5f, 22.0f, 9.0f, bulbY - 22.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FFFAF8F3"));
+                dc.StrokeRoundedRect(bx - 4.5f, 22.0f, 9.0f, bulbY - 22.0f, 4.0f, 4.0f, ink, 1.1f);
                 float mercH = k == 0 ? (bulbY - 46.0f + Math.Sinf(AnimClock * 5.0f) * 3.0f) : (bulbY - 58.0f);
                 dc.FillRect(bx - 2.0f, bulbY - mercH, 4.0f, mercH, red);
                 dc.FillEllipse(bx, bulbY, 7.0f, 7.0f, red);
@@ -873,7 +900,7 @@ public class LessonDiagram : CustomDrawElement
             {
                 // Clinical glass thermometer with zoomed circular inset highlighting the narrow constriction (缩口)!
                 float ty = h * 0.54f;
-                dc.FillRoundedRect(32.0f, ty - 14.0f, w * 0.56f, 28.0f, 14.0f, 14.0f, ParseUtil.ParseColor("#FF182C40"));
+                dc.FillRoundedRect(32.0f, ty - 14.0f, w * 0.56f, 28.0f, 14.0f, 14.0f, ParseUtil.ParseColor("#FFF4EFE5"));
                 dc.StrokeRoundedRect(32.0f, ty - 14.0f, w * 0.56f, 28.0f, 14.0f, 14.0f, cyan, 1.6f);
                 dc.FillRoundedRect(38.0f, ty - 6.0f, 24.0f, 12.0f, 5.0f, 5.0f, red);
                 // Constriction kink + trapped mercury column at 38.5 C
@@ -886,7 +913,7 @@ public class LessonDiagram : CustomDrawElement
                 // Zoomed constriction loupe on right
                 float lx = w * 0.80f;
                 float ly = h * 0.56f;
-                dc.FillEllipse(lx, ly, 48.0f, 48.0f, ParseUtil.ParseColor("#FF122638"));
+                dc.FillEllipse(lx, ly, 48.0f, 48.0f, ParseUtil.ParseColor("#FFFEFDFB"));
                 dc.StrokeEllipse(lx, ly, 48.0f, 48.0f, amber, 2.0f);
                 dc.DrawLine(lx - 34.0f, ly, lx - 10.0f, ly, red, 6.0f);
                 dc.DrawLine(lx - 10.0f, ly, lx + 8.0f, ly - 10.0f, amber, 2.0f);
@@ -917,10 +944,10 @@ public class LessonDiagram : CustomDrawElement
                 }
                 Caption(dc, "摊大+吹风 → 蒸发吸热快", dx - 64.0f, h - 24.0f, cyan);
 
-                // Right: Pre-boil vs Boiling bubbles
+                // Right: Pre-boil vs Boiling bubbles (3D beaker)
                 float bx = w * 0.72f;
-                dc.FillRoundedRect(bx - 54.0f, 54.0f, 108.0f, h - 98.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#4438BDF8"));
-                dc.StrokeRoundedRect(bx - 54.0f, 44.0f, 108.0f, h - 88.0f, 6.0f, 6.0f, cyan, 1.6f);
+                Wireframe3DApparatus.DrawBeaker3D(dc, bx - 54.0f, 44.0f, 108.0f, h - 88.0f, 0.85f,
+                    ParseUtil.ParseColor("#4438BDF8"), cyan, true);
                 int bi = 0;
                 while (bi < 5)
                 {
@@ -939,11 +966,11 @@ public class LessonDiagram : CustomDrawElement
                 float bx = w * 0.34f;
                 float topY = 50.0f;
                 float bh = h - 86.0f;
-                dc.FillRoundedRect(bx - 68.0f, topY + 18.0f, 136.0f, bh - 18.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#4438BDF8"));
-                dc.StrokeRoundedRect(bx - 68.0f, topY, 136.0f, bh, 6.0f, 6.0f, cyan, 1.8f);
-                // Inner tube
-                dc.FillRoundedRect(bx - 24.0f, topY + 28.0f, 48.0f, bh - 44.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#55246482"));
-                dc.StrokeRoundedRect(bx - 24.0f, topY + 10.0f, 48.0f, bh - 26.0f, 8.0f, 8.0f, ink, 1.5f);
+                Wireframe3DApparatus.DrawBeaker3D(dc, bx - 68.0f, topY, 136.0f, bh, 0.82f,
+                    ParseUtil.ParseColor("#4438BDF8"), cyan, true);
+                // Inner 3D test tube
+                Wireframe3DApparatus.DrawTestTube3D(dc, bx - 22.0f, topY + 10.0f, 44.0f, bh - 26.0f,
+                    0.76f, ParseUtil.ParseColor("#44246482"), ink, false, false);
                 // Outer bubbles rising
                 int bi = 0;
                 while (bi < 4)
@@ -975,7 +1002,7 @@ public class LessonDiagram : CustomDrawElement
                 while (pi < 4)
                 {
                     float ph = Frac01(AnimClock * 0.5f + (float)pi * 0.25f);
-                    dc.FillEllipse(kx + 66.0f + ph * 16.0f, ky - 82.0f - ph * 34.0f, 14.0f + ph * 10.0f, 10.0f + ph * 6.0f, ParseUtil.ParseColor("#66E6F6FF"));
+                    dc.FillEllipse(kx + 66.0f + ph * 16.0f, ky - 82.0f - ph * 34.0f, 14.0f + ph * 10.0f, 10.0f + ph * 6.0f, ParseUtil.ParseColor("#88A9C0CF"));
                     pi = pi + 1;
                 }
                 Caption(dc, "B热白气上飘(小水滴)", kx + 92.0f, 44.0f, amber);
@@ -988,7 +1015,7 @@ public class LessonDiagram : CustomDrawElement
                 while (qi < 4)
                 {
                     float ph = Frac01(AnimClock * 0.45f + (float)qi * 0.25f);
-                    dc.FillEllipse(px + Math.Sinf((float)qi * 2.0f) * 18.0f, 118.0f + ph * 46.0f, 16.0f + ph * 8.0f, 9.0f, ParseUtil.ParseColor("#66D4F0FA"));
+                    dc.FillEllipse(px + Math.Sinf((float)qi * 2.0f) * 18.0f, 118.0f + ph * 46.0f, 16.0f + ph * 8.0f, 9.0f, ParseUtil.ParseColor("#889ABBC9"));
                     qi = qi + 1;
                 }
                 Caption(dc, "冰棍冷白气下沉", px - 48.0f, h - 24.0f, teal);
@@ -1026,7 +1053,7 @@ public class LessonDiagram : CustomDrawElement
                 // Right microscopic lattice box
                 float rx = gx + gw + 22.0f;
                 float rw = w - rx - 18.0f;
-                dc.FillRoundedRect(rx, 46.0f, rw, h - 76.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FF0F2133"));
+                dc.FillRoundedRect(rx, 46.0f, rw, h - 76.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FFF5F0E6"));
                 dc.StrokeRoundedRect(rx, 46.0f, rw, h - 76.0f, 8.0f, 8.0f, k == 1 ? amber : cyan, 1.4f);
                 int rr = 0;
                 while (rr < 3)
@@ -1065,11 +1092,11 @@ public class LessonDiagram : CustomDrawElement
         {
             if (k == 0)
             {
-                // Glass iodine bulb immersed in 80 C hot water bath (< 113.5 C melting point!)
+                // Glass iodine bulb immersed in 80 C hot water bath (3D beaker)
                 float bx = w * 0.30f;
                 float bTop = 74.0f;
-                dc.FillRoundedRect(bx - 56.0f, bTop + 16.0f, 112.0f, h - bTop - 44.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#44FF8A38"));
-                dc.StrokeRoundedRect(bx - 56.0f, bTop, 112.0f, h - bTop - 28.0f, 6.0f, 6.0f, amber, 1.6f);
+                Wireframe3DApparatus.DrawBeaker3D(dc, bx - 56.0f, bTop, 112.0f, h - bTop - 28.0f, 0.80f,
+                    ParseUtil.ParseColor("#44FF8A38"), amber, true);
                 // Sealed iodine hammer
                 dc.FillRoundedRect(bx - 18.0f, 34.0f, 36.0f, h - 82.0f, 16.0f, 16.0f, ParseUtil.ParseColor("#559D4EDD"));
                 dc.StrokeRoundedRect(bx - 18.0f, 34.0f, 36.0f, h - 82.0f, 16.0f, 16.0f, ink, 1.5f);
@@ -1100,7 +1127,7 @@ public class LessonDiagram : CustomDrawElement
                 while (mi < 7)
                 {
                     float ph = Frac01(AnimClock * 0.4f + (float)mi * 0.14f);
-                    dc.FillEllipse(tx - 70.0f + (float)mi * 26.0f + ph * 14.0f, ty - 34.0f - Math.Sinf(ph * 3.14f) * 28.0f, 22.0f, 14.0f, ParseUtil.ParseColor("#66E6F6FF"));
+                    dc.FillEllipse(tx - 70.0f + (float)mi * 26.0f + ph * 14.0f, ty - 34.0f - Math.Sinf(ph * 3.14f) * 28.0f, 22.0f, 14.0f, ParseUtil.ParseColor("#88A9C0CF"));
                     mi = mi + 1;
                 }
                 Pill(dc, "干冰升华吸热降温 → 空气水蒸气液化成舞台白雾", w * 0.48f, 34.0f, w * 0.49f, cyan, ink);
@@ -1112,7 +1139,7 @@ public class LessonDiagram : CustomDrawElement
                 // Split: Winter window frost (凝华放热) vs Eave icicle (凝固放热)
                 float lx = w * 0.25f;
                 float rx = w * 0.74f;
-                dc.FillRoundedRect(lx - 72.0f, 44.0f, 144.0f, h - 84.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FF142D46"));
+                dc.FillRoundedRect(lx - 72.0f, 44.0f, 144.0f, h - 84.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FFE6F2F8"));
                 dc.StrokeRoundedRect(lx - 72.0f, 44.0f, 144.0f, h - 84.0f, 8.0f, 8.0f, cyan, 1.6f);
                 // Snowflake/frost crystal spokes
                 dc.DrawLine(lx - 24.0f, cy, lx + 24.0f, cy, ink, 1.8f);
@@ -1171,9 +1198,9 @@ public class LessonDiagram : CustomDrawElement
                 // Ocean on left
                 dc.FillRoundedRect(22.0f, botY - 32.0f, w * 0.44f, 32.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#661E88C8"));
                 // Mountain on right
-                dc.DrawPath("M 0 100 L 42 15 L 78 48 L 100 100 Z", w * 0.48f, 62.0f, w * 0.48f, botY - 62.0f, ParseUtil.ParseColor("#FF2A4259"), steel, 1.5f);
+                dc.DrawPath("M 0 100 L 42 15 L 78 48 L 100 100 Z", w * 0.48f, 62.0f, w * 0.48f, botY - 62.0f, ParseUtil.ParseColor("#FFD4CFC4"), steel, 1.5f);
                 // Snow cap
-                dc.DrawPath("M 26 42 L 42 15 L 58 42 Z", w * 0.48f, 62.0f, w * 0.48f, botY - 62.0f, ink, 0u, 0.0f);
+                dc.DrawPath("M 26 42 L 42 15 L 58 42 Z", w * 0.48f, 62.0f, w * 0.48f, botY - 62.0f, ParseUtil.ParseColor("#FFFEFDFB"), 0u, 0.0f);
                 // Cloud at top
                 float clX = w * 0.44f;
                 dc.FillEllipse(clX, 56.0f, 48.0f, 20.0f, ParseUtil.ParseColor("#CC9EC5DC"));
@@ -1206,7 +1233,7 @@ public class LessonDiagram : CustomDrawElement
                 float rTop = h - 78.0f;
                 float pxPerCm = (w - 84.0f) / 6.0f;
                 // Brass/silver metric ruler
-                dc.FillRoundedRect(rLeft, rTop, w - 72.0f, 44.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FF24384C"));
+                dc.FillRoundedRect(rLeft, rTop, w - 72.0f, 44.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FFF2ECE0"));
                 dc.StrokeRoundedRect(rLeft, rTop, w - 72.0f, 44.0f, 4.0f, 4.0f, steel, 1.4f);
                 int mm = 0;
                 while (mm <= 60)
@@ -1241,7 +1268,7 @@ public class LessonDiagram : CustomDrawElement
                 float swY = cy + 12.0f;
                 float swR = 58.0f;
                 dc.FillRoundedRect(swX - 8.0f, swY - swR - 14.0f, 16.0f, 14.0f, 3.0f, 3.0f, steel);
-                dc.FillEllipse(swX, swY, swR, swR, ParseUtil.ParseColor("#FF102030"));
+                dc.FillEllipse(swX, swY, swR, swR, ParseUtil.ParseColor("#FFFEFDFB"));
                 dc.StrokeEllipse(swX, swY, swR, swR, cyan, 2.2f);
                 // Minute sub-dial (past half mark -> read 30-60s!)
                 dc.StrokeEllipse(swX, swY - 22.0f, 15.0f, 15.0f, amber, 1.3f);
@@ -1299,8 +1326,8 @@ public class LessonDiagram : CustomDrawElement
                 float barW = w - 72.0f;
                 float wSlow = barW * (25.0f / 30.0f);
                 float wFast = barW - wSlow;
-                dc.FillRoundedRect(x0, 56.0f, wSlow - 2.0f, 32.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FF1F5D78"));
-                dc.FillRoundedRect(x0 + wSlow + 2.0f, 56.0f, wFast - 2.0f, 32.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FF9E5D1A"));
+                dc.FillRoundedRect(x0, 56.0f, wSlow - 2.0f, 32.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FFDCEEF3"));
+                dc.FillRoundedRect(x0 + wSlow + 2.0f, 56.0f, wFast - 2.0f, 32.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#FFFBF1E3"));
                 dc.DrawText("前半程慢速占 25 s (83%)", x0 + 12.0f, 64.0f, wSlow - 20.0f, 18.0f, "Droid Sans Fallback", 11.5f, cyan);
                 dc.DrawText("5s", x0 + wSlow + 6.0f, 64.0f, wFast - 8.0f, 18.0f, "Consolas", 11.0f, amber, HorizontalAlignment.Center, VerticalAlignment.Top);
                 Pill(dc, "全程平均速度 v均 = 100 m ÷ 30 s ≈ 3.33 m/s ≠ 6 m/s", 22.0f, 12.0f, w - 44.0f, teal, ink);
@@ -1374,7 +1401,7 @@ public class LessonDiagram : CustomDrawElement
         float shift = Frac01(AnimClock * 0.35f);
         float trainX = k == 0 ? (60.0f + shift * (w - 230.0f)) : (k == 1 ? (mid - 70.0f) : (w - 190.0f - shift * (w - 250.0f)));
         // Streamlined bullet train
-        dc.FillRoundedRect(trainX, railY - 40.0f, 136.0f, 34.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FF1F4E73"));
+        dc.FillRoundedRect(trainX, railY - 40.0f, 136.0f, 34.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FFD8E8F0"));
         dc.StrokeRoundedRect(trainX, railY - 40.0f, 136.0f, 34.0f, 10.0f, 10.0f, cyan, 1.5f);
         dc.FillRoundedRect(trainX + 18.0f, railY - 31.0f, 22.0f, 12.0f, 3.0f, 3.0f, amber);
         dc.FillRoundedRect(trainX + 48.0f, railY - 31.0f, 22.0f, 12.0f, 3.0f, 3.0f, amber);

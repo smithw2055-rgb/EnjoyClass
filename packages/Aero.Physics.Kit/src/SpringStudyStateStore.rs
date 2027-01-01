@@ -18,6 +18,10 @@ public class SpringStudyStateStore
     public string[] RecordB { get; private set; }
     public string[] Reason { get; private set; }
     public string[] CapstoneEvidence { get; private set; }
+    public string[] SavedBookTags { get; private set; }
+    public string[] SavedBookStates { get; private set; }
+    public int[] SavedBookTriggers { get; private set; }
+    public int[] SavedBookRelapses { get; private set; }
     public bool Dirty { get; set; } = false;
 
     public SpringStudyStateStore()
@@ -50,7 +54,69 @@ public class SpringStudyStateStore
             CapstoneEvidence.Push("");
             j = j + 1;
         }
+        SavedBookTags = new string[0];
+        SavedBookStates = new string[0];
+        SavedBookTriggers = new int[0];
+        SavedBookRelapses = new int[0];
         CurrentLesson = SpringLesson.At(0);
+    }
+
+    public void SaveBookState(string tagId, string state, int triggers, int relapses)
+    {
+        if (tagId == null || tagId == "") { return; }
+        int i = 0;
+        while (i < SavedBookTags.Length)
+        {
+            if (SavedBookTags[i] == tagId)
+            {
+                SavedBookStates[i] = state;
+                SavedBookTriggers[i] = triggers;
+                SavedBookRelapses[i] = relapses;
+                MarkDirty();
+                return;
+            }
+            i = i + 1;
+        }
+        SavedBookTags.Push(tagId);
+        SavedBookStates.Push(state);
+        SavedBookTriggers.Push(triggers);
+        SavedBookRelapses.Push(relapses);
+        MarkDirty();
+    }
+
+    public void SyncFromBook(DynamicMisconceptionBook book)
+    {
+        if (book == null) { return; }
+        MisconceptionBookEntry[] entries = book.SortedEntries();
+        SavedBookTags = new string[0];
+        SavedBookStates = new string[0];
+        SavedBookTriggers = new int[0];
+        SavedBookRelapses = new int[0];
+        int i = 0;
+        while (i < entries.Length)
+        {
+            MisconceptionBookEntry e = entries[i];
+            if (e != null && (e.State != "UNSEEN" || e.TriggerCount > 0 || e.RelapseCount > 0))
+            {
+                SavedBookTags.Push(e.TagId);
+                SavedBookStates.Push(e.State);
+                SavedBookTriggers.Push(e.TriggerCount);
+                SavedBookRelapses.Push(e.RelapseCount);
+            }
+            i = i + 1;
+        }
+        MarkDirty();
+    }
+
+    public void ApplyToBook(DynamicMisconceptionBook book)
+    {
+        if (book == null) { return; }
+        int i = 0;
+        while (i < SavedBookTags.Length)
+        {
+            book.UpdateStatus(SavedBookTags[i], SavedBookStates[i], SavedBookTriggers[i], SavedBookRelapses[i]);
+            i = i + 1;
+        }
     }
 
     public void MarkDirty() { Dirty = true; }
@@ -175,12 +241,21 @@ public class SpringStudyStateStore
             text = text + "\nC\t" + j + "\t" + StudyStateStore.EncodeField(CapstoneEvidence[j]);
             j = j + 1;
         }
+        int b = 0;
+        while (b < SavedBookTags.Length)
+        {
+            text = text + "\nB\t" + StudyStateStore.EncodeField(SavedBookTags[b])
+                + "\t" + StudyStateStore.EncodeField(SavedBookStates[b])
+                + "\t" + (SavedBookTriggers[b] > 999 ? 999 : SavedBookTriggers[b])
+                + "\t" + (SavedBookRelapses[b] > 999 ? 999 : SavedBookRelapses[b]);
+            b = b + 1;
+        }
         return text;
     }
 
     public bool ImportState(string state)
     {
-        if (state == null || state.Length == 0) { return false; }
+        if (state == null || state.Length == 0 || state.Length > 196608) { return false; }
         string[] lines = state.Split("\n");
         if (lines.Length == 0) { return false; }
         string[] head = lines[0].Split("\t");
@@ -188,6 +263,10 @@ public class SpringStudyStateStore
 
         int sec = StudyStateStore.ParseBoundedInt(head[1], 20, 0);
         int cap = StudyStateStore.ParseBoundedInt(head[2], 8, 0);
+        SavedBookTags = new string[0];
+        SavedBookStates = new string[0];
+        SavedBookTriggers = new int[0];
+        SavedBookRelapses = new int[0];
         int r = 1;
         while (r < lines.Length)
         {
@@ -208,6 +287,13 @@ public class SpringStudyStateStore
                         RecordA[idx] = StudyStateStore.DecodeField(cols[7]);
                         RecordB[idx] = StudyStateStore.DecodeField(cols[8]);
                         Reason[idx] = StudyStateStore.DecodeField(cols[9]);
+                        // UX-05 hard-gate invariant validation matching G8A StudyStateStore
+                        if ((Phase[idx] > 1 && Observed[idx] != 7) ||
+                            ((idx == 2 || idx == 6 || idx == 9 || idx == 14) && Phase[idx] > 1 &&
+                            (Predictions[idx] == 0 || RecordA[idx] == "" || RecordB[idx] == "" || Reason[idx] == "")))
+                        {
+                            Phase[idx] = 0;
+                        }
                     }
                 }
                 else if (cols.Length == 3 && cols[0] == "C")
@@ -216,6 +302,20 @@ public class SpringStudyStateStore
                     if (cidx >= 0)
                     {
                         CapstoneEvidence[cidx] = StudyStateStore.DecodeField(cols[2]);
+                    }
+                }
+                else if (cols.Length == 5 && cols[0] == "B")
+                {
+                    string bt = StudyStateStore.DecodeField(cols[1]);
+                    string bs = StudyStateStore.DecodeField(cols[2]);
+                    int btr = StudyStateStore.ParseBoundedInt(cols[3], 999, 0);
+                    int bre = StudyStateStore.ParseBoundedInt(cols[4], 999, 0);
+                    if (bt != "")
+                    {
+                        SavedBookTags.Push(bt);
+                        SavedBookStates.Push(bs);
+                        SavedBookTriggers.Push(btr);
+                        SavedBookRelapses.Push(bre);
                     }
                 }
             }

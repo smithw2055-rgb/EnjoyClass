@@ -142,9 +142,104 @@ public class LabPresetsCatalog
         return q;
     }
 
-    // Rotates to an alternate isomorphic question from transfer/ch1..ch5.json when retesting the same tag.
+    public static TransferQuizItem TransferItemFromVariant(PatternBankEntry pat, PatternBankVariant v, string targetTag)
+    {
+        TransferQuizItem q = new TransferQuizItem();
+        q.ItemId = v.Id;
+        q.TargetTag = targetTag != "" ? targetTag : "";
+        q.PatternId = pat != null ? pat.Id : "";
+        if (pat != null && pat.ConceptIdsCsv != "")
+        {
+            string[] cs = GeneratedPhysicsPatternBank.SplitPacked(pat.ConceptIdsCsv, ",");
+            if (cs.Length > 0) { q.ConceptId = cs[0]; }
+        }
+        q.Tier = v.Tier;
+        q.ExplicitG = v.ExplicitG;
+        q.Prompt = v.ExplicitG != "" && !v.Stem.Contains(v.ExplicitG) ? (v.Stem + "（" + v.ExplicitG + "）") : v.Stem;
+        q.DiagramKind = v.DiagramKind;
+        q.DiagramParamsJson = v.DiagramParamsJson;
+        q.DiagramCaption = v.DiagramCaption;
+        q.Explanation = v.SolutionSummary;
+        q.MathProbeCue = pat != null ? pat.ModelStrategy : "";
+        if (v.Options != null)
+        {
+            int i = 0;
+            while (i < v.Options.Length && i < 4)
+            {
+                PatternBankOption o = v.Options[i];
+                string labeled = o.Key + ". " + o.Text;
+                if (i == 0) { q.OptionA = labeled; q.DiagA = o.Diagnostic; q.FailTagA = o.MisconceptionTag; }
+                else if (i == 1) { q.OptionB = labeled; q.DiagB = o.Diagnostic; q.FailTagB = o.MisconceptionTag; }
+                else if (i == 2) { q.OptionC = labeled; q.DiagC = o.Diagnostic; q.FailTagC = o.MisconceptionTag; }
+                else if (i == 3) { q.OptionD = labeled; q.DiagD = o.Diagnostic; q.FailTagD = o.MisconceptionTag; }
+                if (o.IsPass) { q.CorrectIndex = i; }
+                if (q.TargetTag == "" && !o.IsPass && o.MisconceptionTag != "" && o.MisconceptionTag.StartsWith("M_"))
+                {
+                    q.TargetTag = o.MisconceptionTag;
+                }
+                i = i + 1;
+            }
+        }
+        return q;
+    }
+
+    // SSOT lookup from GeneratedPhysicsPatternBank by misconception tag (rotates away from excludeItemId).
+    public static TransferQuizItem NextTransferItemFromBank(string tag, string excludeItemId, int termFilter)
+    {
+        if (!GeneratedPhysicsPatternBank.HasContent() || tag == null || tag == "") { return null; }
+        int[] chs = GeneratedPhysicsPatternBank.GetChapterIds();
+        TransferQuizItem fallback = null;
+        int ci = 0;
+        while (ci < chs.Length)
+        {
+            int ch = chs[ci];
+            bool matchTerm = (termFilter < 0) || (termFilter == 0 && ch <= 5) || (termFilter == 1 && ch >= 6);
+            if (matchTerm)
+            {
+                PatternBankEntry[] pats = GeneratedPhysicsPatternBank.GetPatternsForChapter(ch);
+                int pi = 0;
+                while (pi < pats.Length)
+                {
+                    PatternBankEntry pat = pats[pi];
+                    bool patMatchesTag = pat.MisconceptionTagsCsv != "" && pat.MisconceptionTagsCsv.Contains(tag);
+                    if (pat.Variants != null)
+                    {
+                        int vi = 0;
+                        while (vi < pat.Variants.Length)
+                        {
+                            PatternBankVariant v = pat.Variants[vi];
+                            bool vMatches = patMatchesTag;
+                            if (!vMatches && v.Options != null)
+                            {
+                                int oi = 0;
+                                while (oi < v.Options.Length)
+                                {
+                                    if (v.Options[oi].MisconceptionTag == tag) { vMatches = true; break; }
+                                    oi = oi + 1;
+                                }
+                            }
+                            if (vMatches)
+                            {
+                                TransferQuizItem cand = TransferItemFromVariant(pat, v, tag);
+                                if (cand.ItemId != excludeItemId) { return cand; }
+                                if (fallback == null) { fallback = cand; }
+                            }
+                            vi = vi + 1;
+                        }
+                    }
+                    pi = pi + 1;
+                }
+            }
+            ci = ci + 1;
+        }
+        return fallback;
+    }
+
+    // Rotates to an alternate isomorphic question (SSOT 4-option bank first, legacy fallback).
     public static TransferQuizItem NextTransferItem(string tag, string excludeItemId)
     {
+        TransferQuizItem bankItem = NextTransferItemFromBank(tag, excludeItemId, 0);
+        if (bankItem != null) { return bankItem; }
         if (tag == "M_SOUND_PITCH_LOUDNESS")
         {
             string cue = "横轴表示时间，纵轴表示瞬时信号。比较等时窗内的周期数和偏离平衡位置的最大值。";

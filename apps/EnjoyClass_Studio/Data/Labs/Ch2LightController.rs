@@ -125,18 +125,36 @@ public class Ch2LightController
             _win.Ch2ActionALabel = "拉远至 240 cm";
             _win.Ch2ActionBLabel = "拉近至 80 cm";
             _win.Ch2ActionCLabel = "标尺测高核对";
+            if (_win.ActiveRoute == 2)
+            {
+                _win.PredictionPromptText = "人从镜前 120 cm 退远至 240 cm，平面镜里的虚像实际高度会怎么变？";
+                _win.PredOptionALabel = "虚像变小(离远变小)";
+                _win.PredOptionBLabel = "像高恒等不变";
+            }
         }
         else if (mode == 1)
         {
             _win.Ch2ActionALabel = "镜面归零 (0度)";
             _win.Ch2ActionBLabel = "镜面顺转 +10度";
             _win.Ch2ActionCLabel = "镜面逆转 -10度";
+            if (_win.ActiveRoute == 2)
+            {
+                _win.PredictionPromptText = "保持入射光方向不变，将平面镜顺时针转动 10°，反射光线会转过多少度？";
+                _win.PredOptionALabel = "跟着转 10°";
+                _win.PredOptionBLabel = "偏转 20° (2倍)";
+            }
         }
         else
         {
             _win.Ch2ActionALabel = "小孔 2 mm";
             _win.Ch2ActionBLabel = "大孔 40 mm";
             _win.Ch2ActionCLabel = "切换影子对比";
+            if (_win.ActiveRoute == 2)
+            {
+                _win.PredictionPromptText = "把小孔成像的圆孔换成三角形小孔，光屏上烛焰的像会变成什么形状？";
+                _win.PredOptionALabel = "变成三角形亮斑";
+                _win.PredOptionBLabel = "仍是倒立烛焰像";
+            }
         }
         if (_win.Tutor != null && _win.Tutor.CoreClient != null)
         {

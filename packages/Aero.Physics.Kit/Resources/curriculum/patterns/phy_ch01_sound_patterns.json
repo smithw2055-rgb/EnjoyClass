@@ -1,0 +1,728 @@
+{
+  "schemaVersion": "2.0",
+  "subject": "physics",
+  "grade": 8,
+  "semester": "Fall",
+  "chapterId": 1,
+  "chapterName": "声现象",
+  "patterns": [
+    {
+      "id": "phy_pat_ch01_01_wave_features",
+      "subject": "physics",
+      "chapterId": 1,
+      "title": "示波器波形三要素辨析（音调/响度/音色与水瓶敲吹）",
+      "examTag": "八上期中/中考高频 · 选择/实验",
+      "frequency": "高频",
+      "scoreRange": "2–4分",
+      "conceptIds": [
+        "phy_sound_pitch_loudness"
+      ],
+      "examPointIds": [
+        "phy_ep_01_sound_chars"
+      ],
+      "misconceptionTags": [
+        "M_SOUND_PITCH_LOUDNESS"
+      ],
+      "triggerKeywords": [
+        "示波器",
+        "波形图",
+        "波峰",
+        "音调",
+        "响度",
+        "音色",
+        "敲击",
+        "吹气"
+      ],
+      "modelStrategy": "先读横轴时间窗口：等时间内完整周期/波峰数多→频率高→音调高；再读纵轴最大偏离高度：振幅大→响度大；最后看波形毛刺/形状差异→音色不同。水瓶问题先锁定发声体（吹气=空气柱，敲击=瓶和水）。",
+      "commonTraps": [
+        "误将波峰高低（响度）当作音调高低",
+        "忽略两图时间窗口是否相同直接数波峰",
+        "混淆吹瓶口与敲瓶身的振动发声体"
+      ],
+      "scoringPoints": [
+        "准确说出等时窗口内周期数越多频率越高、音调越高",
+        "准确区分纵轴振幅决定响度、波形形状决定音色",
+        "吹气看空气柱长度、敲击看瓶与水的总质量"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 1,
+        "subMode": 0,
+        "labId": "ch01_oscilloscope",
+        "label": "双通道示波器波形对比台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch01_01_v1",
+          "tier": "basic",
+          "stem": "如图所示，在相同时间窗口（10 ms）的示波器屏幕上，甲波形高度是乙波形的 2 倍，但甲只包含 2 个完整波形，乙包含 4 个完整波形。下列说法正确的是？",
+          "diagramSpec": {
+            "kind": "wave_dual",
+            "params": {
+              "freqA": 2,
+              "ampA": 1.0,
+              "freqB": 4,
+              "ampB": 0.5,
+              "windowMs": 10,
+              "labelA": "甲",
+              "labelB": "乙"
+            },
+            "caption": "相同 10 ms 窗口内甲（2 周期、高振幅）与乙（4 周期、低振幅）波形"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "甲的音调高、响度小",
+              "outcome": "fail",
+              "misconceptionTag": "M_SOUND_PITCH_LOUDNESS",
+              "diagnostic": "把音调和响度完全弄反：甲波峰少（低频）但振幅大（响）。"
+            },
+            {
+              "key": "B",
+              "text": "甲的响度大，乙的音调高",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：甲振幅是乙的 2 倍故响度大；乙 10 ms 内 4 周期频率是甲的 2 倍故音调高。"
+            },
+            {
+              "key": "C",
+              "text": "甲和乙音调相同，响度不同",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "忽略了横轴周期个数差异：2 个与 4 个完整波形频率不同。"
+            },
+            {
+              "key": "D",
+              "text": "甲的音调和响度都比乙大",
+              "outcome": "fail",
+              "misconceptionTag": "M_SOUND_PITCH_LOUDNESS",
+              "diagnostic": "误以为振幅大就会同时音调高，未独立核查频率。"
+            }
+          ],
+          "solutionSummary": "相同 10 ms 时间内，f_甲 = 2/0.01 s = 200 Hz，f_乙 = 4/0.01 s = 400 Hz，故乙音调高；A_甲 > A_乙，故甲响度大。",
+          "scoringPoints": [
+            "比较纵轴振幅得甲响度大",
+            "比较等时窗口内周期数得乙音调高"
+          ]
+        },
+        {
+          "id": "phy_pat_ch01_01_v2",
+          "tier": "medium",
+          "stem": "如图所示，用示波器分别记录音叉、钢琴和长笛发出的声音，波形的疏密程度（周期）与最大高度（振幅）都完全相同，但波峰细节形状明显不同。这说明三种乐器发出声音的哪一特性不同？",
+          "diagramSpec": {
+            "kind": "wave_dual",
+            "params": {
+              "freqA": 3,
+              "ampA": 0.8,
+              "freqB": 3,
+              "ampB": 0.8,
+              "windowMs": 10,
+              "labelA": "钢琴",
+              "labelB": "长笛"
+            },
+            "caption": "同频同幅但波形细节不同的乐器波形"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "音调不同",
+              "outcome": "fail",
+              "misconceptionTag": "M_SOUND_PITCH_LOUDNESS",
+              "diagnostic": "疏密程度相同即频率相同，因此音调相同。"
+            },
+            {
+              "key": "B",
+              "text": "响度不同",
+              "outcome": "fail",
+              "misconceptionTag": "M_SOUND_PITCH_LOUDNESS",
+              "diagnostic": "最大高度相同即振幅相同，因此响度相同。"
+            },
+            {
+              "key": "C",
+              "text": "传播速度不同",
+              "outcome": "fail",
+              "misconceptionTag": "M_SOUND_SPEED_LOUDNESS",
+              "diagnostic": "同一温度空气中各种声音的声速都相同，约为 340 m/s。"
+            },
+            {
+              "key": "D",
+              "text": "音色不同",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：波形细节形状（泛音结构）决定音色，同频同幅时凭音色区分乐器。"
+            }
+          ],
+          "solutionSummary": "频率相同→音调相同；振幅相同→响度相同；波形形状不同→音色不同，这是辨别不同发声体的依据。",
+          "scoringPoints": [
+            "周期相同判定音调相同",
+            "振幅相同判定响度相同",
+            "波形形状差异判定音色不同"
+          ]
+        },
+        {
+          "id": "phy_pat_ch01_01_v3",
+          "tier": "challenge",
+          "stem": "四个完全相同的透明玻璃杯甲、乙、丙、丁中装入水量依次增多（甲最少、丁最多）。小敏先按顺序用嘴向杯口水平吹气，再改用木棒以相同力度敲击杯壁。若要发出从“do → re → mi → fa”音调逐渐升高的音阶，吹气和敲击的正确顺序分别是？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "吹气：甲→乙→丙→丁；敲击：丁→丙→乙→甲",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：吹气发声体是空气柱，水越多空气柱越短频率越高；敲击发声体是杯和水，水越少振动越快频率越高。"
+            },
+            {
+              "key": "B",
+              "text": "吹气：丁→丙→乙→甲；敲击：甲→乙→丙→丁",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "将两种方式对应的发声体变化规律恰好颠倒。"
+            },
+            {
+              "key": "C",
+              "text": "吹气和敲击均为：甲→乙→丙→丁",
+              "outcome": "fail",
+              "misconceptionTag": "M_SOUND_PITCH_LOUDNESS",
+              "diagnostic": "误以为水多一定音调高，未区分敲击时总质量增大导致频率降低。"
+            },
+            {
+              "key": "D",
+              "text": "吹气和敲击均为：丁→丙→乙→甲",
+              "outcome": "fail",
+              "misconceptionTag": "M_SOUND_PITCH_LOUDNESS",
+              "diagnostic": "误以为空气柱长音调高；实际短空气柱振动更快、音调更高。"
+            }
+          ],
+          "solutionSummary": "音调从 do 到 fa 逐渐升高即频率逐渐增大。吹气振动空气柱，甲到丁空气柱变短，频率升高；敲击振动杯和水，丁到甲水变少，频率升高。",
+          "scoringPoints": [
+            "判断吹气振动空气柱且短柱频率高",
+            "判断敲击振动杯水且少水频率高",
+            "对应音阶升高给出正确顺序"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch01_02_prop_speed",
+      "subject": "physics",
+      "chapterId": 1,
+      "title": "声音的产生、停振延续与多介质声速比较",
+      "examTag": "八上期中/中考高频 · 选择/填空",
+      "frequency": "高频",
+      "scoreRange": "2–3分",
+      "conceptIds": [
+        "phy_sound_propagation"
+      ],
+      "examPointIds": [
+        "phy_ep_01_sound_prop",
+        "phy_ep_01_sound_speed"
+      ],
+      "misconceptionTags": [
+        "M_SOUND_SPEED_LOUDNESS",
+        "M_SOUND_STOP_VIBRATION"
+      ],
+      "triggerKeywords": [
+        "停止振动",
+        "真空罩",
+        "抽气",
+        "声速",
+        "固液气",
+        "钢管",
+        "同时听到"
+      ],
+      "modelStrategy": "牢记两句铁律：① 发声体停振 = 停止产生新声波，已进入介质的声波仍继续传播；② 声速仅由介质种类与温度决定（15 °C 空气 340 m/s，一般 v_固 > v_液 > v_气），与响度、音调无关。",
+      "commonTraps": [
+        "误以为喊得越响（振幅越大）声音传得越快",
+        "误以为捏住音叉后已发出的声音会立刻消失",
+        "误称真空罩抽气实验“直接验证”了绝对真空不传声（实为科学推理法）"
+      ],
+      "scoringPoints": [
+        "区分“发声停止”与“传播停止”",
+        "说出声速只与介质种类和温度有关",
+        "识别真空罩实验采用了实验事实+科学推理法"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 1,
+        "subMode": 1,
+        "labId": "ch01_echo_vacuum",
+        "label": "340 m 长管赛跑与真空罩停振台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch01_02_v1",
+          "tier": "basic",
+          "stem": "小明在 15 °C 的操场上分别大声喊叫和轻声低语同一句话，站在 170 m 外的同学听到的两种声音传播时间关系是？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "大声喊叫先到，用时小于 0.5 s",
+              "outcome": "fail",
+              "misconceptionTag": "M_SOUND_SPEED_LOUDNESS",
+              "diagnostic": "误以为响度越大声速越快，实际声速与响度无关。"
+            },
+            {
+              "key": "B",
+              "text": "轻声低语先到，因为能量损耗少",
+              "outcome": "fail",
+              "misconceptionTag": "M_SOUND_SPEED_LOUDNESS",
+              "diagnostic": "错误：响度只影响传播距离与听觉强弱，不影响声速。"
+            },
+            {
+              "key": "C",
+              "text": "同时到达，均用时 0.5 s",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：同温空气声速均为 340 m/s，t = s/v = 170/340 = 0.5 s。"
+            },
+            {
+              "key": "D",
+              "text": "无法判断，因为音调可能不同",
+              "outcome": "fail",
+              "misconceptionTag": "M_SOUND_SPEED_LOUDNESS",
+              "diagnostic": "声速与音调（频率）同样无关。"
+            }
+          ],
+          "solutionSummary": "声速只与介质种类和温度有关。15 °C 空气中声速为 340 m/s，两种声音走过 170 m 用时均为 t = 170 m / 340 m/s = 0.5 s。",
+          "scoringPoints": [
+            "写出声速与响度/音调无关",
+            "算出 t = 170/340 = 0.5 s"
+          ]
+        },
+        {
+          "id": "phy_pat_ch01_02_v2",
+          "tier": "medium",
+          "stem": "关于“把正在发声的电铃放入玻璃罩并持续抽气”的实验以及科学方法，下列说法正确的是？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "本实验直接抽出了绝对真空，从而直接测得真空不能传声",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "实验室无法达到绝对真空，该结论必须借助“科学推理法”。"
+            },
+            {
+              "key": "B",
+              "text": "随着空气变稀薄铃声变小直至几乎听不到，经科学推理得出真空不能传声",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：这正是初中物理典型的“实验事实+科学推理（理想实验法）”。"
+            },
+            {
+              "key": "C",
+              "text": "抽气使电铃停止振动，所以声音越来越小",
+              "outcome": "fail",
+              "misconceptionTag": "M_SOUND_STOP_VIBRATION",
+              "diagnostic": "实验可见铃锤仍在振动，声音减弱是因为传声介质空气减少。"
+            },
+            {
+              "key": "D",
+              "text": "玻璃罩内空气越稀薄，声音传得越远且音调越高",
+              "outcome": "fail",
+              "misconceptionTag": "M_SOUND_SPEED_LOUDNESS",
+              "diagnostic": "介质越稀薄传入外耳的能量越少，响度减小，音调不变。"
+            }
+          ],
+          "solutionSummary": "因为无法抽成绝对真空，只能通过罩内空气逐渐减少时声音逐渐变小这一现象进行科学推理：如果完全没有空气（真空），声音就无法传播。",
+          "scoringPoints": [
+            "指出空气减少导致铃声变小",
+            "明确指出采用“科学推理法”"
+          ]
+        },
+        {
+          "id": "phy_pat_ch01_02_v3",
+          "tier": "challenge",
+          "stem": "一根长为 1020 m 的灌满水的铁管，在管的一端敲击一次（空气中声速 340 m/s，水中声速 1500 m/s，铁中声速 5100 m/s）。另一端同学耳朵贴近铁管听到最先到达和最后到达两声的时间间隔约为？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "2.8 s",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：铁管最先 t_铁 = 1020/5100 = 0.2 s，空气最后 t_气 = 1020/340 = 3.0 s，间隔 Δt = 3.0 - 0.2 = 2.8 s。"
+            },
+            {
+              "key": "B",
+              "text": "3.0 s",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "漏减了铁管传声所用时间 t_铁 = 0.2 s。"
+            },
+            {
+              "key": "C",
+              "text": "2.32 s",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "算的是空气与水之间的间隔（3.0 - 0.68 = 2.32 s），不是最先与最后。"
+            },
+            {
+              "key": "D",
+              "text": "0.48 s",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "算的是水与铁管之间的间隔（0.68 - 0.2 = 0.48 s）。"
+            }
+          ],
+          "solutionSummary": "t_铁 = 1020/5100 = 0.20 s，t_水 = 1020/1500 = 0.68 s，t_气 = 1020/340 = 3.00 s。最先（铁）与最后（空气）的时间差 Δt = 3.00 - 0.20 = 2.8 s。",
+          "scoringPoints": [
+            "分别算出 t_铁 = 0.2 s 和 t_气 = 3.0 s",
+            "求差得 Δt = 2.8 s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch01_03_echo_ranging",
+      "subject": "physics",
+      "chapterId": 1,
+      "title": "声呐回声测距与超/次声波频段应用",
+      "examTag": "八上期末/中考高频 · 选择/计算",
+      "frequency": "高频",
+      "scoreRange": "2–4分",
+      "conceptIds": [
+        "phy_sound_spectrum",
+        "phy_sound_propagation"
+      ],
+      "examPointIds": [
+        "phy_ep_01_echo_spectrum"
+      ],
+      "misconceptionTags": [
+        "M_SOUND_SPEED_LOUDNESS"
+      ],
+      "triggerKeywords": [
+        "超声波",
+        "次声波",
+        "声呐",
+        "回声",
+        "测距",
+        "往返",
+        "20 Hz",
+        "20000 Hz"
+      ],
+      "modelStrategy": "先划频段：<20 Hz 为次声波（地震/台风/大象），20–20000 Hz 为可听声，>20000 Hz 为超声波（B超/声呐/清洗）；回声测距先确认是否静止：静止用 s = v·t/2；运动物体鸣笛必画相遇/往返线段图！",
+      "commonTraps": [
+        "回声测距忘记除以 2，把往返总路程当单程距离",
+        "误将超声波当成“传得比普通声音快”或“真空中可传播”",
+        "运动船只/汽车鸣笛题误直接套用静止公式 s = vt/2"
+      ],
+      "scoringPoints": [
+        "准确划分次声/可听/超声频率边界",
+        "静止回声测距写出 s = vt/2 并正确代入",
+        "运动鸣笛问题利用声程与船程之和/差列方程"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 1,
+        "subMode": 1,
+        "labId": "bench_103",
+        "label": "超声/次声频段与回声测距台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch01_03_v1",
+          "tier": "basic",
+          "stem": "关于人耳听不到的声音（次声波与超声波），下列说法正确的是？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "超声波频率高于 20000 Hz，在真空中也能直线传播",
+              "outcome": "fail",
+              "misconceptionTag": "M_SOUND_STOP_VIBRATION",
+              "diagnostic": "超声波仍是声波，传播必须依赖介质，真空不能传声。"
+            },
+            {
+              "key": "B",
+              "text": "超声波频率大于 20000 Hz，可用于 B 超检查和声呐测距",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：人耳听觉范围为 20–20000 Hz，大于 20000 Hz 为超声波，方向性好且能传递信息与能量。"
+            },
+            {
+              "key": "C",
+              "text": "次声波在空气中的传播速度远小于 340 m/s",
+              "outcome": "fail",
+              "misconceptionTag": "M_SOUND_SPEED_LOUDNESS",
+              "diagnostic": "声速与频率无关，15 °C 空气中次声、可听声、超声声速均为 340 m/s。"
+            },
+            {
+              "key": "D",
+              "text": "医院用次声波粉碎人体内的结石",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "混淆频段应用：碎石与清洗使用的是超声波，不是次声波。"
+            }
+          ],
+          "solutionSummary": "超声波（>20000 Hz）和次声波（<20 Hz）本质都是声波，均不能在真空传播，且在同温空气中声速相同；B 超、声呐、碎石用超声波，地震海啸预警用次声波。",
+          "scoringPoints": [
+            "明确 20000 Hz 超声波阈值",
+            "指出真空不能传声、同介质声速相等"
+          ]
+        },
+        {
+          "id": "phy_pat_ch01_03_v2",
+          "tier": "medium",
+          "stem": "一艘科考船静止在海面，向海底垂直发射超声波信号，4.0 s 后接收到回波。已知声音在海水中的传播速度为 1500 m/s，则此处海水深度是多少？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "6000 m",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "忘记除以 2：6000 m 是超声波从海面到海底再返回的往返总路程。"
+            },
+            {
+              "key": "B",
+              "text": "375 m",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "公式误用为 s = v/t。"
+            },
+            {
+              "key": "C",
+              "text": "1500 m",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "错误地多除以 2（除成了 4）。"
+            },
+            {
+              "key": "D",
+              "text": "3000 m",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：往返用时 4.0 s，单程深度 s = vt/2 = 1500 × 4.0 / 2 = 3000 m。"
+            }
+          ],
+          "solutionSummary": "超声波往返总路程 s_总 = vt = 1500 m/s × 4.0 s = 6000 m，海水深度 h = s_总/2 = 3000 m。",
+          "scoringPoints": [
+            "写出单程关系 h = vt/2",
+            "代入计算得 3000 m"
+          ]
+        },
+        {
+          "id": "phy_pat_ch01_03_v3",
+          "tier": "challenge",
+          "stem": "一艘船以 20 m/s 的速度垂直驶向一座高耸的峭壁，船在鸣笛后 4.0 s 听到回声（空气中声速取 340 m/s）。则船听到回声时距离峭壁多远？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "720 m",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "720 m 是鸣笛瞬间船距峭壁的距离（(340+20)×4/2 = 720 m），题目问“听到回声时”。"
+            },
+            {
+              "key": "B",
+              "text": "680 m",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "直接套用静止公式 340×4/2 = 680 m，忽略了 4 s 内船向峭壁前进了 80 m。"
+            },
+            {
+              "key": "C",
+              "text": "640 m",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：s_声 - s_船 = 2d_听，即 d_听 = (340×4 - 20×4)/2 = 640 m（等价于 d_鸣 - 80 m = 640 m）。"
+            },
+            {
+              "key": "D",
+              "text": "560 m",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "多减了一次船程 80 m。"
+            }
+          ],
+          "solutionSummary": "4 s 内声音走了 s_声 = 340×4 = 1360 m，船前进了 s_船 = 20×4 = 80 m。画线段图得：鸣笛处距峭壁 d_鸣 = (1360+80)/2 = 720 m；听到回声处距峭壁 d_听 = 720 - 80 = 640 m。",
+          "scoringPoints": [
+            "算出 s_声 = 1360 m 与 s_船 = 80 m",
+            "利用几何关系求得 d_鸣 = 720 m",
+            "减去船前进 80 m 得 d_听 = 640 m"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch01_04_noise_control",
+      "subject": "physics",
+      "chapterId": 1,
+      "title": "噪声控制三环节与科学推理法综合判断",
+      "examTag": "八上期中/中考常考 · 选择/填空",
+      "frequency": "中频",
+      "scoreRange": "2分",
+      "conceptIds": [
+        "phy_sound_noise",
+        "phy_sound_propagation"
+      ],
+      "examPointIds": [
+        "phy_ep_01_noise_control"
+      ],
+      "misconceptionTags": [
+        "M_SOUND_STOP_VIBRATION"
+      ],
+      "triggerKeywords": [
+        "噪声",
+        "分贝",
+        "dB",
+        "声源处",
+        "传播过程中",
+        "人耳处",
+        "隔音屏",
+        "禁鸣"
+      ],
+      "modelStrategy": "按声音旅行链条“声源 → 传播介质 → 人耳”逐一归类：禁鸣/消声器/轻拿轻放 = 在声源处减弱；隔音墙/植树/关窗 = 在传播过程中减弱；耳塞/耳罩/捂耳 = 在人耳处减弱。注意分贝监测仪只能显示强弱，不能降噪。",
+      "commonTraps": [
+        "误认为街道噪声监测显示屏能“减弱噪声”",
+        "将“关紧门窗”误归类为声源处减弱",
+        "将“无规律杂音”与“环保视角干扰休息的声音”混淆"
+      ],
+      "scoringPoints": [
+        "按声源、传播路径、接收端三环节准确归类",
+        "识别监测仪只测量不降噪",
+        "说明噪声的双重定义（物理学+环保视角）"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 1,
+        "subMode": 0,
+        "labId": "bench_102",
+        "label": "声源/路径/接收端隔音对比台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch01_04_v1",
+          "tier": "basic",
+          "stem": "下列控制噪声的措施中，属于“在声源处减弱噪声”的是？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "高速公路两旁安装隔音屏障",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "隔音屏挡在声音传播路径上，属于在传播过程中减弱。"
+            },
+            {
+              "key": "B",
+              "text": "机场地勤人员佩戴防噪声耳罩",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "耳罩保护接收端，属于在人耳处减弱。"
+            },
+            {
+              "key": "C",
+              "text": "居民区周围种植茂密的绿化带",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "树林吸收、反射传播途中的声波，属于在传播过程中减弱。"
+            },
+            {
+              "key": "D",
+              "text": "考场外竖立“禁止鸣笛”标志牌",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：禁止鸣笛直接阻止汽车喇叭产生噪声，是在声源处减弱。"
+            }
+          ],
+          "solutionSummary": "控制噪声三途径：禁鸣/消声器在声源处；隔音屏/绿化带在传播过程中；耳塞/耳罩在人耳处。",
+          "scoringPoints": [
+            "明确三环节定义",
+            "识别禁鸣针对发声源"
+          ]
+        },
+        {
+          "id": "phy_pat_ch01_04_v2",
+          "tier": "medium",
+          "stem": "学校门口设置的电子噪声监测屏显示“65 dB”。关于该设备及噪声特征，下列说法正确的是？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "该监测屏可以自动发出反向波，将校门口噪声减弱",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "普通噪声监测仪仅测示并显示声强等级，不具备降噪功能。"
+            },
+            {
+              "key": "B",
+              "text": "65 dB 表示此刻校门口声音的音调高低",
+              "outcome": "fail",
+              "misconceptionTag": "M_SOUND_PITCH_LOUDNESS",
+              "diagnostic": "分贝（dB）是计量声音强弱（响度）的单位，不是音调单位（Hz）。"
+            },
+            {
+              "key": "C",
+              "text": "深夜优美动听的广场舞音乐对于正在备考睡觉的学生也属于噪声",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：从环保角度看，凡妨碍人们正常休息、学习和工作的声音都属于噪声。"
+            },
+            {
+              "key": "D",
+              "text": "在 0 dB 的环境中，物体绝对没有振动且人耳完全听不到",
+              "outcome": "fail",
+              "misconceptionTag": "M_SOUND_STOP_VIBRATION",
+              "diagnostic": "0 dB 是人耳能听到的最微弱声音听阈，并非绝对无声或无振动。"
+            }
+          ],
+          "solutionSummary": "dB 反映响度强弱；监测仪只显示不降噪；0 dB 是听阈；从环保视角，影响休息学习的声音即使悦耳也是噪声。",
+          "scoringPoints": [
+            "区分 dB（响度）与 Hz（音调）",
+            "掌握环保角度噪声定义"
+          ]
+        },
+        {
+          "id": "phy_pat_ch01_04_v3",
+          "tier": "challenge",
+          "stem": "小明想在家庭跨学科实践中探究“聚酯纤维棉、泡沫板、报纸”三种材料的隔音性能。他把声源放入鞋盒并分别包裹三种材料，再用手机分贝仪测量隔音效果。为了科学公平地比较，下列实验操作设计最严谨的是？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "三种材料包裹厚度保持相同，声源音量相同，分贝仪放在距鞋盒相同距离处测量",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：严格控制变量（厚度、声源响度、测距均相同），仅改变材料种类。"
+            },
+            {
+              "key": "B",
+              "text": "让爸爸喊声由小变大，对比人耳主观感觉哪种材料隔音好",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "主观感受不精确且未固定声源响度，无法进行定量公平对比。"
+            },
+            {
+              "key": "C",
+              "text": "聚酯棉包 3 cm 厚、泡沫板包 1 cm 厚，只需保证分贝仪距离相同",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "未控制材料厚度这一关键干扰变量，无法归因于材料本身性能。"
+            },
+            {
+              "key": "D",
+              "text": "在相同材料厚度下，测出手机读数均为 45 dB 时各自离鞋盒的距离，距离越远隔音效果越好",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "因果颠倒：隔音效果越好，声音衰减越快，降到 45 dB 所需的距离越近。"
+            }
+          ],
+          "solutionSummary": "探究隔音性能须运用控制变量法：固定材料厚度、声源响度、频率和测量距离，比较分贝示数（示数越小越隔音）；或固定目标分贝数，比较距离（距离越近越隔音）。",
+          "scoringPoints": [
+            "控制厚度/声源/距离单一变量",
+            "掌握两种等效评价判据并辨析方向"
+          ]
+        }
+      ]
+    }
+  ]
+}

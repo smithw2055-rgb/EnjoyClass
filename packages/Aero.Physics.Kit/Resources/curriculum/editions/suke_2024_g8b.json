@@ -42,7 +42,7 @@
         { "code": "7.1", "title": "力 弹力", "conceptId": "phy_force_elastic", "labId": "bench_205", "targetTags": [] },
         { "code": "7.2", "title": "重力 力的示意图", "conceptId": "phy_force_gravity", "labId": "ch07_gravity_slope", "targetTags": ["M_FORCE_GRAVITY_PERP"] },
         { "code": "7.3", "title": "摩擦力", "conceptId": "phy_force_friction", "labId": "ch07_friction_bench", "targetTags": ["M_FORCE_FRIC_RESIST", "M_FORCE_FRIC_SPEED"] },
-        { "code": "7.4", "title": "力的作用是相互的", "conceptId": "phy_force_interaction", "labId": "bench_208", "targetTags": [] }
+        { "code": "7.4", "title": "力的作用是相互的", "conceptId": "phy_force_interaction", "labId": "bench_208", "targetTags": ["M_FORCE_BALANCE_PAIR"] }
       ],
       "experiments": [
         {

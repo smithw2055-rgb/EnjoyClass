@@ -53,6 +53,9 @@ public class SocraticTutorController
         if (_win.BtnTransferOptA != null) { _win.BtnTransferOptA.Click += (object s, RoutedEventArgs e) => { SubmitTransferChoice(0); }; }
         if (_win.BtnTransferOptB != null) { _win.BtnTransferOptB.Click += (object s, RoutedEventArgs e) => { SubmitTransferChoice(1); }; }
         if (_win.BtnTransferOptC != null) { _win.BtnTransferOptC.Click += (object s, RoutedEventArgs e) => { SubmitTransferChoice(2); }; }
+        if (_win.BtnTransferOptD != null) { _win.BtnTransferOptD.Click += (object s, RoutedEventArgs e) => { SubmitTransferChoice(3); }; }
+        if (_win.BtnTransferRetry != null) { _win.BtnTransferRetry.Click += (object s, RoutedEventArgs e) => { RetryTransferChoice(); }; }
+        if (_win.BtnTransferNext != null) { _win.BtnTransferNext.Click += (object s, RoutedEventArgs e) => { RotateTransferQuestion(); }; }
         if (_win.BtnCloseTransferModal != null) { _win.BtnCloseTransferModal.Click += (object s, RoutedEventArgs e) => { CloseTransferModal(); }; }
         if (_win.BtnGoMisconceptionBook != null) { _win.BtnGoMisconceptionBook.Click += (object s, RoutedEventArgs e) => { _win.SwitchRoute(9); }; }
     }
@@ -74,7 +77,7 @@ public class SocraticTutorController
         int route = _win.ActiveRoute;
         if (route == 5) { return (_win.Ch5.Mode == 1 || _win.Ch5.Mode == 3 || _win.Ch5.Mode == 4); }
         if (route == 4) { return CoreClient.HasCh4VisualGate(_win.Ch4.SubMode); }
-        if (route == 3) { return (_win.Ch3.BlockUpper && _win.Ch3.RayOverlay); }
+        if (route == 3) { return (_win.Ch3.BlockUpper && _win.Ch3.RayOverlay) || CoreClient.VirtualUnseenTriggered || (_win.Ch3.UCm < _win.Ch3.FCm && _win.Ch3.RayOverlay); }
         if (route == 2) { return CoreClient.HasCh2VisualGate(_win.Ch2.SubMode); }
         if (route == 1) { return (_win.Ch1.FreqHz != 440.0f || _win.Ch1.AmpNorm != 0.60f || _win.Ch1.AudioEvidenceObserved || !_win.Ch1.Playing || (_win.Stage != null && _win.Stage.Ch1PressureKpa < 25.0f)); }
         return false;
@@ -118,21 +121,87 @@ public class SocraticTutorController
         {
             activeTag = "M_SOUND_STOP_VIBRATION";
         }
-        if (st.TransferItem == null || st.TransferItem.TargetTag != activeTag)
+        // Rotate to a fresh variant on open if previous attempt already completed
+        string lastId = (st.TransferItem != null && st.TransferItem.TargetTag == activeTag) ? st.TransferItem.ItemId : "";
+        if (st.TransferItem == null || st.TransferItem.TargetTag != activeTag || (_win.BtnTransferOptA != null && !_win.BtnTransferOptA.IsEnabled))
         {
-            st.TransferItem = LabPresetsCatalog.NextTransferItem(activeTag, "");
+            st.TransferItem = LabPresetsCatalog.NextTransferItem(activeTag, lastId);
         }
 
         TransferQuizItem q = st.TransferItem;
-        _win.TransferModalTitle = "第" + ("" + st.ChapterId) + "章同源变式迁移验收 | 靶向：" + q.TargetTag;
+        BindTransferItemToModal(q, "第" + ("" + st.ChapterId) + "章同源变式迁移验收 · " + TagShortCn(q.TargetTag),
+            "请作答：答对后双门禁放行并存档；答错显示本项错因并记入四态错题本，可原地重试或换题。");
+
+        if (_win.PanelTransferModal != null) { _win.PanelTransferModal.Visibility = Visibility.Visible; }
+        _win.BookMap.SyncSidebarFromActiveState();
+    }
+
+    public void BindTransferItemToModal(TransferQuizItem q, string title, string initialFeedback)
+    {
+        if (q == null) { return; }
+        _win.TransferModalTitle = title;
         _win.TransferPromptText = q.Prompt;
         _win.TransferOptALabel = q.OptionA;
         _win.TransferOptBLabel = q.OptionB;
         _win.TransferOptCLabel = q.OptionC;
-        _win.TransferFeedbackText = "请作答：答对后双门禁放行并转为 RESOLVED 存档；答错自动重挂标签并轮换同源异题复测。";
+        _win.TransferOptDLabel = q.OptionD;
+        _win.TransferFeedbackText = initialFeedback;
+        if (_win.TransferDiagramCanvas != null)
+        {
+            if (q.DiagramKind != "")
+            {
+                _win.TransferDiagramCanvas.DarkMode = false;
+                _win.TransferDiagramCanvas.SetSpec(q.DiagramKind, q.DiagramParamsJson, q.DiagramCaption);
+                _win.TransferDiagramCanvas.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                _win.TransferDiagramCanvas.Clear();
+                _win.TransferDiagramCanvas.Visibility = Visibility.Collapsed;
+            }
+        }
+        SetTransferOptionsEnabled(true);
+        if (_win.BtnTransferOptD != null) { _win.BtnTransferOptD.Visibility = q.HasOptionD() ? Visibility.Visible : Visibility.Collapsed; }
+        if (_win.BtnTransferRetry != null) { _win.BtnTransferRetry.Visibility = Visibility.Collapsed; }
+    }
 
-        if (_win.PanelTransferModal != null) { _win.PanelTransferModal.Visibility = Visibility.Visible; }
-        _win.BookMap.SyncSidebarFromActiveState();
+    public void SetTransferOptionsEnabled(bool enabled)
+    {
+        if (_win.BtnTransferOptA != null) { _win.BtnTransferOptA.IsEnabled = enabled; }
+        if (_win.BtnTransferOptB != null) { _win.BtnTransferOptB.IsEnabled = enabled; }
+        if (_win.BtnTransferOptC != null) { _win.BtnTransferOptC.IsEnabled = enabled; }
+        if (_win.BtnTransferOptD != null) { _win.BtnTransferOptD.IsEnabled = enabled; }
+    }
+
+    public void RetryTransferChoice()
+    {
+        if (_win.G8B != null && _win.G8B.TransferActive)
+        {
+            _win.G8B.RetryTransferChoice();
+            return;
+        }
+        SetTransferOptionsEnabled(true);
+        if (_win.BtnTransferRetry != null) { _win.BtnTransferRetry.Visibility = Visibility.Collapsed; }
+        _win.TransferFeedbackText = "请重新选择正确选项（也可点「换一道同源题」检验迁移）。";
+        BindingEngine.Flush();
+    }
+
+    public void RotateTransferQuestion()
+    {
+        if (_win.G8B != null && _win.G8B.TransferActive)
+        {
+            _win.G8B.OpenTransferModal();
+            return;
+        }
+        InquiryLabState st = _win.ActiveState();
+        if (st == null || st.TransferItem == null) { return; }
+        string tag = st.TransferItem.TargetTag;
+        string prevId = st.TransferItem.ItemId;
+        st.TransferItem = LabPresetsCatalog.NextTransferItem(tag, prevId);
+        BindTransferItemToModal(st.TransferItem,
+            "第" + ("" + st.ChapterId) + "章同源变式迁移验收 · " + TagShortCn(tag),
+            "已为你切换同源变式题，请重新作答！");
+        BindingEngine.Flush();
     }
 
     public void CloseTransferModal()
@@ -159,12 +228,8 @@ public class SocraticTutorController
         st.TransferItem = LabPresetsCatalog.NextTransferItem(targetTag, "");
         TransferQuizItem q = st.TransferItem;
         if (q == null) { return; }
-        _win.TransferModalTitle = "迷思靶向变式迁移验收 | 靶向：" + q.TargetTag;
-        _win.TransferPromptText = q.Prompt;
-        _win.TransferOptALabel = q.OptionA;
-        _win.TransferOptBLabel = q.OptionB;
-        _win.TransferOptCLabel = q.OptionC;
-        _win.TransferFeedbackText = "请作答：答对后精准更新标签 " + q.TargetTag + " 为 RESOLVED；答错自动重挂并轮换同源异题复测。";
+        BindTransferItemToModal(q, "迷思靶向变式迁移验收 · " + TagShortCn(q.TargetTag),
+            "请作答：答对后精准更新「" + TagShortCn(q.TargetTag) + "」为已掌握；答错自动记入错题本并支持原地重试。");
         if (_win.PanelTransferModal != null) { _win.PanelTransferModal.Visibility = Visibility.Visible; }
         BindingEngine.Flush();
     }
@@ -190,20 +255,32 @@ public class SocraticTutorController
         if (selectedIdx == q.CorrectIndex)
         {
             PerTagBook.UpdateStatus(q.TargetTag, "RESOLVED", 0, 0);
+            _win.Study.SaveBookState(q.TargetTag, "RESOLVED", 0, 0);
+            WrongVariantEntry selfW = _win.Study.FindWrongItem(q.ItemId);
+            if (selfW != null) { selfW.State = 3; _win.Study.MarkDirty(); }
             if (isPrimaryTag)
             {
                 st.MisconceptionStatus = "RESOLVED";
                 st.StageIndex = 3;
                 st.ClearHighlight();
             }
-            _win.TransferFeedbackText = "验收通过！迷思标签 " + q.TargetTag + " 已转为 RESOLVED 并同步至「我的迷思本」。解析：" + q.Explanation;
-            st.BeginStreamMessage("恭喜通过变式迁移验收！你已经把 " + q.TargetTag + " 彻底攻克，可以去「我的迷思本」查看进度或挑战下一章。", "L1 验收归档");
+            string diagOk = q.DiagnosticFor(selectedIdx);
+            _win.TransferFeedbackText = "✓ 验收通过！「" + TagShortCn(q.TargetTag) + "」已标记为已掌握并同步至迷思本。"
+                + (diagOk != "" ? ("\n【依据】" + diagOk) : "") + "\n解析：" + q.Explanation;
+            st.BeginStreamMessage("恭喜通过变式迁移验收！你已经攻克「" + TagShortCn(q.TargetTag) + "」，可前往迷思本查看进度或挑战下一章。", "L1 验收归档");
+            SetTransferOptionsEnabled(false);
+            if (_win.BtnTransferRetry != null) { _win.BtnTransferRetry.Visibility = Visibility.Collapsed; }
         }
         else
         {
             string nextState = prevTagState == "RESOLVED" ? "RELAPSED" : "ACTIVE";
+            string nextStateCn = nextState == "RELAPSED" ? "待复盘" : "待攻克";
             int addRelapse = prevTagState == "RESOLVED" ? 1 : 0;
             PerTagBook.UpdateStatus(q.TargetTag, nextState, 1, addRelapse);
+            _win.Study.SaveBookState(q.TargetTag, nextState, 1, addRelapse);
+            string chKey = selectedIdx == 0 ? "A" : (selectedIdx == 1 ? "B" : (selectedIdx == 2 ? "C" : "D"));
+            _win.Study.UpsertWrongItem(q.ItemId, q.PatternId, q.ConceptId, q.TargetTag,
+                "0:" + st.ChapterId + ":0", chKey, 0, true);
             if (isPrimaryTag)
             {
                 st.MisconceptionStatus = nextState;
@@ -214,13 +291,14 @@ public class SocraticTutorController
             MathGapMisses = MathGapMisses + 1;
             LastMathGapId = q.MathGapId;
 
+            string diagErr = q.DiagnosticFor(selectedIdx);
             string gapParen = q.MathGapId != "" ? ("（" + q.MathGapId + "）") : "";
-            _win.TransferFeedbackText = "这题踩坑了，标签 " + q.TargetTag + " 已重挂为 " + nextState + "！跨学科数学提示" + gapParen + "：" + q.MathProbeCue;
-            st.BeginStreamMessage("刚才的迁移题触发了迷思回退，别灰心！记住数学提示：" + q.MathProbeCue + "，回实验台再对比一次现象吧。", "L1 错题回退");
+            _win.TransferFeedbackText = "× 这题踩坑了，「" + TagShortCn(q.TargetTag) + "」已重挂为" + nextStateCn + "并记入错题本！"
+                + (diagErr != "" ? ("\n【本题错因】" + diagErr) : "")
+                + "\n【提示】" + q.MathProbeCue + gapParen + "（可点击「原地再试」或「换一道同源题」）";
+            st.BeginStreamMessage("刚才的迁移题触发了迷思回退，别灰心！记住提示：" + q.MathProbeCue + "，回实验台再对比一次现象吧。", "L1 错题回退");
+            if (_win.BtnTransferRetry != null) { _win.BtnTransferRetry.Visibility = Visibility.Visible; }
         }
-
-        // Rotate to a fresh isomorphic transfer variant for next attempt / delayed retest.
-        st.TransferItem = LabPresetsCatalog.NextTransferItem(q.TargetTag, q.ItemId);
 
         _win.RefreshAllSnapshots();
         _win.BookMap.RefreshCourseMapSummary();
@@ -231,7 +309,7 @@ public class SocraticTutorController
     public void HandleFreeStudentInput()
     {
         InquiryLabState st = _win.ActiveState();
-        string text = _win.StudentInputText;
+        string text = (_win.TxtStudentInput != null && _win.TxtStudentInput.Text != "") ? _win.TxtStudentInput.Text : _win.StudentInputText;
         if (text == null || text == "")
         {
             st.SetImmediateMessage("先在输入框写一句观察，或点上方快捷选项。", "本地快轨");
@@ -366,8 +444,18 @@ public class SocraticTutorController
             }
             else if (route == 4)
             {
-                st.BeginStreamMessage("你猜吸热必升温。拖动游标到 40–80s 平台，温度还升吗？", "本地快轨");
-                st.SetHighlight("lattice_potential_bar", "pulse_orange", 3.5f);
+                if (_win.Ch4.Substance == 2)
+                {
+                    st.MisconceptionStatus = "VERIFYING";
+                    st.StageIndex = 2;
+                    st.SocraticTier = 2;
+                    st.BeginStreamMessage("判断准确！石蜡是非晶体，没有固定熔点，受热边软化边升温。切回冰/海波对比看看吧！", "本地快轨");
+                }
+                else
+                {
+                    st.BeginStreamMessage("你猜吸热必升温。拖动游标到 40–80s 平台，温度还升吗？", "本地快轨");
+                    st.SetHighlight("lattice_potential_bar", "pulse_orange", 3.5f);
+                }
             }
             else if (route == 3)
             {
@@ -388,16 +476,29 @@ public class SocraticTutorController
         else
         {
             st.LockedPredictionId = "pred_option_b_intuitive_correct";
-            st.MisconceptionStatus = "VERIFYING";
-            st.StageIndex = 2;
-            st.SocraticTier = 2;
-            CoreClient.DispatchAction(CoreClient.ActiveLabId, "prediction", "lock_prediction", 1.0f, st.LockedPredictionId);
-            st.BeginStreamMessage("直觉不错！动手验证一次，再点「迁移验收」。", "本地快轨");
-            if (route == 5) { st.SetHighlight("st_y_axis", "pulse_blue", 3.0f); }
-            else if (route == 4) { st.SetHighlight("lattice_potential_bar", "pulse_orange", 3.0f); }
-            else if (route == 3) { st.SetHighlight("lens_lower_rays", "pulse_orange", 3.0f); }
-            else if (route == 2) { st.SetHighlight("mirror_ruler_height", "pulse_blue", 3.0f); }
-            else if (route == 1) { st.SetHighlight("channelB_blue_peaks", "pulse_blue", 3.0f); }
+            if (route == 4 && _win.Ch4.Substance == 2)
+            {
+                st.MisconceptionStatus = "ACTIVE";
+                st.StageIndex = 1;
+                st.SocraticTier = 1;
+                st.TriggerCount = st.TriggerCount + 1;
+                CoreClient.DispatchAction(CoreClient.ActiveLabId, "prediction", "lock_prediction", 0.0f, st.LockedPredictionId);
+                st.BeginStreamMessage("注意！石蜡是非晶体，没有固定熔点。拖动时间游标观察温度曲线有水平平台吗？", "本地快轨");
+                st.SetHighlight("lattice_potential_bar", "pulse_orange", 3.5f);
+            }
+            else
+            {
+                st.MisconceptionStatus = "VERIFYING";
+                st.StageIndex = 2;
+                st.SocraticTier = 2;
+                CoreClient.DispatchAction(CoreClient.ActiveLabId, "prediction", "lock_prediction", 1.0f, st.LockedPredictionId);
+                st.BeginStreamMessage("直觉不错！动手验证一次，再点「迁移验收」。", "本地快轨");
+                if (route == 5) { st.SetHighlight("st_y_axis", "pulse_blue", 3.0f); }
+                else if (route == 4) { st.SetHighlight("lattice_potential_bar", "pulse_orange", 3.0f); }
+                else if (route == 3) { st.SetHighlight("lens_lower_rays", "pulse_orange", 3.0f); }
+                else if (route == 2) { st.SetHighlight("mirror_ruler_height", "pulse_blue", 3.0f); }
+                else if (route == 1) { st.SetHighlight("channelB_blue_peaks", "pulse_blue", 3.0f); }
+            }
         }
 
         _win.RefreshAllSnapshots();
@@ -623,8 +724,15 @@ public class SocraticTutorController
         }
         else if (route == 4)
         {
-            string subName = _win.Ch4.Substance == 1 ? "海波" : (_win.Ch4.Substance == 2 ? "石蜡" : "冰水");
-            st.BeginStreamMessage("一直加热" + subName + "，温度肯定一直升！你能反驳我吗？", "扮错挑战");
+            if (_win.Ch4.Substance == 2)
+            {
+                st.BeginStreamMessage("石蜡也是晶体，熔化时一定会有水平恒温平台！你能用石蜡曲线反驳我吗？", "扮错挑战");
+            }
+            else
+            {
+                string subName = _win.Ch4.Substance == 1 ? "海波" : "冰水";
+                st.BeginStreamMessage("一直加热" + subName + "，温度肯定一直升！你能反驳我吗？", "扮错挑战");
+            }
             st.SetHighlight("lattice_potential_bar", "pulse_orange", 4.0f);
         }
         else if (route == 3)
@@ -644,5 +752,25 @@ public class SocraticTutorController
         }
 
         _win.BookMap.SyncSidebarFromActiveState();
+    }
+
+    private string TagShortCn(string tag)
+    {
+        if (tag == "M_SOUND_PITCH_LOUDNESS") { return "音调与响度"; }
+        if (tag == "M_SOUND_SPEED_LOUDNESS") { return "声速与介质"; }
+        if (tag == "M_SOUND_STOP_VIBRATION") { return "停振与传声"; }
+        if (tag == "M_OPT_MIRROR_SIZE") { return "像高与视角"; }
+        if (tag == "M_OPT_REFLECT_ANGLE") { return "入射与反射角"; }
+        if (tag == "M_OPT_SHADOW_IMAGE") { return "小孔与影子"; }
+        if (tag == "M_OPT_COLOR_DISPERSION") { return "色散与滤光"; }
+        if (tag == "M_LENS_HALF_BLOCK") { return "遮挡与亮度"; }
+        if (tag == "M_LENS_VIRTUAL_UNSEEN") { return "虚像成因"; }
+        if (tag == "M_OPT_REFRACT_ALWAYS_NORMAL") { return "折射空气角大"; }
+        if (tag == "M_PHASE_TEMP_RISE") { return "熔化恒温"; }
+        if (tag == "M_PHASE_BOIL_AT_100") { return "沸腾温差"; }
+        if (tag == "M_PHASE_WHITE_GAS") { return "白气液化"; }
+        if (tag == "M_MOTION_GRAPH_CONFUSE") { return "s-t 与 v-t"; }
+        if (tag == "M_MOTION_AVG_SPEED") { return "全程平均速度"; }
+        return "探究主题";
     }
 }

@@ -1,0 +1,1000 @@
+{
+  "schemaVersion": "2.0",
+  "subject": "physics",
+  "grade": 8,
+  "semester": "Spring",
+  "chapterId": 9,
+  "chapterName": "压强和浮力",
+  "patterns": [
+    {
+      "id": "phy_pat_ch09_01_solid_pressure",
+      "subject": "physics",
+      "chapterId": 9,
+      "title": "固体压强 p=F/S、压力重力分离与柱体切割叠放",
+      "examTag": "八下期末必考 · 选择/填空/计算",
+      "frequency": "高频",
+      "scoreRange": "4–6分",
+      "conceptIds": [
+        "phy_pres_solid"
+      ],
+      "examPointIds": [
+        "phy_ep_09_solid_pressure"
+      ],
+      "misconceptionTags": [
+        "M_PRES_FORCE_EQUALS_G"
+      ],
+      "triggerKeywords": [
+        "图钉",
+        "压墙",
+        "压力",
+        "受力面积",
+        "竖切",
+        "横切",
+        "叠放",
+        "p=F/S"
+      ],
+      "modelStrategy": "先画受力面法线确定垂直压力 F（水平自由放 F=G；手按压 F=G+F_手；压竖直墙 F=F_推 与重力无关）；统一换算面积单位（1 mm² = 10⁻⁶ m²，1 cm² = 10⁻⁴ m²）；均匀直柱体 p = ρgh，竖切压强不变、横切压强按高度等比减小。",
+      "commonTraps": [
+        "把图钉重力误当作墙面压力，或混淆图钉帽面积与图钉尖面积",
+        "忘记把 mm² / cm² 换算成 m² 导致数量级差 10⁴ 或 10⁶ 倍",
+        "叠放求压强时错选上方物体底面积而非实际接触面积"
+      ],
+      "scoringPoints": [
+        "准确判定压力 F 与接触面积 S 并换算成 m²",
+        "列式 p = F/S 或均匀柱体 p = ρgh 完成定量计算"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 9,
+        "subMode": 0,
+        "labId": "ch09_solid_pressure",
+        "label": "9.1 海绵凹陷与压力-重力分离台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch09_01_v1",
+          "tier": "basic",
+          "stem": "一个重 0.05 N 的图钉，图钉帽面积为 1 cm²，图钉尖面积为 0.5 mm²。手指用 20 N 的水平力按图钉帽将其压入竖直墙面（取 g = 10 N/kg），图钉尖对墙面的压力和压强分别是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": {
+            "kind": "force_body",
+            "params": {
+              "surface": "vertical_wall",
+              "forces": [
+                {
+                  "dir": "right",
+                  "label": "F手=20N",
+                  "mag": 1.3
+                },
+                {
+                  "dir": "down",
+                  "label": "G=0.05N",
+                  "mag": 0.2
+                }
+              ]
+            },
+            "caption": "水平力按压竖直墙面图钉示意"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "压力 20.05 N，压强 2×10⁵ Pa",
+              "outcome": "fail",
+              "misconceptionTag": "M_PRES_FORCE_EQUALS_G",
+              "diagnostic": "既错把竖直重力 0.05 N 加到水平压力上，又误用了图钉帽面积 1 cm²。"
+            },
+            {
+              "key": "B",
+              "text": "压力 20 N，压强 4×10⁵ Pa",
+              "outcome": "fail",
+              "misconceptionTag": "UNIT_ERROR",
+              "diagnostic": "面积单位换算错误，误把 1 mm² 当成 10⁻⁴ m²（实际应为 10⁻⁶ m²）。"
+            },
+            {
+              "key": "C",
+              "text": "压力 20 N，压强 4×10⁷ Pa",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：水平压力 F = 20 N；图钉尖 S = 0.5 mm² = 5×10⁻⁷ m²，p = 20/(5×10⁻⁷) = 4×10⁷ Pa。"
+            },
+            {
+              "key": "D",
+              "text": "压力 20 N，压强 2×10⁵ Pa",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "求图钉尖对墙面的压强时应使用图钉尖面积 0.5 mm²，而非图钉帽面积 1 cm²。"
+            }
+          ],
+          "solutionSummary": "固体传递水平压力 F = 20 N（与重力 0.05 N 无关）；S = 0.5 mm² = 5×10⁻⁷ m²，p = F/S = 20/(5×10⁻⁷) = 4×10⁷ Pa。",
+          "scoringPoints": [
+            "判定压力 F = 20 N（1分）",
+            "换算 S = 5×10⁻⁷ m² 并算出 p = 4×10⁷ Pa（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch09_01_v2",
+          "tier": "medium",
+          "stem": "一个均匀正方体铁块边长为 10 cm、重 80 N（取 g = 10 N/kg），平放在水平桌面上。若分别“沿竖直方向切去一半”和“沿水平方向切去一半”（保留底部一半），剩余铁块对桌面的压强分别是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "竖切 8000 Pa；横切 4000 Pa",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：原 p₀ = 80/0.01 = 8000 Pa；竖切 F 和 S 同减半故 p 不变（8000 Pa）；横切 F 减半 S 不变故 p = 4000 Pa。"
+            },
+            {
+              "key": "B",
+              "text": "竖切 4000 Pa；横切 4000 Pa",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "竖切时压力 F 减半的同时接触面积 S 也减半，比值 F/S 保持 8000 Pa 不变。"
+            },
+            {
+              "key": "C",
+              "text": "竖切 8000 Pa；横切 8000 Pa",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "横切时高度 h 减半（压力减半而底面积不变），压强应减小到 4000 Pa。"
+            },
+            {
+              "key": "D",
+              "text": "竖切 800 Pa；横切 400 Pa",
+              "outcome": "fail",
+              "misconceptionTag": "UNIT_ERROR",
+              "diagnostic": "把底面积 100 cm² 误换算成 0.1 m²（正确为 0.01 m²），结果整体小了 10 倍。"
+            }
+          ],
+          "solutionSummary": "S = (0.1 m)² = 0.01 m²，原压强 p₀ = 80/0.01 = 8000 Pa；竖切时 F、S 同比例减半压强不变（8000 Pa），横切时高度减半压强变为 4000 Pa。",
+          "scoringPoints": [
+            "换算 S = 0.01 m² 得原压强 8000 Pa（1分）",
+            "正确对比竖切 8000 Pa 与横切 4000 Pa（2分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch09_01_v3",
+          "tier": "challenge",
+          "stem": "水平桌面上放有均匀实心正方体 A（边长 10 cm、质量 4 kg）和 B（边长 20 cm、质量 16 kg），取 g = 10 N/kg。若把 A 叠放在 B 上方时 B 对桌面压强为 p₁，把 B 叠放在 A 上方时 A 对桌面压强为 p₂，则 p₁、p₂ 分别为？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "p₁ = 4000 Pa，p₂ = 16000 Pa",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "漏加了上方叠放物体的重力，总压力应为两物体总重 G_A + G_B = 200 N。"
+            },
+            {
+              "key": "B",
+              "text": "p₁ = 5000 Pa，p₂ = 5000 Pa",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "两种叠放总压力都是 200 N，但受力面积不同（p₂ 接触面积是 A 的底面积 0.01 m²）。"
+            },
+            {
+              "key": "C",
+              "text": "p₁ = 20000 Pa，p₂ = 5000 Pa",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "数值正确但将 p₁ 与 p₂ 写反：A 叠在 B 上底面积大压强小（5000 Pa）。"
+            },
+            {
+              "key": "D",
+              "text": "p₁ = 5000 Pa，p₂ = 20000 Pa",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：总重 200 N；S_B = 0.04 m² 得 p₁ = 200/0.04 = 5000 Pa；S_A = 0.01 m² 得 p₂ = 200/0.01 = 20000 Pa。"
+            }
+          ],
+          "solutionSummary": "总压力 F = (4+16)×10 = 200 N；S_A = 0.01 m²，S_B = 0.04 m²；故 p₁ = 200/0.04 = 5000 Pa，p₂ = 200/0.01 = 20000 Pa。",
+          "scoringPoints": [
+            "算出总压力 200 N 与 S_A、S_B（1分）",
+            "分别求得 p₁ = 5000 Pa 与 p₂ = 20000 Pa（2分）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch09_02_liquid_pressure",
+      "subject": "physics",
+      "chapterId": 9,
+      "title": "液体压强 p=ρgh、异形容器底压与总压力对比",
+      "examTag": "八下期末必考 · 实验/选择/计算",
+      "frequency": "高频",
+      "scoreRange": "4–6分",
+      "conceptIds": [
+        "phy_pres_liquid"
+      ],
+      "examPointIds": [
+        "phy_ep_09_liquid_pressure"
+      ],
+      "misconceptionTags": [
+        "M_PRES_SHAPE_WEIGHT"
+      ],
+      "triggerKeywords": [
+        "容器形状",
+        "底面积相同",
+        "等深",
+        "p=ρgh",
+        "U形管",
+        "裂桶",
+        "水对容器底的压力"
+      ],
+      "modelStrategy": "口诀“液体先压强后压力（p=ρgh → F=pS），固体先压力后压强（F=G_总 → p=F/S）”。异形容器底部液体压力 F_液 = ρghS，上宽下窄时 F_液 < G_液，上窄下宽时 F_液 > G_液。",
+      "commonTraps": [
+        "认为上宽下窄容器水更多、底部液体压强就更大",
+        "把液体总重力直接当成水对异形容器底部的压力",
+        "深度 h 未从自由液面量起（误从容器底往上量）或忘记 cm→m 换算"
+      ],
+      "scoringPoints": [
+        "先用 p = ρgh 算底部液体压强",
+        "再用 F = pS 算液体对底部的压力并与液体总重对比"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 9,
+        "subMode": 1,
+        "labId": "ch09_liquid_vessels",
+        "label": "9.2 异形连通器与 U 形管微压计阵列",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch09_02_v1",
+          "tier": "basic",
+          "stem": "如图所示，三个底面积相同但形状不同（上宽下窄、直筒、上窄下宽）的容器内均装有深度为 20 cm 的水（取 g = 10 N/kg，ρ_水 = 1.0×10³ kg/m³）。三个容器底部所受水的压强关系及大小是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": {
+            "kind": "liquid_vessel",
+            "params": {
+              "shapes": [
+                "wide_top",
+                "cylinder",
+                "narrow_top"
+              ],
+              "depthCm": 20,
+              "liquid": "water"
+            },
+            "caption": "底面积相同、水深均为 20 cm 的三种形状容器"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "上宽下窄容器水最多，压强最大",
+              "outcome": "fail",
+              "misconceptionTag": "M_PRES_SHAPE_WEIGHT",
+              "diagnostic": "液体压强 p = ρgh 与容器形状和总水重无关，等深等密度即等压。"
+            },
+            {
+              "key": "B",
+              "text": "三者相等，均为 2000 Pa",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：h = 0.20 m，p = 1.0×10³ × 10 × 0.20 = 2000 Pa，与容器形状无关。"
+            },
+            {
+              "key": "C",
+              "text": "三者相等，均为 2×10⁵ Pa",
+              "outcome": "fail",
+              "misconceptionTag": "UNIT_ERROR",
+              "diagnostic": "未把深度 20 cm 换算成 0.20 m，导致结果放大了 100 倍。"
+            },
+            {
+              "key": "D",
+              "text": "上窄下宽容器压强最大",
+              "outcome": "fail",
+              "misconceptionTag": "M_PRES_SHAPE_WEIGHT",
+              "diagnostic": "同样误以为容器形状改变底部液体压强。"
+            }
+          ],
+          "solutionSummary": "统一单位 h = 20 cm = 0.20 m，由 p = ρ_水 g h = 1000 × 10 × 0.20 = 2000 Pa，三种容器底部液体压强完全相等。",
+          "scoringPoints": [
+            "换算 h = 0.20 m（1分）",
+            "算出三者相等均为 2000 Pa（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch09_02_v2",
+          "tier": "medium",
+          "stem": "如图所示，一个上宽下窄的轻质玻璃杯底面积 S = 100 cm²，杯内倒入质量为 3 kg 的水后水深 h = 20 cm（取 g = 10 N/kg，ρ_水 = 1.0×10³ kg/m³）。则水对杯底的压力 F_液 与杯子对桌面的压力 F_桌 分别是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": {
+            "kind": "liquid_vessel",
+            "params": {
+              "shapes": [
+                "wide_top"
+              ],
+              "depthCm": 20,
+              "baseAreaCm2": 100,
+              "liquid": "water"
+            },
+            "caption": "底面积 100 cm²、水深 20 cm 的上宽下窄玻璃杯"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "F_液 = 30 N，F_桌 = 30 N",
+              "outcome": "fail",
+              "misconceptionTag": "M_PRES_SHAPE_WEIGHT",
+              "diagnostic": "错把水的重力 30 N 当作上宽下窄容器底部所受液体压力（部分水重由倾斜杯壁承担）。"
+            },
+            {
+              "key": "B",
+              "text": "F_液 = 30 N，F_桌 = 20 N",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "把液体对底的压力算法和容器对桌面的固体压力算法搞反了。"
+            },
+            {
+              "key": "C",
+              "text": "F_液 = 20 N，F_桌 = 20 N",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "水对杯底的 20 N 加上倾斜杯壁受的竖直压力分力 10 N，总计传到桌面仍为 30 N。"
+            },
+            {
+              "key": "D",
+              "text": "F_液 = 20 N，F_桌 = 30 N",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：先 p = ρgh = 2000 Pa，再 F_液 = pS = 2000×0.01 = 20 N；固体压桌直接等于总水重 30 N。"
+            }
+          ],
+          "solutionSummary": "水对杯底：p = 1000×10×0.20 = 2000 Pa，S = 0.01 m²，F_液 = pS = 20 N；杯对桌面（忽略杯重）：F_桌 = G_水 = 3×10 = 30 N。",
+          "scoringPoints": [
+            "先 p=ρgh 再 F=pS 得 F_液 = 20 N（2分）",
+            "由整体法得 F_桌 = G_水 = 30 N（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch09_02_v3",
+          "tier": "challenge",
+          "stem": "如图所示，复刻帕斯卡裂桶实验：密闭木桶底面积 S = 0.2 m²，桶顶连接一根极细的竖直管。向细管灌入仅 0.5 kg 水后，水面到桶底的竖直总高度达 h = 5 m（取 g = 10 N/kg，ρ_水 = 1.0×10³ kg/m³）。此时水对木桶底部的压强与总压力分别是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": {
+            "kind": "liquid_vessel",
+            "params": {
+              "shapes": [
+                "pascal_barrel"
+              ],
+              "depthCm": 500,
+              "baseAreaCm2": 2000,
+              "liquid": "water"
+            },
+            "caption": "帕斯卡裂桶模型（总竖直水深 h = 5 m，桶底面积 0.2 m²）"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "p = 5×10⁴ Pa，F = 2.5×10⁵ N",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "求压力 F 应乘以底面积 0.2 m²，错误地用压强除以 0.2 了。"
+            },
+            {
+              "key": "B",
+              "text": "p = 25 Pa，F = 5 N",
+              "outcome": "fail",
+              "misconceptionTag": "M_PRES_SHAPE_WEIGHT",
+              "diagnostic": "错误认为水对桶底的总压力只能等于新增的 0.5 kg 水的重力 5 N。"
+            },
+            {
+              "key": "C",
+              "text": "p = 5×10⁴ Pa，F = 10⁴ N",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：p = 1000×10×5 = 5×10⁴ Pa；F = pS = 5×10⁴ × 0.2 = 10⁴ N（远超 0.5 kg 水的 5 N 重力）。"
+            },
+            {
+              "key": "D",
+              "text": "p = 5000 Pa，F = 1000 N",
+              "outcome": "fail",
+              "misconceptionTag": "UNIT_ERROR",
+              "diagnostic": "漏乘或少乘一个 10，导致压强与压力均小了 10 倍。"
+            }
+          ],
+          "solutionSummary": "p = ρ_水 g h = 1.0×10³ × 10 × 5 = 5×10⁴ Pa；F = pS = 5×10⁴ × 0.2 = 1.0×10⁴ N，这就是几杯水也能撑裂木桶的原因。",
+          "scoringPoints": [
+            "算出 p = 5×10⁴ Pa（1分）",
+            "算出 F = pS = 10⁴ N（2分）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch09_03_gas_bernoulli",
+      "subject": "physics",
+      "chapterId": 9,
+      "title": "大气压测量、吸盘内外压强差与伯努利升力",
+      "examTag": "八下期末高频 · 选择/填空/实验",
+      "frequency": "高频",
+      "scoreRange": "2–4分",
+      "conceptIds": [
+        "phy_pres_gas"
+      ],
+      "examPointIds": [
+        "phy_ep_09_gas_bernoulli"
+      ],
+      "misconceptionTags": [
+        "M_PRES_ATMOS_SUCK"
+      ],
+      "triggerKeywords": [
+        "大气压",
+        "吸盘",
+        "吸管",
+        "托里拆利",
+        "水银柱",
+        "沸点",
+        "流速",
+        "机翼"
+      ],
+      "modelStrategy": "杜绝“吸力”错词，一律用压强差 Δp = p_外 − p_内 解释；托里拆利管只看竖直水银柱高度差（与管粗细/倾斜无关，混空气偏低）；海拔越高气压越低、沸点越低；流体流速大的地方压强小。",
+      "commonTraps": [
+        "认为托里拆利玻璃管倾斜后水银柱竖直高度会变长",
+        "把吸管喝饮料和吸盘吸墙解释为“嘴或橡皮产生了吸力”",
+        "把机翼升力误归因为“下表面流速大压强大”"
+      ],
+      "scoringPoints": [
+        "准确表述“降低内压，外界大气压大于内部气压”",
+        "准确运用 F = p₀S 计算吸盘最大压力及 cm²→m² 换算",
+        "用“流速大、压强小”解释机翼升力或高铁安全线"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 9,
+        "subMode": 2,
+        "labId": "ch09_atmos_pressure",
+        "label": "9.3 托里拆利管、吸盘与伯努利机翼台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch09_03_v1",
+          "tier": "basic",
+          "stem": "关于托里拆利实验与大气压现象，下列说法正确的是？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "吸管喝饮料时，是吸出空气减小管内气压，外界大气压把饮料压上去",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：准确用内外压强差 p_外 > p_内 描述大气压的作用。"
+            },
+            {
+              "key": "B",
+              "text": "若玻璃管顶部混入少量空气，测得的大气压值会偏大",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "混入空气产生向下气压抵消部分大气压，导致水银柱偏矮、测量值偏小。"
+            },
+            {
+              "key": "C",
+              "text": "将玻璃管倾斜后，管内外水银面竖直高度差会明显增大",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "倾斜只使管内水银柱长度变长，但竖直高度差 h 仍由外界大气压决定（约 760 mm）。"
+            },
+            {
+              "key": "D",
+              "text": "海拔越高的地方大气压越大，水的沸点越高",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "恰恰相反，海拔越高空气越稀薄，气压越低，水的沸点低于 100 °C。"
+            }
+          ],
+          "solutionSummary": "标准大气压支持约 760 mm 竖直水银柱（混空气偏低，倾斜竖直高度不变）；海拔高气压低沸点低；吸管靠外界大气压压上。",
+          "scoringPoints": [
+            "准确识别大气压“压”而非“吸”及海拔沸点关系（2分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch09_03_v2",
+          "tier": "medium",
+          "stem": "一个面积为 20 cm² 的吸盘紧压在光滑玻璃板上（近似认为吸盘内空气已排尽），已知当时外界大气压 p₀ = 1.0×10⁵ Pa（取 g = 10 N/kg）。则外界大气压对吸盘表面的垂直压力大小为？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "2×10⁶ N",
+              "outcome": "fail",
+              "misconceptionTag": "UNIT_ERROR",
+              "diagnostic": "直接用 20 cm² 乘压强未换算成 20×10⁻⁴ m² = 2×10⁻³ m²。"
+            },
+            {
+              "key": "B",
+              "text": "200 N",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：S = 20 cm² = 2×10⁻³ m²，F = p₀S = 1.0×10⁵ × 2×10⁻³ = 200 N。"
+            },
+            {
+              "key": "C",
+              "text": "20 N",
+              "outcome": "fail",
+              "misconceptionTag": "UNIT_ERROR",
+              "diagnostic": "小数点移错一位，把 2×10⁻³ 算成 2×10⁻⁴。"
+            },
+            {
+              "key": "D",
+              "text": "2000 N",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "结果放大了 10 倍，注意 10⁵ × 10⁻³ = 10²。"
+            }
+          ],
+          "solutionSummary": "统一单位 S = 20 cm² = 2×10⁻³ m²，F = p₀S = 1.0×10⁵ Pa × 2×10⁻³ m² = 200 N。",
+          "scoringPoints": [
+            "换算 S = 2×10⁻³ m²（1分）",
+            "算出 F = 200 N（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch09_03_v3",
+          "tier": "challenge",
+          "stem": "关于流体压强与流速的关系及其应用，下列分析完全正确的是？",
+          "explicitG": "",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "飞机机翼上凸下平，空气流过上方流速大、压强大，将飞机向上托起",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "流速大的位置压强小而非压强大；上表面压强小、下表面压强大才产生向上升力。"
+            },
+            {
+              "key": "B",
+              "text": "向两张自然下垂的纸中间吹气，中间流速大、压强小，外侧空气将两纸压向一起",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：中间流速大压强小，两侧较静止的空气压强大，形成向内的压强差使两纸靠拢。"
+            },
+            {
+              "key": "C",
+              "text": "用高压锅煮饭是降低锅内气压、提高水的沸点",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "高压锅是封闭水蒸气增大锅内气压，从而把水的沸点提高到 100 °C 以上。"
+            },
+            {
+              "key": "D",
+              "text": "高铁进站时乘客要站在安全线外，避免列车周围空气流速大、压强大而把人推倒",
+              "outcome": "fail",
+              "misconceptionTag": "M_PRES_ATMOS_SUCK",
+              "diagnostic": "列车旁空气流速大导致压强小，乘客外侧大气压大于内侧才把人“压向”列车。"
+            }
+          ],
+          "solutionSummary": "流体在流速大的地方压强小。两纸间吹气时中间压强减小，外侧大气压把纸压靠在一起；同理解释机翼升力与高铁安全线。",
+          "scoringPoints": [
+            "准确应用流速大压强小及内外压强差逻辑（2分）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch09_04_buoyancy_fh",
+      "subject": "physics",
+      "chapterId": 9,
+      "title": "阿基米德原理、F浮-h 分段图像与溢水杯误差",
+      "examTag": "八下期末压轴 · 图像/实验/计算",
+      "frequency": "压轴",
+      "scoreRange": "6–8分",
+      "conceptIds": [
+        "phy_buoy_archimedes"
+      ],
+      "examPointIds": [
+        "phy_ep_09_buoyancy_fh"
+      ],
+      "misconceptionTags": [
+        "M_BUOY_DEPTH_INCREASE"
+      ],
+      "triggerKeywords": [
+        "F浮-h",
+        "浸没",
+        "平台",
+        "阿基米德",
+        "溢水杯",
+        "称重法",
+        "盐水密度"
+      ],
+      "modelStrategy": "读 F浮-h 曲线抓拐点：上升段（0~H）物体部分浸入，拐点 H 即物块高度，水平平台段（h≥H）物体完全浸没，浮力恒定且与深度无关！称重法求密度：ρ_物 = G / (G − F_拉) · ρ_水；双液体求密度：ρ_液 = F_浮液 / F_浮水 · ρ_水。",
+      "commonTraps": [
+        "认为完全浸没后继续下沉浮力会随水压继续增大",
+        "验证阿基米德原理时忽略“溢水杯未装满至溢水口”导致 G_排 < F_浮",
+        "计算物体体积 V = F_浮 / (ρ_水 g) 时漏乘或错除 g"
+      ],
+      "scoringPoints": [
+        "识别曲线拐点高度 H 与浸没平台浮力 F_max",
+        "准确写出称重法 F_浮 = G − F_拉 与阿基米德原理",
+        "分析溢水杯未满/先湿桶对测量结果的误差方向"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 9,
+        "subMode": 3,
+        "labId": "ch09_buoyancy_depth",
+        "label": "9.4 绞车 F浮-h 曲线与溢水杯核对台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch09_04_v1",
+          "tier": "basic",
+          "stem": "如图所示，用弹簧测力计吊着一个长方体物块缓缓竖直浸入水中（取 g = 10 N/kg，ρ_水 = 1.0×10³ kg/m³），测得浮力 F_浮 随下表面浸入深度 h 的变化图像（拐点在 h = 10 cm、F_浮 = 10 N）。则物块的高度和横截面积分别是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": {
+            "kind": "buoyancy_fh",
+            "params": {
+              "hFullCm": 10,
+              "fMaxN": 10,
+              "hMaxCm": 20,
+              "showTension": false,
+              "points": [
+                {
+                  "h": 0,
+                  "f": 0
+                },
+                {
+                  "h": 10,
+                  "f": 10
+                },
+                {
+                  "h": 20,
+                  "f": 10
+                }
+              ]
+            },
+            "caption": "长方体入水过程的 F浮-h 分段变化图像"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "高度 20 cm，横截面积 50 cm²",
+              "outcome": "fail",
+              "misconceptionTag": "M_BUOY_DEPTH_INCREASE",
+              "diagnostic": "曲线在 h = 10 cm 处已进入水平平台（完全浸没），故物块高度是 10 cm 而非 20 cm。"
+            },
+            {
+              "key": "B",
+              "text": "继续下沉到 30 cm 时浮力会大于 10 N",
+              "outcome": "fail",
+              "misconceptionTag": "M_BUOY_DEPTH_INCREASE",
+              "diagnostic": "完全浸没后 V_排 保持不变，上下表面水压同步增大而差值不变，浮力恒为 10 N。"
+            },
+            {
+              "key": "C",
+              "text": "高度 10 cm，横截面积 10 cm²",
+              "outcome": "fail",
+              "misconceptionTag": "UNIT_ERROR",
+              "diagnostic": "计算体积时把 10⁻³ m³ 误当成 100 cm³，实际 1 m³ = 10⁶ cm³。"
+            },
+            {
+              "key": "D",
+              "text": "高度 10 cm，横截面积 100 cm²",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：拐点 H = 10 cm；V = F_浮/(ρ_水 g) = 10/10⁴ = 10⁻³ m³ = 1000 cm³，S = 1000/10 = 100 cm²。"
+            }
+          ],
+          "solutionSummary": "拐点 h = 10 cm 即物体刚好浸没的高度；完全浸没时 V = F_浮/(ρ_水 g) = 10/(1000×10) = 10⁻³ m³ = 1000 cm³，横截面积 S = V/H = 100 cm²。",
+          "scoringPoints": [
+            "读出拐点高度 H = 10 cm（1分）",
+            "算出 V = 1000 cm³ 与 S = 100 cm²（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch09_04_v2",
+          "tier": "medium",
+          "stem": "如图所示，一个实心金属块在空气中测力计示数为 25 N，缓缓浸入水中至完全浸没后，测力计示数稳定在 15 N（取 g = 10 N/kg，ρ_水 = 1.0×10³ kg/m³）。则该金属块完全浸没时受到的浮力和它的密度分别是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": {
+            "kind": "buoyancy_fh",
+            "params": {
+              "hFullCm": 10,
+              "fMaxN": 10,
+              "hMaxCm": 20,
+              "showTension": true,
+              "points": [
+                {
+                  "h": 0,
+                  "f": 0
+                },
+                {
+                  "h": 5,
+                  "f": 5
+                },
+                {
+                  "h": 10,
+                  "f": 10
+                },
+                {
+                  "h": 20,
+                  "f": 10
+                }
+              ]
+            },
+            "caption": "金属块缓慢入水过程中浮力与拉力互补示意"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "浮力 15 N，密度 1.67×10³ kg/m³",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "错把浸没后测力计示数（拉力 15 N）直接当成浮力；浮力应为 G − F_拉 = 10 N。"
+            },
+            {
+              "key": "B",
+              "text": "浮力 10 N，密度 2.5 g/cm³（非标准单位 2.5 kg/m³）",
+              "outcome": "fail",
+              "misconceptionTag": "UNIT_ERROR",
+              "diagnostic": "数值算对但选项给出错误国际单位表述，正确国际单位应为 2.5×10³ kg/m³。"
+            },
+            {
+              "key": "C",
+              "text": "浮力 10 N，密度 2.5×10³ kg/m³",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：F_浮 = 25 − 15 = 10 N，V = 10⁻³ m³，m = 2.5 kg，故 ρ = 2.5/10⁻³ = 2.5×10³ kg/m³。"
+            },
+            {
+              "key": "D",
+              "text": "浮力 10 N，密度 1.5×10³ kg/m³",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "分子误用了拉力 15 N 对应的质量 1.5 kg，而非金属块真实质量 2.5 kg。"
+            }
+          ],
+          "solutionSummary": "F_浮 = G − F_拉 = 25 − 15 = 10 N；V = F_浮/(ρ_水 g) = 1.0×10⁻³ m³；m = G/g = 2.5 kg，ρ_物 = 2.5 / 1.0×10⁻³ = 2.5×10³ kg/m³。",
+          "scoringPoints": [
+            "称重法求 F_浮 = 10 N（1分）",
+            "求出 V = 10⁻³ m³ 并算得 ρ = 2.5×10³ kg/m³（2分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch09_04_v3",
+          "tier": "challenge",
+          "stem": "小明利用称重法测未知盐水密度（取 g = 10 N/kg，ρ_水 = 1.0×10³ kg/m³）：一石块在空气中重 12 N，完全浸没水中时测力计示数为 8 N，完全浸没盐水中时示数为 7.2 N。下列说法正确的是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "盐水密度为 1.2×10³ kg/m³；若验证实验时溢水杯没装满，测得 G_排 偏小",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：F_浮水 = 4 N，F_浮盐 = 4.8 N，因 V_排 相等得 ρ_盐 = (4.8/4)×1.0×10³ = 1.2×10³ kg/m³；溢水杯未满使溢水量偏少故 G_排 偏小。"
+            },
+            {
+              "key": "B",
+              "text": "盐水密度为 1.2×10³ kg/m³；若验证实验时溢水杯没装满，测得 G_排 偏大",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "密度计算正确（1.2×10³ kg/m³），但溢水杯水面低于溢水口时一部分排开水只补满杯身不流出，导致 G_排 偏小。"
+            },
+            {
+              "key": "C",
+              "text": "盐水密度为 1.1×10³ kg/m³；若验证实验时溢水杯没装满，测得 G_排 偏小",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "误差判断正确（偏小），但比值算错：F_浮盐 / F_浮水 = 4.8 / 4.0 = 1.2。"
+            },
+            {
+              "key": "D",
+              "text": "盐水密度为 0.9×10³ kg/m³；若验证实验时溢水杯没装满，测得 G_排 偏大",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "示数更小说明浮力更大（4.8 N > 4 N），故盐水密度大于水；溢水杯未满溢出水少，G_排 偏小。"
+            }
+          ],
+          "solutionSummary": "F_浮水 = 12−8 = 4 N，F_浮盐 = 12−7.2 = 4.8 N；因完全浸没 V_排 相等，ρ_盐 = (F_浮盐/F_浮水)ρ_水 = 1.2×10³ kg/m³；溢水杯未装满导致测得 G_排 偏小。",
+          "scoringPoints": [
+            "求得 F_浮水 = 4 N、F_浮盐 = 4.8 N（1分）",
+            "算出 ρ_盐 = 1.2×10³ kg/m³（1分）",
+            "判对溢水杯未满使 G_排 偏小（1分）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch09_05_float_boat",
+      "subject": "physics",
+      "chapterId": 9,
+      "title": "浮沉条件、船石抛水/冰融液面升降与密度计刻度",
+      "examTag": "八下期末压轴 · 选择/填空/计算",
+      "frequency": "压轴",
+      "scoreRange": "4–8分",
+      "conceptIds": [
+        "phy_buoy_sink_float"
+      ],
+      "examPointIds": [
+        "phy_ep_09_float_boat"
+      ],
+      "misconceptionTags": [
+        "M_BUOY_FLOAT_BIGGER",
+        "M_BUOY_STONE_BOAT"
+      ],
+      "triggerKeywords": [
+        "浮沉",
+        "木塞",
+        "船上",
+        "石块扔进",
+        "冰块融化",
+        "密度计",
+        "液面下降",
+        "吃水"
+      ],
+      "modelStrategy": "比较浮力大小一律先看 ρ_液 与 V_排 而非“浮着还是沉着”。船石抛水/冰融液面升降题一律对比前后总排开液体体积：漂浮按等重算 V_排1 = m/ρ_液，沉底按自身体积算 V_排2 = m/ρ_物；密度计始终漂浮 F_浮 = G 恒定，刻度上小下大且上疏下密。",
+      "commonTraps": [
+        "以为漂浮的小木塞一定比沉底的大铁块受到浮力更大",
+        "船上石块抛入水底后误以为液面会上升或不变",
+        "把纯水融冰（不变）与浓盐水融冰（上升）混为一谈"
+      ],
+      "scoringPoints": [
+        "分别计算前后总排开液体体积 V_排1 与 V_排2",
+        "用 Δh = (V_排2 − V_排1) / S 求液面升降高度并统一单位"
+      ],
+      "labLink": {
+        "term": 1,
+        "chapterId": 9,
+        "subMode": 4,
+        "labId": "ch09_float_boat",
+        "label": "9.5 沉浮排液比较与船载石块液面槽",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch09_05_v1",
+          "tier": "basic",
+          "stem": "将体积为 1 L 的实心铁块和体积为 0.02 L 的小木塞同时放入足够深的水中（取 g = 10 N/kg，ρ_水 = 1.0×10³ kg/m³），静止后铁块沉底、木塞漂浮。谁受到的浮力更大、铁块所受浮力为多少？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "一样大，都在同一杯水中",
+              "outcome": "fail",
+              "misconceptionTag": "M_BUOY_FLOAT_BIGGER",
+              "diagnostic": "同种液体中浮力仍取决于排开液体的体积 V_排，两者相差超过 50 倍。"
+            },
+            {
+              "key": "B",
+              "text": "木塞更大，因为它能浮在水面上",
+              "outcome": "fail",
+              "misconceptionTag": "M_BUOY_FLOAT_BIGGER",
+              "diagnostic": "浮沉状态取决于 F_浮 与自身重力 G 的比较，而非浮力绝对大小；浮力大小只看 ρ_液 与 V_排。"
+            },
+            {
+              "key": "C",
+              "text": "铁块更大，铁块所受浮力为 10 N",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：铁块浸没 V_排 = 1 L = 10⁻³ m³，F_浮 = 1000×10×10⁻³ = 10 N；木塞漂浮 V_排 < 0.02 L，F_浮 < 0.2 N。"
+            },
+            {
+              "key": "D",
+              "text": "铁块更大，铁块所受浮力为 100 N",
+              "outcome": "fail",
+              "misconceptionTag": "UNIT_ERROR",
+              "diagnostic": "1 L = 10⁻³ m³ 而非 10⁻² m³，误把浮力算大了 10 倍。"
+            }
+          ],
+          "solutionSummary": "铁块完全浸没 V_排 = 1 L = 10⁻³ m³，F_浮铁 = 1000×10×10⁻³ = 10 N；木塞漂浮排开水体积不足 0.02 L，浮力不足 0.2 N，故铁块浮力远大于木塞。",
+          "scoringPoints": [
+            "换算 1 L = 10⁻³ m³ 算出铁块浮力 10 N（1分）",
+            "判定铁块浮力大于木塞（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch09_05_v2",
+          "tier": "medium",
+          "stem": "如图所示，横截面积为 S = 0.20 m² 的柱形水池中漂浮着一只小船，船上放有一块质量 m = 2 kg、密度 ρ_石 = 2.5×10³ kg/m³ 的石块（取 g = 10 N/kg，ρ_水 = 1.0×10³ kg/m³）。若将石块从船上抛入水池并完全沉底，水池水面将怎样变化？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": {
+            "kind": "boat_stone",
+            "params": {
+              "scenario": "boat_stone",
+              "beforeLabel": "船载石块 V排1=2.0 L",
+              "afterLabel": "沉底后 V排2=0.8 L",
+              "deltaHDir": "down"
+            },
+            "caption": "船载石块抛入水池前后的总排开水量对比"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "下降 6 mm",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：V_排1 = 2/1000 = 2.0 L，V_排2 = 2/2500 = 0.8 L，减少 ΔV = 1.2×10⁻³ m³，Δh = 1.2×10⁻³/0.20 = 0.006 m = 6 mm。"
+            },
+            {
+              "key": "B",
+              "text": "保持不变",
+              "outcome": "fail",
+              "misconceptionTag": "M_BUOY_STONE_BOAT",
+              "diagnostic": "只有把密度小于水的木块抛入水中漂浮时液面才不变；石块沉底时 ρ_石 > ρ_水，液面下降。"
+            },
+            {
+              "key": "C",
+              "text": "上升 6 mm",
+              "outcome": "fail",
+              "misconceptionTag": "M_BUOY_STONE_BOAT",
+              "diagnostic": "石块入水后确实排开了 0.8 L 水，但船因减轻 2 kg 上浮少排开了 2.0 L 水，净减少 1.2 L。"
+            },
+            {
+              "key": "D",
+              "text": "下降 10 mm",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "错用 2.0 L 除以 0.20 m² 得到 10 mm，漏减石块自身在水中排开的 0.8 L。"
+            }
+          ],
+          "solutionSummary": "在船上石块靠等重排水：V_排1 = m/ρ_水 = 2.0×10⁻³ m³；沉底后按自身体积排水：V_排2 = m/ρ_石 = 0.8×10⁻³ m³；ΔV = 1.2×10⁻³ m³，故 Δh = ΔV/S = 0.006 m = 6 mm（下降）。",
+          "scoringPoints": [
+            "算出 V_排1 = 2.0 L 与 V_排2 = 0.8 L（2分）",
+            "求出液面下降 6 mm（1分）"
+          ]
+        },
+        {
+          "id": "phy_pat_ch09_05_v3",
+          "tier": "challenge",
+          "stem": "关于浮冰融化与简易密度计刻度特征（均在室温下忽略蒸发），下列结论完全正确的一组是？",
+          "explicitG": "g = 10 N/kg",
+          "diagramSpec": {
+            "kind": "boat_stone",
+            "params": {
+              "scenario": "ice_melt",
+              "beforeLabel": "漂浮冰块 V排=m/ρ液",
+              "afterLabel": "融化水 V水=m/ρ水",
+              "deltaHDir": "up"
+            },
+            "caption": "纯冰块在浓盐水中融化前后的等效体积对比"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "纯水中浮冰融化液面上升；密度计刻度上大下小",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "纯水中冰融化后 V_化水 = m/ρ_水 = V_排，液面不变；密度计在密度大的液体中浸入更浅，刻度上小下大。"
+            },
+            {
+              "key": "B",
+              "text": "浓盐水中浮冰融化液面下降；密度计刻度上小下大、上密下疏",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "把盐水融冰升降方向及密度计刻度疏密都判反了。"
+            },
+            {
+              "key": "C",
+              "text": "纯水与浓盐水中浮冰融化液面都不变；密度计刻度均匀分布",
+              "outcome": "fail",
+              "misconceptionTag": "M_BUOY_STONE_BOAT",
+              "diagnostic": "忽略了盐水密度大于纯水（冰化水体积膨胀超出原排开盐水体积），且 h ∝ 1/ρ 是非线性刻度。"
+            },
+            {
+              "key": "D",
+              "text": "纯水中浮冰融化液面不变，浓盐水中浮冰融化液面上升；密度计刻度上小下大、上疏下密",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：盐水 ρ_盐 > ρ_水 使 V_化水 > V_排 故上升；密度计 h = m/(ρS) 为反比例关系，故刻度上小下大且下密。"
+            }
+          ],
+          "solutionSummary": "纯水中 V_化水 = V_排 液面不变；浓盐水中 ρ_盐 > ρ_水 故 V_化水 > V_排 液面上升。密度计漂浮 F_浮 = G 恒定，h = m/(ρS)，ρ 越大浸入越浅且随 ρ 增大 Δh 越来越小，即刻度“上小下大、上疏下密”。",
+          "scoringPoints": [
+            "对比纯水与盐水融冰体积变化（2分）",
+            "指出密度计上小下大且上疏下密（1分）"
+          ]
+        }
+      ]
+    }
+  ]
+}

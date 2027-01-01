@@ -29,13 +29,13 @@ public class ChemCh7SolutionRenderer
 
     public static void Render(DrawingContext dc, ChemLabCanvas c, float w, float h)
     {
-        uint cyan = ParseUtil.ParseColor("#FF38E2FF");
-        uint amber = ParseUtil.ParseColor("#FFFFB65E");
-        uint teal = ParseUtil.ParseColor("#FF3FE0C0");
-        uint red = ParseUtil.ParseColor("#FFEF6D6D");
-        uint ink = ParseUtil.ParseColor("#FFEAF6FF");
-        uint muted = ParseUtil.ParseColor("#FF95AFC6");
-        uint panel = ParseUtil.ParseColor("#FF102234");
+        uint cyan = ParseUtil.ParseColor("#FF157A8E");
+        uint amber = ParseUtil.ParseColor("#FFB86B14");
+        uint teal = ParseUtil.ParseColor("#FF1A845C");
+        uint red = ParseUtil.ParseColor("#FFB63B32");
+        uint ink = ParseUtil.ParseColor("#FF1F252B");
+        uint muted = ParseUtil.ParseColor("#FF68707A");
+        uint panel = ParseUtil.ParseColor("#FFFEFDFB");
 
         if (c.SubMode == 2)
         {
@@ -113,7 +113,7 @@ public class ChemCh7SolutionRenderer
                 ChemApparatusGfx.DrawDashedLine(dc, curX, ayTop, curX, ayBot, amber, 1.3f);
                 dc.FillEllipse(curX, curY, 6.0f, 6.0f, amber);
             }
-            dc.DrawText("0℃        20℃       40℃       60℃       80℃", ax0 - 4.0f, ayBot + 4.0f, axSpan + 12.0f, 16.0f, "Consolas", 9.2f, muted);
+            dc.DrawText("0℃        20℃       40℃       60℃       80℃", ax0 - 4.0f, ayBot + 4.0f, axSpan + 12.0f, 16.0f, "Droid Sans Fallback", 9.2f, muted);
 
             // Right telemetry + realistic crystallizing beaker / evaporating dish
             float rx = gx + gw + 12.0f;

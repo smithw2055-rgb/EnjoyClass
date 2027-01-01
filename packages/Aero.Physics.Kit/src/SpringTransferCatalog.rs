@@ -6,6 +6,8 @@ public class SpringTransferCatalog
 {
     public static TransferQuizItem NextSpringTransferItem(string tag, string excludeItemId)
     {
+        TransferQuizItem bankItem = LabPresetsCatalog.NextTransferItemFromBank(tag, excludeItemId, 1);
+        if (bankItem != null) { return bankItem; }
         if (tag == "M_PROP_MASS_INVARIANT")
         {
             if (excludeItemId == "tr_ch6_mass_inv_01")

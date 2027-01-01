@@ -235,21 +235,33 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
                 list(APPEND _kit_extra_pkg_args REFERENCES "${_aero_packages_dir}/Aero.UI.Motion.aeropkg")
             endif()
         endif()
+        # Compile the same drawing primitives into the three independent kit namespaces.
+        foreach(subject IN ITEMS Physics Chemistry Math)
+            file(GLOB_RECURSE ${subject}_scripts CONFIGURE_DEPENDS
+                "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.${subject}.Kit/src/*.rs")
+            configure_file(packages/shared/FormulaDraw.rs.in
+                "${CMAKE_CURRENT_BINARY_DIR}/generated/${subject}FormulaDraw.rs" @ONLY)
+            configure_file(packages/shared/Wireframe3DApparatus.rs.in
+                "${CMAKE_CURRENT_BINARY_DIR}/generated/${subject}Wireframe3DApparatus.rs" @ONLY)
+        endforeach()
         aero_add_package(aero_physics_kit
             PACKAGE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Physics.Kit"
             ASSEMBLY_NAME "Aero.Physics.Kit"
+            SOURCES ${Physics_scripts} "${CMAKE_CURRENT_BINARY_DIR}/generated/PhysicsFormulaDraw.rs" "${CMAKE_CURRENT_BINARY_DIR}/generated/PhysicsWireframe3DApparatus.rs"
             STDLIB_DIR "${_aero_stdlib_dir}"
             ${_kit_extra_pkg_args}
         )
         aero_add_package(aero_chemistry_kit
             PACKAGE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Chemistry.Kit"
             ASSEMBLY_NAME "Aero.Chemistry.Kit"
+            SOURCES ${Chemistry_scripts} "${CMAKE_CURRENT_BINARY_DIR}/generated/ChemistryFormulaDraw.rs" "${CMAKE_CURRENT_BINARY_DIR}/generated/ChemistryWireframe3DApparatus.rs"
             STDLIB_DIR "${_aero_stdlib_dir}"
             ${_kit_extra_pkg_args}
         )
         aero_add_package(aero_math_kit
             PACKAGE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/packages/Aero.Math.Kit"
             ASSEMBLY_NAME "Aero.Math.Kit"
+            SOURCES ${Math_scripts} "${CMAKE_CURRENT_BINARY_DIR}/generated/MathFormulaDraw.rs"
             STDLIB_DIR "${_aero_stdlib_dir}"
             ${_kit_extra_pkg_args}
         )
@@ -309,7 +321,7 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
 
     aero_add_sample_app(enjoyclass_studio
         SAMPLE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/apps/EnjoyClass_Studio"
-        TITLE "EnjoyClass - 初中物理 AI 探究学习系统 (八年级上册)"
+        TITLE "EnjoyClass - 初中数理化研学套件"
         WIDTH 1520
         HEIGHT 900
         PACKAGE_DIRS "${_enjoyclass_pkg_dirs}"
@@ -343,7 +355,7 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
     )
 
     # The upstream sample launcher has no application-specific startup/exit hooks.
-    # Keep its command-line and host setup intact, inserting only our lifecycle guard.
+    # Register system math glyphs before rendering and install the study lifecycle guard.
     if(WIN32)
         get_target_property(_studio_launcher enjoyclass_studio SOURCES)
         set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_studio_launcher}")
@@ -353,11 +365,11 @@ if(ENJOYCLASS_HAS_AEROGUI2 AND COMMAND aero_add_sample_app)
         if(_studio_hook_pos EQUAL -1)
             message(FATAL_ERROR "EnjoyClass Studio launcher hook not found in AeroGUI2")
         endif()
-        string(REPLACE "${_studio_hook}" "    enjoyclass::StudyPersistence studyPersistence(host, headless);\n${_studio_hook}"
+        string(REPLACE "${_studio_hook}" "    enjoyclass::LoadScienceSymbols(host);\n    enjoyclass::StudyPersistence studyPersistence(host, headless);\n${_studio_hook}"
             _studio_launcher_source "${_studio_launcher_source}")
         set(_studio_generated "${CMAKE_CURRENT_BINARY_DIR}/generated/enjoyclass_studio_launcher.cpp")
         file(CONFIGURE OUTPUT "${_studio_generated}"
-            CONTENT "#include \"StudyPersistence.hpp\"\n${_studio_launcher_source}" @ONLY)
+            CONTENT "#include \"StudyPersistence.hpp\"\n#include \"ScienceSymbols.hpp\"\n${_studio_launcher_source}" @ONLY)
         set_property(TARGET enjoyclass_studio PROPERTY SOURCES "${_studio_generated}")
         target_include_directories(enjoyclass_studio PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/studio")
     endif()

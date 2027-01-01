@@ -14,13 +14,13 @@ from subprocess import run
 from tempfile import TemporaryDirectory
 
 
-def render_case(app: Path, code: Path, source: str, startup: str, commands: str, out_ppm: Path, env: dict | None = None) -> None:
+def render_case(app: Path, code: Path, source: str, startup: str, commands: str, out_ppm: Path, env: dict | None = None, frames: int = 3) -> None:
     code.write_text(source.replace(startup, commands), encoding="utf-8")
     merged_env = os.environ.copy()
     if env:
         merged_env.update(env)
     result = run(
-        [str(app / "enjoyclass_studio.exe"), "--headless", "--frames", "3", "--no-cache",
+        [str(app / "enjoyclass_studio.exe"), "--headless", "--frames", str(frames), "--no-cache",
          "--width", "1520", "--height", "900", "--out", str(out_ppm)],
         cwd=app, capture_output=True, timeout=60, env=merged_env,
     )

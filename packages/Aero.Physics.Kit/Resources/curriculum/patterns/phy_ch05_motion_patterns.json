@@ -1,0 +1,813 @@
+{
+  "schemaVersion": "2.0",
+  "subject": "physics",
+  "grade": 8,
+  "semester": "Fall",
+  "chapterId": 5,
+  "chapterName": "物体的运动",
+  "patterns": [
+    {
+      "id": "phy_pat_ch05_01_measure_error",
+      "subject": "physics",
+      "chapterId": 5,
+      "title": "刻度尺分度值/估读、非零起点差值与机械停表读数",
+      "examTag": "八上期中/中考高频 · 选择/填空/实验",
+      "frequency": "高频",
+      "scoreRange": "2–4分",
+      "conceptIds": [
+        "phy_motion_measure"
+      ],
+      "examPointIds": [
+        "phy_ep_05_measure"
+      ],
+      "misconceptionTags": [],
+      "triggerKeywords": [
+        "刻度尺",
+        "估读",
+        "分度值",
+        "非零刻度",
+        "误差",
+        "停表",
+        "秒表",
+        "半分钟"
+      ],
+      "modelStrategy": "刻度尺读数 = 末刻度 - 初刻度，必须估读到分度值的下一位（1 mm 分度尺记到 0.01 cm）；多次测量求平均前先剔除明显错误的异常值；停表读数先看小盘分钟数及是否“过半分钟红线”（未过读大盘 0–30 s，过半读 30–60 s）。",
+      "commonTraps": [
+        "忘记估读到分度值下一位或忘记减去非零起点刻度",
+        "求平均值时把明显错误的离群数据也混入平均",
+        "机械停表看漏“小盘过半格”，少算 30 s"
+      ],
+      "scoringPoints": [
+        "刻度尺读数含正确估读位并正确作差",
+        "剔除离群错误数据后再取平均值",
+        "正确判断停表小盘是否过半并合成总秒数"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 5,
+        "subMode": 0,
+        "labId": "bench_118",
+        "label": "长度与时间测量误差台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch05_01_v1",
+          "tier": "basic",
+          "stem": "小明用分度值为 1 mm 的刻度尺测量一木块长度，左端对齐 2.00 cm 刻度线，右端恰好位于 5.3 cm 与 5.4 cm 刻度线正中间。该木块长度的规范记录值是？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "5.35 cm",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "忘记减去左端非零起点 2.00 cm。"
+            },
+            {
+              "key": "B",
+              "text": "3.35 cm",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：5.35 cm - 2.00 cm = 3.35 cm，且估读到了分度值 1 mm（0.1 cm）的下一位。"
+            },
+            {
+              "key": "C",
+              "text": "3.4 cm",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "未按规范估读到分度值的下一位（0.01 cm）。"
+            },
+            {
+              "key": "D",
+              "text": "3.350 cm",
+              "outcome": "fail",
+              "misconceptionTag": "UNIT_ERROR",
+              "diagnostic": "多估读了一位：1 mm 分度尺只需且只能估读到 0.01 cm。"
+            }
+          ],
+          "solutionSummary": "分度值为 1 mm = 0.1 cm，须估读到 0.01 cm。木块右端读数 5.35 cm，左端 2.00 cm，差值为 3.35 cm。",
+          "scoringPoints": [
+            "读出右端 5.35 cm",
+            "减去非零起点 2.00 cm 得 3.35 cm"
+          ]
+        },
+        {
+          "id": "phy_pat_ch05_01_v2",
+          "tier": "medium",
+          "stem": "四位同学用同一把刻度尺先后测量同一本物理课本的宽度，记录结果分别为：18.42 cm、18.43 cm、18.82 cm、18.41 cm。这本课本宽度的最终合理测量结果和有关误差的说法是？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "18.42 cm；误差不能消除但可减小，错误可以避免",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：剔除错误值 18.82 cm 后，(18.42+18.43+18.41)/3 = 18.42 cm；误差只能减小不可消除。"
+            },
+            {
+              "key": "B",
+              "text": "18.52 cm；误差可以通过多次测量彻底消除",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "既混入了明显错误数据 18.82 cm，又误称误差可消除。"
+            },
+            {
+              "key": "C",
+              "text": "18.42 cm；18.82 cm 属于测量误差，不应剔除",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "18.82 cm 与其余数据相差 0.4 cm 远超估读误差，属于读数错误。"
+            },
+            {
+              "key": "D",
+              "text": "18.4 cm；使用更精密刻度尺可使误差完全为零",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "未保留准确位数且任何精密仪器都不能使误差归零。"
+            }
+          ],
+          "solutionSummary": "18.82 cm 明显偏离其余三组数据，属错误应剔除；剩余均值 = (18.42+18.43+18.41)/3 = 18.42 cm。误差不可避免只能减小，错误可以避免。",
+          "scoringPoints": [
+            "剔除错误值 18.82 cm",
+            "计算均值 18.42 cm",
+            "区分误差与错误"
+          ]
+        },
+        {
+          "id": "phy_pat_ch05_01_v3",
+          "tier": "challenge",
+          "stem": "某次百米或长跑实验中使用机械停表计时：小表盘分针位于 3 min 与 4 min 之间且明显超过 3.5 min 半格线，大表盘秒针恰好指向 7.5 s（与 37.5 s 同一刻度位置）。则停表记录的总时间是？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "187.5 s",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "漏看小盘已过半分钟线：少加了 30 s（错读成 3 min 7.5 s）。"
+            },
+            {
+              "key": "B",
+              "text": "247.5 s",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "误将小盘读成 4 min。"
+            },
+            {
+              "key": "C",
+              "text": "210.5 s",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "秒数读错，误把 7.5 s 当 0.5 s。"
+            },
+            {
+              "key": "D",
+              "text": "217.5 s",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：小盘过 3.5 min 故大盘读 37.5 s，总时间 = 3×60 + 37.5 = 217.5 s。"
+            }
+          ],
+          "solutionSummary": "机械停表小盘分度 0.5 min，指针超过 3.5 min 说明秒针已进入后半圈（30–60 s），故读作 3 min 37.5 s = 217.5 s。",
+          "scoringPoints": [
+            "判断小盘已过 3.5 min",
+            "大盘读作 37.5 s",
+            "合成 217.5 s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch05_02_avg_speed",
+      "subject": "physics",
+      "chapterId": 5,
+      "title": "平均速度总路程/总时间通法（等路程/等时间/停留）",
+      "examTag": "八上期中/中考高频 · 选择/计算",
+      "frequency": "高频",
+      "scoreRange": "3–6分",
+      "conceptIds": [
+        "phy_motion_avg_speed"
+      ],
+      "examPointIds": [
+        "phy_ep_05_avg_speed"
+      ],
+      "misconceptionTags": [
+        "M_MOTION_AVG_SPEED"
+      ],
+      "triggerKeywords": [
+        "平均速度",
+        "前一半路程",
+        "前一半时间",
+        "往返",
+        "停留",
+        "红灯",
+        "总路程",
+        "总时间"
+      ],
+      "modelStrategy": "唯一通法：`v_均 = s_总 / t_总`！切忌随意用 `(v1+v2)/2`。① 等路程两段：`v_均 = 2v1v2/(v1+v2)`（结果偏向慢速）；② 等时间两段：才等于 `(v1+v2)/2`；③ 中途停留：停留时间必须计入 `t_总`！",
+      "commonTraps": [
+        "等路程或往返问题错用速度算术平均 (v1+v2)/2",
+        "计算全程平均速度时剔除等红灯或休息停留时间",
+        "忘记统一 km/h 与 m/s 单位（1 m/s = 3.6 km/h）"
+      ],
+      "scoringPoints": [
+        "写出通法公式 v = s_总 / t_总",
+        "分别求出各段路程或时间并计入停留时间",
+        "正确换算单位并得出结果"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 5,
+        "subMode": 1,
+        "labId": "ch05_avg_speed_race",
+        "label": "100 m 极值赛道与平均速度",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch05_02_v1",
+          "tier": "basic",
+          "stem": "小李从家步行 600 m 去便利店买水，前 300 m 匀速走了 200 s，后 300 m 加快速度走了 100 s。则他全程的平均速度是多少？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "2.25 m/s",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_AVG_SPEED",
+              "diagnostic": "错用算术平均：(1.5 + 3.0)/2 = 2.25 m/s；两段时间不等不能直接平均。"
+            },
+            {
+              "key": "B",
+              "text": "2.0 m/s",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：s_总 = 600 m，t_总 = 200 + 100 = 300 s，v = 600/300 = 2.0 m/s。"
+            },
+            {
+              "key": "C",
+              "text": "3.0 m/s",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "只算了后 300 m 的速度（300/100 = 3.0 m/s）。"
+            },
+            {
+              "key": "D",
+              "text": "1.5 m/s",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "只算了前 300 m 的速度（300/200 = 1.5 m/s）。"
+            }
+          ],
+          "solutionSummary": "直接套用通法：v = s_总 / t_总 = 600 m / (200 s + 100 s) = 2.0 m/s。",
+          "scoringPoints": [
+            "求总时间 t_总 = 300 s",
+            "计算 v = 600/300 = 2.0 m/s"
+          ]
+        },
+        {
+          "id": "phy_pat_ch05_02_v2",
+          "tier": "medium",
+          "stem": "一列小车测试往返斜坡：沿长 1200 m 的斜坡向上行驶速度为 2 m/s，到顶后立即原路下坡速度为 6 m/s。则小车上下坡往返全程的平均速度是多少？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "4.0 m/s",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_AVG_SPEED",
+              "diagnostic": "典型陷阱：误把往返速度直接算术平均 (2+6)/2 = 4.0 m/s。"
+            },
+            {
+              "key": "B",
+              "text": "1.5 m/s",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "算总路程时漏乘 2（用了单程 1200 m 除以总时间 800 s）。"
+            },
+            {
+              "key": "C",
+              "text": "3.0 m/s",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：t_上 = 1200/2 = 600 s，t_下 = 1200/6 = 200 s，v = 2400 / 800 = 3.0 m/s。"
+            },
+            {
+              "key": "D",
+              "text": "3.6 m/s",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "调和平均公式代入计算出错。"
+            }
+          ],
+          "solutionSummary": "s_总 = 2 × 1200 = 2400 m；t_总 = 1200/2 + 1200/6 = 600 + 200 = 800 s；v_均 = 2400 / 800 = 3.0 m/s。",
+          "scoringPoints": [
+            "算出往返总路程 2400 m",
+            "分别求 t_上 = 600 s、t_下 = 200 s",
+            "计算得 3.0 m/s"
+          ]
+        },
+        {
+          "id": "phy_pat_ch05_02_v3",
+          "tier": "challenge",
+          "stem": "一辆汽车从甲地驶往乙地，前一半时间以 10 m/s 匀速行驶，后一半时间以 20 m/s 匀速行驶（设全程平均速度为 v₁）；另一辆同路程汽车前一半路程以 10 m/s 行驶，后一半路程以 20 m/s 行驶（设平均速度为 v₂）。若两车路程相等且都中途休息 0 s，则 v₁ 与 v₂ 的大小关系及具体数值为？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "v₁ = v₂ = 15 m/s",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_AVG_SPEED",
+              "diagnostic": "混淆了等时间平均速度（15 m/s）与等路程平均速度（13.3 m/s）。"
+            },
+            {
+              "key": "B",
+              "text": "v₁ ≈ 13.3 m/s，v₂ = 15 m/s，v₁ < v₂",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "将等时间与等路程的结果恰好对调。"
+            },
+            {
+              "key": "C",
+              "text": "v₁ = 15 m/s，v₂ = 14 m/s，v₁ > v₂",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "v₂ 计算有误：应为 2×10×20/(10+20) = 400/30 ≈ 13.3 m/s。"
+            },
+            {
+              "key": "D",
+              "text": "v₁ = 15 m/s，v₂ ≈ 13.3 m/s，v₁ > v₂",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：等时间 v₁ = (10+20)/2 = 15 m/s；等路程 v₂ = 2×10×20/(10+20) ≈ 13.3 m/s，因慢速段占时更久，故 v₁ > v₂。"
+            }
+          ],
+          "solutionSummary": "等时间：v₁ = (10t+20t)/(2t) = 15 m/s；等路程：v₂ = 2s/(s/10+s/20) = 40/3 ≈ 13.3 m/s。因为等路程中低速阶段耗时长，权重更大，故 v₁ > v₂。",
+          "scoringPoints": [
+            "分别导出等时间与等路程通式",
+            "算出 15 m/s 与 13.3 m/s",
+            "得出 v₁ > v₂"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch05_03_st_vt_graph",
+      "subject": "physics",
+      "chapterId": 5,
+      "title": "s-t 与 v-t 双图识别、斜率比较与分段求速",
+      "examTag": "八上期末/中考高频 · 选择/填空/计算",
+      "frequency": "高频",
+      "scoreRange": "3–6分",
+      "conceptIds": [
+        "phy_motion_st_vt_graph"
+      ],
+      "examPointIds": [
+        "phy_ep_05_st_vt"
+      ],
+      "misconceptionTags": [
+        "M_MOTION_GRAPH_CONFUSE"
+      ],
+      "triggerKeywords": [
+        "s-t 图像",
+        "v-t 图像",
+        "斜率",
+        "水平直线",
+        "交点",
+        "匀速",
+        "静止",
+        "全程平均速度"
+      ],
+      "modelStrategy": "读图第一步圈出纵轴符号（s 还是 v）！① s-t 图：水平线=静止，斜直线=匀速（越陡越快），交点=相遇/同位置；② v-t 图：水平线=匀速（面积=路程），斜向上=加速，交点=速度相等（≠相遇！）。",
+      "commonTraps": [
+        "不看纵轴直接把水平直线一律当静止或一律当匀速",
+        "误将 v-t 图像交点当成“两车相遇”",
+        "在 s-t 图有停留段时求全程平均速度忘记包含静止时间"
+      ],
+      "scoringPoints": [
+        "准确区分 s-t 与 v-t 图中水平线与斜直线的物理含义",
+        "正确辨析两图“交点”的不同含义",
+        "读取区间 Δs 与 Δt 计算平均速度"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 5,
+        "subMode": 0,
+        "labId": "ch05_dual_graph",
+        "label": "小车运动双图联动槽",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch05_03_v1",
+          "tier": "basic",
+          "stem": "如图所示是甲、乙两辆小车同时同地出发运动的 v-t 图像，两线均平行于时间轴，甲在 v = 6 m/s，乙在 v = 4 m/s。则 5 s 后甲、乙两车的运动状态及间距分别是？",
+          "diagramSpec": {
+            "kind": "st_vt_graph",
+            "params": {
+              "axes": "v-t",
+              "tMax": 6,
+              "yMax": 8,
+              "series": [
+                {
+                  "name": "甲",
+                  "points": [
+                    [
+                      0,
+                      6
+                    ],
+                    [
+                      6,
+                      6
+                    ]
+                  ]
+                },
+                {
+                  "name": "乙",
+                  "points": [
+                    [
+                      0,
+                      4
+                    ],
+                    [
+                      6,
+                      4
+                    ]
+                  ]
+                }
+              ]
+            },
+            "caption": "甲、乙两车的 v-t 水平直线图像"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "均静止不动，相距 2 m",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_GRAPH_CONFUSE",
+              "diagnostic": "读错坐标轴：把 v-t 图水平线误读成 s-t 图的静止。"
+            },
+            {
+              "key": "B",
+              "text": "甲减速、乙加速，相距 10 m",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_GRAPH_CONFUSE",
+              "diagnostic": "水平线表示速度保持恒定，均未加减速。"
+            },
+            {
+              "key": "C",
+              "text": "均做匀速直线运动，5 s 后相距 10 m",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：s_甲 = 6×5 = 30 m，s_乙 = 4×5 = 20 m，同向行驶相距 30 - 20 = 10 m。"
+            },
+            {
+              "key": "D",
+              "text": "均做匀速直线运动，5 s 后相距 50 m",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "同地同向运动应作差（30 - 20 = 10 m），相加 50 m 是反向运动。"
+            }
+          ],
+          "solutionSummary": "v-t 图中水平直线代表匀速直线运动。5 s 内 s_甲 = 6×5 = 30 m，s_乙 = 4×5 = 20 m，间距 Δs = 10 m。",
+          "scoringPoints": [
+            "识别 v-t 水平线为匀速",
+            "算出 Δs = (6 - 4)×5 = 10 m"
+          ]
+        },
+        {
+          "id": "phy_pat_ch05_03_v2",
+          "tier": "medium",
+          "stem": "如图所示为甲、乙两车沿同一平直道路向东运动的 s-t 图像，两图线在 t = 4 s、s = 12 m 处相交（乙线起点 s=0，甲线起点 s=4 m）。据此下列说法正确的是？",
+          "diagramSpec": {
+            "kind": "st_vt_graph",
+            "params": {
+              "axes": "s-t",
+              "tMax": 6,
+              "yMax": 16,
+              "series": [
+                {
+                  "name": "甲",
+                  "points": [
+                    [
+                      0,
+                      4
+                    ],
+                    [
+                      4,
+                      12
+                    ],
+                    [
+                      6,
+                      16
+                    ]
+                  ]
+                },
+                {
+                  "name": "乙",
+                  "points": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      4,
+                      12
+                    ],
+                    [
+                      6,
+                      18
+                    ]
+                  ]
+                }
+              ]
+            },
+            "caption": "甲、乙两车在 t = 4 s、s = 12 m 相交的 s-t 图像"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "0–4 s 内甲车的平均速度大于乙车",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_GRAPH_CONFUSE",
+              "diagnostic": "甲走了 12 - 4 = 8 m（2 m/s），乙走了 12 - 0 = 12 m（3 m/s），应为乙大于甲。"
+            },
+            {
+              "key": "B",
+              "text": "t = 4 s 时两车相遇，且此时两车速度相等",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "s-t 图像交点仅代表位置相同（相遇），不代表斜率（速度）相等。"
+            },
+            {
+              "key": "C",
+              "text": "t = 4 s 时乙车恰好追上甲车相遇，且乙的速度 3 m/s 大于甲的速度 2 m/s",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：s-t 交点表示位置相同（相遇）；v_乙 = 12/4 = 3 m/s，v_甲 = (12-4)/4 = 2 m/s。"
+            },
+            {
+              "key": "D",
+              "text": "甲车静止在 4 m 位置处",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_GRAPH_CONFUSE",
+              "diagnostic": "甲的 s 随时间从 4 m 线性增至 12 m，是以 2 m/s 匀速行驶。"
+            }
+          ],
+          "solutionSummary": "在 s-t 图像中，交点表示同一时刻处于同一位置即相遇；斜率表示速度：v_甲 = (12-4)/4 = 2 m/s，v_乙 = 12/4 = 3 m/s。",
+          "scoringPoints": [
+            "识别 s-t 交点表示相遇",
+            "分别算出 v_甲 = 2 m/s、v_乙 = 3 m/s"
+          ]
+        },
+        {
+          "id": "phy_pat_ch05_03_v3",
+          "tier": "challenge",
+          "stem": "如图所示是一辆无人配送小车的 s-t 图像：0–2 s 从 0 m 匀速移动到 8 m；2–4 s 停在 8 m 处装卸包裹；4–8 s 从 8 m 匀速移动到 20 m。则关于小车各段及全程平均速度，说法完全正确的是？",
+          "diagramSpec": {
+            "kind": "st_vt_graph",
+            "params": {
+              "axes": "s-t",
+              "tMax": 8,
+              "yMax": 22,
+              "series": [
+                {
+                  "name": "配送车",
+                  "points": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      8
+                    ],
+                    [
+                      4,
+                      8
+                    ],
+                    [
+                      8,
+                      20
+                    ]
+                  ]
+                }
+              ]
+            },
+            "caption": "含 2–4 s 静止停留段的分段 s-t 图像"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "全程平均速度为 2.5 m/s，且 0–2 s 段比 4–8 s 段更快",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：v_全程 = 20/8 = 2.5 m/s；0–2 s 段 v₁ = 8/2 = 4 m/s，4–8 s 段 v₃ = (20-8)/(8-4) = 3 m/s，故 v₁ > v₃。"
+            },
+            {
+              "key": "B",
+              "text": "全程平均速度为 3.33 m/s，因为应剔除 2–4 s 的静止时间",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_AVG_SPEED",
+              "diagnostic": "计算全程平均速度必须把中途静止停留的 2 s 计入总时间 8 s。"
+            },
+            {
+              "key": "C",
+              "text": "0–2 s 段速度 4 m/s，2–4 s 段速度 4 m/s（匀速）",
+              "outcome": "fail",
+              "misconceptionTag": "M_MOTION_GRAPH_CONFUSE",
+              "diagnostic": "2–4 s 是 s-t 图像水平段，代表静止（v = 0），不是匀速。"
+            },
+            {
+              "key": "D",
+              "text": "全程平均速度为 2.5 m/s，且 4–8 s 段比 0–2 s 段更快",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "错把 4–8 s 的路程当成 20 m（20/4 = 5 m/s），忘记减去 8 m。"
+            }
+          ],
+          "solutionSummary": "v_1 = 8/2 = 4 m/s；v_2 = 0 m/s；v_3 = (20-8)/4 = 3 m/s；v_全程 = 20/8 = 2.5 m/s。因此全程平均速度 2.5 m/s 且 0–2 s 段最快。",
+          "scoringPoints": [
+            "算出 v_全程 = 20/8 = 2.5 m/s（含停留时间）",
+            "分别算出 v₁ = 4 m/s、v₃ = 3 m/s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch05_04_relative_motion",
+      "subject": "physics",
+      "chapterId": 5,
+      "title": "参照物选取、相对速度与火车过桥问题",
+      "examTag": "八上期末/中考高频 · 选择/计算",
+      "frequency": "高频",
+      "scoreRange": "2–5分",
+      "conceptIds": [
+        "phy_motion_relative",
+        "phy_motion_avg_speed"
+      ],
+      "examPointIds": [
+        "phy_ep_05_relative"
+      ],
+      "misconceptionTags": [
+        "M_MOTION_AVG_SPEED"
+      ],
+      "triggerKeywords": [
+        "参照物",
+        "相对静止",
+        "向东",
+        "向西",
+        "过桥",
+        "隧道",
+        "完全通过",
+        "完全在桥上"
+      ],
+      "modelStrategy": "① 参照物口诀：判断谁在动，先假设参照物“静止”，看研究对象位置是否变。② 相对速度：同向 v_rel = |v1 - v2|，反向 v_rel = v1 + v2。③ 火车过桥画首尾：完全通过桥 s = L_桥 + L_车；完全在桥上 s = L_桥 - L_车！",
+      "commonTraps": [
+        "判断两物体运动方向时忽略各自相对地面的速度大小比较",
+        "火车“完全通过”大桥时漏加车身长度 L_车",
+        "混淆“完全通过大桥”（加车长）与“完全在桥上”（减车长）"
+      ],
+      "scoringPoints": [
+        "根据位置变化准确选择或判断参照物",
+        "区分同向/反向相对速度",
+        "正确列出过桥路程 L_桥 + L_车 与桥内路程 L_桥 - L_车"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 5,
+        "subMode": 0,
+        "labId": "bench_121",
+        "label": "运动的相对性参照系台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch05_04_v1",
+          "tier": "basic",
+          "stem": "小明坐在向东匀速行驶的列车里，看到窗外站台上的树木在向后退去，同时看到旁边轨道上另一列火车 B 在缓缓向东前进。以地面为参照物，关于树木和火车 B 的判断正确的是？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "树木向西运动，火车 B 一定静止",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "以地面为参照物树木静止；看到火车 B 向东说明 B 速度大于小明所乘列车。"
+            },
+            {
+              "key": "B",
+              "text": "树木静止，火车 B 一定向东行驶且速度大于小明所乘列车",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：列车向东，以列车为参照物 B 仍向东前进，说明 B 对地也向东且 v_B > v_A。"
+            },
+            {
+              "key": "C",
+              "text": "树木静止，火车 B 一定向西行驶",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "若 B 向西行驶，坐在东行车里的小明会看到 B 飞快向西退。"
+            },
+            {
+              "key": "D",
+              "text": "树木静止，火车 B 可能向东行驶且速度小于小明所乘列车",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "若 v_B < v_A，则小明会看到 B 向西后退。"
+            }
+          ],
+          "solutionSummary": "以东行列车为参照物，B 向东运动即 v_B - v_A > 0，故 B 对地一定向东行驶且速度大于小明所乘列车。",
+          "scoringPoints": [
+            "切换地面参照物",
+            "列出 v_B - v_A > 0 得出 v_B > v_A"
+          ]
+        },
+        {
+          "id": "phy_pat_ch05_04_v2",
+          "tier": "medium",
+          "stem": "一列长为 200 m 的高铁列车以 20 m/s 的速度匀速通过一座长为 1000 m 的大桥。从车头上桥开始，到车尾完全离开大桥为止，共需要多长时间？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "50 s",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "漏加车身长度 200 m：1000/20 = 50 s 只是车头从桥头到桥尾的时间。"
+            },
+            {
+              "key": "B",
+              "text": "40 s",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "算的是“列车完全在桥上”的时间 (1000 - 200)/20 = 40 s。"
+            },
+            {
+              "key": "C",
+              "text": "70 s",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "多加了一次车身长度（用了 1400 m）。"
+            },
+            {
+              "key": "D",
+              "text": "60 s",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：完全通过大桥总路程 s = L_桥 + L_车 = 1000 + 200 = 1200 m，t = 1200/20 = 60 s。"
+            }
+          ],
+          "solutionSummary": "以车头为跟踪点，车头上桥到车尾离桥共前进 s = L_桥 + L_车 = 1200 m，故 t = 1200 m / 20 m/s = 60 s。",
+          "scoringPoints": [
+            "写出总路程 s = L_桥 + L_车 = 1200 m",
+            "代入求得 t = 60 s"
+          ]
+        },
+        {
+          "id": "phy_pat_ch05_04_v3",
+          "tier": "challenge",
+          "stem": "两列高铁甲、乙在平行轨道上相对行驶（迎面交会），甲车长 200 m、速度为 50 m/s，乙车长 250 m、速度为 40 m/s。那么从两车车头相遇开始，到两车车尾完全错开为止，经过的时间是多少？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "5.0 s",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：迎面交会总相对路程 s = 200 + 250 = 450 m，相对速度 v_rel = 50 + 40 = 90 m/s，t = 450/90 = 5.0 s。"
+            },
+            {
+              "key": "B",
+              "text": "45.0 s",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "相对速度误用作差（50 - 40 = 10 m/s），那是同向超车的情况。"
+            },
+            {
+              "key": "C",
+              "text": "2.2 s",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "总路程漏加了乙车车长 250 m（200/90 ≈ 2.2 s）。"
+            },
+            {
+              "key": "D",
+              "text": "2.8 s",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "总路程漏加了甲车车长 200 m（250/90 ≈ 2.8 s）。"
+            }
+          ],
+          "solutionSummary": "反向迎面错车：相对速度 v_rel = v_甲 + v_乙 = 90 m/s，错开总距离 s_总 = L_甲 + L_乙 = 450 m，故时间 t = 450 / 90 = 5.0 s。",
+          "scoringPoints": [
+            "确定反向相对速度 v_rel = 90 m/s",
+            "确定总错车距离 L_甲 + L_乙 = 450 m",
+            "算出 t = 5.0 s"
+          ]
+        }
+      ]
+    }
+  ]
+}

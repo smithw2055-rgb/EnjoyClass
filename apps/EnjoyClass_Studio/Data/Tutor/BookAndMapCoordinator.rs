@@ -181,7 +181,18 @@ public class BookAndMapCoordinator
     {
         if (_win.SubjectMode == 2 && _win.MathG8A != null) { _win.MathG8A.RefreshMisconceptionBookView(_filterMode); return; }
         if (_win.SubjectMode == 1 && _win.ChemG9A != null) { _win.ChemG9A.RefreshMisconceptionBookView(_filterMode); return; }
-        if (_win.TermMode == 1 && _win.G8B != null) { _win.G8B.RefreshMisconceptionBookView(_filterMode); return; }
+        if (_win.TermMode == 1 && _win.G8B != null)
+        {
+            _win.BookHeadingText = "物理 · 八年级下册迷思本";
+            _win.BookFilterAllLabel = "全部 18 项";
+            _win.G8B.RefreshMisconceptionBookView(_filterMode);
+            return;
+        }
+        _win.BookHeadingText = "物理 · 八年级上册迷思本";
+        _win.BookFilterAllLabel = "全部 15 项";
+        if (_win.BtnBookFilterAll != null) { _win.BtnBookFilterAll.Opacity = _filterMode == 0 ? 1.0f : 0.68f; }
+        if (_win.BtnBookFilterOpen != null) { _win.BtnBookFilterOpen.Opacity = _filterMode == 1 ? 1.0f : 0.68f; }
+        if (_win.BtnBookFilterResolved != null) { _win.BtnBookFilterResolved.Opacity = _filterMode == 2 ? 1.0f : 0.68f; }
         if (_win.BookCourseEvidence != null)
         {
             _win.BookCourseEvidence.Text = _store.CourseEvidenceSummary();

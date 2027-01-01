@@ -68,6 +68,11 @@ int main() {
     CHECK(linear.DispatchAction({750, "rule", "consolidate_rule", 1.0, "rule_correct"}, &misc).accepted);
     CHECK(linear.Snapshot(&misc).sessionMeta.hardGateCleared);
 
+    CHECK(linear.SelectCoach("MODEL-M07"));
+    CHECK(!linear.DispatchAction({760, "meeting", "submit_slot", 0.0, "2,5"}, &misc).accepted);
+    CHECK(linear.DispatchAction({770, "meeting", "submit_slot", 0.0, "1.6"}, &misc).accepted);
+    CHECK(linear.DispatchAction({780, "distance_20km", "submit_slot", 0.0, "4.75,1.4,1.8"}, &misc).accepted);
+
     // MODEL-M08 two circles & one line -> 4 exact x values {-1, 9, -4, 7/8}
     CHECK(linear.SelectCoach("MODEL-M08"));
     CHECK(!linear.DispatchAction({800, "pts", "submit_slot", 0.0, "-1, 9"}, &misc).accepted);

@@ -136,13 +136,29 @@ MathCoachDispatchResult ParallelogramEngine::DispatchAction(const MathActionEven
     }
     if (action.eventType == "submit_slot") {
         if (id == "math_ch08_special_quad") {
-            const bool ok = provedParallelogram_ && (action.stringValue == "rhombus" || action.stringValue == "rect");
+            const bool ok = provedParallelogram_ && (action.stringValue == "rhombus" || action.stringValue == "rect" || action.stringValue == "square");
             fsm_.RecordSlotSubmission(action.controlId, action.stringValue, ok, 0u,
-                ok ? "判定严密：已先证平行四边形，再加对角线垂直/相等！" : "缺少平行四边形前提！请先译码/证明对角线互相平分。", ok);
+                ok ? "判定严密：已先证平行四边形，再加垂直/相等判定条件！" : "缺少平行四边形前提！请先译码/证明对角线互相平分。", ok);
             if (!ok) {
                 TriggerTag(misconceptions, res, MathMisconceptionTag::M_MATH_RECT_RHOMB_PREM, MathTriggerSource::StepSlotValidator, action.timestampMs);
                 ObserveVisual(fsm_, misconceptions, "rect_rhomb_kite_trapezoid", action.timestampMs);
             }
+            res.accepted = ok;
+            res.feedbackMessage = fsm_.Progress().diagnosticMessage;
+            return res;
+        }
+        if (id == "math_ch08_central_sym") {
+            const auto check = AlgebraicEquivChecker::CompareSolutionSet(action.stringValue, {"180"});
+            fsm_.RecordSlotSubmission(action.controlId, action.stringValue, check.allMatched, check.missingCount, check.detail, check.allMatched);
+            res.accepted = check.allMatched;
+            res.feedbackMessage = check.detail;
+            return res;
+        }
+        if (id == "math_ch08_parallelogram") {
+            std::string sNorm = action.stringValue;
+            const bool ok = (sNorm == "AB∥CD" || sNorm == "AB//CD" || sNorm == "AB=CD");
+            fsm_.RecordSlotSubmission(action.controlId, action.stringValue, ok, 0u,
+                ok ? "正确！一组对边平行且相等必须是同一组对边。" : "请写出同一组对边平行或相等关系（如 AB∥CD）。", ok);
             res.accepted = ok;
             res.feedbackMessage = fsm_.Progress().diagnosticMessage;
             return res;

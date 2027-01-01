@@ -1,91 +1,384 @@
 {
+  "schemaVersion": "2.0",
   "chapterId": 2,
   "items": [
     {
       "id": "tr_ch2_mirror_size_01",
       "targetTag": "M_OPT_MIRROR_SIZE",
-      "prompt": "身高 1.65 m 的同学站在竖直平面镜前 1 m 处，当他向后退到距离镜面 3 m 处时，他在镜中的像的高度是多少？",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch02_03_plane_mirror",
+      "examPointId": "phy_ep_02_plane_mirror",
+      "diagramSpec": {
+        "kind": "plane_mirror",
+        "params": {
+          "uCm": 300,
+          "objHeightCm": 165,
+          "showVirtualRays": true,
+          "eyeDistCm": 300
+        },
+        "caption": "人远离竖直平面镜时的像高与视角变化"
+      },
+      "prompt": "如图所示，身高 1.65 m 的同学站在竖直平面镜前 1 m 处，当他向后退到距离镜面 3 m 处时，他在镜中的像的高度是多少？",
       "options": [
-        { "key": "A", "text": "仍然等于 1.65 m，只是人眼视角张角变小", "outcome": "pass" },
-        { "key": "B", "text": "小于 1.65 m，因为离镜子越远像越小", "outcome": "retrigger_tag", "mathGapId": "math_symmetry_visual_angle" },
-        { "key": "C", "text": "等于 0.55 m，缩小为原来的三分之一", "outcome": "retrigger_tag", "mathGapId": "math_symmetry_visual_angle" }
+        {
+          "key": "A",
+          "text": "仍然等于 1.65 m，只是人眼视角张角变小",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：平面镜成等大虚像，像高始终等于物高 1.65 m，退远仅使视角变小。"
+        },
+        {
+          "key": "B",
+          "text": "小于 1.65 m，因为离镜子越远像越小",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_OPT_MIRROR_SIZE",
+          "diagnostic": "典型迷思：把“视角变小看起来变小”误当成物理像高变小。",
+          "mathGapId": "math_symmetry_visual_angle"
+        },
+        {
+          "key": "C",
+          "text": "等于 0.55 m，缩小为原来的三分之一",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "误用反比计算：平面镜成像大小与物距无关。",
+          "mathGapId": "math_symmetry_visual_angle"
+        },
+        {
+          "key": "D",
+          "text": "大于 1.65 m，因为距离越远成像范围越大",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "错误：像与物始终轴对称等大，不会随物距增大而放大。",
+          "mathGapId": "math_symmetry_visual_angle"
+        }
       ],
       "explanation": "平面镜成像始终与物体等大（像高 = 物高 = 1.65 m）；人退远时觉得像“看起来变小”，是因为像进入人眼的视角夹角变小。"
     },
     {
       "id": "tr_ch2_mirror_dist_02",
       "targetTag": "M_OPT_MIRROR_SIZE",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch02_03_plane_mirror",
+      "examPointId": "phy_ep_02_plane_mirror",
+      "diagramSpec": null,
       "prompt": "一只小鸟距离平静湖面 4 m 水平飞过，湖水深 2 m，此时小鸟在湖中的倒影距离小鸟本身多远？",
       "options": [
-        { "key": "A", "text": "4 m", "outcome": "retrigger_tag", "mathGapId": "math_symmetry_visual_angle" },
-        { "key": "B", "text": "6 m", "outcome": "retrigger_tag", "mathGapId": "math_symmetry_visual_angle" },
-        { "key": "C", "text": "8 m", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "4 m",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_OPT_MIRROR_SIZE",
+          "diagnostic": "漏算一半：4 m 只是像到湖面（或鸟到湖面）的距离。",
+          "mathGapId": "math_symmetry_visual_angle"
+        },
+        {
+          "key": "B",
+          "text": "6 m",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "受干扰条件误导：把水深 2 m 误加进像距，倒影位置与水深无关。",
+          "mathGapId": "math_symmetry_visual_angle"
+        },
+        {
+          "key": "C",
+          "text": "8 m",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：像距等于物距均为 4 m，故小鸟与倒影相距 4 m + 4 m = 8 m。"
+        },
+        {
+          "key": "D",
+          "text": "2 m",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "错误：误用水深 2 m 作为像距。",
+          "mathGapId": "math_symmetry_visual_angle"
+        }
       ],
       "explanation": "平静湖面相当于平面镜，像与物关于湖面对称（与水深无关），像距水面也是 4 m，因此像与小鸟相距 4 m + 4 m = 8 m。"
     },
     {
       "id": "tr_ch2_reflect_angle_01",
       "targetTag": "M_OPT_REFLECT_ANGLE",
-      "prompt": "一束激光斜射向平面镜，入射光线与镜面的夹角为 35°。若保持入射光线方向不变，将平面镜顺时针旋转使入射光线与镜面夹角变为 25°，此时反射角是多少？",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch02_02_reflection_rotate",
+      "examPointId": "phy_ep_02_reflection",
+      "diagramSpec": {
+        "kind": "reflection_ray",
+        "params": {
+          "incidentDeg": 65,
+          "mirrorTiltDeg": 10,
+          "showNormal": true,
+          "showMirrorAngle": true
+        },
+        "caption": "入射光线与镜面夹角变为 25° 后的反射光路"
+      },
+      "prompt": "如图所示，一束激光斜射向平面镜，入射光线与镜面的夹角为 35°。若保持入射光线方向不变，将平面镜顺时针旋转使入射光线与镜面夹角变为 25°，此时反射角是多少？",
       "options": [
-        { "key": "A", "text": "25°", "outcome": "retrigger_tag", "mathGapId": "math_complementary_angle" },
-        { "key": "B", "text": "55°", "outcome": "retrigger_tag", "mathGapId": "math_complementary_angle" },
-        { "key": "C", "text": "65°", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "25°",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_OPT_REFLECT_ANGLE",
+          "diagnostic": "混淆概念：25° 是光线与镜面的夹角，而非与法线的入射角。",
+          "mathGapId": "math_complementary_angle"
+        },
+        {
+          "key": "B",
+          "text": "55°",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "看错时刻：55° 是旋转前的入射角（90° - 35°），题目问旋转后的反射角。",
+          "mathGapId": "math_complementary_angle"
+        },
+        {
+          "key": "C",
+          "text": "35°",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_OPT_REFLECT_ANGLE",
+          "diagnostic": "错把原镜面夹角当成新反射角，未做互余计算。",
+          "mathGapId": "math_complementary_angle"
+        },
+        {
+          "key": "D",
+          "text": "65°",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：新入射角 = 90° - 25° = 65°，由反射定律反射角等于入射角，为 65°。"
+        }
       ],
       "explanation": "法线始终垂直于镜面。入射光线与新镜面夹角为 25°，则新入射角为 90° - 25° = 65°，由反射定律可知反射角等于入射角，也为 65°。"
     },
     {
       "id": "tr_ch2_reflect_angle_02",
       "targetTag": "M_OPT_REFLECT_ANGLE",
-      "prompt": "入射光线保持方向不变，当平面镜绕入射点逆时针转动 10° 时，法线和反射光线分别转过多少度？",
+      "difficulty": "challenge",
+      "patternId": "phy_pat_ch02_02_reflection_rotate",
+      "examPointId": "phy_ep_02_reflection",
+      "diagramSpec": {
+        "kind": "reflection_ray",
+        "params": {
+          "incidentDeg": 45,
+          "mirrorTiltDeg": 10,
+          "showNormal": true,
+          "showMirrorAngle": true
+        },
+        "caption": "平面镜绕入射点逆时针转动 10° 示意"
+      },
+      "prompt": "如图所示，入射光线保持方向不变，当平面镜绕入射点逆时针转动 10° 时，法线和反射光线分别转过多少度？",
       "options": [
-        { "key": "A", "text": "法线转 10°，反射光线转 10°", "outcome": "retrigger_tag", "mathGapId": "math_complementary_angle" },
-        { "key": "B", "text": "法线转 10°，反射光线转 20°", "outcome": "pass" },
-        { "key": "C", "text": "法线不动，反射光线转 10°", "outcome": "retrigger_tag", "mathGapId": "math_complementary_angle" }
+        {
+          "key": "A",
+          "text": "法线转 10°，反射光线转 10°",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_OPT_REFLECT_ANGLE",
+          "diagnostic": "漏掉角倍增效应：入射角与反射角各变 10°，二者总夹角变化 20°。",
+          "mathGapId": "math_complementary_angle"
+        },
+        {
+          "key": "B",
+          "text": "法线转 10°，反射光线转 20°",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：法线随镜面转 10°，反射光线转角始终为镜面转角的 2 倍即 20°。"
+        },
+        {
+          "key": "C",
+          "text": "法线不动，反射光线转 10°",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_OPT_REFLECT_ANGLE",
+          "diagnostic": "忘记法线始终垂直于镜面，镜面旋转时法线必须同步旋转。",
+          "mathGapId": "math_complementary_angle"
+        },
+        {
+          "key": "D",
+          "text": "法线转 20°，反射光线转 20°",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "错把法线转角也翻倍：法线与镜面转角相等（均为 10°）。",
+          "mathGapId": "math_complementary_angle"
+        }
       ],
-      "explanation": "法线与镜面垂直，镜面转 10° 时法线同步转 10°，导致入射角与反射角各变化 10°，两者夹角（入射光线与反射光线夹角）变化 20°，故反射光线转过 20°。"
+      "explanation": "法线与镜面垂直，镜面转 10° 时法线同步转 10°，导致入射角与反射角各变化 10°，两者夹角变化 20°，故反射光线转过 20°。"
     },
     {
       "id": "tr_ch2_pinhole_01",
       "targetTag": "M_OPT_SHADOW_IMAGE",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch02_01_pinhole_shadow",
+      "examPointId": "phy_ep_02_pinhole",
+      "diagramSpec": null,
       "prompt": "晴朗的夏日，树荫下地面上常常出现许多圆形的亮斑。把树叶间的缝隙换成更小的三角形孔，地面上亮斑的形状及成因是什么？",
       "options": [
-        { "key": "A", "text": "圆形亮斑，是太阳通过小孔成的倒立实像", "outcome": "pass" },
-        { "key": "B", "text": "三角形亮斑，是树叶缝隙的影子", "outcome": "retrigger_tag", "mathGapId": "math_similar_triangle" },
-        { "key": "C", "text": "三角形亮斑，是太阳经过小孔成的虚像", "outcome": "retrigger_tag", "mathGapId": "math_similar_triangle" }
+        {
+          "key": "A",
+          "text": "圆形亮斑，是太阳通过小孔成的倒立实像",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：孔径足够小时，小孔成像形状只由光源（太阳）决定，与孔形无关。"
+        },
+        {
+          "key": "B",
+          "text": "三角形亮斑，是树叶缝隙的影子",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_OPT_SHADOW_IMAGE",
+          "diagnostic": "混淆了影子与小孔成像：足够小的孔形成的是太阳的实像，不是孔的轮廓。",
+          "mathGapId": "math_similar_triangle"
+        },
+        {
+          "key": "C",
+          "text": "三角形亮斑，是太阳经过小孔成的虚像",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_OPT_SHADOW_IMAGE",
+          "diagnostic": "既错判像的形状又错判虚实：小孔成像由实际光线会聚，是实像。",
+          "mathGapId": "math_similar_triangle"
+        },
+        {
+          "key": "D",
+          "text": "圆形亮斑，是太阳经树叶反射成的虚像",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "错判光学原理：树荫下光斑属于光的直线传播，不是反射。",
+          "mathGapId": "math_similar_triangle"
+        }
       ],
       "explanation": "只要孔径足够小，小孔成像的形状只与发光物体（太阳）的形状一致，与小孔本身是圆形还是三角形无关，属于光沿直线传播形成的倒立实像。"
     },
     {
       "id": "tr_ch2_pinhole_02",
       "targetTag": "M_OPT_SHADOW_IMAGE",
-      "prompt": "在小孔成像实验中，保持点燃的蜡烛和光屏位置不变，只把带小孔的挡板向蜡烛方向移动一段距离，光屏上的倒立烛焰像会怎样变化？",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch02_01_pinhole_shadow",
+      "examPointId": "phy_ep_02_pinhole",
+      "diagramSpec": {
+        "kind": "pinhole_shadow",
+        "params": {
+          "uCm": 15,
+          "vCm": 30,
+          "objHeightCm": 6,
+          "apertureShape": "circle"
+        },
+        "caption": "小孔板靠近蜡烛使物距减小、像距增大"
+      },
+      "prompt": "如图所示，在小孔成像实验中，保持点燃的蜡烛和光屏位置不变，只把带小孔的挡板向蜡烛方向移动一段距离，光屏上的倒立烛焰像会怎样变化？",
       "options": [
-        { "key": "A", "text": "保持原来大小不变", "outcome": "retrigger_tag", "mathGapId": "math_similar_triangle" },
-        { "key": "B", "text": "变小且变为正立的像", "outcome": "retrigger_tag", "mathGapId": "math_similar_triangle" },
-        { "key": "C", "text": "变大（像距与物距之比增大）", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "保持原来大小不变",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_OPT_SHADOW_IMAGE",
+          "diagnostic": "忽略了像距与物距比值 v/u 的变化。",
+          "mathGapId": "math_similar_triangle"
+        },
+        {
+          "key": "B",
+          "text": "变小且变为正立的像",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "小孔成像始终是倒立实像，且板移近蜡烛时 v/u 增大应放大。",
+          "mathGapId": "math_similar_triangle"
+        },
+        {
+          "key": "C",
+          "text": "变大（像距与物距之比增大）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：由相似三角形 h'/h = v/u，u 减小且 v 增大，因此倒立实像变大。"
+        },
+        {
+          "key": "D",
+          "text": "先变小再变大",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_OPT_SHADOW_IMAGE",
+          "diagnostic": "单调变化判断错误：板向蜡烛移动过程中 v/u 一直单调增大。",
+          "mathGapId": "math_similar_triangle"
+        }
       ],
       "explanation": "由光的直线传播与相似三角形关系，像高与物高之比等于像距与物距之比。小孔板移近蜡烛时物距减小、像距增大，因此倒立实像变大。"
     },
     {
       "id": "tr_ch2_dispersion_color_01",
       "targetTag": "M_OPT_COLOR_DISPERSION",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch02_04_color_dispersion",
+      "examPointId": "phy_ep_02_color",
+      "diagramSpec": null,
       "prompt": "舞台上一位演员穿着白色上衣和红色长裙。当舞台追光灯只发出纯绿色光照射她时，台下观众看到她的上衣和长裙分别呈现什么颜色？",
       "options": [
-        { "key": "A", "text": "上衣绿色，长裙黑色", "outcome": "pass" },
-        { "key": "B", "text": "上衣白色，长裙红色", "outcome": "retrigger_tag", "mathGapId": "math_rgb_set_filter" },
-        { "key": "C", "text": "上衣绿色，长裙黄色", "outcome": "retrigger_tag", "mathGapId": "math_rgb_set_filter" }
+        {
+          "key": "A",
+          "text": "上衣白色，长裙红色",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_OPT_COLOR_DISPERSION",
+          "diagnostic": "错误：只有白光照射时物体才呈现自身本色，单色光下不能反射它不含的色光。",
+          "mathGapId": "math_rgb_set_filter"
+        },
+        {
+          "key": "B",
+          "text": "上衣绿色，长裙黄色",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_OPT_COLOR_DISPERSION",
+          "diagnostic": "混淆了色光叠加与物体吸收：红裙只反射红光，吸收绿光后不会变黄。",
+          "mathGapId": "math_rgb_set_filter"
+        },
+        {
+          "key": "C",
+          "text": "上衣白色，长裙黑色",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_OPT_COLOR_DISPERSION",
+          "diagnostic": "错误：白色上衣反射所有色光，绿光照射时反射绿光故呈绿色。",
+          "mathGapId": "math_rgb_set_filter"
+        },
+        {
+          "key": "D",
+          "text": "上衣绿色，长裙黑色",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：白衣反射绿光呈绿色；红裙只反射红光、吸收绿光故呈黑色。"
+        }
       ],
       "explanation": "白色上衣能反射所有色光，故反射绿光呈绿色；红色长裙只反射红光、吸收其他色光，绿光被全部吸收没有光反射进人眼，故呈黑色。"
     },
     {
       "id": "tr_ch2_dispersion_color_02",
       "targetTag": "M_OPT_COLOR_DISPERSION",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch02_04_color_dispersion",
+      "examPointId": "phy_ep_02_color",
+      "diagramSpec": null,
       "prompt": "将一束白光依次串联通过一块理想红色滤光片和一块只透蓝光的理想蓝色滤光片，最后在白色光屏上会观察到什么现象？",
       "options": [
-        { "key": "A", "text": "呈现紫色亮斑（红光与蓝光混合）", "outcome": "retrigger_tag", "mathGapId": "math_rgb_set_filter" },
-        { "key": "B", "text": "几乎没有光透过，光屏呈暗黑色", "outcome": "pass" },
-        { "key": "C", "text": "呈现白色亮斑", "outcome": "retrigger_tag", "mathGapId": "math_rgb_set_filter" }
+        {
+          "key": "A",
+          "text": "呈现紫色亮斑（红光与蓝光混合）",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_OPT_COLOR_DISPERSION",
+          "diagnostic": "把串联滤光（取交集）错当成色光混合（取并集）。",
+          "mathGapId": "math_rgb_set_filter"
+        },
+        {
+          "key": "B",
+          "text": "几乎没有光透过，光屏呈暗黑色",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：红滤片后仅剩红光，再遇蓝滤片被完全阻挡，交集为空呈黑色。"
+        },
+        {
+          "key": "C",
+          "text": "呈现白色亮斑",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_OPT_COLOR_DISPERSION",
+          "diagnostic": "忽略了滤光片对非本色光的吸收过滤作用。",
+          "mathGapId": "math_rgb_set_filter"
+        },
+        {
+          "key": "D",
+          "text": "呈现红色亮斑",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "忘记光束还要穿过第二块只透蓝光的理想滤光片。",
+          "mathGapId": "math_rgb_set_filter"
+        }
       ],
       "explanation": "透明滤光片只允许与其颜色相同的色光透过。白光穿过红滤片后仅剩红光，再遇到只透蓝光的滤片时红光被吸收阻挡，串联滤光取交集为空，不同于色光叠加。"
     }

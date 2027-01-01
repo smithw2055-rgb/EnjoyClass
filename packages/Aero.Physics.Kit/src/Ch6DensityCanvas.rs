@@ -22,14 +22,14 @@ public class Ch6DensityRenderer
         int modeTag = c.ModeTag;
         float animClock = c.AnimClock;
 
-        uint cyan = ParseUtil.ParseColor("#FF38D9F5");
-        uint amber = ParseUtil.ParseColor("#FFFFB65E");
-        uint teal = ParseUtil.ParseColor("#FF4CDCC9");
-        uint ink = ParseUtil.ParseColor("#FFE8F4FC");
-        uint muted = ParseUtil.ParseColor("#FF9DB1C6");
-        uint red = ParseUtil.ParseColor("#FFFF6B6B");
-        uint steel = ParseUtil.ParseColor("#FF7A95AC");
-        uint panel = ParseUtil.ParseColor("#FF142434");
+        uint cyan = ParseUtil.ParseColor("#FF157A8E");
+        uint amber = ParseUtil.ParseColor("#FFD97706");
+        uint teal = ParseUtil.ParseColor("#FF0F8B6C");
+        uint ink = ParseUtil.ParseColor("#FF1F252B");
+        uint muted = ParseUtil.ParseColor("#FF5C6670");
+        uint red = ParseUtil.ParseColor("#FFC84632");
+        uint steel = ParseUtil.ParseColor("#FF6B7B8C");
+        uint panel = ParseUtil.ParseColor("#FFF9F6F0");
 
         if (subMode == 0)
         {
@@ -49,52 +49,47 @@ public class Ch6DensityRenderer
             c.DrawBackdrop(dc, w, h, panSwapped ? "6.1 托盘天平 · 左码右物放反纠偏 (m物 = m码 - m游)" : "6.1 托盘天平 · 质量不变性对照台");
 
             float cx = w * 0.36f;
-            float by = h * 0.50f;
-            dc.FillRoundedRect(cx - 12.0f, by, 24.0f, 84.0f, 4.0f, 4.0f, steel);
-            dc.FillRoundedRect(cx - 90.0f, by + 80.0f, 180.0f, 18.0f, 5.0f, 5.0f, panel);
-            dc.DrawLine(cx - 125.0f, by - dy, cx + 125.0f, by + dy, ink, 5.0f);
-            // Center pointer needle & scale
-            float needleDx = Math.Sinf(tilt) * 34.0f;
-            dc.DrawLine(cx, by + 4.0f, cx + needleDx, by + 40.0f, Math.Absf(netLeftMinusRight) < 0.15f ? teal : amber, 2.2f);
-            // Left pan
-            dc.FillRoundedRect(cx - 165.0f, by - dy + 28.0f, 80.0f, 8.0f, 3.0f, 3.0f, panSwapped ? red : cyan);
-            dc.DrawLine(cx - 125.0f, by - dy, cx - 155.0f, by - dy + 28.0f, muted, 1.4f);
-            dc.DrawLine(cx - 125.0f, by - dy, cx - 95.0f, by - dy + 28.0f, muted, 1.4f);
-            // Right pan
-            dc.FillRoundedRect(cx + 85.0f, by + dy + 28.0f, 80.0f, 8.0f, 3.0f, 3.0f, panSwapped ? red : cyan);
-            dc.DrawLine(cx + 125.0f, by + dy, cx + 95.0f, by + dy + 28.0f, muted, 1.4f);
-            dc.DrawLine(cx + 125.0f, by + dy, cx + 155.0f, by + dy + 28.0f, muted, 1.4f);
-
-            float objPanX = panSwapped ? (cx + 125.0f) : (cx - 125.0f);
-            float objPanY = panSwapped ? (by + dy) : (by - dy);
-            float wtPanX = panSwapped ? (cx - 125.0f) : (cx + 125.0f);
-            float wtPanY = panSwapped ? (by - dy) : (by + dy);
-            if (reshaped) { dc.FillRoundedRect(objPanX - 29.0f, objPanY + 14.0f, 58.0f, 14.0f, 6.0f, 6.0f, amber); }
-            else { dc.FillEllipse(objPanX, objPanY + 10.0f, 20.0f, 18.0f, amber); }
-            dc.FillRoundedRect(wtPanX - 20.0f, wtPanY + 2.0f, 40.0f, 26.0f, 3.0f, 3.0f, steel);
-            dc.DrawText(panSwapped ? "左盘: 砝码 180g" : "左盘: 物体 178g", cx - 170.0f, by - dy + 42.0f, 114.0f, 16.0f, "Droid Sans Fallback", 10.5f, panSwapped ? red : cyan);
-            dc.DrawText(panSwapped ? "右盘: 物体 178g" : "右盘: 砝码 175g", cx + 78.0f, by + dy + 42.0f, 114.0f, 16.0f, "Droid Sans Fallback", 10.5f, panSwapped ? amber : steel);
-
-            // Rider bar on base showing 0..5 g left-edge reading
-            float barX = cx - 82.0f;
-            float barY = by + 112.0f;
-            dc.DrawLine(barX, barY, barX + 164.0f, barY, steel, 3.0f);
-            float rPx = barX + (riderG / 5.0f) * 150.0f;
-            dc.FillRoundedRect(rPx, barY - 8.0f, 14.0f, 16.0f, 2.0f, 2.0f, cyan);
-            dc.DrawLine(rPx, barY - 12.0f, rPx, barY + 10.0f, amber, 1.8f);
-            dc.DrawText("游码读左端 = " + LabPresetsCatalog.Fmt1(riderG) + " g", barX + 16.0f, barY + 14.0f, 150.0f, 16.0f, "Droid Sans Fallback", 11.0f, amber);
+            float baseY = h * 0.68f;
+            float sBal = 1.08f;
+            float tiltDeg = Math.Clampf(netLeftMinusRight * 1.4f + sway * 18.0f, -8.0f, 8.0f);
+            Wireframe3DApparatus.DrawBalance3D(dc, cx, baseY, sBal, tiltDeg,
+                panSwapped ? "左盘: 砝码 180g" : "左盘: 物体 178g",
+                panSwapped ? "右盘: 物体 178g" : "右盘: 砝码 175g",
+                true, riderG / 5.0f);
+            float radB = tiltDeg * 0.01745329252f;
+            float pilTop = baseY - (22.0f + 98.0f) * sBal;
+            float lPanX = cx - Math.Cosf(radB) * 104.0f * sBal;
+            float lPanY = pilTop - Math.Sinf(radB) * 104.0f * sBal - 22.0f * sBal;
+            float rPanX = cx + Math.Cosf(radB) * 104.0f * sBal;
+            float rPanY = pilTop + Math.Sinf(radB) * 104.0f * sBal - 22.0f * sBal;
+            float objPanX = panSwapped ? rPanX : lPanX;
+            float objPanY = panSwapped ? rPanY : lPanY;
+            float wtPanX = panSwapped ? lPanX : rPanX;
+            float wtPanY = panSwapped ? lPanY : rPanY;
+            if (reshaped)
+            {
+                Wireframe3DApparatus.DrawWireBox3D(dc, objPanX - 24.0f, objPanY - 12.0f, 48.0f, 12.0f, 14.0f,
+                    ParseUtil.ParseColor("#CCA85B32"), ParseUtil.ParseColor("#FFE89A64"), ParseUtil.ParseColor("#FF8E4724"), amber, Wireframe3DApparatus.HiddenInk());
+            }
+            else
+            {
+                Wireframe3DApparatus.DrawWireSphere3D(dc, objPanX, objPanY - 16.0f, 16.0f,
+                    ParseUtil.ParseColor("#CCA85B32"), amber, Wireframe3DApparatus.HiddenInk());
+            }
+            Wireframe3DApparatus.DrawWeight3D(dc, wtPanX, wtPanY, 32.0f, 28.0f, panSwapped ? "180g" : "175g", Wireframe3DApparatus.Ink());
+            dc.DrawText("游码读左端 = " + LabPresetsCatalog.Fmt1(riderG) + " g", cx - 72.0f, baseY + 12.0f, 150.0f, 16.0f, "Droid Sans Fallback", 11.0f, amber);
 
             float rx = w * 0.64f;
             float rw = w - rx - 20.0f;
             dc.FillRoundedRect(rx, 68.0f, rw, h - 114.0f, 10.0f, 10.0f, panel);
-            dc.StrokeRoundedRect(rx, 68.0f, rw, h - 114.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FF29435C"), 1.0f);
+            dc.StrokeRoundedRect(rx, 68.0f, rw, h - 114.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.0f);
             dc.DrawText(onMoon ? "环境：月球 (1.63 N/kg)" : "环境：地球", rx + 14.0f, 84.0f, rw - 24.0f, 20.0f, "Droid Sans Fallback", 13.5f, onMoon ? amber : teal);
             dc.DrawText(reshaped ? "形态：捏扁 / 化水" : "形态：球块 / 固态", rx + 14.0f, 110.0f, rw - 24.0f, 18.0f, "Droid Sans Fallback", 12.5f, muted);
             dc.DrawText("真实质量：" + LabPresetsCatalog.Fmt1(massG) + " g", rx + 14.0f, 142.0f, rw - 24.0f, 22.0f, "Droid Sans Fallback", 15.0f, cyan);
             dc.DrawText("测力计重力：" + LabPresetsCatalog.Fmt2(weightN) + " N", rx + 14.0f, 174.0f, rw - 24.0f, 22.0f, "Droid Sans Fallback", 15.0f, amber);
             if (panSwapped)
             {
-                dc.DrawText("⚠ 左码右物放反 (配 180 g 砝码)：", rx + 14.0f, 208.0f, rw - 24.0f, 18.0f, "Droid Sans Fallback", 11.5f, red);
+                dc.DrawText("注意 左码右物放反 (配 180 g 砝码)：", rx + 14.0f, 208.0f, rw - 24.0f, 18.0f, "Droid Sans Fallback", 11.5f, red);
                 dc.DrawText("错读 m码+m游 = " + LabPresetsCatalog.Fmt1(weightsG + riderG) + " g", rx + 14.0f, 230.0f, rw - 24.0f, 18.0f, "Droid Sans Fallback", 11.5f, muted);
                 dc.DrawText("纠偏 m码-m游 = " + LabPresetsCatalog.Fmt1(weightsG - riderG) + " g", rx + 14.0f, 252.0f, rw - 24.0f, 20.0f, "Droid Sans Fallback", 12.5f, teal);
                 dc.DrawText(Math.Absf(netLeftMinusRight) < 0.15f ? "✓ 游码 2.0 g 平衡：180 - 2 = 178 g" : "调游码至 2.0 g 观察横梁平衡", rx + 14.0f, 278.0f, rw - 24.0f, 34.0f, "Droid Sans Fallback", 11.0f, amber);
@@ -124,10 +119,11 @@ public class Ch6DensityRenderer
             float by0 = h * 0.38f - bh * 0.5f;
             if (gasMode)
             {
-                // Steel oxygen cylinder with valve neck & animated sparse gas molecules
-                dc.FillRoundedRect(bx0 + 28.0f, by0 - 16.0f, 32.0f, 18.0f, 4.0f, 4.0f, steel);
-                dc.FillRoundedRect(bx0, by0, bw, bh, 22.0f, 22.0f, ParseUtil.ParseColor("#FF163A54"));
-                dc.StrokeRoundedRect(bx0, by0, bw, bh, 22.0f, 22.0f, cyan, 1.8f);
+                // 3D wireframe steel oxygen cylinder with valve neck & animated sparse gas molecules
+                Wireframe3DApparatus.DrawWireCylinder3D(dc, bx0 + bw * 0.5f, by0, bw * 0.48f, 10.0f, bh, 0.0f, 0u,
+                    ParseUtil.ParseColor("#331D9CB5"), cyan, Wireframe3DApparatus.TealHidden());
+                Wireframe3DApparatus.DrawWireCylinder3D(dc, bx0 + bw * 0.5f, by0 - 16.0f, 14.0f, 4.0f, 16.0f, 0.0f, 0u,
+                    Wireframe3DApparatus.MetalFront(), ink, Wireframe3DApparatus.HiddenInk());
                 int molCount = denom == 1 ? 12 : (denom == 2 ? 6 : (denom == 4 ? 3 : 2));
                 int mi = 0;
                 while (mi < molCount)
@@ -140,8 +136,9 @@ public class Ch6DensityRenderer
             }
             else
             {
-                dc.FillRoundedRect(bx0, by0, bw, bh, 6.0f, 6.0f, ParseUtil.ParseColor("#FFB87333"));
-                dc.StrokeRoundedRect(bx0, by0, bw, bh, 6.0f, 6.0f, amber, 1.4f);
+                Wireframe3DApparatus.DrawWireBox3D(dc, bx0, by0, bw, bh, 24.0f,
+                    ParseUtil.ParseColor("#66B87333"), ParseUtil.ParseColor("#88D49252"), ParseUtil.ParseColor("#668A4F22"),
+                    amber, Wireframe3DApparatus.HiddenInk());
                 if (denom > 1)
                 {
                     float scanY = by0 + (0.5f + 0.5f * Math.Sinf(animClock * 3.6f)) * bh;
@@ -149,15 +146,15 @@ public class Ch6DensityRenderer
                 }
                 if (showHollow)
                 {
-                    dc.FillEllipse(bx0 + bw * 0.5f, h * 0.38f, bw * 0.24f, bh * 0.24f, ParseUtil.ParseColor("#FF0C1826"));
+                    dc.FillEllipse(bx0 + bw * 0.5f, h * 0.38f, bw * 0.24f, bh * 0.24f, ParseUtil.ParseColor("#FFFEFDFB"));
                     dc.StrokeEllipse(bx0 + bw * 0.5f, h * 0.38f, bw * 0.24f, bh * 0.24f, red, 1.8f);
                 }
             }
 
             dc.DrawText(gasMode ? ("剩余氧气：1/" + denom) : ("切割比例：1/" + denom), 52.0f, h * 0.60f, 190.0f, 20.0f, "Droid Sans Fallback", 13.5f, cyan);
             dc.DrawText("m = " + LabPresetsCatalog.Fmt1(m) + " g", 52.0f, h * 0.66f, 180.0f, 20.0f, "Droid Sans Fallback", 13.5f, ink);
-            dc.DrawText("V = " + LabPresetsCatalog.Fmt1(v) + (gasMode ? " L (容积锁死)" : " cm^3"), 52.0f, h * 0.72f, 200.0f, 20.0f, "Droid Sans Fallback", 13.5f, ink);
-            dc.DrawText("ρ = " + LabPresetsCatalog.Fmt2(rho) + (gasMode ? " g/L" : " g/cm^3"), 52.0f, h * 0.78f, 210.0f, 22.0f, "Droid Sans Fallback", 14.5f, gasMode ? amber : teal);
+            dc.DrawText("V = " + LabPresetsCatalog.Fmt1(v) + (gasMode ? " L (容积锁死)" : " cm³"), 52.0f, h * 0.72f, 200.0f, 20.0f, "Droid Sans Fallback", 13.5f, ink);
+            dc.DrawText("ρ = " + LabPresetsCatalog.Fmt2(rho) + (gasMode ? " g/L" : " g/cm³"), 52.0f, h * 0.78f, 210.0f, 22.0f, "Droid Sans Fallback", 14.5f, gasMode ? amber : teal);
             if (showHollow && !gasMode)
             {
                 dc.DrawText("空心球：m=89g, V总=15cm³(实10/空5)", 44.0f, h * 0.84f, 250.0f, 18.0f, "Droid Sans Fallback", 11.0f, red);
@@ -170,7 +167,7 @@ public class Ch6DensityRenderer
             float ah = h * 0.52f;
             c.DrawArrow(dc, ox, oy, ox + aw, oy, ink, 2.0f);
             c.DrawArrow(dc, ox, oy, ox, oy - ah, ink, 2.0f);
-            dc.DrawText(gasMode ? "V (L)" : "V (cm^3)", ox + aw - 54.0f, oy + 18.0f, 66.0f, 18.0f, "Droid Sans Fallback", 12.0f, muted);
+            dc.DrawText(gasMode ? "V (L)" : "V (cm³)", ox + aw - 54.0f, oy + 18.0f, 66.0f, 18.0f, "Droid Sans Fallback", 12.0f, muted);
             dc.DrawText("m (g)", ox - 48.0f, oy - ah - 4.0f, 48.0f, 18.0f, "Droid Sans Fallback", 12.0f, muted);
 
             float yMax = gasMode ? 16.0f : 178.0f;
@@ -211,7 +208,7 @@ public class Ch6DensityRenderer
             }
             else
             {
-                dc.DrawText("实心铜斜率 k = 8.90 g/cm^3", ox + aw * 0.34f, oy - ah * 0.94f, 190.0f, 18.0f, "Droid Sans Fallback", 12.0f, cyan);
+                dc.DrawText("实心铜斜率 k = 8.90 g/cm³", ox + aw * 0.34f, oy - ah * 0.94f, 190.0f, 18.0f, "Droid Sans Fallback", 12.0f, cyan);
                 dc.DrawLine(ox, oy, ox + aw * 0.9f, oy - ah * 0.9f, cyan, 2.4f);
                 int k = 1;
                 while (k <= 8)
@@ -228,7 +225,7 @@ public class Ch6DensityRenderer
                 }
                 if (showHollow)
                 {
-                    // Exact hollow copper sphere coordinate: V_total = 15 cm^3 (15/20 = 0.75), m = 89 g (89/178 = 0.50)
+                    // Exact hollow copper sphere coordinate: V_total = 15 cm³ (15/20 = 0.75), m = 89 g (89/178 = 0.50)
                     float hx = ox + aw * 0.9f * 0.75f;
                     float hy = oy - ah * 0.9f * 0.50f;
                     dc.DrawLine(ox, oy, hx, hy, ParseUtil.ParseColor("#99FF6B6B"), 1.6f);
@@ -278,7 +275,7 @@ public class Ch6DensityRenderer
                 dc.DrawText(dipFirst ? "流程：先称空杯 → 装盐水 → 全倒入量筒 (有残液)" : "流程：差量法 (先总重 → 倒出测V → 再称剩重)", bx + 14.0f, 92.0f, bw - 28.0f, 22.0f, "Droid Sans Fallback", 12.8f, dipFirst ? red : teal);
                 dc.DrawText("盐水质量 m = 55.0 g", bx + 14.0f, 126.0f, bw - 28.0f, 20.0f, "Droid Sans Fallback", 13.5f, ink);
                 dc.DrawText("量筒体积 V测 = " + LabPresetsCatalog.Fmt1(vMeasMl) + " mL (真值 50.0 mL)", bx + 14.0f, 156.0f, bw - 28.0f, 20.0f, "Droid Sans Fallback", 13.5f, ink);
-                dc.DrawText("ρ测 = " + LabPresetsCatalog.Fmt2(rhoMeas) + " g/cm^3 (真值 1.10)", bx + 14.0f, 192.0f, bw - 28.0f, 24.0f, "Droid Sans Fallback", 15.0f, dipFirst ? amber : teal);
+                dc.DrawText("ρ测 = " + LabPresetsCatalog.Fmt2(rhoMeas) + " g/cm³ (真值 1.10)", bx + 14.0f, 192.0f, bw - 28.0f, 24.0f, "Droid Sans Fallback", 15.0f, dipFirst ? amber : teal);
                 dc.DrawText("相对偏差：" + (errPct >= 0.0f ? "+" : "") + LabPresetsCatalog.Fmt1(errPct) + "%" + (dipFirst ? " (分母 V 偏小 → ρ 偏大!)" : " (残液完全抵消!)"), bx + 14.0f, 226.0f, bw - 28.0f, 22.0f, "Droid Sans Fallback", 13.0f, dipFirst ? red : teal);
                 return;
             }
@@ -303,14 +300,14 @@ public class Ch6DensityRenderer
             {
                 float bp = 14.0f + bubbleV * 2.0f + Math.Sinf(animClock * 4.0f) * 1.5f;
                 dc.StrokeEllipse(cx + 50.0f, cy - 30.0f - Math.Absf(Math.Sinf(animClock * 2.5f)) * 5.0f, bp, bp, amber, 2.0f);
-                dc.DrawText("粘附气泡 +" + LabPresetsCatalog.Fmt1(bubbleV) + " cm^3", cx - 64.0f, cy + 84.0f, 170.0f, 20.0f, "Droid Sans Fallback", 13.0f, amber);
+                dc.DrawText("粘附气泡 +" + LabPresetsCatalog.Fmt1(bubbleV) + " cm³", cx - 64.0f, cy + 84.0f, 170.0f, 20.0f, "Droid Sans Fallback", 13.0f, amber);
             }
             float bx = w * 0.54f;
             dc.FillRoundedRect(bx, 80.0f, w - bx - 24.0f, h - 128.0f, 10.0f, 10.0f, panel);
             dc.DrawText(dipFirst ? "流程：先排水后称重 (颠倒)" : "流程：先称重后排水 (标准)", bx + 18.0f, 102.0f, 280.0f, 22.0f, "Droid Sans Fallback", 14.0f, dipFirst ? red : teal);
             dc.DrawText("m_测 = " + LabPresetsCatalog.Fmt1(mMeas) + " g (真值 54.0 g)", bx + 18.0f, 144.0f, 260.0f, 22.0f, "Droid Sans Fallback", 14.0f, ink);
-            dc.DrawText("V_测 = " + LabPresetsCatalog.Fmt1(vMeas) + " cm^3 (真值 20.0 cm^3)", bx + 18.0f, 178.0f, 280.0f, 22.0f, "Droid Sans Fallback", 14.0f, ink);
-            dc.DrawText("ρ_测 = " + LabPresetsCatalog.Fmt2(rhoMeas) + " g/cm^3 (真值 2.70)", bx + 18.0f, 218.0f, 280.0f, 24.0f, "Droid Sans Fallback", 16.0f, Math.Absf(errPct) < 0.2f ? teal : amber);
+            dc.DrawText("V_测 = " + LabPresetsCatalog.Fmt1(vMeas) + " cm³ (真值 20.0 cm³)", bx + 18.0f, 178.0f, 280.0f, 22.0f, "Droid Sans Fallback", 14.0f, ink);
+            dc.DrawText("ρ_测 = " + LabPresetsCatalog.Fmt2(rhoMeas) + " g/cm³ (真值 2.70)", bx + 18.0f, 218.0f, 280.0f, 24.0f, "Droid Sans Fallback", 16.0f, Math.Absf(errPct) < 0.2f ? teal : amber);
             dc.DrawText("相对偏差：" + (errPct >= 0.0f ? "+" : "") + LabPresetsCatalog.Fmt1(errPct) + "%", bx + 18.0f, 256.0f, 240.0f, 22.0f, "Droid Sans Fallback", 15.0f, Math.Absf(errPct) < 0.2f ? teal : red);
             return;
         }
@@ -325,7 +322,7 @@ public class Ch6DensityRenderer
         {
             float ry = 66.0f + (float)ri * 52.0f;
             bool active = (ri == selRow);
-            dc.FillRoundedRect(36.0f, ry, w - 72.0f, 42.0f, 8.0f, 8.0f, active ? ParseUtil.ParseColor("#FF19354D") : panel);
+            dc.FillRoundedRect(36.0f, ry, w - 72.0f, 42.0f, 8.0f, 8.0f, active ? ParseUtil.ParseColor("#FFE2F4F7") : panel);
             if (active) { dc.StrokeRoundedRect(36.0f, ry, w - 72.0f, 42.0f, 8.0f, 8.0f, cyan, 1.6f); }
             dc.FillEllipse(52.0f, ry + 21.0f, active ? 5.5f : 3.5f, active ? 5.5f : 3.5f, active ? amber : teal);
             dc.DrawText(rows[ri], 68.0f, ry + 11.0f, 120.0f, 20.0f, "Droid Sans Fallback", 14.0f, active ? amber : cyan);

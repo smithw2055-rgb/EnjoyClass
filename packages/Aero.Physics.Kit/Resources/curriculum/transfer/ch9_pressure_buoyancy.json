@@ -1,201 +1,831 @@
 {
+  "schemaVersion": "2.0",
   "chapterId": 9,
   "items": [
     {
       "id": "tr_ch9_pres_fg_01",
       "targetTag": "M_PRES_FORCE_EQUALS_G",
-      "prompt": "一个重 10 N 的图钉被手指用 25 N 的水平力按在竖直墙面上，图钉帽对墙面的压力大小是多少？",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch09_01_solid_pressure",
+      "examPointId": "phy_ep_09_solid_pressure",
+      "explicitG": "g = 10 N/kg",
+      "diagramSpec": null,
+      "prompt": "一个重 10 N 的图钉被手指用 25 N 的水平力按在竖直墙面上，图钉尖对墙面的压力大小是多少？",
       "options": [
-        { "key": "A", "text": "10 N", "outcome": "retrigger_tag", "mathGapId": "math_pressure_ratio" },
-        { "key": "B", "text": "25 N", "outcome": "pass" },
-        { "key": "C", "text": "35 N", "outcome": "retrigger_tag", "mathGapId": "math_pressure_ratio" }
+        {
+          "key": "A",
+          "text": "25 N",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：固体传递水平按压力，图钉尖对墙面压力为 25 N（与竖直重力无关）。"
+        },
+        {
+          "key": "B",
+          "text": "10 N",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_pressure_ratio",
+          "misconceptionTag": "M_PRES_FORCE_EQUALS_G",
+          "diagnostic": "错把竖直向下的重力 10 N 当成水平压向墙面的压力。"
+        },
+        {
+          "key": "C",
+          "text": "35 N",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_pressure_ratio",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "水平推力与竖直重力相互垂直，不能直接相加。"
+        },
+        {
+          "key": "D",
+          "text": "15 N",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_pressure_ratio",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "垂直方向的力不能直接相减。"
+        }
       ],
-      "explanation": "压力方向垂直于墙面（水平方向），由手指施加的 25 N 水平力决定，与竖直重力无关。"
+      "explanation": "压力方向垂直于墙面（水平方向），由手指施加的 25 N 水平力经图钉传递到图钉尖，与竖直重力无关。"
     },
     {
       "id": "tr_ch9_pres_fg_02",
       "targetTag": "M_PRES_FORCE_EQUALS_G",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch09_01_solid_pressure",
+      "examPointId": "phy_ep_09_solid_pressure",
+      "explicitG": "g = 10 N/kg",
+      "diagramSpec": null,
       "prompt": "重 20 N 的木块放在水平桌面上，又用手竖直向下压 10 N。木块对桌面的压力是多少？",
       "options": [
-        { "key": "A", "text": "30 N", "outcome": "pass" },
-        { "key": "B", "text": "20 N", "outcome": "retrigger_tag", "mathGapId": "math_pressure_ratio" },
-        { "key": "C", "text": "10 N", "outcome": "retrigger_tag", "mathGapId": "math_pressure_ratio" }
+        {
+          "key": "A",
+          "text": "20 N",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_pressure_ratio",
+          "misconceptionTag": "M_PRES_FORCE_EQUALS_G",
+          "diagnostic": "漏加了手指竖直向下的额外按压力 10 N。"
+        },
+        {
+          "key": "B",
+          "text": "30 N",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：水平面上同向叠加竖直外力，F_压 = G + F_手 = 20 + 10 = 30 N。"
+        },
+        {
+          "key": "C",
+          "text": "10 N",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_pressure_ratio",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "错误地只算了手的压力或用重力减手力。"
+        },
+        {
+          "key": "D",
+          "text": "15 N",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_pressure_ratio",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "不可取平均值，两力竖直向下直接相加为 30 N。"
+        }
       ],
       "explanation": "水平面上受额外向下压力时，F_压 = G + F_手 = 20 N + 10 N = 30 N。"
     },
     {
       "id": "tr_ch9_pres_fg_03",
       "targetTag": "M_PRES_FORCE_EQUALS_G",
+      "difficulty": "challenge",
+      "patternId": "phy_pat_ch09_01_solid_pressure",
+      "examPointId": "phy_ep_09_solid_pressure",
+      "explicitG": "g = 10 N/kg",
+      "diagramSpec": null,
       "prompt": "同一个木块分别平放在水平桌面和倾角 30° 的斜面上（无其他外力），哪种情况对接触面的压力更大？",
       "options": [
-        { "key": "A", "text": "一样大，都等于木块重力", "outcome": "retrigger_tag", "mathGapId": "math_pressure_ratio" },
-        { "key": "B", "text": "斜面上更大", "outcome": "retrigger_tag", "mathGapId": "math_pressure_ratio" },
-        { "key": "C", "text": "水平桌面上更大（斜面上压力小于重力）", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "一样大，都等于木块重力",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_pressure_ratio",
+          "misconceptionTag": "M_PRES_FORCE_EQUALS_G",
+          "diagnostic": "只有在水平面无其他竖直外力时 F_压 才等于 G；斜面上压力小于重力。"
+        },
+        {
+          "key": "B",
+          "text": "水平桌面上更大（斜面上压力小于重力）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：斜面上 F_压 = G cos 30° ≈ 0.866 G < G。"
+        },
+        {
+          "key": "C",
+          "text": "斜面上更大",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_pressure_ratio",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "倾角越大重力垂直于斜面的分量 G cosθ 越小。"
+        },
+        {
+          "key": "D",
+          "text": "斜面上压力为 0",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_pressure_ratio",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "只有斜面竖直（90°）时法向压力才归 0，30° 时仍有压力。"
+        }
       ],
       "explanation": "斜面上支持面压力为 F_压 = G cos 30° < G，小于水平放置时的 G。"
     },
     {
       "id": "tr_ch9_pres_shape_01",
       "targetTag": "M_PRES_SHAPE_WEIGHT",
-      "prompt": "底面积相同的三个容器（上宽下窄、直筒、上窄下宽）倒入等深度的同种水，底部所受液体压强关系是？",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch09_02_liquid_pressure",
+      "examPointId": "phy_ep_09_liquid_pressure",
+      "explicitG": "",
+      "diagramSpec": {
+        "kind": "liquid_vessel",
+        "params": {
+          "shapes": [
+            "wide_top",
+            "cylinder",
+            "narrow_top"
+          ],
+          "depthCm": 20,
+          "liquid": "water"
+        },
+        "caption": "底面积相同、倒入等深同种水的三个形状容器"
+      },
+      "prompt": "如图所示，底面积相同的三个容器（上宽下窄、直筒、上窄下宽）倒入等深度的同种水，底部所受液体压强关系是？",
       "options": [
-        { "key": "A", "text": "上宽下窄容器水最多，压强最大", "outcome": "retrigger_tag", "mathGapId": "math_hydrostatic_linear" },
-        { "key": "B", "text": "三个容器底部液体压强完全相等", "outcome": "pass" },
-        { "key": "C", "text": "上窄下宽容器压强最大", "outcome": "retrigger_tag", "mathGapId": "math_hydrostatic_linear" }
+        {
+          "key": "A",
+          "text": "上宽下窄容器水最多，压强最大",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_hydrostatic_linear",
+          "misconceptionTag": "M_PRES_SHAPE_WEIGHT",
+          "diagnostic": "液体压强 p = ρgh 不含容器形状与水总重。"
+        },
+        {
+          "key": "B",
+          "text": "直筒容器压强最小",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_hydrostatic_linear",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "与直筒形状无关，等深等密度即等压。"
+        },
+        {
+          "key": "C",
+          "text": "上窄下宽容器压强最大",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_hydrostatic_linear",
+          "misconceptionTag": "M_PRES_SHAPE_WEIGHT",
+          "diagnostic": "同样误以为形状改变液体内部压强。"
+        },
+        {
+          "key": "D",
+          "text": "三个容器底部液体压强完全相等",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：同种液体且竖直深度 h 相同，故三容器底部压强相等。"
+        }
       ],
       "explanation": "液体压强 p = ρgh 只取决于密度与深度，与容器形状和水的总重力无关。"
     },
     {
       "id": "tr_ch9_pres_shape_02",
       "targetTag": "M_PRES_SHAPE_WEIGHT",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch09_02_liquid_pressure",
+      "examPointId": "phy_ep_09_liquid_pressure",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "帕斯卡裂桶实验中，仅几杯水灌进装满水的木桶上方细长竖管，木桶却被撑破了。这主要是因为增大了什么？",
       "options": [
-        { "key": "A", "text": "水的总重量增加了好几倍", "outcome": "retrigger_tag", "mathGapId": "math_hydrostatic_linear" },
-        { "key": "B", "text": "桶底处的液体密度变大了", "outcome": "retrigger_tag", "mathGapId": "math_hydrostatic_linear" },
-        { "key": "C", "text": "液面到桶底的竖直深度 h 大幅增加", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "水的总重量增加了好几倍",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_hydrostatic_linear",
+          "misconceptionTag": "M_PRES_SHAPE_WEIGHT",
+          "diagnostic": "细管仅容纳几杯水，增加的总重量微不足道。"
+        },
+        {
+          "key": "B",
+          "text": "桶底处的液体密度变大了",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_hydrostatic_linear",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "水几乎不可压缩，密度保持不变。"
+        },
+        {
+          "key": "C",
+          "text": "液面到桶底的竖直深度 h 大幅增加",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：按 p = ρgh，竖直高度 h 骤增使桶内液体压强剧增。"
+        },
+        {
+          "key": "D",
+          "text": "细管口径缩小使大气压翻倍",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_hydrostatic_linear",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "细管开口与外界连通，大气压几乎不变。"
+        }
       ],
       "explanation": "细管虽然装水很少，但竖直高度 h 骤增，按 p = ρgh 桶内压强剧增。"
     },
     {
       "id": "tr_ch9_pres_shape_03",
       "targetTag": "M_PRES_SHAPE_WEIGHT",
+      "difficulty": "challenge",
+      "patternId": "phy_pat_ch09_02_liquid_pressure",
+      "examPointId": "phy_ep_09_liquid_pressure",
+      "explicitG": "g = 10 N/kg",
+      "diagramSpec": null,
       "prompt": "取 g = 10 N/kg、ρ_水 = 1.0×10³ kg/m³，水面下 20 cm 处液体压强是多少？",
       "options": [
-        { "key": "A", "text": "2000 Pa", "outcome": "pass" },
-        { "key": "B", "text": "200000 Pa", "outcome": "retrigger_tag", "mathGapId": "math_hydrostatic_linear" },
-        { "key": "C", "text": "200 Pa", "outcome": "retrigger_tag", "mathGapId": "math_hydrostatic_linear" }
+        {
+          "key": "A",
+          "text": "2000 Pa",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：h = 20 cm = 0.20 m，p = 1000 × 10 × 0.20 = 2000 Pa。"
+        },
+        {
+          "key": "B",
+          "text": "200000 Pa",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_hydrostatic_linear",
+          "misconceptionTag": "UNIT_ERROR",
+          "diagnostic": "忘记把 20 cm 换算成 0.20 m，放大了 100 倍。"
+        },
+        {
+          "key": "C",
+          "text": "200 Pa",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_hydrostatic_linear",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "小数点移错一位或漏乘 g = 10 N/kg。"
+        },
+        {
+          "key": "D",
+          "text": "20000 Pa",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_hydrostatic_linear",
+          "misconceptionTag": "UNIT_ERROR",
+          "diagnostic": "错把 20 cm 换算成 2 m，放大了 10 倍。"
+        }
       ],
       "explanation": "注意换算单位 h = 20 cm = 0.20 m，p = 1000 × 10 × 0.20 = 2000 Pa。"
     },
     {
       "id": "tr_ch9_atmos_suck_01",
       "targetTag": "M_PRES_ATMOS_SUCK",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch09_03_gas_bernoulli",
+      "examPointId": "phy_ep_09_gas_bernoulli",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "用吸管喝饮料时，液面沿吸管上升的真正原因是什么？",
       "options": [
-        { "key": "A", "text": "嘴产生的“吸力”把饮料直接拉上去", "outcome": "retrigger_tag", "mathGapId": "math_pressure_diff_balance" },
-        { "key": "B", "text": "吸出管内部分空气后气压减小，外界大气压把饮料压上去", "outcome": "pass" },
-        { "key": "C", "text": "吸管越细浮力越大", "outcome": "retrigger_tag", "mathGapId": "math_pressure_diff_balance" }
+        {
+          "key": "A",
+          "text": "嘴产生的“吸力”把饮料直接拉上去",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_pressure_diff_balance",
+          "misconceptionTag": "M_PRES_ATMOS_SUCK",
+          "diagnostic": "物理学中没有“吸力”，液体是被外界大气压压上去的。"
+        },
+        {
+          "key": "B",
+          "text": "吸管越细浮力越大",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_pressure_diff_balance",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "饮料沿吸管升高与浮力大小无关。"
+        },
+        {
+          "key": "C",
+          "text": "吸出管内部分空气后气压减小，外界大气压把饮料压上去",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：p_内 < p_外 形成向管内的净压强差。"
+        },
+        {
+          "key": "D",
+          "text": "饮料自身分子自动向上扩散",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_pressure_diff_balance",
+          "misconceptionTag": "M_ATOM_DUST_MOLECULE",
+          "diagnostic": "这是宏观流体受气压差推动，不是分子热运动扩散。"
+        }
       ],
       "explanation": "当 p_管内 < p_大气 时，外界大气压对液面产生向下的压力，将饮料压入吸管。"
     },
     {
       "id": "tr_ch9_atmos_suck_02",
       "targetTag": "M_PRES_ATMOS_SUCK",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch09_03_gas_bernoulli",
+      "examPointId": "phy_ep_09_gas_bernoulli",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "把装满水的玻璃瓶瓶口密封且只插一根紧塞的吸管（外界空气进不去），人想喝到水非常困难，原因是？",
       "options": [
-        { "key": "A", "text": "瓶内水面上方缺少外界大气压的支撑与推进", "outcome": "pass" },
-        { "key": "B", "text": "瓶子太重吸不动", "outcome": "retrigger_tag", "mathGapId": "math_pressure_diff_balance" },
-        { "key": "C", "text": "水的密度变大了", "outcome": "retrigger_tag", "mathGapId": "math_pressure_diff_balance" }
+        {
+          "key": "A",
+          "text": "瓶内水面上方缺少外界大气压的支撑与推进",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：密封隔绝外部大气后，p_内 迅速下降导致无法持续形成内外压强差。"
+        },
+        {
+          "key": "B",
+          "text": "瓶子太重吸不动",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_pressure_diff_balance",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "与瓶子重量无关，瓶颈密封切断了大气压作用通道。"
+        },
+        {
+          "key": "C",
+          "text": "水的密度变大了",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_pressure_diff_balance",
+          "misconceptionTag": "M_PROP_DENSITY_FORMULA",
+          "diagnostic": "密封玻璃瓶不会改变水的密度。"
+        },
+        {
+          "key": "D",
+          "text": "吸管内部没有空气阻力",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_pressure_diff_balance",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "困难原因在于缺少外侧大气压推进而非管内阻力。"
+        }
       ],
       "explanation": "密封后瓶内液面无法持续获得外界大气压压迫，吸走少量水后内外压强差迅速消失。"
     },
     {
       "id": "tr_ch9_atmos_suck_03",
       "targetTag": "M_PRES_ATMOS_SUCK",
+      "difficulty": "challenge",
+      "patternId": "phy_pat_ch09_03_gas_bernoulli",
+      "examPointId": "phy_ep_09_gas_bernoulli",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "真空罩里的吸盘挂钩在不断抽气后自己掉落了，这证明了什么？",
       "options": [
-        { "key": "A", "text": "吸盘橡皮失效了", "outcome": "retrigger_tag", "mathGapId": "math_pressure_diff_balance" },
-        { "key": "B", "text": "吸盘的胶水干了", "outcome": "retrigger_tag", "mathGapId": "math_pressure_diff_balance" },
-        { "key": "C", "text": "原本压住吸盘的是外界大气压而非“吸力”", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "吸盘橡皮失效了",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_pressure_diff_balance",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "放回空气后吸盘仍可紧压，橡皮本身并未失效。"
+        },
+        {
+          "key": "B",
+          "text": "吸盘的胶水干了",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_pressure_diff_balance",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "物理吸盘挂钩不依靠胶水粘合。"
+        },
+        {
+          "key": "C",
+          "text": "真空罩里的重力突然增大",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_pressure_diff_balance",
+          "misconceptionTag": "M_PROP_MASS_INVARIANT",
+          "diagnostic": "抽气不改变物体重力，变化的是外界气压。"
+        },
+        {
+          "key": "D",
+          "text": "原本压住吸盘的是外界大气压而非“吸力”",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：抽空外界空气后 p_外 → 0，压强差消失，吸盘自行脱落。"
+        }
       ],
       "explanation": "抽空外部空气后 p_外 降至接近 0，压强差消失，吸盘因无外力压紧而脱落。"
     },
     {
       "id": "tr_ch9_buoy_depth_01",
       "targetTag": "M_BUOY_DEPTH_INCREASE",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch09_04_buoyancy_fh",
+      "examPointId": "phy_ep_09_buoyancy_fh",
+      "explicitG": "g = 10 N/kg",
+      "diagramSpec": null,
       "prompt": "一个石块完全浸没在水中后，继续缓缓下沉至水深 2 m 处（未触底）。它受到的浮力怎么变化？",
       "options": [
-        { "key": "A", "text": "越来越大，因为水压增大", "outcome": "retrigger_tag", "mathGapId": "math_buoyancy_piecewise" },
-        { "key": "B", "text": "保持不变（V排 和 ρ水 均不变）", "outcome": "pass" },
-        { "key": "C", "text": "越来越小", "outcome": "retrigger_tag", "mathGapId": "math_buoyancy_piecewise" }
+        {
+          "key": "A",
+          "text": "越来越大，因为水压增大",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_buoyancy_piecewise",
+          "misconceptionTag": "M_BUOY_DEPTH_INCREASE",
+          "diagnostic": "上下表面水压同步增大但差值不变，浸没后浮力恒定。"
+        },
+        {
+          "key": "B",
+          "text": "保持不变（V排 和 ρ水 均不变）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：按 F_浮 = ρ_水 g V_排，浸没后 V_排 锁死为石块体积。"
+        },
+        {
+          "key": "C",
+          "text": "越来越小",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_buoyancy_piecewise",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "深度增大不会减小 V_排，浮力不减小。"
+        },
+        {
+          "key": "D",
+          "text": "先增大后减小",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_buoyancy_piecewise",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "已完全浸没后无上升段也无下降段，始终处于水平平台。"
+        }
       ],
       "explanation": "浸没后上下表面水压同步增大但压强差不变，按阿基米德原理 F_浮 = ρ_液 g V_排 恒定。"
     },
     {
       "id": "tr_ch9_buoy_depth_02",
       "targetTag": "M_BUOY_DEPTH_INCREASE",
-      "prompt": "用测力计吊着高 10 cm 的长方体缓慢入水，底面从水面下降至 20 cm 深的过程中，F浮-h 图像形状是？",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch09_04_buoyancy_fh",
+      "examPointId": "phy_ep_09_buoyancy_fh",
+      "explicitG": "g = 10 N/kg",
+      "diagramSpec": {
+        "kind": "buoyancy_fh",
+        "params": {
+          "hFullCm": 10,
+          "fMaxN": 10,
+          "hMaxCm": 20,
+          "showTension": false,
+          "points": [
+            {
+              "h": 0,
+              "f": 0
+            },
+            {
+              "h": 10,
+              "f": 10
+            },
+            {
+              "h": 20,
+              "f": 10
+            }
+          ]
+        },
+        "caption": "高 10 cm 长方体缓慢入水至 20 cm 深时的 F浮-h 曲线"
+      },
+      "prompt": "用测力计吊着高 10 cm 的长方体缓慢入水，底面从水面下降至 20 cm 深的过程中，如图所示的 F浮-h 图像形状应是？",
       "options": [
-        { "key": "A", "text": "全程一直倾斜上升", "outcome": "retrigger_tag", "mathGapId": "math_buoyancy_piecewise" },
-        { "key": "B", "text": "前 10 cm 水平，后 10 cm 上升", "outcome": "retrigger_tag", "mathGapId": "math_buoyancy_piecewise" },
-        { "key": "C", "text": "0–10 cm 线性上升，10–20 cm 保持水平平台", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "全程一直倾斜上升",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_buoyancy_piecewise",
+          "misconceptionTag": "M_BUOY_DEPTH_INCREASE",
+          "diagnostic": "10 cm 后长方体已完全浸没，不会再继续上升。"
+        },
+        {
+          "key": "B",
+          "text": "前 10 cm 水平，后 10 cm 上升",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_buoyancy_piecewise",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "把入水增大的阶段与浸没后的水平平台顺序搞反。"
+        },
+        {
+          "key": "C",
+          "text": "0–10 cm 线性上升，10–20 cm 线性下降",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_buoyancy_piecewise",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "浸没后排开水体积不变，浮力保持恒定而非下降。"
+        },
+        {
+          "key": "D",
+          "text": "0–10 cm 线性上升，10–20 cm 保持水平平台",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：0–10 cm V_排 = S·h 线性增大，10 cm 后完全浸没进入平台。"
+        }
       ],
       "explanation": "0–10 cm 排开体积随 h 线性增大；10 cm 后完全浸没，进入水平平台段。"
     },
     {
       "id": "tr_ch9_buoy_depth_03",
       "targetTag": "M_BUOY_DEPTH_INCREASE",
-      "prompt": "边长 10 cm 的正方体完全浸没在水中（g = 10 N/kg，ρ_水 = 1.0×10³ kg/m³），受到的浮力是多少？",
+      "difficulty": "challenge",
+      "patternId": "phy_pat_ch09_04_buoyancy_fh",
+      "examPointId": "phy_ep_09_buoyancy_fh",
+      "explicitG": "g = 10 N/kg",
+      "diagramSpec": null,
+      "prompt": "边长 10 cm 的正方体完全浸没在水中（取 g = 10 N/kg，ρ_水 = 1.0×10³ kg/m³），受到的浮力是多少？",
       "options": [
-        { "key": "A", "text": "10 N", "outcome": "pass" },
-        { "key": "B", "text": "100 N", "outcome": "retrigger_tag", "mathGapId": "math_buoyancy_piecewise" },
-        { "key": "C", "text": "1 N", "outcome": "retrigger_tag", "mathGapId": "math_buoyancy_piecewise" }
+        {
+          "key": "A",
+          "text": "1 N",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_buoyancy_piecewise",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "漏乘重力加速度 g = 10 N/kg。"
+        },
+        {
+          "key": "B",
+          "text": "100 N",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_buoyancy_piecewise",
+          "misconceptionTag": "UNIT_ERROR",
+          "diagnostic": "单位换算错误，1000 cm³ 等于 10⁻³ m³ 而非 10⁻² m³。"
+        },
+        {
+          "key": "C",
+          "text": "10 N",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：V = (0.1 m)³ = 10⁻³ m³，F_浮 = 1000 × 10 × 10⁻³ = 10 N。"
+        },
+        {
+          "key": "D",
+          "text": "1000 N",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_buoyancy_piecewise",
+          "misconceptionTag": "UNIT_ERROR",
+          "diagnostic": "错将边长 10 cm 当成 10 cm² 或体积算大 100 倍。"
+        }
       ],
       "explanation": "V_排 = (0.1 m)³ = 10⁻³ m³，F_浮 = 1000 × 10 × 10⁻³ = 10 N。"
     },
     {
       "id": "tr_ch9_buoy_float_01",
       "targetTag": "M_BUOY_FLOAT_BIGGER",
-      "prompt": "把体积为 1 L 的铁块和体积为 0.02 L 的小木塞同时放入水中，铁块沉底、木塞漂浮。谁受到的浮力更大？",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch09_05_float_boat",
+      "examPointId": "phy_ep_09_float_boat",
+      "explicitG": "g = 10 N/kg",
+      "diagramSpec": null,
+      "prompt": "把体积为 1 L 的铁块和体积为 0.02 L 的小木塞同时放入水中（取 g = 10 N/kg，ρ_水 = 1.0×10³ kg/m³），铁块沉底、木塞漂浮。谁受到的浮力更大？",
       "options": [
-        { "key": "A", "text": "小木塞，因为它浮在水面上", "outcome": "retrigger_tag", "mathGapId": "math_equivalent_volume" },
-        { "key": "B", "text": "铁块，因为铁块排开水的体积 V排 远大于木塞", "outcome": "pass" },
-        { "key": "C", "text": "一样大", "outcome": "retrigger_tag", "mathGapId": "math_equivalent_volume" }
+        {
+          "key": "A",
+          "text": "铁块，因为铁块排开水的体积 V排 远大于木塞",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：铁块 F_浮 = 10 N，远大于木塞的不足 0.2 N。"
+        },
+        {
+          "key": "B",
+          "text": "小木塞，因为它浮在水面上",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_equivalent_volume",
+          "misconceptionTag": "M_BUOY_FLOAT_BIGGER",
+          "diagnostic": "沉底是因为 G_铁 > F_浮，不说明铁块浮力小。"
+        },
+        {
+          "key": "C",
+          "text": "一样大",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_equivalent_volume",
+          "misconceptionTag": "M_BUOY_FLOAT_BIGGER",
+          "diagnostic": "同一杯水仅代表 ρ_液 相同，还须比较 V_排。"
+        },
+        {
+          "key": "D",
+          "text": "无法比较",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_equivalent_volume",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "已知体积与沉浮状态，完全可以判定铁块 V_排 远大于木塞。"
+        }
       ],
       "explanation": "浮力大小由 ρ_液 和 V_排 决定，而不是由浮沉状态决定；铁块沉底只说明 G_铁 > F_浮。"
     },
     {
       "id": "tr_ch9_buoy_float_02",
       "targetTag": "M_BUOY_FLOAT_BIGGER",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch09_05_float_boat",
+      "examPointId": "phy_ep_09_float_boat",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "两个体积完全相同的实心铝球与实心木球浸入同一杯水中，木球漂浮露出水面、铝球沉底。谁受浮力更大？",
       "options": [
-        { "key": "A", "text": "木球，因为浮力大于重力", "outcome": "retrigger_tag", "mathGapId": "math_equivalent_volume" },
-        { "key": "B", "text": "一样大", "outcome": "retrigger_tag", "mathGapId": "math_equivalent_volume" },
-        { "key": "C", "text": "铝球（V排 等于整个球体积，大于木球）", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "木球，因为浮力大于重力",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_equivalent_volume",
+          "misconceptionTag": "M_BUOY_FLOAT_BIGGER",
+          "diagnostic": "木球漂浮时 F_浮 = G_木（并非大于），且仅部分浸入故 V_排 小。"
+        },
+        {
+          "key": "B",
+          "text": "铝球（V排 等于整个球体积，大于木球）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：ρ_液 相同时，铝球排开水的体积大于木球，所受浮力更大。"
+        },
+        {
+          "key": "C",
+          "text": "一样大",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_equivalent_volume",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "两球体积相同但木球露出水面，因此 V_排 铝 > V_排 木。"
+        },
+        {
+          "key": "D",
+          "text": "木球，因为木球密度小于铝球",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_equivalent_volume",
+          "misconceptionTag": "M_BUOY_FLOAT_BIGGER",
+          "diagnostic": "阿基米德原理与物体自身密度无直接乘积关系，看 ρ_液 与 V_排。"
+        }
       ],
       "explanation": "铝球全部浸入排液更多，按 F_浮 = ρ_液 g V_排 铝球受浮力更大。"
     },
     {
       "id": "tr_ch9_buoy_float_03",
       "targetTag": "M_BUOY_FLOAT_BIGGER",
+      "difficulty": "challenge",
+      "patternId": "phy_pat_ch09_05_float_boat",
+      "examPointId": "phy_ep_09_float_boat",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "一艘轮船从淡水河驶入密度更大的海水（自重不变，始终漂浮）。它受到的浮力和吃水深度怎么变？",
       "options": [
-        { "key": "A", "text": "浮力不变（始终等于船重），吃水变浅（V排 变小）", "outcome": "pass" },
-        { "key": "B", "text": "浮力变大，吃水变深", "outcome": "retrigger_tag", "mathGapId": "math_equivalent_volume" },
-        { "key": "C", "text": "浮力变大，吃水变浅", "outcome": "retrigger_tag", "mathGapId": "math_equivalent_volume" }
+        {
+          "key": "A",
+          "text": "浮力变大，吃水变深",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_equivalent_volume",
+          "misconceptionTag": "M_BUOY_FLOAT_BIGGER",
+          "diagnostic": "忽略了漂浮时浮力始终等于自身重力，不会因进入海水而持续变大。"
+        },
+        {
+          "key": "B",
+          "text": "浮力不变（始终等于船重），吃水变浅（V排 变小）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：漂浮条件 F_浮 = G_船 恒定，ρ 增大则 V_排 = G/(ρg) 减小。"
+        },
+        {
+          "key": "C",
+          "text": "浮力变大，吃水变浅",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_equivalent_volume",
+          "misconceptionTag": "M_BUOY_FLOAT_BIGGER",
+          "diagnostic": "若浮力变大则大于重力，轮船会加速飞升无法平衡漂浮。"
+        },
+        {
+          "key": "D",
+          "text": "浮力变小，吃水变浅",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_equivalent_volume",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "自重未变，漂浮时浮力不可能变小。"
+        }
       ],
       "explanation": "漂浮时 F_浮 = G_船 保持不变；海水 ρ 更大，因此排开体积 V_排 = G / (ρg) 变小，船身上浮。"
     },
     {
       "id": "tr_ch9_buoy_boat_01",
       "targetTag": "M_BUOY_STONE_BOAT",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch09_05_float_boat",
+      "examPointId": "phy_ep_09_float_boat",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "小船漂浮在水池中，将船上一块密度大于水的石块扔进池里并沉底后，水池液面会？",
       "options": [
-        { "key": "A", "text": "上升", "outcome": "retrigger_tag", "mathGapId": "math_equivalent_volume" },
-        { "key": "B", "text": "不变", "outcome": "retrigger_tag", "mathGapId": "math_equivalent_volume" },
-        { "key": "C", "text": "下降（石块沉底排开水量小于在船上时）", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "上升",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_equivalent_volume",
+          "misconceptionTag": "M_BUOY_STONE_BOAT",
+          "diagnostic": "忽略了船上浮少排开的水体积大于石块自身体积。"
+        },
+        {
+          "key": "B",
+          "text": "不变",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_equivalent_volume",
+          "misconceptionTag": "M_BUOY_STONE_BOAT",
+          "diagnostic": "只有扔出密度小于水的木块（仍漂浮）时总 V_排 才不变。"
+        },
+        {
+          "key": "C",
+          "text": "先上升后下降到原高度",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_equivalent_volume",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "最终稳态排开体积严格小于初始态，液面低于原高度。"
+        },
+        {
+          "key": "D",
+          "text": "下降（石块沉底排开水量小于在船上时）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：m_石/ρ_石 < m_石/ρ_水，总排水体积减小故液面下降。"
+        }
       ],
       "explanation": "在船上时 V_排1 = m_石 / ρ_水，沉底时 V_排2 = m_石 / ρ_石；因 ρ_石 > ρ_水，故 V_排2 < V_排1，液面下降。"
     },
     {
       "id": "tr_ch9_buoy_boat_02",
       "targetTag": "M_BUOY_STONE_BOAT",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch09_05_float_boat",
+      "examPointId": "phy_ep_09_float_boat",
+      "explicitG": "",
+      "diagramSpec": null,
       "prompt": "若把小船上一块密度小于水的实心木块扔进池中漂浮，水池液面将如何变化？",
       "options": [
-        { "key": "A", "text": "下降", "outcome": "retrigger_tag", "mathGapId": "math_equivalent_volume" },
-        { "key": "B", "text": "不变（木块扔出前后总浮力均等于总重力）", "outcome": "pass" },
-        { "key": "C", "text": "上升", "outcome": "retrigger_tag", "mathGapId": "math_equivalent_volume" }
+        {
+          "key": "A",
+          "text": "下降",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_equivalent_volume",
+          "misconceptionTag": "M_BUOY_STONE_BOAT",
+          "diagnostic": "错把木块当成沉底石块处理；木块仍漂浮。"
+        },
+        {
+          "key": "B",
+          "text": "上升",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_equivalent_volume",
+          "misconceptionTag": "M_BUOY_STONE_BOAT",
+          "diagnostic": "木块入水排开的水恰等于船上浮少排开的水。"
+        },
+        {
+          "key": "C",
+          "text": "不变（木块扔出前后总浮力均等于总重力）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：前后系统总重相等且都漂浮，总 V_排 不变。"
+        },
+        {
+          "key": "D",
+          "text": "取决于木块形状",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_equivalent_volume",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "漂浮时排开体积只由质量与水密度决定，与形状无关。"
+        }
       ],
       "explanation": "木块在船上与单独漂浮时排开水体积都等于 m_木 / ρ_水，总 V_排 不变，液面不变。"
     },
     {
       "id": "tr_ch9_buoy_boat_03",
       "targetTag": "M_BUOY_STONE_BOAT",
-      "prompt": "质量 2 kg、密度 2.5×10³ kg/m³ 的石块从船上抛入水中沉底（ρ_水 = 1.0×10³ kg/m³），排开水的总体积减少了多少？",
+      "difficulty": "challenge",
+      "patternId": "phy_pat_ch09_05_float_boat",
+      "examPointId": "phy_ep_09_float_boat",
+      "explicitG": "g = 10 N/kg",
+      "diagramSpec": null,
+      "prompt": "质量 2 kg、密度 2.5×10³ kg/m³ 的石块从船上抛入水中沉底（取 g = 10 N/kg，ρ_水 = 1.0×10³ kg/m³），排开水的总体积减少了多少？",
       "options": [
-        { "key": "A", "text": "减少了 1.2 L", "outcome": "pass" },
-        { "key": "B", "text": "减少了 2.0 L", "outcome": "retrigger_tag", "mathGapId": "math_equivalent_volume" },
-        { "key": "C", "text": "没有减少（0 L）", "outcome": "retrigger_tag", "mathGapId": "math_equivalent_volume" }
+        {
+          "key": "A",
+          "text": "减少了 1.2 L",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：V₁ = 2/1 = 2.0 L，V₂ = 2/2.5 = 0.8 L，减少 2.0 − 0.8 = 1.2 L。"
+        },
+        {
+          "key": "B",
+          "text": "减少了 2.0 L",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_equivalent_volume",
+          "misconceptionTag": "CALC_SLIP",
+          "diagnostic": "只算了船少排开的 2.0 L，漏减石块自身浸没排开的 0.8 L。"
+        },
+        {
+          "key": "C",
+          "text": "没有减少（0 L）",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_equivalent_volume",
+          "misconceptionTag": "M_BUOY_STONE_BOAT",
+          "diagnostic": "石块沉底时按自身体积排水，不按等重排水。"
+        },
+        {
+          "key": "D",
+          "text": "减少了 0.8 L",
+          "outcome": "retrigger_tag",
+          "mathGapId": "math_equivalent_volume",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "0.8 L 是沉底后石块自身体积 V₂，而非前后减少量 ΔV。"
+        }
       ],
       "explanation": "在船上排开 V1 = 2/1 = 2.0 L，沉底排开 V2 = 2/2.5 = 0.8 L，减少了 2.0 - 0.8 = 1.2 L。"
     }

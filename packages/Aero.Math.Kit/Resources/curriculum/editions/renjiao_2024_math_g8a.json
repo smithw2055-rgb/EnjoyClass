@@ -35,7 +35,7 @@
         { "section": "8.1", "title": "平方根", "conceptId": "math_real_sqrt", "coachId": "math_ch02_sqrt", "hardGate": true, "targetTags": ["M_MATH_SQRT_ARITH_CONFUSE", "M_MATH_SQRT_SQUARE_ABS"] },
         { "section": "8.2", "title": "立方根", "conceptId": "math_real_cbrt", "coachId": "math_ch02_cbrt", "hardGate": false, "targetTags": ["M_MATH_CBRT_SIGN_CONFUSE"] },
         { "section": "8.3", "title": "实数", "conceptId": "math_real_set", "coachId": "math_ch02_real_number_line", "hardGate": false, "targetTags": ["M_MATH_IRRATIONAL_FRAC_PI"] },
-        { "section": "8.4", "title": "近似值与精确度", "conceptId": "math_real_approx", "coachId": "math_ch02_approx_precision", "hardGate": false, "targetTags": ["M_MATH_APPROX_TRAILING_ZERO"] },
+        { "section": "7上 2.3", "title": "近似数（跨册衔接）", "conceptId": "math_real_approx", "coachId": "math_ch02_approx_precision", "hardGate": false, "targetTags": ["M_MATH_APPROX_TRAILING_ZERO"] },
         { "section": "9.1", "title": "用坐标描述平面内点的位置", "conceptId": "math_coord_point", "coachId": "math_ch04_coord_quadrant", "hardGate": false, "targetTags": ["M_MATH_COORD_AXIS_DIST_SWAP"] },
         { "section": "9.2", "title": "坐标方法的简单应用（对称与平移）", "conceptId": "math_coord_transform", "coachId": "math_ch04_coord_transform", "hardGate": false, "targetTags": ["M_MATH_COORD_SYM_SHIFT_SIGN"] }
       ]

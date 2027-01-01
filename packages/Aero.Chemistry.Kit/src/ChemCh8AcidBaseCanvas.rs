@@ -38,14 +38,14 @@ public class ChemCh8AcidBaseRenderer
 
     public static void Render(DrawingContext dc, ChemLabCanvas c, float w, float h)
     {
-        uint cyan = ParseUtil.ParseColor("#FF38E2FF");
-        uint amber = ParseUtil.ParseColor("#FFFFB65E");
-        uint teal = ParseUtil.ParseColor("#FF3FE0C0");
-        uint red = ParseUtil.ParseColor("#FFEF6D6D");
-        uint violet = ParseUtil.ParseColor("#FFD4A8FF");
-        uint ink = ParseUtil.ParseColor("#FFEAF6FF");
-        uint muted = ParseUtil.ParseColor("#FF95AFC6");
-        uint panel = ParseUtil.ParseColor("#FF102234");
+        uint cyan = ParseUtil.ParseColor("#FF157A8E");
+        uint amber = ParseUtil.ParseColor("#FFB86B14");
+        uint teal = ParseUtil.ParseColor("#FF1A845C");
+        uint red = ParseUtil.ParseColor("#FFB63B32");
+        uint violet = ParseUtil.ParseColor("#FF6847C4");
+        uint ink = ParseUtil.ParseColor("#FF1F252B");
+        uint muted = ParseUtil.ParseColor("#FF68707A");
+        uint panel = ParseUtil.ParseColor("#FFFEFDFB");
 
         if (c.SubMode == 1)
         {
@@ -166,7 +166,7 @@ public class ChemCh8AcidBaseRenderer
             float rx = 142.0f;
             float rw = w - rx - 42.0f;
             dc.FillRoundedRect(rx, 98.0f, rw, 34.0f, 6.0f, 6.0f, focusNa2CO3 ? ParseUtil.ParseColor("#FF251A42") : ParseUtil.ParseColor("#FF14283D"));
-            dc.DrawText("1. 纯碱透视：Na2CO3 = 2Na+ + CO3²-（无 OH-，显碱性但严格属“盐”非“碱”！）", rx + 8.0f, 106.0f, rw - 16.0f, 20.0f, "Droid Sans Fallback", 11.8f, focusNa2CO3 ? violet : cyan);
+            dc.DrawText("1. 纯碱透视：Na2CO3 = 2Na+ + CO₃²-（无 OH-，显碱性但严格属“盐”非“碱”！）", rx + 8.0f, 106.0f, rw - 16.0f, 20.0f, "Droid Sans Fallback", 11.8f, focusNa2CO3 ? violet : cyan);
             dc.DrawText(noRxnPair ? "2. 复分解反例：NaCl + KNO3 → 不反应！（无 ↓、无 ↑、无 H2O，自由离子数不变）" : "2. 复分解成立：2NaOH + CuSO4 == Cu(OH)2↓(蓝絮) + Na2SO4（自由离子减少 ✓）", rx, 144.0f, rw, 28.0f, "Droid Sans Fallback", 11.8f, noRxnPair ? amber : teal);
             string purMsg = purify == 0 ? "3. 除杂 NaCl(含 Na2CO3) 选稀盐酸：通过 ✓（转为 NaCl+H2O+CO2↑，不增不减易分）"
                 : (purify == 1 ? "3. 除杂失败 ✗（稀硫酸）：引入新杂质 Na2SO4（违背“不增”红线！）"

@@ -13,6 +13,7 @@ public class ChemStudyStateStore
     public int[] Phase { get; private set; }
     public int[] LastCase { get; private set; }
     public int[] Misses { get; private set; }
+    public int[] LabDone { get; private set; }
     public int[] Predictions { get; private set; }
     public string[] RecordA { get; private set; }
     public string[] RecordB { get; private set; }
@@ -26,6 +27,7 @@ public class ChemStudyStateStore
         Phase = new int[0];
         LastCase = new int[0];
         Misses = new int[0];
+        LabDone = new int[0];
         Predictions = new int[0];
         RecordA = new string[0];
         RecordB = new string[0];
@@ -39,6 +41,7 @@ public class ChemStudyStateStore
             LastCase.Push(0);
             Misses.Push(0);
             Predictions.Push(0);
+            LabDone.Push(0);
             RecordA.Push("");
             RecordB.Push("");
             Reason.Push("");
@@ -136,6 +139,7 @@ public class ChemStudyStateStore
         Phase[sec] = 0;
         LastCase[sec] = 0;
         Misses[sec] = 0;
+        LabDone[sec] = 0;
         Predictions[sec] = 0;
         RecordA[sec] = "";
         RecordB[sec] = "";
@@ -157,7 +161,7 @@ public class ChemStudyStateStore
         {
             outStr = outStr + "\nL\t" + i + "\t" + Phase[i] + "\t" + Observed[i] + "\t" + Misses[i]
                 + "\t" + Predictions[i] + "\t" + SanitizeField(RecordA[i]) + "\t" + SanitizeField(RecordB[i])
-                + "\t" + SanitizeField(Reason[i]);
+                + "\t" + SanitizeField(Reason[i]) + "\t" + LabDone[i];
             i = i + 1;
         }
         int j = 0;
@@ -196,6 +200,7 @@ public class ChemStudyStateStore
                         RecordA[idx] = cols[6];
                         RecordB[idx] = cols[7];
                         Reason[idx] = cols[8];
+                        LabDone[idx] = cols.Length > 9 && cols[9] == "1" ? 1 : 0;
                     }
                 }
                 else if (cols.Length >= 3 && cols[0] == "C")

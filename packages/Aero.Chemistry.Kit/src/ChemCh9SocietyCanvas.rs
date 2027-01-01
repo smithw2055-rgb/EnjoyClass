@@ -10,14 +10,14 @@ public class ChemCh9SocietyRenderer
 {
     public static void Render(DrawingContext dc, ChemLabCanvas c, float w, float h)
     {
-        uint cyan = ParseUtil.ParseColor("#FF38E2FF");
-        uint amber = ParseUtil.ParseColor("#FFFFB65E");
-        uint teal = ParseUtil.ParseColor("#FF3FE0C0");
-        uint red = ParseUtil.ParseColor("#FFEF6D6D");
-        uint violet = ParseUtil.ParseColor("#FFD4A8FF");
-        uint ink = ParseUtil.ParseColor("#FFEAF6FF");
-        uint muted = ParseUtil.ParseColor("#FF95AFC6");
-        uint panel = ParseUtil.ParseColor("#FF102234");
+        uint cyan = ParseUtil.ParseColor("#FF157A8E");
+        uint amber = ParseUtil.ParseColor("#FFB86B14");
+        uint teal = ParseUtil.ParseColor("#FF1A845C");
+        uint red = ParseUtil.ParseColor("#FFB63B32");
+        uint violet = ParseUtil.ParseColor("#FF6847C4");
+        uint ink = ParseUtil.ParseColor("#FF1F252B");
+        uint muted = ParseUtil.ParseColor("#FF68707A");
+        uint panel = ParseUtil.ParseColor("#FFFEFDFB");
 
         int sub = c.SubMode % 4;
         if (sub == 0)
@@ -28,13 +28,13 @@ public class ChemCh9SocietyRenderer
             if (!c.ToggleA)
             {
                 float bw = w - 260.0f;
-                dc.DrawText("热值与碳排对比（氢能零碳、最高热值）", 46.0f, 102.0f, w - 92.0f, 22.0f, "Droid Sans Fallback", 13.0f, amber);
+                dc.DrawText("等质量燃料的热值与燃烧碳排放（示意）", 46.0f, 102.0f, w - 92.0f, 22.0f, "Droid Sans Fallback", 13.0f, amber);
                 dc.FillRoundedRect(46.0f, 138.0f, bw * 0.34f, 22.0f, 5.0f, 5.0f, muted);
-                dc.DrawText("煤：低热值 · 高 CO2/SO2 排放", 54.0f, 141.0f, bw, 18.0f, "Droid Sans Fallback", 11.0f, ink);
+                dc.DrawText("煤：低热值 · 高 CO2/SO2 排放", 54.0f, 141.0f, bw, 18.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FFFFFFFF"));
                 dc.FillRoundedRect(46.0f, 174.0f, bw * 0.56f, 22.0f, 5.0f, 5.0f, amber);
-                dc.DrawText("天然气 (CH4)：较清洁 · 仍排放 CO2", 54.0f, 177.0f, bw, 18.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FF081420"));
+                dc.DrawText("天然气 (CH4)：较清洁 · 仍排放 CO2", 54.0f, 177.0f, bw, 18.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FFFFFFFF"));
                 dc.FillRoundedRect(46.0f, 210.0f, bw * 0.96f, 22.0f, 5.0f, 5.0f, teal);
-                dc.DrawText("氢能 (H2)：超高热值 · 产物只有水零碳排放 ✓", 54.0f, 213.0f, bw, 18.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FF081420"));
+                dc.DrawText("氢能 (H2)：热值高 · 燃烧不产生 CO₂", 54.0f, 213.0f, bw, 18.0f, "Droid Sans Fallback", 11.0f, ParseUtil.ParseColor("#FFFFFFFF"));
                 // Realistic H2 jet flame under cool inverted beaker condensing water droplets
                 float fx = w - 116.0f;
                 dc.StrokeRoundedRect(fx - 34.0f, 120.0f, 68.0f, 68.0f, 8.0f, 8.0f, cyan, 1.6f);
@@ -48,12 +48,12 @@ public class ChemCh9SocietyRenderer
             else
             {
                 dc.DrawText("石油分馏（物理） vs 煤干馏（化学）本质对照", 46.0f, 108.0f, w - 92.0f, 24.0f, "Droid Sans Fallback", 13.5f, cyan);
-                dc.FillRoundedRect(46.0f, 148.0f, (w - 112.0f) * 0.48f, 142.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FF162C42"));
+                dc.FillRoundedRect(46.0f, 148.0f, (w - 112.0f) * 0.48f, 142.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FFF4EFE5"));
                 dc.StrokeRoundedRect(46.0f, 148.0f, (w - 112.0f) * 0.48f, 142.0f, 10.0f, 10.0f, cyan, 1.2f);
-                dc.DrawText("石油分馏（物理变化）\n利用各组分沸点不同加热分离\n得石油气、汽油、煤油、柴油等\n无新物质生成", 60.0f, 164.0f, (w - 136.0f) * 0.44f, 114.0f, "Droid Sans Fallback", 11.8f, cyan);
-                dc.FillRoundedRect(64.0f + (w - 112.0f) * 0.48f, 148.0f, (w - 112.0f) * 0.48f, 142.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FF251A42"));
+                dc.DrawText("石油分馏（物理变化）\n利用各组分沸点不同加热分离\n得石油气、汽油、煤油、柴油等\n无新物质生成", 60.0f, 164.0f, (w - 136.0f) * 0.44f, 114.0f, "Droid Sans Fallback", 13.0f, ink);
+                dc.FillRoundedRect(64.0f + (w - 112.0f) * 0.48f, 148.0f, (w - 112.0f) * 0.48f, 142.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FFF3EFFB"));
                 dc.StrokeRoundedRect(64.0f + (w - 112.0f) * 0.48f, 148.0f, (w - 112.0f) * 0.48f, 142.0f, 10.0f, 10.0f, violet, 1.2f);
-                dc.DrawText("煤的干馏（化学变化）\n隔绝空气加强热发生分解转化\n生成焦炭、煤焦油、焦炉气\n有新物质生成", 78.0f + (w - 112.0f) * 0.48f, 164.0f, (w - 136.0f) * 0.44f, 114.0f, "Droid Sans Fallback", 11.8f, violet);
+                dc.DrawText("煤的干馏（化学变化）\n隔绝空气加强热发生分解转化\n生成焦炭、煤焦油、焦炉气\n有新物质生成", 78.0f + (w - 112.0f) * 0.48f, 164.0f, (w - 136.0f) * 0.44f, 114.0f, "Droid Sans Fallback", 13.0f, ink);
             }
             SymbolicBar.Render(dc, 14.0f, h - 50.0f, w - 28.0f, 38.0f, 3, "氢能燃烧", "2H2 + O2 ==(点燃)== 2H2O  |  化学电池：化学能→电能", true, "绿色能源核心素养");
             return;
@@ -67,12 +67,12 @@ public class ChemCh9SocietyRenderer
             float halfW = (w - 104.0f) * 0.50f;
             if (!c.ToggleA)
             {
-                dc.FillRoundedRect(44.0f, 112.0f, halfW, 190.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FF122C3C"));
+                dc.FillRoundedRect(44.0f, 112.0f, halfW, 190.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FFEBF7F2"));
                 dc.StrokeRoundedRect(44.0f, 112.0f, halfW, 190.0f, 10.0f, 10.0f, teal, 1.5f);
                 dc.DrawText("有机化合物 ✓", 58.0f, 126.0f, halfW - 28.0f, 22.0f, "Droid Sans Fallback", 13.5f, teal);
                 dc.DrawText("• 甲烷 CH4（最简单有机物）\n• 乙醇 C2H5OH、葡萄糖\n• 三大有机合成材料：\n  塑料、合成纤维、合成橡胶", 58.0f, 160.0f, halfW - 28.0f, 122.0f, "Droid Sans Fallback", 11.8f, ink);
 
-                dc.FillRoundedRect(60.0f + halfW, 112.0f, halfW, 190.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FF2A1C34"));
+                dc.FillRoundedRect(60.0f + halfW, 112.0f, halfW, 190.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FFFBF3E4"));
                 dc.StrokeRoundedRect(60.0f + halfW, 112.0f, halfW, 190.0f, 10.0f, 10.0f, amber, 1.5f);
                 dc.DrawText("无机含碳例外清单 !", 74.0f + halfW, 126.0f, halfW - 28.0f, 22.0f, "Droid Sans Fallback", 13.5f, amber);
                 dc.DrawText("虽含碳元素，但性质与无机物相同：\n• CO、CO2\n• H2CO3（碳酸）\n• CaCO3、Na2CO3 等碳酸盐", 74.0f + halfW, 160.0f, halfW - 28.0f, 122.0f, "Droid Sans Fallback", 11.8f, ink);
@@ -104,7 +104,7 @@ public class ChemCh9SocietyRenderer
                 : (el == 2 ? "碘元素 (I · 微量)：甲状腺激素组成，缺碘或过量均致甲状腺肿大"
                 : "锌元素 (Zn · 微量)：促进生长发育，缺锌致食欲不振、生长迟缓"));
             dc.DrawText("六大营养素：糖类(主供能) · 油脂(备用能) · 蛋白质(构细胞) · 维生素 · 无机盐 · 水", 46.0f, 110.0f, w - 92.0f, 26.0f, "Droid Sans Fallback", 12.0f, cyan);
-            dc.FillRoundedRect(46.0f, 154.0f, w - 92.0f, 76.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FF1A2D44"));
+            dc.FillRoundedRect(46.0f, 154.0f, w - 92.0f, 76.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FFF4EFE5"));
             dc.StrokeRoundedRect(46.0f, 154.0f, w - 92.0f, 76.0f, 10.0f, 10.0f, amber, 1.4f);
             dc.DrawText("当前聚焦元素（点击左侧轮换）：\n" + elInfo, 62.0f, 168.0f, w - 124.0f, 52.0f, "Droid Sans Fallback", 12.6f, amber);
             dc.DrawText("食品安全红线：严禁甲醛浸泡海鲜、亚硝酸钠冒充食盐、食用霉变花生（含黄曲霉素）", 46.0f, 252.0f, w - 92.0f, 36.0f, "Droid Sans Fallback", 11.6f, red);

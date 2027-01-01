@@ -48,38 +48,24 @@ public class SpringLabCanvas : CustomDrawElement
 
     public void DrawBackdrop(DrawingContext dc, float w, float h, string badge)
     {
-        uint bg = ParseUtil.ParseColor("#FF091522");
-        uint grid = ParseUtil.ParseColor("#FF132538");
-        uint border = ParseUtil.ParseColor("#FF25425C");
-        uint cyan = ParseUtil.ParseColor("#FF38D9F5");
-        dc.FillRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, bg);
-        dc.StrokeRoundedRect(0.0f, 0.0f, w, h, 10.0f, 10.0f, border, 1.1f);
-        float gx = 40.0f;
-        while (gx < w)
-        {
-            dc.DrawLine(gx, 0.0f, gx, h, grid, 0.7f);
-            gx = gx + 40.0f;
-        }
-        float gy = 40.0f;
-        while (gy < h)
-        {
-            dc.DrawLine(0.0f, gy, w, gy, grid, 0.7f);
-            gy = gy + 40.0f;
-        }
-        dc.FillRoundedRect(14.0f, 12.0f, 380.0f, 26.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF14273A"));
-        dc.StrokeRoundedRect(14.0f, 12.0f, 380.0f, 26.0f, 6.0f, 6.0f, border, 1.0f);
-        dc.DrawText(badge, 24.0f, 17.0f, 360.0f, 18.0f, "Droid Sans Fallback", 12.5f, cyan);
+        uint border = Wireframe3DApparatus.CardBorder();
+        uint cyan = Wireframe3DApparatus.Teal();
+        Wireframe3DApparatus.DrawStudioBench3D(dc, 0.0f, 0.0f, w, h, h * 0.72f);
+
+        dc.FillRoundedRect(14.0f, 12.0f, w - 162.0f, 26.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#F2FEFDFB"));
+        dc.StrokeRoundedRect(14.0f, 12.0f, w - 162.0f, 26.0f, 6.0f, 6.0f, border, 1.0f);
+        dc.DrawText(badge, 24.0f, 17.0f, w - 182.0f, 18.0f, "Droid Sans Fallback", 12.2f, cyan);
 
         string gTag = "g = " + LabPresetsCatalog.Fmt1(Gravity) + " N/kg";
-        dc.FillRoundedRect(w - 134.0f, 12.0f, 120.0f, 26.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF2B241A"));
-        dc.StrokeRoundedRect(w - 134.0f, 12.0f, 120.0f, 26.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF805D32"), 1.0f);
-        dc.DrawText(gTag, w - 122.0f, 17.0f, 100.0f, 18.0f, "Droid Sans Fallback", 12.0f, ParseUtil.ParseColor("#FFFFB65E"));
+        dc.FillRoundedRect(w - 134.0f, 12.0f, 120.0f, 26.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FFFBF1E3"));
+        dc.StrokeRoundedRect(w - 134.0f, 12.0f, 120.0f, 26.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FFE6D5B8"), 1.0f);
+        dc.DrawText(gTag, w - 122.0f, 17.0f, 100.0f, 18.0f, "Droid Sans Fallback", 12.0f, ParseUtil.ParseColor("#FF9A5A12"));
 
         if (ControlHint != null && ControlHint != "" && h > 220.0f)
         {
-            dc.FillRoundedRect(14.0f, h - 34.0f, w - 28.0f, 24.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF112131"));
+            dc.FillRoundedRect(14.0f, h - 34.0f, w - 28.0f, 24.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#F2FEFDFB"));
             dc.StrokeRoundedRect(14.0f, h - 34.0f, w - 28.0f, 24.0f, 6.0f, 6.0f, border, 0.9f);
-            dc.DrawText(ControlHint, 24.0f, h - 29.0f, w - 48.0f, 17.0f, "Droid Sans Fallback", 11.2f, ParseUtil.ParseColor("#FF9DB1C6"));
+            dc.DrawText(ControlHint, 24.0f, h - 29.0f, w - 48.0f, 17.0f, "Droid Sans Fallback", 11.2f, ParseUtil.ParseColor("#FF5C6670"));
         }
     }
 

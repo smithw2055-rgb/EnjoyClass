@@ -72,10 +72,7 @@ public class FreeBench : CustomDrawElement
         Mode = 0;
         drag = 0;
         carPosition = 25.0f;
-        blue = PhysicsThemeTokens.CobaltPrimary();
-        yellow = PhysicsThemeTokens.AmberAccent();
-        white = PhysicsThemeTokens.AxisInk();
-        dim = PhysicsThemeTokens.SlateMuted();
+        SyncBenchColors();
         if (Id == 100)
         {
             A = new BenchAxis("相对激励", "%", 0, 100000, 1000, 60000);
@@ -217,11 +214,18 @@ public class FreeBench : CustomDrawElement
         UpdateBench();
     }
 
-    public bool NeedsBackdrop() { return !UsesOwnCanvas(); }
+    private void SyncBenchColors()
+    {
+        blue = PhysicsThemeTokens.CobaltPrimary();
+        yellow = PhysicsThemeTokens.AmberAccent();
+        white = PhysicsThemeTokens.AxisInk();
+        dim = PhysicsThemeTokens.SlateMuted();
+    }
+
+    public bool NeedsBackdrop() { return false; }
     private bool UsesOwnCanvas()
     {
-        return Id == 106 || Id == 114 || Id == 115 || (Id == 103 && Mode == 3) || (Id == 104 && Mode >= 2)
-            || ((Id == 111 || Id == 118) && Mode >= 2);
+        return true;
     }
     public string ModeName() { return modes[Mode]; }
     public void Cycle()
@@ -287,6 +291,7 @@ public class FreeBench : CustomDrawElement
                 B = new BenchAxis("起止反应差", "s", -300, 300, 10, 100);
             }
         }
+        SyncBenchColors();
         if (ownCanvas != UsesOwnCanvas())
         {
             Parts.Source = UsesOwnCanvas() ? "" : "lab" + Id + ".amob";
@@ -636,20 +641,33 @@ public class FreeBench : CustomDrawElement
     }
     private void DrawAxis(DrawingContext dc, BenchAxis axis, float y, uint color, int key)
     {
-        Label(dc, axis.Name + "    " + (Hidden(key) ? "读数已遮挡" : axis.Reading()), 82.0f, y - 32.0f, color);
-        Label(dc, "微调   " + axis.Increment(), 577.0f, y - 32.0f, white);
+        float trackX = 80.0f;
+        float trackW = 640.0f;
+        // Clean warm-paper slider plate rendered ONLY for active axes (no empty dead 2nd rack!)
+        dc.FillRoundedRect(58.0f, y - 38.0f, 684.0f, 70.0f, 9.0f, 9.0f, ParseUtil.ParseColor("#F2FEFDFB"));
+        dc.StrokeRoundedRect(58.0f, y - 38.0f, 684.0f, 70.0f, 9.0f, 9.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.0f);
+        Label(dc, axis.Name + "    " + (Hidden(key) ? "读数已遮挡" : axis.Reading()), 76.0f, y - 31.0f, color);
+        dc.DrawText("步长 " + axis.Increment(), 560.0f, y - 30.0f, 162.0f, 18.0f, "Droid Sans Fallback", 11.5f, dim, HorizontalAlignment.Right, VerticalAlignment.Top);
+        // Track groove + filled bar
+        dc.FillRoundedRect(trackX, y - 3.0f, trackW, 6.0f, 3.0f, 3.0f, ParseUtil.ParseColor("#FFE4DDD0"));
+        float fx = Math.Clampf(axis.X() - trackX, 0.0f, trackW);
+        if (fx > 2.0f) { dc.FillRoundedRect(trackX, y - 3.0f, fx, 6.0f, 3.0f, 3.0f, color); }
         int i = 0;
         while (i <= 50)
         {
-            float x = 80.0f + 12.8f * (float)i;
-            dc.DrawLine(x, y + 6.0f, x, y + (i % 5 == 0 ? 15.0f : 10.0f), white, 1.0f);
+            float x = trackX + 12.8f * (float)i;
+            dc.DrawLine(x, y + 6.0f, x, y + (i % 5 == 0 ? 15.0f : 10.0f), i % 5 == 0 ? white : dim, i % 5 == 0 ? 1.2f : 0.8f);
             if (i % 5 == 0)
             {
                 float value = (float)axis.Low / 1000.0f + (float)(axis.Count * axis.Step) * (float)i / 50000.0f;
-                Label(dc, F(value), x - 9.0f, y + 16.0f, white);
+                Label(dc, F(value), x - 11.0f, y + 16.0f, white);
             }
             i = i + 1;
         }
+        // Tactile thumb knob
+        dc.FillEllipse(axis.X(), y, 10.0f, 10.0f, ParseUtil.ParseColor("#331D9CB5"));
+        dc.FillEllipse(axis.X(), y, 6.5f, 6.5f, color);
+        dc.FillEllipse(axis.X(), y, 2.8f, 2.8f, ParseUtil.ParseColor("#FFFFFFFF"));
     }
     private void Ray(DrawingContext dc, float x, float y, float u, float v, uint color)
     {
@@ -668,15 +686,14 @@ public class FreeBench : CustomDrawElement
     public override void OnRender(DrawingContext dc)
     {
         if (A == null || B == null) { return; }
+        SyncBenchColors();
+        float bw = this.ActualWidth > 200.0f ? this.ActualWidth : 800.0f;
+        float bh = this.ActualHeight > 200.0f ? this.ActualHeight : 480.0f;
+        Wireframe3DApparatus.DrawStudioBench3D(dc, 0.0f, 0.0f, bw, bh, 296.0f);
         float a = A.Value();
         float b = B.Value();
         DrawAxis(dc, A, 350.0f, blue, 1);
         if (AxisActive(2)) { DrawAxis(dc, B, 430.0f, yellow, 2); }
-        if (UsesOwnCanvas())
-        {
-            dc.FillEllipse(A.X(), 350.0f, 6.0f, 6.0f, blue);
-            dc.FillEllipse(B.X(), 430.0f, 6.0f, 6.0f, yellow);
-        }
         if (Id == 115)
         {
             dc.DrawLine(125.0f, 205.0f, 665.0f, 205.0f, dim, 1.0f);
@@ -780,11 +797,15 @@ public class FreeBench : CustomDrawElement
             float objectX = 400.0f - a * 2.6f;
             float imageX = 400.0f + a * 2.6f;
             float toolX = 400.0f + b * 2.6f;
-            dc.DrawLine(400.0f, 65.0f, 400.0f, 270.0f, blue, 4.0f);
+            Wireframe3DApparatus.DrawWirePlane3D(dc, 396.0f, 266.0f, 404.0f, 266.0f, 198.0f, 22.0f, -12.0f,
+                ParseUtil.ParseColor("#385CA8D4"), blue);
             dc.DrawLine(130.0f, 200.0f, 675.0f, 200.0f, dim, 1.0f);
-            dc.FillEllipse(objectX, 165.0f, 9.0f, 23.0f, yellow);
-            dc.DrawLine(imageX, 142.0f, imageX, 187.0f, dim, 3.0f);
-            dc.DrawLine(toolX, 132.0f, toolX, 198.0f, white, 2.0f);
+            Wireframe3DApparatus.DrawWireCylinder3D(dc, objectX, 152.0f, 7.5f, 3.0f, 46.0f, 0.0f, 0u,
+                ParseUtil.ParseColor("#FFF4E4CA"), yellow, Wireframe3DApparatus.HiddenInk());
+            Wireframe3DApparatus.DrawFlame3D(dc, objectX, 149.0f, 0.58f, ParseUtil.ParseColor("#FFEFA038"), ParseUtil.ParseColor("#FFFFF3B0"), 0.0f);
+            Wireframe3DApparatus.DrawDashed(dc, imageX, 142.0f, imageX, 196.0f, dim, 2.2f, 6.0f);
+            Wireframe3DApparatus.DrawWirePlane3D(dc, toolX - 3.0f, 204.0f, toolX + 3.0f, 204.0f, 74.0f, 12.0f, -7.0f,
+                ParseUtil.ParseColor("#66FEFDFB"), white);
             Label(dc, "玻璃板", 374.0f, 40.0f, blue);
             Label(dc, "物体", objectX - 12.0f, 219.0f, yellow);
             Label(dc, Mode == 0 ? "替代物" : "光屏", toolX - 10.0f, 100.0f, white);
@@ -792,19 +813,33 @@ public class FreeBench : CustomDrawElement
         }
         if (Id == 114)
         {
-            dc.DrawLine(130.0f, 226.0f, 350.0f, 226.0f, white, 3.0f);
-            dc.DrawLine(454.0f, 226.0f, 674.0f, 226.0f, white, 3.0f);
-            dc.FillEllipse(240.0f, 210.0f, 93.0f, output * 0.13f, blue);
-            dc.FillEllipse(564.0f, 210.0f, Mode == 0 ? 93.0f + a * 0.13f : 93.0f, aux * 0.13f, blue);
-            Label(dc, "对照盘   " + Round2(output) + " g", 163.0f, 149.0f, white);
-            Label(dc, "实验盘   " + Round2(aux) + " g", 485.0f, 149.0f, yellow);
+            float tilt = Math.Clampf((aux - output) * 0.12f, -10.0f, 10.0f);
+            float rider = Math.Clampf(aux / 100.0f, 0.0f, 1.0f);
+            Wireframe3DApparatus.DrawBalance3D(dc, 402.0f, 272.0f, 0.96f, tilt,
+                "对照盘 " + Round2(output) + " g", "实验盘 " + Round2(aux) + " g", true, rider);
+            float rad = tilt * 0.01745329252f;
+            float lPanX = 402.0f - Math.Cosf(rad) * 104.0f * 0.96f;
+            float lPanY = (272.0f - 22.0f * 0.96f - 98.0f * 0.96f - Math.Sinf(rad) * 104.0f * 0.96f) - 22.0f * 0.96f;
+            float rPanX = 402.0f + Math.Cosf(rad) * 104.0f * 0.96f;
+            float rPanY = (272.0f - 22.0f * 0.96f - 98.0f * 0.96f + Math.Sinf(rad) * 104.0f * 0.96f) - 22.0f * 0.96f;
+            float bh = Math.Clampf(14.0f + output * 0.08f, 14.0f, 34.0f);
+            Wireframe3DApparatus.DrawWireBox3D(dc, lPanX - 18.0f, lPanY - bh, 36.0f, bh, 12.0f,
+                ParseUtil.ParseColor("#66157A8E"), ParseUtil.ParseColor("#44157A8E"), ParseUtil.ParseColor("#880E5868"),
+                blue, Wireframe3DApparatus.HiddenInk());
+            Wireframe3DApparatus.DrawWeight3D(dc, rPanX, rPanY - 1.0f, 24.0f, Math.Clampf(14.0f + aux * 0.08f, 14.0f, 34.0f),
+                Round2(aux) + "g", Wireframe3DApparatus.Ink());
         }
         if (Id == 118 && Mode >= 2)
         {
-            dc.FillEllipse(400.0f, 115.0f, 48.0f, 48.0f, dim);
-            dc.FillEllipse(400.0f, 115.0f, 43.0f, 43.0f, PhysicsThemeTokens.BenchBackground());
+            Wireframe3DApparatus.DrawWireBox3D(dc, 391.0f, 52.0f, 18.0f, 14.0f, 8.0f,
+                Wireframe3DApparatus.MetalFront(), Wireframe3DApparatus.MetalTop(), Wireframe3DApparatus.MetalSide(),
+                Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
+            dc.FillEllipse(400.0f, 115.0f, 50.0f, 50.0f, Wireframe3DApparatus.MetalSide());
+            dc.FillEllipse(400.0f, 115.0f, 45.0f, 45.0f, ParseUtil.ParseColor("#FFFEFDFB"));
+            dc.StrokeEllipse(400.0f, 115.0f, 45.0f, 45.0f, blue, 1.8f);
             float theta = output * 0.10471976f;
             dc.DrawLine(400.0f, 115.0f, 400.0f + Math.Sinf(theta) * 36.0f, 115.0f - Math.Cosf(theta) * 36.0f, yellow, 3.0f);
+            dc.FillEllipse(400.0f, 115.0f, 4.0f, 4.0f, Wireframe3DApparatus.Ink());
             Label(dc, "秒表   " + F(output) + " s", 330.0f, 178.0f, white);
             Label(dc, "平均每次   " + F(aux) + " s", 330.0f, 204.0f, yellow);
         }
@@ -813,29 +848,55 @@ public class FreeBench : CustomDrawElement
             bool bell = Mode == 2;
             if (!bell)
             {
-                float bx = 399.0f + aux * 0.33f;
-                float by = 181.0f - aux * 0.05f;
-                dc.DrawLine(399.0f, 64.0f, bx, by, dim, 1.3f);
-                dc.FillEllipse(bx, by, 5.9f, 5.9f, white);
-                dc.FillEllipse(bx-1.7f, by-1.5f, 2.1f, 2.1f, blue);
+                // 3D Wireframe tuning fork + resonance box + retort stand + ping-pong ball
+                Wireframe3DApparatus.DrawWireBox3D(dc, 256.0f, 208.0f, 118.0f, 52.0f, 26.0f,
+                    ParseUtil.ParseColor("#FFF4E7D3"), ParseUtil.ParseColor("#FFEAD9BE"), ParseUtil.ParseColor("#FFD8C3A3"),
+                    Wireframe3DApparatus.Amber(), Wireframe3DApparatus.HiddenInk());
+                dc.FillEllipse(314.0f, 234.0f, 14.0f, 10.0f, ParseUtil.ParseColor("#33242A30"));
+                Wireframe3DApparatus.DrawWireCylinder3D(dc, 315.0f, 174.0f, 5.0f, 2.0f, 34.0f, 0.0f, 0u,
+                    Wireframe3DApparatus.MetalFront(), Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
+                Wireframe3DApparatus.DrawWireBox3D(dc, 291.0f, 164.0f, 48.0f, 10.0f, 6.0f,
+                    Wireframe3DApparatus.MetalFront(), Wireframe3DApparatus.MetalTop(), Wireframe3DApparatus.MetalSide(),
+                    Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
+                Wireframe3DApparatus.DrawWireBox3D(dc, 291.0f, 68.0f, 9.0f, 96.0f, 6.0f,
+                    Wireframe3DApparatus.MetalFront(), Wireframe3DApparatus.MetalTop(), Wireframe3DApparatus.MetalSide(),
+                    Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
+                Wireframe3DApparatus.DrawWireBox3D(dc, 330.0f, 68.0f, 9.0f, 96.0f, 6.0f,
+                    Wireframe3DApparatus.MetalFront(), Wireframe3DApparatus.MetalTop(), Wireframe3DApparatus.MetalSide(),
+                    Wireframe3DApparatus.Ink(), Wireframe3DApparatus.HiddenInk());
+                Wireframe3DApparatus.DrawRetortStand3D(dc, 476.0f, 272.0f, 52.0f, 62.0f, 399.0f);
+                float bx = 399.0f + aux * 0.42f;
+                float by = 148.0f - aux * 0.14f;
+                dc.DrawLine(399.0f, 62.0f, bx, by, Wireframe3DApparatus.Ink(), 1.3f);
+                Wireframe3DApparatus.DrawWireSphere3D(dc, bx, by, 11.0f, ParseUtil.ParseColor("#FFFBE6C8"), yellow, Wireframe3DApparatus.HiddenInk());
                 if (Mode == 1)
                 {
-                    dc.FillRoundedRect(380.0f, 173.0f, 15.0f, 14.0f, 3.0f, 3.0f, yellow);
-                    Label(dc, "夹住叉臂", 407.0f, 194.0f, yellow);
+                    Wireframe3DApparatus.DrawWireBox3D(dc, 326.0f, 118.0f, 18.0f, 18.0f, 8.0f,
+                        ParseUtil.ParseColor("#99EFA038"), yellow, yellow, yellow, Wireframe3DApparatus.HiddenInk());
+                    Label(dc, "夹住叉臂", 354.0f, 118.0f, yellow);
                 }
                 Label(dc, "轻球只用来指示叉臂是否振动", 226.0f, 21.0f, white);
             }
             else
             {
+                Wireframe3DApparatus.DrawGlassJar3D(dc, 258.0f, 68.0f, 176.0f, 200.0f, 0.0f, 0u, blue, false, false, true);
+                Wireframe3DApparatus.DrawWireBox3D(dc, 308.0f, 226.0f, 76.0f, 14.0f, 10.0f,
+                    ParseUtil.ParseColor("#FFFBE6C8"), ParseUtil.ParseColor("#FFF7DCAA"), ParseUtil.ParseColor("#FFE4C58D"),
+                    yellow, Wireframe3DApparatus.HiddenInk());
+                Wireframe3DApparatus.DrawWireSphere3D(dc, 346.0f, 184.0f, 22.0f,
+                    ParseUtil.ParseColor("#44FFB65E"), yellow, Wireframe3DApparatus.HiddenInk());
+                dc.DrawLine(434.0f, 256.0f, 504.0f, 256.0f, Wireframe3DApparatus.Ink(), 4.0f);
                 Label(dc, "固定电铃激励，只调罩内气压", 226.0f, 21.0f, white);
-                Label(dc, "抽气口", 479.0f, 190.0f, white);
+                Label(dc, "抽气口", 448.0f, 232.0f, white);
             }
-            Label(dc, bell ? "罩内振动" : "叉臂振动", 579.0f, 112.0f, white);
-            Label(dc, bell ? "罩外接收" : "接收信号", 579.0f, 161.0f, white);
-            dc.FillRoundedRect(579.0f, 135.0f, 165.0f, 9.0f, 3.0f, 3.0f, dim);
-            dc.FillRoundedRect(579.0f, 184.0f, 165.0f, 9.0f, 3.0f, 3.0f, dim);
-            if (aux > 0.0f) { dc.FillRoundedRect(579.0f, 135.0f, 1.65f * aux, 9.0f, 3.0f, 3.0f, blue); }
-            if (output > 0.0f) { dc.FillRoundedRect(579.0f, 184.0f, 1.65f * output, 9.0f, 3.0f, 3.0f, yellow); }
+            dc.FillRoundedRect(560.0f, 92.0f, 204.0f, 118.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#F2FEFDFB"));
+            dc.StrokeRoundedRect(560.0f, 92.0f, 204.0f, 118.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.0f);
+            Label(dc, bell ? "罩内振动" : "叉臂振动", 576.0f, 108.0f, white);
+            Label(dc, bell ? "罩外接收" : "接收信号", 576.0f, 158.0f, white);
+            dc.FillRoundedRect(576.0f, 132.0f, 168.0f, 10.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FFE4DDD0"));
+            dc.FillRoundedRect(576.0f, 182.0f, 168.0f, 10.0f, 4.0f, 4.0f, ParseUtil.ParseColor("#FFE4DDD0"));
+            if (aux > 0.0f) { dc.FillRoundedRect(576.0f, 132.0f, 1.68f * aux, 10.0f, 4.0f, 4.0f, blue); }
+            if (output > 0.0f) { dc.FillRoundedRect(576.0f, 182.0f, 1.68f * output, 10.0f, 4.0f, 4.0f, yellow); }
         }
         if (Id == 102)
         {
@@ -1060,22 +1121,25 @@ public class FreeBench : CustomDrawElement
         }
         if (Id == 118 && Mode < 2)
         {
+            uint rulerInk = ParseUtil.ParseColor("#FF1F252B");
             int i = 0;
             while (i <= 150)
             {
                 float x = 100.0f + (float)i * 4.0f;
                 float len = i % 10 == 0 ? 27.0f : (i % 5 == 0 ? 18.0f : 10.0f);
-                dc.DrawLine(x, 140.0f, x, 140.0f + len, PhysicsThemeTokens.BenchBackground(), 1.0f);
-                if (i % 10 == 0) { Label(dc, "" + i / 10, x - 5.0f, 174.0f, PhysicsThemeTokens.BenchBackground()); }
+                dc.DrawLine(x, 140.0f, x, 140.0f + len, rulerInk, 1.0f);
+                if (i % 10 == 0) { Label(dc, "" + i / 10, x - 5.0f, 174.0f, rulerInk); }
                 i = i + 1;
             }
             dc.DrawLine(100.0f + 40.0f * a, 110.0f, 100.0f + 40.0f * output, 110.0f, yellow, 18.0f);
             dc.DrawLine(100.0f + 40.0f * a, 104.0f, 100.0f + 40.0f * output, 104.0f, white, 2.0f);
-            Label(dc, "cm     最小分度 1 mm", 103.0f, 205.0f, PhysicsThemeTokens.BenchBackground());
+            Label(dc, "cm     最小分度 1 mm", 103.0f, 205.0f, rulerInk);
             Label(dc, "拖动左卡口平移物体，右卡口改变长度", 245.0f, 15.0f, white);
         }
         if (Id == 119)
         {
+            Label(dc, ModeName(), 368.0f, 65.0f, white);
+            if (Mode != 0) { dc.DrawLine(400.0f, 90.0f, 400.0f, 124.0f, yellow, 2.0f); }
             Label(dc, "前段  " + Round2(50.0f / a) + " s", 182.0f, 65.0f, blue);
             Label(dc, "后段  " + Round2(50.0f / b) + " s", 505.0f, 65.0f, yellow);
             Label(dc, "0 m", 68.0f, 228.0f, white);

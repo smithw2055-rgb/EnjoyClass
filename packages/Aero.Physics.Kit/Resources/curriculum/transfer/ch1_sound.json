@@ -1,71 +1,276 @@
 {
+  "schemaVersion": "2.0",
   "chapterId": 1,
   "items": [
     {
       "id": "tr_ch1_pitch_loudness_01",
       "targetTag": "M_SOUND_PITCH_LOUDNESS",
-      "prompt": "示波器相同 10 ms 窗口内，波形 A 上下起伏很高但只有 2 个完整波峰，波形 B 上下较矮但包含 6 个完整波峰。哪一段声音听起来更尖细（音调更高）？",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch01_01_wave_features",
+      "examPointId": "phy_ep_01_sound_chars",
+      "diagramSpec": {
+        "kind": "wave_dual",
+        "params": {
+          "freqA": 2,
+          "ampA": 1.0,
+          "freqB": 6,
+          "ampB": 0.45,
+          "windowMs": 10,
+          "labelA": "波形A",
+          "labelB": "波形B"
+        },
+        "caption": "相同 10 ms 窗口内的双通道示波器波形"
+      },
+      "prompt": "如图所示，示波器相同 10 ms 窗口内，波形 A 上下起伏很高但只有 2 个完整波峰，波形 B 上下较矮但包含 6 个完整波峰。哪一段声音听起来更尖细（音调更高）？",
       "options": [
-        { "key": "A", "text": "波形 A，因为波峰上下更高", "outcome": "retrigger_tag", "mathGapId": "math_wave_axes" },
-        { "key": "B", "text": "一样尖细，因为都在 10 ms 窗口内", "outcome": "retrigger_tag", "mathGapId": "math_wave_axes" },
-        { "key": "C", "text": "波形 B，因为单位时间内波峰更密集（频率更高）", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "波形 A，因为波峰上下更高",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_SOUND_PITCH_LOUDNESS",
+          "diagnostic": "混淆了响度与音调：波形起伏高度（振幅）决定响度，不决定音调。",
+          "mathGapId": "math_wave_axes"
+        },
+        {
+          "key": "B",
+          "text": "一样尖细，因为都在 10 ms 窗口内",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_SOUND_PITCH_LOUDNESS",
+          "diagnostic": "忽略了横轴波峰疏密：窗口时长相同只是比较前提，波峰个数不同说明频率不同。",
+          "mathGapId": "math_wave_axes"
+        },
+        {
+          "key": "C",
+          "text": "波形 B，因为单位时间内波峰更密集（频率更高）",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：10 ms 内波形 B 有 6 个波峰（600 Hz），高于波形 A（200 Hz），故音调更高。"
+        },
+        {
+          "key": "D",
+          "text": "无法比较，因为两条波形的振幅不同",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "错误：音调与响度相互独立，比较频率只需数相同时间内的完整波峰数。",
+          "mathGapId": "math_wave_axes"
+        }
       ],
       "explanation": "音调由振动频率决定（看横轴时间窗口内的波峰疏密），响度由振幅决定（看纵轴上下高度）。波形 B 更密所以音调更高，波形 A 更高所以响度更大。"
     },
     {
       "id": "tr_ch1_pitch_bottle_02",
       "targetTag": "M_SOUND_PITCH_LOUDNESS",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch01_01_wave_features",
+      "examPointId": "phy_ep_01_sound_chars",
+      "diagramSpec": null,
       "prompt": "两个相同的玻璃瓶中装有不同高度的水（甲瓶水多、乙瓶水少）。若用嘴对着瓶口吹气发声，和用筷子敲击瓶身发声，音调更高的分别是哪一瓶？",
       "options": [
-        { "key": "A", "text": "吹气时甲瓶音调高，敲击时乙瓶音调高", "outcome": "pass" },
-        { "key": "B", "text": "吹气和敲击都是甲瓶音调更高", "outcome": "retrigger_tag", "mathGapId": "math_wave_axes" },
-        { "key": "C", "text": "吹气时乙瓶音调高，敲击时甲瓶音调高", "outcome": "retrigger_tag", "mathGapId": "math_wave_axes" }
+        {
+          "key": "A",
+          "text": "吹气时甲瓶音调高，敲击时乙瓶音调高",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：吹气振动空气柱（甲短→频率高）；敲击振动瓶和水（乙水少→频率高）。"
+        },
+        {
+          "key": "B",
+          "text": "吹气和敲击都是甲瓶音调更高",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_SOUND_PITCH_LOUDNESS",
+          "diagnostic": "混淆了发声体：敲击时甲瓶水多惯性大、振动慢，音调反而更低。",
+          "mathGapId": "math_wave_axes"
+        },
+        {
+          "key": "C",
+          "text": "吹气时乙瓶音调高，敲击时甲瓶音调高",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "两问因果均弄反：误把空气柱长短与水柱多少对音调的影响颠倒。",
+          "mathGapId": "math_wave_axes"
+        },
+        {
+          "key": "D",
+          "text": "吹气和敲击都是乙瓶音调更高",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_SOUND_PITCH_LOUDNESS",
+          "diagnostic": "忽略了吹气时的主要发声体是瓶内空气柱而非瓶和水。",
+          "mathGapId": "math_wave_axes"
+        }
       ],
       "explanation": "吹气时发声体是瓶内空气柱，甲瓶水多空气柱短、振动频率高故音调高；敲击时发声体是瓶和水，乙瓶水少质量小、振动频率高故音调高。"
     },
     {
       "id": "tr_ch1_speed_loudness_01",
       "targetTag": "M_SOUND_SPEED_LOUDNESS",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch01_02_prop_speed",
+      "examPointId": "phy_ep_01_sound_speed",
+      "diagramSpec": null,
       "prompt": "在 15°C 的安静操场上，小华用力重敲一面大鼓，小明同时在同一位置轻轻敲击另一面同款大鼓。340 m 外的终点裁判员听到的情况是？",
       "options": [
-        { "key": "A", "text": "先听到重敲的鼓声，因为响度大传得更快", "outcome": "retrigger_tag", "mathGapId": "math_ratio_svt" },
-        { "key": "B", "text": "同时听到两声（都在 1.0 s 后到达），只是重敲的听起来更响", "outcome": "pass" },
-        { "key": "C", "text": "轻敲的鼓声先到达，因为振幅小阻力小", "outcome": "retrigger_tag", "mathGapId": "math_ratio_svt" }
+        {
+          "key": "A",
+          "text": "先听到重敲的鼓声，因为响度大传得更快",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_SOUND_SPEED_LOUDNESS",
+          "diagnostic": "典型迷思：误以为响度（振幅）越大声速越快；同温同介质声速不变。",
+          "mathGapId": "math_ratio_svt"
+        },
+        {
+          "key": "B",
+          "text": "同时听到两声（都在 1.0 s 后到达），只是重敲的听起来更响",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：15°C 空气中声速均为 340 m/s，传播 340 m 用时均为 1.0 s，响度只影响振幅大小。"
+        },
+        {
+          "key": "C",
+          "text": "轻敲的鼓声先到达，因为振幅小阻力小",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_SOUND_SPEED_LOUDNESS",
+          "diagnostic": "错误：声波不是抛体，传播速度不受发声振幅影响。",
+          "mathGapId": "math_ratio_svt"
+        },
+        {
+          "key": "D",
+          "text": "重敲鼓声会一直保持原响度传到裁判耳中",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "错误：声音传播距离越远能量越分散，响度会减弱，但声速不变。",
+          "mathGapId": "math_ratio_svt"
+        }
       ],
       "explanation": "声速只与传播介质种类和温度有关，与发声响度（振幅）和音调（频率）无关。15°C 空气中声速均为 340 m/s，走完 340 m 用时均为 t = s/v = 1.0 s。"
     },
     {
       "id": "tr_ch1_speed_pipe_02",
       "targetTag": "M_SOUND_SPEED_LOUDNESS",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch01_02_prop_speed",
+      "examPointId": "phy_ep_01_sound_speed",
+      "diagramSpec": null,
       "prompt": "在一根足够长且灌满水的钢管（铁管）一端重敲一下，另一端耳朵贴近管壁的同学最多能听到几声敲击声？最先到达的是通过哪种介质传播的？",
       "options": [
-        { "key": "A", "text": "3 声，最先到达的是通过钢管管壁传播的声音", "outcome": "pass" },
-        { "key": "B", "text": "1 声，因为三种介质声速相同", "outcome": "retrigger_tag", "mathGapId": "math_ratio_svt" },
-        { "key": "C", "text": "3 声，最先到达的是通过空气传播的声音", "outcome": "retrigger_tag", "mathGapId": "math_ratio_svt" }
+        {
+          "key": "A",
+          "text": "1 声，因为三种介质声速相同",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_SOUND_SPEED_LOUDNESS",
+          "diagnostic": "忽略了不同介质声速差异巨大，固、液、气会形成三个到达时刻。",
+          "mathGapId": "math_ratio_svt"
+        },
+        {
+          "key": "B",
+          "text": "3 声，最先到达的是通过空气传播的声音",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "顺序颠倒：空气声速约 340 m/s 最慢，应最后到达。",
+          "mathGapId": "math_ratio_svt"
+        },
+        {
+          "key": "C",
+          "text": "2 声，因为声音不能在水中传播",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_SOUND_STOP_VIBRATION",
+          "diagnostic": "错误：液体是良好传声介质，水中声速约 1500 m/s。",
+          "mathGapId": "math_ratio_svt"
+        },
+        {
+          "key": "D",
+          "text": "3 声，最先到达的是通过钢管管壁传播的声音",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：一般情况下 v_固 > v_液 > v_气（钢铁约 5200 m/s > 水 1500 m/s > 空气 340 m/s）。"
+        }
       ],
       "explanation": "一般情况下 v_固体 > v_液体 > v_气体（钢铁约 5200 m/s > 水 1500 m/s > 空气 340 m/s），所以铁管传来的声音最先到达，其次是水，最后是空气。"
     },
     {
       "id": "tr_ch1_stop_vibration_01",
       "targetTag": "M_SOUND_STOP_VIBRATION",
+      "difficulty": "basic",
+      "patternId": "phy_pat_ch01_02_prop_speed",
+      "examPointId": "phy_ep_01_sound_prop",
+      "diagramSpec": null,
       "prompt": "敲响音叉后迅速用手捏住叉股使其立即停止振动，下列说法正确的是？",
       "options": [
-        { "key": "A", "text": "音叉停止振动，已经传到远处空气中的声波也会在瞬间凭空消失", "outcome": "retrigger_tag" },
-        { "key": "B", "text": "捏住音叉后，音叉本身仍能继续发出微弱的新声音", "outcome": "retrigger_tag" },
-        { "key": "C", "text": "音叉不再产生新的声波，但此前已进入空气的声波仍会继续向前传播", "outcome": "pass" }
+        {
+          "key": "A",
+          "text": "音叉停止振动，已经传到远处空气中的声波也会在瞬间凭空消失",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_SOUND_STOP_VIBRATION",
+          "diagnostic": "混淆“发声停止”与“传播停止”：已发出的声波会继续向前传播。",
+          "mathGapId": "none"
+        },
+        {
+          "key": "B",
+          "text": "捏住音叉后，音叉本身仍能继续发出微弱的新声音",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_SOUND_STOP_VIBRATION",
+          "diagnostic": "违背声音产生条件：一切正在发声的物体都在振动，振动停则发声停。",
+          "mathGapId": "none"
+        },
+        {
+          "key": "C",
+          "text": "音叉不再产生新的声波，但此前已进入空气的声波仍会继续向前传播",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：发声停止，已发出的声波在空气介质中仍继续以声速传播。"
+        },
+        {
+          "key": "D",
+          "text": "空气中的声波会立即加速散开并变成超声波",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "错误：声速和频率都不会因声源停振而突然改变。",
+          "mathGapId": "none"
+        }
       ],
       "explanation": "发声体振动停止意味着“发声”停止，但已经离开发声体、在空气介质中形成的疏密波会继续以声速传播，直到能量衰减或遇到障碍物反射成回声。"
     },
     {
       "id": "tr_ch1_vacuum_bell_02",
       "targetTag": "M_SOUND_STOP_VIBRATION",
+      "difficulty": "medium",
+      "patternId": "phy_pat_ch01_02_prop_speed",
+      "examPointId": "phy_ep_01_sound_prop",
+      "diagramSpec": null,
       "prompt": "把正在响铃的闹钟放入玻璃罩并持续抽气，听到的铃声越来越小直至几乎听不见。由此科学推理得出的核心结论是？",
       "options": [
-        { "key": "A", "text": "抽气导致闹钟电池没电、停止了振动", "outcome": "retrigger_tag" },
-        { "key": "B", "text": "声音的传播需要介质，真空不能传声", "outcome": "pass" },
-        { "key": "C", "text": "气压越低，声音的传播速度越快", "outcome": "retrigger_tag" }
+        {
+          "key": "A",
+          "text": "抽气导致闹钟电池没电、停止了振动",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "M_SOUND_STOP_VIBRATION",
+          "diagnostic": "错误：实验可观察到铃锤仍在振动，声音变小是因空气介质变稀薄。",
+          "mathGapId": "none"
+        },
+        {
+          "key": "B",
+          "text": "声音的传播需要介质，真空不能传声",
+          "outcome": "pass",
+          "misconceptionTag": "",
+          "diagnostic": "正确：由罩内空气越稀薄声音越弱的实验事实，科学推理得出真空不能传声。"
+        },
+        {
+          "key": "C",
+          "text": "气压越低，声音的传播速度越快",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "LOGIC_REVERSE",
+          "diagnostic": "错误：该实验证明传声依赖介质存在与否，而非气压低声速更快。",
+          "mathGapId": "none"
+        },
+        {
+          "key": "D",
+          "text": "绝对真空可以通过无限抽气直接在普通罩中轻松获得并实测验证",
+          "outcome": "retrigger_tag",
+          "misconceptionTag": "READING_TRAP",
+          "diagnostic": "方法错误：实验室无法抽成绝对真空，因此结论是通过“实验+科学推理”得出的。",
+          "mathGapId": "none"
+        }
       ],
-      "explanation": "玻璃罩内难以抽成绝对真空，但随着罩内空气介质越来越稀薄，听到的声音越来越弱并趋于听不到（0 dB 为人耳听阈，真空无声波），通过实验事实加科学推理得出“真空不能传声”。"
+      "explanation": "玻璃罩内难以抽成绝对真空，但随着罩内空气介质越来越稀薄，听到的声音越来越弱并趋于听不到，通过实验事实加科学推理得出“真空不能传声”。"
     }
   ]
 }

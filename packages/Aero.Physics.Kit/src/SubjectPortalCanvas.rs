@@ -58,23 +58,23 @@ public class SubjectPortalCanvas : CustomDrawElement
 
     private void InitBrushes()
     {
-        _bgNebula = new RadialGradientBrush(0.50f, 0.44f, 0.52f, 0.52f);
-        _bgNebula.AddStop(ParseUtil.ParseColor("#2E163B5A"), 0.0f);
-        _bgNebula.AddStop(ParseUtil.ParseColor("#16112B44"), 0.52f);
-        _bgNebula.AddStop(ParseUtil.ParseColor("#0007131E"), 1.0f);
+        _bgNebula = new RadialGradientBrush(0.50f, 0.44f, 0.56f, 0.56f);
+        _bgNebula.AddStop(ParseUtil.ParseColor("#38EFE4CF"), 0.0f);
+        _bgNebula.AddStop(ParseUtil.ParseColor("#1AE8DFCC"), 0.55f);
+        _bgNebula.AddStop(ParseUtil.ParseColor("#00F6F2E9"), 1.0f);
 
-        _bgCenterGlow = new RadialGradientBrush(0.50f, 0.34f, 0.38f, 0.38f);
-        _bgCenterGlow.AddStop(ParseUtil.ParseColor("#2A1B6684"), 0.0f);
-        _bgCenterGlow.AddStop(ParseUtil.ParseColor("#10143D56"), 0.55f);
-        _bgCenterGlow.AddStop(ParseUtil.ParseColor("#0007131E"), 1.0f);
+        _bgCenterGlow = new RadialGradientBrush(0.50f, 0.36f, 0.40f, 0.40f);
+        _bgCenterGlow.AddStop(ParseUtil.ParseColor("#26D9EEF4"), 0.0f);
+        _bgCenterGlow.AddStop(ParseUtil.ParseColor("#12E8E2F4"), 0.55f);
+        _bgCenterGlow.AddStop(ParseUtil.ParseColor("#00F6F2E9"), 1.0f);
 
         _ctaGrad = new LinearGradientBrush(0.0f, 0.0f, 1.0f, 1.0f);
-        _ctaGrad.AddStop(ParseUtil.ParseColor("#FF4CE4FF"), 0.0f);
-        _ctaGrad.AddStop(ParseUtil.ParseColor("#FF25BFE2"), 1.0f);
+        _ctaGrad.AddStop(ParseUtil.ParseColor("#FF20A4BD"), 0.0f);
+        _ctaGrad.AddStop(ParseUtil.ParseColor("#FF168399"), 1.0f);
 
         _glassCardGrad = new LinearGradientBrush(0.0f, 0.0f, 0.0f, 1.0f);
-        _glassCardGrad.AddStop(ParseUtil.ParseColor("#F0152B40"), 0.0f);
-        _glassCardGrad.AddStop(ParseUtil.ParseColor("#F00C1C2D"), 1.0f);
+        _glassCardGrad.AddStop(ParseUtil.ParseColor("#FCFEFDFB"), 0.0f);
+        _glassCardGrad.AddStop(ParseUtil.ParseColor("#FAF9F5EC"), 1.0f);
 
         _haloBrushes = new RadialGradientBrush[6];
         _discBrushes = new RadialGradientBrush[6];
@@ -84,72 +84,72 @@ public class SubjectPortalCanvas : CustomDrawElement
             RadialGradientBrush hb = new RadialGradientBrush(0.50f, 0.50f, 0.50f, 0.50f);
             if (i == 0)
             {
-                hb.AddStop(ParseUtil.ParseColor("#68438BFF"), 0.0f);
-                hb.AddStop(ParseUtil.ParseColor("#30438BFF"), 0.45f);
-                hb.AddStop(ParseUtil.ParseColor("#00438BFF"), 1.0f);
+                hb.AddStop(ParseUtil.ParseColor("#3A24B5D8"), 0.0f);
+                hb.AddStop(ParseUtil.ParseColor("#1824B5D8"), 0.50f);
+                hb.AddStop(ParseUtil.ParseColor("#0024B5D8"), 1.0f);
             }
             else if (i == 1)
             {
-                hb.AddStop(ParseUtil.ParseColor("#8838E2FF"), 0.0f);
-                hb.AddStop(ParseUtil.ParseColor("#3C38E2FF"), 0.48f);
-                hb.AddStop(ParseUtil.ParseColor("#0038E2FF"), 1.0f);
+                hb.AddStop(ParseUtil.ParseColor("#441D9CB5"), 0.0f);
+                hb.AddStop(ParseUtil.ParseColor("#1E1D9CB5"), 0.50f);
+                hb.AddStop(ParseUtil.ParseColor("#001D9CB5"), 1.0f);
             }
             else if (i == 2)
             {
-                hb.AddStop(ParseUtil.ParseColor("#68B26BFF"), 0.0f);
-                hb.AddStop(ParseUtil.ParseColor("#2EB26BFF"), 0.45f);
-                hb.AddStop(ParseUtil.ParseColor("#00B26BFF"), 1.0f);
+                hb.AddStop(ParseUtil.ParseColor("#3E8C6CE4"), 0.0f);
+                hb.AddStop(ParseUtil.ParseColor("#1A8C6CE4"), 0.50f);
+                hb.AddStop(ParseUtil.ParseColor("#008C6CE4"), 1.0f);
             }
             else if (i == 3)
             {
-                hb.AddStop(ParseUtil.ParseColor("#682BE0B8"), 0.0f);
-                hb.AddStop(ParseUtil.ParseColor("#2E2BE0B8"), 0.45f);
-                hb.AddStop(ParseUtil.ParseColor("#002BE0B8"), 1.0f);
+                hb.AddStop(ParseUtil.ParseColor("#3424AD7A"), 0.0f);
+                hb.AddStop(ParseUtil.ParseColor("#1624AD7A"), 0.50f);
+                hb.AddStop(ParseUtil.ParseColor("#0024AD7A"), 1.0f);
             }
             else if (i == 4)
             {
-                hb.AddStop(ParseUtil.ParseColor("#70FFB84D"), 0.0f);
-                hb.AddStop(ParseUtil.ParseColor("#32FFB84D"), 0.45f);
-                hb.AddStop(ParseUtil.ParseColor("#00FFB84D"), 1.0f);
+                hb.AddStop(ParseUtil.ParseColor("#38EFA038"), 0.0f);
+                hb.AddStop(ParseUtil.ParseColor("#18EFA038"), 0.50f);
+                hb.AddStop(ParseUtil.ParseColor("#00EFA038"), 1.0f);
             }
             else
             {
-                hb.AddStop(ParseUtil.ParseColor("#687A7DFF"), 0.0f);
-                hb.AddStop(ParseUtil.ParseColor("#2E7A7DFF"), 0.45f);
-                hb.AddStop(ParseUtil.ParseColor("#007A7DFF"), 1.0f);
+                hb.AddStop(ParseUtil.ParseColor("#345B76C8"), 0.0f);
+                hb.AddStop(ParseUtil.ParseColor("#165B76C8"), 0.50f);
+                hb.AddStop(ParseUtil.ParseColor("#005B76C8"), 1.0f);
             }
             _haloBrushes[i] = hb;
 
-            RadialGradientBrush db = new RadialGradientBrush(0.50f, 0.36f, 0.62f, 0.62f);
+            RadialGradientBrush db = new RadialGradientBrush(0.50f, 0.32f, 0.65f, 0.65f);
             if (i == 0)
             {
-                db.AddStop(ParseUtil.ParseColor("#FF193C6E"), 0.0f);
-                db.AddStop(ParseUtil.ParseColor("#FF0B1C38"), 1.0f);
+                db.AddStop(ParseUtil.ParseColor("#FFFFFFFF"), 0.0f);
+                db.AddStop(ParseUtil.ParseColor("#FFEBF7FA"), 1.0f);
             }
             else if (i == 1)
             {
-                db.AddStop(ParseUtil.ParseColor("#FF17516E"), 0.0f);
-                db.AddStop(ParseUtil.ParseColor("#FF092234"), 1.0f);
+                db.AddStop(ParseUtil.ParseColor("#FFFFFFFF"), 0.0f);
+                db.AddStop(ParseUtil.ParseColor("#FFE6F4F7"), 1.0f);
             }
             else if (i == 2)
             {
-                db.AddStop(ParseUtil.ParseColor("#FF3B2163"), 0.0f);
-                db.AddStop(ParseUtil.ParseColor("#FF180E2E"), 1.0f);
+                db.AddStop(ParseUtil.ParseColor("#FFFFFFFF"), 0.0f);
+                db.AddStop(ParseUtil.ParseColor("#FFF1ECFA"), 1.0f);
             }
             else if (i == 3)
             {
-                db.AddStop(ParseUtil.ParseColor("#FF114746"), 0.0f);
-                db.AddStop(ParseUtil.ParseColor("#FF092226"), 1.0f);
+                db.AddStop(ParseUtil.ParseColor("#FFFFFFFF"), 0.0f);
+                db.AddStop(ParseUtil.ParseColor("#FFE8F6F0"), 1.0f);
             }
             else if (i == 4)
             {
-                db.AddStop(ParseUtil.ParseColor("#FF4A3316"), 0.0f);
-                db.AddStop(ParseUtil.ParseColor("#FF20150A"), 1.0f);
+                db.AddStop(ParseUtil.ParseColor("#FFFFFFFF"), 0.0f);
+                db.AddStop(ParseUtil.ParseColor("#FFFBF1E3"), 1.0f);
             }
             else
             {
-                db.AddStop(ParseUtil.ParseColor("#FF272B66"), 0.0f);
-                db.AddStop(ParseUtil.ParseColor("#FF111334"), 1.0f);
+                db.AddStop(ParseUtil.ParseColor("#FFFFFFFF"), 0.0f);
+                db.AddStop(ParseUtil.ParseColor("#FFECEFF9"), 1.0f);
             }
             _discBrushes[i] = db;
             i = i + 1;
@@ -289,10 +289,10 @@ public class SubjectPortalCanvas : CustomDrawElement
             e.Handled = true;
             return;
         }
-        if (HitTestPopover(lx, ly) && HoveredIndex == 1)
+        if (HitTestPopover(lx, ly) && HoveredIndex >= 0 && HoveredIndex <= 2)
         {
             var pcb = OnSubjectSelected;
-            if (pcb != null) { pcb(1); }
+            if (pcb != null) { pcb(HoveredIndex); }
             e.Handled = true;
             return;
         }
@@ -353,22 +353,22 @@ public class SubjectPortalCanvas : CustomDrawElement
 
     private uint SubjectColor(int idx)
     {
-        if (idx == 0) { return ParseUtil.ParseColor("#FF438BFF"); }
-        if (idx == 1) { return ParseUtil.ParseColor("#FF38E2FF"); }
-        if (idx == 2) { return ParseUtil.ParseColor("#FFB26BFF"); }
-        if (idx == 3) { return ParseUtil.ParseColor("#FF2BE0B8"); }
-        if (idx == 4) { return ParseUtil.ParseColor("#FFFFB84D"); }
-        return ParseUtil.ParseColor("#FF7A7DFF");
+        if (idx == 0) { return ParseUtil.ParseColor("#FF24B5D8"); }
+        if (idx == 1) { return ParseUtil.ParseColor("#FF1D9CB5"); }
+        if (idx == 2) { return ParseUtil.ParseColor("#FF8C6CE4"); }
+        if (idx == 3) { return ParseUtil.ParseColor("#FF24AD7A"); }
+        if (idx == 4) { return ParseUtil.ParseColor("#FFEFA038"); }
+        return ParseUtil.ParseColor("#FF5B76C8");
     }
 
     private uint SubjectRimHi(int idx)
     {
-        if (idx == 0) { return ParseUtil.ParseColor("#FF9CC5FF"); }
-        if (idx == 1) { return ParseUtil.ParseColor("#FFB6F7FF"); }
-        if (idx == 2) { return ParseUtil.ParseColor("#FFE0BEFF"); }
-        if (idx == 3) { return ParseUtil.ParseColor("#FF9AF7E3"); }
-        if (idx == 4) { return ParseUtil.ParseColor("#FFFFE0AB"); }
-        return ParseUtil.ParseColor("#FFC8CAFF");
+        if (idx == 0) { return ParseUtil.ParseColor("#FF1589A8"); }
+        if (idx == 1) { return ParseUtil.ParseColor("#FF157A8E"); }
+        if (idx == 2) { return ParseUtil.ParseColor("#FF6847C4"); }
+        if (idx == 3) { return ParseUtil.ParseColor("#FF1A845C"); }
+        if (idx == 4) { return ParseUtil.ParseColor("#FFC87518"); }
+        return ParseUtil.ParseColor("#FF4359A8");
     }
 
     private string SubjectTitle(int idx)
@@ -509,35 +509,36 @@ public class SubjectPortalCanvas : CustomDrawElement
         _popX = px; _popY = py; _popW = pw; _popH = ph; _popVisible = true;
 
         uint accent = SubjectColor(idx);
-        uint trackBg = ParseUtil.ParseColor("#FF193147");
-        uint ink = ParseUtil.ParseColor("#FFEAF6FF");
-        uint muted = ParseUtil.ParseColor("#FF95AFC6");
-        uint teal = ParseUtil.ParseColor("#FF3FE0C0");
-        uint amber = ParseUtil.ParseColor("#FFFFB65E");
-        uint redSoft = ParseUtil.ParseColor("#FFEF6D6D");
+        uint trackBg = ParseUtil.ParseColor("#FFE8E1D4");
+        uint ink = ParseUtil.ParseColor("#FF1F252B");
+        uint muted = ParseUtil.ParseColor("#FF68707A");
+        uint teal = ParseUtil.ParseColor("#FF157A8E");
+        uint amber = ParseUtil.ParseColor("#FFC8721A");
+        uint redSoft = ParseUtil.ParseColor("#FFB63B32");
 
-        // Soft shadow + smooth glass gradient card
-        dc.FillRoundedRect(px + 2.0f, py + 7.0f, pw, ph, 14.0f, 14.0f, ParseUtil.ParseColor("#8802070E"));
+        // Soft shadow + warm elevated paper card
+        dc.FillRoundedRect(px + 2.0f, py + 7.0f, pw, ph, 14.0f, 14.0f, ParseUtil.ParseColor("#1A2C261F"));
         dc.FillRoundedRect(px, py, pw, ph, 14.0f, 14.0f, _glassCardGrad);
-        dc.StrokeRoundedRect(px, py, pw, ph, 14.0f, 14.0f, ParseUtil.ParseColor("#BB62C0E0"), 1.3f);
-        dc.DrawLine(px + 18.0f, py + 1.2f, px + pw - 18.0f, py + 1.2f, ParseUtil.ParseColor("#44FFFFFF"), 1.0f);
+        dc.StrokeRoundedRect(px, py, pw, ph, 14.0f, 14.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.3f);
+        dc.DrawLine(px + 18.0f, py + 1.2f, px + pw - 18.0f, py + 1.2f, ParseUtil.ParseColor("#88FFFFFF"), 1.0f);
 
         // Triangular speech-bubble notch
         float notchY = Math.Clampf(ey, py + 38.0f, py + ph - 38.0f);
         if (placeLeft)
         {
-            dc.DrawPath("M 0 0 L 100 50 L 0 100 Z", px + pw - 1.0f, notchY - 9.0f, 12.0f, 18.0f, ParseUtil.ParseColor("#F0122437"), ParseUtil.ParseColor("#BB62C0E0"), 1.3f);
-            dc.DrawLine(px + pw - 0.5f, notchY - 7.5f, px + pw - 0.5f, notchY + 7.5f, ParseUtil.ParseColor("#F0122437"), 2.5f);
+            dc.DrawPath("M 0 0 L 100 50 L 0 100 Z", px + pw - 1.0f, notchY - 9.0f, 12.0f, 18.0f, ParseUtil.ParseColor("#FFFEFDFB"), ParseUtil.ParseColor("#FFD8D1C4"), 1.3f);
+            dc.DrawLine(px + pw - 0.5f, notchY - 7.5f, px + pw - 0.5f, notchY + 7.5f, ParseUtil.ParseColor("#FFFEFDFB"), 2.5f);
         }
         else
         {
-            dc.DrawPath("M 100 0 L 0 50 L 100 100 Z", px - 11.0f, notchY - 9.0f, 12.0f, 18.0f, ParseUtil.ParseColor("#F0122437"), ParseUtil.ParseColor("#BB62C0E0"), 1.3f);
-            dc.DrawLine(px + 0.5f, notchY - 7.5f, px + 0.5f, notchY + 7.5f, ParseUtil.ParseColor("#F0122437"), 2.5f);
+            dc.DrawPath("M 100 0 L 0 50 L 100 100 Z", px - 11.0f, notchY - 9.0f, 12.0f, 18.0f, ParseUtil.ParseColor("#FFFEFDFB"), ParseUtil.ParseColor("#FFD8D1C4"), 1.3f);
+            dc.DrawLine(px + 0.5f, notchY - 7.5f, px + 0.5f, notchY + 7.5f, ParseUtil.ParseColor("#FFFEFDFB"), 2.5f);
         }
 
         if (idx == 1)
         {
-            int totalDone = PhysicsG8APassed + PhysicsG8BPassed;
+            int totalDone = PhysicsG8APassed + PhysicsG8BPassed + MathG8APassed + MathG8BPassed + ChemG9APassed + ChemG9BPassed;
+        float allFrac = (float)totalDone / 114.0f;
             int pct = (int)((float)totalDone * 100.0f / 43.0f + 0.5f);
 
             DrawMiniBookIcon(dc, px + 16.0f, py + 16.0f, accent);
@@ -604,8 +605,8 @@ public class SubjectPortalCanvas : CustomDrawElement
             float btnY = py + ph - 44.0f;
             dc.FillRoundedRect(px + 14.0f, btnY, pw - 28.0f, 32.0f, 8.0f, 8.0f, _ctaGrad);
             dc.StrokeRoundedRect(px + 14.0f, btnY, pw - 28.0f, 32.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#AAFFFFFF"), 1.0f);
-            DrawTextMid(dc, "点击进入物理知识树", px + 14.0f, btnY, pw - 52.0f, 32.0f, "Droid Sans Fallback", 13.0f, ParseUtil.ParseColor("#FF061B29"), HorizontalAlignment.Center);
-            DrawArrowRightIcon(dc, px + pw - 56.0f, btnY + 9.5f, 13.0f, ParseUtil.ParseColor("#FF061B29"), 2.0f);
+            DrawTextMid(dc, "打开物理课本架", px + 14.0f, btnY, pw - 52.0f, 32.0f, "Droid Sans Fallback", 13.0f, ParseUtil.ParseColor("#FFFFFFFF"), HorizontalAlignment.Center);
+            DrawArrowRightIcon(dc, px + pw - 56.0f, btnY + 9.5f, 13.0f, ParseUtil.ParseColor("#FFFFFFFF"), 2.0f);
             return;
         }
 
@@ -651,8 +652,8 @@ public class SubjectPortalCanvas : CustomDrawElement
             float btnY = py + ph - 44.0f;
             dc.FillRoundedRect(px + 14.0f, btnY, pw - 28.0f, 32.0f, 8.0f, 8.0f, _ctaGrad);
             dc.StrokeRoundedRect(px + 14.0f, btnY, pw - 28.0f, 32.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#AAFFFFFF"), 1.0f);
-            DrawTextMid(dc, "点击进入初中数学教练台", px + 14.0f, btnY, pw - 52.0f, 32.0f, "Droid Sans Fallback", 13.0f, ParseUtil.ParseColor("#FF061B29"), HorizontalAlignment.Center);
-            DrawArrowRightIcon(dc, px + pw - 56.0f, btnY + 9.5f, 13.0f, ParseUtil.ParseColor("#FF061B29"), 2.0f);
+            DrawTextMid(dc, "打开数学课本架", px + 14.0f, btnY, pw - 52.0f, 32.0f, "Droid Sans Fallback", 13.0f, ParseUtil.ParseColor("#FFFFFFFF"), HorizontalAlignment.Center);
+            DrawArrowRightIcon(dc, px + pw - 56.0f, btnY + 9.5f, 13.0f, ParseUtil.ParseColor("#FFFFFFFF"), 2.0f);
             return;
         }
 
@@ -698,8 +699,8 @@ public class SubjectPortalCanvas : CustomDrawElement
             float btnY = py + ph - 44.0f;
             dc.FillRoundedRect(px + 14.0f, btnY, pw - 28.0f, 32.0f, 8.0f, 8.0f, _ctaGrad);
             dc.StrokeRoundedRect(px + 14.0f, btnY, pw - 28.0f, 32.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#AAFFFFFF"), 1.0f);
-            DrawTextMid(dc, "点击进入初中化学研学台", px + 14.0f, btnY, pw - 52.0f, 32.0f, "Droid Sans Fallback", 13.0f, ParseUtil.ParseColor("#FF061B29"), HorizontalAlignment.Center);
-            DrawArrowRightIcon(dc, px + pw - 56.0f, btnY + 9.5f, 13.0f, ParseUtil.ParseColor("#FF061B29"), 2.0f);
+            DrawTextMid(dc, "打开化学课本架", px + 14.0f, btnY, pw - 52.0f, 32.0f, "Droid Sans Fallback", 13.0f, ParseUtil.ParseColor("#FFFFFFFF"), HorizontalAlignment.Center);
+            DrawArrowRightIcon(dc, px + pw - 56.0f, btnY + 9.5f, 13.0f, ParseUtil.ParseColor("#FFFFFFFF"), 2.0f);
             return;
         }
 
@@ -712,14 +713,14 @@ public class SubjectPortalCanvas : CustomDrawElement
         DrawTextMid(dc, "江苏初中同步教材规划", px + 16.0f, py + 42.0f, pw - 32.0f, 20.0f, "Droid Sans Fallback", 11.8f, ink, HorizontalAlignment.Left);
         dc.DrawText(subDesc, px + 16.0f, py + 68.0f, pw - 32.0f, 36.0f, "Droid Sans Fallback", 11.2f, muted, HorizontalAlignment.Left, VerticalAlignment.Top);
         dc.FillRoundedRect(px + 16.0f, py + 114.0f, pw - 32.0f, 5.5f, 2.75f, 2.75f, trackBg);
-        DrawTextMid(dc, "当前学习进度：0%（学科知识树即将开放）", px + 16.0f, py + 126.0f, pw - 32.0f, 20.0f, "Droid Sans Fallback", 11.0f, muted, HorizontalAlignment.Left);
-        DrawTextMid(dc, "提示：请点击中央「物理」进入已上线知识树", px + 16.0f, py + 152.0f, pw - 32.0f, 20.0f, "Droid Sans Fallback", 11.2f, ParseUtil.ParseColor("#FF38E2FF"), HorizontalAlignment.Left);
+        DrawTextMid(dc, "当前学习进度：0%（学科课本架即将开放）", px + 16.0f, py + 126.0f, pw - 32.0f, 20.0f, "Droid Sans Fallback", 11.0f, muted, HorizontalAlignment.Left);
+        DrawTextMid(dc, "提示：请点击「数学 / 物理 / 化学」进入已上线课程", px + 16.0f, py + 152.0f, pw - 32.0f, 20.0f, "Droid Sans Fallback", 11.0f, teal, HorizontalAlignment.Left);
     }
 
     private void DrawConstellationDots(DrawingContext dc, float w, float h)
     {
-        uint dotCol = ParseUtil.ParseColor("#555F89AA");
-        uint lineCol = ParseUtil.ParseColor("#20456E8E");
+        uint dotCol = ParseUtil.ParseColor("#88A9A091");
+        uint lineCol = ParseUtil.ParseColor("#44C9C0B0");
         float lx0 = w * 0.09f; float ly0 = h * 0.25f;
         float lx1 = w * 0.14f; float ly1 = h * 0.16f;
         float lx2 = w * 0.06f; float ly2 = h * 0.56f;
@@ -767,15 +768,15 @@ public class SubjectPortalCanvas : CustomDrawElement
         ComputeLayout(w, h);
         _popVisible = false;
 
-        uint bg = ParseUtil.ParseColor("#FF07131E");
-        uint grid = ParseUtil.ParseColor("#FF0F2234");
-        uint orbit = ParseUtil.ParseColor("#38345978");
-        uint ink = ParseUtil.ParseColor("#FFEAF6FF");
-        uint muted = ParseUtil.ParseColor("#FF8DA6BE");
-        uint cyan = ParseUtil.ParseColor("#FF38E2FF");
-        uint track = ParseUtil.ParseColor("#FF183046");
+        uint bg = ParseUtil.ParseColor("#FFF6F2E9");
+        uint grid = ParseUtil.ParseColor("#FFECE6D9");
+        uint orbit = ParseUtil.ParseColor("#55BFB7A7");
+        uint ink = ParseUtil.ParseColor("#FF1F252B");
+        uint muted = ParseUtil.ParseColor("#FF68707A");
+        uint cyan = ParseUtil.ParseColor("#FF1D9CB5");
+        uint track = ParseUtil.ParseColor("#FFE5DED1");
 
-        // 1. Deep blueprint background + silky-smooth RadialGradientBrush nebula bloom
+        // 1. Warm editorial paper background + soft ivory/pastel radial glow
         dc.FillRect(0.0f, 0.0f, w, h, bg);
         dc.FillRect(0.0f, 0.0f, w, h, _bgNebula);
         dc.FillRect(0.0f, 0.0f, w, h, _bgCenterGlow);
@@ -785,18 +786,18 @@ public class SubjectPortalCanvas : CustomDrawElement
         float gy = 46.0f;
         while (gy < h) { dc.DrawLine(0.0f, gy, w, gy, grid, 0.65f); gy = gy + 46.0f; }
 
-        // 2. Constellation lattice + smooth double orbital rings
+        // 2. Subtle paper-sketch lattice + double orbital rings
         float midX = w * 0.50f;
         float midY = h * 0.49f;
         DrawConstellationDots(dc, w, h);
         dc.StrokeEllipse(midX, midY, w * 0.39f, h * 0.22f, orbit, 1.3f);
-        dc.StrokeEllipse(midX, midY + 4.0f, w * 0.22f, h * 0.14f, ParseUtil.ParseColor("#262E5270"), 1.0f);
+        dc.StrokeEllipse(midX, midY + 4.0f, w * 0.22f, h * 0.14f, ParseUtil.ParseColor("#38CFC7B8"), 1.0f);
         dc.DrawLine(_cx[0], _cy[0], _cx[1], _cy[1], orbit, 1.0f);
         dc.DrawLine(_cx[1], _cy[1], _cx[2], _cy[2], orbit, 1.0f);
-        dc.DrawLine(_cx[0], _cy[0], _cx[4], _cy[4], ParseUtil.ParseColor("#2A3A5E7A"), 1.0f);
-        dc.DrawLine(_cx[2], _cy[2], _cx[4], _cy[4], ParseUtil.ParseColor("#2A3A5E7A"), 1.0f);
-        dc.DrawLine(_cx[1], _cy[1], _cx[3], _cy[3], ParseUtil.ParseColor("#243A5E7A"), 1.0f);
-        dc.DrawLine(_cx[1], _cy[1], _cx[5], _cy[5], ParseUtil.ParseColor("#243A5E7A"), 1.0f);
+        dc.DrawLine(_cx[0], _cy[0], _cx[4], _cy[4], ParseUtil.ParseColor("#3CC5BDAD"), 1.0f);
+        dc.DrawLine(_cx[2], _cy[2], _cx[4], _cy[4], ParseUtil.ParseColor("#3CC5BDAD"), 1.0f);
+        dc.DrawLine(_cx[1], _cy[1], _cx[3], _cy[3], ParseUtil.ParseColor("#35C5BDAD"), 1.0f);
+        dc.DrawLine(_cx[1], _cy[1], _cx[5], _cy[5], ParseUtil.ParseColor("#35C5BDAD"), 1.0f);
 
         // 3. Six Layered Luminous Glass Subject Portals (RadialGradientBrush blooms + MTSDF arcs)
         float physFrac = (float)(PhysicsG8APassed + PhysicsG8BPassed) / 43.0f;
@@ -807,8 +808,8 @@ public class SubjectPortalCanvas : CustomDrawElement
             float cy = _cy[i];
             bool isHover = (i == HoveredIndex);
             bool isHero = (i == 1);
-            uint col = SubjectColor(i);
-            uint hi = SubjectRimHi(i);
+            uint col = i >= 3 ? ParseUtil.ParseColor("#FF90969A") : SubjectColor(i);
+            uint hi = i >= 3 ? ParseUtil.ParseColor("#FFB9BEC0") : SubjectRimHi(i);
             float pulse = (isHover || isHero) ? (Math.Sinf(_animTime * 2.4f + (float)i) * 3.0f) : 0.0f;
             float r = _emblemR + (isHero ? 5.0f : 0.0f) + (isHover ? 4.0f : 0.0f);
 
@@ -846,36 +847,37 @@ public class SubjectPortalCanvas : CustomDrawElement
 
             DrawSubjectIcon(dc, i, cx, cy, r, col, hi);
 
-            // Clean centered single-line label beneath portal
-            DrawTextMid(dc, SubjectTitle(i), cx - 96.0f, cy + r + 18.0f, 192.0f, 24.0f, "Droid Sans Fallback", isHover || isHero ? 15.5f : 14.5f, isHero || isHover ? ink : hi, HorizontalAlignment.Center);
+            // Clean centered single-line label beneath paper medallion
+            DrawTextMid(dc, SubjectTitle(i) + (i >= 3 ? " · 规划中" : ""), cx - 96.0f, cy + r + 18.0f, 192.0f, 24.0f, "Droid Sans Fallback", isHover || isHero ? 15.5f : 14.5f, isHero || isHover ? ink : ParseUtil.ParseColor("#FF464E56"), HorizontalAlignment.Center);
 
             i = i + 1;
         }
 
-        // 4. Bottom Floating Resume Glass Capsule (vertically centered!)
-        int totalDone = PhysicsG8APassed + PhysicsG8BPassed;
-        int pctAll = (int)(physFrac * 100.0f + 0.5f);
-        dc.FillRoundedRect(_resumeX + 2.0f, _resumeY + 5.0f, _resumeW, _resumeH, 14.0f, 14.0f, ParseUtil.ParseColor("#88020810"));
-        dc.FillRoundedRect(_resumeX, _resumeY, _resumeW, _resumeH, 14.0f, 14.0f, _hoverResume ? ParseUtil.ParseColor("#E4162E44") : ParseUtil.ParseColor("#DC0E1F30"));
-        dc.StrokeRoundedRect(_resumeX, _resumeY, _resumeW, _resumeH, 14.0f, 14.0f, _hoverResume ? cyan : ParseUtil.ParseColor("#FF2A4A66"), _hoverResume ? 1.5f : 1.0f);
+        // 4. Bottom Floating Resume Warm Paper Capsule (vertically centered!)
+        int totalDone = PhysicsG8APassed + PhysicsG8BPassed + MathG8APassed + MathG8BPassed + ChemG9APassed + ChemG9BPassed;
+        float allFrac = (float)totalDone / 114.0f;
+        int pctAll = (int)(allFrac * 100.0f + 0.5f);
+        dc.FillRoundedRect(_resumeX + 2.0f, _resumeY + 5.0f, _resumeW, _resumeH, 14.0f, 14.0f, ParseUtil.ParseColor("#1A2C261F"));
+        dc.FillRoundedRect(_resumeX, _resumeY, _resumeW, _resumeH, 14.0f, 14.0f, _hoverResume ? ParseUtil.ParseColor("#FFFEFDFB") : ParseUtil.ParseColor("#F5FCFBF7"));
+        dc.StrokeRoundedRect(_resumeX, _resumeY, _resumeW, _resumeH, 14.0f, 14.0f, _hoverResume ? cyan : ParseUtil.ParseColor("#FFD8D1C4"), _hoverResume ? 1.5f : 1.15f);
 
         DrawMiniBookIcon(dc, _resumeX + 22.0f, _resumeY + 20.0f, cyan);
         DrawTextMid(dc, "最近学习：" + RecentTitle, _resumeX + 46.0f, _resumeY, _resumeW - 310.0f, _resumeH, "Droid Sans Fallback", 14.0f, ink, HorizontalAlignment.Left);
 
         float pBarX = _resumeX + _resumeW - 252.0f;
-        DrawTextMid(dc, "当前学习进度：" + pctAll + "%", pBarX, _resumeY + 9.0f, 118.0f, 18.0f, "Droid Sans Fallback", 11.2f, muted, HorizontalAlignment.Left);
+        DrawTextMid(dc, "三科总进度 " + pctAll + "%", pBarX, _resumeY + 9.0f, 118.0f, 18.0f, "Droid Sans Fallback", 11.2f, muted, HorizontalAlignment.Left);
         dc.FillRoundedRect(pBarX, _resumeY + 31.0f, 110.0f, 6.0f, 3.0f, 3.0f, track);
         if (totalDone > 0)
         {
-            dc.FillRoundedRect(pBarX, _resumeY + 31.0f, 110.0f * physFrac, 6.0f, 3.0f, 3.0f, cyan);
+            dc.FillRoundedRect(pBarX, _resumeY + 31.0f, 110.0f * allFrac, 6.0f, 3.0f, 3.0f, cyan);
         }
 
         float btnX = _resumeX + _resumeW - 122.0f;
         float btnY = _resumeY + 11.0f;
         dc.FillRoundedRect(btnX, btnY, 106.0f, 32.0f, 8.0f, 8.0f, _ctaGrad);
         dc.StrokeRoundedRect(btnX, btnY, 106.0f, 32.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#AAFFFFFF"), 1.0f);
-        dc.DrawPath("M 20 15 L 85 50 L 20 85 Z", btnX + 14.0f, btnY + 10.0f, 10.0f, 12.0f, ParseUtil.ParseColor("#FF061B29"), ParseUtil.ParseColor("#FF061B29"), 0.8f);
-        DrawTextMid(dc, "继续学习", btnX + 26.0f, btnY, 72.0f, 32.0f, "Droid Sans Fallback", 13.0f, ParseUtil.ParseColor("#FF061B29"), HorizontalAlignment.Center);
+        dc.DrawPath("M 20 15 L 85 50 L 20 85 Z", btnX + 14.0f, btnY + 10.0f, 10.0f, 12.0f, ParseUtil.ParseColor("#FFFFFFFF"), ParseUtil.ParseColor("#FFFFFFFF"), 0.8f);
+        DrawTextMid(dc, "继续学习", btnX + 26.0f, btnY, 72.0f, 32.0f, "Droid Sans Fallback", 13.0f, ParseUtil.ParseColor("#FFFFFFFF"), HorizontalAlignment.Center);
 
         if (HoveredIndex >= 0 && HoveredIndex < 6)
         {

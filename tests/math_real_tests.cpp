@@ -50,9 +50,9 @@ int main() {
     CHECK(!engine.DispatchAction({420, "range", "submit_slot", 0.0, "52.35 < m <= 52.45"}, &misc).accepted);
     CHECK(engine.DispatchAction({430, "range", "submit_slot", 0.0, "52.35 <= m < 52.45"}, &misc).accepted);
 
-    // MODEL-M04 non-negativity + simplified radical ±2√2
+    // MODEL-M04 non-negativity + G8A accepts both unsimplified ±√8 and simplified ±2√2
     CHECK(engine.SelectCoach("MODEL-M04"));
-    CHECK(!engine.DispatchAction({500, "ans", "submit_slot", 0.0, "±√8"}, &misc).accepted);
+    CHECK(engine.DispatchAction({500, "ans", "submit_slot", 0.0, "±√8"}, &misc).accepted);
     CHECK(engine.DispatchAction({510, "ans", "submit_slot", 0.0, "±2√2"}, &misc).accepted);
 
     std::cout << "enjoyclass_math_real_tests PASSED\n";

@@ -12,14 +12,14 @@ public class ChemCh6MetalRenderer
 {
     public static void Render(DrawingContext dc, ChemLabCanvas c, float w, float h)
     {
-        uint cyan = ParseUtil.ParseColor("#FF38E2FF");
-        uint amber = ParseUtil.ParseColor("#FFFFB65E");
-        uint teal = ParseUtil.ParseColor("#FF3FE0C0");
-        uint red = ParseUtil.ParseColor("#FFEF6D6D");
-        uint ink = ParseUtil.ParseColor("#FFEAF6FF");
-        uint muted = ParseUtil.ParseColor("#FF95AFC6");
-        uint silver = ParseUtil.ParseColor("#FFD8E6F2");
-        uint panel = ParseUtil.ParseColor("#FF102234");
+        uint cyan = ParseUtil.ParseColor("#FF157A8E");
+        uint amber = ParseUtil.ParseColor("#FFB86B14");
+        uint teal = ParseUtil.ParseColor("#FF1A845C");
+        uint red = ParseUtil.ParseColor("#FFB63B32");
+        uint ink = ParseUtil.ParseColor("#FF1F252B");
+        uint muted = ParseUtil.ParseColor("#FF68707A");
+        uint silver = ParseUtil.ParseColor("#FF4D565F");
+        uint panel = ParseUtil.ParseColor("#FFFEFDFB");
 
         if (c.SubMode == 1)
         {
@@ -74,11 +74,11 @@ public class ChemCh6MetalRenderer
                 float bwBar = lw - 130.0f;
                 dc.DrawText("投入铁粉 n(Fe) = " + ChemCoreClient.Fmt2(feMol) + " mol", lx + 14.0f, 96.0f, lw - 28.0f, 20.0f, "Droid Sans Fallback", 12.2f, cyan);
                 dc.FillRoundedRect(bx, 134.0f, 10.0f + agSolid * (bwBar * 2.1f), 22.0f, 4.0f, 4.0f, silver);
-                dc.DrawText("滤渣 Ag: " + ChemCoreClient.Fmt2(agSolid) + " mol", bx + 6.0f, 137.0f, bwBar, 18.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF081420"));
+                dc.DrawText("滤渣 Ag: " + ChemCoreClient.Fmt2(agSolid) + " mol", bx + 6.0f, 137.0f, bwBar, 18.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF1F252B"));
                 dc.FillRoundedRect(bx, 168.0f, 10.0f + cuSolid * (bwBar * 2.1f), 22.0f, 4.0f, 4.0f, amber);
-                dc.DrawText("滤渣 Cu: " + ChemCoreClient.Fmt2(cuSolid) + " mol", bx + 6.0f, 171.0f, bwBar, 18.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF081420"));
+                dc.DrawText("滤渣 Cu: " + ChemCoreClient.Fmt2(cuSolid) + " mol", bx + 6.0f, 171.0f, bwBar, 18.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF1F252B"));
                 dc.FillRoundedRect(bx, 202.0f, 10.0f + feExcess * (bwBar * 2.1f), 22.0f, 4.0f, 4.0f, teal);
-                dc.DrawText("过量 Fe: " + ChemCoreClient.Fmt2(feExcess) + " mol", bx + 6.0f, 205.0f, bwBar, 18.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF081420"));
+                dc.DrawText("过量 Fe: " + ChemCoreClient.Fmt2(feExcess) + " mol", bx + 6.0f, 205.0f, bwBar, 18.0f, "Droid Sans Fallback", 10.5f, ParseUtil.ParseColor("#FF1F252B"));
 
                 string filtMsg = feMol <= 0.005f ? "滤液：蓝色的 Cu(NO3)2 + AgNO3（尚未投铁粉）"
                     : (feMol <= 0.105f ? "阶段一(≤0.10)：只析 Ag！Cu2+ 未动，滤液呈蓝绿"
@@ -107,7 +107,7 @@ public class ChemCh6MetalRenderer
                 float tx = 26.0f + (float)k * (cardW + 18.0f);
                 bool rusted = (k == 2);
                 dc.FillRoundedRect(tx, 88.0f, cardW, 236.0f, 10.0f, 10.0f, panel);
-                dc.StrokeRoundedRect(tx, 88.0f, cardW, 236.0f, 10.0f, 10.0f, k == tube ? cyan : ParseUtil.ParseColor("#FF355470"), k == tube ? 2.2f : 1.2f);
+                dc.StrokeRoundedRect(tx, 88.0f, cardW, 236.0f, 10.0f, 10.0f, k == tube ? cyan : ParseUtil.ParseColor("#FFD0C8BA"), k == tube ? 2.2f : 1.2f);
                 float tcx = tx + cardW * 0.50f;
                 // Glass test tube with specular reflection & wooden rack bar
                 dc.FillRoundedRect(tcx - 24.0f, 106.0f, 48.0f, 148.0f, 18.0f, 18.0f, ParseUtil.ParseColor("#1E64BEEB"));
@@ -176,7 +176,7 @@ public class ChemCh6MetalRenderer
         dc.StrokeRoundedRect(84.0f, 222.0f, 166.0f, 28.0f, 8.0f, 8.0f, ink, 1.7f);
         // Red-brown Fe2O3 reducing to black Fe powder
         float rProg = Math.Clampf(c.AnimClock * 0.16f, 0.0f, 1.0f);
-        dc.FillRoundedRect(136.0f, 236.0f, 64.0f, 11.0f, 3.0f, 3.0f, noPurge ? red : (rProg > 0.5f ? ParseUtil.ParseColor("#FF242B34") : ParseUtil.ParseColor("#FFB4432C")));
+        dc.FillRoundedRect(136.0f, 236.0f, 64.0f, 11.0f, 3.0f, 3.0f, noPurge ? red : (rProg > 0.5f ? ParseUtil.ParseColor("#FF3C444D") : ParseUtil.ParseColor("#FFB4432C")));
         ChemApparatusGfx.DrawFlame(dc, 168.0f, 294.0f, 0.92f, noPurge ? red : amber, ParseUtil.ParseColor("#FFFFF3B0"), c.AnimClock);
         // Delivery tube into bubbling milky limewater + blue tail-gas burning flame!
         dc.DrawLine(250.0f, 236.0f, 286.0f, 236.0f, cyan, 3.0f);

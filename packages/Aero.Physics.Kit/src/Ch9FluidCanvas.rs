@@ -39,14 +39,14 @@ public class Ch9FluidRenderer
         int modeTag = c.ModeTag;
         float animClock = c.AnimClock;
 
-        uint cyan = ParseUtil.ParseColor("#FF38D9F5");
-        uint amber = ParseUtil.ParseColor("#FFFFB65E");
-        uint teal = ParseUtil.ParseColor("#FF4CDCC9");
-        uint ink = ParseUtil.ParseColor("#FFE8F4FC");
-        uint muted = ParseUtil.ParseColor("#FF9DB1C6");
-        uint red = ParseUtil.ParseColor("#FFFF6B6B");
-        uint steel = ParseUtil.ParseColor("#FF7A95AC");
-        uint panel = ParseUtil.ParseColor("#FF142434");
+        uint cyan = ParseUtil.ParseColor("#FF157A8E");
+        uint amber = ParseUtil.ParseColor("#FFD97706");
+        uint teal = ParseUtil.ParseColor("#FF0F8B6C");
+        uint ink = ParseUtil.ParseColor("#FF1F252B");
+        uint muted = ParseUtil.ParseColor("#FF5C6670");
+        uint red = ParseUtil.ParseColor("#FFC84632");
+        uint steel = ParseUtil.ParseColor("#FF6B7B8C");
+        uint panel = ParseUtil.ParseColor("#FFF9F6F0");
 
         if (subMode == 0)
         {
@@ -64,7 +64,7 @@ public class Ch9FluidRenderer
             dc.DrawText("模式：" + mName, 44.0f, 74.0f, 300.0f, 22.0f, "Droid Sans Fallback", 15.0f, cyan);
             dc.DrawText("重力 G = " + LabPresetsCatalog.Fmt1(gVal) + " N", 44.0f, 110.0f, 240.0f, 22.0f, "Droid Sans Fallback", 14.5f, amber);
             dc.DrawText("实际压力 F_压 = " + LabPresetsCatalog.Fmt1(fPress) + " N", 44.0f, 144.0f, 260.0f, 22.0f, "Droid Sans Fallback", 14.5f, teal);
-            dc.DrawText("受力面积 S = " + LabPresetsCatalog.Fmt2(area * 10000.0f) + " cm^2 (" + (toggleA ? "竖放减半" : "平放") + ")", 44.0f, 178.0f, 300.0f, 22.0f, "Droid Sans Fallback", 13.5f, muted);
+            dc.DrawText("受力面积 S = " + LabPresetsCatalog.Fmt2(area * 10000.0f) + " cm² (" + (toggleA ? "竖放减半" : "平放") + ")", 44.0f, 178.0f, 300.0f, 22.0f, "Droid Sans Fallback", 13.5f, muted);
             dc.DrawText("压强 p = F/S = " + LabPresetsCatalog.Fmt1(pa) + " Pa", 44.0f, 210.0f, 320.0f, 24.0f, "Droid Sans Fallback", 15.5f, ink);
 
             float barMax = 240.0f;
@@ -76,7 +76,7 @@ public class Ch9FluidRenderer
             float vx = w * 0.56f;
             float vw = w - vx - 24.0f;
             dc.FillRoundedRect(vx, 72.0f, vw, h - 118.0f, 10.0f, 10.0f, panel);
-            dc.StrokeRoundedRect(vx, 72.0f, vw, h - 118.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FF29435C"), 1.0f);
+            dc.StrokeRoundedRect(vx, 72.0f, vw, h - 118.0f, 10.0f, 10.0f, ParseUtil.ParseColor("#FFD8D1C4"), 1.0f);
             float vcx = vx + vw * 0.5f;
             float spY = h - 106.0f;
             if (pMode == 3)
@@ -164,8 +164,8 @@ public class Ch9FluidRenderer
             dc.DrawLine(utCx + 24.0f, utBot - 52.0f - dhPx, utCx + 24.0f, utBot, cyan, 4.5f);
             dc.DrawLine(utCx - 24.0f, utBot, utCx + 24.0f, utBot, cyan, 4.5f);
             dc.DrawText("U 形管液面差 Δh", ux + 14.0f, 84.0f, uw - 28.0f, 18.0f, "Droid Sans Fallback", 12.5f, ink);
-            dc.DrawText(leakFault ? "⚠ 漏气：Δh = 0 cm!" : ("Δh = " + LabPresetsCatalog.Fmt1(pa / (1000.0f * gravity) * 100.0f) + " cm"), ux + 14.0f, utBot + 14.0f, uw - 28.0f, 20.0f, "Droid Sans Fallback", 13.0f, leakFault ? red : teal);
-            dc.DrawText("h = " + LabPresetsCatalog.Fmt1(depthCm) + " cm | ρ = " + LabPresetsCatalog.Fmt1(rho) + " kg/m^3", 52.0f, 56.0f, 400.0f, 20.0f, "Droid Sans Fallback", 13.5f, amber);
+            dc.DrawText(leakFault ? "注意 漏气：Δh = 0 cm!" : ("Δh = " + LabPresetsCatalog.Fmt1(pa / (1000.0f * gravity) * 100.0f) + " cm"), ux + 14.0f, utBot + 14.0f, uw - 28.0f, 20.0f, "Droid Sans Fallback", 13.0f, leakFault ? red : teal);
+            dc.DrawText("h = " + LabPresetsCatalog.Fmt1(depthCm) + " cm | ρ = " + LabPresetsCatalog.Fmt1(rho) + " kg/m³", 52.0f, 56.0f, 400.0f, 20.0f, "Droid Sans Fallback", 13.5f, amber);
             return;
         }
 
@@ -182,7 +182,7 @@ public class Ch9FluidRenderer
                 float wx = w * 0.48f;
                 float wy = h * 0.50f;
                 dc.DrawPath("M 0 64 C 20 6 62 4 100 58 C 72 74 26 76 0 64 Z",
-                    wx - 110.0f, wy - 24.0f, 220.0f, 56.0f, ParseUtil.ParseColor("#FF244664"), cyan, 2.0f);
+                    wx - 110.0f, wy - 24.0f, 220.0f, 56.0f, ParseUtil.ParseColor("#FFDCEEF3"), cyan, 2.0f);
                 dc.DrawLine(64.0f, wy - 42.0f, w - 64.0f, wy - 42.0f, cyan, 2.0f);
                 dc.DrawLine(64.0f, wy + 52.0f, w - 64.0f, wy + 52.0f, amber, 2.0f);
                 int pi = 0;
@@ -231,7 +231,7 @@ public class Ch9FluidRenderer
             dc.DrawText("净压差 Δp = " + LabPresetsCatalog.Fmt1(dp) + " kPa", w * 0.52f, 164.0f, 240.0f, 24.0f, "Droid Sans Fallback", 16.0f, cupSealed ? red : amber);
             dc.DrawText("托里拆利水银柱 ≈ " + LabPresetsCatalog.Fmt1(mmHg) + " mmHg", w * 0.52f, 204.0f, 280.0f, 22.0f, "Droid Sans Fallback", 14.0f, ink);
             dc.DrawText("提示：水银管倾斜、变粗均不改变竖直高度。", w * 0.52f, 238.0f, 300.0f, 20.0f, "Droid Sans Fallback", 12.5f, muted);
-            if (cupSealed) { dc.DrawText("⚠ 杯口已密封：外界大气压无法压入，吸不上水！", w * 0.52f, 270.0f, 310.0f, 22.0f, "Droid Sans Fallback", 13.5f, red); }
+            if (cupSealed) { dc.DrawText("注意 杯口已密封：外界大气压无法压入，吸不上水！", w * 0.52f, 270.0f, 310.0f, 22.0f, "Droid Sans Fallback", 13.5f, red); }
             return;
         }
 
@@ -254,25 +254,25 @@ public class Ch9FluidRenderer
             float tx = 60.0f;
             float ty = 132.0f;
             float risePx = vDispL * 14.0f;
-            float surfY = ty - risePx;
-            dc.FillRoundedRect(tx, surfY, 140.0f, 168.0f + risePx, 6.0f, 6.0f, ParseUtil.ParseColor("#4A38BDF8"));
-            float rip = Math.Sinf(animClock * 3.2f) * 1.4f;
-            dc.DrawLine(tx + 4.0f, surfY + rip, tx + 136.0f, surfY - rip, cyan, 1.6f);
-            dc.StrokeRoundedRect(tx, ty - 26.0f, 140.0f, 194.0f, 6.0f, 6.0f, steel, 2.0f);
+            Wireframe3DApparatus.DrawBeaker3D(dc, tx, ty - 26.0f, 140.0f, 194.0f,
+                Math.Clampf((168.0f + risePx) / 194.0f, 0.2f, 0.90f),
+                ParseUtil.ParseColor("#4A38BDF8"), steel, true);
 
             float blockBottom = ty + hCm * 4.9f;
             float blockTop = blockBottom - 50.0f;
             float blockCx = tx + 70.0f;
             float blockCy = blockTop + 25.0f;
-            // Winch cable + submerged block + live F_buoy (teal up) & G (amber down) vectors
+            // Winch cable + 3D wireframe submerged block + live F_buoy (teal up) & G (amber down) vectors
             dc.DrawLine(blockCx, ty - 26.0f, blockCx, blockTop, muted, 1.8f);
-            dc.FillRoundedRect(tx + 40.0f, blockTop, 60.0f, 50.0f, 4.0f, 4.0f, amber);
+            Wireframe3DApparatus.DrawWireBox3D(dc, tx + 40.0f, blockTop, 60.0f, 50.0f, 18.0f,
+                ParseUtil.ParseColor("#99D98A2B"), ParseUtil.ParseColor("#66E8A66A"), ParseUtil.ParseColor("#AA9B5D28"),
+                amber, Wireframe3DApparatus.HiddenInk());
             if (fBuoy > 0.2f) { c.DrawArrow(dc, blockCx - 10.0f, blockCy, blockCx - 10.0f, blockCy - Math.Clampf(fBuoy * 3.4f, 12.0f, 52.0f), teal, 3.0f); }
             c.DrawArrow(dc, blockCx + 10.0f, blockCy, blockCx + 10.0f, blockCy + 42.0f, amber, 2.8f);
 
             dc.DrawText("h = " + LabPresetsCatalog.Fmt1(hCm) + " cm | V排 = " + LabPresetsCatalog.Fmt2(vDispL) + " L", 44.0f, 308.0f, 260.0f, 20.0f, "Droid Sans Fallback", 12.8f, cyan);
             dc.DrawText("F浮 = " + LabPresetsCatalog.Fmt2(fBuoy) + " N | 测力计 = " + LabPresetsCatalog.Fmt2(scaleN) + " N", 44.0f, 330.0f, 270.0f, 20.0f, "Droid Sans Fallback", 12.8f, amber);
-            dc.DrawText("溢水杯 G排 = " + LabPresetsCatalog.Fmt2(gDisp) + " N" + (cupUnfilled ? " (⚠ 未装满偏小!)" : (wetBucketErr ? " (⚠ 湿桶倒序偏小!)" : " (= F浮)")),
+            dc.DrawText("溢水杯 G排 = " + LabPresetsCatalog.Fmt2(gDisp) + " N" + (cupUnfilled ? " (注意 未装满偏小!)" : (wetBucketErr ? " (注意 湿桶倒序偏小!)" : " (= F浮)")),
                 44.0f, 352.0f, 310.0f, 20.0f, "Droid Sans Fallback", 12.2f, (cupUnfilled || wetBucketErr) ? red : teal);
 
             float ox = w * 0.44f;
@@ -331,7 +331,7 @@ public class Ch9FluidRenderer
             bool melted = toggleA;
             c.DrawBackdrop(dc, w, h, "9.5 冰块融化沙箱 · 纯水不变 (Δh=0) vs 浓盐水上升");
 
-            dc.DrawText("漂浮纯冰质量 m = 1.0 kg | 液体密度 ρ = " + LabPresetsCatalog.Fmt1(rho) + " kg/m^3", 44.0f, 74.0f, 440.0f, 22.0f, "Droid Sans Fallback", 14.0f, cyan);
+            dc.DrawText("漂浮纯冰质量 m = 1.0 kg | 液体密度 ρ = " + LabPresetsCatalog.Fmt1(rho) + " kg/m³", 44.0f, 74.0f, 440.0f, 22.0f, "Droid Sans Fallback", 14.0f, cyan);
             dc.DrawText("融化前排液 V_排 = " + LabPresetsCatalog.Fmt2(vDispL) + " L", 44.0f, 110.0f, 260.0f, 22.0f, "Droid Sans Fallback", 14.5f, amber);
             dc.DrawText("化水后体积 V_水 = 1.00 L", 44.0f, 142.0f, 260.0f, 22.0f, "Droid Sans Fallback", 14.5f, teal);
             dc.FillRoundedRect(44.0f, 180.0f, vDispL * 200.0f, 24.0f, 5.0f, 5.0f, amber);
@@ -344,14 +344,16 @@ public class Ch9FluidRenderer
             float bBot = h - 78.0f;
             float baseLevel = 112.0f;
             float rise = (melted && deltaMm > 0.05f) ? Math.Clampf(deltaMm * 14.0f, 6.0f, 26.0f) : 0.0f;
-            dc.FillRoundedRect(bx - 68.0f, bBot - baseLevel - rise, 136.0f, baseLevel + rise, 6.0f, 6.0f, rho > 1050.0f ? ParseUtil.ParseColor("#554CDCC9") : ParseUtil.ParseColor("#4A38BDF8"));
-            dc.StrokeRoundedRect(bx - 68.0f, bBot - 156.0f, 136.0f, 156.0f, 6.0f, 6.0f, steel, 2.0f);
+            Wireframe3DApparatus.DrawBeaker3D(dc, bx - 68.0f, bBot - 156.0f, 136.0f, 156.0f,
+                Math.Clampf((baseLevel + rise) / 156.0f, 0.2f, 0.90f),
+                rho > 1050.0f ? ParseUtil.ParseColor("#554CDCC9") : ParseUtil.ParseColor("#4A38BDF8"), steel, true);
             dc.DrawLine(bx - 68.0f, bBot - baseLevel, bx + 68.0f, bBot - baseLevel, amber, 1.5f);
             if (!melted)
             {
                 float bob = Math.Sinf(animClock * 2.5f) * 2.0f;
-                dc.FillRoundedRect(bx - 28.0f, bBot - baseLevel - 16.0f + bob, 56.0f, 40.0f, 5.0f, 5.0f, ParseUtil.ParseColor("#BBE8FBFF"));
-                dc.StrokeRoundedRect(bx - 28.0f, bBot - baseLevel - 16.0f + bob, 56.0f, 40.0f, 5.0f, 5.0f, ink, 1.3f);
+                Wireframe3DApparatus.DrawWireBox3D(dc, bx - 28.0f, bBot - baseLevel - 16.0f + bob, 56.0f, 40.0f, 14.0f,
+                    ParseUtil.ParseColor("#BBE8FBFF"), ParseUtil.ParseColor("#DDFFFFFF"), ParseUtil.ParseColor("#99BFE6F7"),
+                    ink, Wireframe3DApparatus.HiddenInk());
             }
             dc.DrawText(melted ? ("液面变化 +" + LabPresetsCatalog.Fmt2(deltaMm) + " mm") : "冰块漂浮中 (黄线为原液面)", bx - 76.0f, bBot + 10.0f, 160.0f, 20.0f, "Droid Sans Fallback", 12.0f, rise > 0.5f ? amber : cyan);
             return;
@@ -359,20 +361,20 @@ public class Ch9FluidRenderer
 
         if (sub95 == 2)
         {
-            // PRJ-06 Hydrometer non-uniform scale: h = 10 / rho (for m=20g, S=2cm^2)
+            // PRJ-06 Hydrometer non-uniform scale: h = 10 / rho (for m=20g, S=2cm²)
             float curRhoG = Math.Clampf(paramB, 800.0f, 1400.0f) / 1000.0f;
             float curH = 10.0f / curRhoG;
             c.DrawBackdrop(dc, w, h, "PRJ-06 简易密度计 · 上小下大、上疏下密刻度标定");
             float sx = w * 0.28f;
             float bTop = 136.0f;
-            dc.FillRoundedRect(sx - 66.0f, bTop, 132.0f, 188.0f, 8.0f, 8.0f, ParseUtil.ParseColor("#4538BDF8"));
-            dc.StrokeRoundedRect(sx - 68.0f, bTop - 28.0f, 136.0f, 218.0f, 8.0f, 8.0f, steel, 2.0f);
+            Wireframe3DApparatus.DrawBeaker3D(dc, sx - 68.0f, bTop - 28.0f, 136.0f, 218.0f, 0.84f,
+                ParseUtil.ParseColor("#4538BDF8"), steel, true);
             float bob = Math.Sinf(animClock * 2.4f) * 2.0f;
             float stemBot = bTop + curH * 13.5f + bob;
             dc.FillRoundedRect(sx - 10.0f, stemBot - 196.0f, 20.0f, 196.0f, 6.0f, 6.0f, ink);
             dc.FillEllipse(sx, stemBot, 14.0f, 14.0f, amber);
 
-            // Non-uniform calibration marks: 0.8, 1.0, 1.2, 1.4 g/cm^3
+            // Non-uniform calibration marks: 0.8, 1.0, 1.2, 1.4 g/cm³
             float[] rhos = new float[4];
             rhos[0] = 0.8f; rhos[1] = 1.0f; rhos[2] = 1.2f; rhos[3] = 1.4f;
             int ri = 0;
@@ -390,7 +392,7 @@ public class Ch9FluidRenderer
             float rw = w - rx - 22.0f;
             dc.FillRoundedRect(rx, 80.0f, rw, h - 130.0f, 10.0f, 10.0f, panel);
             dc.StrokeRoundedRect(rx, 80.0f, rw, h - 130.0f, 10.0f, 10.0f, cyan, 1.2f);
-            dc.DrawText("当前液体 ρ = " + LabPresetsCatalog.Fmt2(curRhoG) + " g/cm^3", rx + 16.0f, 104.0f, rw - 32.0f, 24.0f, "Droid Sans Fallback", 15.5f, cyan);
+            dc.DrawText("当前液体 ρ = " + LabPresetsCatalog.Fmt2(curRhoG) + " g/cm³", rx + 16.0f, 104.0f, rw - 32.0f, 24.0f, "Droid Sans Fallback", 15.5f, cyan);
             dc.DrawText("浸入深度 h = m/(ρS) = " + LabPresetsCatalog.Fmt2(curH) + " cm", rx + 16.0f, 142.0f, rw - 32.0f, 24.0f, "Droid Sans Fallback", 15.5f, amber);
             dc.DrawText("Δh(0.8→1.0) = 2.50 cm  >  Δh(1.0→1.2) = 1.67 cm", rx + 16.0f, 188.0f, rw - 32.0f, 22.0f, "Droid Sans Fallback", 13.2f, teal);
             dc.DrawText("漂浮时 F_浮 = G 恒定，浸深 h 与液体密度 ρ 成反比 → 刻度上小下大、上疏下密。", rx + 16.0f, 226.0f, rw - 32.0f, 48.0f, "Droid Sans Fallback", 12.5f, muted);

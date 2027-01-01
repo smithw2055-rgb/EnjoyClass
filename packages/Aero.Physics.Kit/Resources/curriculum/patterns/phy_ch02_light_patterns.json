@@ -1,0 +1,768 @@
+{
+  "schemaVersion": "2.0",
+  "subject": "physics",
+  "grade": 8,
+  "semester": "Fall",
+  "chapterId": 2,
+  "chapterName": "光现象",
+  "patterns": [
+    {
+      "id": "phy_pat_ch02_01_pinhole_shadow",
+      "subject": "physics",
+      "chapterId": 2,
+      "title": "小孔成像规律与影子/实像辨析（含相似比）",
+      "examTag": "八上期中/中考高频 · 选择/实验",
+      "frequency": "高频",
+      "scoreRange": "2–4分",
+      "conceptIds": [
+        "phy_opt_rectilinear"
+      ],
+      "examPointIds": [
+        "phy_ep_02_pinhole"
+      ],
+      "misconceptionTags": [
+        "M_OPT_SHADOW_IMAGE"
+      ],
+      "triggerKeywords": [
+        "小孔成像",
+        "树荫光斑",
+        "倒立实像",
+        "三角形孔",
+        "影子",
+        "物距",
+        "像距"
+      ],
+      "modelStrategy": "区分三件事：① 影子 = 光被不透明体遮挡留下的暗区；② 小孔成像 = 光沿直线传播形成的倒立实像，像的形状只与物体有关、与小孔形状无关；③ 像高与物高满足相似三角形 h'/h = v/u。",
+      "commonTraps": [
+        "把树荫下的圆形太阳光斑当成树叶缝隙的影子",
+        "把三角形小孔成的像错判为三角形",
+        "孔太大时误以为仍能成清晰倒立像（实际变成孔形的亮斑）"
+      ],
+      "scoringPoints": [
+        "说出小孔成倒立实像且形状与孔形无关",
+        "运用 h'/h = v/u 准确判断放大/缩小/定量像高",
+        "区分小孔成像（实像）与影子（暗区）"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 2,
+        "subMode": 2,
+        "labId": "ch02_pinhole_shadow",
+        "label": "小孔孔径渐变光束透视台",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch02_01_v1",
+          "tier": "basic",
+          "stem": "如图所示，用带极小方形孔的纸板对准点燃的“F”形 LED 光源，在后方半透明光屏上能观察到的像的形状是？",
+          "diagramSpec": {
+            "kind": "pinhole_shadow",
+            "params": {
+              "uCm": 20,
+              "vCm": 20,
+              "objHeightCm": 6,
+              "apertureShape": "square"
+            },
+            "caption": "带极小方形孔的小孔成像装置"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "方形亮斑",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_SHADOW_IMAGE",
+              "diagnostic": "混淆了孔形与像形：小孔足够小时，成像只取决于光源形状，与方形孔无关。"
+            },
+            {
+              "key": "B",
+              "text": "正立的“F”",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "小孔成像是上下颠倒、左右互换的倒立实像，不会正立。"
+            },
+            {
+              "key": "C",
+              "text": "上下颠倒且左右互换的倒立“F”实像",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：光沿直线通过小孔交叉，形成上下颠倒且左右互换的倒立实像，与孔形无关。"
+            },
+            {
+              "key": "D",
+              "text": "仅上下颠倒、左右不变的虚像",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_SHADOW_IMAGE",
+              "diagnostic": "小孔所成的是光屏可承接的实像，且在三维空间中上下、左右同时反转。"
+            }
+          ],
+          "solutionSummary": "小孔成像原理是光的直线传播，形成上下颠倒、左右互换（相当于旋转 180°）的倒立实像，形状仅由物体决定，与小孔是圆是方无关。",
+          "scoringPoints": [
+            "明确像的形状与小孔无关",
+            "明确实像且上下左右均颠倒"
+          ]
+        },
+        {
+          "id": "phy_pat_ch02_01_v2",
+          "tier": "medium",
+          "stem": "如图所示，在小孔成像实验中，高 10 cm 的蜡烛放在小孔前 u = 20 cm 处，光屏放在小孔后 v = 30 cm 处。此时光屏上倒立烛焰像的高度是多少？",
+          "diagramSpec": {
+            "kind": "pinhole_shadow",
+            "params": {
+              "uCm": 20,
+              "vCm": 30,
+              "objHeightCm": 10,
+              "apertureShape": "circle"
+            },
+            "caption": "u = 20 cm、v = 30 cm 的小孔成像相似三角形"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "15 cm",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：由相似三角形 h'/h = v/u 得 h' = 10 × 30 / 20 = 15 cm。"
+            },
+            {
+              "key": "B",
+              "text": "10 cm",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_SHADOW_IMAGE",
+              "diagnostic": "只有当 v = u 时才等大，本题像距大于物距，像应放大。"
+            },
+            {
+              "key": "C",
+              "text": "6.7 cm",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "比例写反：误算成 10 × 20 / 30。"
+            },
+            {
+              "key": "D",
+              "text": "20 cm",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "计算失误：v/u = 1.5 而非 2。"
+            }
+          ],
+          "solutionSummary": "根据光的直线传播构成相似三角形：h'/h = v/u，代入 h = 10 cm、u = 20 cm、v = 30 cm，得 h' = 10 × (30/20) = 15 cm。",
+          "scoringPoints": [
+            "列出相似三角形比例式 h'/h = v/u",
+            "正确代入求得 15 cm"
+          ]
+        },
+        {
+          "id": "phy_pat_ch02_01_v3",
+          "tier": "challenge",
+          "stem": "如图所示，夜晚小明在路灯正下方从起点匀速向外直线行走。关于他头顶影子的移动速度与他本人步行速度的关系，以及若把小孔板上的小孔逐渐扩大到 5 cm 时地面亮斑的变化，下列判断均正确的是？",
+          "diagramSpec": {
+            "kind": "pinhole_shadow",
+            "params": {
+              "uCm": 18,
+              "vCm": 36,
+              "objHeightCm": 8,
+              "apertureShape": "circle"
+            },
+            "caption": "直线传播几何比例与孔径变化示意"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "影长移动速度小于步行速度；孔扩大到 5 cm 亮斑变清晰倒立像",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "两问均反：路灯高于人头，头顶影子比人走得更快；孔太大不再成像。"
+            },
+            {
+              "key": "B",
+              "text": "影长移动速度大于步行速度；孔扩大到 5 cm 亮斑变成孔本身的形状且不再成像",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：由相似三角形 v_影 = v_人·H/(H-h) > v_人；孔径过大时不同光线重叠，亮斑变成孔形轮廓。"
+            },
+            {
+              "key": "C",
+              "text": "影长移动速度等于步行速度；孔扩大后亮斑仍是太阳的缩小实像",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_SHADOW_IMAGE",
+              "diagnostic": "影子由直线延长交地面形成，与小孔孔径过大的光斑规律均判断错误。"
+            },
+            {
+              "key": "D",
+              "text": "影长移动速度大于步行速度；孔扩大后太阳的像变得更清晰更亮",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_SHADOW_IMAGE",
+              "diagnostic": "孔增大虽变亮，但会因光束重叠而变模糊直至退化为孔的形状。"
+            }
+          ],
+          "solutionSummary": "路灯高 H、人高 h，影子头端水平位移 x_影 = x_人·H/(H-h)，因 H/(H-h) > 1，故影子移动更快；小孔增大至远大于“小孔”尺寸时，失去成像条件，亮斑呈孔的形状。",
+          "scoringPoints": [
+            "用相似三角形证明 v_影 > v_人",
+            "说明大孔退化为孔形光斑不再成像"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch02_02_reflection_rotate",
+      "subject": "physics",
+      "chapterId": 2,
+      "title": "光的反射定律、法线互余与镜面旋转角倍增",
+      "examTag": "八上期中/中考高频 · 选择/作图",
+      "frequency": "高频",
+      "scoreRange": "2–4分",
+      "conceptIds": [
+        "phy_opt_reflection"
+      ],
+      "examPointIds": [
+        "phy_ep_02_reflection"
+      ],
+      "misconceptionTags": [
+        "M_OPT_REFLECT_ANGLE"
+      ],
+      "triggerKeywords": [
+        "反射角",
+        "入射角",
+        "法线",
+        "夹角",
+        "镜面旋转",
+        "转过",
+        "纸板翻折"
+      ],
+      "modelStrategy": "解题第一步永远先画法线（⊥镜面）！记住互余关系：i = 90° - α（α为光线与镜面夹角）；入射光线不动、镜面转 Δθ 时，法线转 Δθ、反射光线转 2Δθ；三线共面（翻折纸板后反射光仍在原平面内，只是纸板上看不见）。",
+      "commonTraps": [
+        "误把光线与镜面夹角直接当成入射角或反射角",
+        "镜面转 Δθ 时漏掉 2 倍关系，误答反射光转 Δθ",
+        "翻折右侧纸板看不到反射光时，误称“反射光线消失了”"
+      ],
+      "scoringPoints": [
+        "先求法线夹角 i = 90° - α，再得 r = i",
+        "镜面转 Δθ → 法线转 Δθ → 反射光转 2Δθ",
+        "说明翻折纸板时反射光依然存在"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 2,
+        "subMode": 1,
+        "labId": "ch02_reflection_protractor",
+        "label": "反射量角器与法线高亮仪",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch02_02_v1",
+          "tier": "basic",
+          "stem": "如图所示，一束光线斜射到水平平面镜上，已知入射光线与镜面的夹角为 40°，则反射角以及入射光线与反射光线的夹角分别是？",
+          "diagramSpec": {
+            "kind": "reflection_ray",
+            "params": {
+              "incidentDeg": 50,
+              "mirrorTiltDeg": 0,
+              "showNormal": true,
+              "showMirrorAngle": true
+            },
+            "caption": "入射光线与镜面夹角为 40° 的反射光路"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "40°，80°",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_REFLECT_ANGLE",
+              "diagnostic": "混淆了入射角与镜面夹角：40° 是与镜面夹角，入射角应为 90° - 40° = 50°。"
+            },
+            {
+              "key": "B",
+              "text": "50°，50°",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "第二问漏乘 2：入射光线与反射光线夹角 = i + r = 100°。"
+            },
+            {
+              "key": "C",
+              "text": "40°，100°",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_REFLECT_ANGLE",
+              "diagnostic": "第一问误填镜面夹角 40°，第二问虽对但未一致。"
+            },
+            {
+              "key": "D",
+              "text": "50°，100°",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：i = 90° - 40° = 50°，r = i = 50°，总夹角 i + r = 100°。"
+            }
+          ],
+          "solutionSummary": "入射角是入射光线与法线的夹角：i = 90° - 40° = 50°；由反射定律 r = i = 50°，故入射光线与反射光线夹角为 50° + 50° = 100°。",
+          "scoringPoints": [
+            "求互余得 i = 50°",
+            "得 r = 50° 及总夹角 100°"
+          ]
+        },
+        {
+          "id": "phy_pat_ch02_02_v2",
+          "tier": "medium",
+          "stem": "在“探究光的反射定律”实验中，小明让光线沿着贴紧左侧纸板 E 的方向射到 O 点，随后将右侧纸板 F 绕法线 ON 向后折转一定角度，在纸板 F 上看不到反射光线。这一现象说明？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "反射光线、入射光线和法线在同一平面内，且反射光依然存在于原平面",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：折转后纸板 F 离开原平面，故承接不到，但反射光仍按定律存在于原平面中。"
+            },
+            {
+              "key": "B",
+              "text": "折转纸板 F 后，反射光线立即消失不再产生",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_REFLECT_ANGLE",
+              "diagnostic": "错误：纸板只是用来显示光路，折转不会影响反射光线客观存在。"
+            },
+            {
+              "key": "C",
+              "text": "此时反射角不再等于入射角",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_REFLECT_ANGLE",
+              "diagnostic": "镜面和入射光线未动，反射角仍严格等于入射角。"
+            },
+            {
+              "key": "D",
+              "text": "光在反射时不再满足光路可逆性",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "与实验现象无关，光路可逆始终成立。"
+            }
+          ],
+          "solutionSummary": "折转纸板 F 后反射光线仍存在于原平面内（只是离开了纸板 F 所以看不见），证明“反射光线、入射光线和法线在同一平面内”。",
+          "scoringPoints": [
+            "指出反射光并未消失",
+            "得出三线共面结论"
+          ]
+        },
+        {
+          "id": "phy_pat_ch02_02_v3",
+          "tier": "challenge",
+          "stem": "如图所示，一束激光斜射向水平平面镜，入射光线与镜面的夹角为 30°。现保持激光方向不变，将平面镜绕入射点转动 15°，使激光与新镜面的夹角增大为 45°。则反射光线共转过了多少度？",
+          "diagramSpec": {
+            "kind": "reflection_ray",
+            "params": {
+              "incidentDeg": 45,
+              "mirrorTiltDeg": 15,
+              "showNormal": true,
+              "showMirrorAngle": true
+            },
+            "caption": "镜面转动 15° 使入射光线与镜面夹角由 30° 变为 45°"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "15°",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_REFLECT_ANGLE",
+              "diagnostic": "误将反射光转角等同于镜面转角；镜面转 15° 时法线转 15°，反射光转 2×15°。"
+            },
+            {
+              "key": "B",
+              "text": "30°",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：原入射角 60°（总夹角 120°），新入射角 45°（总夹角 90°），总夹角改变 30°，故反射光线转 30°。"
+            },
+            {
+              "key": "C",
+              "text": "45°",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "误将新反射角 45° 当成反射光线转过的角度。"
+            },
+            {
+              "key": "D",
+              "text": "60°",
+              "outcome": "fail",
+              "misconceptionTag": "CALC_SLIP",
+              "diagnostic": "误将原入射角 60° 当成转过的角度。"
+            }
+          ],
+          "solutionSummary": "原入射角 i₁ = 90° - 30° = 60°，总夹角 2i₁ = 120°；镜面转 15° 后 i₂ = 90° - 45° = 45°，总夹角 2i₂ = 90°。因入射光线不动，反射光线转角 Δ = 120° - 90° = 30°。",
+          "scoringPoints": [
+            "计算转动前后入射角 60° 与 45°",
+            "得出反射光转角 = 2Δθ = 30°"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch02_03_plane_mirror",
+      "subject": "physics",
+      "chapterId": 2,
+      "title": "平面镜轴对称成像、等大不变与视角/相对运动",
+      "examTag": "八上期中/中考高频 · 选择/作图/实验",
+      "frequency": "高频",
+      "scoreRange": "3–6分",
+      "conceptIds": [
+        "phy_opt_plane_mirror"
+      ],
+      "examPointIds": [
+        "phy_ep_02_plane_mirror"
+      ],
+      "misconceptionTags": [
+        "M_OPT_MIRROR_SIZE"
+      ],
+      "triggerKeywords": [
+        "平面镜",
+        "虚像",
+        "玻璃板",
+        "像高",
+        "视角",
+        "对称",
+        "相对速度",
+        "水深"
+      ],
+      "modelStrategy": "平面镜八字口诀：“等大、等距、垂直、虚像”。① 像高永远 = 物高，人走近变大是“视角”错觉；② 用薄玻璃板代镜是为了透光确定像的位置（选薄板防重影）；③ 镜面平移 v_m，静止物体的像移动速度为 2v_m。",
+      "commonTraps": [
+        "误以为走近镜子像真的变大、退远像真的变小",
+        "误把厚玻璃板前后两表面形成的重影当成操作误差",
+        "算人和像相对速度或镜面移动时漏掉 2 倍因子"
+      ],
+      "scoringPoints": [
+        "区分物理像高不变与视角张角变化",
+        "掌握薄玻璃板替代平面镜及未点燃蜡烛替代法",
+        "准确处理人-像距离 2u 与镜移像移 2v_m"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 2,
+        "subMode": 0,
+        "labId": "ch02_plane_mirror",
+        "label": "双视角平面镜成像沙箱",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch02_03_v1",
+          "tier": "basic",
+          "stem": "如图所示，在探究平面镜成像特点的实验中，小华用茶色薄玻璃板代替平面镜，在玻璃板前放点燃的蜡烛 A，在板后移动未点燃的同规格蜡烛 B。选用玻璃板而不用普通平面镜的主要目的是？",
+          "diagramSpec": {
+            "kind": "plane_mirror",
+            "params": {
+              "uCm": 15,
+              "objHeightCm": 10,
+              "showVirtualRays": true,
+              "eyeDistCm": 25
+            },
+            "caption": "平面镜对称虚像与等效替代法实验"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "为了能同时看到像和板后的蜡烛 B，便于确定像的位置",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：玻璃板既能反射成像又能透光，方便通过等效替代法确定虚像位置。"
+            },
+            {
+              "key": "B",
+              "text": "为了使成的像更加明亮清晰",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_MIRROR_SIZE",
+              "diagnostic": "普通平面镜反射率更高、像更亮；玻璃板透光反而使像偏暗。"
+            },
+            {
+              "key": "C",
+              "text": "为了使虚像变为可以投在光屏上的实像",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_MIRROR_SIZE",
+              "diagnostic": "玻璃板前表面反射成的依然是虚像，不能呈在光屏上。"
+            },
+            {
+              "key": "D",
+              "text": "为了消除厚玻璃板产生的重影问题",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "消除重影依靠的是选“薄”玻璃板，而非选用玻璃板本身。"
+            }
+          ],
+          "solutionSummary": "平面镜不透光，无法看到板后物体；玻璃板既能反射成像又透明，可使板后未点燃的等大蜡烛与像重合，从而确定像的位置并比较大小。",
+          "scoringPoints": [
+            "说明玻璃板兼具反射与透光性",
+            "指出目的是确定像的位置"
+          ]
+        },
+        {
+          "id": "phy_pat_ch02_03_v2",
+          "tier": "medium",
+          "stem": "如图所示，身高 1.70 m 的人以 1.2 m/s 的速度垂直靠近竖直平面镜。下列说法正确的是？",
+          "diagramSpec": {
+            "kind": "plane_mirror",
+            "params": {
+              "uCm": 200,
+              "objHeightCm": 170,
+              "showVirtualRays": true,
+              "eyeDistCm": 200
+            },
+            "caption": "人垂直走向平面镜时像与物对称运动"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "像的高度逐渐增大，大于 1.70 m",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_MIRROR_SIZE",
+              "diagnostic": "错把视角增大误当像高增大，像高始终等于 1.70 m。"
+            },
+            {
+              "key": "B",
+              "text": "像以 1.2 m/s 远离镜面",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "人与像关于镜面对称，人靠近镜面时像也靠近镜面。"
+            },
+            {
+              "key": "C",
+              "text": "像相对于镜面的速度为 1.2 m/s，相对于人的速度为 2.4 m/s",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：像以 1.2 m/s 向镜面靠近，与人迎面相遇的相对速度为 1.2 + 1.2 = 2.4 m/s。"
+            },
+            {
+              "key": "D",
+              "text": "要看清全身像，镜子高度至少需要 1.70 m",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_MIRROR_SIZE",
+              "diagnostic": "由反射定律几何关系，竖直镜面只需身高的一半（0.85 m）即可看到全身。"
+            }
+          ],
+          "solutionSummary": "由对称性，像高恒为 1.70 m；像靠近镜面的速度等于人靠近镜面的速度（1.2 m/s），故像相对于人的速度为 2.4 m/s。",
+          "scoringPoints": [
+            "确定像高不变",
+            "区分相对镜面速度 1.2 m/s 与相对人速度 2.4 m/s"
+          ]
+        },
+        {
+          "id": "phy_pat_ch02_03_v3",
+          "tier": "challenge",
+          "stem": "如图所示，一支铅笔静止竖立在水平桌面上，竖直放置的平面镜以 0.4 m/s 的速度沿水平方向远离铅笔平移。在此过程中，铅笔在镜中的像相对于水平桌面的运动情况是？",
+          "diagramSpec": {
+            "kind": "plane_mirror",
+            "params": {
+              "uCm": 50,
+              "objHeightCm": 15,
+              "showVirtualRays": true,
+              "eyeDistCm": 80
+            },
+            "caption": "镜面水平远离静止物体时的对称成像"
+          },
+          "options": [
+            {
+              "key": "A",
+              "text": "静止不动",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "物距在不断增大，像距必须同步增大，故像相对桌面必然移动。"
+            },
+            {
+              "key": "B",
+              "text": "以 0.4 m/s 远离铅笔",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_MIRROR_SIZE",
+              "diagnostic": "漏掉 2 倍因子：t 秒内物距增大 0.4t，像与铅笔间距增大 2×0.4t = 0.8t。"
+            },
+            {
+              "key": "C",
+              "text": "以 0.8 m/s 靠近铅笔",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "方向反了：镜面远离铅笔，像距增大，像应远离铅笔。"
+            },
+            {
+              "key": "D",
+              "text": "以 0.8 m/s 远离铅笔",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：设镜移 Δx = 0.4t，则新物距 u' = u + Δx，像到原铅笔距离为 2u' = 2u + 2Δx，故像速度为 2×0.4 = 0.8 m/s。"
+            }
+          ],
+          "solutionSummary": "经过时间 t，镜面远离 Δx = 0.4t，此时物距变为 u + Δx，像距也为 u + Δx，故像相对于铅笔移动的距离为 2(u+Δx) - 2u = 2Δx = 0.8t，速度为 0.8 m/s。",
+          "scoringPoints": [
+            "写出移动后像物总距 2(u + Δx)",
+            "求得像相对桌面的速度为 2v_镜 = 0.8 m/s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phy_pat_ch02_04_color_dispersion",
+      "subject": "physics",
+      "chapterId": 2,
+      "title": "光的色散、单色滤光交集与物体颜色判定",
+      "examTag": "八上期中/中考常考 · 选择/填空",
+      "frequency": "中频",
+      "scoreRange": "2分",
+      "conceptIds": [
+        "phy_opt_dispersion"
+      ],
+      "examPointIds": [
+        "phy_ep_02_color"
+      ],
+      "misconceptionTags": [
+        "M_OPT_COLOR_DISPERSION"
+      ],
+      "triggerKeywords": [
+        "色散",
+        "三棱镜",
+        "三原色",
+        "滤光片",
+        "红光照射",
+        "黑色",
+        "反射",
+        "透过"
+      ],
+      "modelStrategy": "光的三原色：红、绿、蓝。判断颜色用集合交集法：① 不透明物体只“反射”与自身同色的光（白全反、黑全吸）；② 透明滤光片只“透过”与自身同色的光。入射光与物体/滤片色无交集 → 呈黑色！",
+      "commonTraps": [
+        "将光的三原色（红绿蓝）误背成颜料三原色（红黄蓝）",
+        "把红光照射绿叶错判成黄色（混淆色光相加与反射交集）",
+        "把串联红、蓝两滤光片错判为紫色"
+      ],
+      "scoringPoints": [
+        "区分色光叠加（并集）与滤光/反射（交集）",
+        "牢记白反射所有光、黑吸收所有光",
+        "准确识别三棱镜色散顺序（红偏折最小、紫偏折最大）"
+      ],
+      "labLink": {
+        "term": 0,
+        "chapterId": 2,
+        "subMode": 3,
+        "labId": "ch02_dispersion_color",
+        "label": "色散与物体颜色滤光片沙箱",
+        "gradeBoundary": "G8_SYNC"
+      },
+      "variants": [
+        {
+          "id": "phy_pat_ch02_04_v1",
+          "tier": "basic",
+          "stem": "关于太阳光通过三棱镜发生色散以及色光三原色，下列说法正确的是？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "红、黄、蓝是光的三原色",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_COLOR_DISPERSION",
+              "diagnostic": "混淆了颜料与色光：光的三原色是红、绿、蓝（RGB）。"
+            },
+            {
+              "key": "B",
+              "text": "红、绿、蓝是光的三原色，且白光是由多种色光混合而成的",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：牛顿色散实验证明白光是复色光，色光三原色为红、绿、蓝。"
+            },
+            {
+              "key": "C",
+              "text": "三棱镜色散时，红光的偏折程度比紫光更大",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "方向反了：红光偏折最小，紫光偏折最大。"
+            },
+            {
+              "key": "D",
+              "text": "光的色散现象是由光的反射形成的",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "三棱镜色散的本质是不同色光折射程度不同（光的折射）。"
+            }
+          ],
+          "solutionSummary": "白光通过三棱镜折射时，红光偏折最小、紫光偏折最大，分解出七色光带；光的三原色为红、绿、蓝。",
+          "scoringPoints": [
+            "明确色光三原色为红绿蓝",
+            "明确色散源于光的折射且紫光偏折最大"
+          ]
+        },
+        {
+          "id": "phy_pat_ch02_04_v2",
+          "tier": "medium",
+          "stem": "暗室中，在白纸上用纯蓝墨水写了一个字，再在红玻璃片后面观察这张白纸（室内用白光照明）。你看到的纸面背景和字迹分别是什么颜色？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "白底蓝字",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_COLOR_DISPERSION",
+              "diagnostic": "忘记红玻璃片会吸收蓝光、只允许红光透过。"
+            },
+            {
+              "key": "B",
+              "text": "红底蓝字",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_COLOR_DISPERSION",
+              "diagnostic": "错误：蓝字反射的蓝光会被红玻璃片吸收，不能进入人眼。"
+            },
+            {
+              "key": "C",
+              "text": "红底黑字",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：白纸反射所有色光，只有红光穿过红玻璃→红底；蓝字只反射蓝光，无法穿过红玻璃→黑字。"
+            },
+            {
+              "key": "D",
+              "text": "黑底红字",
+              "outcome": "fail",
+              "misconceptionTag": "LOGIC_REVERSE",
+              "diagnostic": "纸面和字迹的颜色分析恰好颠倒。"
+            }
+          ],
+          "solutionSummary": "白纸反射全部色光，经红玻璃过滤后只剩红光入眼故呈红色；蓝字仅反射蓝光，蓝光被红玻璃完全阻挡，无光入眼故呈黑色。",
+          "scoringPoints": [
+            "分析白纸反射→红玻璃透红→红底",
+            "分析蓝字反蓝→红玻璃阻蓝→黑字"
+          ]
+        },
+        {
+          "id": "phy_pat_ch02_04_v3",
+          "tier": "challenge",
+          "stem": "一只只让绿光透过的玻璃容器里盛着清水，容器底放着一块在阳光下呈现品红色（红+蓝混合）的不透明积木。若用纯红光和纯绿光同时垂直照射容器上方，从正上方透过容器外壁向下观察，积木看起来呈现什么颜色？",
+          "diagramSpec": null,
+          "options": [
+            {
+              "key": "A",
+              "text": "黄色",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_COLOR_DISPERSION",
+              "diagnostic": "错把入射光红+绿直接相加，忽略了积木反射与绿玻璃过滤。"
+            },
+            {
+              "key": "B",
+              "text": "红色",
+              "outcome": "fail",
+              "misconceptionTag": "M_OPT_COLOR_DISPERSION",
+              "diagnostic": "积木能反射红光，但反射出的红光无法穿过只透绿光的容器顶壁。"
+            },
+            {
+              "key": "C",
+              "text": "绿色",
+              "outcome": "fail",
+              "misconceptionTag": "READING_TRAP",
+              "diagnostic": "品红积木只反射红光和蓝光，会吸收绿光，没有绿光可反射出去。"
+            },
+            {
+              "key": "D",
+              "text": "黑色",
+              "outcome": "pass",
+              "misconceptionTag": "",
+              "diagnostic": "正确：积木只反{红,蓝}，绿玻璃只透{绿}；入射{红,绿}与反射、透射三者交集为{红,绿}∩{红,蓝}∩{绿} = ∅（空集），故呈黑色。"
+            }
+          ],
+          "solutionSummary": "用集合交集法一步通关：入射光{红,绿} ∩ 绿玻璃透射{绿} = {绿}；绿光射到积木{红,蓝}后 {绿} ∩ {红,蓝} = ∅，无光反射出来，故呈黑色。",
+          "scoringPoints": [
+            "正确写出三阶段集合交集",
+            "由交集为空判定呈黑色"
+          ]
+        }
+      ]
+    }
+  ]
+}

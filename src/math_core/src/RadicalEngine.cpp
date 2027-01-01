@@ -119,7 +119,11 @@ MathCoachDispatchResult RadicalEngine::DispatchAction(const MathActionEvent& act
     }
     if (action.eventType == "submit_slot") {
         if (id == "math_ch11_rad_def") {
-            const bool ok = (action.stringValue == "-√(-a)" || action.stringValue == "-sqrt(-a)");
+            std::string norm;
+            for (char ch : action.stringValue) {
+                if (ch != ' ' && ch != '\t' && ch != '\n' && ch != '\r') norm.push_back(ch);
+            }
+            const bool ok = (norm == "-√(-a)" || norm == "-sqrt(-a)");
             fsm_.RecordSlotSubmission(action.controlId, action.stringValue, ok, 0u,
                 ok ? "正确！由 -1/a > 0 锁定 a < 0，移入根号留负号在外得 -√(-a)！"
                    : "漏掉了外侧负号！a < 0 时原式 a√(-1/a) 为负值，结果必须带负号 -√(-a)！", ok);
@@ -148,6 +152,19 @@ MathCoachDispatchResult RadicalEngine::DispatchAction(const MathActionEvent& act
             res.accepted = check.allMatched;
             res.feedbackMessage = check.allMatched ? "整体代换速算正确！x=√3+√2 ⇒ (x-√3)²=2 ⇒ x²-2√3x=-1 ⇒ 原式=4！" : check.detail;
             return res;
+        }
+        if (id == "math_ch11_rad_mul_div") {
+            std::string norm;
+            for (char ch : action.stringValue) {
+                if (ch != ' ' && ch != '\t' && ch != '\n' && ch != '\r') norm.push_back(ch);
+            }
+            if (norm == "√3+√2" || norm == "sqrt(3)+sqrt(2)" || norm == "√2+√3" || norm == "sqrt(2)+sqrt(3)") {
+                fsm_.RecordSlotSubmission(action.controlId, action.stringValue, true, 0u,
+                    "共轭分母有理化正确：1/(√3-√2) = √3 + √2！", true);
+                res.accepted = true;
+                res.feedbackMessage = fsm_.Progress().diagnosticMessage;
+                return res;
+            }
         }
         const auto check = AlgebraicEquivChecker::CompareSolutionSet(action.stringValue, {"sqrt(2)/2"}, true);
         fsm_.RecordSlotSubmission(action.controlId, action.stringValue, check.allMatched, check.missingCount, check.detail, check.allMatched);

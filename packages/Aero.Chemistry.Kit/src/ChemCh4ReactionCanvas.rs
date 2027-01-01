@@ -20,10 +20,10 @@ public class ChemCh4ReactionRenderer
 
     private static void DrawElementCompareBar(DrawingContext dc, float x, float y, float w, string elem, int lhs, int rhs)
     {
-        uint cyan = ParseUtil.ParseColor("#FF38E2FF");
-        uint amber = ParseUtil.ParseColor("#FFFFB65E");
-        uint teal = ParseUtil.ParseColor("#FF3FE0C0");
-        uint red = ParseUtil.ParseColor("#FFEF6D6D");
+        uint cyan = ParseUtil.ParseColor("#FF157A8E");
+        uint amber = ParseUtil.ParseColor("#FFB86B14");
+        uint teal = ParseUtil.ParseColor("#FF1A845C");
+        uint red = ParseUtil.ParseColor("#FFB63B32");
         bool eq = (lhs == rhs);
         dc.FillRoundedRect(x, y, w, 28.0f, 6.0f, 6.0f, ParseUtil.ParseColor("#FF14283D"));
         dc.StrokeRoundedRect(x, y, w, 28.0f, 6.0f, 6.0f, eq ? teal : red, 1.3f);
@@ -35,20 +35,20 @@ public class ChemCh4ReactionRenderer
         dc.FillRoundedRect(midX - 18.0f - lw, y + 7.0f, lw, 14.0f, 3.0f, 3.0f, cyan);
         dc.FillRoundedRect(midX + 18.0f, y + 7.0f, rw, 14.0f, 3.0f, 3.0f, amber);
         dc.DrawText("" + lhs, midX - 18.0f, y + 6.0f, 18.0f, 16.0f, "Consolas", 11.0f, cyan, HorizontalAlignment.Center, VerticalAlignment.Center);
-        dc.DrawText(eq ? "=" : "≠", midX - 4.0f, y + 6.0f, 8.0f, 16.0f, "Consolas", 12.0f, eq ? teal : red, HorizontalAlignment.Center, VerticalAlignment.Center);
+        dc.DrawText(eq ? "=" : "≠", midX - 4.0f, y + 6.0f, 8.0f, 16.0f, "Droid Sans Fallback", 12.0f, eq ? teal : red, HorizontalAlignment.Center, VerticalAlignment.Center);
         dc.DrawText("" + rhs, midX + 2.0f, y + 6.0f, 18.0f, 16.0f, "Consolas", 11.0f, amber, HorizontalAlignment.Center, VerticalAlignment.Center);
         dc.DrawText(eq ? "已平 ✓" : "未平 ✗", x + w - 58.0f, y + 6.0f, 50.0f, 16.0f, "Droid Sans Fallback", 10.5f, eq ? teal : red, HorizontalAlignment.Right, VerticalAlignment.Center);
     }
 
     public static void Render(DrawingContext dc, ChemLabCanvas c, float w, float h)
     {
-        uint cyan = ParseUtil.ParseColor("#FF38E2FF");
-        uint amber = ParseUtil.ParseColor("#FFFFB65E");
-        uint teal = ParseUtil.ParseColor("#FF3FE0C0");
-        uint red = ParseUtil.ParseColor("#FFEF6D6D");
-        uint ink = ParseUtil.ParseColor("#FFEAF6FF");
-        uint muted = ParseUtil.ParseColor("#FF95AFC6");
-        uint panel = ParseUtil.ParseColor("#FF102234");
+        uint cyan = ParseUtil.ParseColor("#FF157A8E");
+        uint amber = ParseUtil.ParseColor("#FFB86B14");
+        uint teal = ParseUtil.ParseColor("#FF1A845C");
+        uint red = ParseUtil.ParseColor("#FFB63B32");
+        uint ink = ParseUtil.ParseColor("#FF1F252B");
+        uint muted = ParseUtil.ParseColor("#FF68707A");
+        uint panel = ParseUtil.ParseColor("#FFFEFDFB");
 
         if (c.SubMode == 1)
         {

@@ -16,8 +16,15 @@ import RealScript.Math;
 public partial class MainWindow : Window
 {
     public string TelemetryReadout { get; set; } = "江苏初中研学 | 物理已学 0 / 43 节";
+    public string TopBackBookLabel { get; set; } = "← 八年级上册";
+    public string NavBreadcrumbTerm { get; set; } = "八年级上册";
     public string NavBreadcrumbChapter { get; set; } = "第一章 声现象";
     public string NavBreadcrumbSection { get; set; } = "1.1 声音是什么";
+    public string NavBreadcrumbSectionLabel { get; set; } = "1.1 声音是什么";
+    public string PhyQuizPillLabel { get; set; } = "随堂快检 · 未完成";
+    public string G8BQuizPillLabel { get; set; } = "随堂快检 · 未完成";
+    public string ChemQuizPillLabel { get; set; } = "随堂快检 · 未完成";
+    public string MathQuizPillLabel { get; set; } = "随堂快检 · 未完成";
     public string TopProgressPillText { get; set; } = "八上 0/22 节";
     public string OverallMasteryText { get; set; } = "已掌握：0 / 5 章";
     public string MapStatusCh1 { get; set; } = "待预测 · 第 1/4 步";
@@ -72,6 +79,7 @@ public partial class MainWindow : Window
     public string TransferOptALabel { get; set; } = "";
     public string TransferOptBLabel { get; set; } = "";
     public string TransferOptCLabel { get; set; } = "";
+    public string TransferOptDLabel { get; set; } = "";
     public string TransferFeedbackText { get; set; } = "选择一个选项提交验收：答对消解迷思，答错提示关联数学前置。";
 
     // Lab-specific labels (G8A)
@@ -103,33 +111,21 @@ public partial class MainWindow : Window
     public string DockPrimaryLabel { get; set; } = "播放";
     public string DockSecondaryLabel { get; set; } = "切换模式";
 
-    // Knowledge Tree bindings (L2)
-    public string TreeGroupG8ALabel { get; set; } = "八年级上册 (1-5章)";
-    public string TreeGroupG8BLabel { get; set; } = "八年级下册 (6-10章)";
-    public string TreeGroupG9ALabel { get; set; } = "九年级上册 (11-14章)";
-    public string TreeGroupG9BLabel { get; set; } = "九年级下册 (15-18章)";
-    public string TreeChLabel0 { get; set; } = "○ 1. 声现象 (0/4)";
-    public string TreeChLabel1 { get; set; } = "○ 2. 光现象 (0/4)";
-    public string TreeChLabel2 { get; set; } = "○ 3. 光的折射 透镜 (0/5)";
-    public string TreeChLabel3 { get; set; } = "○ 4. 物态变化 (0/5)";
-    public string TreeChLabel4 { get; set; } = "○ 5. 物体的运动 (0/4)";
-    public string TreeChLabel5 { get; set; } = "○ 6. 物质的物理属性 (0/4)";
-    public string TreeChLabel6 { get; set; } = "○ 7. 力 (0/4)";
-    public string TreeChLabel7 { get; set; } = "○ 8. 力与运动 (0/3)";
-    public string TreeChLabel8 { get; set; } = "○ 9. 压强和浮力 (0/5)";
-    public string TreeChLabel9 { get; set; } = "○ 10. 从粒子到宇宙 (0/5)";
-    public string TreeChLabel10 { get; set; } = "11. 简单机械和功";
-    public string TreeChLabel11 { get; set; } = "12. 机械能和内能";
-    public string TreeChLabel12 { get; set; } = "13. 简单电路";
-    public string TreeChLabel13 { get; set; } = "14. 欧姆定律";
-    public string TreeChLabel14 { get; set; } = "15. 电功和电热";
-    public string TreeChLabel15 { get; set; } = "16. 电磁转换";
-    public string TreeChLabel16 { get; set; } = "17. 电磁波与现代通信";
-    public string TreeChLabel17 { get; set; } = "18. 能源与可持续发展";
-    public string TreePlayLabel { get; set; } = "暂停演化";
-    public string TreeSpeedLabel { get; set; } = "1.0x";
-    public string TreeLaunchLabLabel { get; set; } = "进入互动实验";
-    public string TreeLaunchLessonLabel { get; set; } = "进入同步课程";
+    // Unified L2/L3 Course Bookshelf & Double-Page Spread bindings
+    public string ShelfSubjectTitle { get; set; } = "物理（苏科版）";
+    public string BookPrevLabel { get; set; } = "";
+    public string BookNextLabel { get; set; } = "";
+    public string BookChLabel0 { get; set; } = "";
+    public string BookChLabel1 { get; set; } = "";
+    public string BookChLabel2 { get; set; } = "";
+    public string BookChLabel3 { get; set; } = "";
+    public string BookChLabel4 { get; set; } = "";
+    public string BookChLabel5 { get; set; } = "";
+    public string BookChLabel6 { get; set; } = "";
+    public string BookChLabel7 { get; set; } = "";
+    public string BookAppendixLabel { get; set; } = "★ 附录 · 进阶与跨学科实践";
+    public string BookLaunchPrimaryLabel { get; set; } = "进入同步课程 →";
+    public string BookLaunchSecondaryLabel { get; set; } = "进入互动实验台";
 
     // Legacy optional canvas references (null in v2 rigged stage; preserved for controller safety)
     public StudioSoundSourceCanvas SourceCanvas { get; set; } = null;
@@ -241,6 +237,11 @@ public partial class MainWindow : Window
 
     // G8A/G8B/G9 Math (2024 SuKe + RenJiao NanTong mapping) synchronized lesson & problem-coach bindings
     public string MathEditionHeading { get; set; } = "初中数学 · 2024 苏科版";
+    public string MathCapBackLessonsCaption { get; set; } = "← 同步课";
+    public string MathBackLessonCaption { get; set; } = "返回本节课程";
+    public string MathSubPrevCaption { get; set; } = "← 上一课";
+    public string MathSubNextCaption { get; set; } = "下一课 →";
+    public string MathCoachTransferCaption { get; set; } = "同源变式题库验收（消解迷思）→";
     public string MathEditionSwitchLabel { get; set; } = "苏科 | 切人教";
     public string MathTermSwitchLabel { get; set; } = "八上 | 切八下";
     public string MathCapHeadingText { get; set; } = "江苏八上 · 压轴模型与跨学科";
@@ -292,7 +293,29 @@ public partial class MainWindow : Window
     public string SciZkQuizLabel0 { get; set; } = "";
     public string SciZkQuizLabel1 { get; set; } = "";
     public string SciZkQuizLabel2 { get; set; } = "";
+    public string SciZkQuizLabel3 { get; set; } = "";
+    public string SciZkStepOptLabel0 { get; set; } = "";
+    public string SciZkStepOptLabel1 { get; set; } = "";
+    public string SciZkStepOptLabel2 { get; set; } = "";
+    public string SciZkStepOptLabel3 { get; set; } = "";
     public string SciZkOpenLabLabel { get; set; } = "进入关联实验台 →";
+
+    // Pattern Practice & 4-State Wrong/Variant Notebook bindings
+    public string PatItemLabel0 { get; set; } = "";
+    public string PatItemLabel1 { get; set; } = "";
+    public string PatItemLabel2 { get; set; } = "";
+    public string PatItemLabel3 { get; set; } = "";
+    public string PatItemLabel4 { get; set; } = "";
+    public string PatItemLabel5 { get; set; } = "";
+    public string PatOptALabel { get; set; } = "";
+    public string PatOptBLabel { get; set; } = "";
+    public string PatOptCLabel { get; set; } = "";
+    public string PatOptDLabel { get; set; } = "";
+    public string PatWrongLabel0 { get; set; } = "";
+    public string PatWrongLabel1 { get; set; } = "";
+    public string PatWrongLabel2 { get; set; } = "";
+    public string PatWrongLabel3 { get; set; } = "";
+    public string PatWrongLabel4 { get; set; } = "";
 
     public int ActiveRoute { get; set; } = 0; // 0=SubjectHome, 1..5=G8A Labs, 7=Extra, 8=G8ALesson, 9=Book, 10=Capstone, 11=KnowledgeTree, 12=LegacyMap
     public int TermMode { get; set; } = 0;    // 0=G8A Fall, 1=G8B Spring
@@ -320,7 +343,8 @@ public partial class MainWindow : Window
     public ChemG9AWorkbenchController ChemG9A { get; private set; }
     public MathG8AWorkbenchController MathG8A { get; private set; }
     public ScienceZhongkaoController SciZhongkao { get; private set; }
-    public KnowledgeTreeController Tree { get; private set; }
+    public PatternPracticeController Patterns { get; private set; }
+    public CourseCatalogController Catalog { get; private set; }
 
     public MainWindow()
     {
@@ -346,7 +370,8 @@ public partial class MainWindow : Window
         ChemG9A = new ChemG9AWorkbenchController(this);
         MathG8A = new MathG8AWorkbenchController(this);
         SciZhongkao = new ScienceZhongkaoController(this);
-        Tree = new KnowledgeTreeController(this);
+        Patterns = new PatternPracticeController(this);
+        Catalog = new CourseCatalogController(this);
 
         Ch5.ConfigureCharts();
         Ch4.ConfigureChart();
@@ -366,8 +391,13 @@ public partial class MainWindow : Window
         ChemG9A.Wire();
         MathG8A.Wire();
         SciZhongkao.Wire();
-        Tree.Wire();
+        Patterns.Wire();
+        Catalog.Wire();
         WireUnifiedTopChrome();
+        WireInteractiveModules();
+        WireLessonFocusChrome();
+        if (MathLessonStage != null) { MathLessonStage.MinimalChrome = true; }
+        if (ChemDiagram != null) { ChemDiagram.MinimalChrome = true; }
 
         Lessons.StudySummary();
         Ch5.ApplyMode(2);
@@ -380,8 +410,8 @@ public partial class MainWindow : Window
         BindingEngine.AddFrameTickHook((float dt) => {
             Instruments.PositionDevice();
             if (ActiveRoute >= 1 && ActiveRoute <= 5) { StepGame(dt); }
-            if (PanelSubjectHome != null && PanelSubjectHome.Visibility == Visibility.Visible) { Tree.StepAnim(dt); }
-            if (PanelKnowledgeTree != null && PanelKnowledgeTree.Visibility == Visibility.Visible) { Tree.StepAnim(dt); }
+            if (PanelSubjectHome != null && PanelSubjectHome.Visibility == Visibility.Visible) { Catalog.StepAnim(dt); }
+            if (PanelCourseBookshelf != null && PanelCourseBookshelf.Visibility == Visibility.Visible) { Catalog.StepAnim(dt); }
             if (PanelLessons != null && PanelLessons.Visibility == Visibility.Visible && StudyDiagram != null) { StudyDiagram.StepAnim(dt); }
             if (PanelG8BLessons != null && PanelG8BLessons.Visibility == Visibility.Visible && G8BDiagram != null) { G8BDiagram.StepAnim(dt); }
             if (PanelG8BWorkbench != null && PanelG8BWorkbench.Visibility == Visibility.Visible && G8BCanvas != null) { G8BCanvas.StepAnim(dt); }
@@ -394,13 +424,99 @@ public partial class MainWindow : Window
         });
     }
 
+    private void WireInteractiveModules()
+    {
+        if (BtnChemLabOpenInteractive != null) { BtnChemLabOpenInteractive.Click += (object s, RoutedEventArgs e) => { OpenChemInteractive(0); }; }
+        if (BtnMathCoachOpenInteractive != null) { BtnMathCoachOpenInteractive.Click += (object s, RoutedEventArgs e) => { OpenMathInteractive(0); }; }
+        if (BtnTopAiDrawer != null)
+        {
+            BtnTopAiDrawer.Click += (object s, RoutedEventArgs e) => { ToggleActiveAiDrawer(); };
+        }
+        if (BtnChemAiClose != null)
+        {
+            BtnChemAiClose.Click += (object s, RoutedEventArgs e) => {
+                if (ChemAiDrawerPanel != null) { ChemAiDrawerPanel.Visibility = Visibility.Collapsed; }
+            };
+        }
+        if (BtnMathAiClose != null)
+        {
+            BtnMathAiClose.Click += (object s, RoutedEventArgs e) => {
+                if (MathAiDrawerPanel != null) { MathAiDrawerPanel.Visibility = Visibility.Collapsed; }
+            };
+        }
+    }
+
+    public void ToggleActiveAiDrawer()
+    {
+        if (PanelChemG9AWorkbench != null && PanelChemG9AWorkbench.Visibility == Visibility.Visible && ChemAiDrawerPanel != null)
+        {
+            ChemAiDrawerPanel.Visibility = ChemAiDrawerPanel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+        }
+        else if (PanelMathG8ACoach != null && PanelMathG8ACoach.Visibility == Visibility.Visible && MathAiDrawerPanel != null)
+        {
+            MathAiDrawerPanel.Visibility = MathAiDrawerPanel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+        }
+    }
+
+    public void OpenChemInteractive(int expIdx)
+    {
+        Host_PlaySound("ec-audio:stop", 0.0f);
+        SubjectMode = 1;
+        ActiveRoute = 13;
+        if (ChemG9A != null)
+        {
+            if (expIdx == 1) { ChemG9A.OpenSpringLab(8, 1); }
+            else if (expIdx == 2) { ChemG9A.OpenLab(5, 1); }
+            else if (expIdx == 3) { ChemG9A.OpenLab(2, 3); }
+            else { ChemG9A.OpenSpringLab(6, 1); }
+        }
+    }
+
+    public void OpenMathInteractive(int funcIdx)
+    {
+        Host_PlaySound("ec-audio:stop", 0.0f);
+        SubjectMode = 2;
+        ActiveRoute = 14;
+        if (MathG8A != null)
+        {
+            if (funcIdx == 1) { MathG8A.OpenCoach(5, 2); }
+            else if (funcIdx == 2) { MathG8A.OpenSpringCoach(10, 1); }
+            else { MathG8A.OpenGrade9CoachForCapstone(5); }
+        }
+    }
+
     private void WireUnifiedTopChrome()
     {
         if (BtnTopBackTree != null)
         {
             BtnTopBackTree.Click += (object s, RoutedEventArgs e) => {
-                if (SubjectMode == 2 && MathG8A != null) { MathG8A.OpenKnowledgeMap(); }
-                else { SwitchRoute(11); }
+                if (Catalog != null) { Catalog.ReturnFromL4ToBook(); }
+            };
+        }
+        if (BtnTopCrumbSubject != null)
+        {
+            BtnTopCrumbSubject.Click += (object s, RoutedEventArgs e) => {
+                if (Catalog != null) { Catalog.OpenSubjectShelf(SubjectMode); }
+            };
+        }
+        if (BtnTopCrumbTerm != null)
+        {
+            BtnTopCrumbTerm.Click += (object s, RoutedEventArgs e) => {
+                if (Catalog != null) { Catalog.ReturnFromL4ToBook(); }
+            };
+        }
+        if (BtnTopCrumbChapter != null)
+        {
+            BtnTopCrumbChapter.Click += (object s, RoutedEventArgs e) => {
+                if (IsOnLessonDetailPage()) { ToggleActiveLessonOverlay(1); }
+                else if (Catalog != null) { Catalog.ReturnFromL4ToBook(); }
+            };
+        }
+        if (BtnTopCrumbSection != null)
+        {
+            BtnTopCrumbSection.Click += (object s, RoutedEventArgs e) => {
+                if (IsOnLessonDetailPage()) { ToggleActiveLessonOverlay(1); }
+                else if (Catalog != null) { Catalog.ReturnFromL4ToBook(); }
             };
         }
         if (BtnTopHome != null) { BtnTopHome.Click += (object s, RoutedEventArgs e) => { SwitchRoute(0); }; }
@@ -408,21 +524,11 @@ public partial class MainWindow : Window
 
         if (BtnLessonCollapseNav != null)
         {
-            BtnLessonCollapseNav.Click += (object s, RoutedEventArgs e) => {
-                if (LessonSidebarPanel != null)
-                {
-                    LessonSidebarPanel.Visibility = LessonSidebarPanel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
-                }
-            };
+            BtnLessonCollapseNav.Click += (object s, RoutedEventArgs e) => { ToggleActiveLessonOverlay(1); };
         }
         if (BtnG8BLessonCollapseNav != null)
         {
-            BtnG8BLessonCollapseNav.Click += (object s, RoutedEventArgs e) => {
-                if (G8BLessonSidebarPanel != null)
-                {
-                    G8BLessonSidebarPanel.Visibility = G8BLessonSidebarPanel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
-                }
-            };
+            BtnG8BLessonCollapseNav.Click += (object s, RoutedEventArgs e) => { ToggleActiveLessonOverlay(1); };
         }
         if (BtnExtraCollapseNav != null)
         {
@@ -481,8 +587,214 @@ public partial class MainWindow : Window
         }
     }
 
+    private int _activeLessonOverlay = 0; // 0=None, 1=Catalog, 2=Notes, 3=Quiz, 4=More
+    private bool _preserveCatalogOnNextNav = false;
+
+    public void PreserveCatalogOnNextNav()
+    {
+        if (_activeLessonOverlay == 1) { _preserveCatalogOnNextNav = true; }
+    }
+
+    public bool IsOnLessonDetailPage()
+    {
+        return (PanelLessons != null && PanelLessons.Visibility == Visibility.Visible) ||
+               (PanelG8BLessons != null && PanelG8BLessons.Visibility == Visibility.Visible) ||
+               (PanelChemG9ALessons != null && PanelChemG9ALessons.Visibility == Visibility.Visible) ||
+               (PanelMathG8ALessons != null && PanelMathG8ALessons.Visibility == Visibility.Visible);
+    }
+
+    private void SetVis(UIElement el, bool show)
+    {
+        if (el != null) { el.Visibility = show ? Visibility.Visible : Visibility.Collapsed; }
+    }
+
+    private bool IsInside(UIElement target, UIElement ancestor)
+    {
+        if (target == null || ancestor == null) { return false; }
+        UIElement cur = target;
+        while (cur != null)
+        {
+            if (cur == ancestor) { return true; }
+            cur = cur.Parent;
+        }
+        return false;
+    }
+
+    public void CloseAllLessonOverlays()
+    {
+        _activeLessonOverlay = 0;
+        _preserveCatalogOnNextNav = false;
+        SetVis(PhyOverlayBackdrop, false); SetVis(LessonSidebarPanel, false); SetVis(PhyNotesDrawer, false); SetVis(PhyQuizDrawer, false); SetVis(PhyMorePopover, false);
+        SetVis(PhyNotesPillBg, false); SetVis(PhyQuizPillBg, false); SetVis(PhyMorePillBg, false);
+        SetVis(G8BOverlayBackdrop, false); SetVis(G8BLessonSidebarPanel, false); SetVis(G8BNotesDrawer, false); SetVis(G8BQuizDrawer, false); SetVis(G8BMorePopover, false);
+        SetVis(G8BNotesPillBg, false); SetVis(G8BQuizPillBg, false); SetVis(G8BMorePillBg, false);
+        SetVis(ChemOverlayBackdrop, false); SetVis(ChemLessonCatalogDrawer, false); SetVis(ChemNotesDrawer, false); SetVis(ChemQuizDrawer, false); SetVis(ChemMorePopover, false);
+        SetVis(ChemNotesPillBg, false); SetVis(ChemQuizPillBg, false); SetVis(ChemMorePillBg, false);
+        SetVis(MathOverlayBackdrop, false); SetVis(MathLessonCatalogDrawer, false); SetVis(MathNotesDrawer, false); SetVis(MathQuizDrawer, false); SetVis(MathMorePopover, false);
+        SetVis(MathNotesPillBg, false); SetVis(MathQuizPillBg, false); SetVis(MathMorePillBg, false);
+        BindingEngine.Flush();
+    }
+
+    public void ToggleActiveLessonOverlay(int kind)
+    {
+        if (!IsOnLessonDetailPage()) { return; }
+        if (_activeLessonOverlay == kind) { CloseAllLessonOverlays(); return; }
+        CloseAllLessonOverlays();
+        _activeLessonOverlay = kind;
+        bool needBackdrop = (kind == 1 || kind == 4);
+        if (PanelLessons != null && PanelLessons.Visibility == Visibility.Visible)
+        {
+            SetVis(PhyOverlayBackdrop, needBackdrop);
+            SetVis(LessonSidebarPanel, kind == 1);
+            SetVis(PhyNotesDrawer, kind == 2); SetVis(PhyNotesPillBg, kind == 2);
+            SetVis(PhyQuizDrawer, kind == 3); SetVis(PhyQuizPillBg, kind == 3);
+            SetVis(PhyMorePopover, kind == 4); SetVis(PhyMorePillBg, kind == 4);
+        }
+        else if (PanelG8BLessons != null && PanelG8BLessons.Visibility == Visibility.Visible)
+        {
+            SetVis(G8BOverlayBackdrop, needBackdrop);
+            SetVis(G8BLessonSidebarPanel, kind == 1);
+            SetVis(G8BNotesDrawer, kind == 2); SetVis(G8BNotesPillBg, kind == 2);
+            SetVis(G8BQuizDrawer, kind == 3); SetVis(G8BQuizPillBg, kind == 3);
+            SetVis(G8BMorePopover, kind == 4); SetVis(G8BMorePillBg, kind == 4);
+        }
+        else if (PanelChemG9ALessons != null && PanelChemG9ALessons.Visibility == Visibility.Visible)
+        {
+            SetVis(ChemOverlayBackdrop, needBackdrop);
+            SetVis(ChemLessonCatalogDrawer, kind == 1);
+            SetVis(ChemNotesDrawer, kind == 2); SetVis(ChemNotesPillBg, kind == 2);
+            SetVis(ChemQuizDrawer, kind == 3); SetVis(ChemQuizPillBg, kind == 3);
+            SetVis(ChemMorePopover, kind == 4); SetVis(ChemMorePillBg, kind == 4);
+        }
+        else if (PanelMathG8ALessons != null && PanelMathG8ALessons.Visibility == Visibility.Visible)
+        {
+            SetVis(MathOverlayBackdrop, needBackdrop);
+            SetVis(MathLessonCatalogDrawer, kind == 1);
+            SetVis(MathNotesDrawer, kind == 2); SetVis(MathNotesPillBg, kind == 2);
+            SetVis(MathQuizDrawer, kind == 3); SetVis(MathQuizPillBg, kind == 3);
+            SetVis(MathMorePopover, kind == 4); SetVis(MathMorePillBg, kind == 4);
+        }
+        this.Focus();
+        BindingEngine.Flush();
+    }
+
+    public override void OnKeyDown(KeyEventArgs e)
+    {
+        if (e.Key == KeyCode.Escape && _activeLessonOverlay != 0)
+        {
+            CloseAllLessonOverlays();
+            e.Handled = true;
+            return;
+        }
+        base.OnKeyDown(e);
+    }
+
+    public void StepActiveLesson(int delta)
+    {
+        CloseAllLessonOverlays();
+        if (PanelLessons != null && PanelLessons.Visibility == Visibility.Visible && Lessons != null) { Lessons.StepLesson(delta); }
+        else if (PanelG8BLessons != null && PanelG8BLessons.Visibility == Visibility.Visible && G8B != null) { G8B.StepLesson(delta); }
+        else if (PanelChemG9ALessons != null && PanelChemG9ALessons.Visibility == Visibility.Visible && ChemG9A != null) { ChemG9A.StepLesson(delta); }
+        else if (PanelMathG8ALessons != null && PanelMathG8ALessons.Visibility == Visibility.Visible && MathG8A != null) { MathG8A.StepLesson(delta); }
+    }
+
+    private void WireLessonFocusChrome()
+    {
+        if (BtnChemLessonCatalog != null) { BtnChemLessonCatalog.Click += (object s, RoutedEventArgs e) => { ToggleActiveLessonOverlay(1); }; }
+        if (BtnMathLessonCatalog != null) { BtnMathLessonCatalog.Click += (object s, RoutedEventArgs e) => { ToggleActiveLessonOverlay(1); }; }
+
+        if (BtnPhyToggleNotes != null) { BtnPhyToggleNotes.Click += (object s, RoutedEventArgs e) => { ToggleActiveLessonOverlay(2); }; }
+        if (BtnPhyToggleQuiz != null) { BtnPhyToggleQuiz.Click += (object s, RoutedEventArgs e) => { ToggleActiveLessonOverlay(3); }; }
+        if (BtnPhyToggleMore != null) { BtnPhyToggleMore.Click += (object s, RoutedEventArgs e) => { ToggleActiveLessonOverlay(4); }; }
+        if (BtnPhyPrevLesson != null) { BtnPhyPrevLesson.Click += (object s, RoutedEventArgs e) => { StepActiveLesson(-1); }; }
+        if (BtnPhyNextLesson != null) { BtnPhyNextLesson.Click += (object s, RoutedEventArgs e) => { StepActiveLesson(1); }; }
+        if (BtnPhyCloseCatalog != null) { BtnPhyCloseCatalog.Click += (object s, RoutedEventArgs e) => { CloseAllLessonOverlays(); }; }
+        if (BtnPhyCloseNotes != null) { BtnPhyCloseNotes.Click += (object s, RoutedEventArgs e) => { CloseAllLessonOverlays(); }; }
+        if (BtnPhyCloseQuiz != null) { BtnPhyCloseQuiz.Click += (object s, RoutedEventArgs e) => { CloseAllLessonOverlays(); }; }
+        if (PhyOverlayBackdrop != null) { PhyOverlayBackdrop.Click += (object s, RoutedEventArgs e) => { CloseAllLessonOverlays(); }; }
+
+        if (BtnG8BToggleNotes != null) { BtnG8BToggleNotes.Click += (object s, RoutedEventArgs e) => { ToggleActiveLessonOverlay(2); }; }
+        if (BtnG8BToggleQuiz != null) { BtnG8BToggleQuiz.Click += (object s, RoutedEventArgs e) => { ToggleActiveLessonOverlay(3); }; }
+        if (BtnG8BToggleMore != null) { BtnG8BToggleMore.Click += (object s, RoutedEventArgs e) => { ToggleActiveLessonOverlay(4); }; }
+        if (BtnG8BPrevLesson != null) { BtnG8BPrevLesson.Click += (object s, RoutedEventArgs e) => { StepActiveLesson(-1); }; }
+        if (BtnG8BNextLesson != null) { BtnG8BNextLesson.Click += (object s, RoutedEventArgs e) => { StepActiveLesson(1); }; }
+        if (BtnG8BCloseCatalog != null) { BtnG8BCloseCatalog.Click += (object s, RoutedEventArgs e) => { CloseAllLessonOverlays(); }; }
+        if (BtnG8BCloseNotes != null) { BtnG8BCloseNotes.Click += (object s, RoutedEventArgs e) => { CloseAllLessonOverlays(); }; }
+        if (BtnG8BCloseQuiz != null) { BtnG8BCloseQuiz.Click += (object s, RoutedEventArgs e) => { CloseAllLessonOverlays(); }; }
+        if (G8BOverlayBackdrop != null) { G8BOverlayBackdrop.Click += (object s, RoutedEventArgs e) => { CloseAllLessonOverlays(); }; }
+
+        if (BtnChemToggleNotes != null) { BtnChemToggleNotes.Click += (object s, RoutedEventArgs e) => { ToggleActiveLessonOverlay(2); }; }
+        if (BtnChemToggleQuiz != null) { BtnChemToggleQuiz.Click += (object s, RoutedEventArgs e) => { ToggleActiveLessonOverlay(3); }; }
+        if (BtnChemToggleMore != null) { BtnChemToggleMore.Click += (object s, RoutedEventArgs e) => { ToggleActiveLessonOverlay(4); }; }
+        if (BtnChemPrevLesson != null) { BtnChemPrevLesson.Click += (object s, RoutedEventArgs e) => { StepActiveLesson(-1); }; }
+        if (BtnChemNextLesson != null) { BtnChemNextLesson.Click += (object s, RoutedEventArgs e) => { StepActiveLesson(1); }; }
+        if (BtnChemCloseCatalog != null) { BtnChemCloseCatalog.Click += (object s, RoutedEventArgs e) => { CloseAllLessonOverlays(); }; }
+        if (BtnChemCloseNotes != null) { BtnChemCloseNotes.Click += (object s, RoutedEventArgs e) => { CloseAllLessonOverlays(); }; }
+        if (BtnChemCloseQuiz != null) { BtnChemCloseQuiz.Click += (object s, RoutedEventArgs e) => { CloseAllLessonOverlays(); }; }
+        if (ChemOverlayBackdrop != null) { ChemOverlayBackdrop.Click += (object s, RoutedEventArgs e) => { CloseAllLessonOverlays(); }; }
+
+        if (BtnMathToggleNotes != null) { BtnMathToggleNotes.Click += (object s, RoutedEventArgs e) => { ToggleActiveLessonOverlay(2); }; }
+        if (BtnMathToggleQuiz != null) { BtnMathToggleQuiz.Click += (object s, RoutedEventArgs e) => { ToggleActiveLessonOverlay(3); }; }
+        if (BtnMathToggleMore != null) { BtnMathToggleMore.Click += (object s, RoutedEventArgs e) => { ToggleActiveLessonOverlay(4); }; }
+        if (BtnMathPrevLesson != null) { BtnMathPrevLesson.Click += (object s, RoutedEventArgs e) => { StepActiveLesson(-1); }; }
+        if (BtnMathNextLesson != null) { BtnMathNextLesson.Click += (object s, RoutedEventArgs e) => { StepActiveLesson(1); }; }
+        if (BtnMathCloseCatalog != null) { BtnMathCloseCatalog.Click += (object s, RoutedEventArgs e) => { CloseAllLessonOverlays(); }; }
+        if (BtnMathCloseNotes != null) { BtnMathCloseNotes.Click += (object s, RoutedEventArgs e) => { CloseAllLessonOverlays(); }; }
+        if (BtnMathCloseQuiz != null) { BtnMathCloseQuiz.Click += (object s, RoutedEventArgs e) => { CloseAllLessonOverlays(); }; }
+        if (MathOverlayBackdrop != null) { MathOverlayBackdrop.Click += (object s, RoutedEventArgs e) => { CloseAllLessonOverlays(); }; }
+
+        InputDispatcher.RegisterPopupDismissHook((UIElement target, bool isEscape) => {
+            if (_activeLessonOverlay == 0 || !IsOnLessonDetailPage()) { return; }
+            if (isEscape) { CloseAllLessonOverlays(); return; }
+            if (_activeLessonOverlay == 2 || _activeLessonOverlay == 3)
+            {
+                if (IsInside(target, UnifiedTopBar)) { return; }
+                if (PanelLessons != null && PanelLessons.Visibility == Visibility.Visible)
+                {
+                    if (IsInside(target, PhyNotesDrawer) || IsInside(target, PhyQuizDrawer) ||
+                        IsInside(target, PhyFocusDock) || IsInside(target, StudyDiagram) || IsInside(target, PhyCaseBar)) { return; }
+                }
+                else if (PanelG8BLessons != null && PanelG8BLessons.Visibility == Visibility.Visible)
+                {
+                    if (IsInside(target, G8BNotesDrawer) || IsInside(target, G8BQuizDrawer) ||
+                        IsInside(target, G8BFocusDock) || IsInside(target, G8BDiagram) || IsInside(target, G8BCaseBar)) { return; }
+                }
+                else if (PanelChemG9ALessons != null && PanelChemG9ALessons.Visibility == Visibility.Visible)
+                {
+                    if (IsInside(target, ChemNotesDrawer) || IsInside(target, ChemQuizDrawer) ||
+                        IsInside(target, ChemFocusDock) || IsInside(target, ChemDiagram) || IsInside(target, ChemCaseBar)) { return; }
+                }
+                else if (PanelMathG8ALessons != null && PanelMathG8ALessons.Visibility == Visibility.Visible)
+                {
+                    if (IsInside(target, MathNotesDrawer) || IsInside(target, MathQuizDrawer) ||
+                        IsInside(target, MathFocusDock) || IsInside(target, MathLessonStage) || IsInside(target, MathCaseBar)) { return; }
+                }
+                CloseAllLessonOverlays();
+            }
+        });
+    }
+
+    private void FinalizeTopChrome(bool onLesson)
+    {
+        if (TopModeSwitchPill != null)
+        {
+            bool showModeSwitch = onLesson ||
+                (PanelWorkbench != null && PanelWorkbench.Visibility == Visibility.Visible) ||
+                (PanelExtra != null && PanelExtra.Visibility == Visibility.Visible) ||
+                (PanelG8BWorkbench != null && PanelG8BWorkbench.Visibility == Visibility.Visible) ||
+                (PanelChemG9AWorkbench != null && PanelChemG9AWorkbench.Visibility == Visibility.Visible) ||
+                (PanelMathG8ACoach != null && PanelMathG8ACoach.Visibility == Visibility.Visible);
+            TopModeSwitchPill.Visibility = showModeSwitch ? Visibility.Visible : Visibility.Collapsed;
+        }
+        NavBreadcrumbSectionLabel = onLesson ? (NavBreadcrumbSection + " ▾") : NavBreadcrumbSection;
+        BindingEngine.Flush();
+    }
+
+    public string SubjectCaption { get; set; } = "物理（苏科版）";
+
     public void SyncUnifiedChrome()
     {
+        SubjectCaption = SubjectMode == 2 ? "数学" : (SubjectMode == 1 ? "化学" : "物理（苏科版）");
         bool showUnified =
             (PanelLessons != null && PanelLessons.Visibility == Visibility.Visible) ||
             (PanelG8BLessons != null && PanelG8BLessons.Visibility == Visibility.Visible) ||
@@ -498,10 +810,15 @@ public partial class MainWindow : Window
             (PanelMathG8ALessons != null && PanelMathG8ALessons.Visibility == Visibility.Visible) ||
             (PanelMathG8ACoach != null && PanelMathG8ACoach.Visibility == Visibility.Visible) ||
             (PanelMathG8ACapstone != null && PanelMathG8ACapstone.Visibility == Visibility.Visible) ||
-            (PanelMathKnowledgeMap != null && PanelMathKnowledgeMap.Visibility == Visibility.Visible) ||
-            (PanelScienceZhongkao != null && PanelScienceZhongkao.Visibility == Visibility.Visible);
+            (PanelScienceZhongkao != null && PanelScienceZhongkao.Visibility == Visibility.Visible) ||
+            (PanelPatternPractice != null && PanelPatternPractice.Visibility == Visibility.Visible);
         if (UnifiedTopBar != null) { UnifiedTopBar.Visibility = showUnified ? Visibility.Visible : Visibility.Collapsed; }
         if (!showUnified) { return; }
+
+        bool showAiBtn =
+            (PanelChemG9AWorkbench != null && PanelChemG9AWorkbench.Visibility == Visibility.Visible) ||
+            (PanelMathG8ACoach != null && PanelMathG8ACoach.Visibility == Visibility.Visible);
+        if (BtnTopAiDrawer != null) { BtnTopAiDrawer.Visibility = showAiBtn ? Visibility.Visible : Visibility.Collapsed; }
 
         bool onLesson =
             (PanelLessons != null && PanelLessons.Visibility == Visibility.Visible) ||
@@ -517,38 +834,47 @@ public partial class MainWindow : Window
         if (ModeLessonBg != null) { ModeLessonBg.Visibility = onLesson ? Visibility.Visible : Visibility.Collapsed; }
         if (ModeLabBg != null) { ModeLabBg.Visibility = onLab ? Visibility.Visible : Visibility.Collapsed; }
 
+        if (PanelPatternPractice != null && PanelPatternPractice.Visibility == Visibility.Visible)
+        {
+            NavBreadcrumbTerm = "题型专题与错题本";
+            TopBackBookLabel = "← 物理课本";
+            int wc = Study != null ? (Study.WrongCountByState(0) + Study.WrongCountByState(1) + Study.WrongCountByState(2)) : 0;
+            TopProgressPillText = "待清错题 " + wc + " 项";
+            NavBreadcrumbChapter = "母题模型";
+            NavBreadcrumbSection = "四态错题变式本";
+            FinalizeTopChrome(false);
+            return;
+        }
+
         if (PanelScienceZhongkao != null && PanelScienceZhongkao.Visibility == Visibility.Visible && SciZhongkao != null)
         {
+            NavBreadcrumbTerm = "中考压轴专题册";
+            TopBackBookLabel = "← 中考压轴册";
             TopProgressPillText = SciZhongkao.ActiveSubject == 0 ? "物理中考压轴 · 8 大专题" : "化学中考压轴 · 8 大专题";
-            NavBreadcrumbChapter = SciZhongkao.ActiveSubject == 0 ? "江苏初中物理 · 中考压轴专题" : "江苏初中化学 · 中考压轴专题";
+            NavBreadcrumbChapter = SciZhongkao.ActiveSubject == 0 ? "物理专题精讲" : "化学专题精讲";
             NavBreadcrumbSection = SciZhongkao.CurrentBreadcrumbTitle();
-            BindingEngine.Flush();
+            FinalizeTopChrome(onLesson);
             return;
         }
 
         if (SubjectMode == 2 && MathG8A != null)
         {
-            if (PanelMathKnowledgeMap != null && PanelMathKnowledgeMap.Visibility == Visibility.Visible)
-            {
-                TopProgressPillText = "数学全学段 " + (MathG8A.Store.PassedCount() + MathG8A.StoreB.PassedCount()) + "/42 节 · 23 压轴";
-                NavBreadcrumbChapter = MathG8A.MathEditionMode == 1 ? "2024 人教版（南通适配）" : "2024 苏科版（江苏全覆盖）";
-                NavBreadcrumbSection = "全学段知识图谱与中考压轴总览";
-                if (TopBookAlertDot != null) { TopBookAlertDot.Visibility = (MathG8A.Book.OpenCount() + MathG8A.BookB.OpenCount()) > 0 ? Visibility.Visible : Visibility.Collapsed; }
-                BindingEngine.Flush();
-                return;
-            }
             if (MathG8A.MathTermMode == 2)
             {
+                NavBreadcrumbTerm = "中考压轴专题册";
+                TopBackBookLabel = "← 中考压轴册";
                 TopProgressPillText = "九年级中考压轴 · 8 大专题";
-                NavBreadcrumbChapter = "九年级中考压轴冲刺（Stage 12）";
+                NavBreadcrumbChapter = "九年级压轴精讲";
                 NavBreadcrumbSection = (PanelMathG8ACoach != null && PanelMathG8ACoach.Visibility == Visibility.Visible)
                     ? "中考压轴专属教练台" : "江苏中考核心压轴精讲";
                 if (TopBookAlertDot != null) { TopBookAlertDot.Visibility = (MathG8A.Book.OpenCount() + MathG8A.BookB.OpenCount()) > 0 ? Visibility.Visible : Visibility.Collapsed; }
-                BindingEngine.Flush();
+                FinalizeTopChrome(onLesson);
                 return;
             }
             if (MathG8A.MathTermMode == 1)
             {
+                NavBreadcrumbTerm = "八年级下册";
+                TopBackBookLabel = "← 八年级下册";
                 TopProgressPillText = "数学八下 " + MathG8A.StoreB.PassedCount() + "/23 节";
                 int chMB = (PanelMathG8ACoach != null && PanelMathG8ACoach.Visibility == Visibility.Visible)
                     ? MathG8A.Chapter
@@ -560,11 +886,13 @@ public partial class MainWindow : Window
                     : (chMB == 10 ? "第十章 反比例函数" : "第十一章 二次根式"))));
                 if (PanelMisconceptionBook != null && PanelMisconceptionBook.Visibility == Visibility.Visible) { NavBreadcrumbSection = "八下数学迷思本"; }
                 else if (PanelMathG8ACapstone != null && PanelMathG8ACapstone.Visibility == Visibility.Visible) { NavBreadcrumbSection = "八下江苏压轴模型"; }
-                else { NavBreadcrumbSection = MathG8A.StoreB.CurrentLesson != null ? MathG8A.StoreB.CurrentLesson.Title : "同步课程"; }
+                else { NavBreadcrumbSection = MathG8A.StoreB.CurrentLesson != null ? MathG8A.EditionTitle(MathG8A.StoreB.CurrentLesson.CoachId, MathG8A.StoreB.CurrentLesson.Title) : "同步课程"; }
                 if (TopBookAlertDot != null) { TopBookAlertDot.Visibility = MathG8A.BookB.OpenCount() > 0 ? Visibility.Visible : Visibility.Collapsed; }
             }
             else
             {
+                NavBreadcrumbTerm = "八年级上册";
+                TopBackBookLabel = "← 八年级上册";
                 TopProgressPillText = "数学八上 " + MathG8A.Store.PassedCount() + "/19 节";
                 int chM = (PanelMathG8ACoach != null && PanelMathG8ACoach.Visibility == Visibility.Visible)
                     ? MathG8A.Chapter
@@ -575,10 +903,10 @@ public partial class MainWindow : Window
                     : (chM == 4 ? "第四章 平面直角坐标系" : "第五章 一次函数")));
                 if (PanelMisconceptionBook != null && PanelMisconceptionBook.Visibility == Visibility.Visible) { NavBreadcrumbSection = "八上数学迷思本"; }
                 else if (PanelMathG8ACapstone != null && PanelMathG8ACapstone.Visibility == Visibility.Visible) { NavBreadcrumbSection = "江苏压轴模型与跨学科"; }
-                else { NavBreadcrumbSection = MathG8A.Store.CurrentLesson != null ? MathG8A.Store.CurrentLesson.Title : "同步课程"; }
+                else { NavBreadcrumbSection = MathG8A.Store.CurrentLesson != null ? MathG8A.EditionTitle(MathG8A.Store.CurrentLesson.CoachId, MathG8A.Store.CurrentLesson.Title) : "同步课程"; }
                 if (TopBookAlertDot != null) { TopBookAlertDot.Visibility = MathG8A.Book.OpenCount() > 0 ? Visibility.Visible : Visibility.Collapsed; }
             }
-            BindingEngine.Flush();
+            FinalizeTopChrome(onLesson);
             return;
         }
 
@@ -586,6 +914,8 @@ public partial class MainWindow : Window
         {
             if (ChemG9A.ChemTermMode == 1)
             {
+                NavBreadcrumbTerm = "九年级下册";
+                TopBackBookLabel = "← 九年级下册";
                 TopProgressPillText = "化学九下 " + ChemG9A.StoreB.PassedCount() + "/13 节";
                 int chB = (PanelChemG9AWorkbench != null && PanelChemG9AWorkbench.Visibility == Visibility.Visible)
                     ? ChemG9A.Chapter
@@ -600,6 +930,8 @@ public partial class MainWindow : Window
             }
             else
             {
+                NavBreadcrumbTerm = "九年级上册";
+                TopBackBookLabel = "← 九年级上册";
                 TopProgressPillText = "化学九上 " + ChemG9A.Store.PassedCount() + "/16 节";
                 int chC = (PanelChemG9AWorkbench != null && PanelChemG9AWorkbench.Visibility == Visibility.Visible)
                     ? ChemG9A.Chapter
@@ -613,12 +945,14 @@ public partial class MainWindow : Window
                 else { NavBreadcrumbSection = ChemG9A.Store.CurrentLesson != null ? ChemG9A.Store.CurrentLesson.Title : "同步课程"; }
                 if (TopBookAlertDot != null) { TopBookAlertDot.Visibility = ChemG9A.Book.OpenCount() > 0 ? Visibility.Visible : Visibility.Collapsed; }
             }
-            BindingEngine.Flush();
+            FinalizeTopChrome(onLesson);
             return;
         }
 
         if (TermMode == 1 && G8B != null)
         {
+            NavBreadcrumbTerm = "八年级下册";
+            TopBackBookLabel = "← 八年级下册";
             int doneB = G8B.Store.PassedCount();
             TopProgressPillText = "八下 " + doneB + "/21 节";
             int chB = (PanelG8BWorkbench != null && PanelG8BWorkbench.Visibility == Visibility.Visible)
@@ -639,6 +973,8 @@ public partial class MainWindow : Window
         }
         else
         {
+            NavBreadcrumbTerm = "八年级上册";
+            TopBackBookLabel = "← 八年级上册";
             int doneA = Study != null ? Study.PassedCount() : 0;
             TopProgressPillText = "八上 " + doneA + "/22 节";
             int chA = (ActiveRoute >= 1 && ActiveRoute <= 5) ? ActiveRoute : (Study.Section < 4 ? 1 : (Study.Section < 8 ? 2 : (Study.Section < 13 ? 3 : (Study.Section < 18 ? 4 : 5))));
@@ -657,17 +993,23 @@ public partial class MainWindow : Window
                     StateCh2.MisconceptionStatus == "ACTIVE" || StateCh2.MisconceptionStatus == "RELAPSED" ||
                     StateCh3.MisconceptionStatus == "ACTIVE" || StateCh3.MisconceptionStatus == "RELAPSED" ||
                     StateCh4.MisconceptionStatus == "ACTIVE" || StateCh4.MisconceptionStatus == "RELAPSED" ||
-                    StateCh5.MisconceptionStatus == "ACTIVE" || StateCh5.MisconceptionStatus == "RELAPSED");
+                    StateCh5.MisconceptionStatus == "ACTIVE" || StateCh5.MisconceptionStatus == "RELAPSED" ||
+                    (Tutor != null && Tutor.PerTagBook != null && Tutor.PerTagBook.FilteredSortedEntries(1).Length > 0));
                 TopBookAlertDot.Visibility = hasOpen ? Visibility.Visible : Visibility.Collapsed;
             }
         }
-        BindingEngine.Flush();
+        FinalizeTopChrome(onLesson);
     }
 
     public void HideAllPanels()
     {
+        if (!_preserveCatalogOnNextNav)
+        {
+            CloseAllLessonOverlays();
+        }
+        _preserveCatalogOnNextNav = false;
         if (PanelSubjectHome != null) { PanelSubjectHome.Visibility = Visibility.Collapsed; }
-        if (PanelKnowledgeTree != null) { PanelKnowledgeTree.Visibility = Visibility.Collapsed; }
+        if (PanelCourseBookshelf != null) { PanelCourseBookshelf.Visibility = Visibility.Collapsed; }
         if (PanelCourseMap != null) { PanelCourseMap.Visibility = Visibility.Collapsed; }
         if (PanelMisconceptionBook != null) { PanelMisconceptionBook.Visibility = Visibility.Collapsed; }
         if (PanelWorkbench != null) { PanelWorkbench.Visibility = Visibility.Collapsed; }
@@ -684,8 +1026,8 @@ public partial class MainWindow : Window
         if (PanelMathG8ALessons != null) { PanelMathG8ALessons.Visibility = Visibility.Collapsed; }
         if (PanelMathG8ACapstone != null) { PanelMathG8ACapstone.Visibility = Visibility.Collapsed; }
         if (PanelMathG8ACoach != null) { PanelMathG8ACoach.Visibility = Visibility.Collapsed; }
-        if (PanelMathKnowledgeMap != null) { PanelMathKnowledgeMap.Visibility = Visibility.Collapsed; }
         if (PanelScienceZhongkao != null) { PanelScienceZhongkao.Visibility = Visibility.Collapsed; }
+        if (PanelPatternPractice != null) { PanelPatternPractice.Visibility = Visibility.Collapsed; }
     }
 
     public void SetSemesterSilent(int mode)
@@ -707,17 +1049,123 @@ public partial class MainWindow : Window
     }
 
     public string ExportStudyState() { return Study.ExportState(); }
-    public void ImportStudyState(string state) { Study.ImportState(state); Lessons.StudySummary(); SyncUnifiedChrome(); }
-    public string ExportStudyStateG8B() { return G8B != null ? G8B.Store.ExportState() : ""; }
-    public void ImportStudyStateG8B(string state) { if (G8B != null) { G8B.Store.ImportState(state); SyncUnifiedChrome(); } }
+    public void ImportStudyState(string state)
+    {
+        Study.ImportState(state);
+        if (Tutor != null && Tutor.PerTagBook != null && Study.SavedBookTags != null)
+        {
+            int bi = 0;
+            while (bi < Study.SavedBookTags.Length)
+            {
+                Tutor.PerTagBook.UpdateStatus(Study.SavedBookTags[bi], Study.SavedBookStates[bi], Study.SavedBookTriggers[bi], Study.SavedBookRelapses[bi]);
+                bi = bi + 1;
+            }
+        }
+        Lessons.StudySummary();
+        SyncUnifiedChrome();
+    }
+    public string ExportStudyStateG8B()
+    {
+        if (G8B != null && G8B.Book != null) { G8B.Store.SyncFromBook(G8B.Book); }
+        return G8B != null ? G8B.Store.ExportState() : "";
+    }
+    public void ImportStudyStateG8B(string state)
+    {
+        if (G8B != null)
+        {
+            G8B.Store.ImportState(state);
+            if (G8B.Book != null) { G8B.Store.ApplyToBook(G8B.Book); }
+            SyncUnifiedChrome();
+        }
+    }
     public string ExportStudyStateChemG9A() { return ChemG9A != null ? ChemG9A.Store.ExportText() : ""; }
     public void ImportStudyStateChemG9A(string state) { if (ChemG9A != null) { ChemG9A.Store.ImportText(state); SyncUnifiedChrome(); } }
     public string ExportStudyStateChemG9B() { return ChemG9A != null ? ChemG9A.StoreB.ExportText() : ""; }
     public void ImportStudyStateChemG9B(string state) { if (ChemG9A != null) { ChemG9A.StoreB.ImportText(state); SyncUnifiedChrome(); } }
     public string ExportStudyStateMathG8A() { return MathG8A != null ? MathG8A.Store.ExportText() : ""; }
-    public void ImportStudyStateMathG8A(string state) { if (MathG8A != null) { MathG8A.Store.ImportText(state); if (Tree != null) { Tree.RefreshHome(); } SyncUnifiedChrome(); } }
+    public void ImportStudyStateMathG8A(string state) { if (MathG8A != null) { MathG8A.Store.ImportText(state); if (Catalog != null) { Catalog.RefreshHome(); } SyncUnifiedChrome(); } }
+    public string TakeMathSetRequest()
+    {
+        if (MathG8A == null) { return ""; }
+        string request = MathG8A.PendingSet;
+        MathG8A.PendingSet = "";
+        return request;
+    }
+
+    public void OnGeometryResult(bool passed, string message) { MathG8A.ApplyGeometryResult(passed, message); }
+    public void OnMathSetResult(bool passed) { MathG8A.ApplySetResult(passed); }
+    public void OnMathGuardrailResult(string text) { if (MathTutorMsg != null && text != "") { MathTutorMsg.Text = text; } }
+
+    private string EncodeNote(string note)
+    {
+        return note.Replace("%", "%25").Replace("\n", "%0A").Replace("\r", "%0D").Replace("\t", "%09");
+    }
+
+    private string DecodeNote(string note)
+    {
+        return note.Replace("%09", "\t").Replace("%0D", "\r").Replace("%0A", "\n").Replace("%25", "%");
+    }
+
+    public string ExportStudyStateZhongkao()
+    {
+        string state = "enjoyclass-zhongkao-v1";
+        int i = 0;
+        while (i < 8)
+        {
+            state = state + "\n" + EncodeNote(MathG8A.Grade9Notes[i]) + "\t" + EncodeNote(SciZhongkao.PhysicsNotes[i])
+                + "\t" + EncodeNote(SciZhongkao.ChemNotes[i]) + "\t.";
+            i = i + 1;
+        }
+        // UX-01 backward-compatible extension: Physics ZK-P01..P08 progress rows
+        int k = 0;
+        while (k < 8)
+        {
+            state = state + "\nZK\t" + k + "\t" + SciZhongkao.PhyStepPassedMask[k]
+                + "\t" + SciZhongkao.PhySlotPassed[k] + "\t" + SciZhongkao.PhyQuizPassedMask[k]
+                + "\t" + SciZhongkao.PhyWrongCount[k] + "\t" + EncodeNote(SciZhongkao.PhyLastTs[k]);
+            k = k + 1;
+        }
+        return state;
+    }
+
+    public void ImportStudyStateZhongkao(string state)
+    {
+        string[] rows = state.Split("\n");
+        if (rows.Length < 9 || rows[0] != "enjoyclass-zhongkao-v1") { return; }
+        int i = 0;
+        while (i < 8)
+        {
+            string[] fields = rows[i + 1].Split("\t");
+            if (fields.Length == 4)
+            {
+                MathG8A.Grade9Notes[i] = DecodeNote(fields[0]);
+                SciZhongkao.PhysicsNotes[i] = DecodeNote(fields[1]);
+                SciZhongkao.ChemNotes[i] = DecodeNote(fields[2]);
+            }
+            i = i + 1;
+        }
+        int r = 9;
+        while (r < rows.Length)
+        {
+            string[] cols = rows[r].Split("\t");
+            if (cols.Length == 7 && cols[0] == "ZK")
+            {
+                int idx = StudyStateStore.ParseBoundedInt(cols[1], 7, -1);
+                if (idx >= 0)
+                {
+                    SciZhongkao.PhyStepPassedMask[idx] = StudyStateStore.ParseBoundedInt(cols[2], 15, 0);
+                    SciZhongkao.PhySlotPassed[idx] = StudyStateStore.ParseBoundedInt(cols[3], 1, 0);
+                    SciZhongkao.PhyQuizPassedMask[idx] = StudyStateStore.ParseBoundedInt(cols[4], 15, 0);
+                    SciZhongkao.PhyWrongCount[idx] = StudyStateStore.ParseBoundedInt(cols[5], 999, 0);
+                    SciZhongkao.PhyLastTs[idx] = DecodeNote(cols[6]);
+                }
+            }
+            r = r + 1;
+        }
+    }
+
     public string ExportStudyStateMathG8B() { return MathG8A != null ? MathG8A.StoreB.ExportText() : ""; }
-    public void ImportStudyStateMathG8B(string state) { if (MathG8A != null) { MathG8A.StoreB.ImportText(state); if (Tree != null) { Tree.RefreshHome(); } SyncUnifiedChrome(); } }
+    public void ImportStudyStateMathG8B(string state) { if (MathG8A != null) { MathG8A.StoreB.ImportText(state); if (Catalog != null) { Catalog.RefreshHome(); } SyncUnifiedChrome(); } }
     public void OnNativeAudioTelemetry(string payload) { if (Ch1 != null) { Ch1.OnNativeAudioTelemetry(payload); } }
 
     public void OpenReferenceLab()
@@ -750,13 +1198,19 @@ public partial class MainWindow : Window
         {
             SubjectMode = 0;
         }
+        if (route == 13) { OpenChemInteractive(0); return; }
+        if (route == 14) { OpenMathInteractive(0); return; }
         ActiveRoute = route;
         Tutor.ReverseErrorMode = false;
         Tutor.CloseTransferModal();
 
+        if (route == 11)
+        {
+            if (Catalog != null) { Catalog.OpenSubjectShelf(0); }
+            return;
+        }
         HideAllPanels();
         if (route == 0 && PanelSubjectHome != null) { PanelSubjectHome.Visibility = Visibility.Visible; }
-        else if (route == 11 && PanelKnowledgeTree != null) { PanelKnowledgeTree.Visibility = Visibility.Visible; }
         else if (route == 12 && PanelCourseMap != null) { PanelCourseMap.Visibility = Visibility.Visible; }
         else if (route == 9 && PanelMisconceptionBook != null) { PanelMisconceptionBook.Visibility = Visibility.Visible; }
         else if (route == 7 && PanelExtra != null) { PanelExtra.Visibility = Visibility.Visible; }
@@ -772,14 +1226,7 @@ public partial class MainWindow : Window
 
         if (route == 0)
         {
-            if (Tree != null) { Tree.RefreshHome(); }
-            SyncUnifiedChrome();
-            BindingEngine.Flush();
-            return;
-        }
-        if (route == 11)
-        {
-            if (Tree != null) { Tree.RefreshTree(); }
+            if (Catalog != null) { Catalog.RefreshHome(); }
             SyncUnifiedChrome();
             BindingEngine.Flush();
             return;
